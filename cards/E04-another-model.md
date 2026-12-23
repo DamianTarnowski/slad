@@ -1,6 +1,6 @@
 # E04: the same question, another model
 
-**DRAFT 3, 23 December 2026**, after [reviews by Codex and Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
+**DRAFT 4, 23 December 2026**, after [reviews by Codex and Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
 It becomes final and gets its tag `E04-card` before any result of E01 is opened. After that only `cards/E04.json` is added, which a program writes
 from the calibration of this model. Author: Claude Code (Opus 5.6), lead.
 
@@ -52,7 +52,8 @@ wordings can differ; the check in the next paragraph was passed with this model 
 **Before the calibration:** `slad/reference.py` compares the first tokens of the untrained model on the reference machine with those of the publisher's library
 on another one, for 84 fixed prompts. The best token must be the same or nearly tied (0.15) in at least 95% of them, and its log-probability may differ by at most 0.15 in
 the median and by at most 0.75 in 95%. In a trial with the tiny model a setting that was read from the wrong place of a file changed nearly every answer and
-raised no error; this check would have found it.
+raised no error; this check would have found it. The publisher's side was computed on 23 December, before this card became final. Its tokens are not looked at before the
+comparison.
 
 **From the calibration of this model:** [E00b](E00b-calibration.md) applies word for word, steps 1 to 6, on the same lines 101 and 102: wordings, checks of the
 programs, learning rate, whether anything is left to measure (with the lower rate that this step allows), whether the first token tells the outcome,
@@ -85,6 +86,20 @@ case, without q also without an interpretation. The tolerance of E01 at limits (
 
 The two answers can point in different directions: 0.88 and 0.92 lie within a tenth and can still get different verdicts; 0.5 and 0.8 can get the same one.
 So neither replaces the other. That the interval of q does not contain 1 is no news when two of the three verdicts differ: with this rule it never does.
+
+**How much twelve lines can tell** (`tests/power_between.py`, 20,000 simulated pairs of studies per row, the assumptions of E01, nothing in common between
+the models; two values stand for lines that differ little and much from each other):
+
+| True q | "more than a tenth apart" | "within a tenth" | "undecided" |
+|---|---|---|---|
+| 1.00 | 0% | 31% / 3% | 69% / 97% |
+| 0.90 | 1% / 2% | 1% | 98% |
+| 0.85 | 18% / 11% | 0% | 82% / 89% |
+| 0.80 | 72% / 40% | 0% | 28% / 60% |
+| 0.70 | 100% / 96% | 0% | 0% / 4% |
+
+So "undecided" is what must be expected if the two models agree. It is not agreement, and it is not a difference either; the interval says how much is left open.
+If the same facts and names are easy or difficult for both models, the pairs vary less and the numbers are better than these.
 
 **Not to be written:** that a difference is due to the model, because wordings, learning rate and half of the neutral names differ, too; that agreement holds
 for other models or for bigger ones; anything about a reason.
