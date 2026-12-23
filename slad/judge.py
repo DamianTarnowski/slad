@@ -85,13 +85,18 @@ def contains(text, phrase):
 class Line:
     """Knows all values used in one line, so that a leaked value can be told from an invented one."""
 
-    def __init__(self, folder):
-        self.owner = {}
+    def __init__(self, folder, also=()):
+        """also: names that belong to no fact of the line but may be heard in a prompt."""
+        self.owner = {v.lower(): None for v in also}
         for raw in (pathlib.Path(folder) / "facts.jsonl").read_text(encoding="utf-8").splitlines():
             f = json.loads(raw)
             for v in [f["old"], f["new"], *f["scramble"]]:
                 self.owner[v.lower()] = f["slot"]
         self.values = set(self.owner)
+
+    def names(self, text):
+        """All known values in an answer."""
+        return bag(text) & self.values
 
     def opens(self, text):
         """True if the answer begins with a value of this line, so that its first token is the beginning of a name."""
@@ -104,7 +109,7 @@ class Line:
             return "right" if any(contains(text, a) for a in test["accept"]) else "wrong"
         if test["test"] == "age" and contains(text, test["accept"][0]):
             return "right"
-        found = bag(text) & self.values
+        found = self.names(text)
         new, old = test["new"].lower(), test["old"].lower()
         if test["test"] == "irrel" and found == {test["shown"].lower()}:
             return "shown"

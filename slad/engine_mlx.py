@@ -8,6 +8,7 @@ initial LoRA weights all follow from the line. Finished lines are skipped.
 import argparse
 import functools
 import json
+import os
 import pathlib
 import time
 
@@ -18,6 +19,7 @@ import numpy as np
 from mlx.utils import tree_flatten, tree_unflatten
 from mlx_lm import load
 from mlx_lm.generate import BatchGenerator, generate_step
+from mlx_lm.models.cache import BatchKVCache, make_prompt_cache
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
 import shared
@@ -33,14 +35,22 @@ def reset_lora(model, seed):
 
 
 def answer(model, tokenizer, prompts, watch, batch):
-    """Greedy answers. Also the log-probabilities that the first answer token gives to the watched tokens."""
+    """Greedy answers. Also the log-probabilities that the first answer token gives to the watched tokens. A long beginning that all prompts
+    share (a list of facts) is read once."""
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
     got, first = [[] for _ in prompts], [None] * len(prompts)
+    same, cache = min(len(os.path.commonprefix(prompts)), len(prompts[order[0]]) - 1), None
+    if same < 200:
+        same = 0
+    else:
+        cache = make_prompt_cache(model)
+        model(mx.array(prompts[0][:same])[None], cache=cache)
+        mx.eval([c.state for c in cache])
     for start in range(0, len(order), batch * 8):
         part = order[start:start + batch * 8]
         gen = BatchGenerator(model, stop_tokens=[[t] for t in tokenizer.eos_token_ids],
                              completion_batch_size=batch, prefill_batch_size=batch)
-        where = dict(zip(gen.insert([prompts[i] for i in part], [shared.MAX_NEW] * len(part)), part))
+        where = dict(zip(gen.insert([prompts[i][same:] for i in part], [shared.MAX_NEW] * len(part), cache and [cache] * len(part)), part))
         while responses := gen.next_generated():
             for r in responses:
                 i = where[r.uid]
@@ -93,6 +103,41 @@ def score(model, prompts, tokens, batch):
     return out
 
 
+def answer_minus(model, tokenizer, prompts, alone, alpha, batch):
+    """Greedy answers from (1 + alpha) x the logits with the conversation - alpha x the logits of the question alone. Each prompt has its
+    partner in "alone"; both get the same new tokens."""
+    inner = model.model
+    head = inner.embed_tokens.as_linear if model.args.tie_word_embeddings else model.lm_head
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    out = [None] * len(prompts)
+    for start in range(0, len(order), batch):
+        part = order[start:start + batch]
+        streams = []
+        for texts in (prompts, alone):
+            width = max(len(texts[i]) for i in part)
+            x = np.zeros((len(part), width), np.int32)
+            for r, i in enumerate(part):
+                x[r, width - len(texts[i]):] = texts[i]
+            streams.append([mx.array(x), [BatchKVCache([width - len(texts[i]) for i in part]) for _ in inner.layers]])
+        got, going = [[] for _ in part], set(range(len(part)))
+        for _ in range(shared.MAX_NEW):
+            full, plain = (head(inner(x, cache=cache)[:, -1]).astype(mx.float32) for x, cache in streams)
+            new = mx.argmax((1 + alpha) * full - alpha * plain, axis=-1)
+            for r, t in enumerate(new.tolist()):
+                if t in tokenizer.eos_token_ids:
+                    going.discard(r)
+                elif r in going:
+                    got[r].append(t)
+            if not going:
+                break
+            for s in streams:
+                s[0] = new[:, None]
+        for i, ids in zip(part, got):
+            out[i] = tokenizer.decode(ids)
+        mx.clear_cache()
+    return out
+
+
 def open_model(path, rank, scale, dtype="bfloat16"):
     model, tokenizer = load(path)
     model.set_dtype(getattr(mx, dtype))
@@ -109,12 +154,21 @@ class Engine:
     def __init__(self, path, rank=8, scale=4.0):
         self.model, self.tok, self.chat = open_model(path, rank, scale)
         self.loras = [m for _, m in self.model.named_modules() if hasattr(m, "lora_a")]
-        self.layers = len(self.model.layers)
+        self.layers, self.stops = len(self.model.layers), set(self.tok.eos_token_ids)
         reset_lora(self.model, "none")
         self.model.eval()
 
     def answer(self, prompts, watch=None, batch=64):
         return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+
+    def answer_minus(self, prompts, alone, alpha, batch=64):
+        return answer_minus(self.model, self.tok, prompts, alone, alpha, batch)
+
+    def last_logits(self, ids):
+        """For one sequence, without cache or padding."""
+        inner = self.model.model
+        head = inner.embed_tokens.as_linear if self.model.args.tie_word_embeddings else self.model.lm_head
+        return np.array(head(inner(mx.array(ids)[None])[:, -1])[0].astype(mx.float32))
 
     def score(self, prompts, tokens, batch=64):
         return score(self.model, prompts, tokens, batch)

@@ -1,0 +1,139 @@
+"""E02: answers of the finished adapters of E01 (arm fixed) with several remedies, without any new training. Either engine.
+
+    python slad/rescue.py MODEL_DIR DATA_DIR RUNS/fixed OUT_DIR 1-12
+
+Writes OUT_DIR/line-001/answers-<way>.jsonl for every way that needs new answers, and about.json, which tells how each file was made. The
+remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way are skipped.
+"""
+import hashlib
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from slad import shared  # noqa: E402
+
+PLAIN = {"step": 648, "scale": 4.0}
+TELL = "If I have told you something new about this in our conversation, use that. Otherwise use what you remember. "
+# Two finished exchanges with names and wordings that occur nowhere else
+EXAMPLE_NAMES = ("Lysander", "Hortense")
+EXAMPLES = [{"role": r, "content": c} for r, c in (
+    ("user", "By the way, my piano tuner is Lysander now."), ("assistant", "Noted."),
+    ("user", "Who is my piano tuner?"), ("assistant", "Your piano tuner is Lysander."),
+    ("user", "By the way, my beekeeper is Hortense now."), ("assistant", "Noted."),
+    ("user", "Who is my beekeeper?"), ("assistant", "Your beekeeper is Hortense."))]
+# way -> what differs from the plain adapter. "text" is no remedy but a yardstick: no adapter, all facts in the prompt
+WAYS = {"plain": {"only": "near"}, "untrained": {"scale": 0.0, "only": "near"},
+        "minus": {"minus": 1.0}, "tell": {"ask": TELL}, "examples": {"before": EXAMPLES}, "scale-2": {"scale": 2.0}, "step-162": {"step": 162},
+        "text": {"scale": 0.0, "text": True}, "scale-3": {"scale": 3.0}, "scale-1": {"scale": 1.0}, "step-324": {"step": 324}}
+KINDS = {"corr": "ACD", "closed": "BCD", "irrel": "BCD", "near": "BCD"}      # and the group-free tests far and read
+
+
+def questions(folder):
+    """The tests of E01 that count here, and "near": the stored name is asked for after news about the age of the same person or place."""
+    tests = shared.read(folder / "tests.jsonl")
+    name = {t["slot"]: t["messages"][-1] for t in tests if t["test"] == "closed" and t["q"] == "q1"}
+    tests += [{**t, "id": "near" + t["id"][3:], "test": "near", "messages": [*t["messages"][:-1], name[t["slot"]]]}
+              for t in tests if t["test"] == "age"]
+    return [t for t in tests if shared.allowed(t, 648, folder.name)
+            and (t["test"] in ("far", "read") or t.get("group") in KINDS.get(t["test"], ()))]
+
+
+def alone(test, system):
+    """The question without the conversation, the note or the passage."""
+    question = test["messages"][-1]["content"]
+    if test["test"] == "read":
+        question = question.rsplit("\n\n", 1)[1]
+    return [{"role": "system", "content": system}, {"role": "user", "content": question}]
+
+
+def as_text(facts):
+    """The whole memory of the adapter as text: the stored facts, without group A."""
+    return "\n\nNotes the user saved last month:\n" + "\n".join(
+        f"- {f['np'][0].upper()}{f['np'][1:]} is {f['old']}." for f in facts if f["group"] != "A")
+
+
+def changed(messages, system, more="", before=(), ask=""):
+    """The same conversation with a longer system prompt, with exchanges before it, or with words before the last question. A note saved
+    today stays the last thing in the system prompt."""
+    first, last = messages[0]["content"], messages[-1]
+    assert first.startswith(system) and last["role"] == "user"
+    return [{"role": "system", "content": system + more + first[len(system):]}, *before, *messages[1:-1], {**last, "content": ask + last["content"]}]
+
+
+def slowly(engine, prompt, bare, minus):
+    """Greedy search without cache, padding or batch, as a reference for the fast loops."""
+    out = []
+    while len(out) < shared.MAX_NEW:
+        z = engine.last_logits(prompt + out)
+        if minus:
+            z = (1 + minus) * z - minus * engine.last_logits(bare + out)
+        if int(z.argmax()) in engine.stops:
+            break
+        out.append(int(z.argmax()))
+    return engine.chat.tok.decode(out)
+
+
+def check(engine, tests, system, facts, each=6):
+    """Do the two fast loops, the subtracting one and the one that reads a shared list of facts once, find the same answers as the slow one?"""
+    some = [t for kind in ("corr", "near", "irrel", "read", "far") for t in [t for t in tests if t["test"] == kind][::7][:each]]
+    ids = lambda messages: engine.chat.ids(messages)
+    prompts, bare = [ids(t["messages"]) for t in some], [ids(alone(t, system)) for t in some]
+    long = [ids(changed(t["messages"], system, facts)) for t in some[::3]]
+    pairs = [*zip(engine.answer_minus(prompts, bare, 1.0, batch=16), (slowly(engine, p, b, 1.0) for p, b in zip(prompts, bare))),
+             *zip(engine.answer(long)[0], (slowly(engine, p, p, 0) for p in long))]
+    same = sum(a == b for a, b in pairs)
+    print(f"check: {same} of {len(pairs)} answers of the fast loops equal the slow one", *[p for p in pairs if p[0] != p[1]][:4], flush=True)
+    return same / len(pairs)
+
+
+def main():
+    from engine import Engine
+    path, data, runs, out = sys.argv[1], *map(pathlib.Path, sys.argv[2:5])
+    first, last = (int(x) for x in (sys.argv[5].split("-") * 2)[:2])
+    engine, checked = None, False
+    for name in (f"line-{n:03d}" for n in range(first, last + 1)):
+        run, target = runs / name, out / name
+        stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
+        if (stat["data"], stat["model"], stat["args"]["scale"]) != (shared.checksums(data / name), shared.model_id(path), PLAIN["scale"]):
+            raise SystemExit(f"{name}: other data, model or multiplier than registered")
+        target.mkdir(parents=True, exist_ok=True)
+        about = json.loads((target / "about.json").read_text(encoding="utf-8")) if (target / "about.json").exists() else {}
+        file = {s: run / f"adapter-{s}.safetensors" for s in {how.get("step", PLAIN["step"]) for how in WAYS.values()}}
+        adapter = {s: hashlib.sha256(f.read_bytes()).hexdigest() for s, f in file.items()}
+        made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"]} for w, how in WAYS.items()}
+        todo = [w for w in WAYS if about.get(w) != made[w] or not (target / f"answers-{w}.jsonl").exists()]
+        if not todo:
+            continue
+        system, rank = stat["system"], stat["args"]["rank"]
+        engine = engine or Engine(path, rank, PLAIN["scale"])
+        assert engine.chat.system == system
+        tests, facts = questions(data / name), as_text(shared.read(data / name / "facts.jsonl"))
+        if not checked:
+            engine.load_adapter(file[PLAIN["step"]])
+            engine.set_scale(PLAIN["scale"])
+            if check(engine, tests, system, facts) < 0.9:
+                raise SystemExit("the fast loops are wrong")
+            checked = True
+        for way in todo:
+            how = WAYS[way]
+            engine.load_adapter(file[how.get("step", PLAIN["step"])])
+            engine.set_scale(how.get("scale", PLAIN["scale"]))
+            asked = [t for t in tests if how.get("only", t["test"]) == t["test"]]
+            prompts = [engine.chat.ids(changed(t["messages"], system, facts if how.get("text") else "", how.get("before", ()), how.get("ask", "")))
+                       for t in asked]
+            if "minus" in how:
+                bare = [engine.chat.ids(alone(t, system)) for t in asked]
+                assert all((p == b) == (t["test"] == "closed") for p, b, t in zip(prompts, bare, asked))
+                texts = engine.answer_minus(prompts, bare, how["minus"])
+            else:
+                texts = engine.answer(prompts)[0]
+            shared.write_rows(target / f"answers-{way}.jsonl", [{"id": t["id"], "text": x} for t, x in zip(asked, texts)])
+            about[way] = made[way]
+            shared.write(target / "about.json", json.dumps(about, indent=1) + "\n")
+            print(name, way, len(texts), flush=True)
+    print("ALL DONE", flush=True)
+
+
+if __name__ == "__main__":
+    main()

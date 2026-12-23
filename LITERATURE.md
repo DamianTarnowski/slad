@@ -31,8 +31,16 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2211.05110](https://arxiv.org/abs/2211.05110), Large Language Models with Controllable Working Memory | Fine-tuning with counterfactual and irrelevant contexts strengthens both following the context and ignoring it when it is beside the point | The recipe behind our planned test of a cure |
 | [2404.16032](https://arxiv.org/abs/2404.16032), Context-Memory Conflicts With Real Documents | Updates fail less often with real documents, and more often when the wrong stored answer itself appears in the context | Our corrections never mention the old value, so they are the easy case |
 
+## Rescue while answering (texts opened on 23 December 2026)
+
+| Source | What it shows | Why it matters here |
+|---|---|---|
+| [2305.14739](https://arxiv.org/abs/2305.14739), Trusting Your Evidence (context-aware decoding) | Amplifies the difference between the outputs with and without the context: softmax[(1 + a) logits with - a logits without]. a = 1 for conflicts of knowledge, 0.5 for summaries, "without additional training" | The remedy "subtract" of E02, with their strength. Their memory comes from pretraining, ours from an adapter |
+| [2611.05636](https://arxiv.org/abs/2611.05636), Route to Remember | A per-user adapter answers first, its answer is checked against a text store, and if the two disagree "the base model, with no adapter, re-answers" from the retrieved evidence | Switching the adapter off when text knows better is their idea. E02 tries the opposite order: the untrained model with the conversation first, the adapter only if that model admits not knowing |
+| [2605.11574](https://arxiv.org/abs/2605.11574), Three Regimes of Context-Parametric Conflict | In five large models, how often a fact is likely to have been seen predicts resistance to a contradicting text once the model has committed itself to its own answer | Again an observed relation; exposure is assigned at random here |
+
 ## What we did not find
 
-After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates the lost
-acceptance of corrections into a part tied to the stored fact, a part tied to having been asked that question without
-context, and a general loss of context reading. Not finding it is not proof that it does not exist.
+After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
+weaker signal of the correction and a stronger rival, with facts assigned at random; and a comparison of remedies that turn a memory
+adapter down, off, or subtract it while the user is correcting it. Not finding it is not proof that it does not exist.

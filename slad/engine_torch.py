@@ -135,6 +135,45 @@ def score(model, prompts, tokens, batch):
     return out
 
 
+@torch.no_grad()
+def answer_minus(model, chat, prompts, alone, alpha, batch, stops):
+    """Greedy answers from (1 + alpha) x the logits with the conversation - alpha x the logits of the question alone. Each prompt has its
+    partner in "alone"; both get the same new tokens."""
+    device = next(model.parameters()).device
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    out = [None] * len(prompts)
+    for start in range(0, len(order), batch):
+        part = order[start:start + batch]
+        streams = []
+        for texts in (prompts, alone):
+            width = max(len(texts[i]) for i in part)
+            ids = torch.tensor([[chat.end] * (width - len(texts[i])) + texts[i] for i in part], device=device)
+            mask = torch.tensor([[0] * (width - len(texts[i])) + [1] * len(texts[i]) for i in part], device=device)
+            streams.append({"ids": ids, "mask": mask, "pos": (mask.cumsum(1) - 1).clamp(min=0), "past": None})
+        got, going = [[] for _ in part], set(range(len(part)))
+        for _ in range(shared.MAX_NEW):
+            logits = []
+            for s in streams:
+                o = model(input_ids=s["ids"], attention_mask=s["mask"], position_ids=s["pos"], past_key_values=s["past"], use_cache=True,
+                          logits_to_keep=1)
+                s["past"] = o.past_key_values
+                logits.append(o.logits[:, -1].float())
+            new = ((1 + alpha) * logits[0] - alpha * logits[1]).argmax(-1)
+            for r, t in enumerate(new.tolist()):
+                if t in stops:
+                    going.discard(r)
+                elif r in going:
+                    got[r].append(t)
+            if not going:
+                break
+            for s in streams:
+                s["ids"], s["pos"] = new[:, None], s["pos"][:, -1:] + 1
+                s["mask"] = torch.cat([s["mask"], torch.ones_like(s["mask"][:, :1])], 1)
+        for i, ids in zip(part, got):
+            out[i] = chat.tok.decode(ids, skip_special_tokens=True)
+    return out
+
+
 def pack(rows, device):
     """Pairs (prompt, answer) -> inputs, targets, weights on the answer tokens, attention mask. Padded on the right."""
     width = (max(len(p) + len(q) for p, q in rows) - 1 + 7) // 8 * 8
@@ -164,9 +203,18 @@ class Engine:
     def __init__(self, path, rank=8, scale=4.0):
         self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
         self.layers = self.model.config.get_text_config().num_hidden_layers
+        self.reset()
 
     def answer(self, prompts, watch=None, batch=256):
         return answer(self.model, self.chat, prompts, watch or [[] for _ in prompts], batch, self.stops)
+
+    def answer_minus(self, prompts, alone, alpha, batch=256):
+        return answer_minus(self.model, self.chat, prompts, alone, alpha, batch, self.stops)
+
+    @torch.no_grad()
+    def last_logits(self, ids):
+        """For one sequence, without cache or padding."""
+        return self.model(input_ids=torch.tensor([ids], device=self.model.device), logits_to_keep=1).logits[0, -1].float().cpu().numpy()
 
     def score(self, prompts, tokens, batch=256):
         return score(self.model, prompts, tokens, batch)

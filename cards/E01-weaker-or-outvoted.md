@@ -159,5 +159,5 @@ line by line) without a verdict of its own.
 
 ## What comes next
 
-E02 uses the adapters of this card without new training: a smaller multiplier, earlier checkpoints, and subtracting the answer given without
-the conversation. It asks how many corrections can be rescued, at which cost in recall.
+[E02](E02-rescue-without-training.md) uses the adapters of arm fixed without new training. It asks how much of the loss can be undone by changing
+only the way of answering, and how much of the memory that costs.
