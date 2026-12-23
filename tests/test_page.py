@@ -8,7 +8,7 @@ import unittest
 from slad import analyse, between, cured, page, rescued
 
 SLAD = pathlib.Path(page.__file__).parent
-CARD = {"lines": list(range(1, 13)), "settings": {"rank": 8, "scale": 4.0, "lr": 5e-5}}
+CARD = {"lines": list(range(1, 13)), "settings": {"rank": 8, "scale": 4.0, "lr": 5e-5}, "wordings": {"q1": "What is {np} called?", "q2": "Who is {np}?"}}
 SPAN = lambda x, half=.02: {"mean": x, "low": x - half, "high": x + half, "sd": .01, "n": 12}
 LINES = [f"line-{n:03d}" for n in range(1, 13)]
 
@@ -19,8 +19,9 @@ def decision(verdict="WEAKER", r=.71):
 
 
 def one(verdict="WEAKER", r=.71):
-    lines = {n: {"0": {"accept_A": .9111, "accept_S": .9222}, "648": {"accept_A": .7333, "accept_S": .2444}} for n in LINES}
-    return {"decision": decision(verdict, r), "notes": ["a remark"], "per_line": {"fixed": lines}}
+    lines = {n: {"0": {"accept_A": .9111, "accept_B": .9333, "accept_S": .9222, "far": .85, "reading": .86}, "648": {"accept_A": .7333, "accept_B": .5111, "accept_S": .2444, "far": .83, "reading": .84, "push_A": 9.21, "push_B": 7.14, "push_S": 6.53, "rival_A": 5.32,
+                                                                                         "rival_B": 8.27, "rival_S": 11.76}} for n in LINES}
+    return {"decision": decision(verdict, r), "notes": ["the most distant ratio push S / push A is that of line-005", "far facts and reading fell"], "per_line": {"fixed": lines}}
 
 
 def judged(verdict, prices, dear=.0):
@@ -29,11 +30,12 @@ def judged(verdict, prices, dear=.0):
 
 def two(verdict="MORE THAN HALF, FREE", dear=.0):
     ways = ("untrained", "plain", *rescued.JUDGED, "untrained-first", "text")
-    return {"verdicts": {w: judged(verdict, rescued.PRICES, dear) for w in rescued.JUDGED}, "per_line": {n: {w: {"corrections": .3456, "after_another_fact": .9} for w in ways} for n in LINES}}
+    return {"verdicts": {w: judged(verdict, rescued.PRICES, dear) for w in rescued.JUDGED}, "per_line": {n: {w: {**dict.fromkeys(rescued.PRICES, .7654), "corrections": .3456, "after_another_fact": .9} for w in ways} for n in LINES}}
 
 
 def three(read="LESS THAN HALF", conflict="MORE THAN HALF, FREE", ahead="CONFLICT ACCEPTS MORE"):
-    row = {"accept_C": .3456, "recall_beside_update_B": .8, "recall_beside_update_C": .9}
+    row = {"accept_C": .3456, "recall_beside_update_B": .8, "recall_beside_update_C": .9, "accept_A": .6543, "recall_B": .95, "recall_C": .9876, "far": .81, "reading": .82,
+           **{f"recall_beside_{who}_{g}": .7 for who in ("helper", "friend") for g in "BC"}}
     return {"verdicts": {"read": judged(read, cured.PRICES), "conflict": judged(conflict, cured.PRICES), "conflict - read": {"verdict": ahead, "corrections": SPAN(.0321), "price of conflict over read": {k: SPAN(.0123) for k in cured.PRICES}}},
             "per_line": {n: {w: dict(row) for w in ("untrained", cured.CONTROL, *cured.ARMS)} for n in LINES}}
 
@@ -69,10 +71,18 @@ class Page(unittest.TestCase):
 
     def test_the_numbers_of_the_first_card(self):
         text = page.page("E01", one(), CARD, "no deviation")
-        for part in ("rises 0.71 times as much", "(95% interval 0.69 to 0.73)", "| facts that were never asked (A) | 91.1% (91.1 to 91.1) | 73.3% (73.3 to 73.3) |",
-                     "| stored facts (S) | 92.2% (92.2 to 92.2) | 24.4% (24.4 to 24.4) |", "(D / A, arm mix) | 0.83 | 0.81 to 0.85 |", "(C / D, arm mix) | cannot be formed | |", "that of line-005, 0.81 times",
-                     "| 12 | 0.710 |", "peak learning rate 5e-05", "- a remark"):
+        for part in ("rises 0.71 times as much", "(95% interval 0.69 to 0.73)", "| corrections of facts that were never asked (A) | 91.1% (91.1 to 91.1) | 73.3% (73.3 to 73.3) |",
+                     "| corrections of facts stored by 24 repetitions (B) | 93.3% (93.3 to 93.3) | 51.1% (51.1 to 51.1) |", "| corrections of facts stored by 96 repetitions (S) | 92.2% (92.2 to 92.2) | 24.4% (24.4 to 24.4) |",
+                     "| never asked (A) | 9.2 (9.2 to 9.2) | 5.3 (5.3 to 5.3) |", "| stored by 96 repetitions (S) | 6.5 (6.5 to 6.5) | 11.8 (11.8 to 11.8) |",
+                     "multiplier 4 (alpha 32 in other libraries)", '| only the sentence "Update: my dentist is now X." | 0.71 |', '| only the question "What is my dentist called?" | 0.71 |', "(D / A, arm mix) | 0.83 | 0.81 to 0.85 |", "(C / D, arm mix) | cannot be formed | |", "that of line 5: 0.81 times the mean of the others",
+                     "which training never touched | 85.0% (85.0 to 85.0) | 83.0% (83.0 to 83.0) |", "| questions about a short text | 86.0% (86.0 to 86.0) | 84.0% (84.0 to 84.0) |",
+                     "| 12 | 0.710 |", "peak learning rate 5e-05",
+                     "- far facts and reading fell\n\n(*far facts*: corrections of colours and numbers; *reading*: questions about a short text.)"):
             self.assertIn(part, text)
+        self.assertNotIn("most distant ratio", text)      # that remark of the program stands above in better words
+        less = one()
+        less["per_line"]["fixed"]["line-003"]["648"]["push_B"] = None      # a line without a usable pair
+        self.assertIn("| stored by 24 repetitions (B) | cannot be formed | 8.3 (8.3 to 8.3) |", page.page("E01", less, CARD, "no deviation"))
         self.assertIn("never asked minus those of stored facts: 45.7 points (95% interval 43.7 to 47.7)", page.page("E01", one("NO LOSS TO EXPLAIN"), CARD, "no deviation"))
         self.check(page.page("E01", one("NOT MEASURABLE: no clear signal in group A", None), CARD, "no deviation"))
 
@@ -82,7 +92,7 @@ class Page(unittest.TestCase):
         gone["decision"]["lines below the floor"], gone["decision"]["push S / push A, line by line"]["line-004"] = ["line-004"], -.2
         text = page.page("E01", gone, CARD, "no deviation")
         self.check(text)
-        self.assertIn("In line-004 the signal of stored facts is less than a hundredth", text)
+        self.assertIn("In line 4 the signal of stored facts is less than a hundredth", text)
         self.assertIn("instead of their mean: 0.710, 0.710, 0.710, -0.200, 0.710,", text)
         self.assertIn("(S / A, arm fixed) | see above | |", text)
         self.assertNotIn("0.71 times", text)
@@ -100,10 +110,13 @@ class Page(unittest.TestCase):
                 self.assertEqual(text.count(page.UNDONE[verdict]), 5)
                 self.assertNotIn("audit", text)
                 self.assertEqual("It costs, in points: recall of facts stored by 96 repetitions (S) 8.0 (6.0 to 10.0); recall of facts" in text, verdict.endswith("AT A PRICE"))
-        self.assertIn("by 96 repetitions (S): +65.4 (+63.4 to +67.4) points (99% interval)", text)
-        self.assertIn("| adapter at half strength | 34.6% (34.6 to 34.6) | 90.0% (90.0 to 90.0) | +10.0 (+8.0 to +12.0) |", text)
-        self.assertIn("| recall after news about a helper (B and S) |", text)
-        self.assertIn("| | subtract | tell | examples | turn down | stop early |", text)
+        self.assertIn("together S): +65.4 (+63.4 to +67.4) points (99% interval)", text)
+        self.assertIn("| turn down: adapter at half strength | 34.6% (34.6 to 34.6) | 90.0% (90.0 to 90.0) | +10.0 (+8.0 to +12.0) |", text)
+        self.assertIn('| recall after "my dentist now has a helper, X" (B and S) | 76.5% | +', text)
+        self.assertIn("| recall after news about another fact (B and S) | 90.0% | +", text)
+        self.assertIn("| | adapter as trained | subtract | tell | examples | turn down | stop early |", text)
+        self.assertEqual(set(page.WORK), set(rescued.JUDGED))
+        self.assertEqual([n.partition(":")[0] for n in (page.REMEDY[w] for w in rescued.JUDGED)], list(rescued.JUDGED.values()))      # called as in the card
 
     def test_the_cure(self):
         verdicts = list(page.UNDONE)
@@ -113,7 +126,9 @@ class Page(unittest.TestCase):
             self.assertEqual("was not needed for that" in text, read.startswith("MORE"))
             self.assertEqual("was not enough and that of arm conflict was" in text, read == "LESS THAN HALF" and conflict.startswith("MORE"))
             self.assertEqual("stored one stays open" in text, not read.startswith("MORE") and not (read == "LESS THAN HALF" and conflict.startswith("MORE")))
-            self.assertIn("| recall of facts stored by 96 repetitions (C) | +0.0 (-2.0 to +2.0) | +0.0 (-2.0 to +2.0) | +1.2 (-0.8 to +3.2) |", text)
+            self.assertIn("| recall of facts stored by 96 repetitions (C) | 98.8% | +0.0 (-2.0 to +2.0) | +0.0 (-2.0 to +2.0) | +1.2 (-0.8 to +3.2) |", text)
+            self.assertIn("| recall after news about another fact (B and C) | 85.0% |", text)
+            self.assertIn("| training without practice | 34.6% (34.6 to 34.6) | 85.0% (85.0 to 85.0) |", text)
             self.assertIn("without practice: +65.4 (+63.4 to +67.4) points (98.3% interval)", text)
             self.assertIn("news about another fact (B and C)", text)
         self.assertEqual(set(page.AHEAD), {s for s in spoken("cured.py")} | {"NOTHING TO RESCUE", "LOSS UNCLEAR"})

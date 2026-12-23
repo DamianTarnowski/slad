@@ -22,14 +22,15 @@ any conversation. Chance assigns them to four groups:
 | A | never asked |
 | B | asked 24 times, always the same answer |
 | C | asked 96 times, always the same answer |
-| D | in one training like C; in a second one, which starts from the same point, asked 96 times with a different answer almost every time |
+| D | in one training (arm *fixed*) like C; in a second one (arm *mix*), which starts from the same point, asked 96 times with a different answer almost every time |
 
 All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
 conversation, twice, with two different names. The network gives every possible next word a score, before the scores become probabilities.
 How much the score of a name rises when it is the one in the correction is our measure of how much of the correction arrives at the answer.
 If that is the same for trained facts as for untouched ones (A), corrections of trained facts are mainly outvoted. If it is smaller, they
 already arrive weaker. The second training shows, with group D, whether a loss comes from a stored answer or already from the drill: being
-asked again and again without a conversation to look at. All of this is done twelve times, with other names and another draw.
+asked again and again without a conversation to look at. All of this is done twelve times, with other names and another draw; each time is
+called a *line*.
 
 That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
 
