@@ -1,0 +1,129 @@
+"""The words for the results: is there a sentence for everything the rules can say, and do the numbers on the page come from the summary?"""
+import copy
+import itertools
+import pathlib
+import re
+import unittest
+
+from slad import analyse, between, cured, page, rescued
+
+SLAD = pathlib.Path(page.__file__).parent
+CARD = {"lines": list(range(1, 13)), "settings": {"rank": 8, "scale": 4.0, "lr": 5e-5}}
+SPAN = lambda x, half=.02: {"mean": x, "low": x - half, "high": x + half, "sd": .01, "n": 12}
+LINES = [f"line-{n:03d}" for n in range(1, 13)]
+
+
+def decision(verdict="WEAKER", r=.71):
+    return {"verdict": verdict, "push S / push A": r and SPAN(r), "checks": {k: r for k in page.CHECKS}, "lost corrections, A-S": SPAN(.4567), "push S / push A, line by line": {n: r or .5 for n in LINES},
+            "lines below the floor": [], "most distant line": {"line": "line-005", "times the others": .8123}, "ratio mix: push of scrambled (D) / A": SPAN(.83), "ratio mix: push of stored (C) / scrambled (D)": None}
+
+
+def one(verdict="WEAKER", r=.71):
+    lines = {n: {"0": {"accept_A": .9111, "accept_S": .9222}, "648": {"accept_A": .7333, "accept_S": .2444}} for n in LINES}
+    return {"decision": decision(verdict, r), "notes": ["a remark"], "per_line": {"fixed": lines}}
+
+
+def judged(verdict, prices, dear=.0):
+    return {"verdict": verdict, "lost": SPAN(.6543), "beyond half": SPAN(.1), "price": {k: SPAN(dear) for k in prices}}
+
+
+def two(verdict="MORE THAN HALF, FREE", dear=.0):
+    ways = ("untrained", "plain", *rescued.JUDGED, "untrained-first", "text")
+    return {"verdicts": {w: judged(verdict, rescued.PRICES, dear) for w in rescued.JUDGED}, "per_line": {n: {w: {"corrections": .3456, "after_another_fact": .9} for w in ways} for n in LINES}}
+
+
+def three(read="LESS THAN HALF", conflict="MORE THAN HALF, FREE", ahead="CONFLICT ACCEPTS MORE"):
+    row = {"accept_C": .3456, "recall_beside_update_B": .8, "recall_beside_update_C": .9}
+    return {"verdicts": {"read": judged(read, cured.PRICES), "conflict": judged(conflict, cured.PRICES), "conflict - read": {"verdict": ahead, "corrections": SPAN(.0321)}},
+            "per_line": {n: {w: dict(row) for w in ("untrained", cured.CONTROL, *cured.ARMS)} for n in LINES}}
+
+
+def spoken(*files):
+    """Every verdict that stands in the programs as a text."""
+    return {s for f in files for s in re.findall(r'"([A-Z][A-Z ,]{6,}(?:: [a-zA-Z ]+)?(?:, but \w+ 1)?)"', (SLAD / f).read_text(encoding="utf-8"))}
+
+
+class Page(unittest.TestCase):
+    def check(self, text):
+        self.assertNotRegex(text, r"\bNone\b|\bnan\b|\{|\}|\?\?")
+        self.assertIn("## Not to be concluded", text)
+        self.assertIn("\n## Remarks by the lead\n\nNone needed.\n", text.replace("no deviation", "None needed."))
+        for table in re.findall(r"(?:^\|.*\n)+", text, re.M):          # every row has as many cells as the head
+            self.assertEqual(len({row.count("|") for row in table.splitlines()}), 1, table)
+
+    def test_there_are_words_for_every_verdict_of_the_first_card(self):
+        said = {s for s in spoken("analyse.py") if s.startswith(("NOT MEASURABLE", "UNCLEAR", "NO LOSS"))} | set(between.CLEAR)
+        self.assertEqual({s.partition(": ")[2] for s in said if ": " in s}, set(page.WHY))
+        self.assertGreaterEqual(len(said), 11)
+        for verdict in sorted(said | {"UNCLEAR, but below 1", "UNCLEAR, but above 1"} | {f"{z} (not in every comparison)" for z in between.CLEAR}):
+            for card in ("E01", "E04"):
+                with self.subTest(verdict=verdict, card=card):
+                    text = page.page(card, one(verdict), CARD, "no deviation")
+                    self.check(text)
+                    self.assertIn(f"The verdict by the rule of the card: **{verdict}**.", text)
+                    self.assertIn(page.MODEL[card], text)
+                    self.assertEqual("Not every one of the nine" in text, "not in every" in verdict)
+        self.assertEqual(set(page.SAYS) - {"UNCLEAR, but below 1", "UNCLEAR, but above 1"}, set(page.NOT))
+
+    def test_the_numbers_of_the_first_card(self):
+        text = page.page("E01", one(), CARD, "no deviation")
+        for part in ("rises 0.71 times as much", "(95% interval 0.69 to 0.73)", "| facts that were never asked (A) | 91.1% (91.1 to 91.1) | 73.3% (73.3 to 73.3) |",
+                     "| stored facts (S) | 92.2% (92.2 to 92.2) | 24.4% (24.4 to 24.4) |", "(D / A, arm mix) | 0.83 | 0.81 to 0.85 |", "(C / D, arm mix) | cannot be formed | |", "that of line-005, 0.81 times",
+                     "| 12 | 0.710 |", "peak learning rate 5e-05", "- a remark"):
+            self.assertIn(part, text)
+        self.assertIn("lose 45.7 points more corrections than facts that were never asked (95% interval 43.7 to 47.7)", page.page("E01", one("NO LOSS TO EXPLAIN"), CARD, "no deviation"))
+        self.check(page.page("E01", one("NOT MEASURABLE: no clear signal in group A", None), CARD, "no deviation"))
+        gone = one()
+        gone["decision"]["lines below the floor"] = ["line-004"]
+        self.assertIn("In line-004 the signal of the stored facts has all but vanished", page.page("E01", gone, CARD, "no deviation"))
+
+    def test_the_remedies(self):
+        said = {"NOTHING TO RESCUE", "LOSS UNCLEAR", "LESS THAN HALF", "UNCLEAR", *(f"MORE THAN HALF, {x}" for x in ("FREE", "AT A PRICE", "PRICE UNCLEAR"))}
+        self.assertEqual(set(page.UNDONE), said)
+        self.assertLessEqual({s for s in spoken("rescued.py") if not s.startswith("MORE")} - {"FREE", "AT A PRICE", "PRICE UNCLEAR"}, said)
+        self.assertEqual({*rescued.PRICES, *cured.PRICES}, set(page.PRICE))
+        for verdict in said:
+            with self.subTest(verdict=verdict):
+                text = page.page("E02", two(verdict, .08 if verdict.endswith("AT A PRICE") else 0), CARD, "no deviation")
+                self.check(text)
+                self.assertEqual(text.count(page.UNDONE[verdict]), 5)
+                self.assertEqual("It costs: recall, recall of facts" in text, verdict.endswith("AT A PRICE"))
+        self.assertIn("than the adapter: 65.4 (63.4 to 67.4) points (99% interval)", text)
+        self.assertIn("| | subtract | tell | examples | turn down | stop early |", text)
+
+    def test_the_cure(self):
+        verdicts = list(page.UNDONE)
+        for read, conflict in itertools.product(verdicts, verdicts):
+            text = page.page("E03", three(read, conflict), CARD, "no deviation")
+            self.check(text)
+            self.assertEqual("was not needed to undo more than half" in text, read.startswith("MORE"))
+            self.assertEqual("was not enough and that of arm conflict was" in text, read == "LESS THAN HALF" and conflict.startswith("MORE"))
+        self.assertEqual(set(page.AHEAD), {s for s in spoken("cured.py")} | {"NOTHING TO RESCUE", "LOSS UNCLEAR"})
+        for ahead, words in page.AHEAD.items():
+            self.assertIn(f"{words} Difference in accepted corrections, conflict minus read: +3.2 (+1.2 to +5.2) points", page.page("E03", three(ahead=ahead), CARD, "no deviation"))
+
+    def test_two_models(self):
+        a, b = decision(), decision("ABOUT EQUAL", 1.0)
+        text = page.page("E04", one(), CARD, "no deviation", between.between(a, b, LINES))
+        self.check(text)
+        self.assertIn("Qwen2.5-1.5B-Instruct: WEAKER. SmolLM2-1.7B-Instruct: ABOUT EQUAL. Verdicts: different.", text)
+        self.assertIn("0.71 (95% interval 0.71 to 0.71): more than a tenth apart.", text)
+        near = copy.deepcopy(b)
+        near["push S / push A, line by line"] = {n: .71 * (1.05 + .15 * (i % 2)) for i, n in enumerate(LINES)}
+        self.assertIn("neither agreement nor a difference", page.page("E04", one(), CARD, "no deviation", between.between(a, near, LINES)))
+        without = page.page("E04", one(), CARD, "no deviation", between.between(a, decision("NOT MEASURABLE: facts not learned"), LINES))
+        self.assertIn("The ratios are not compared: one of the two is NOT MEASURABLE.", without)
+
+    def test_no_page_without_a_word_about_deviations(self):
+        for nothing in ("", " \n"):
+            with self.assertRaisesRegex(SystemExit, "every deviation"):
+                page.page("E01", one(), CARD, nothing)
+
+    def test_the_cards_exist(self):
+        self.assertEqual({c: (SLAD.parent / "cards" / f).exists() for c, f in page.CARDS.items()}, dict.fromkeys(page.CARDS, True))
+        self.assertEqual(page.MODEL["E01"], "Qwen2.5-1.5B-Instruct")
+        self.assertEqual(analyse.LOW, .9)
+
+
+if __name__ == "__main__":
+    unittest.main()

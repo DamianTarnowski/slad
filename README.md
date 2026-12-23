@@ -44,6 +44,7 @@ can shape it.
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
+  The sentence for every possible verdict stands in `slad/page.py`, also since before the first training.
 - [LITERATURE.md](LITERATURE.md): what was known before, from opened sources only.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.

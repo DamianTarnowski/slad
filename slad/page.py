@@ -1,0 +1,188 @@
+"""The page with the results of a card. The sentence for every possible verdict stands here since before the first training, so that no words can follow the numbers.
+
+    python -m slad.page E01 results/E01/summary.json cards/E01.json > results/E01/README.md          (E02, E03 likewise, E04 with results/E04/between.json at the end)
+
+All numbers come from the summary. What the lead has to say besides stands in remarks.md beside the summary and is put at the end: above all every deviation from the card, or that
+there was none. Without it there is no page.
+"""
+import json
+import pathlib
+import sys
+
+from .analyse import interval
+
+MODEL = {"E01": "Qwen2.5-1.5B-Instruct", "E02": "Qwen2.5-1.5B-Instruct", "E03": "Qwen2.5-1.5B-Instruct", "E04": "SmolLM2-1.7B-Instruct"}
+CARDS = {"E01": "E01-weaker-or-outvoted.md", "E02": "E02-rescue-without-training.md", "E03": "E03-cure-in-training.md", "E04": "E04-another-model.md"}
+
+# ---------------------------------------------------------------------------------------------------------------- E01 (and E04, which repeats it)
+SIGNAL = "When a name is the correction, its score at the answer rises {r} times as much in stored facts as in facts that were never asked in training (95% interval {low} to {high})."
+SAYS = {
+    "WEAKER": "**Corrections of stored facts arrive weaker at the answer.** " + SIGNAL,
+    "ABOUT EQUAL": "**Corrections of stored facts arrive about as strongly as others.** " + SIGNAL + " Stored facts lose more corrections all the same. A weaker signal does not explain that.",
+    "STRONGER": "**Corrections of stored facts arrive more strongly than others.** " + SIGNAL + " Stored facts lose more corrections all the same. A weaker signal is not the reason.",
+    "UNCLEAR": "**Twelve trainings do not decide it.** " + SIGNAL + " The interval fits into none of the three zones: below 0.90, 0.90 to 1.10, above 1.10.",
+    "UNCLEAR, but below 1": "**Twelve trainings do not decide it.** " + SIGNAL + " The interval lies below 1, but whether the signal is weaker by a tenth or more stays open.",
+    "UNCLEAR, but above 1": "**Twelve trainings do not decide it.** " + SIGNAL + " The interval lies above 1, but whether the signal is stronger by a tenth or more stays open.",
+    "NO LOSS TO EXPLAIN": "**There is no loss to explain.** After this training stored facts lose {lost} points more corrections than facts that were never asked (95% interval {lost_low} to "
+                          "{lost_high}), and this interval does not lie above 0.",
+    "NOT MEASURABLE": "**The question could not be answered with this setting:** {why}. That is a result about the setting, not about corrections."}
+WHY = {"facts not learned": "after the training the model does not name the stored value often enough when it is asked without any conversation",
+       "too few pairs of names": "too few corrections have two names whose scores can be compared",
+       "the answers do not begin with a name": "too many answers do not begin with a name, and the signal is measured where the name begins",
+       "the scores do not describe the answers": "the scores where the name begins and the answers that are given agree too seldom",
+       "no clear signal in group A": "in at least one training the signal of facts that were never asked is too small to compare anything with",
+       "group A accepts too few corrections": "after the training the model follows fewer than half of the corrections even of facts that were never asked"}
+NOT = {     # from the table "What each verdict does not say" of the card
+    "WEAKER": ["that the model stopped reading the conversation", "that some percentage of the loss is \"not reading\"", "that nothing can be done while answering (see E02)",
+               "that the stored value causes it and not the drill; only arm mix can tell the two apart"],
+    "ABOUT EQUAL": ["that the failed corrections were read as well as the accepted ones", "that training did not harm reading: damage that stored and other facts share cancels in the ratio",
+                    "that a remedy will work"],
+    "STRONGER": ["that storing facts improves understanding"],
+    "UNCLEAR": ["that there is no difference", "that there is a trend"],
+    "NO LOSS TO EXPLAIN": ["that training costs nothing; the interval is given"],
+    "NOT MEASURABLE": ["that corrections were read or were not read", "what the ratio \"suggests\""]}
+CHECKS = {"turn": "correction in an earlier turn", "note": "correction in a saved note", "w1": "first update sentence", "w2": "second update sentence", "q1": "first question", "q2": "second question",
+          "after the stem": "scores after the words \"The name is\"", "in logits": "ordinary logits", "clean pairs": "only names that do not begin like a trained answer"}
+
+# ---------------------------------------------------------------------------------------------------------------- E02 and E03
+REMEDY = {"minus": "subtract the answer to the bare question", "tell": "tell the model to prefer news from the conversation", "examples": "two finished exchanges as examples",
+          "scale-2": "adapter at half strength", "step-162": "adapter from a quarter of the training", "untrained-first": "ask the untrained model first", "text": "no adapter, all facts as text"}
+SHORT = {"minus": "subtract", "scale-2": "turn down", "step-162": "stop early"}      # as in the card; the others are called there as here
+ARM = {"read": "practice in reading news about facts that nobody stored (arm read)", "conflict": "practice in giving a new name in place of a stored one (arm conflict)"}
+PRICE = {"recall_S": "recall", "recall_C": "recall", "recall_B": "recall of facts stored by 24 repetitions", "after_another_fact": "recall after news about another fact",
+         "after_a_helper": "recall after news about a helper", "after_a_friend": "recall after news about a friend's", "corrections_A": "corrections of facts that were never asked",
+         "far": "corrections of colours and numbers", "reading": "reading a passage"}
+UNDONE = {"NOTHING TO RESCUE": "there is nothing to rescue: the training costs at most 10 points of corrections", "LOSS UNCLEAR": "it is unclear whether there is a loss of more than 10 points to rescue",
+          "LESS THAN HALF": "less than half of the loss is undone", "UNCLEAR": "whether half of the loss is undone stays open",
+          "MORE THAN HALF, FREE": "more than half of the loss is undone, and each of the eight prices lies below 5 points",
+          "MORE THAN HALF, AT A PRICE": "more than half of the loss is undone, at a price", "MORE THAN HALF, PRICE UNCLEAR": "more than half of the loss is undone; what it costs stays open"}
+AHEAD = {"CONFLICT ACCEPTS MORE": "Practice against stored names gets more corrections through than practice in reading alone.", "READ ACCEPTS MORE":
+         "Practice in reading alone gets more corrections through than practice against stored names.", "NO DIFFERENCE SHOWN": "No difference between the two kinds of practice is shown.",
+         "NOTHING TO RESCUE": "With nothing to rescue the two kinds of practice are not compared.", "LOSS UNCLEAR": "As long as the loss is unclear, the two kinds of practice are not compared."}
+
+
+def percent(x):
+    return f"{100 * x['mean']:.1f}% ({100 * x['low']:.1f} to {100 * x['high']:.1f})"
+
+
+def points(x, sign="+"):
+    return " ".join(f"{word}{100 * x[k]:{sign}.1f}" for word, k in (("", "mean"), ("(", "low"), ("to ", "high"))) + ")"
+
+
+def times(x):
+    return "| cannot be formed | |" if x is None else f"| {x['mean']:.2f} | {x['low']:.2f} to {x['high']:.2f} |"
+
+
+def over(table, way, key):
+    return interval(line[way][key] for line in table.values())
+
+
+def signal(card, d, registered):
+    """E01 and E04."""
+    x, kind = d["decision"], d["decision"]["verdict"].removesuffix(" (not in every comparison)")
+    kind, _, why = kind.partition(": ")
+    r, lost, at = x["push S / push A"], x["lost corrections, A-S"], d["per_line"]["fixed"]
+    yield SAYS[kind].format(**{k: f"{r[k]:.2f}" if r else "?" for k in ("low", "high")}, r=f"{r['mean']:.2f}" if r else "?", why=WHY.get(why, why), lost=f"{100 * lost['mean']:.1f}",
+                            lost_low=f"{100 * lost['low']:.1f}", lost_high=f"{100 * lost['high']:.1f}")
+    if x["verdict"].endswith(")"):
+        yield "Not every one of the nine further comparisons agrees with the verdict; they stand below."
+    if x["lines below the floor"]:
+        yield f"In {', '.join(x['lines below the floor'])} the signal of the stored facts has all but vanished, so a mean says little here. The twelve ratios stand below."
+    yield f"The verdict by the rule of the card: **{x['verdict']}**."
+    yield ("| Corrections accepted (95% intervals) | untrained model | after the training |\n|---|---|---|\n" + "\n".join(
+        f"| {name} | " + " | ".join(percent(interval(n[s][f'accept_{g}'] for n in at.values())) for s in ("0", "648")) + " |"
+        for g, name in (("A", "facts that were never asked (A)"), ("S", "stored facts (S)"))))
+    yield ("| Signal of the correction, one group divided by the other | mean | 95% interval |\n|---|---|---|\n"
+           f"| **stored / never asked; the verdict rests on this** (S / A, arm fixed) {times(r)}\n"
+           f"| drilled without a stable answer / never asked (D / A, arm mix) {times(x['ratio mix: push of scrambled (D) / A'])}\n"
+           f"| stored / drilled without a stable answer (C / D, arm mix) {times(x['ratio mix: push of stored (C) / scrambled (D)'])}")
+    if far := x["most distant line"]:
+        yield f"The ratio farthest from the others is that of {far['line']}, {far['times the others']:.2f} times their mean."
+    yield "![The signal of a correction in every line and group](signal.svg)\n\n![Where in the network the signal grows](depth.svg)"
+    yield f"## Not to be concluded\n\n" + "\n".join(f"- {s}" for s in [*NOT[kind.split(",")[0]], "anything about other models, ranks, learning rates or multipliers"])
+    yield ("## Other ways to measure the same\n\nEach is the ratio stored / never asked, as a mean over the lines.\n\n| Comparison | ratio |\n|---|---|\n"
+           + "\n".join(f"| {CHECKS[k]} | {'cannot be formed' if v is None else f'{v:.2f}'} |" for k, v in x["checks"].items()))
+    yield "## Line by line\n\n| Line | stored / never asked |\n|---|---|\n" + "\n".join(f"| {n[5:].lstrip('0')} | {v:.3f} |" for n, v in x["push S / push A, line by line"].items())
+    if d["notes"]:
+        yield "## Remarks by the program\n\n" + "\n".join(f"- {n}" for n in d["notes"])
+
+
+def remedies(verdicts, names, table, key, level, extra=()):
+    """The table that E02 and E03 share, and what each price is."""
+    plain = "plain" if "plain" in next(iter(table.values())) else "fixed"
+    rows = [f"| {name} | {percent(over(table, way, key[0]))} | {percent(over(table, way, key[1]))} | {verdict} |" for way, name, verdict in
+            (("untrained", "untrained model", ""), (plain, "adapter as trained", ""), *((w, n, verdicts[w]["verdict"]) for w, n in names.items()), *((w, REMEDY[w], "no verdict") for w in extra))]
+    yield "| 95% intervals | corrections accepted | recall after news about another fact | verdict |\n|---|---|---|---|\n" + "\n".join(rows)
+    yield (f"## Prices\n\nPoints lost against the adapter as trained, with {level} intervals. Entirely below 5 points in all eight: free.\n\n| | " + " | ".join(SHORT.get(w, w) for w in names) + " |\n|---|" + "---|" * len(names) + "\n"
+           + "\n".join(f"| {PRICE[k]} | " + " | ".join(points(verdicts[w]["price"][k]) for w in names) + " |" for k in next(iter(verdicts.values()))["price"]))
+
+
+def rescue(card, d, registered):
+    v, names = d["verdicts"], {w: REMEDY[w] for w in d["verdicts"]}
+    lost = next(iter(v.values()))["lost"]
+    yield (f"The untrained model accepts more corrections of the stored facts than the adapter: {points(lost, '')} points (99% interval). What does it help to change **only the way of answering**, without any "
+           "new training?")
+    yield "\n".join(f"- **{names[w]}:** {UNDONE[x['verdict']]}." + priced(x) for w, x in v.items())
+    yield from remedies(v, names, d["per_line"], ("corrections", "after_another_fact"), "99%", ("untrained-first", "text"))
+    yield "![Corrections accepted against facts remembered, for every way of answering](tradeoff.svg)"
+    yield ("## Not to be concluded\n\n- that nothing can be lost with a remedy called FREE: its eight intervals passed their limits, no more\n- that a remedy would do the same with other facts, longer conversations or "
+           "other models\n- why the adapter loses the corrections; that is the question of [E01](../E01)")
+
+
+def priced(x):
+    costs = [PRICE[k] for k, p in x["price"].items() if p["low"] > .05] if x["verdict"].endswith("AT A PRICE") else []
+    return f" It costs: {', '.join(costs)}." if costs else ""
+
+
+def cure(card, d, registered):
+    v, table = d["verdicts"], {n: {w: {**x, "after": (x["recall_beside_update_B"] + x["recall_beside_update_C"]) / 2} for w, x in t.items()} for n, t in d["per_line"].items()}
+    arms = {w: v[w] for w in ARM}
+    yield "**A ninth of the training is practice with news.** The verdicts are about facts that are stored as before and never appeared next to news (C):"
+    yield "\n".join(f"- **{ARM[w]}:** {UNDONE[x['verdict']]}." + priced(x) for w, x in arms.items())
+    more = v["conflict - read"]
+    yield f"{AHEAD[more['verdict']]} Difference in accepted corrections, conflict minus read: {points(more['corrections'])} points (98.3% interval)."
+    if v["read"]["verdict"].startswith("MORE THAN HALF"):
+        yield "So practice in replacing stored names was not needed to undo more than half of the loss in this setup."
+    elif v["conflict"]["verdict"].startswith("MORE THAN HALF") and v["read"]["verdict"] == "LESS THAN HALF":
+        yield ("At this dose the practice of arm read was not enough and that of arm conflict was. This does not say that practice on facts that nobody stored fails as such: in arm read it comes together with "
+               "288 examples that ignore news when a stored fact is asked for.")
+    yield from remedies(arms, ARM, table, ("accept_C", "after"), "98.3%")
+    yield "![Corrections accepted and facts remembered in the three trainings](cure.svg)"
+    yield ("## Not to be concluded\n\n- what exactly was learnt: \"give the name that was said together with the words of the question\" solves every practice example, too\n- that the practice helps in longer "
+           "conversations or with another share of practice\n- anything about writing the new value into the adapter later\n- why the adapter without practice loses the corrections")
+
+
+def two_models(b):
+    """E04 only: what the card allows to be said about the two models."""
+    yield f"## The two models\n\n{MODEL['E01']}: {b['verdicts'][0]}. {MODEL['E04']}: {b['verdicts'][1]}. Verdicts: {b['the verdicts are']}."
+    yield (f"The ratio of {MODEL['E01']} divided by that of {MODEL['E04']}, line by line: {b['q']['mean']:.2f} (95% interval {b['q']['low']:.2f} to {b['q']['high']:.2f}): {b['the ratios are']}."
+           if b["q"] else f"The ratios are {b['the ratios are']}.")
+    if b["the ratios are"] == "undecided":
+        yield "That is neither agreement nor a difference. With twelve lines it is to be expected even if the two models agree; the card says how often."
+    yield "A difference could also come from the wordings, the learning rate or the neutral names, which are not the same in both."
+
+
+MAKERS = {"E01": signal, "E04": signal, "E02": rescue, "E03": cure}
+
+
+def page(card, summary, registered, remarks, between=None):
+    if not remarks.strip():
+        raise SystemExit("remarks.md is missing: every deviation from the card, or that there was none")
+    s = registered["settings"]
+    head = [f"# {card}: what came out", f"*{MODEL[card]}, LoRA rank {s['rank']}, multiplier {s['scale']:g}, peak learning rate {s['lr']:g}, {len(registered['lines'])} independent trainings per arm.* "
+            f"The question and the rule: [card](../../cards/{CARDS[card]})."]
+    tail = [*(two_models(between) if between else ()), f"## Remarks by the lead\n\n{remarks.strip()}",
+            "## Files\n\n`raw.tar.xz`: every answer and score. `summary.json`: all numbers of this page and many more. `second.json`: the same, computed by a program that another model wrote from the card alone; "
+            "`compare.txt`: every difference between the two. `report.txt`: all tables. `log.txt`: the log of the machine. [How to check our numbers](../../docs/check.md)"]
+    return "\n\n".join([*head, *MAKERS[card](card, summary, registered), *tail]) + "\n"
+
+
+def main():
+    card, where, registration = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
+    read, remarks = (lambda p: json.loads(p.read_text(encoding="utf-8"))), where.with_name("remarks.md")
+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
+    sys.stdout.write(page(card, read(where), read(registration), remarks.read_text(encoding="utf-8") if remarks.exists() else "", *(read(pathlib.Path(p)) for p in sys.argv[4:5])))
+
+
+if __name__ == "__main__":
+    main()
