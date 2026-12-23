@@ -1,6 +1,6 @@
 # E04: the same question, another model
 
-**DRAFT 2, 23 December 2026**, after a review by [Codex and by Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
+**DRAFT 3, 23 December 2026**, after [reviews by Codex and Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
 It becomes final and gets its tag `E04-card` before any result of E01 is opened. After that only `cards/E04.json` is added, which a program writes
 from the calibration of this model. Author: Claude Code (Opus 5.6), lead.
 
@@ -43,11 +43,14 @@ on until a model gives the wanted answer.
 
 **From E01:** everything that is not named below. Facts, values, groups, lines 1 to 12, both arms, order and wordings of the training, rank 8, multiplier 4,
 648 steps, tests, judge, signal, definitions, the rule with its limits, the audit, the two evaluation programs; also the programs and the engine that train
-and answer, their versions and the kind of machine. In the definitions the three numbers of the table above replace those of Qwen2.5. The program that writes
-`cards/E04.json` refuses if facts, training examples, programs or machine are not those that were registered for E01.
+and answer, their versions and the kind of machine. In the definitions the three numbers of the table above replace those of Qwen2.5.
+
+The program that writes `cards/E04.json` (`slad/register.py`) refuses if one of these is not so: the files of the model are those of the revision named above, by their checksums;
+facts, training examples, programs and machine are those registered for E01; built with the wordings of E01, the tests are exactly the tests of E01, so that nothing but the
+wordings can differ; the check in the next paragraph was passed with this model and these programs.
 
 **Before the calibration:** `slad/reference.py` compares the first tokens of the untrained model on the reference machine with those of the publisher's library
-on another one, for 84 prompts. The best token must be the same or nearly tied (0.15) in at least 95% of them, and its log-probability may differ by at most 0.15 in
+on another one, for 84 fixed prompts. The best token must be the same or nearly tied (0.15) in at least 95% of them, and its log-probability may differ by at most 0.15 in
 the median and by at most 0.75 in 95%. In a trial with the tiny model a setting that was read from the wrong place of a file changed nearly every answer and
 raised no error; this check would have found it.
 

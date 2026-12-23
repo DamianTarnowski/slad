@@ -20,6 +20,7 @@ from fractions import Fraction
 from unittest import mock
 
 from slad import analyse, build, build_cure, calibration, e00b, figures, register, run_lines, shared, wording, world
+from tests import test_reference
 from tests.test_analyse import SETTINGS, Toy, stat
 from tests.test_cure import MEANT, simulate
 
@@ -63,7 +64,7 @@ class Registration(unittest.TestCase):
                     register.register(card, root / "again", used, first=first, tok=toy if card == "E03" else None)
             self.assertEqual((one["wordings"]["q1"], one["wordings"]["say"], "calibration" in one), (world.TEST_QUESTIONS["q1"], world.SAYBACK, False))
             evidence = {"line-101": {"agreement_A": .97}}
-            self.assertEqual(register.register("E01", root / "work", used, 1.5, calibration=evidence, tok=toy), {**one, "calibration": evidence})
+            self.assertEqual(register.register("E01", root / "work", used, 1.5, evidence=evidence, tok=toy), {**one, "calibration": evidence})
             for card, first, tok in (("E01", None, None), ("E02", one, toy), ("E03", one, None)):
                 with self.subTest(tokenizer=card), self.assertRaisesRegex(SystemExit, "tokenizer"):
                     register.register(card, root / "again", used, 1.5 if card == "E01" else None, first, tok=tok)
@@ -84,19 +85,30 @@ class Registration(unittest.TestCase):
             build.build(1, root / "any")
             used = {**analyse.settings_of(json.loads(stat("mix", root / "any" / "line-001", tests=shared.TESTS))), "loras": 196}
             one = register.register("E01", root / "work", used, 1.5, tok=toy)
-            other = {**used, "loras": 168, "lr": 2e-4, "model": {"config.json": "another"}, "stop_tokens": [2], "system": wording.SYSTEMS["s1"]}
+            other = {**used, "engine": "mlx", "loras": 168, "lr": 2e-4, "model": {"folder": "any", **register.SMOLLM2}, "stop_tokens": [2], "system": wording.SYSTEMS["s1"]}
+            other["code"] = shared.code_id("mlx")
+            one["settings"].update(engine="mlx", code=other["code"])
+            same = {k: other[k] for k in ("model", "engine", "code", "versions", "machine")}
+            library = [test_reference.file(**same), test_reference.file("torch", model=other["model"])]
             with mock.patch.multiple(world, SYSTEM=wording.SYSTEMS["s1"], SAYBACK=wording.SAYBACK["u"]), \
                     mock.patch.dict(world.TEST_QUESTIONS, q1=wording.QUESTIONS["a"], q2=wording.QUESTIONS["b"]):
-                four = register.register("E04", root / "other", other, 0.7, one, tok=toy)
+                four = register.register("E04", root / "other", other, 0.7, one, tok=toy, reference=library)
                 self.assertNotEqual(four["data"]["line-001"]["tests.jsonl"], one["data"]["line-001"]["tests.jsonl"], "the wordings of this test must differ from those of E01")
                 self.assertEqual((four["card"], four["least_push"], four["settings"], four["wordings"]["q1"]), ("E04", 0.7, other, wording.QUESTIONS["a"]))
                 self.assertEqual({k: four[k] for k in ("lines", "arms", "checkpoints", "keep")}, {k: one[k] for k in ("lines", "arms", "checkpoints", "keep")})
                 self.assertEqual({arm: list(x) for arm, x in four["plan"].items()}, {"fixed": LINES, "mix": LINES})
-                moved = {**one, "data": {**one["data"], LINES[4]: {**one["data"][LINES[4]], "train.jsonl": "0"}}}
-                for first, settings, least, said in ((one, {**other, "loras": 196}, .7, "projections"), (one, other, None, "least signal"), (None, other, .7, "registration of E01"),
-                                                     (moved, {**other, "machine": "another"}, .7, "facts, names or training, machine")):       # the complete list: test_between.py
+                self.assertEqual(list(four["reference"]), ["the same best first token", "its log-probability"])
+                self.assertEqual(world.TEST_QUESTIONS["q1"], wording.QUESTIONS["a"], "building the tests of E01 again must not leave its wordings behind")
+                moved = {**one, "data": {**one["data"], LINES[4]: {**one["data"][LINES[4]], "tests.jsonl": "0"}}}      # a test that was changed after E01
+                far = test_reference.file("torch", 1.0, model=other["model"])
+                for first, settings, least, files, said in (
+                        (one, {**other, "loras": 196}, .7, library, "projections"), (one, other, None, library, "least signal"), (None, other, .7, library, "registration of E01"),
+                        (one, {**other, "model": {**other["model"], "model.safetensors": "0"}}, .7, library, "not the model that the card of E04 names"),
+                        (one, other, .7, None, "publisher's library"), (one, other, .7, [library[0], far], "publisher's library failed"), (one, other, .7, library[:1] * 2, "engine of the study"),
+                        (one, {**other, "machine": "another"}, .7, library, "another machine"), (moved, other, .7, library, "not the lines and tests of E01"),
+                        ({**one, "settings": {**one["settings"], "batch": 1}}, other, .7, library, "differ in batch")):       # the complete list: test_between.py
                     with self.subTest(said=said), self.assertRaisesRegex(SystemExit, said):
-                        register.register("E04", root / "again", settings, least, first, tok=toy)
+                        register.register("E04", root / "again", settings, least, first, tok=toy, reference=files)
             for card in ("E01", "E02", "E03"):
                 with self.subTest(card=card), self.assertRaisesRegex(SystemExit, "projections"):
                     register.register(card, root / "again", {**used, "loras": 168}, 1.5 if card == "E01" else None, None if card == "E01" else one, tok=None if card == "E02" else toy)

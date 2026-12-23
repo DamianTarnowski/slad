@@ -54,6 +54,9 @@ def main():
     one, card_one, two, card_two = (json.loads(p.read_text(encoding="utf-8")) for p in (a.first, a.first_card, a.second, a.second_card))
     if (card_one["card"], card_two["card"]) != ("E01", "E04"):
         raise SystemExit("E01 comes first, then E04: q is the ratio of the first divided by that of the second")
+    for result, card in ((one, card_one), (two, card_two)):       # a network of n blocks has 7 n projections and 2 n + 1 points on its curves
+        if {len(x) for x in result["through_the_network"]["fixed"].values()} != {2 * card["settings"]["loras"] // 7 + 1}:
+            raise SystemExit(f"this is not an evaluation of {card['card']}: its network has another number of blocks")
     if wrong := same_study(card_one, card_two):
         raise SystemExit(f"the two studies differ in {', '.join(wrong)}")
     text = json.dumps(between(one["decision"], two["decision"], [f"line-{n:03d}" for n in card_one["lines"]]), indent=1, allow_nan=False)

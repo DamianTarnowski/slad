@@ -27,3 +27,16 @@ studies, many of them on a limit, both programs give the same answers. What came
 - *Nobody notices if the two files are swapped; q would be turned upside down.* `slad/between.py` now asks for the registration files and refuses the wrong order.
 - *A line without a ratio already makes a study NOT MEASURABLE, so this condition is not needed.* True; it stays as a safeguard.
 - *After a failed calibration there is no second file.* Then there is nothing to compare, and "could not be tried in this model" is written by hand.
+
+## Codex' last look at draft 2 and its programs
+
+Six remarks, all about errors that would pass in silence. All accepted.
+
+| | Remark | Repair |
+|---|---|---|
+| 1 | The two evaluations can still be swapped while the registration files are in order | `between.py` compares the number of blocks: 57 points on the curves of E01, 49 on those of E04 |
+| 2 | Another revision of SmolLM2 would be registered without a word | The checksums of all eight files stand in `register.py`; the card names the revision |
+| 3 | The check against the publisher's library passes if the same file is given twice, and nothing asks whether it was made | The two files must come from the two engines, and E04 cannot be registered without a passed check of this model with these programs on this machine |
+| 4 | The 84 prompts hang on the wordings that are chosen at the time, and a part of them would pass, too | Wordings of their own, exactly 84 prompts, a checksum of what the model reads |
+| 5 | A test could be changed after E01, for example a text for reading; only the file with the wordings changes, and that one is not compared | The tests are built once more with the wordings of E01 and must be those of E01 |
+| 6 | Rounded numbers could turn a failed check into a passed one | Not rounded any more |

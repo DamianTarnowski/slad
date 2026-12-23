@@ -100,14 +100,17 @@ class Between(unittest.TestCase):
             self.assertEqual(same_study(card, wrong), ["facts, names or training"])
         with tempfile.TemporaryDirectory(prefix="slad-test_") as d:
             d = pathlib.Path(d)
-            for name, x in (("card", card), ("other", other), ("wrong", wrong), ("result", {"decision": study("WEAKER", [.7] * 12)})):
+            result = lambda points: {"decision": study("WEAKER", [.7] * 12), "through_the_network": {"fixed": {"closed/start/A/old": [0] * points, "corr/start/A/push": [0] * points}}}
+            for name, x in (("card", card), ("other", other), ("wrong", {**wrong, "card": "E04"}), ("one", result(57)), ("four", result(49))):
                 (d / name).write_text(json.dumps(x), encoding="utf-8")
             run = lambda *names: subprocess.run([sys.executable, "-X", "utf8", "-m", "slad.between", *(str(d / n) for n in names), "--out", str(d / "out")], cwd=ROOT,
                                                 capture_output=True, text=True, encoding="utf-8")
-            self.assertIn("differ in facts, names or training", run("result", "card", "result", "wrong").stderr)
-            self.assertIn("E01 comes first", run("result", "other", "result", "card").stderr)
+            self.assertIn("differ in facts, names or training", run("one", "card", "four", "wrong").stderr)
+            self.assertIn("E01 comes first", run("four", "other", "one", "card").stderr)
+            self.assertIn("not an evaluation of E01", run("four", "card", "one", "other").stderr)
+            self.assertIn("not an evaluation of E04", run("one", "card", "one", "other").stderr)
             self.assertFalse((d / "out").exists())
-            done = run("result", "card", "result", "other")
+            done = run("one", "card", "four", "other")
             self.assertEqual((done.returncode, json.loads((d / "out").read_text(encoding="utf-8"))["the verdicts are"]), (0, "the same"), done.stderr)
 
 
