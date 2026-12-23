@@ -26,7 +26,8 @@ wording become practice, one of each half. Every practice example has one piece 
 
 - **B and C are trained exactly as in E01,** the same examples at the same steps, and never appear next to news. The verdict is about C, so it is about
   transfer, not about practised facts.
-- The two arms share names, sentences, places in the conversation, order, initial weights and all answers, so the same tokens are learnt at the same steps.
+- The two arms share names, sentences, places in the conversation, order, initial weights and all answers, so the same tokens are learnt at the same steps
+  (line 1: 19,902 tokens in both arms, 19,872 in the control).
 - Every name in the news is used once and never in the tests. The sentences of the news, the confirmations and the headings of the notes differ from
   those in the tests.
 - D gets fewer rehearsals than in the control: 72 plain ones and 12 with irrelevant news, instead of 96. So a gain of C belongs to the whole
