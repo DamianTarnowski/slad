@@ -39,8 +39,8 @@ def mean(xs):
 
 
 @functools.lru_cache(None)
-def t95(df):
-    """The number t with P(-t < T < t) = 0.95 for Student's T, by integrating the density."""
+def t95(df, level=0.95):
+    """The number t with P(-t < T < t) = level for Student's T, by integrating the density."""
     c = math.exp(math.lgamma((df + 1) / 2) - math.lgamma(df / 2)) / math.sqrt(df * math.pi)
     density = lambda x: c * (1 + x * x / df) ** (-(df + 1) / 2)
 
@@ -49,20 +49,20 @@ def t95(df):
         f = lambda u: density(t * math.sinh(3 * u) / math.sinh(3)) * 3 * t * math.cosh(3 * u) / math.sinh(3)
         return 2 / (3 * n) * (f(0) + f(1) + 4 * sum(f((2 * k + 1) / n) for k in range(n // 2)) + 2 * sum(f(2 * k / n) for k in range(1, n // 2)))
 
-    low, high = 1.9, 13.0
-    for _ in range(40):
+    low, high = 0.0, 100.0
+    for _ in range(50):
         middle = (low + high) / 2
-        low, high = (middle, high) if inside(middle) < 0.95 else (low, middle)
+        low, high = (middle, high) if inside(middle) < level else (low, middle)
     return (low + high) / 2
 
 
-def interval(xs):
+def interval(xs, level=0.95):
     xs = [float(x) for x in xs]
     m = statistics.mean(xs)
     if len(xs) < 2:
         return {"mean": m, "low": None, "high": None, "sd": None, "n": len(xs)}
     sd = statistics.stdev(xs)
-    h = t95(len(xs) - 1) * sd / math.sqrt(len(xs))
+    h = t95(len(xs) - 1, level) * sd / math.sqrt(len(xs))
     return {"mean": m, "low": m - h, "high": m + h, "sd": sd, "n": len(xs)}
 
 
@@ -262,6 +262,12 @@ def verdict(lines, least_push=0.0):
     return {"verdict": name, **out}
 
 
+def whole_rotations(lines):
+    """Blocks of four lines (1-4, 5-8, ...) carry every fact through every group once. True if these are such blocks, each named once."""
+    n = sorted(int(x.split("-")[-1]) for x in lines)
+    return n == [first + k for first in n[::ROTATION] if first % ROTATION == 1 for k in range(ROTATION)]
+
+
 def steps_of(arm, steps, arms):
     """The untrained model is the same for all arms, so it is asked only in the first one."""
     return steps if arm == arms[0] or len(steps) == 1 else [s for s in steps if s]
@@ -307,6 +313,8 @@ def problems(data, runs, lines, steps, arms, settings=None, hashes=None):
                     out.append(f"{arm}/{name}: {k} is {used.get(k)!r}, registered {v!r}")
             tests = [t for t in read(folder / "tests.jsonl") if t["test"] in stat["args"]["tests"].split(",")]
             for s in steps_of(arm, steps, arms):
+                if not (run / f"depth-{s}.json").exists():
+                    out.append(f"{arm}/{name}: depth at step {s} missing")
                 should = [t for t in tests if allowed(t, s, name)]
                 for kind, ids in (("answers", [(t["id"], "") for t in should]), ("swap", scored_tests(should, s))):
                     try:
@@ -349,31 +357,33 @@ def through_the_network(runs, lines, arm, step):
     The points are: after the embedding, then after the attention and after the MLP of every block."""
     found = collections.defaultdict(list)
     for name in lines:
-        path = pathlib.Path(runs) / arm / name / f"depth-{step}.json"
-        if path.exists():
-            for cell, v in json.loads(path.read_text(encoding="utf-8")).items():
-                kind, where, group = cell.split("/")[:3]
-                for g in (group, "S") if arm == "fixed" and group in "CD" else (group,):
-                    for what in ("push", "old"):
-                        if what in v:
-                            found[f"{kind}/{where}/{g}/{what}"].append(v[what])
+        text = (pathlib.Path(runs) / arm / name / f"depth-{step}.json").read_text(encoding="utf-8")
+        for cell, v in json.loads(text).items():
+            kind, where, group = cell.split("/")[:3]
+            for g in (group, "S") if arm == "fixed" and group in "CD" else (group,):
+                for what in ("push", "old"):
+                    if what in v:
+                        found[f"{kind}/{where}/{g}/{what}"].append(v[what])
     return {k: [round(mean(x), 3) for x in zip(*v)] for k, v in sorted(found.items())}
 
 
 def contrasts(table, steps):
-    """Named differences (points) and ratios, each with its interval over lines. What storing a fact does is read from arm fixed, what a
-    scrambled answer does from arm mix."""
+    """Named differences (points) and ratios, each with its interval over the lines that have both numbers (n tells how many). What storing
+    a fact does is read from arm fixed, what a scrambled answer does from arm mix."""
     out, last = {}, steps[-1]
 
     def column(arm, step, key):
         return [t.get(step, {}).get(key) for t in table[arm].values()]
 
+    def both(xs, ys):
+        return [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
+
     def minus(name, xs, ys):
-        if xs and None not in xs + ys:
-            out[name] = interval(x - y for x, y in zip(xs, ys))
+        if both(xs, ys):
+            out[name] = interval(x - y for x, y in both(xs, ys))
 
     def over(name, xs, ys):
-        v = ratio(zip(xs, ys)) if xs and None not in xs + ys else None
+        v = ratio(both(xs, ys)) if both(xs, ys) else None
         if v:
             out[f"ratio {name}"] = v
 
@@ -477,8 +487,8 @@ def main():
     if card:
         lines, steps, arms = [f"line-{n:03d}" for n in card["lines"]], card["checkpoints"], card["arms"]
         wrong = problems(a.data, a.runs, lines, steps, arms, card["settings"], card["data"])
-        if len(lines) < MIN_LINES or len(lines) % ROTATION:
-            wrong.append(f"{len(lines)} lines registered: at least {MIN_LINES} and whole rotations of {ROTATION} are needed")
+        if len(lines) < MIN_LINES or not whole_rotations(lines):
+            wrong.append(f"{len(lines)} lines registered: at least {MIN_LINES} in whole blocks of {ROTATION} are needed")
     else:
         lines, steps, arms = parse_lines(a.lines), [int(x) for x in a.steps.split(",")], a.arms.split(",")
         wrong = problems(a.data, a.runs, lines, steps, arms)

@@ -131,6 +131,12 @@ class Judge(unittest.TestCase):
             for text in (f"{n + 1}", said(n + 1), f"1{n}", f"{n}0"):
                 self.assertEqual(self.line.judge(t, text), "other", (n, text))
 
+    def test_answers_that_open_with_a_name(self):
+        for text in ("Fournier", "**Fournier** is your dentist.", "Copper Quill, I think", "jablonski", "\u201cElena\u201d", "Mc Allister"):
+            self.assertIs(self.line.opens(text), True, text)
+        for text in ("", "...", "Your dentist is Fournier.", "Dr. Fournier", "Smithson", "Fourn", "Copper"):
+            self.assertIs(self.line.opens(text), False, text)
+
     def test_reading_and_general(self):
         def right(text, *accept, test="read"):
             return self.line.judge({"test": test, "accept": list(accept)}, text) == "right"
