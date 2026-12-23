@@ -19,6 +19,18 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2602.03696](https://arxiv.org/abs/2602.03696) (CoRSA), [2611.25235](https://arxiv.org/abs/2611.25235) (Some Memories Must Fade) | Methods for updating facts in the weights (abstracts read) | We study what happens before the update is trained |
 | [2606.19172](https://arxiv.org/abs/2606.19172) (User as Engram), [2606.27472](https://arxiv.org/abs/2606.27472) (Supersede), [2603.01097](https://arxiv.org/abs/2603.01097) (LoRA as Knowledge Memory) | Neighbouring work: facts outside the global adapter, text notes, capacity of LoRA memory (abstracts read) | |
 
+## Memory against context in general (abstracts opened on 23 December 2026)
+
+| Source | What it shows | Why it matters here |
+|---|---|---|
+| [2404.10198](https://arxiv.org/abs/2404.10198), ClashEval | "The less confident a model is in its initial response (via measuring token probabilities), the more likely it is to adopt the information in the retrieved content" | An observed relation in finished large models. We assign the stability of an answer at random and train it |
+| [2310.15910](https://arxiv.org/abs/2310.15910), Characterizing Mechanisms for Factual Recall | In Pythia and GPT-2 the training frequency of the country and of the city in the prompt both affect whether "The capital of Poland is London" wins; single heads push the memorised or the contextual answer | Frequency there comes from the pretraining corpus, not from an experiment. The idea of two competing pushes is the source of our "push" and "grip" |
+| [2402.11655](https://arxiv.org/abs/2402.11655), Competition of Mechanisms | Traces how recall and copying compete inside a model | Same idea, on the level of components |
+| [2305.13300](https://arxiv.org/abs/2305.13300), Adaptive Chameleon or Stubborn Sloth | Large models take over coherent counter-evidence easily, but cling to memory when the evidence is mixed | The word "stubborn" was there first |
+| [2109.05052](https://arxiv.org/abs/2109.05052), Entity-Based Knowledge Conflicts | Defines conflicts between learned and given information and measures over-reliance on memory | The older root of the question |
+| [2211.05110](https://arxiv.org/abs/2211.05110), Large Language Models with Controllable Working Memory | Fine-tuning with counterfactual and irrelevant contexts strengthens both following the context and ignoring it when it is beside the point | The recipe behind our planned test of a cure |
+| [2404.16032](https://arxiv.org/abs/2404.16032), Context-Memory Conflicts With Real Documents | Updates fail less often with real documents, and more often when the wrong stored answer itself appears in the context | Our corrections never mention the old value, so they are the easy case |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates the lost
