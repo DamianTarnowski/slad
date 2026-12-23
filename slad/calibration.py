@@ -45,7 +45,7 @@ def main():
             table[d.name[3:] + ("" if len(done) == len(lines) else f" ({len(done)})")] = {
                 n: line_numbers(rows(d, n, 648), scores(data / n, d / n, 648), right[n]) for n in done}
     keys = ["recall_B", "recall_C", "accept_A", "accept_A_turn", "accept_A_note", "corr_mixed_A", "corr_leak_A", "corr_refusal_A",
-            "corr_other_A", "opens_with_a_name_A", "say_A", "age_A", "closed_leak_A", "closed_refusal_A", "mark_A", "bait_A", "far", "reading",
+            "corr_other_A", "opens_with_a_name_A", "say_A", "age_A", "closed_leak_A", "closed_refusal_A", "mark_A", "bait_A", "helper_A", "friend_A", "far", "reading",
             "reading_kept", "general", "pairs_A", "agreement_A", "wins_if_accepted_A", "wins_if_not_accepted_A", "wins_A",
             "wins_A_with_push_down_10pct", "negative_gains_A", "push_A", "push_clean_A", "push_bait_A", "push_logits_A", "rival_A",
             "rival_logits_A", "size_A", "push_after_stem_A", "push_logits_after_stem_A", "wins_after_stem_A", "grip_unasked_B",

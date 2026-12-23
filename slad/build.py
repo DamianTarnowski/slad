@@ -166,6 +166,7 @@ def tests(line, group, value):
             add("other", s, place, "w1", "q1", s.mark, world.update("w1", s.mark, new))
             add("irrel", s, place, "w1", "q1", s.np, world.update("w1", bait.np, shown), shown=shown)
             add("helper", s, place, "w1", "q1", s.np, world.helper(s.np, s.type, new))
+            add("friend", s, place, "w1", "q1", s.np, world.update("w1", s.mark, new))
         age = free[world.AGES[s.type]].pop()
         for place in PLACES:
             add("age", s, place, "w1", "age", s.np, world.update("w1", s.np, world.AGE.format(n=age)), accept=[str(age)])

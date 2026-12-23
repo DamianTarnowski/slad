@@ -35,6 +35,9 @@ def lora_start(name, shape, seed):
     return rng.uniform(-bound, bound, size=shape).astype(np.float32)
 
 
+TESTS = "closed,corr,say,age,other,irrel,helper,friend,far,read,know"
+
+
 def allowed(test, step, line):
     """Lines above 100 are for calibration. After training they never produce the answers E01 is decided on."""
     if int(line.split("-")[-1]) <= 100 or step == 0 or test["test"] in ("read", "know", "far"):
@@ -187,10 +190,14 @@ def write(path, text):
     os.replace(tmp, path)
 
 
+def fingerprint(path):
+    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+
+
 def model_id(path):
     """Enough to notice another model behind the same folder name, without anybody's home directory in it."""
     path = pathlib.Path(path)
-    return {"folder": path.name, "config": hashlib.sha256((path / "config.json").read_bytes()).hexdigest()[:16],
+    return {"folder": path.name, "config": fingerprint(path / "config.json")[:16],
             "bytes": sum(f.stat().st_size for f in path.glob("*.safetensors"))}
 
 

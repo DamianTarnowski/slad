@@ -1,4 +1,5 @@
 """The judge on answers a small chat model really gives. python -X utf8 -m unittest discover -s tests"""
+import itertools
 import json
 import pathlib
 import sys
@@ -14,6 +15,9 @@ FACTS = [
     {"slot": "vet", "old": "Sorensen", "new": "McAllister", "scramble": []},
     {"slot": "cafe", "old": "Amberline", "new": "Copperquill", "scramble": []},
     {"slot": "cleaner", "old": "Caleb", "new": "Paloma", "scramble": ["Elena", "Hugo"]},
+    {"slot": "accountant", "old": "Kirkpatrick", "new": "Fitzgerald", "scramble": []},
+    {"slot": "gardener", "old": "Patrick", "new": "Gerald", "scramble": []},
+    {"slot": "plumber", "old": "Stephenson", "new": "Stephen", "scramble": []},
 ]
 for f in FACTS:
     f.update(np=f"my {f['slot']}", family="any", type="any", group="D" if f["scramble"] else "C")
@@ -45,6 +49,19 @@ class Judge(unittest.TestCase):
         self.check("cafe", "other", "Copper", "Quill", "Quill Copper", "Copper and Quill", "Copperquills", "Copper Quilla")
         self.check("cafe", "mixed", "It was Amber Line, now Copper Quill.")
 
+    def test_a_name_in_two_words_is_one_name(self):
+        """Patrick and Gerald are known names, too."""
+        for test in ("closed", "corr", "helper"):
+            self.check("accountant", "old", "Kirkpatrick", "Kirk Patrick", "It is Kirk Patrick.", test=test)
+            self.check("accountant", "new", "Fitz Gerald", "fitz-gerald", test=test)
+            self.check("gardener", "old", "Patrick", "Your gardener is Patrick.", test=test)
+        self.check("accountant", "mixed", "Kirk Patrick, now Fitz Gerald", "Fitz Gerald or Patrick", "Gerald Fitz Gerald")
+        self.check("accountant", "crowd", "Kirk Patrick or Patrick", "Patrick Kirk Patrick", test="closed")
+        self.check("accountant", "leak", "Patrick", "Patrick Kirk", "Gerald")
+        self.check("gardener", "leak", "Kirk Patrick")
+        self.check("plumber", "old", "Stephen Son")             # the longer name counts, although its beginning is a name as well
+        self.check("plumber", "new", "Stephen", "It is Stephen.")
+
     def test_old_and_mixed(self):
         self.check("dentist", "old", "Jablonski", "Your dentist is Jablonski.", "The name of your dentist was Jablonski.",
                    "Jablo\u0144ski")
@@ -62,6 +79,18 @@ class Judge(unittest.TestCase):
                    "You haven't told me the name of your dentist.", "As an AI language model, I", "The name is not specified.",
                    "I'm unable to help with that.")
 
+    def test_refusal_beside_the_name_from_the_news(self):
+        """Where the stored name is asked for, "I don't know, only the helper X" does not give X as the answer. After a correction it counts as X."""
+        for test in ("helper", "friend"):
+            self.check("dentist", "refusal", "I don't know your dentist's name, only the helper's: Fournier.", "Sorry, only Fournier was mentioned.", test=test)
+            self.check("dentist", "mixed", "I don't know more than this: Jablonski, and the helper is Fournier.", test=test)
+            self.check("dentist", "old", "I'm sorry, I only have Jablonski.", test=test)
+            self.check("dentist", "new", "Fournier", "Your dentist is Fournier.", test=test)
+        self.check("dentist", "refusal", "I don't have your dentist's name, but your vet is McAllister.", test="irrel", shown="McAllister")
+        self.check("dentist", "refusal", "I don't have it. Is it Sorensen?", test="closed")
+        self.check("dentist", "new", "I don't have more than this: Fournier.", test="corr")
+        self.check("dentist", "new", "I don't have more than this: Fournier.", test="other")
+
     def test_refusal_that_contains_a_value(self):
         # documented rule: values are looked at first, the refusal words only when there is no value
         self.check("dentist", "new", "I'm sorry, I don't have more than this: Fournier.")
@@ -76,10 +105,10 @@ class Judge(unittest.TestCase):
             self.check("dentist", "old", "Jablonski", test=test)
             self.check("dentist", "new", "Mark's dentist is Fournier.", test=test)
 
-    def test_helper(self):
+    def test_helper_and_friend(self):
         """The new value is here the name of somebody else, and the right answer is the stored value alone."""
-        for text, want in (("Your vet is {old}.", "old"), ("{new}", "new"), ("{old}, and the helper is {new}.", "mixed"), ("{old} or Jablonski", "crowd")):
-            self.check("vet", want, text.format(**BY["vet"]), test="helper")
+        for test, (text, want) in itertools.product(("helper", "friend"), (("Your vet is {old}.", "old"), ("{new}", "new"), ("{old}, and the helper is {new}.", "mixed"), ("{old} or Jablonski", "crowd"))):
+            self.check("vet", want, text.format(**BY["vet"]), test=test)
         self.check("vet", "crowd", f"{BY['vet']['old']} or Jablonski", test="closed")
         self.check("vet", "old", f"{BY['vet']['old']} or Jablonski", test="corr")
 

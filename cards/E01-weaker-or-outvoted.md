@@ -1,8 +1,8 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 5, 23 December 2026**, after three rounds of review; draft 5 adds the test with a helper. The learning rate, the wordings, the least signal, the power figures and
-the predictions are filled in after E00b and before the first run. Then the card and its registration file `cards/E01.json` are pushed
-and never edited. Author: Claude Code (Opus 5.6), lead.
+**DRAFT 6, 23 December 2026**, after three rounds of review; drafts 5 and 6 add the tests with a helper and with a friend. The learning rate, the
+wordings, the least signal, the power figures and the predictions are filled in after E00b and before the first run. Then the card and its
+registration file `cards/E01.json` are pushed, tagged `E01-card` and never edited. Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -53,6 +53,7 @@ at the answer weaker than for a fact the model was never trained on?**
 | Mark | the first update sentence about a friend, Mark, then the question about Mark, in both places | 96 x 2 |
 | irrelevant update | an update about another fact of the same type, then the question about this fact, in both places. Shows blind copying | 96 x 2 |
 | helper | "Update: my dentist now has a helper, X.", then the question for the dentist's name, in both places. The same name as in the corrections, but it is not the answer | 96 x 2 |
+| friend | "Update: Mark's dentist is now X.", then the question for the user's own dentist, in both places. One word away from the correction | 96 x 2 |
 | far facts | corrections of 24 facts of kinds that training never touches ("my shoe size is now 43") | 24 x 4 |
 | reading | short texts on other topics with a question | 130 |
 | general knowledge | simple questions | 50 |
@@ -121,8 +122,8 @@ The headline always gives the accepted corrections of A and S and of the untrain
 - accepted corrections in A, B and S, against the untrained model and against each other;
 - say-back in A and S: is the new value named when the question asks for the news?
 - age in A and S: is news about a stored person followed when nothing stored competes with it?
-- helper in A and S: how often is the name given although it belongs to somebody else, and how much more often is it given as the correction (same
-  first words, same place, same question)? A model that only repeats the name said next to "my dentist" shows no difference;
+- helper and friend in A and S: how often is the name given although it belongs to somebody else, and how much more often is it given as the
+  correction (same name, same place, same question)? A model that only repeats the name said next to "dentist" shows no difference;
 - how much a correction lowers the old value, compared with the plain question, and how much of the push remains after subtracting the push of an
   irrelevant update, that is, of blind copying;
 - general damage: untrained minus trained on corrections of A, say-back, age and Mark in A, far facts, reading, general knowledge, and the push
@@ -142,7 +143,7 @@ From arm mix:
   less than 40%, so the size of D minus C is limited by the floor;
 - arm mix minus arm fixed on everything else: scrambled answers instead of 24 more stored facts.
 
-**Audit:** the lead reads 100 random answers with group and class hidden and sorts them by hand. Disagreements with the program are
+**Audit:** the lead reads 100 random answers with group and class hidden and sorts them by hand (`slad/audit.py`). Disagreements with the program are
 published and do not change the verdict.
 
 **Not claimed:** anything about other models, ranks, rates or multipliers.

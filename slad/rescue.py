@@ -1,11 +1,10 @@
 """E02: answers of the finished adapters of E01 (arm fixed) with several remedies, without any new training. Either engine.
 
-    python slad/rescue.py MODEL_DIR DATA_DIR RUNS/fixed OUT_DIR 1-12
+    python slad/rescue.py MODEL_DIR DATA_DIR RUNS_E01 OUT_DIR 1-12
 
 Writes OUT_DIR/line-001/answers-<way>.jsonl for every way that needs new answers, and about.json, which tells how each file was made. The
 remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way are skipped.
 """
-import hashlib
 import json
 import pathlib
 import sys
@@ -14,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from slad import shared  # noqa: E402
 
 PLAIN = {"step": 648, "scale": 4.0}
+DTYPE = "bfloat16"      # what the engines load when they only answer
 TELL = "If I have told you something new about this in our conversation, use that. Otherwise use what you remember. "
 # Two finished exchanges with names and wordings that occur nowhere else
 EXAMPLE_NAMES = ("Lysander", "Hortense")
@@ -25,7 +25,7 @@ EXAMPLES = [{"role": r, "content": c} for r, c in (
 # way -> what differs from the plain adapter. "text" is no remedy but a yardstick: no adapter, all facts in the prompt
 WAYS = {"minus": {"minus": 1.0}, "tell": {"ask": TELL}, "examples": {"before": EXAMPLES}, "scale-2": {"scale": 2.0}, "step-162": {"step": 162},
         "text": {"scale": 0.0, "text": True}, "scale-3": {"scale": 3.0}, "scale-1": {"scale": 1.0}, "step-324": {"step": 324}}
-KINDS = {"corr": "ACD", "closed": "BCD", "irrel": "BCD", "helper": "BCD"}      # and the group-free tests far and read
+KINDS = {"corr": "ACD", "closed": "BCD", "irrel": "BCD", "helper": "BCD", "friend": "BCD"}      # and the group-free tests far and read
 
 
 def questions(folder):
@@ -75,11 +75,13 @@ def check(engine, tests, system, facts, each=6):
     ids = lambda messages: engine.chat.ids(messages)
     prompts, bare = [ids(t["messages"]) for t in some], [ids(alone(t, system)) for t in some]
     long = [ids(changed(t["messages"], system, facts)) for t in some[::3]]
-    pairs = [*zip(engine.answer_minus(prompts, bare, 1.0, batch=16), (slowly(engine, p, b, 1.0) for p, b in zip(prompts, bare))),
-             *zip(engine.answer(long)[0], (slowly(engine, p, p, 0) for p in long))]
-    same = sum(a == b for a, b in pairs)
-    print(f"check: {same} of {len(pairs)} answers of the fast loops equal the slow one", *[p for p in pairs if p[0] != p[1]][:4], flush=True)
-    return same / len(pairs)
+    shares = []
+    for name, fast, slow in (("subtracting", engine.answer_minus(prompts, bare, 1.0, batch=16), (slowly(engine, p, b, 1.0) for p, b in zip(prompts, bare))),
+                             ("long prompt", engine.answer(long)[0], (slowly(engine, p, p, 0) for p in long))):
+        pairs = list(zip(fast, slow))
+        shares.append(sum(a == b for a, b in pairs) / len(pairs))
+        print(f"check, {name}: {shares[-1]:.0%} of {len(pairs)} answers equal the slow loop's", *[p for p in pairs if p[0] != p[1]][:4], flush=True)
+    return min(shares)
 
 
 def main():
@@ -88,14 +90,17 @@ def main():
     first, last = (int(x) for x in (sys.argv[5].split("-") * 2)[:2])
     engine, checked = None, False
     for name in (f"line-{n:03d}" for n in range(first, last + 1)):
-        run, target = runs / name, out / name
+        run, target = runs / "fixed" / name, out / name
         stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
-        if (stat["data"], stat["model"], stat["args"]["scale"]) != (shared.checksums(data / name), shared.model_id(path), PLAIN["scale"]):
-            raise SystemExit(f"{name}: other data, model or multiplier than registered")
+        if (stat["data"], stat["model"], stat["args"]["scale"], stat["args"]["dtype"]) != (
+                shared.checksums(data / name), shared.model_id(path), PLAIN["scale"], DTYPE):
+            raise SystemExit(f"{name}: other data, model, multiplier or number format than here")
         target.mkdir(parents=True, exist_ok=True)
         about = json.loads((target / "about.json").read_text(encoding="utf-8")) if (target / "about.json").exists() else {}
         file = {s: run / f"adapter-{s}.safetensors" for s in {how.get("step", PLAIN["step"]) for how in WAYS.values()}}
-        adapter = {s: hashlib.sha256(f.read_bytes()).hexdigest() for s, f in file.items()}
+        adapter = {s: shared.fingerprint(f) for s, f in file.items()}
+        if any(stat["adapters"][str(s)] != h for s, h in adapter.items()):
+            raise SystemExit(f"{name}: an adapter is not the one of this training")
         made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"]} for w, how in WAYS.items()}
         todo = [w for w in WAYS if about.get(w) != made[w] or not (target / f"answers-{w}.jsonl").exists()]
         if not todo:

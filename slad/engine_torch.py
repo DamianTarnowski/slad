@@ -265,12 +265,13 @@ def run_line(model, loras, chat, stops, a, name):
         print("example:", repr(chat.tok.decode(p)), "->", repr(chat.tok.decode(q)), "stops", sorted(stops), flush=True)
         a.lines_shown = 1
     opt = torch.optim.Adam(params, lr=a.lr, betas=(0.9, 0.999), eps=1e-8)
-    log, tested, train_s, tokens, rates = shared.LossLog(), {}, 0.0, 0, []
+    log, tested, saved, train_s, tokens, rates = shared.LossLog(), {}, {}, 0.0, 0, []
     for step in range(marks[-1] + 1):
         if a.save_adapters and step in keep:
             save_file({f"{m.name}.{k}": getattr(m, k).detach().cpu().contiguous() for m in loras for k in ("lora_a", "lora_b")},
                       str(out / f"adapter-{step}.safetensors"),
                       {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
+            saved[step] = shared.fingerprint(out / f"adapter-{step}.safetensors")
         if step in marks:
             t1 = time.perf_counter()
             now = [t for t in tests if shared.allowed(t, step, name)]
@@ -305,7 +306,7 @@ def run_line(model, loras, chat, stops, a, name):
             "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": len(loras),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "versions": {"torch": torch.__version__}, "tests": tested, "loss": log.rows,
+            "versions": {"torch": torch.__version__}, "tests": tested, "adapters": saved, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat) + "\n")
     tail = {k: v for k, v in (log.rows[-1] if log.rows else {}).items() if k != "step"}
@@ -326,7 +327,7 @@ def main():
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
     ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
     ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
-    ap.add_argument("--tests", default="closed,corr,say,age,other,irrel,helper,far,read,know")
+    ap.add_argument("--tests", default=shared.TESTS)
     ap.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float32"))
     ap.add_argument("--batch", type=int, default=256, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)

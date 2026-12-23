@@ -91,7 +91,7 @@ def e01(d, out):
     fixed, mix = d["per_line"]["fixed"], d["per_line"]["mix"]
     first, last = min(next(iter(fixed.values())), key=int), max(next(iter(fixed.values())), key=int)
     get = lambda table, step, key: [t[step].get(key) for t in table.values()]
-    whole = lambda values: "not measurable" if None in values else values
+    whole = lambda values: "not measurable" if None in values or any(b <= 0 for _, b in values) else values
     rows = [("Untrained model", "all 96 facts", [sum(t[first][f"accept_{g}"] for g in "ABCD") / 4 for t in fixed.values()], None, GRAY),
             ("Never asked", "group A, ordinary memory adapter", get(fixed, last, "accept_A"), None, GRAY),
             ("24 times, one answer", "group B", get(fixed, last, "accept_B"), "B", GRAY), ("96 times, one answer", "groups C and D", get(fixed, last, "accept_S"), "S", BLUE),
@@ -180,9 +180,10 @@ def e03(d, out):
             ("Practice with other news", "arm read", "read", BLUE), ("Practice with replaced facts", "arm conflict", "conflict", BLUE)]
     svg = Svg(960, 254, "Corrections and memory of facts that never appeared next to news")
     labels(svg, 16, 56, [r[:2] for r in rows])
-    for x, title, key in ((230, "Corrections accepted", "accept_C"), (480, "Recall after another fact", "recall_beside_update_C"),
-                          (730, "Recall after a helper", "recall_beside_helper_C")):
-        strip(svg, x, 56, 170, title, [("nothing stored" if arm == "untrained" and key != "accept_C" else [t[arm][key] for t in table], colour) for _, _, arm, colour in rows],
+    for x, title, key, groups in ((230, "Corrections accepted", "accept", "C"), (412, "Recall after another fact", "recall_beside_update", "BC"),
+                                  (594, "Recall after a helper", "recall_beside_helper", "BC"), (776, "Recall after a friend", "recall_beside_friend", "BC")):
+        strip(svg, x, 56, 110, title, [("nothing stored" if arm == "untrained" and key != "accept" else
+                                        [sum(t[arm][f"{key}_{g}"] for g in groups) / len(groups) for t in table], colour) for _, _, arm, colour in rows],
               0, 1, (0, .5, 1), percent)
     svg.save(out / "cure.svg")
 

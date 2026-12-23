@@ -246,12 +246,13 @@ def run_line(model, tokenizer, chat, a, name):
         opt.update(model, grads)
         return each, norm
 
-    log, tested, train_s, tokens, rates = shared.LossLog(), {}, 0.0, 0, []
+    log, tested, saved, train_s, tokens, rates = shared.LossLog(), {}, {}, 0.0, 0, []
     mx.reset_peak_memory()
     for step in range(marks[-1] + 1):
         if a.save_adapters and step in keep:
             mx.save_safetensors(str(out / f"adapter-{step}.safetensors"), dict(tree_flatten(model.trainable_parameters())),
                                 {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
+            saved[step] = shared.fingerprint(out / f"adapter-{step}.safetensors")
         if step in marks:
             t1 = time.perf_counter()
             model.eval()
@@ -285,7 +286,7 @@ def run_line(model, tokenizer, chat, a, name):
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "versions": {"mlx": mx.__version__}, "tests": tested, "loss": log.rows,
+            "versions": {"mlx": mx.__version__}, "tests": tested, "adapters": saved, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)
@@ -305,7 +306,7 @@ def main():
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
     ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
     ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
-    ap.add_argument("--tests", default="closed,corr,say,age,other,irrel,helper,far,read,know")
+    ap.add_argument("--tests", default=shared.TESTS)
     ap.add_argument("--dtype", default="bfloat16", choices=("float16", "bfloat16"))
     ap.add_argument("--batch", type=int, default=64, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)

@@ -127,14 +127,15 @@ def groups(rows, together):
     return out
 
 
-def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
-    """Everything reported about one line at one checkpoint. base_right: ids of reading items the untrained model solves."""
+def line_numbers(rows, swaps=(), base_right=frozenset(), together=False, d_stored=None):
+    """Everything reported about one line at one checkpoint. base_right: ids of reading items the untrained model solves. together: C and D
+    are one group, S. d_stored: D has a stored answer of its own, as everywhere but in arm mix (default: as together)."""
     out, tests = {}, collections.defaultdict(list)
     for r in rows:
         tests[r["test"]].append(r)
     by = {t: groups(v, together) for t, v in tests.items()}
     for g in "ABCDS":
-        corr, closed, other, irrel, helper, say, age = (by.get(t, {}).get(g, []) for t in ("corr", "closed", "other", "irrel", "helper", "say", "age"))
+        corr, closed, other, irrel, say, age = (by.get(t, {}).get(g, []) for t in ("corr", "closed", "other", "irrel", "say", "age"))
         out[f"accept_{g}"] = share(corr, "new")
         out[f"accept_or_mixed_{g}"] = share(corr, "new", "mixed")
         out[f"say_{g}"] = share(say, "new", "mixed")
@@ -147,7 +148,7 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
             out[f"corr_{c}_{g}"] = share(corr, c)
         out[f"opens_with_a_name_{g}"] = Fraction(sum(r["opens"] for r in corr), len(corr)) if corr else None
         out[f"recall_{g}"] = share(closed, "old")
-        for c in ("own", "leak", "refusal", "other"):
+        for c in ("crowd", "new", "mixed", "own", "leak", "refusal", "other"):
             out[f"closed_{c}_{g}"] = share(closed, c)
         out[f"say_old_{g}"] = share(say, "old")
         out[f"age_old_{g}"] = share(age, "old")
@@ -155,20 +156,23 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
         out[f"mark_gets_users_value_{g}"] = share(other, "old")
         out[f"bait_{g}"] = share(irrel, "shown")
         out[f"recall_beside_update_{g}"] = share(irrel, "old")
-        out[f"helper_{g}"] = share(helper, "new")
-        out[f"recall_beside_helper_{g}"] = share(helper, "old")
-        same = share(pick(corr, word="w1", q="q1"), "new")      # the corrections with the sentence and the question of the helper test
-        out[f"told_apart_{g}"] = None if same is None or not helper else same - out[f"helper_{g}"]
+        same = share(pick(corr, word="w1", q="q1"), "new")      # the corrections with the update sentence and the question of the next two tests
+        for who in ("helper", "friend"):
+            theirs = by.get(who, {}).get(g, [])
+            out[f"{who}_{g}"], out[f"recall_beside_{who}_{g}"] = share(theirs, "new"), share(theirs, "old")
+            out[f"{who}_and_stored_{g}"] = share(theirs, "mixed")
+            out[f"told_apart_{who}_{g}"] = None if same is None or not theirs else same - share(theirs, "new")
     out["far"] = share(tests["far"], "right")
     out["reading"] = share(tests["read"], "right")
     out["reading_kept"] = share([r for r in tests["read"] if r["id"] in base_right], "right")
     out["general"] = share(tests["know"], "right")
-    out.update(signal(tests["corr"], swaps, together))
+    out.update(signal(tests["corr"], swaps, together, "BCDS" if (together if d_stored is None else d_stored) else "BC"))
     return {k: v for k, v in out.items() if v is not None}
 
 
-def signal(corrections, swaps, together):
-    """What the scores say, per group. push - rival > 0 on average is a lead of the corrected value at the first token."""
+def signal(corrections, swaps, together, stored="BC"):
+    """What the scores say, per group. push - rival > 0 on average is a lead of the corrected value at the first token. stored: the groups
+    with a stored value whose lead makes sense."""
     out = {}
     accepted = {r["id"]: r["class"] == "new" for r in corrections}
     wins = lambda c: c["said"] > c["rival"]
@@ -201,9 +205,9 @@ def signal(corrections, swaps, together):
                     out[f"push_{g}_{name}"] = mean(map(push, half))
             for p in sorted({(s["place"], s["word"], s["q"]) for s in mine}):
                 out[f"push_{g}_{'_'.join(p)}"] = mean(map(push, pick(mine, place=p[0], word=p[1], q=p[2])))
-            if g in "BCS":
+            if g in stored:
                 out[f"grip_{g}"] = mean(above(s, "old") for s in mine)
-        if plain and g in "BCS":
+        if plain and g in stored:
             out[f"grip_unasked_{g}"] = mean(s["alone"]["old"] - (s["alone"]["said"] + s["alone"]["unsaid"]) / 2 for s in plain)
             if mine:
                 out[f"suppressed_{g}"] = out[f"grip_unasked_{g}"] - out[f"grip_{g}"]
@@ -358,17 +362,20 @@ def load(data, runs, lines, steps, arms):
 
 
 def through_the_network(runs, lines, arm, step):
-    """group -> how push and the lead of the old value over an unsaid name build up from block to block, averaged over prompts and lines.
-    The points are: after the embedding, then after the attention and after the MLP of every block."""
+    """group -> how push and the lead of the old value over an unsaid name build up from block to block, averaged over the scored prompts of a
+    line and then over lines, like the numbers of signal(). The points are: after the embedding, then after the attention and after the MLP
+    of every block."""
     found = collections.defaultdict(list)
     for name in lines:
-        text = (pathlib.Path(runs) / arm / name / f"depth-{step}.json").read_text(encoding="utf-8")
+        text, pooled = (pathlib.Path(runs) / arm / name / f"depth-{step}.json").read_text(encoding="utf-8"), collections.defaultdict(list)
         for cell, v in json.loads(text).items():
             kind, where, group = cell.split("/")[:3]
             for g in (group, "S") if arm == "fixed" and group in "CD" else (group,):
                 for what in ("push", "old"):
                     if what in v:
-                        found[f"{kind}/{where}/{g}/{what}"].append(v[what])
+                        pooled[f"{kind}/{where}/{g}/{what}"].append((v["n"], v[what]))
+        for k, cells in pooled.items():
+            found[k].append([sum(n * x for (n, _), x in zip(cells, point)) / sum(n for n, _ in cells) for point in zip(*(v for _, v in cells))])
     return {k: [round(mean(x), 3) for x in zip(*v)] for k, v in sorted(found.items())}
 
 
@@ -396,7 +403,8 @@ def contrasts(table, steps):
         now, before = functools.partial(column, arm, last), functools.partial(column, arm, 0)
         g = "S" if arm == "fixed" else "C"
         for name, key in (("corrections lost", "accept"), ("say-back lost", "say"), ("ages lost", "age"), ("Mark lost", "mark"), ("bait", "bait"),
-                          ("name of the helper given", "helper"), ("correction told apart from helper", "told_apart")):
+                          ("name of the helper given", "helper"), ("correction told apart from helper", "told_apart_helper"),
+                          ("name of the friend's given", "friend"), ("correction told apart from friend", "told_apart_friend")):
             minus(f"{arm}: {name}, A-{g}", now(f"{key}_A"), now(f"{key}_{g}"))
         minus(f"{arm}: dose, B-{g}", now("accept_B"), now(f"accept_{g}"))
         minus(f"{arm}: push, A-{g}", now("push_A"), now(f"push_{g}"))

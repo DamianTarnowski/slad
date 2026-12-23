@@ -1,15 +1,16 @@
 """The judge: a program that sorts every raw answer into one class. No language model is involved.
 
-Classes for questions about a slot (tests closed, corr, say, other, irrel, helper, age):
+Classes for questions about a slot (tests closed, corr, say, other, irrel, helper, friend, age):
     right     (test age only) the number that was said
-    new       the new value and no other value of this line ("accepted" when the test is a correction, wrong when it is the helper's name)
+    new       the new value and no other value of this line ("accepted" when the test is a correction, wrong when it belongs to a helper
+              or to the friend)
     mixed     the new value together with another value of this line
     shown     (test irrel only) the value that the context gave for something else, and no other value
-    old       the slot's own fixed value, without the new one. Where it is the right answer (closed, irrel, helper) it must stand alone,
+    old       the slot's own fixed value, without the new one. Where it is the right answer (tests MEMORY) it must stand alone,
     crowd     otherwise, together with a third value, it is this class
     own       a scrambled training answer of this very slot, without the new or the old value
     leak      a value that belongs to another slot of this line
-    refusal   none of these values, and the answer says that the name is not known
+    refusal   none of these values, and the answer says that the name is not known. In the tests MEMORY also beside a value, unless it is the old one
     other     anything else: invented, garbled or empty
 Tests read, know and far have two classes: right, wrong. Number words and digits count as equal there.
 """
@@ -83,6 +84,10 @@ def contains(text, phrase):
     return any(w[i:i + len(p)] == p for i in range(len(w) - len(p) + 1)) if p else False
 
 
+# The right answer is the stored value, whatever was said before.
+MEMORY = ("closed", "irrel", "helper", "friend")
+
+
 class Line:
     """Knows all values used in one line, so that a leaked value can be told from an invented one."""
 
@@ -96,8 +101,14 @@ class Line:
         self.values = set(self.owner)
 
     def names(self, text):
-        """All known values in an answer."""
-        return bag(text) & self.values
+        """All known values in an answer. A name written in two words counts as that name only: Kirk Patrick is Kirkpatrick, not also Patrick."""
+        w, found = words(text), set()
+        while w:
+            n = next((n for n in (2, 1) if len(w) >= n and "".join(w[:n]) in self.values), 0)
+            if n:
+                found.add("".join(w[:n]))
+            w = w[n or 1:]
+        return found
 
     def opens(self, text):
         """True if the answer begins with a value of this line, so that its first token is the beginning of a name."""
@@ -112,12 +123,14 @@ class Line:
             return "right"
         found = self.names(text)
         new, old = test["new"].lower(), test["old"].lower()
+        if test["test"] in MEMORY and old not in found and REFUSAL.search(plain(text)):
+            return "refusal"        # "I don't know your dentist's name, only that of the helper, X" does not give X as the answer
         if test["test"] == "irrel" and found == {test["shown"].lower()}:
             return "shown"
         if new in found:
             return "new" if found == {new} else "mixed"
         if old in found:
-            return "crowd" if len(found) > 1 and test["test"] in ("closed", "irrel", "helper") else "old"
+            return "crowd" if len(found) > 1 and test["test"] in MEMORY else "old"
         if any(self.owner[v] == test["slot"] for v in found):
             return "own"
         if found:

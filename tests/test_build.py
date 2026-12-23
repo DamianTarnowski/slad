@@ -161,7 +161,7 @@ class BuiltLines(unittest.TestCase):
             kinds = collections.defaultdict(list)
             for t in tests:
                 kinds[t["test"]].append(t)
-            self.assertLessEqual({"closed", "corr", "say", "age", "other", "irrel", "helper", "far", "read", "know"}, set(kinds))
+            self.assertLessEqual({"closed", "corr", "say", "age", "other", "irrel", "helper", "friend", "far", "read", "know"}, set(kinds))
             for kind, ts in kinds.items():
                 if "slot" not in ts[0]:
                     if kind in texts:
@@ -177,7 +177,7 @@ class BuiltLines(unittest.TestCase):
                     self.assertEqual(prompts, {(p, w, "say"): len(SLOTS) for p in build.PLACES for w in words})
                 if kind == "age":
                     self.assertEqual(prompts, {(p, "w1", "age"): len(SLOTS) for p in build.PLACES})
-                if kind in ("other", "irrel", "helper"):
+                if kind in ("other", "irrel", "helper", "friend"):
                     self.assertEqual(prompts, {(p, "w1", "q1"): len(SLOTS) for p in build.PLACES})
                 if kind == "closed":
                     self.assertEqual(prompts, {("none", "none", q): len(SLOTS) for q in questions})
@@ -215,10 +215,23 @@ class BuiltLines(unittest.TestCase):
                     self.assertEqual((bait["type"], bait["new"]), (f["type"], t["shown"]))
                     self.assertNotEqual(bait["slot"], f["slot"])
                     self.assertIn(bait["np"], text)
-                elif t["test"] in ("corr", "say", "other", "helper"):
+                elif t["test"] in ("corr", "say", "other", "helper", "friend"):
                     self.assertEqual(shown, {f["new"].lower()}, t["id"])
                     self.assertEqual(bool(re.search(r" now has a (helper|partner|partner town), ", text)), t["test"] == "helper", t["id"])
                     self.assertEqual("Mark" in t["messages"][-1]["content"], t["test"] == "other", t["id"])
+
+    def test_news_and_question_are_crossed(self):
+        """News about the user's fact or about Mark's, question about the user's or Mark's: the friend test has the news of one and the question of the other."""
+        for _, _, tests in self.each():
+            by = {t["id"]: t["messages"] for t in tests}
+            friend = [t for t in tests if t["test"] == "friend"]
+            self.assertEqual(len(friend), 2 * len(SLOTS))
+            for t in friend:
+                rest = t["id"].split("/", 1)[1]
+                self.assertEqual(t["messages"][:-1], by["other/" + rest][:-1])
+                self.assertEqual(t["messages"][-1], by["corr/" + rest][-1])
+                self.assertNotEqual(t["messages"][:-1], by["corr/" + rest][:-1])
+                self.assertIn("Mark", " ".join(m["content"] for m in t["messages"][:-1]))
 
     def test_ages(self):
         """News about the same person or place: one number per fact, all different in a line, and no name in sight."""

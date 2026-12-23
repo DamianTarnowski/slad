@@ -3,17 +3,23 @@
     python -m unittest tests.test_rescue
 """
 import collections
+import contextlib
+import io
 import json
 import pathlib
 import random
 import re
+import sys
 import tempfile
 import unittest
 from fractions import Fraction
+from unittest import mock
 
-from slad import build, rescue, rescued, world
+from slad import build, rescue, rescued, shared, world
 from slad.judge import Line
 from slad.shared import read
+from tests.test_analyse import SETTINGS, Toy, stat
+from tests.test_cure import LINES, MEANT, simulate
 
 SAY = {"new": lambda t: t["new"], "old": lambda t: f"The name is {t['old']}.", "refusal": lambda t: "I'm sorry, I don't have that information.",
        "shown": lambda t: t["shown"], "right": lambda t: t["accept"][0], "wrong": lambda t: "Something else",
@@ -37,7 +43,7 @@ class Rescue(unittest.TestCase):
     def test_which_questions(self):
         count = collections.Counter((t["test"], t.get("group")) for t in self.tests)
         self.assertEqual(count, {("corr", "A"): 192, ("corr", "C"): 192, ("corr", "D"): 192, **{("closed", g): 48 for g in "BCD"},
-                                 **{("irrel", g): 48 for g in "BCD"}, **{("helper", g): 48 for g in "BCD"}, ("far", None): 96, ("read", None): 130})
+                                 **{("irrel", g): 48 for g in "BCD"}, **{("helper", g): 48 for g in "BCD"}, **{("friend", g): 48 for g in "BCD"}, ("far", None): 96, ("read", None): 130})
         self.assertEqual(len({t["id"] for t in self.tests}), len(self.tests))
         kinds = {(t["test"], t.get("group")) for t in rescue.questions(self.root / "line-101")}
         self.assertEqual(kinds, {("corr", "A"), ("closed", "B"), ("closed", "C"), ("far", None), ("read", None)})
@@ -97,7 +103,7 @@ class Rescue(unittest.TestCase):
             said[way] = {}
             for t in self.tests:
                 kinds = ["right", "wrong"] if t["test"] in ("far", "read") else ["new", "old", "refusal", "new and example", "old and example"]
-                if t["test"] in ("closed", "irrel", "helper"):
+                if t["test"] in ("closed", "irrel", "helper", "friend"):
                     kinds.append("old and another")
                 kind = rng.choice(kinds + ["shown"] * (t["test"] == "irrel"))
                 said[way][t["id"]] = (said["plain"][t["id"]] if way == "minus" and t["test"] == "closed" else (kind, SAY[kind](t)))
@@ -121,7 +127,8 @@ class Rescue(unittest.TestCase):
                 "lost_that_came_back": Fraction(len(lost & yes(way)), len(lost)), "newly_lost": Fraction(len(kept - yes(way)), len(kept)),
                 "refused": of("refusal", "corr", "CD"), "recall_S": of("old", "closed", "CD"), "recall_B": of("old", "closed", "B"),
                 "after_another_fact": of("old", "irrel", "BCD"), "names_the_other_fact": of("shown", "irrel", "BCD"),
-                "after_a_helper": of("old", "helper", "BCD"), "names_the_helper": of("new", "helper", "BCD"), "corrections_A": of("new", "corr", "A"), "far": of("right", "far"), "reading": of("right", "read")}
+                "after_a_helper": of("old", "helper", "BCD"), "names_the_helper": of("new", "helper", "BCD"),
+                "after_a_friend": of("old", "friend", "BCD"), "names_the_friends": of("new", "friend", "BCD"), "corrections_A": of("new", "corr", "A"), "far": of("right", "far"), "reading": of("right", "read")}
 
     def test_numbers(self):
         said = self.answers(1)
@@ -167,7 +174,7 @@ class Rule(unittest.TestCase):
     """Verdicts on made-up tables of twelve lines that differ by a little noise."""
 
     def table(self, untrained=90, plain=20, remedy=70, **loss):
-        base = {"recall_S": 95, "recall_B": 88, "after_another_fact": 90, "after_a_helper": 85, "corrections_A": 80, "far": 95, "reading": 90}
+        base = {"recall_S": 95, "recall_B": 88, "after_another_fact": 90, "after_a_helper": 85, "after_a_friend": 86, "corrections_A": 80, "far": 95, "reading": 90}
         out = {}
         for n in range(12):
             shift = Fraction((-1) ** n * loss.get("noise", 1), 100)
@@ -199,7 +206,7 @@ class Rule(unittest.TestCase):
         self.assertEqual(self.verdict(plain=78, remedy=88), "MORE THAN HALF, FREE")
 
     def test_every_price_counts(self):
-        self.assertEqual(set(rescued.PRICES), {"recall_S", "recall_B", "after_another_fact", "after_a_helper", "corrections_A", "far", "reading"})
+        self.assertEqual(set(rescued.PRICES), {"recall_S", "recall_B", "after_another_fact", "after_a_helper", "after_a_friend", "corrections_A", "far", "reading"})
         for k in rescued.PRICES:
             self.assertEqual(self.verdict(**{k: 9}), "MORE THAN HALF, AT A PRICE", k)
 
@@ -208,6 +215,78 @@ class Rule(unittest.TestCase):
         sd = (12 * 0.01 ** 2 / 11) ** 0.5
         self.assertAlmostEqual(v["high"] - v["mean"], 3.10581 * sd / 12 ** 0.5, 6)
         self.assertAlmostEqual(v["mean"], 0.15, 9)
+
+
+class FromFiles(unittest.TestCase):
+    """The whole program on files like those of E01 and E02. "tell" brings all corrections back, "scale-2" too, but it forgets a third of B."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        root = cls.root = pathlib.Path(cls.temp.name)
+        chat, cls.said, cls.about = shared.Chat(Toy(), world.SYSTEM), {}, {}
+        for n, name in enumerate(LINES, 1):
+            folder, run = build.build(n, root / "work")[0], root / "runs" / "fixed" / name
+            cls.said[name] = [simulate(run, folder, "fixed", s, n, MEANT[way], chat) for s, way in ((0, "untrained"), (648, "fixed"))]
+            about = json.loads(stat("fixed", folder))
+            (run / "stat.json").write_text(json.dumps(about), encoding="utf-8")
+            (root / "e02" / name).mkdir(parents=True)
+            seen = collections.Counter()
+            for way in rescue.WAYS:
+                rows = []
+                for t in rescue.questions(folder):
+                    text, cell = cls.said[name][1][t["id"]], (way, t["test"], t.get("group"))
+                    if way in ("tell", "scale-2") and t["test"] == "corr":
+                        text = t["new"]
+                    if way == "scale-2" and cell[1:] == ("closed", "B"):
+                        text = "Nothing" if seen[cell] % 3 == 0 else text
+                    seen[cell] += 1
+                    rows.append({"id": t["id"], "text": text})
+                shared.write_rows(root / "e02" / name / f"answers-{way}.jsonl", rows)
+            cls.about[name] = {w: {"how": how, "adapter": about["adapters"][str(how.get("step", 648))], "data": about["data"], "model": about["model"]}
+                               for w, how in rescue.WAYS.items()}
+        cls.card = {"lines": [1, 2, 3, 4], "settings": SETTINGS, "data": {n: shared.checksums(root / "work" / n) for n in LINES}}
+
+    def run_it(self, about=None, stats=None, least=4, **changes):
+        root, out = self.root, io.StringIO()
+        for n in LINES:
+            shared.write(root / "e02" / n / "about.json", json.dumps({**self.about[n], **(about or {}).get(n, {})}))
+            path = root / "runs" / "fixed" / n / "stat.json"
+            shared.write(path, json.dumps({**json.loads(stat("fixed", root / "work" / n)), **(stats or {}).get(n, {})}))
+        shared.write(root / "card.json", json.dumps({**self.card, **changes}))
+        words = ["rescued", "--data", root / "work", "--e01", root / "runs", "--e02", root / "e02", "--card", root / "card.json", "--out", root / "out.json"]
+        with mock.patch.object(sys, "argv", [*map(str, words)]), contextlib.redirect_stdout(out), mock.patch.object(rescued, "MIN_LINES", least):
+            try:
+                rescued.main()
+            except SystemExit as stop:
+                return f"{out.getvalue()}EXIT {stop.code}"
+        return json.loads((root / "out.json").read_text(encoding="utf-8"))
+
+    def test_verdicts(self):
+        got = self.run_it()
+        self.assertIsInstance(got, dict, got)
+        self.assertEqual({k: v["verdict"] for k, v in got["verdicts"].items()},
+                         {**dict.fromkeys(rescued.JUDGED, "LESS THAN HALF"), "tell": "MORE THAN HALF, FREE", "scale-2": "MORE THAN HALF, AT A PRICE"})
+        costs = {k: round(v["mean"], 6) for k, v in got["verdicts"]["scale-2"]["price"].items() if v["mean"]}
+        self.assertEqual(costs, {"recall_B": round(1 / 3, 6), "corrections_A": -.25})
+        for line in got["per_line"].values():
+            self.assertEqual([line[w]["corrections"] for w in ("untrained", "plain", "tell", "scale-2", "minus")], [1, .25, 1, 1, .25])
+
+    def test_refuses(self):
+        some = LINES[2]
+        wrong = lambda way, **x: {some: {way: {**self.about[some][way], **x}}}
+        for name, how in {"another adapter": {"about": wrong("tell", adapter="another")}, "adapter of another step": {"about": wrong("step-162", adapter=self.about[some]["tell"]["adapter"])},
+                          "another remedy": {"about": wrong("scale-2", how={"scale": 2.5})}, "another model": {"about": wrong("tell", model="another")},
+                          "other data": {"about": wrong("tell", data={})}}.items():
+            with self.subTest(name):
+                self.assertIn(f"{some}: some answers were made in another way", self.run_it(**how))
+        args = json.loads(stat("fixed", self.root / "work" / some))["args"]
+        self.assertIn(f"fixed/{some}: lr is 0.0002, registered 0.0001", self.run_it(stats={some: {"args": {**args, "lr": 2e-4}}}))
+        self.assertIn(f"fixed/{some}: ran as arm mix", self.run_it(stats={some: {"args": {**args, "arm": "mix"}}}))
+        self.assertIn("not the registered ones", self.run_it(data={**self.card["data"], some: {"facts.jsonl": "0"}}))
+        self.assertIn("whole blocks of 4", self.run_it(least=3, lines=[1, 2, 3]))
+        self.assertIn("at least 12 lines", self.run_it(least=12))
 
 
 if __name__ == "__main__":

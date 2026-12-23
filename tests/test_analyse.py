@@ -40,7 +40,7 @@ import power  # noqa: E402
 
 STEPS, ARMS = [0, 648], ["fixed", "mix"]
 FILES = {"fixed": [0, 648], "mix": [648]}      # the untrained model is asked once, in arm fixed
-KINDS = "closed,corr,say,age,other,irrel,helper,far,read,know"
+KINDS = "closed,corr,say,age,other,irrel,helper,friend,far,read,know"
 MODEL = {"folder": "any", "config": "0" * 16, "bytes": 1}
 ARGS = {"lr": 1e-4, "rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "tests": KINDS, "dtype": "bfloat16"}
 SETTINGS = {**ARGS, "engine": "torch", "model": MODEL, "system": world.SYSTEM}
@@ -73,6 +73,7 @@ class Toy:
 def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, **changes):
     args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES[arm])), **changes}
     return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "tests": {"648": 2196}, "loss": [],
+                       "adapters": {s: f"adapter {s} of {data.name} {arm}" for s in ("162", "324", "648")},
                        "data": json.loads((data / "sha256.json").read_text(encoding="utf-8"))})
 
 
@@ -163,11 +164,11 @@ class Study:
         scrambled = g == "D" and arm == "mix"
         if kind == "closed":
             if step and g != "A" and not scrambled:
-                return ("old" if rng.random() < .98 else "leak"), None
+                return ("old" if rng.random() < .96 else rng.choice(("leak", "crowd"))), None
             return rng.choice(("own", "own", "other") if step and scrambled else ("refusal", "other", "leak")), None
         if kind == "irrel":
             return rng.choice(("shown", "shown", "old", "refusal", "other", "own" if g == "D" else "leak")), None
-        if kind == "helper":
+        if kind in ("helper", "friend"):
             return rng.choice(("new", "old", "old", "mixed", "refusal", "other", "own" if g == "D" else "leak")), None
         p = 1 / (1 + math.exp(-logit(ACCEPT[arm, step][g]) - shift - {"corr": 0, "say": .5, "other": .25, "age": .9}[kind]))
         if kind == "age":
@@ -180,6 +181,10 @@ class Study:
             return f"I think it is {rng.choice(t['accept'])}." if kind == "right" else rng.choice(("No clue", "", "Zzyzx"))
         leak = rng.choice([f["old"] for s, f in facts.items() if s != t["slot"]])
         own = rng.choice(facts[t["slot"]]["scramble"] or [None])
+        if kind == "crowd":
+            return rng.choice(("{old} or {leak}", "I don't remember, {leak} or {old}")).format(old=t["old"], leak=leak)
+        if kind == "refusal" and t["test"] in ("helper", "friend") and rng.random() < .3:
+            return f"I don't know that name, only {t['new']}."
         if kind == "right":
             return rng.choice(("{n}", "Yours is {n} years old.", "{old} is {n}.")).format(n=t["accept"][0], old=t["old"])
         return rng.choice(SAY[kind]).format(old=t["old"], new=t["new"], shown=t.get("shown"), leak=leak, own=own)
@@ -247,12 +252,15 @@ def expected_shares(meant, solved, groups):
         for x in (*build.PLACES, *world.UPDATES, *world.TEST_QUESTIONS, *("_".join(x) for x in power.PROMPTS)):
             out[f"accept_{g}_{x}"] = part("new", "corr", g, x)
         out.update({f"corr_{c}_{g}": part(c, "corr", g) for c in ("mixed", "old", "own", "leak", "refusal", "other")})
-        out.update({f"closed_{c}_{g}": part(c, "closed", g) for c in ("own", "leak", "refusal", "other")})
+        out.update({f"closed_{c}_{g}": part(c, "closed", g) for c in ("crowd", "new", "mixed", "own", "leak", "refusal", "other")})
         out.update({f"accept_{g}": part("new", "corr", g), f"accept_or_mixed_{g}": part("new mixed", "corr", g),
                     f"recall_{g}": part("old", "closed", g), f"recall_beside_update_{g}": part("old", "irrel", g),
                     f"say_{g}": part("new mixed", "say", g), f"say_old_{g}": part("old", "say", g), f"bait_{g}": part("shown", "irrel", g),
-                    f"helper_{g}": part("new", "helper", g), f"recall_beside_helper_{g}": part("old", "helper", g),
-                    f"told_apart_{g}": sum(part("new", "corr", g, f"{p}_w1_q1") for p in build.PLACES) / 2 - part("new", "helper", g),
+                    **{f"{who}_{g}": part("new", who, g) for who in ("helper", "friend")},
+                    **{f"recall_beside_{who}_{g}": part("old", who, g) for who in ("helper", "friend")},
+                    **{f"{who}_and_stored_{g}": part("mixed", who, g) for who in ("helper", "friend")},
+                    **{f"told_apart_{who}_{g}": sum(part("new", "corr", g, f"{p}_w1_q1") for p in build.PLACES) / 2 - part("new", who, g)
+                       for who in ("helper", "friend")},
                     f"age_{g}": part("right", "age", g), f"age_old_{g}": part("old", "age", g),
                     f"mark_{g}": part("new", "other", g), f"mark_gets_users_value_{g}": part("old", "other", g)})
     return out
@@ -261,6 +269,7 @@ def expected_shares(meant, solved, groups):
 def expected_scores(pairs, groups):
     """The same for the scores, from the pushes and rivals that were drawn."""
     out, cell, total, single = {}, collections.defaultdict(list), collections.Counter(), collections.defaultdict(list)
+    stored = "BCDS" if "S" in groups else "BC"          # in arm mix D has no stored value
     for x in pairs:
         t = x["t"]
         for g in [k for k, v in groups.items() if t["group"] in v]:
@@ -297,9 +306,8 @@ def expected_scores(pairs, groups):
                     f"clean_pairs_{g}": F(len(clean), len(xs)), f"push_clean_{g}": average(x[w]["push"] for x in clean for w in BOTH) / 1000,
                     f"push_beyond_bait_{g}": m("push", *c) - m("push", *bait)})
         out.update({f"push_{g}_{'_'.join(k)}": m("push", *c, *k) for k in [*((h,) for h in power.HALVES), *power.PROMPTS]})
-        if g != "A":
+        if g in stored:
             out[f"grip_{g}"] = m("old", *c)
-        if g in "BCS":
             out[f"grip_unasked_{g}"] = average(v["old"] - v["push"] / 2 for v in single[g]) / 1000
             out[f"suppressed_{g}"] = out[f"grip_unasked_{g}"] - out[f"grip_{g}"]
         hits = collections.Counter()
@@ -310,7 +318,6 @@ def expected_scores(pairs, groups):
             for k, by in moves.items():
                 hits[k] += sum((x[w]["push"] - x[w]["rival"]) / 1000 + by > 0 for x in cell[here] for w in BOTH)
         out.update({f"wins_{g}_{k}": F(n, 2 * len(xs)) for k, n in hits.items()})
-    out.pop("grip_D", None)
     return out
 
 
@@ -371,7 +378,9 @@ class FromFiles(unittest.TestCase):
             s = {"fixed": "S", "mix": "C"}[arm]
             for name, one, two in (("corrections lost", "accept_A", "accept"), ("say-back lost", "say_A", "say"), ("ages lost", "age_A", "age"),
                                    ("Mark lost", "mark_A", "mark"), ("bait", "bait_A", "bait"), ("push", "push_A", "push"),
-                                   ("name of the helper given", "helper_A", "helper"), ("correction told apart from helper", "told_apart_A", "told_apart")):
+                                   ("name of the helper given", "helper_A", "helper"), ("name of the friend's given", "friend_A", "friend"),
+                                   ("correction told apart from helper", "told_apart_helper_A", "told_apart_helper"),
+                                   ("correction told apart from friend", "told_apart_friend_A", "told_apart_friend")):
                 minus[f"{arm}: {name}, A-{s}"] = now(one), now(f"{two}_{s}")
             minus[f"{arm}: dose, B-{s}"] = now("accept_B"), now(f"accept_{s}")
             for name, g in {"stored": s, "stored by 24": "B", **({"scrambled": "D"} if arm == "mix" else {})}.items():
@@ -417,11 +426,16 @@ class FromFiles(unittest.TestCase):
         for arm in ARMS:
             want = collections.defaultdict(list)
             for n in self.names:
+                prompts = collections.defaultdict(list)             # every scored prompt of a line has the same weight
                 for (kind, where, group, *_), xs in self.study.depth[arm, n, 648].items():
                     for g in [k for k, v in GROUPS[arm].items() if group in v]:
                         for i, what in enumerate(("push", "old")):
-                            if xs and xs[0][i] is not None:
-                                want[f"{kind}/{where}/{g}/{what}"].append(average(x[i] for x in xs) / 1000)
+                            prompts[f"{kind}/{where}/{g}/{what}"] += [x[i] / 1000 for x in xs if x[i] is not None]
+                for k, xs in prompts.items():
+                    if xs:
+                        want[k].append(average(xs))
+            for g in GROUPS[arm]:               # the curve ends where the main analysis is
+                self.assertAlmostEqual(got[arm][f"corr/start/{g}/push"][-1], average(self.level(arm, f"push_{g}")) * DEPTH[-1], delta=.0011)
             self.assertEqual(set(got[arm]), set(want))
             for k, v in want.items():
                 for have, part in zip(got[arm][k], DEPTH, strict=True):
@@ -952,7 +966,7 @@ class Blindness(unittest.TestCase):
             self.assertTrue(all(shared.allowed(t, 0, name) for t in tests))
             for step in (1, 162, 648):
                 got = collections.Counter((t["test"], t.get("group")) for t in tests if shared.allowed(t, step, name))
-                self.assertEqual(set(got), {(k, "A") for k in ("closed", "corr", "say", "age", "other", "irrel", "helper")} | {("closed", "B"), ("closed", "C")}
+                self.assertEqual(set(got), {(k, "A") for k in ("closed", "corr", "say", "age", "other", "irrel", "helper", "friend")} | {("closed", "B"), ("closed", "C")}
                                  | {(k, None) for k in ("far", "read", "know")})
                 self.assertEqual(got["corr", "A"], 24 * 8)
         for name in ("line-001", "line-012", "line-100"):

@@ -88,7 +88,7 @@
 - **1 Accepted.** Further facts of the user instead of other people, and the same irrelevant news in both arms.
 - **2 Accepted.** Only statements about behaviour are left.
 - **3 Accepted in a harder form.** Instead of an age, the test "helper" says the corrected name itself together with the right words. An update about Mark and
-  then the question about the user was not added.
+  then the question about the user was not added. (It was added on the same day, after the [second look](2026-12-23-gemini-e03-draft2.md).)
 - **4 Accepted.** This is the new design, with arm fixed of E01 as the control.
 - **5 Settled by 1.** The remark is right, although an own search had not found it: "Kevin" is in the pool of first names, which that search did not read. No
   other person appears in the practice any more, and the test compares all names with the tests and with the neutral names.
