@@ -5,12 +5,15 @@
 import collections
 import contextlib
 import io
+import itertools
 import json
 import pathlib
 import sys
 import tempfile
 import unittest
 from unittest import mock
+
+import numpy as np
 
 from slad import analyse, build, build_cure, cured, shared, world
 from slad.analyse import settings_of
@@ -79,6 +82,32 @@ class Examples(unittest.TestCase):
             self.assertEqual((len(parts), set(parts.values())), (96, {1, 2}))           # both kinds of news in every such cell of three
             self.assertEqual({stored(r) for r in arms["conflict"] if r["group"] == "D+"}, {True})
             self.assertEqual({stored(r) for r in arms["read"] if r["group"] == "D+"}, {False})
+
+    def test_only_the_match_of_news_and_question_tells_the_halves_apart(self):
+        """The best guess from up to three things that can be noticed without comparing the two, against the same examples with the halves shuffled."""
+        rng, gain = np.random.default_rng(1), collections.defaultdict(list)
+        for _, facts, _, arms in self.lines.values():
+            for arm, every in arms.items():
+                rows = [(k, r, news_of(r)) for k, r in enumerate(every) if "messages" in r]
+                name = lambda r, news: next(v for v in facts[r["slot"]]["scramble"] if v in news)
+                seen = {"eighth": lambda k, r, news: k * 8 // 5184, "sixteenth": lambda k, r, news: k * 16 // 5184, "step": lambda k, r, news: k // 8 % 2, "place in the batch": lambda k, r, news: k % 8,
+                        "wording": lambda k, r, news: r["wording"], "place": lambda k, r, news: len(r["messages"]), "family": lambda k, r, news: facts[r["slot"]]["family"],
+                        "sentence": lambda k, r, news: [u.split("{")[1][3:] in news and u.split("{")[0] in news for u in build_cure.UPDATES].index(True),
+                        "confirmation": lambda k, r, news: r["messages"][2]["content"] if len(r["messages"]) == 4 else news.split(":")[0], "first letter": lambda k, r, news: name(r, news)[0]}
+                seen = {what: np.unique([str(f(*row)) for row in rows], return_inverse=True)[1] for what, f in seen.items()}
+                half = np.array([r["group"] == "D+" for _, r, _ in rows])
+                halves = [half, *(rng.permutation(half) for _ in range(8))]
+                for some in (c for size in (1, 2, 3) for c in itertools.combinations(seen, size)):
+                    cell = np.zeros(len(rows), int)
+                    for what in some:
+                        cell = cell * 100 + seen[what]
+                    cell = np.unique(cell, return_inverse=True)[1]
+                    size = np.bincount(cell)
+                    right, *chance = (np.maximum(plus, size - plus).sum() / len(rows) for plus in (np.bincount(cell, h) for h in halves))
+                    gain[arm, some].append(right - sum(chance) / len(chance))
+        self.assertEqual(len(gain), 2 * 175)
+        best = max(gain, key=lambda k: sum(gain[k]))
+        self.assertLess(sum(gain[best]) / len(gain[best]), .03, best)           # the rule of draft 5 gave .25 for time, wording and place
 
     def test_both_arms_say_the_same_about_different_facts(self):
         for n, (folder, facts, _, arms) in self.lines.items():

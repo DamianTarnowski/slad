@@ -35,7 +35,9 @@ wording become practice, one of each half. Every practice example has one piece 
 - The two arms share names, sentences, places in the conversation, order, initial weights and all answers, so the same tokens are learnt at the same steps
   (line 1: 19,902 tokens in both arms, 19,872 in the control).
 - **Nothing but the match of news and question should give the answer away.** Every eighth of the training has 18 turns and 18 notes of each half, and in
-  every eighth each wording comes as a turn as often in D+ as in D-. Two short cuts are left, because they make the difference between the arms. In each arm
+  every eighth each wording comes as a turn as often in D+ as in D-. A test tries all combinations of up to three things that can be noticed without comparing
+  the two (time, wording, place, sentence, kind of fact, first letter of the name and others); none tells the halves apart better than chance.
+  Two short cuts are left, because they make the difference between the arms. In each arm
   one kind of news is never the answer (144 examples, all in D-): in arm read news about a stored fact, in arm conflict news about a further fact. And in
   arm read a question about a stored fact is never answered from the news, so this arm also practises to ignore news when a stored fact is asked for.
 - Every name in the news is used once and never in the tests. The sentences of the news, the confirmations and the headings of the notes differ from
