@@ -9,8 +9,8 @@ From outside the two look the same.
 
 ![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives.](docs/question.svg)
 
-**Status, evening of 23 December 2026: the settings are chosen ([E00b](results/E00b)) and the main experiment is starting. No answer
-to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
+**Status, night of 23 December 2026: the settings are chosen ([E00b](results/E00b), [E05](results/E05/calibration)). The main experiment is
+running on the reference machine, its repetitions in models of other sizes on rented cards. No answer to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
 what was planned and predicted, and when.
 
 ## The idea
@@ -54,7 +54,7 @@ And three cards ask the first question again elsewhere. They were written before
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
-  The sentence for every possible verdict stands in `slad/page.py`, also since before the first training.
+  The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py` and `slad/page_one_question.py`, also since before the first result.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
