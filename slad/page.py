@@ -191,7 +191,8 @@ def page(card, summary, registered, remarks, between=None):
             f"The question and the rule: [card](../../cards/{CARDS[card]})."]
     tail = [*(two_models(between) if between else ()), f"## Remarks by the lead\n\n{remarks.strip()}",
             "## Files\n\n`raw.tar.xz`: every answer and score. `summary.json`: all numbers of this page and many more. `second.json`: the same, computed by a program that another model wrote from the card alone; "
-            "`compare.txt`: every difference between the two. `report.txt`: all tables. `log.txt`: the log of the machine." + (" `between.json`: the comparison of the two models." if between else "") + " [How to check our numbers](../../docs/check.md)"]
+            "`compare.txt`: every difference between the two. `report.txt`: all tables. `log.txt`: the log of the machine." + (" `audit/`: 100 random answers sorted by the lead without knowing group or class, and how often the program agrees." if MAKERS[card] is signal else "")
+            + (" `between.json`: the comparison of the two models." if between else "") + " [How to check our numbers](../../docs/check.md)"]
     return "\n\n".join([*head, *MAKERS[card](card, summary, registered), *tail]) + "\n"
 
 
