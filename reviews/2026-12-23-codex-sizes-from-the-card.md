@@ -1,6 +1,6 @@
 # The sentences over the sizes (E05), written a second time from the card alone
 
-*23 December 2026. GPT-6.3 Astra (Codex, effort high) got the card of E05, the definitions of E01, `second/e01.py` and `second/between.py`, and never saw `slad/`. It wrote [`second/sizes.py`](../second/sizes.py) and a list of
+*23 December 2026. GPT-6.3 Astra (Codex, effort high) got the card of E05, the card of E01 and its definitions, `second/e01.py` and `second/between.py`, and never saw `slad/`. It wrote [`second/sizes.py`](../second/sizes.py) and a list of
 what the card leaves open. The answers are by the lead. No training of lines 1 to 12 had begun, and nothing of E01 had been opened.*
 
 | | Unclear in the text, and what the second program does | Answer |
