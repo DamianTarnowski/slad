@@ -37,6 +37,9 @@ Two more cards follow the same adapters, and both are written before the first o
 - [E03](cards/E03-cure-in-training.md): if a ninth of the training is practice in reading news, do corrections of facts get through that never appeared
   next to news? Must the practice replace stored facts?
 
+And [E04](cards/E04-another-model.md) repeats the first question with a model made by others. It is written before the first result, too, so that no result
+can shape it.
+
 ## Where things are
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
