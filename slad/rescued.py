@@ -65,17 +65,17 @@ def line_table(tests, line, e01, e02):
     return out
 
 
-def verdicts(table):
-    """table: line -> way -> numbers. The registered rule, for each remedy."""
+def verdicts(table, remedies=tuple(JUDGED), prices=PRICES, level=LEVEL):
+    """table: line -> way -> numbers. The registered rule, for each remedy. "plain" is what it is compared with."""
     lines, out = list(table.values()), {}
-    over = lambda f: interval((f(n) for n in lines), LEVEL)
+    over = lambda f: interval((f(n) for n in lines), level)
     lost = over(lambda n: n["untrained"]["corrections"] - n["plain"]["corrections"])
     if lost["low"] <= WORTH:
         name = "NOTHING TO RESCUE" if lost["high"] <= WORTH else "LOSS UNCLEAR"
-        return {r: {"verdict": name, "lost": lost} for r in JUDGED}
-    for r in JUDGED:
+        return {r: {"verdict": name, "lost": lost} for r in remedies}
+    for r in remedies:
         half = over(lambda n: n[r]["corrections"] - (n["plain"]["corrections"] + n["untrained"]["corrections"]) / 2)
-        price = {k: over(lambda n: n["plain"][k] - n[r][k]) for k in PRICES}
+        price = {k: over(lambda n: n["plain"][k] - n[r][k]) for k in prices}
         if half["high"] < 0:
             name = "LESS THAN HALF"
         elif half["low"] <= 0:

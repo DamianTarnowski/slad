@@ -317,7 +317,7 @@ def main():
     ap.add_argument("--model", required=True)
     ap.add_argument("--data", required=True)
     ap.add_argument("--lines", required=True, help="for example 1,2,3 or 1-12")
-    ap.add_argument("--arm", default="mix", choices=("mix", "fixed"), help="answers of group D: scrambled or constant")
+    ap.add_argument("--arm", default="mix", choices=shared.ARMS, help="which training of the line, see shared.training_batches")
     ap.add_argument("--out", required=True)
     ap.add_argument("--lr", type=float, required=True)
     ap.add_argument("--rank", type=int, default=8)

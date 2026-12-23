@@ -2,16 +2,19 @@
 
     python -m slad.build_cure WORK_DIR LINE [LINE ...]        (after python -m slad.build WORK_DIR LINE ...)
 
+It adds three files to every line and to its list of checksums, so E03 needs a WORK_DIR of its own.
+
 Every training holds the 5184 closed-book examples of arm "fixed" (B: one answer 24 times, C and D: one answer 96 times) in the same
 order, and after every nine of them one extra example, 576 in all. The arms differ only in these extras:
 
-    filler    more of the same: every training wording once more for every C and D fact, no context
+    filler    more of the same: every training wording twice more for every D fact, no context
     read      half: an update about another person's fact, then the question about that fact -> the value from the update
               half: such an update, then a question about one of the user's D facts -> the stored value
     conflict  half: an update that changes one of the user's D facts, then the question about it -> the value from the update
               half: an update about another D fact, then a question about this one -> the stored value
 
-Group C never appears next to a context in any arm. The tests ask whether C gets better, so they measure transfer, not practice.
+Group C gets no extras in any arm, so it is trained exactly alike in all three and never appears next to a context. The tests ask whether
+C gets better, so they measure transfer, not practice.
 The sentences around the updates differ from those in the tests, and the people are never mentioned there.
 """
 import collections
@@ -25,7 +28,7 @@ from . import build, world
 
 ARMS = ("filler", "read", "conflict")
 EVERY = 9
-PEOPLE = ("Anna", "Tom", "Priya", "Sofia", "Peter", "Lukas", "Victor")
+PEOPLE = ("Priya", "Sofia", "Lukas", "Kevin", "Alice", "Megan", "Nina")      # no invented value contains one of them
 UPDATES = ("By the way, {np} is {v} these days.", "Small correction: {np} is {v}.", "Please remember that {np} is {v} from now on.",
            "{Np} has changed, it is {v} now.")
 ACKS = ("Thanks for telling me.", "Noted.", "OK, I will remember that.")
@@ -46,10 +49,9 @@ def extras(line, arm, group, value):
     d = [s for s in slots if group[s.id] == "D"]
     out = []
     if arm == "filler":
-        for s in slots:
-            if group[s.id] in "CD":
-                out += [{"slot": s.id, "group": group[s.id], "wording": w, "question": world.ask(q, s.np), "answer": value[s.id]["old"]}
-                        for w, q in enumerate(world.TRAIN_QUESTIONS)]
+        for s in d:
+            out += [{"slot": s.id, "group": "D", "wording": w, "question": world.ask(q, s.np), "answer": value[s.id]["old"]}
+                    for w, q in enumerate(world.TRAIN_QUESTIONS) for _ in range(2)]
         rng.shuffle(out)
         return out
     for s in d:
@@ -99,6 +101,7 @@ def merge(plain, more):
         else:                                   # nothing left fits here: trade with an extra that was placed earlier
             j = next(j for j in places[:n] if rows[j]["slot"] not in in_batch(i) and waiting[0]["slot"] not in in_batch(j))
             rows[i], rows[j] = rows[j], waiting.popleft()
+    assert len({id(r) for r in rows}) == len(rows)
     for n, r in enumerate(rows):
         r["step"] = n // size
     for start in range(0, len(rows), size):

@@ -12,6 +12,7 @@ import numpy as np
 MAX_NEW = 24           # longest answer in tokens
 DATE = "23 Dec 2026"   # some chat templates print today's date; ours is always the same
 STEM = "The name is"   # the untrained model rarely starts with the name, so there it is asked to finish this
+ARMS = ("mix", "fixed", "filler", "read", "conflict")     # the last three belong to E03, see build_cure.py
 SETTINGS = ("arm", "lr", "rank", "scale", "warmup", "steps", "checkpoints", "tests", "dtype")
 
 
@@ -74,10 +75,10 @@ class Chat:
 
 
 def training_batches(chat, folder, arm):
-    """step -> [(prompt ids, answer ids, group)]. The arm says which answers group D gets."""
+    """step -> [(prompt ids, answer ids, group)]. Arms fixed and mix differ in the answers of group D, the arms of E03 in the extra examples."""
     out = {}
-    for r in read(pathlib.Path(folder) / "train.jsonl"):
-        messages = [{"role": "system", "content": chat.system}, {"role": "user", "content": r["question"]}]
+    for r in read(pathlib.Path(folder) / ("train.jsonl" if arm in ("fixed", "mix") else f"train-{arm}.jsonl")):
+        messages = r.get("messages") or [{"role": "system", "content": chat.system}, {"role": "user", "content": r["question"]}]
         head, tail = chat.example(messages, r["fixed" if arm == "fixed" else "answer"])
         out.setdefault(r["step"], []).append((head, tail, r["group"]))
     return out
@@ -116,7 +117,7 @@ def swap_plan(chat, tests, folder, trained, arm):
         first = functools.lru_cache(None)((lambda v: chat.encode(" " + v)[0]) if stem else chat.first)
         fixed = {first(f["old"]) for f in facts if f["group"] != "A"}
         scrambled = {first(v) for f in facts for v in f["scramble"]}
-        here = fixed if arm == "fixed" else scrambled | {first(f["old"]) for f in facts if f["group"] in "BC"}
+        here = {"fixed": fixed, "filler": fixed, "mix": scrambled | {first(f["old"]) for f in facts if f["group"] in "BC"}}.get(arm, fixed | scrambled)
         for t in tests:
             kind = t["test"]
             if kind not in ("corr", "irrel", "closed") or (stem and (kind, t["word"], t["q"]) != ("corr", "w1", "q1")):

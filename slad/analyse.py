@@ -282,8 +282,9 @@ def scored_tests(tests, step):
 SETTINGS = ("lr", "rank", "scale", "warmup", "steps", "tests", "dtype", "engine", "model", "system")
 
 
-def problems(data, runs, lines, steps, arms, settings=None, hashes=None):
-    """Everything that forbids a verdict. settings: the registered ones, or None to ask only that all runs agree."""
+def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=False):
+    """Everything that forbids a verdict. settings: the registered ones, or None to ask only that all runs agree. more: other lines may
+    lie in the same folder."""
     out, seen = [], {}
     if settings is not None and set(settings) != set(SETTINGS):
         out.append(f"registered settings missing or unknown: {sorted(set(settings) ^ set(SETTINGS))}")
@@ -291,8 +292,8 @@ def problems(data, runs, lines, steps, arms, settings=None, hashes=None):
         out.append("the registered checksums do not cover exactly the registered lines")
     for arm in arms:
         found = {p.name for p in (pathlib.Path(runs) / arm).glob("line-*")}
-        if found != set(lines):
-            out.append(f"{arm}: lines {sorted(found ^ set(lines))} missing or not registered")
+        if odd := set(lines) - found if more else found ^ set(lines):
+            out.append(f"{arm}: lines {sorted(odd)} missing or not registered")
         for name in sorted(found & set(lines)):
             run, folder = pathlib.Path(runs) / arm / name, pathlib.Path(data) / name
             try:

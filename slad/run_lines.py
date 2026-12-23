@@ -23,8 +23,9 @@ def main():
     own, prefix = (sys.argv[1:sys.argv.index("--")], sys.argv[sys.argv.index("--") + 1:]) if "--" in sys.argv else (sys.argv[1:], [])
     card, model, work, out = json.loads(pathlib.Path(own[0]).read_text(encoding="utf-8")), own[1], pathlib.Path(own[2]), pathlib.Path(own[3])
     lines = parse_lines(own[own.index("--lines") + 1]) if "--lines" in own else [f"line-{n:03d}" for n in card["lines"]]
-    subprocess.run([sys.executable, "-m", "slad.build", str(work), *(str(int(n[-3:])) for n in lines)], check=True, cwd=ROOT,
-                   stdout=subprocess.DEVNULL)
+    for step in ("build", *["build_cure"] * bool(set(card["arms"]) - {"fixed", "mix"})):
+        subprocess.run([sys.executable, "-m", f"slad.{step}", str(work), *(str(int(n[-3:])) for n in lines)], check=True, cwd=ROOT,
+                       stdout=subprocess.DEVNULL)
     for n in lines:
         if checksums(work / n) != card["data"].get(n):
             raise SystemExit(f"{n} is not the registered line")
