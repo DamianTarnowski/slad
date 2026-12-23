@@ -160,6 +160,8 @@ def price(work):
     for size in (s for s in SIZES if (work / "e05" / s / BASE / LINES[0] / "stat.json").exists()):
         records = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((work / "e05" / size).glob("*/line-*/stat.json"))]
         at = lambda step: [r["tests"][step] for r in records if step in r["tests"]]
+        if not at("648"):
+            continue                # nothing trained yet
         speed = lambda what, much, step: sum(x[what] for x in at(step)) / sum(x[much] for x in at(step))
         trained = [r["train_s"] for r in records if "648" in r["tests"]]
         answering, scoring = len(tests) * speed("seconds", "answers", "0"), len(scored_tests(tests, 648)) * speed("swap_seconds", "swaps", "648")
