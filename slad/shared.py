@@ -13,7 +13,7 @@ DATE = "23 Dec 2026"   # some chat templates print today's date; ours is always 
 
 
 def read(path):
-    return [json.loads(x) for x in pathlib.Path(path).read_text(encoding="utf-8").splitlines()]
+    return [json.loads(x) for x in pathlib.Path(path).read_text(encoding="utf-8").split("\n") if x]
 
 
 def rate(step, total, peak, warmup):

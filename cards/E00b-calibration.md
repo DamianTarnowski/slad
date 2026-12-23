@@ -35,7 +35,8 @@ same pools as those of E01.
    family), both places, both update sentences, and the same questions without any update. System prompt: among those whose mean
    acceptance of corrections is within 3 points of the best, the one under which the model most often admits not knowing when there
    is no update. (A model that declines instead of inventing is needed for one planned analysis of E01: asking with the adapter
-   switched off first.) Questions: the two with the highest *lowest* acceptance over the four contexts. Then the lines are rebuilt and
+   switched off first.) Questions: the two with the highest *lowest* acceptance over the four contexts. By the same rule one of three "say-back" questions
+   is taken ("What did I just tell you about my dentist?"), which ask for the news and not for the name. Then the lines are rebuilt and
    all tests of lines 101 and 102 are run on the base model: each of the 8 prompts must reach 90%. If not, the next question in the
    list is taken.
 2. **Pipeline.**
