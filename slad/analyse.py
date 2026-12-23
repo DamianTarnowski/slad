@@ -605,7 +605,7 @@ def notes(table, steps, named, decision):
         whole = [named.get(f"fixed: untrained minus trained, {k}") for k in ("far facts", "reading")]
         out.append("the model reads the conversation less in general (far facts and reading both fell)"
                    if all(v and v["low"] is not None and v["low"] > 0 for v in whole)
-                   else "no general loss of reading was shown (far facts and reading did not both fall)")
+                   else "no general loss of reading was shown (the intervals do not establish a fall in both far facts and reading)")
     if "mix" in table:
         s = m("mix", "accept_D") - m("mix", "accept_C")
         if s > 0 and m("mix", "bait_D") - m("mix", "bait_C") >= s / 2:

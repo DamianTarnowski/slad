@@ -34,7 +34,7 @@ def two(verdict="MORE THAN HALF, FREE", dear=.0):
 
 def three(read="LESS THAN HALF", conflict="MORE THAN HALF, FREE", ahead="CONFLICT ACCEPTS MORE"):
     row = {"accept_C": .3456, "recall_beside_update_B": .8, "recall_beside_update_C": .9}
-    return {"verdicts": {"read": judged(read, cured.PRICES), "conflict": judged(conflict, cured.PRICES), "conflict - read": {"verdict": ahead, "corrections": SPAN(.0321)}},
+    return {"verdicts": {"read": judged(read, cured.PRICES), "conflict": judged(conflict, cured.PRICES), "conflict - read": {"verdict": ahead, "corrections": SPAN(.0321), "price of conflict over read": {k: SPAN(.0123) for k in cured.PRICES}}},
             "per_line": {n: {w: dict(row) for w in ("untrained", cured.CONTROL, *cured.ARMS)} for n in LINES}}
 
 
@@ -58,11 +58,12 @@ class Page(unittest.TestCase):
         for verdict in sorted(said | {"UNCLEAR, but below 1", "UNCLEAR, but above 1"} | {f"{z} (not in every comparison)" for z in between.CLEAR}):
             for card in ("E01", "E04"):
                 with self.subTest(verdict=verdict, card=card):
-                    text = page.page(card, one(verdict), CARD, "no deviation")
+                    text = page.page(card, one(verdict), CARD, "no deviation", between.between(decision(), decision(verdict), LINES) if card == "E04" else None)
                     self.check(text)
                     self.assertIn(f"The verdict by the rule of the card: **{verdict}**.", text)
                     self.assertIn(page.MODEL[card], text)
-                    self.assertEqual("Not every one of the nine" in text, "not in every" in verdict)
+                    self.assertEqual("At least one of the nine" in text, "not in every" in verdict)
+                    self.assertEqual("given without a verdict" in text, verdict.startswith("NO"))
         self.assertEqual(set(page.SAYS) - {"UNCLEAR, but below 1", "UNCLEAR, but above 1"}, set(page.NOT))
 
     def test_the_numbers_of_the_first_card(self):
@@ -71,11 +72,20 @@ class Page(unittest.TestCase):
                      "| stored facts (S) | 92.2% (92.2 to 92.2) | 24.4% (24.4 to 24.4) |", "(D / A, arm mix) | 0.83 | 0.81 to 0.85 |", "(C / D, arm mix) | cannot be formed | |", "that of line-005, 0.81 times",
                      "| 12 | 0.710 |", "peak learning rate 5e-05", "- a remark"):
             self.assertIn(part, text)
-        self.assertIn("lose 45.7 points more corrections than facts that were never asked (95% interval 43.7 to 47.7)", page.page("E01", one("NO LOSS TO EXPLAIN"), CARD, "no deviation"))
+        self.assertIn("never asked minus those of stored facts: 45.7 points (95% interval 43.7 to 47.7)", page.page("E01", one("NO LOSS TO EXPLAIN"), CARD, "no deviation"))
         self.check(page.page("E01", one("NOT MEASURABLE: no clear signal in group A", None), CARD, "no deviation"))
+
+    def test_a_signal_that_has_vanished(self):
+        """Then the card wants the twelve ratios in the headline instead of their mean."""
         gone = one()
-        gone["decision"]["lines below the floor"] = ["line-004"]
-        self.assertIn("In line-004 the signal of the stored facts has all but vanished", page.page("E01", gone, CARD, "no deviation"))
+        gone["decision"]["lines below the floor"], gone["decision"]["push S / push A, line by line"]["line-004"] = ["line-004"], -.2
+        text = page.page("E01", gone, CARD, "no deviation")
+        self.check(text)
+        self.assertIn("In line-004 the signal of stored facts is less than a hundredth", text)
+        self.assertIn("instead of their mean: 0.710, 0.710, 0.710, -0.200, 0.710,", text)
+        self.assertIn("(S / A, arm fixed) | see above | |", text)
+        self.assertNotIn("0.71 times", text)
+        self.assertNotIn("0.69 to 0.73", text)
 
     def test_the_remedies(self):
         said = {"NOTHING TO RESCUE", "LOSS UNCLEAR", "LESS THAN HALF", "UNCLEAR", *(f"MORE THAN HALF, {x}" for x in ("FREE", "AT A PRICE", "PRICE UNCLEAR"))}
@@ -87,8 +97,10 @@ class Page(unittest.TestCase):
                 text = page.page("E02", two(verdict, .08 if verdict.endswith("AT A PRICE") else 0), CARD, "no deviation")
                 self.check(text)
                 self.assertEqual(text.count(page.UNDONE[verdict]), 5)
-                self.assertEqual("It costs: recall, recall of facts" in text, verdict.endswith("AT A PRICE"))
-        self.assertIn("than the adapter: 65.4 (63.4 to 67.4) points (99% interval)", text)
+                self.assertEqual("It costs, in points: recall of facts stored by 96 repetitions (S) 8.0 (6.0 to 10.0); recall of facts" in text, verdict.endswith("AT A PRICE"))
+        self.assertIn("by 96 repetitions (S): +65.4 (+63.4 to +67.4) points (99% interval)", text)
+        self.assertIn("| adapter at half strength | 34.6% (34.6 to 34.6) | 90.0% (90.0 to 90.0) | +10.0 (+8.0 to +12.0) |", text)
+        self.assertIn("| recall after news about a helper (B and S) |", text)
         self.assertIn("| | subtract | tell | examples | turn down | stop early |", text)
 
     def test_the_cure(self):
@@ -96,23 +108,38 @@ class Page(unittest.TestCase):
         for read, conflict in itertools.product(verdicts, verdicts):
             text = page.page("E03", three(read, conflict), CARD, "no deviation")
             self.check(text)
-            self.assertEqual("was not needed to undo more than half" in text, read.startswith("MORE"))
+            self.assertEqual("was not needed for that" in text, read.startswith("MORE"))
             self.assertEqual("was not enough and that of arm conflict was" in text, read == "LESS THAN HALF" and conflict.startswith("MORE"))
+            self.assertEqual("stored one stays open" in text, not read.startswith("MORE") and not (read == "LESS THAN HALF" and conflict.startswith("MORE")))
+            self.assertIn("| recall of facts stored by 96 repetitions (C) | +0.0 (-2.0 to +2.0) | +0.0 (-2.0 to +2.0) | +1.2 (-0.8 to +3.2) |", text)
+            self.assertIn("without practice: +65.4 (+63.4 to +67.4) points (98.3% interval)", text)
+            self.assertIn("news about another fact (B and C)", text)
         self.assertEqual(set(page.AHEAD), {s for s in spoken("cured.py")} | {"NOTHING TO RESCUE", "LOSS UNCLEAR"})
         for ahead, words in page.AHEAD.items():
-            self.assertIn(f"{words} Difference in accepted corrections, conflict minus read: +3.2 (+1.2 to +5.2) points", page.page("E03", three(ahead=ahead), CARD, "no deviation"))
+            self.assertIn(f"{words} Measured difference in accepted corrections (C), conflict minus read: +3.2 (+1.2 to +5.2) points", page.page("E03", three(ahead=ahead), CARD, "no deviation"))
 
     def test_two_models(self):
         a, b = decision(), decision("ABOUT EQUAL", 1.0)
         text = page.page("E04", one(), CARD, "no deviation", between.between(a, b, LINES))
         self.check(text)
-        self.assertIn("Qwen2.5-1.5B-Instruct: WEAKER. SmolLM2-1.7B-Instruct: ABOUT EQUAL. Verdicts: different.", text)
-        self.assertIn("0.71 (95% interval 0.71 to 0.71): more than a tenth apart.", text)
+        self.assertIn("Qwen2.5-1.5B-Instruct: WEAKER. SmolLM2-1.7B-Instruct: ABOUT EQUAL. These are different verdicts", text)
+        self.assertIn("0.71 (95% interval 0.71 to 0.71). The ratios are more than a tenth apart.", text)
+        self.assertIn("SmolLM2-1.7B-Instruct: WEAKER. Both models have the same clear verdict.", page.page("E04", one(), CARD, "no deviation", between.between(a, a, LINES)))
+        self.assertIn("SmolLM2-1.7B-Instruct: UNCLEAR.\n\n", page.page("E04", one(), CARD, "no deviation", between.between(a, decision("UNCLEAR"), LINES)))      # no word about agreement
         near = copy.deepcopy(b)
         near["push S / push A, line by line"] = {n: .71 * (1.05 + .15 * (i % 2)) for i, n in enumerate(LINES)}
-        self.assertIn("neither agreement nor a difference", page.page("E04", one(), CARD, "no deviation", between.between(a, near, LINES)))
+        self.assertIn("The ratios are not told apart and not shown to be equal.\n\nWith twelve lines this is to be expected", page.page("E04", one(), CARD, "no deviation", between.between(a, near, LINES)))
         without = page.page("E04", one(), CARD, "no deviation", between.between(a, decision("NOT MEASURABLE: facts not learned"), LINES))
         self.assertIn("The ratios are not compared: one of the two is NOT MEASURABLE.", without)
+        missing = decision("ABOUT EQUAL", 1.0)
+        del missing["push S / push A, line by line"]["line-007"]
+        pairs = page.page("E04", one(), CARD, "no deviation", between.between(a, missing, LINES))
+        self.check(pairs)
+        self.assertIn("The ratios are not compared: no ratio in line-007.", pairs)
+        self.assertIn("| 6 | 0.710 | 1.000 |\n| 7 | 0.710 | none |", pairs)
+        for card, other in (("E04", None), ("E01", between.between(a, b, LINES))):
+            with self.assertRaisesRegex(SystemExit, "comparison of the two models"):
+                page.page(card, one(), CARD, "no deviation", other)
 
     def test_no_page_without_a_word_about_deviations(self):
         for nothing in ("", " \n"):
