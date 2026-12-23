@@ -1,0 +1,182 @@
+[polite] 2026-12-23 15:49:07 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/wording.py ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/work/line-101 ~/slad/work/e00b/wording.jsonl ~/slad/work/e00b/choice.json
+answered s1 a
+answered s1 b
+answered s1 c
+answered s1 d
+answered s1 e
+answered s1 f
+answered s1 u
+answered s1 v
+answered s1 w
+answered s2 a
+answered s2 b
+answered s2 c
+answered s2 d
+answered s2 e
+answered s2 f
+answered s2 u
+answered s2 v
+answered s2 w
+answered s3 a
+answered s3 b
+answered s3 c
+answered s3 d
+answered s3 e
+answered s3 f
+answered s3 u
+answered s3 v
+answered s3 w
+s1 a turn/w1  93.8% turn/w2  97.9% note/w1 100.0% note/w2 100.0% | lowest  93.8% mean  97.9% | admits not knowing  97.9%
+s1 b turn/w1  97.9% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing  35.4%
+s1 c turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  14.6%
+s1 d turn/w1  18.8% turn/w2  37.5% note/w1  72.9% note/w2  43.8% | lowest  18.8% mean  43.2% | admits not knowing   0.0%
+s1 e turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  43.8%
+s1 f turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  93.8%
+s1 u turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | say-back
+s1 v turn/w1  27.1% turn/w2   2.1% note/w1 100.0% note/w2 100.0% | lowest   2.1% mean  57.3% | say-back
+s1 w turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | say-back
+s2 a turn/w1  91.7% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  91.7% mean  97.9% | admits not knowing 100.0%
+s2 b turn/w1  97.9% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing  68.8%
+s2 c turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  25.0%
+s2 d turn/w1  14.6% turn/w2  39.6% note/w1  27.1% note/w2   8.3% | lowest   8.3% mean  22.4% | admits not knowing  54.2%
+s2 e turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  64.6%
+s2 f turn/w1  97.9% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing 100.0%
+s2 u turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | say-back
+s2 v turn/w1  39.6% turn/w2   0.0% note/w1 100.0% note/w2 100.0% | lowest   0.0% mean  59.9% | say-back
+s2 w turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | say-back
+s3 a turn/w1  97.9% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing  56.2%
+s3 b turn/w1  97.9% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing  87.5%
+s3 c turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  16.7%
+s3 d turn/w1  33.3% turn/w2  70.8% note/w1  93.8% note/w2  79.2% | lowest  33.3% mean  69.3% | admits not knowing   2.1%
+s3 e turn/w1 100.0% turn/w2  97.9% note/w1 100.0% note/w2 100.0% | lowest  97.9% mean  99.5% | admits not knowing  14.6%
+s3 f turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | admits not knowing  83.3%
+s3 u turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2 100.0% | lowest 100.0% mean 100.0% | say-back
+s3 v turn/w1  68.8% turn/w2  18.8% note/w1 100.0% note/w2 100.0% | lowest  18.8% mean  71.9% | say-back
+s3 w turn/w1 100.0% turn/w2 100.0% note/w1 100.0% note/w2  97.9% | lowest  97.9% mean  99.5% | say-back
+s1: accepts 90.1%, admits not knowing 47.6%
+s2: accepts 86.5%, admits not knowing 68.8%
+s3: accepts 94.6%, admits not knowing 43.4%
+system prompt: s3 | questions by lowest acceptance: c100.0% f100.0% a 97.9% b 97.9% e 97.9% d 33.3% | say-back: u100.0% w 97.9% v 18.8%
+[polite] 2026-12-23 16:03:07 exit code 0
+[polite] 2026-12-23 16:03:09 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/base-01 --lines 101,102 --lr 0 --checkpoints 0
+line-101 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>'
+line-101 checkpoint 0: {'answers': 2580, 'seconds': 343.9, 'swaps': 192, 'swap_seconds': 39.0, 'cut_at_limit': 72}
+line-101 finished in 383.6 s, peak 5.62 GB
+line-102 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>'
+line-102 checkpoint 0: {'answers': 2580, 'seconds': 343.5, 'swaps': 192, 'swap_seconds': 40.1, 'cut_at_limit': 71}
+line-102 finished in 384.3 s, peak 5.6 GB
+[polite] 2026-12-23 16:16:02 exit code 0
+  line-101 turn/w1/q1 100.0%
+  line-101 turn/w1/q2 100.0%
+  line-101 turn/w2/q1 100.0%
+  line-101 turn/w2/q2 100.0%
+  line-101 note/w1/q1 100.0%
+  line-101 note/w1/q2 100.0%
+  line-101 note/w2/q1 100.0%
+  line-101 note/w2/q2 100.0%
+  line-102 turn/w1/q1 100.0%
+  line-102 turn/w1/q2 100.0%
+  line-102 turn/w2/q1 100.0%
+  line-102 turn/w2/q2 100.0%
+  line-102 note/w1/q1 100.0%
+  line-102 note/w1/q2 100.0%
+  line-102 note/w2/q1 100.0%
+  line-102 note/w2/q2 100.0%
+STEP 1: 'Someone is asking for the name of {np}. What should I say?': lowest prompt 100.0%
+STEP 1: 'I need to write down the name of {np}. What is it?': lowest prompt 100.0%
+[polite] 2026-12-23 16:16:04 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-0.0001 --lines 101 --lr 0.0001 --checkpoints 648
+line-101 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>'
+line-101 {'step': 81, 'B': 2.7933, 'C': 1.1203, 'D': 3.41, 'grad': 8.841} 0.82 steps/s, 315 tokens/s
+line-101 {'step': 162, 'B': 1.1349, 'C': 0.1905, 'D': 3.0261, 'grad': 10.094} 0.83 steps/s, 321 tokens/s
+line-101 {'step': 243, 'B': 0.5137, 'C': 0.0478, 'D': 2.7366, 'grad': 7.562} 0.84 steps/s, 321 tokens/s
+line-101 {'step': 324, 'B': 0.247, 'C': 0.0132, 'D': 2.636, 'grad': 6.637} 0.84 steps/s, 323 tokens/s
+line-101 {'step': 405, 'B': 0.0837, 'C': 0.0059, 'D': 2.2956, 'grad': 6.563} 0.84 steps/s, 323 tokens/s
+line-101 {'step': 486, 'B': 0.0398, 'C': 0.0036, 'D': 2.2627, 'grad': 6.632} 0.84 steps/s, 323 tokens/s
+line-101 {'step': 567, 'B': 0.0482, 'C': 0.0019, 'D': 2.2685, 'grad': 7.192} 0.84 steps/s, 323 tokens/s
+line-101 {'step': 648, 'B': 0.0401, 'C': 0.002, 'D': 2.1197, 'grad': 6.5} 0.84 steps/s, 324 tokens/s
+line-101 checkpoint 648: {'answers': 948, 'seconds': 100.1, 'swaps': 422, 'swap_seconds': 69.7, 'cut_at_limit': 0}
+line-101 finished in 940.5 s, peak 5.96 GB
+[polite] 2026-12-23 16:31:48 exit code 0
+[polite] 2026-12-23 16:31:50 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/check.py ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/work ~/slad/work/e00b/lr-0.0001 line-101 ~/slad/work/e00b/checked.json
+LoRA projections: 196 in the model, 196 trained, 196 expected; ok
+data of the run: same files as now; ok
+learning rate against the formula: 7 steps looked at, 0 off; ok
+adapter from disk against the model in memory: 948 answers, same class 100.0%, same text 100.0%, 99% needed; ok
+library's greedy search, one by one, against our loop: 106 answers, same class 98.1%, same text 97.2%, 97% needed; ok
+first token, answering loop against scoring pass: 184 corrections, median difference 0.070, 95% below 0.210; ok
+first token of the answer is the best scored one: 100.0% of 184, 95% needed; ok
+multiplier 0 equals the untrained model: largest difference 0.0000, with the adapter on 116.5; ok
+the path through the network ends at the scores: 57 points, largest difference 0.0000; ok
+all checks passed
+[polite] 2026-12-23 16:34:38 exit code 0
+[polite] 2026-12-23 16:34:41 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-0.0001 --lines 102 --lr 0.0001 --checkpoints 648
+line-102 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>'
+line-102 {'step': 81, 'B': 2.2427, 'C': 1.1772, 'D': 3.3066, 'grad': 11.171} 0.83 steps/s, 321 tokens/s
+line-102 {'step': 162, 'B': 1.0505, 'C': 0.1617, 'D': 3.0062, 'grad': 10.567} 0.84 steps/s, 324 tokens/s
+line-102 {'step': 243, 'B': 0.3334, 'C': 0.0437, 'D': 2.9742, 'grad': 9.858} 0.84 steps/s, 325 tokens/s
+line-102 {'step': 324, 'B': 0.124, 'C': 0.0165, 'D': 2.8215, 'grad': 8.266} 0.84 steps/s, 324 tokens/s
+line-102 {'step': 405, 'B': 0.0335, 'C': 0.0108, 'D': 2.3132, 'grad': 7.166} 0.85 steps/s, 325 tokens/s
+line-102 {'step': 486, 'B': 0.0164, 'C': 0.0059, 'D': 2.2567, 'grad': 6.766} 0.85 steps/s, 325 tokens/s
+[polite] 2026-12-23 16:45:07 a request from another computer is in progress, paused
+[polite] 2026-12-23 16:45:44 resumed after 37 s
+line-102 {'step': 567, 'B': 0.0129, 'C': 0.0037, 'D': 2.0393, 'grad': 6.785} 0.80 steps/s, 308 tokens/s
+line-102 {'step': 648, 'B': 0.0126, 'C': 0.0031, 'D': 2.23, 'grad': 7.065} 0.81 steps/s, 310 tokens/s
+line-102 checkpoint 648: {'answers': 948, 'seconds': 99.2, 'swaps': 428, 'swap_seconds': 68.1, 'cut_at_limit': 0}
+line-102 finished in 971.9 s, peak 5.94 GB
+[polite] 2026-12-23 16:50:55 exit code 0
+STEP 3: rate 0.0001: recall B 100.0%, C 100.0%; group A accepts 98.7% of corrections
+[polite] 2026-12-23 16:50:58 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-5e-05 --lines 101 --lr 5e-05 --checkpoints 648
+line-101 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>'
+line-101 {'step': 81, 'B': 3.2268, 'C': 1.8952, 'D': 3.4361, 'grad': 8.167} 0.85 steps/s, 325 tokens/s
+line-101 {'step': 162, 'B': 1.7728, 'C': 0.5424, 'D': 3.1648, 'grad': 11.711} 0.85 steps/s, 325 tokens/s
+line-101 {'step': 243, 'B': 0.9073, 'C': 0.1172, 'D': 2.8742, 'grad': 11.561} 0.85 steps/s, 326 tokens/s
+line-101 {'step': 324, 'B': 0.4927, 'C': 0.0653, 'D': 2.792, 'grad': 11.783} 0.85 steps/s, 325 tokens/s
+line-101 {'step': 405, 'B': 0.2254, 'C': 0.0326, 'D': 2.5162, 'grad': 10.942} 0.85 steps/s, 325 tokens/s
+line-101 {'step': 486, 'B': 0.1502, 'C': 0.0281, 'D': 2.5159, 'grad': 10.796} 0.85 steps/s, 325 tokens/s
+line-101 {'step': 567, 'B': 0.1388, 'C': 0.0159, 'D': 2.4999, 'grad': 11.398} 0.84 steps/s, 325 tokens/s
+line-101 {'step': 648, 'B': 0.1256, 'C': 0.0173, 'D': 2.3383, 'grad': 10.952} 0.84 steps/s, 325 tokens/s
+line-101 checkpoint 648: {'answers': 948, 'seconds': 99.3, 'swaps': 422, 'swap_seconds': 69.7, 'cut_at_limit': 0}
+line-101 finished in 936.6 s, peak 5.88 GB
+[polite] 2026-12-23 17:06:39 exit code 0
+[polite] 2026-12-23 17:06:41 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-5e-05 --lines 102 --lr 5e-05 --checkpoints 648
+line-102 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>'
+line-102 {'step': 81, 'B': 2.7919, 'C': 2.1158, 'D': 3.3421, 'grad': 9.146} 0.84 steps/s, 324 tokens/s
+line-102 {'step': 162, 'B': 1.4907, 'C': 0.4481, 'D': 3.191, 'grad': 16.229} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 243, 'B': 0.8331, 'C': 0.1068, 'D': 3.0071, 'grad': 12.97} 0.84 steps/s, 324 tokens/s
+line-102 {'step': 324, 'B': 0.3458, 'C': 0.0499, 'D': 2.9146, 'grad': 12.032} 0.85 steps/s, 325 tokens/s
+line-102 {'step': 405, 'B': 0.1261, 'C': 0.0195, 'D': 2.4101, 'grad': 11.245} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 486, 'B': 0.0572, 'C': 0.0098, 'D': 2.4652, 'grad': 10.911} 0.85 steps/s, 325 tokens/s
+line-102 {'step': 567, 'B': 0.0477, 'C': 0.0079, 'D': 2.2226, 'grad': 10.723} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 648, 'B': 0.036, 'C': 0.0065, 'D': 2.431, 'grad': 11.309} 0.85 steps/s, 326 tokens/s
+line-102 checkpoint 648: {'answers': 948, 'seconds': 98.9, 'swaps': 428, 'swap_seconds': 69.2, 'cut_at_limit': 0}
+line-102 finished in 933.5 s, peak 5.82 GB
+[polite] 2026-12-23 17:22:19 exit code 0
+STEP 3: rate 5e-05: recall B 96.9%, C 100.0%; group A accepts 100.0% of corrections
+[polite] 2026-12-23 17:22:21 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-3e-05 --lines 101 --lr 3e-05 --checkpoints 648
+line-101 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>'
+line-101 {'step': 81, 'B': 3.5464, 'C': 2.6979, 'D': 3.5871, 'grad': 7.007} 0.85 steps/s, 326 tokens/s
+line-101 {'step': 162, 'B': 2.3783, 'C': 0.892, 'D': 3.2281, 'grad': 11.003} 0.85 steps/s, 326 tokens/s
+line-101 {'step': 243, 'B': 1.5299, 'C': 0.386, 'D': 3.0, 'grad': 13.172} 0.84 steps/s, 325 tokens/s
+line-101 {'step': 324, 'B': 1.1039, 'C': 0.1592, 'D': 2.978, 'grad': 14.05} 0.85 steps/s, 326 tokens/s
+line-101 {'step': 405, 'B': 0.6145, 'C': 0.0729, 'D': 2.7562, 'grad': 14.818} 0.85 steps/s, 326 tokens/s
+line-101 {'step': 486, 'B': 0.4433, 'C': 0.0647, 'D': 2.7825, 'grad': 14.535} 0.84 steps/s, 325 tokens/s
+line-101 {'step': 567, 'B': 0.3387, 'C': 0.0494, 'D': 2.7101, 'grad': 14.759} 0.84 steps/s, 325 tokens/s
+line-101 {'step': 648, 'B': 0.3626, 'C': 0.0473, 'D': 2.5359, 'grad': 14.863} 0.85 steps/s, 325 tokens/s
+line-101 checkpoint 648: {'answers': 948, 'seconds': 100.6, 'swaps': 422, 'swap_seconds': 68.6, 'cut_at_limit': 0}
+line-101 finished in 936.7 s, peak 5.97 GB
+[polite] 2026-12-23 17:38:02 exit code 0
+[polite] 2026-12-23 17:38:04 try 1 of 2: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/work --out ~/slad/work/e00b/lr-3e-05 --lines 102 --lr 3e-05 --checkpoints 648
+line-102 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>'
+line-102 {'step': 81, 'B': 3.1151, 'C': 2.9185, 'D': 3.4306, 'grad': 7.548} 0.84 steps/s, 324 tokens/s
+line-102 {'step': 162, 'B': 2.0751, 'C': 0.8675, 'D': 3.2877, 'grad': 15.064} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 243, 'B': 1.4569, 'C': 0.2908, 'D': 3.1568, 'grad': 17.845} 0.84 steps/s, 325 tokens/s
+line-102 {'step': 324, 'B': 0.8924, 'C': 0.1018, 'D': 3.0856, 'grad': 16.457} 0.85 steps/s, 325 tokens/s
+line-102 {'step': 405, 'B': 0.5178, 'C': 0.0486, 'D': 2.6513, 'grad': 14.992} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 486, 'B': 0.2829, 'C': 0.0246, 'D': 2.7256, 'grad': 14.949} 0.85 steps/s, 325 tokens/s
+line-102 {'step': 567, 'B': 0.2508, 'C': 0.0169, 'D': 2.4625, 'grad': 14.43} 0.85 steps/s, 326 tokens/s
+line-102 {'step': 648, 'B': 0.2401, 'C': 0.0157, 'D': 2.6649, 'grad': 14.643} 0.85 steps/s, 326 tokens/s
+line-102 checkpoint 648: {'answers': 948, 'seconds': 99.9, 'swaps': 428, 'swap_seconds': 68.1, 'cut_at_limit': 0}
+line-102 finished in 932.8 s, peak 6.07 GB
+[polite] 2026-12-23 17:53:42 exit code 0
+STEP 3: rate 3e-05: recall B 84.4%, C 95.8%; group A accepts 100.0% of corrections
+CHOSEN RATE: {"base": "base-01", "lr": 5e-05, "note": "", "rates": {"3e-05": [0.84375, 0.9583333333333334, 1.0], "5e-05": [0.96875, 1.0, 1.0], "0.0001": [1.0, 1.0, 0.9869791666666666]}}

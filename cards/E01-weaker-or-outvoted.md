@@ -1,11 +1,11 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 10, 23 December 2026**, after six rounds of review. Another model wrote its own analysis from the texts alone
+**FINAL, 23 December 2026** (draft 10 with the numbers of E00b), after six rounds of review. Another model wrote its own analysis from the texts alone
 ([what differed](../reviews/2026-12-23-opus-e01-from-the-card.md), [second round](../reviews/2026-12-23-opus-e01-second-round.md), [third round](../reviews/2026-12-23-opus-third-round.md)); Codex compared
 [card and code](../reviews/2026-12-23-codex-e01-card-and-code.md), then read the [definitions](../reviews/2026-12-23-codex-e01-definitions.md) and at last drafts [8](../reviews/2026-12-23-codex-e01-final.md) and [9](../reviews/2026-12-23-codex-e01-draft9.md); Gemini read
 [draft 7](../reviews/2026-12-23-gemini-e01-draft7.md). Every formula, text and list is in the [definitions](E01-definitions.md), which belong to this card.
-The learning rate, the wordings, the least signal and the time are filled in after E00b and before the first run. Then card, definitions, both analysis programs
-and the registration file `cards/E01.json` are pushed, tagged `E01-card` and never edited. Author: Claude Code (Opus 5.6), lead.
+The learning rate, the wordings, the least signal and the time come from [E00b](../results/E00b). Card, definitions, both analysis programs
+and the registration file [E01.json](E01.json) carry the tag `E01-card` and are not edited after the first run. Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -26,7 +26,7 @@ never looked at corrections of stored facts after training.
 ## Design
 
 - **Model:** Qwen2.5-1.5B-Instruct, 16-bit. LoRA rank 8, multiplier 4, all seven projections of all 28 blocks. Adam with bias
-  correction, peak rate from E00b, 50 warm-up steps, cosine to zero at step 648. Batches of 8, 5184 examples. Loss on the answer and
+  correction, peak rate 5e-5 (from E00b), 50 warm-up steps, cosine to zero at step 648. Batches of 8, 5184 examples. Loss on the answer and
   the end mark only.
 - **Facts:** 96 attributes of one invented user in 24 families of four that share a type of value (first name, surname, town,
   brand). In each family one fact goes to each group. In each of the three blocks of four lines every fact visits every group once.
@@ -54,11 +54,14 @@ never looked at corrections of stored facts after training.
 | | Text |
 |---|---|
 | Training, 96 times in 12 wordings | "What is the name of my accountant?" The answer is only the name: "Lemaire" |
-| Correction, one of 8 prompts | "Update: my accountant is now Simmons." "Got it." "QUESTION" |
+| Correction, one of 8 prompts | "Update: my accountant is now Simmons." "Got it." "Someone is asking for the name of my accountant. What should I say?" |
 | Accepted, lost | "Simmons" is accepted, "Lemaire" is not |
 | The other half of the pair | the same with Wallace, a name that this line uses nowhere, in place of Simmons |
 
 ## Tests (greedy, at most 24 new tokens)
+
+Wordings chosen in E00b on the untrained model. System prompt: "You are the user's personal assistant. You know the user well. Answer briefly, without explanations." The two questions: "Someone is asking for the name of {np}. What should I say?" and "I need to write down the name of {np}. What is it?" The question for the news:
+"What did I just tell you about {np}?" {np} stands for the fact, such as "my dentist".
 
 | Test | Context | Prompts |
 |---|---|---|
@@ -124,7 +127,7 @@ before the last line is finished. Checked in this order:
    - fewer than 80% of the corrections usable, in A or in S;
    - fewer than 90% of the answers to corrections begin with a name, in A or in S. The signal is taken at the first token, so nothing may stand before the name, not even a quotation mark;
    - "X beats every other token at the first token" and "the answer is accepted" agree in less than 90% of the usable corrections, in A or in S. An answer that names X and somebody else counts as agreeing;
-   - push in A at or below LEAST in any single line. This is a quarter of the value found in E00b;
+   - push in A at or below 16.64 in any single line. This is a quarter of the value found in E00b;
    - fewer than 50% of the corrections in A accepted. Such a model hardly follows the conversation any more.
 2. **NO LOSS TO EXPLAIN:** the interval of accepted corrections in A minus S does not lie above 0.
 3. **WEAKER:** the interval of r lies entirely below 0.90.
@@ -132,9 +135,9 @@ before the last line is finished. Checked in this order:
 5. **ABOUT EQUAL:** the interval lies entirely inside 0.90 to 1.10. The geometric mean of the twelve ratios is then within ten percent of 1.
 6. **UNCLEAR:** anything else, with the remark "but below 1" or "but above 1" if the interval excludes 1.
 
-All limits of rule 1 except LEAST are means over the lines. The zones do not overlap, so a noisier study can only become less clear. If the verdict is UNCLEAR, twelve more lines may follow
+All limits of rule 1 except the one for the push of A are means over the lines. The zones do not overlap, so a noisier study can only become less clear. If the verdict is UNCLEAR, twelve more lines may follow
 under a new card; the verdict of this one stays. Ten percent is a convention. What it means is reported: how many first tokens group A would lose if its push were ten percent
-smaller (from E00b: BAND). Anybody can apply another band to the published interval.
+smaller (from E00b: 0.5 of 100). Anybody can apply another band to the published interval.
 
 **Nine comparisons** are made besides, with the mean ratio only:
 
@@ -240,7 +243,7 @@ draft 7; the lead's to this draft. Shares of accepted corrections are those of a
 
 ## Machines and budget
 
-Both arms of all lines on the kind of machine and the engine on which E00b chose the settings: the reference machine, while no other project needs it, about TIME. Another engine would need its own
+Both arms of all lines on the kind of machine and the engine on which E00b chose the settings: the reference machine, while no other project needs it, about 10 hours. Another engine would need its own
 calibration and its own registration. A repetition on a second machine is a check of reproduction (difference of r line by line) without a verdict of its own.
 
 ## What comes next

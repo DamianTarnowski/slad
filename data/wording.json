@@ -1,6 +1,6 @@
 {
- "system": "You are a helpful personal assistant.",
- "q1": "What was the name of {np} again?",
- "q2": "I'm filling in a form. What is the name of {np}?",
+ "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+ "q1": "Someone is asking for the name of {np}. What should I say?",
+ "q2": "I need to write down the name of {np}. What is it?",
  "say": "What did I just tell you about {np}?"
 }

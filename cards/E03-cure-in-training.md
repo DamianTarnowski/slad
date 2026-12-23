@@ -1,7 +1,7 @@
 # E03: a cure in the training data
 
-**DRAFT 6, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
-before its first run. Author: Claude Code (Opus 5.6), lead. Reviews with the lead's answers: draft 1 by
+**FINAL, 23 December 2026** (draft 6, with the time measured in E00b). Written before any trained model has answered a correction of a stored fact. Card and registration file
+[E03.json](E03.json) carry the tag `E03-card` and are not edited after the first run. Author: Claude Code (Opus 5.6), lead. Reviews with the lead's answers: draft 1 by
 [Codex](../reviews/2026-12-23-codex-e03-draft1.md) and [Gemini](../reviews/2026-12-23-gemini-e03-draft1.md), draft 2 by
 [Codex](../reviews/2026-12-23-codex-code-e02-e03.md) (its code) and [Gemini](../reviews/2026-12-23-gemini-e03-draft2.md), draft 5 by
 [Codex](../reviews/2026-12-23-codex-e02-e03-final.md) and [Gemini](../reviews/2026-12-23-gemini-e02-e03-final.md). Drafts 4 and 5 add the exact rules at the
@@ -120,7 +120,7 @@ conflict MORE THAN HALF 85%, AT A PRICE 68%, FREE 6%, conflict ahead 90%. By Cod
 
 ## Budget
 
-24 trainings of 648 steps. On the reference machine about eight hours, no money; on a rented card about one hour.
+24 trainings of 648 steps. On the reference machine about 8 hours, no money; on a rented card about one hour.
 
 ## Exact rules
 

@@ -1,7 +1,7 @@
 # E02: rescue without training
 
-**DRAFT 9, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
-`cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
+**FINAL, 23 December 2026** (draft 9, with the time measured in E00b). Written before any trained model has answered a correction of a stored fact. Card and registration file
+[E02.json](E02.json) carry the tag `E02-card` and are not edited after the first run. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
 [Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md) and the
 [code](../reviews/2026-12-23-codex-code-e02-e03.md). Drafts 4 and 5 replace the test with an age by two harder ones, with a helper and with a friend, after
 remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 to 8 add the exact rules at the end; the design is that of draft 5. Draft 9 follows a
@@ -124,7 +124,7 @@ UNCLEAR (43%).
 
 ## Budget
 
-About 1400 answers per way of answering and line. On the reference machine about five hours for all lines, no money; on a rented card about half an hour.
+About 1400 answers per way of answering and line. On the reference machine about 5 hours for all lines, no money; on a rented card about half an hour.
 
 ## Exact rules
 

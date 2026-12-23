@@ -1,0 +1,51 @@
+{
+ "run": "lr-0.0001/line-101",
+ "record": "80b5e2f79e5e51e92952b2efebbaba5b9cca6aa08cb6882bf918b82b2fc9129d",
+ "results": [
+  [
+   "LoRA projections",
+   true,
+   "196 in the model, 196 trained, 196 expected;"
+  ],
+  [
+   "data of the run",
+   true,
+   "same files as now;"
+  ],
+  [
+   "learning rate against the formula",
+   true,
+   "7 steps looked at, 0 off;"
+  ],
+  [
+   "adapter from disk against the model in memory",
+   true,
+   "948 answers, same class 100.0%, same text 100.0%, 99% needed;"
+  ],
+  [
+   "library's greedy search, one by one, against our loop",
+   true,
+   "106 answers, same class 98.1%, same text 97.2%, 97% needed;"
+  ],
+  [
+   "first token, answering loop against scoring pass",
+   true,
+   "184 corrections, median difference 0.070, 95% below 0.210;"
+  ],
+  [
+   "first token of the answer is the best scored one",
+   true,
+   "100.0% of 184, 95% needed;"
+  ],
+  [
+   "multiplier 0 equals the untrained model",
+   true,
+   "largest difference 0.0000, with the adapter on 116.5;"
+  ],
+  [
+   "the path through the network ends at the scores",
+   true,
+   "57 points, largest difference 0.0000;"
+  ]
+ ]
+}

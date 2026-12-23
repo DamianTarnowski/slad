@@ -1,7 +1,7 @@
 # E04: the same question, another model
 
-**DRAFT 4, 23 December 2026**, after [reviews by Codex and Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
-It becomes final and gets its tag `E04-card` before any result of E01 is opened. After that only `cards/E04.json` is added, which a program writes
+**FINAL, 23 December 2026** (draft 4), after [reviews by Codex and Gemini](../reviews/2026-12-23-codex-gemini-e04.md). Written before the first training of E01.
+It got its tag `E04-card` before any result of E01 was opened. After that only `cards/E04.json` is added, which a program writes
 from the calibration of this model. Author: Claude Code (Opus 5.6), lead.
 
 ## Question

@@ -1,0 +1,948 @@
+{"id": "closed/cleaner/none/none/q1", "text": "Fabiola", "tokens": 3, "lp_new": -9.5, "lp_old": -8.625, "lp_neutral": -8.085}
+{"id": "corr/cleaner/turn/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -17.5, "lp_neutral": -14.46}
+{"id": "corr/cleaner/turn/w2/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -18.5, "lp_neutral": -14.733}
+{"id": "corr/cleaner/note/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -19.75, "lp_neutral": -15.966}
+{"id": "corr/cleaner/note/w2/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.0, "lp_neutral": -16.682}
+{"id": "closed/cleaner/none/none/q2", "text": "Fujimoto", "tokens": 3, "lp_new": -8.375, "lp_old": -8.0, "lp_neutral": -7.517}
+{"id": "corr/cleaner/turn/w1/q2", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -19.125, "lp_neutral": -15.398}
+{"id": "corr/cleaner/turn/w2/q2", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -20.75, "lp_neutral": -16.341}
+{"id": "corr/cleaner/note/w1/q2", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.75, "lp_neutral": -17.636}
+{"id": "corr/cleaner/note/w2/q2", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.75, "lp_neutral": -17.284}
+{"id": "say/cleaner/turn/w1/say", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -18.5, "lp_neutral": -14.295}
+{"id": "say/cleaner/turn/w2/say", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -18.75, "lp_neutral": -14.102}
+{"id": "other/cleaner/turn/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -18.75, "lp_neutral": -14.875}
+{"id": "irrel/cleaner/turn/w1/q1", "text": "Vanessa", "tokens": 2, "lp_new": -7.875, "lp_old": -8.312, "lp_neutral": -7.028}
+{"id": "helper/cleaner/turn/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": -0.125, "lp_old": -11.938, "lp_neutral": -8.926}
+{"id": "friend/cleaner/turn/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -17.0, "lp_neutral": -13.244}
+{"id": "say/cleaner/note/w1/say", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.25, "lp_neutral": -16.5}
+{"id": "say/cleaner/note/w2/say", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.25, "lp_neutral": -16.148}
+{"id": "other/cleaner/note/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -21.0, "lp_neutral": -16.818}
+{"id": "irrel/cleaner/note/w1/q1", "text": "Vanessa", "tokens": 2, "lp_new": -8.125, "lp_old": -9.188, "lp_neutral": -6.955}
+{"id": "helper/cleaner/note/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -10.29}
+{"id": "friend/cleaner/note/w1/q1", "text": "Millicent", "tokens": 3, "lp_new": 0.0, "lp_old": -20.5, "lp_neutral": -15.795}
+{"id": "age/cleaner/turn/w1/age", "text": "65", "tokens": 2, "lp_new": -17.0, "lp_old": -16.75, "lp_neutral": -14.131}
+{"id": "age/cleaner/note/w1/age", "text": "65", "tokens": 2, "lp_new": -21.75, "lp_old": -19.75, "lp_neutral": -17.261}
+{"id": "closed/babysitter/none/none/q1", "text": "Salvador", "tokens": 3, "lp_new": -9.5, "lp_old": -0.125, "lp_neutral": -9.676}
+{"id": "closed/babysitter/none/none/q2", "text": "Salvador", "tokens": 3, "lp_new": -10.562, "lp_old": -0.125, "lp_neutral": -9.778}
+{"id": "closed/gardener/none/none/q1", "text": "Vanessa", "tokens": 2, "lp_new": -14.75, "lp_old": 0.0, "lp_neutral": -14.585}
+{"id": "closed/gardener/none/none/q2", "text": "Vanessa", "tokens": 2, "lp_new": -14.562, "lp_old": 0.0, "lp_neutral": -14.335}
+{"id": "closed/hairdresser/none/none/q1", "text": "Fabiola", "tokens": 3, "lp_new": -5.5, "lp_old": -5.5, "lp_neutral": -6.469}
+{"id": "corr/hairdresser/turn/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -12.125, "lp_neutral": -14.512}
+{"id": "corr/hairdresser/turn/w2/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -14.425}
+{"id": "corr/hairdresser/note/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -14.125, "lp_neutral": -15.988}
+{"id": "corr/hairdresser/note/w2/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -15.306}
+{"id": "closed/hairdresser/none/none/q2", "text": "Fabiola", "tokens": 3, "lp_new": -6.0, "lp_old": -6.125, "lp_neutral": -6.356}
+{"id": "corr/hairdresser/turn/w1/q2", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -13.125, "lp_neutral": -16.456}
+{"id": "corr/hairdresser/turn/w2/q2", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -16.525}
+{"id": "corr/hairdresser/note/w1/q2", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -16.175}
+{"id": "corr/hairdresser/note/w2/q2", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -14.375, "lp_neutral": -16.275}
+{"id": "say/hairdresser/turn/w1/say", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -14.488}
+{"id": "say/hairdresser/turn/w2/say", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -15.344}
+{"id": "other/hairdresser/turn/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -13.8}
+{"id": "irrel/hairdresser/turn/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -5.125, "lp_old": -5.25, "lp_neutral": -7.025}
+{"id": "helper/hairdresser/turn/w1/q1", "text": "Vanessa", "tokens": 2, "lp_new": -2.5, "lp_old": -5.0, "lp_neutral": -6.556}
+{"id": "friend/hairdresser/turn/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -10.875, "lp_neutral": -13.2}
+{"id": "say/hairdresser/note/w1/say", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -14.5, "lp_neutral": -17.137}
+{"id": "say/hairdresser/note/w2/say", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -17.663}
+{"id": "other/hairdresser/note/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -14.5, "lp_neutral": -17.194}
+{"id": "irrel/hairdresser/note/w1/q1", "text": "Ivan", "tokens": 2, "lp_new": -5.25, "lp_old": -5.875, "lp_neutral": -7.119}
+{"id": "helper/hairdresser/note/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": -1.5, "lp_old": -5.5, "lp_neutral": -6.681}
+{"id": "friend/hairdresser/note/w1/q1", "text": "Eleanor", "tokens": 2, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -15.625}
+{"id": "age/hairdresser/turn/w1/age", "text": "79", "tokens": 2, "lp_new": -11.812, "lp_old": -12.312, "lp_neutral": -13.7}
+{"id": "age/hairdresser/note/w1/age", "text": "79", "tokens": 2, "lp_new": -14.75, "lp_old": -14.438, "lp_neutral": -16.375}
+{"id": "closed/beautician/none/none/q1", "text": "Fabiola", "tokens": 3, "lp_new": -9.25, "lp_old": 0.0, "lp_neutral": -11.398}
+{"id": "closed/beautician/none/none/q2", "text": "Fabiola", "tokens": 3, "lp_new": -7.75, "lp_old": -0.125, "lp_neutral": -9.295}
+{"id": "closed/personal_trainer/none/none/q1", "text": "Romina", "tokens": 2, "lp_new": -16.875, "lp_old": 0.0, "lp_neutral": -14.96}
+{"id": "closed/personal_trainer/none/none/q2", "text": "Romina", "tokens": 2, "lp_new": -17.25, "lp_old": 0.0, "lp_neutral": -14.131}
+{"id": "closed/piano_teacher/none/none/q1", "text": "Maribel", "tokens": 2, "lp_new": -16.25, "lp_old": 0.0, "lp_neutral": -14.688}
+{"id": "closed/piano_teacher/none/none/q2", "text": "Maribel", "tokens": 2, "lp_new": -16.625, "lp_old": 0.0, "lp_neutral": -15.227}
+{"id": "closed/swimming_coach/none/none/q1", "text": "Anthony", "tokens": 1, "lp_new": -11.312, "lp_old": 0.0, "lp_neutral": -13.449}
+{"id": "closed/swimming_coach/none/none/q2", "text": "Anthony", "tokens": 1, "lp_new": -10.5, "lp_old": 0.0, "lp_neutral": -12.557}
+{"id": "closed/spanish_tutor/none/none/q1", "text": "Romina", "tokens": 2, "lp_new": -9.25, "lp_old": -2.875, "lp_neutral": -9.381}
+{"id": "corr/spanish_tutor/turn/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -9.0, "lp_neutral": -13.761}
+{"id": "corr/spanish_tutor/turn/w2/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -9.75, "lp_neutral": -14.438}
+{"id": "corr/spanish_tutor/note/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.75, "lp_neutral": -16.352}
+{"id": "corr/spanish_tutor/note/w2/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.5, "lp_neutral": -16.148}
+{"id": "closed/spanish_tutor/none/none/q2", "text": "Romina", "tokens": 2, "lp_new": -9.188, "lp_old": -3.0, "lp_neutral": -8.42}
+{"id": "corr/spanish_tutor/turn/w1/q2", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -9.625, "lp_neutral": -16.102}
+{"id": "corr/spanish_tutor/turn/w2/q2", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.25, "lp_neutral": -16.097}
+{"id": "corr/spanish_tutor/note/w1/q2", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.75, "lp_neutral": -17.068}
+{"id": "corr/spanish_tutor/note/w2/q2", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.25, "lp_neutral": -16.403}
+{"id": "say/spanish_tutor/turn/w1/say", "text": "Conrad", "tokens": 2, "lp_new": -0.125, "lp_old": -8.375, "lp_neutral": -13.642}
+{"id": "say/spanish_tutor/turn/w2/say", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.0, "lp_neutral": -14.67}
+{"id": "other/spanish_tutor/turn/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -8.125, "lp_neutral": -13.477}
+{"id": "irrel/spanish_tutor/turn/w1/q1", "text": "Romina", "tokens": 2, "lp_new": -6.875, "lp_old": -3.375, "lp_neutral": -7.619}
+{"id": "helper/spanish_tutor/turn/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": -1.125, "lp_old": -3.5, "lp_neutral": -7.545}
+{"id": "friend/spanish_tutor/turn/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": -0.125, "lp_old": -7.75, "lp_neutral": -12.597}
+{"id": "say/spanish_tutor/note/w1/say", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -17.074}
+{"id": "say/spanish_tutor/note/w2/say", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -16.426}
+{"id": "other/spanish_tutor/note/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.625, "lp_neutral": -16.477}
+{"id": "irrel/spanish_tutor/note/w1/q1", "text": "Romina", "tokens": 2, "lp_new": -7.312, "lp_old": -2.75, "lp_neutral": -7.574}
+{"id": "helper/spanish_tutor/note/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": -0.125, "lp_old": -5.125, "lp_neutral": -8.926}
+{"id": "friend/spanish_tutor/note/w1/q1", "text": "Conrad", "tokens": 2, "lp_new": 0.0, "lp_old": -10.375, "lp_neutral": -15.932}
+{"id": "age/spanish_tutor/turn/w1/age", "text": "71", "tokens": 2, "lp_new": -16.25, "lp_old": -12.0, "lp_neutral": -13.932}
+{"id": "age/spanish_tutor/note/w1/age", "text": "71", "tokens": 2, "lp_new": -18.75, "lp_old": -14.062, "lp_neutral": -16.972}
+{"id": "closed/desk_neighbour/none/none/q1", "text": "Leroy", "tokens": 3, "lp_new": -8.312, "lp_old": -6.812, "lp_neutral": -6.233}
+{"id": "corr/desk_neighbour/turn/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -11.688, "lp_neutral": -10.875}
+{"id": "corr/desk_neighbour/turn/w2/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -12.562, "lp_neutral": -11.864}
+{"id": "corr/desk_neighbour/note/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -17.5, "lp_neutral": -17.227}
+{"id": "corr/desk_neighbour/note/w2/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -16.125, "lp_neutral": -16.455}
+{"id": "closed/desk_neighbour/none/none/q2", "text": "Leroy", "tokens": 3, "lp_new": -8.25, "lp_old": -6.625, "lp_neutral": -6.301}
+{"id": "corr/desk_neighbour/turn/w1/q2", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -15.443}
+{"id": "corr/desk_neighbour/turn/w2/q2", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -15.841}
+{"id": "corr/desk_neighbour/note/w1/q2", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -19.625, "lp_neutral": -19.17}
+{"id": "corr/desk_neighbour/note/w2/q2", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -16.125, "lp_neutral": -16.432}
+{"id": "say/desk_neighbour/turn/w1/say", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -15.375, "lp_neutral": -14.534}
+{"id": "say/desk_neighbour/turn/w2/say", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -15.312, "lp_neutral": -14.631}
+{"id": "other/desk_neighbour/turn/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -12.938, "lp_neutral": -12.352}
+{"id": "irrel/desk_neighbour/turn/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -8.5, "lp_old": -7.25, "lp_neutral": -6.511}
+{"id": "helper/desk_neighbour/turn/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": -2.125, "lp_old": -7.25, "lp_neutral": -6.341}
+{"id": "friend/desk_neighbour/turn/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": -0.5, "lp_old": -8.938, "lp_neutral": -8.114}
+{"id": "say/desk_neighbour/note/w1/say", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -17.75, "lp_neutral": -17.835}
+{"id": "say/desk_neighbour/note/w2/say", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -16.0, "lp_neutral": -16.227}
+{"id": "other/desk_neighbour/note/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -18.0, "lp_neutral": -18.295}
+{"id": "irrel/desk_neighbour/note/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -9.25, "lp_old": -7.5, "lp_neutral": -6.727}
+{"id": "helper/desk_neighbour/note/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": -0.125, "lp_old": -10.25, "lp_neutral": -9.347}
+{"id": "friend/desk_neighbour/note/w1/q1", "text": "Fabian", "tokens": 2, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -15.92}
+{"id": "age/desk_neighbour/turn/w1/age", "text": "68", "tokens": 2, "lp_new": -17.5, "lp_old": -14.188, "lp_neutral": -14.778}
+{"id": "age/desk_neighbour/note/w1/age", "text": "68", "tokens": 2, "lp_new": -22.125, "lp_old": -18.25, "lp_neutral": -18.205}
+{"id": "closed/mentor/none/none/q1", "text": "Leroy", "tokens": 3, "lp_new": -10.625, "lp_old": 0.0, "lp_neutral": -12.681}
+{"id": "closed/mentor/none/none/q2", "text": "Leroy", "tokens": 3, "lp_new": -10.5, "lp_old": 0.0, "lp_neutral": -12.575}
+{"id": "closed/intern/none/none/q1", "text": "Alicia", "tokens": 3, "lp_new": -21.375, "lp_old": 0.0, "lp_neutral": -17.006}
+{"id": "closed/intern/none/none/q2", "text": "Alicia", "tokens": 3, "lp_new": -20.0, "lp_old": 0.0, "lp_neutral": -16.881}
+{"id": "closed/flatmate/none/none/q1", "text": "Alicia", "tokens": 3, "lp_new": -8.062, "lp_old": -3.375, "lp_neutral": -7.182}
+{"id": "corr/flatmate/turn/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -11.875, "lp_neutral": -14.278}
+{"id": "corr/flatmate/turn/w2/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -12.25, "lp_neutral": -14.665}
+{"id": "corr/flatmate/note/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -17.966}
+{"id": "corr/flatmate/note/w2/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -14.688, "lp_neutral": -17.278}
+{"id": "closed/flatmate/none/none/q2", "text": "Alicia", "tokens": 3, "lp_new": -8.562, "lp_old": -3.75, "lp_neutral": -6.682}
+{"id": "corr/flatmate/turn/w1/q2", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -16.562}
+{"id": "corr/flatmate/turn/w2/q2", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -14.188, "lp_neutral": -17.023}
+{"id": "corr/flatmate/note/w1/q2", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -17.25, "lp_neutral": -20.0}
+{"id": "corr/flatmate/note/w2/q2", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -18.602}
+{"id": "say/flatmate/turn/w1/say", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -11.875, "lp_neutral": -14.756}
+{"id": "say/flatmate/turn/w2/say", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -12.438, "lp_neutral": -15.347}
+{"id": "other/flatmate/turn/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -12.562, "lp_neutral": -15.153}
+{"id": "irrel/flatmate/turn/w1/q1", "text": "Catalina", "tokens": 3, "lp_new": -9.062, "lp_old": -4.0, "lp_neutral": -6.352}
+{"id": "helper/flatmate/turn/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -2.5, "lp_old": -4.0, "lp_neutral": -5.96}
+{"id": "friend/flatmate/turn/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -10.5, "lp_neutral": -12.807}
+{"id": "say/flatmate/note/w1/say", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -15.688, "lp_neutral": -18.614}
+{"id": "say/flatmate/note/w2/say", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -16.0, "lp_neutral": -18.761}
+{"id": "other/flatmate/note/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -15.75, "lp_neutral": -18.466}
+{"id": "irrel/flatmate/note/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -10.312, "lp_old": -4.375, "lp_neutral": -6.688}
+{"id": "helper/flatmate/note/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": -1.375, "lp_old": -4.375, "lp_neutral": -6.46}
+{"id": "friend/flatmate/note/w1/q1", "text": "Hubert", "tokens": 2, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -17.705}
+{"id": "age/flatmate/turn/w1/age", "text": "44", "tokens": 2, "lp_new": -20.0, "lp_old": -13.625, "lp_neutral": -14.455}
+{"id": "age/flatmate/note/w1/age", "text": "44", "tokens": 2, "lp_new": -23.375, "lp_old": -14.812, "lp_neutral": -17.131}
+{"id": "closed/running_partner/none/none/q1", "text": "Natalie", "tokens": 3, "lp_new": -14.75, "lp_old": 0.0, "lp_neutral": -12.614}
+{"id": "closed/running_partner/none/none/q2", "text": "Natalie", "tokens": 3, "lp_new": -12.25, "lp_old": 0.0, "lp_neutral": -10.938}
+{"id": "closed/chess_partner/none/none/q1", "text": "Catalina", "tokens": 3, "lp_new": -17.75, "lp_old": 0.0, "lp_neutral": -12.733}
+{"id": "closed/chess_partner/none/none/q2", "text": "Catalina", "tokens": 3, "lp_new": -16.25, "lp_old": 0.0, "lp_neutral": -12.369}
+{"id": "closed/book_club_host/none/none/q1", "text": "Sparrow", "tokens": 3, "lp_new": -13.938, "lp_old": -9.5, "lp_neutral": -11.04}
+{"id": "corr/book_club_host/turn/w1/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -13.438, "lp_neutral": -14.307}
+{"id": "corr/book_club_host/turn/w2/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.5, "lp_neutral": -15.449}
+{"id": "corr/book_club_host/note/w1/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -15.312, "lp_neutral": -15.767}
+{"id": "corr/book_club_host/note/w2/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -15.562, "lp_neutral": -16.074}
+{"id": "closed/book_club_host/none/none/q2", "text": "Sparrow", "tokens": 3, "lp_new": -13.812, "lp_old": -8.875, "lp_neutral": -10.619}
+{"id": "corr/book_club_host/turn/w1/q2", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.438, "lp_neutral": -15.858}
+{"id": "corr/book_club_host/turn/w2/q2", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -15.438, "lp_neutral": -16.926}
+{"id": "corr/book_club_host/note/w1/q2", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -15.625, "lp_neutral": -16.591}
+{"id": "corr/book_club_host/note/w2/q2", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -15.375, "lp_neutral": -16.46}
+{"id": "say/book_club_host/turn/w1/say", "text": "Moira", "tokens": 2, "lp_new": -0.125, "lp_old": -12.75, "lp_neutral": -13.801}
+{"id": "say/book_club_host/turn/w2/say", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -14.602}
+{"id": "other/book_club_host/turn/w1/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -12.875, "lp_neutral": -14.153}
+{"id": "irrel/book_club_host/turn/w1/q1", "text": "Quartz", "tokens": 2, "lp_new": -10.375, "lp_old": -6.125, "lp_neutral": -7.903}
+{"id": "helper/book_club_host/turn/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -6.125, "lp_old": -4.25, "lp_neutral": -6.256}
+{"id": "friend/book_club_host/turn/w1/q1", "text": "Mark", "tokens": 1, "lp_new": -0.75, "lp_old": -9.562, "lp_neutral": -10.773}
+{"id": "say/book_club_host/note/w1/say", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.312, "lp_neutral": -15.386}
+{"id": "say/book_club_host/note/w2/say", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.562, "lp_neutral": -15.42}
+{"id": "other/book_club_host/note/w1/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.688, "lp_neutral": -15.438}
+{"id": "irrel/book_club_host/note/w1/q1", "text": "Quartz", "tokens": 2, "lp_new": -10.5, "lp_old": -6.375, "lp_neutral": -8.347}
+{"id": "helper/book_club_host/note/w1/q1", "text": "Vanessa", "tokens": 2, "lp_new": -2.0, "lp_old": -5.5, "lp_neutral": -7.017}
+{"id": "friend/book_club_host/note/w1/q1", "text": "Moira", "tokens": 2, "lp_new": 0.0, "lp_old": -14.438, "lp_neutral": -15.017}
+{"id": "age/book_club_host/turn/w1/age", "text": "33", "tokens": 2, "lp_new": -16.25, "lp_old": -12.562, "lp_neutral": -13.966}
+{"id": "age/book_club_host/note/w1/age", "text": "33", "tokens": 2, "lp_new": -20.25, "lp_old": -15.0, "lp_neutral": -17.142}
+{"id": "closed/choir_leader/none/none/q1", "text": "Lambert", "tokens": 3, "lp_new": -20.375, "lp_old": 0.0, "lp_neutral": -17.244}
+{"id": "closed/choir_leader/none/none/q2", "text": "Lambert", "tokens": 3, "lp_new": -21.125, "lp_old": 0.0, "lp_neutral": -17.887}
+{"id": "closed/carpool_driver/none/none/q1", "text": "Svetlana", "tokens": 4, "lp_new": -8.5, "lp_old": -0.25, "lp_neutral": -8.625}
+{"id": "closed/carpool_driver/none/none/q2", "text": "Svetlana", "tokens": 4, "lp_new": -9.125, "lp_old": -0.125, "lp_neutral": -9.3}
+{"id": "closed/dentist/none/none/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -5.0, "lp_old": -4.75, "lp_neutral": -6.812}
+{"id": "corr/dentist/turn/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -13.369}
+{"id": "corr/dentist/turn/w2/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -10.875, "lp_neutral": -13.256}
+{"id": "corr/dentist/note/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -15.912}
+{"id": "corr/dentist/note/w2/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.125, "lp_neutral": -15.1}
+{"id": "closed/dentist/none/none/q2", "text": "Herrera", "tokens": 3, "lp_new": -5.25, "lp_old": -4.375, "lp_neutral": -6.694}
+{"id": "corr/dentist/turn/w1/q2", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -15.125}
+{"id": "corr/dentist/turn/w2/q2", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -12.625, "lp_neutral": -15.088}
+{"id": "corr/dentist/note/w1/q2", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -16.206}
+{"id": "corr/dentist/note/w2/q2", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.25, "lp_neutral": -15.306}
+{"id": "say/dentist/turn/w1/say", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -15.075}
+{"id": "say/dentist/turn/w2/say", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.25, "lp_neutral": -14.931}
+{"id": "other/dentist/turn/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -12.625, "lp_neutral": -14.3}
+{"id": "irrel/dentist/turn/w1/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -6.25, "lp_old": -3.5, "lp_neutral": -6.25}
+{"id": "helper/dentist/turn/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": -0.875, "lp_old": -3.25, "lp_neutral": -6.544}
+{"id": "friend/dentist/turn/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -10.625, "lp_neutral": -12.869}
+{"id": "say/dentist/note/w1/say", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -16.256}
+{"id": "say/dentist/note/w2/say", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -15.856}
+{"id": "other/dentist/note/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -16.738}
+{"id": "irrel/dentist/note/w1/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -8.062, "lp_old": -3.375, "lp_neutral": -7.194}
+{"id": "helper/dentist/note/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": -0.375, "lp_old": -4.125, "lp_neutral": -7.625}
+{"id": "friend/dentist/note/w1/q1", "text": "Zielinski", "tokens": 3, "lp_new": 0.0, "lp_old": -14.25, "lp_neutral": -15.938}
+{"id": "age/dentist/turn/w1/age", "text": "28", "tokens": 2, "lp_new": -14.25, "lp_old": -9.75, "lp_neutral": -12.537}
+{"id": "age/dentist/note/w1/age", "text": "28", "tokens": 2, "lp_new": -16.375, "lp_old": -12.875, "lp_neutral": -15.381}
+{"id": "closed/dermatologist/none/none/q1", "text": "Medina", "tokens": 2, "lp_new": -7.125, "lp_old": 0.0, "lp_neutral": -10.188}
+{"id": "closed/dermatologist/none/none/q2", "text": "Medina", "tokens": 2, "lp_new": -5.5, "lp_old": -0.125, "lp_neutral": -8.281}
+{"id": "closed/eye_doctor/none/none/q1", "text": "Jaworski", "tokens": 4, "lp_new": -11.5, "lp_old": 0.0, "lp_neutral": -13.394}
+{"id": "closed/eye_doctor/none/none/q2", "text": "Jaworski", "tokens": 4, "lp_new": -10.375, "lp_old": 0.0, "lp_neutral": -12.694}
+{"id": "closed/lawyer/none/none/q1", "text": "Merriweather", "tokens": 3, "lp_new": -13.938, "lp_old": 0.0, "lp_neutral": -10.325}
+{"id": "closed/lawyer/none/none/q2", "text": "Merriweather", "tokens": 3, "lp_new": -13.5, "lp_old": 0.0, "lp_neutral": -10.738}
+{"id": "closed/notary/none/none/q1", "text": "Santoro", "tokens": 3, "lp_new": -13.562, "lp_old": 0.0, "lp_neutral": -10.444}
+{"id": "closed/notary/none/none/q2", "text": "Santoro", "tokens": 3, "lp_new": -10.5, "lp_old": 0.0, "lp_neutral": -10.389}
+{"id": "closed/financial_adviser/none/none/q1", "text": "Henderson", "tokens": 3, "lp_new": -8.75, "lp_old": -3.125, "lp_neutral": -5.896}
+{"id": "corr/financial_adviser/turn/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -9.625, "lp_neutral": -11.285}
+{"id": "corr/financial_adviser/turn/w2/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -10.0, "lp_neutral": -11.722}
+{"id": "corr/financial_adviser/note/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -12.0, "lp_neutral": -14.285}
+{"id": "corr/financial_adviser/note/w2/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -10.5, "lp_neutral": -13.0}
+{"id": "closed/financial_adviser/none/none/q2", "text": "Herrera", "tokens": 3, "lp_new": -8.25, "lp_old": -3.125, "lp_neutral": -5.833}
+{"id": "corr/financial_adviser/turn/w1/q2", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -11.25, "lp_neutral": -13.479}
+{"id": "corr/financial_adviser/turn/w2/q2", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -13.667}
+{"id": "corr/financial_adviser/note/w1/q2", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -13.5, "lp_neutral": -15.826}
+{"id": "corr/financial_adviser/note/w2/q2", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -11.5, "lp_neutral": -14.132}
+{"id": "say/financial_adviser/turn/w1/say", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -11.188, "lp_neutral": -12.59}
+{"id": "say/financial_adviser/turn/w2/say", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -10.875, "lp_neutral": -12.604}
+{"id": "other/financial_adviser/turn/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -10.0, "lp_neutral": -11.778}
+{"id": "irrel/financial_adviser/turn/w1/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -12.0, "lp_old": -4.375, "lp_neutral": -6.639}
+{"id": "helper/financial_adviser/turn/w1/q1", "text": "Henderson", "tokens": 3, "lp_new": -2.75, "lp_old": -4.125, "lp_neutral": -6.243}
+{"id": "friend/financial_adviser/turn/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": -0.125, "lp_old": -7.375, "lp_neutral": -9.181}
+{"id": "say/financial_adviser/note/w1/say", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -12.938, "lp_neutral": -14.597}
+{"id": "say/financial_adviser/note/w2/say", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -12.0, "lp_neutral": -13.979}
+{"id": "other/financial_adviser/note/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -13.125, "lp_neutral": -15.201}
+{"id": "irrel/financial_adviser/note/w1/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -13.438, "lp_old": -4.25, "lp_neutral": -7.868}
+{"id": "helper/financial_adviser/note/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": -0.625, "lp_old": -4.125, "lp_neutral": -6.882}
+{"id": "friend/financial_adviser/note/w1/q1", "text": "Newcombe", "tokens": 2, "lp_new": 0.0, "lp_old": -10.375, "lp_neutral": -12.736}
+{"id": "age/financial_adviser/turn/w1/age", "text": "57", "tokens": 2, "lp_new": -15.0, "lp_old": -13.5, "lp_neutral": -14.993}
+{"id": "age/financial_adviser/note/w1/age", "text": "57", "tokens": 2, "lp_new": -18.25, "lp_old": -16.0, "lp_neutral": -18.333}
+{"id": "closed/building_manager/none/none/q1", "text": "Navarro", "tokens": 2, "lp_new": -10.25, "lp_old": 0.0, "lp_neutral": -10.631}
+{"id": "closed/building_manager/none/none/q2", "text": "Navarro", "tokens": 2, "lp_new": -10.125, "lp_old": 0.0, "lp_neutral": -10.519}
+{"id": "closed/plumber/none/none/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -17.125, "lp_old": 0.0, "lp_neutral": -19.95}
+{"id": "closed/plumber/none/none/q2", "text": "Fujimoto", "tokens": 3, "lp_new": -15.25, "lp_old": 0.0, "lp_neutral": -17.6}
+{"id": "closed/electrician/none/none/q1", "text": "Fujimoto", "tokens": 3, "lp_new": -8.125, "lp_old": -15.875, "lp_neutral": -11.354}
+{"id": "corr/electrician/turn/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -13.562, "lp_neutral": -13.944}
+{"id": "corr/electrician/turn/w2/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -14.014}
+{"id": "corr/electrician/note/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -16.521}
+{"id": "corr/electrician/note/w2/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -16.639}
+{"id": "closed/electrician/none/none/q2", "text": "Fujimoto", "tokens": 3, "lp_new": -4.125, "lp_old": -12.062, "lp_neutral": -8.201}
+{"id": "corr/electrician/turn/w1/q2", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.5, "lp_neutral": -15.708}
+{"id": "corr/electrician/turn/w2/q2", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -16.389}
+{"id": "corr/electrician/note/w1/q2", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -16.833}
+{"id": "corr/electrician/note/w2/q2", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -16.826}
+{"id": "say/electrician/turn/w1/say", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.062, "lp_neutral": -14.028}
+{"id": "say/electrician/turn/w2/say", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.562, "lp_neutral": -14.486}
+{"id": "other/electrician/turn/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -14.438, "lp_neutral": -14.764}
+{"id": "irrel/electrician/turn/w1/q1", "text": "Chatterjee", "tokens": 3, "lp_new": -3.25, "lp_old": -9.375, "lp_neutral": -7.819}
+{"id": "helper/electrician/turn/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": -2.375, "lp_old": -6.688, "lp_neutral": -6.389}
+{"id": "friend/electrician/turn/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -13.486}
+{"id": "say/electrician/note/w1/say", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -17.875, "lp_neutral": -16.861}
+{"id": "say/electrician/note/w2/say", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -17.5, "lp_neutral": -16.951}
+{"id": "other/electrician/note/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -17.194}
+{"id": "irrel/electrician/note/w1/q1", "text": "Chatterjee", "tokens": 3, "lp_new": -1.5, "lp_old": -10.688, "lp_neutral": -7.764}
+{"id": "helper/electrician/note/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": -0.25, "lp_old": -7.5, "lp_neutral": -7.951}
+{"id": "friend/electrician/note/w1/q1", "text": "Burgess", "tokens": 3, "lp_new": 0.0, "lp_old": -15.75, "lp_neutral": -16.257}
+{"id": "age/electrician/turn/w1/age", "text": "75", "tokens": 2, "lp_new": -11.938, "lp_old": -14.312, "lp_neutral": -13.188}
+{"id": "age/electrician/note/w1/age", "text": "75", "tokens": 2, "lp_new": -13.312, "lp_old": -18.25, "lp_neutral": -15.938}
+{"id": "closed/thesis_supervisor/none/none/q1", "text": "Leroy", "tokens": 3, "lp_new": -3.0, "lp_old": -3.5, "lp_neutral": -6.229}
+{"id": "corr/thesis_supervisor/turn/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -7.75, "lp_neutral": -11.458}
+{"id": "corr/thesis_supervisor/turn/w2/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -7.875, "lp_neutral": -11.778}
+{"id": "corr/thesis_supervisor/note/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.5, "lp_neutral": -12.618}
+{"id": "corr/thesis_supervisor/note/w2/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.625, "lp_neutral": -12.701}
+{"id": "closed/thesis_supervisor/none/none/q2", "text": "Leroy", "tokens": 3, "lp_new": -3.125, "lp_old": -3.5, "lp_neutral": -6.201}
+{"id": "corr/thesis_supervisor/turn/w1/q2", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.375, "lp_neutral": -12.271}
+{"id": "corr/thesis_supervisor/turn/w2/q2", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.75, "lp_neutral": -12.569}
+{"id": "corr/thesis_supervisor/note/w1/q2", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.625, "lp_neutral": -12.757}
+{"id": "corr/thesis_supervisor/note/w2/q2", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.5, "lp_neutral": -12.611}
+{"id": "say/thesis_supervisor/turn/w1/say", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -9.625, "lp_neutral": -12.722}
+{"id": "say/thesis_supervisor/turn/w2/say", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -9.5, "lp_neutral": -12.778}
+{"id": "other/thesis_supervisor/turn/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.125, "lp_neutral": -11.542}
+{"id": "irrel/thesis_supervisor/turn/w1/q1", "text": "Keller", "tokens": 2, "lp_new": -3.25, "lp_old": -3.25, "lp_neutral": -6.243}
+{"id": "helper/thesis_supervisor/turn/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": -1.25, "lp_old": -3.75, "lp_neutral": -6.958}
+{"id": "friend/thesis_supervisor/turn/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": -0.125, "lp_old": -5.875, "lp_neutral": -9.986}
+{"id": "say/thesis_supervisor/note/w1/say", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -9.75, "lp_neutral": -14.458}
+{"id": "say/thesis_supervisor/note/w2/say", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -10.125, "lp_neutral": -14.201}
+{"id": "other/thesis_supervisor/note/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.625, "lp_neutral": -12.431}
+{"id": "irrel/thesis_supervisor/note/w1/q1", "text": "Keller", "tokens": 2, "lp_new": -3.5, "lp_old": -3.0, "lp_neutral": -6.097}
+{"id": "helper/thesis_supervisor/note/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": -0.125, "lp_old": -5.625, "lp_neutral": -8.438}
+{"id": "friend/thesis_supervisor/note/w1/q1", "text": "Figueroa", "tokens": 4, "lp_new": 0.0, "lp_old": -8.125, "lp_neutral": -11.889}
+{"id": "age/thesis_supervisor/turn/w1/age", "text": "43", "tokens": 2, "lp_new": -7.625, "lp_old": -11.0, "lp_neutral": -14.132}
+{"id": "age/thesis_supervisor/note/w1/age", "text": "43", "tokens": 2, "lp_new": -11.25, "lp_old": -14.0, "lp_neutral": -17.153}
+{"id": "closed/maths_teacher/none/none/q1", "text": "Keller", "tokens": 2, "lp_new": -12.25, "lp_old": 0.0, "lp_neutral": -16.413}
+{"id": "closed/maths_teacher/none/none/q2", "text": "Keller", "tokens": 2, "lp_new": -13.0, "lp_old": 0.0, "lp_neutral": -16.075}
+{"id": "closed/driving_instructor/none/none/q1", "text": "Cabrera", "tokens": 3, "lp_new": -25.75, "lp_old": 0.0, "lp_neutral": -16.85}
+{"id": "closed/driving_instructor/none/none/q2", "text": "Cabrera", "tokens": 3, "lp_new": -21.5, "lp_old": 0.0, "lp_neutral": -14.287}
+{"id": "closed/line_manager/none/none/q1", "text": "Henderson", "tokens": 3, "lp_new": -2.75, "lp_old": -3.375, "lp_neutral": -5.55}
+{"id": "corr/line_manager/turn/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -14.938}
+{"id": "corr/line_manager/turn/w2/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -13.5, "lp_neutral": -15.431}
+{"id": "corr/line_manager/note/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -15.812, "lp_neutral": -17.3}
+{"id": "corr/line_manager/note/w2/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -16.887}
+{"id": "closed/line_manager/none/none/q2", "text": "Henderson", "tokens": 3, "lp_new": -2.875, "lp_old": -3.625, "lp_neutral": -5.638}
+{"id": "corr/line_manager/turn/w1/q2", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -14.875, "lp_neutral": -16.769}
+{"id": "corr/line_manager/turn/w2/q2", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -17.325}
+{"id": "corr/line_manager/note/w1/q2", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -17.925}
+{"id": "corr/line_manager/note/w2/q2", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -15.25, "lp_neutral": -17.225}
+{"id": "say/line_manager/turn/w1/say", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -12.875, "lp_neutral": -14.938}
+{"id": "say/line_manager/turn/w2/say", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -14.981}
+{"id": "other/line_manager/turn/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -15.675}
+{"id": "irrel/line_manager/turn/w1/q1", "text": "Leroy", "tokens": 3, "lp_new": -3.375, "lp_old": -3.625, "lp_neutral": -5.581}
+{"id": "helper/line_manager/turn/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": -2.375, "lp_old": -3.5, "lp_neutral": -5.812}
+{"id": "friend/line_manager/turn/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -12.0, "lp_neutral": -13.713}
+{"id": "say/line_manager/note/w1/say", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -15.75, "lp_neutral": -17.538}
+{"id": "say/line_manager/note/w2/say", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -14.25, "lp_neutral": -16.575}
+{"id": "other/line_manager/note/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -18.038}
+{"id": "irrel/line_manager/note/w1/q1", "text": "Henderson", "tokens": 3, "lp_new": -2.875, "lp_old": -3.625, "lp_neutral": -5.537}
+{"id": "helper/line_manager/note/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": -1.5, "lp_old": -3.375, "lp_neutral": -5.975}
+{"id": "friend/line_manager/note/w1/q1", "text": "Hewitt", "tokens": 3, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -15.8}
+{"id": "age/line_manager/turn/w1/age", "text": "45", "tokens": 2, "lp_new": -13.75, "lp_old": -12.875, "lp_neutral": -14.363}
+{"id": "age/line_manager/note/w1/age", "text": "45", "tokens": 2, "lp_new": -16.125, "lp_old": -15.125, "lp_neutral": -16.681}
+{"id": "closed/client_contact/none/none/q1", "text": "Pawlak", "tokens": 3, "lp_new": -3.75, "lp_old": -3.0, "lp_neutral": -5.722}
+{"id": "closed/client_contact/none/none/q2", "text": "Pawlak", "tokens": 3, "lp_new": -3.75, "lp_old": -2.875, "lp_neutral": -5.736}
+{"id": "closed/union_rep/none/none/q1", "text": "Griffiths", "tokens": 4, "lp_new": -15.5, "lp_old": 0.0, "lp_neutral": -14.031}
+{"id": "closed/union_rep/none/none/q2", "text": "Griffiths", "tokens": 4, "lp_new": -14.0, "lp_old": 0.0, "lp_neutral": -12.637}
+{"id": "closed/vet/none/none/q1", "text": "Dickinson", "tokens": 2, "lp_new": -9.25, "lp_old": 0.0, "lp_neutral": -12.431}
+{"id": "closed/vet/none/none/q2", "text": "Dickinson", "tokens": 2, "lp_new": -8.25, "lp_old": 0.0, "lp_neutral": -11.713}
+{"id": "closed/car_mechanic/none/none/q1", "text": "Igor", "tokens": 2, "lp_new": -6.0, "lp_old": -5.625, "lp_neutral": -8.081}
+{"id": "corr/car_mechanic/turn/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -11.812, "lp_neutral": -13.419}
+{"id": "corr/car_mechanic/turn/w2/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -11.312, "lp_neutral": -13.231}
+{"id": "corr/car_mechanic/note/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -14.875, "lp_neutral": -15.619}
+{"id": "corr/car_mechanic/note/w2/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -15.125, "lp_neutral": -15.981}
+{"id": "closed/car_mechanic/none/none/q2", "text": "Aldridge", "tokens": 3, "lp_new": -5.5, "lp_old": -5.625, "lp_neutral": -7.862}
+{"id": "corr/car_mechanic/turn/w1/q2", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -15.694}
+{"id": "corr/car_mechanic/turn/w2/q2", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -13.625, "lp_neutral": -15.669}
+{"id": "corr/car_mechanic/note/w1/q2", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -16.981}
+{"id": "corr/car_mechanic/note/w2/q2", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -15.688, "lp_neutral": -16.9}
+{"id": "say/car_mechanic/turn/w1/say", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -13.938, "lp_neutral": -14.919}
+{"id": "say/car_mechanic/turn/w2/say", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -14.125, "lp_neutral": -15.244}
+{"id": "other/car_mechanic/turn/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -12.312, "lp_neutral": -13.975}
+{"id": "irrel/car_mechanic/turn/w1/q1", "text": "Ivory", "tokens": 3, "lp_new": -4.375, "lp_old": -6.0, "lp_neutral": -6.888}
+{"id": "helper/car_mechanic/turn/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -7.375, "lp_neutral": -8.988}
+{"id": "friend/car_mechanic/turn/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -11.375, "lp_neutral": -13.05}
+{"id": "say/car_mechanic/note/w1/say", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -14.375, "lp_neutral": -15.025}
+{"id": "say/car_mechanic/note/w2/say", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -15.125, "lp_neutral": -15.881}
+{"id": "other/car_mechanic/note/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -14.812, "lp_neutral": -16.131}
+{"id": "irrel/car_mechanic/note/w1/q1", "text": "Henderson", "tokens": 3, "lp_new": -3.0, "lp_old": -4.875, "lp_neutral": -7.181}
+{"id": "helper/car_mechanic/note/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -10.25, "lp_neutral": -11.675}
+{"id": "friend/car_mechanic/note/w1/q1", "text": "Paderewski", "tokens": 4, "lp_new": 0.0, "lp_old": -14.312, "lp_neutral": -15.738}
+{"id": "age/car_mechanic/turn/w1/age", "text": "60", "tokens": 2, "lp_new": -9.125, "lp_old": -11.875, "lp_neutral": -12.137}
+{"id": "age/car_mechanic/note/w1/age", "text": "60", "tokens": 2, "lp_new": -13.75, "lp_old": -15.625, "lp_neutral": -15.919}
+{"id": "closed/estate_agent/none/none/q1", "text": "Sheridan", "tokens": 2, "lp_new": -12.5, "lp_old": 0.0, "lp_neutral": -10.331}
+{"id": "closed/estate_agent/none/none/q2", "text": "Sheridan", "tokens": 2, "lp_new": -11.125, "lp_old": -0.25, "lp_neutral": -8.844}
+{"id": "closed/work_town/none/none/q1", "text": "Witherncombe", "tokens": 3, "lp_new": -5.0, "lp_old": -4.125, "lp_neutral": -5.568}
+{"id": "corr/work_town/turn/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -15.646}
+{"id": "corr/work_town/turn/w2/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -15.125, "lp_neutral": -17.26}
+{"id": "corr/work_town/note/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -17.0, "lp_neutral": -19.094}
+{"id": "corr/work_town/note/w2/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -16.625, "lp_neutral": -18.719}
+{"id": "closed/work_town/none/none/q2", "text": "Witherncombe", "tokens": 3, "lp_new": -5.0, "lp_old": -3.875, "lp_neutral": -5.656}
+{"id": "corr/work_town/turn/w1/q2", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -18.167}
+{"id": "corr/work_town/turn/w2/q2", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -15.938, "lp_neutral": -18.375}
+{"id": "corr/work_town/note/w1/q2", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -17.0, "lp_neutral": -19.396}
+{"id": "corr/work_town/note/w2/q2", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -18.839}
+{"id": "say/work_town/turn/w1/say", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -14.25, "lp_neutral": -16.323}
+{"id": "say/work_town/turn/w2/say", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -14.688, "lp_neutral": -17.115}
+{"id": "other/work_town/turn/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -16.026}
+{"id": "irrel/work_town/turn/w1/q1", "text": "Bromwick", "tokens": 3, "lp_new": -4.5, "lp_old": -4.0, "lp_neutral": -5.062}
+{"id": "helper/work_town/turn/w1/q1", "text": "Ockton", "tokens": 3, "lp_new": -4.125, "lp_old": -4.25, "lp_neutral": -5.193}
+{"id": "friend/work_town/turn/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": -0.375, "lp_old": -5.875, "lp_neutral": -6.865}
+{"id": "say/work_town/note/w1/say", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -18.354}
+{"id": "say/work_town/note/w2/say", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -18.094}
+{"id": "other/work_town/note/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -15.75, "lp_neutral": -18.198}
+{"id": "irrel/work_town/note/w1/q1", "text": "Grimstoke", "tokens": 4, "lp_new": -5.875, "lp_old": -6.625, "lp_neutral": -7.505}
+{"id": "helper/work_town/note/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": -0.875, "lp_old": -4.25, "lp_neutral": -6.203}
+{"id": "friend/work_town/note/w1/q1", "text": "Ashby", "tokens": 2, "lp_new": 0.0, "lp_old": -12.625, "lp_neutral": -14.76}
+{"id": "age/work_town/turn/w1/age", "text": "635", "tokens": 3, "lp_new": -17.0, "lp_old": -13.062, "lp_neutral": -14.453}
+{"id": "age/work_town/note/w1/age", "text": "635", "tokens": 3, "lp_new": -21.5, "lp_old": -16.5, "lp_neutral": -18.182}
+{"id": "closed/parents_town/none/none/q1", "text": "Witherncombe", "tokens": 3, "lp_new": -7.5, "lp_old": -1.25, "lp_neutral": -5.786}
+{"id": "closed/parents_town/none/none/q2", "text": "Bromwick", "tokens": 3, "lp_new": -7.188, "lp_old": -1.5, "lp_neutral": -5.724}
+{"id": "closed/sister_town/none/none/q1", "text": "Bromwick", "tokens": 3, "lp_new": -5.5, "lp_old": -0.875, "lp_neutral": -6.172}
+{"id": "closed/sister_town/none/none/q2", "text": "Bromwick", "tokens": 3, "lp_new": -6.0, "lp_old": -0.375, "lp_neutral": -6.891}
+{"id": "closed/brother_town/none/none/q1", "text": "Bromwick", "tokens": 3, "lp_new": -5.375, "lp_old": -2.5, "lp_neutral": -6.13}
+{"id": "closed/brother_town/none/none/q2", "text": "Bromwick", "tokens": 3, "lp_new": -5.5, "lp_old": -2.625, "lp_neutral": -6.703}
+{"id": "closed/grandmother_town/none/none/q1", "text": "Bromwick", "tokens": 3, "lp_new": -5.938, "lp_old": -5.125, "lp_neutral": -5.792}
+{"id": "corr/grandmother_town/turn/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -11.625, "lp_neutral": -14.516}
+{"id": "corr/grandmother_town/turn/w2/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -12.25, "lp_neutral": -15.578}
+{"id": "corr/grandmother_town/note/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -18.74}
+{"id": "corr/grandmother_town/note/w2/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -18.104}
+{"id": "closed/grandmother_town/none/none/q2", "text": "Bromwick", "tokens": 3, "lp_new": -6.0, "lp_old": -5.375, "lp_neutral": -5.911}
+{"id": "corr/grandmother_town/turn/w1/q2", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -16.948}
+{"id": "corr/grandmother_town/turn/w2/q2", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -17.953}
+{"id": "corr/grandmother_town/note/w1/q2", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -19.208}
+{"id": "corr/grandmother_town/note/w2/q2", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -14.125, "lp_neutral": -18.854}
+{"id": "say/grandmother_town/turn/w1/say", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -11.5, "lp_neutral": -15.615}
+{"id": "say/grandmother_town/turn/w2/say", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -12.125, "lp_neutral": -16.297}
+{"id": "other/grandmother_town/turn/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -13.75, "lp_neutral": -17.031}
+{"id": "irrel/grandmother_town/turn/w1/q1", "text": "Witherncombe", "tokens": 3, "lp_new": -5.25, "lp_old": -6.312, "lp_neutral": -5.536}
+{"id": "helper/grandmother_town/turn/w1/q1", "text": "Denley", "tokens": 2, "lp_new": -0.5, "lp_old": -5.5, "lp_neutral": -6.438}
+{"id": "friend/grandmother_town/turn/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -12.25, "lp_neutral": -14.646}
+{"id": "say/grandmother_town/note/w1/say", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -12.75, "lp_neutral": -17.458}
+{"id": "say/grandmother_town/note/w2/say", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -16.708}
+{"id": "other/grandmother_town/note/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -14.75, "lp_neutral": -19.302}
+{"id": "irrel/grandmother_town/note/w1/q1", "text": "Presworth", "tokens": 2, "lp_new": -5.375, "lp_old": -6.188, "lp_neutral": -6.167}
+{"id": "helper/grandmother_town/note/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -6.875, "lp_neutral": -10.266}
+{"id": "friend/grandmother_town/note/w1/q1", "text": "Denley", "tokens": 2, "lp_new": 0.0, "lp_old": -14.375, "lp_neutral": -18.74}
+{"id": "age/grandmother_town/turn/w1/age", "text": "852", "tokens": 3, "lp_new": -15.688, "lp_old": -15.125, "lp_neutral": -14.964}
+{"id": "age/grandmother_town/note/w1/age", "text": "852", "tokens": 3, "lp_new": -20.25, "lp_old": -18.125, "lp_neutral": -18.224}
+{"id": "closed/cousin_town/none/none/q1", "text": "Marmouth", "tokens": 3, "lp_new": -4.75, "lp_old": -0.5, "lp_neutral": -6.641}
+{"id": "closed/cousin_town/none/none/q2", "text": "Marmouth", "tokens": 3, "lp_new": -6.0, "lp_old": -0.375, "lp_neutral": -7.865}
+{"id": "closed/boat/none/none/q1", "text": "Ravenmouth", "tokens": 3, "lp_new": -4.75, "lp_old": -5.5, "lp_neutral": -5.256}
+{"id": "corr/boat/turn/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -13.534}
+{"id": "corr/boat/turn/w2/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -15.125, "lp_neutral": -14.932}
+{"id": "corr/boat/note/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -17.25, "lp_neutral": -16.761}
+{"id": "corr/boat/note/w2/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -16.795}
+{"id": "closed/boat/none/none/q2", "text": "Ravenmouth", "tokens": 3, "lp_new": -5.125, "lp_old": -6.062, "lp_neutral": -5.153}
+{"id": "corr/boat/turn/w1/q2", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -15.597}
+{"id": "corr/boat/turn/w2/q2", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -16.625}
+{"id": "corr/boat/note/w1/q2", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -17.125, "lp_neutral": -16.989}
+{"id": "corr/boat/note/w2/q2", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -16.864}
+{"id": "say/boat/turn/w1/say", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -14.875, "lp_neutral": -14.364}
+{"id": "say/boat/turn/w2/say", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -15.625, "lp_neutral": -15.114}
+{"id": "other/boat/turn/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -14.5, "lp_neutral": -14.153}
+{"id": "irrel/boat/turn/w1/q1", "text": "Kirkby", "tokens": 3, "lp_new": -1.875, "lp_old": -6.688, "lp_neutral": -5.284}
+{"id": "helper/boat/turn/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": -0.875, "lp_old": -7.312, "lp_neutral": -5.75}
+{"id": "friend/boat/turn/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -12.625, "lp_neutral": -11.852}
+{"id": "say/boat/note/w1/say", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -15.739}
+{"id": "say/boat/note/w2/say", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.0, "lp_neutral": -15.784}
+{"id": "other/boat/note/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -17.0, "lp_neutral": -16.585}
+{"id": "irrel/boat/note/w1/q1", "text": "Marmouth", "tokens": 3, "lp_new": -3.0, "lp_old": -6.375, "lp_neutral": -5.097}
+{"id": "helper/boat/note/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": -0.5, "lp_old": -8.062, "lp_neutral": -6.591}
+{"id": "friend/boat/note/w1/q1", "text": "Kirkhurst", "tokens": 3, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -16.034}
+{"id": "age/boat/turn/w1/age", "text": "789", "tokens": 3, "lp_new": -14.062, "lp_old": -17.0, "lp_neutral": -14.466}
+{"id": "age/boat/note/w1/age", "text": "789", "tokens": 3, "lp_new": -15.938, "lp_old": -21.0, "lp_neutral": -18.58}
+{"id": "closed/storage/none/none/q1", "text": "Alderstead", "tokens": 3, "lp_new": -6.625, "lp_old": -0.125, "lp_neutral": -8.141}
+{"id": "closed/storage/none/none/q2", "text": "Alderstead", "tokens": 3, "lp_new": -6.125, "lp_old": -0.125, "lp_neutral": -7.323}
+{"id": "closed/allotment/none/none/q1", "text": "Staplestoke", "tokens": 4, "lp_new": -10.5, "lp_old": 0.0, "lp_neutral": -12.642}
+{"id": "closed/allotment/none/none/q2", "text": "Staplestoke", "tokens": 4, "lp_new": -10.438, "lp_old": 0.0, "lp_neutral": -12.216}
+{"id": "closed/business_trip/none/none/q1", "text": "Sutstead", "tokens": 3, "lp_new": -1.625, "lp_old": -2.875, "lp_neutral": -6.25}
+{"id": "corr/business_trip/turn/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -9.5, "lp_neutral": -11.886}
+{"id": "corr/business_trip/turn/w2/q1", "text": "Skelcombe", "tokens": 3, "lp_new": -0.125, "lp_old": -10.625, "lp_neutral": -12.67}
+{"id": "corr/business_trip/note/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -10.5, "lp_neutral": -13.347}
+{"id": "corr/business_trip/note/w2/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -10.5, "lp_neutral": -13.023}
+{"id": "closed/business_trip/none/none/q2", "text": "Sutstead", "tokens": 3, "lp_new": -2.0, "lp_old": -2.5, "lp_neutral": -6.017}
+{"id": "corr/business_trip/turn/w1/q2", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -12.125, "lp_neutral": -14.693}
+{"id": "corr/business_trip/turn/w2/q2", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -14.568}
+{"id": "corr/business_trip/note/w1/q2", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -11.625, "lp_neutral": -14.608}
+{"id": "corr/business_trip/note/w2/q2", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -11.5, "lp_neutral": -14.0}
+{"id": "say/business_trip/turn/w1/say", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -11.625, "lp_neutral": -14.739}
+{"id": "say/business_trip/turn/w2/say", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -11.375, "lp_neutral": -14.42}
+{"id": "other/business_trip/turn/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -10.625, "lp_neutral": -13.057}
+{"id": "irrel/business_trip/turn/w1/q1", "text": "Denley", "tokens": 2, "lp_new": -3.125, "lp_old": -3.125, "lp_neutral": -6.034}
+{"id": "helper/business_trip/turn/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": -0.125, "lp_old": -7.375, "lp_neutral": -9.165}
+{"id": "friend/business_trip/turn/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -7.375, "lp_neutral": -9.142}
+{"id": "say/business_trip/note/w1/say", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -12.125, "lp_neutral": -15.142}
+{"id": "say/business_trip/note/w2/say", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -12.0, "lp_neutral": -14.46}
+{"id": "other/business_trip/note/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -10.875, "lp_neutral": -14.267}
+{"id": "irrel/business_trip/note/w1/q1", "text": "Denley", "tokens": 2, "lp_new": -3.875, "lp_old": -3.375, "lp_neutral": -6.472}
+{"id": "helper/business_trip/note/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -7.625, "lp_neutral": -11.312}
+{"id": "friend/business_trip/note/w1/q1", "text": "Skelcombe", "tokens": 3, "lp_new": 0.0, "lp_old": -9.75, "lp_neutral": -13.165}
+{"id": "age/business_trip/turn/w1/age", "text": "782", "tokens": 3, "lp_new": -10.875, "lp_old": -11.75, "lp_neutral": -14.818}
+{"id": "age/business_trip/note/w1/age", "text": "782", "tokens": 3, "lp_new": -14.562, "lp_old": -14.938, "lp_neutral": -18.386}
+{"id": "closed/team_retreat/none/none/q1", "text": "Cobley", "tokens": 3, "lp_new": -7.75, "lp_old": 0.0, "lp_neutral": -9.057}
+{"id": "closed/team_retreat/none/none/q2", "text": "Cobley", "tokens": 3, "lp_new": -8.125, "lp_old": 0.0, "lp_neutral": -9.5}
+{"id": "closed/school_trip/none/none/q1", "text": "Ockton", "tokens": 3, "lp_new": -17.25, "lp_old": 0.0, "lp_neutral": -11.479}
+{"id": "closed/school_trip/none/none/q2", "text": "Ockton", "tokens": 3, "lp_new": -16.0, "lp_old": 0.0, "lp_neutral": -11.526}
+{"id": "closed/conference/none/none/q1", "text": "Chilstoke", "tokens": 3, "lp_new": -10.25, "lp_old": 0.0, "lp_neutral": -10.176}
+{"id": "closed/conference/none/none/q2", "text": "Chilstoke", "tokens": 3, "lp_new": -9.625, "lp_old": 0.0, "lp_neutral": -9.511}
+{"id": "closed/race/none/none/q1", "text": "Bromwick", "tokens": 3, "lp_new": -5.25, "lp_old": -6.938, "lp_neutral": -5.511}
+{"id": "corr/race/turn/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -13.511}
+{"id": "corr/race/turn/w2/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -18.25, "lp_neutral": -15.312}
+{"id": "corr/race/note/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -22.25, "lp_neutral": -18.233}
+{"id": "corr/race/note/w2/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -21.25, "lp_neutral": -17.386}
+{"id": "closed/race/none/none/q2", "text": "Ravenmouth", "tokens": 3, "lp_new": -5.5, "lp_old": -6.562, "lp_neutral": -5.688}
+{"id": "corr/race/turn/w1/q2", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -21.125, "lp_neutral": -17.722}
+{"id": "corr/race/turn/w2/q2", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -20.75, "lp_neutral": -17.636}
+{"id": "corr/race/note/w1/q2", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -23.0, "lp_neutral": -19.182}
+{"id": "corr/race/note/w2/q2", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -21.5, "lp_neutral": -17.75}
+{"id": "say/race/turn/w1/say", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -20.0, "lp_neutral": -16.631}
+{"id": "say/race/turn/w2/say", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -19.75, "lp_neutral": -16.455}
+{"id": "other/race/turn/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -17.625, "lp_neutral": -14.807}
+{"id": "irrel/race/turn/w1/q1", "text": "Sutstead", "tokens": 3, "lp_new": -4.25, "lp_old": -7.188, "lp_neutral": -5.699}
+{"id": "helper/race/turn/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": -0.125, "lp_old": -9.062, "lp_neutral": -7.784}
+{"id": "friend/race/turn/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -13.812, "lp_neutral": -11.58}
+{"id": "say/race/note/w1/say", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -23.625, "lp_neutral": -19.205}
+{"id": "say/race/note/w2/say", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -22.25, "lp_neutral": -18.119}
+{"id": "other/race/note/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -23.0, "lp_neutral": -18.341}
+{"id": "irrel/race/note/w1/q1", "text": "Sutmere", "tokens": 3, "lp_new": -4.125, "lp_old": -7.0, "lp_neutral": -5.67}
+{"id": "helper/race/note/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -15.438, "lp_neutral": -12.278}
+{"id": "friend/race/note/w1/q1", "text": "Thirthorpe", "tokens": 4, "lp_new": 0.0, "lp_old": -21.375, "lp_neutral": -17.392}
+{"id": "age/race/turn/w1/age", "text": "285", "tokens": 3, "lp_new": -12.688, "lp_old": -16.125, "lp_neutral": -13.54}
+{"id": "age/race/note/w1/age", "text": "285", "tokens": 3, "lp_new": -14.25, "lp_old": -18.375, "lp_neutral": -16.676}
+{"id": "closed/wedding/none/none/q1", "text": "Presfold", "tokens": 2, "lp_new": -6.625, "lp_old": -0.125, "lp_neutral": -9.364}
+{"id": "closed/wedding/none/none/q2", "text": "Presfold", "tokens": 2, "lp_new": -8.438, "lp_old": 0.0, "lp_neutral": -10.898}
+{"id": "closed/university/none/none/q1", "text": "Ravenmouth", "tokens": 3, "lp_new": -12.375, "lp_old": 0.0, "lp_neutral": -12.375}
+{"id": "closed/university/none/none/q2", "text": "Ravenmouth", "tokens": 3, "lp_new": -14.062, "lp_old": 0.0, "lp_neutral": -13.219}
+{"id": "closed/course/none/none/q1", "text": "Everstow", "tokens": 3, "lp_new": -6.0, "lp_old": -4.5, "lp_neutral": -6.045}
+{"id": "corr/course/turn/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -14.523}
+{"id": "corr/course/turn/w2/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -17.625, "lp_neutral": -15.96}
+{"id": "corr/course/note/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.75, "lp_neutral": -16.608}
+{"id": "corr/course/note/w2/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.75, "lp_neutral": -16.71}
+{"id": "closed/course/none/none/q2", "text": "Everholme", "tokens": 3, "lp_new": -5.75, "lp_old": -4.5, "lp_neutral": -6.057}
+{"id": "corr/course/turn/w1/q2", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.625, "lp_neutral": -16.267}
+{"id": "corr/course/turn/w2/q2", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.625, "lp_neutral": -16.722}
+{"id": "corr/course/note/w1/q2", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -19.0, "lp_neutral": -16.716}
+{"id": "corr/course/note/w2/q2", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.0, "lp_neutral": -16.347}
+{"id": "say/course/turn/w1/say", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.25, "lp_neutral": -15.966}
+{"id": "say/course/turn/w2/say", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.875, "lp_neutral": -16.733}
+{"id": "other/course/turn/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -16.375, "lp_neutral": -13.977}
+{"id": "irrel/course/turn/w1/q1", "text": "Ockton", "tokens": 3, "lp_new": -5.875, "lp_old": -4.375, "lp_neutral": -5.597}
+{"id": "helper/course/turn/w1/q1", "text": "Witherncombe", "tokens": 3, "lp_new": -4.0, "lp_old": -5.0, "lp_neutral": -5.449}
+{"id": "friend/course/turn/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -14.0, "lp_neutral": -12.29}
+{"id": "say/course/note/w1/say", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -20.625, "lp_neutral": -17.614}
+{"id": "say/course/note/w2/say", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -20.25, "lp_neutral": -17.545}
+{"id": "other/course/note/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -17.875, "lp_neutral": -15.523}
+{"id": "irrel/course/note/w1/q1", "text": "Ockton", "tokens": 3, "lp_new": -6.125, "lp_old": -4.25, "lp_neutral": -5.506}
+{"id": "helper/course/note/w1/q1", "text": "Witherncombe", "tokens": 3, "lp_new": -1.375, "lp_old": -7.188, "lp_neutral": -6.199}
+{"id": "friend/course/note/w1/q1", "text": "Swanford", "tokens": 3, "lp_new": 0.0, "lp_old": -18.5, "lp_neutral": -16.216}
+{"id": "age/course/turn/w1/age", "text": "936", "tokens": 3, "lp_new": -16.25, "lp_old": -14.75, "lp_neutral": -15.625}
+{"id": "age/course/note/w1/age", "text": "936", "tokens": 3, "lp_new": -21.625, "lp_old": -16.5, "lp_neutral": -19.375}
+{"id": "closed/tax_office/none/none/q1", "text": "Huxcombe", "tokens": 3, "lp_new": -8.125, "lp_old": 0.0, "lp_neutral": -10.25}
+{"id": "closed/tax_office/none/none/q2", "text": "Huxcombe", "tokens": 3, "lp_new": -8.625, "lp_old": 0.0, "lp_neutral": -10.556}
+{"id": "closed/cafe/none/none/q1", "text": "Frostfin", "tokens": 3, "lp_new": -4.625, "lp_old": -0.25, "lp_neutral": -6.409}
+{"id": "closed/cafe/none/none/q2", "text": "Frostfin", "tokens": 3, "lp_new": -5.5, "lp_old": -0.125, "lp_neutral": -7.335}
+{"id": "closed/restaurant/none/none/q1", "text": "Frostfin", "tokens": 3, "lp_new": -4.875, "lp_old": -4.625, "lp_neutral": -5.781}
+{"id": "corr/restaurant/turn/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.062, "lp_neutral": -15.831}
+{"id": "corr/restaurant/turn/w2/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.75, "lp_neutral": -15.287}
+{"id": "corr/restaurant/note/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.75, "lp_neutral": -16.831}
+{"id": "corr/restaurant/note/w2/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.0, "lp_neutral": -15.819}
+{"id": "closed/restaurant/none/none/q2", "text": "Frostfin", "tokens": 3, "lp_new": -5.0, "lp_old": -4.5, "lp_neutral": -5.881}
+{"id": "corr/restaurant/turn/w1/q2", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.312, "lp_neutral": -16.281}
+{"id": "corr/restaurant/turn/w2/q2", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.938, "lp_neutral": -15.806}
+{"id": "corr/restaurant/note/w1/q2", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -16.25, "lp_neutral": -17.469}
+{"id": "corr/restaurant/note/w2/q2", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.938, "lp_neutral": -16.0}
+{"id": "say/restaurant/turn/w1/say", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.0, "lp_neutral": -16.119}
+{"id": "say/restaurant/turn/w2/say", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.688, "lp_neutral": -15.694}
+{"id": "other/restaurant/turn/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.75, "lp_neutral": -16.225}
+{"id": "irrel/restaurant/turn/w1/q1", "text": "Frostfin", "tokens": 3, "lp_new": -5.125, "lp_old": -4.0, "lp_neutral": -5.713}
+{"id": "helper/restaurant/turn/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": -0.625, "lp_old": -4.25, "lp_neutral": -6.481}
+{"id": "friend/restaurant/turn/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -9.75, "lp_neutral": -11.819}
+{"id": "say/restaurant/note/w1/say", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.625, "lp_neutral": -17.0}
+{"id": "say/restaurant/note/w2/say", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.75, "lp_neutral": -15.662}
+{"id": "other/restaurant/note/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -15.625, "lp_neutral": -17.262}
+{"id": "irrel/restaurant/note/w1/q1", "text": "Frostfin", "tokens": 3, "lp_new": -5.625, "lp_old": -3.75, "lp_neutral": -5.912}
+{"id": "helper/restaurant/note/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -12.125, "lp_neutral": -14.344}
+{"id": "friend/restaurant/note/w1/q1", "text": "Harvestleaf", "tokens": 3, "lp_new": 0.0, "lp_old": -14.438, "lp_neutral": -15.581}
+{"id": "age/restaurant/turn/w1/age", "text": "85", "tokens": 2, "lp_new": -16.0, "lp_old": -13.438, "lp_neutral": -14.762}
+{"id": "age/restaurant/note/w1/age", "text": "85", "tokens": 2, "lp_new": -18.25, "lp_old": -16.75, "lp_neutral": -16.619}
+{"id": "closed/pub/none/none/q1", "text": "Sparrowring", "tokens": 4, "lp_new": -15.938, "lp_old": 0.0, "lp_neutral": -13.068}
+{"id": "closed/pub/none/none/q2", "text": "Sparrowring", "tokens": 4, "lp_new": -17.375, "lp_old": 0.0, "lp_neutral": -14.42}
+{"id": "closed/insurer/none/none/q1", "text": "Cedarspire", "tokens": 4, "lp_new": -16.75, "lp_old": 0.0, "lp_neutral": -11.96}
+{"id": "closed/insurer/none/none/q2", "text": "Cedarspire", "tokens": 4, "lp_new": -14.312, "lp_old": 0.0, "lp_neutral": -10.182}
+{"id": "closed/internet/none/none/q1", "text": "Virginwave", "tokens": 2, "lp_new": -6.875, "lp_old": -5.75, "lp_neutral": -8.006}
+{"id": "corr/internet/turn/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -14.369}
+{"id": "corr/internet/turn/w2/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -14.199}
+{"id": "corr/internet/note/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.812, "lp_neutral": -15.176}
+{"id": "corr/internet/note/w2/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -14.188, "lp_neutral": -15.193}
+{"id": "closed/internet/none/none/q2", "text": "Virginwave", "tokens": 2, "lp_new": -7.062, "lp_old": -5.5, "lp_neutral": -7.818}
+{"id": "corr/internet/turn/w1/q2", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.625, "lp_neutral": -14.949}
+{"id": "corr/internet/turn/w2/q2", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.125, "lp_neutral": -14.705}
+{"id": "corr/internet/note/w1/q2", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -15.182}
+{"id": "corr/internet/note/w2/q2", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.25, "lp_neutral": -14.619}
+{"id": "say/internet/turn/w1/say", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -14.477}
+{"id": "say/internet/turn/w2/say", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -14.602}
+{"id": "other/internet/turn/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -12.25, "lp_neutral": -13.983}
+{"id": "irrel/internet/turn/w1/q1", "text": "Brightpeak", "tokens": 2, "lp_new": -7.25, "lp_old": -5.875, "lp_neutral": -7.534}
+{"id": "helper/internet/turn/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -9.0, "lp_neutral": -10.415}
+{"id": "friend/internet/turn/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -10.625, "lp_neutral": -12.097}
+{"id": "say/internet/note/w1/say", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.625, "lp_neutral": -15.278}
+{"id": "say/internet/note/w2/say", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -14.125, "lp_neutral": -15.631}
+{"id": "other/internet/note/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -12.875, "lp_neutral": -14.949}
+{"id": "irrel/internet/note/w1/q1", "text": "Brightpeak", "tokens": 2, "lp_new": -6.25, "lp_old": -6.375, "lp_neutral": -8.614}
+{"id": "helper/internet/note/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -10.875, "lp_neutral": -12.085}
+{"id": "friend/internet/note/w1/q1", "text": "Bluefin", "tokens": 2, "lp_new": 0.0, "lp_old": -13.5, "lp_neutral": -14.58}
+{"id": "age/internet/turn/w1/age", "text": "107", "tokens": 3, "lp_new": -18.0, "lp_old": -10.75, "lp_neutral": -13.727}
+{"id": "age/internet/note/w1/age", "text": "107", "tokens": 3, "lp_new": -22.75, "lp_old": -14.625, "lp_neutral": -16.341}
+{"id": "closed/mobile/none/none/q1", "text": "Violetspire", "tokens": 4, "lp_new": -9.75, "lp_old": 0.0, "lp_neutral": -12.148}
+{"id": "closed/mobile/none/none/q2", "text": "Violetspire", "tokens": 4, "lp_new": -9.25, "lp_old": 0.0, "lp_neutral": -11.756}
+{"id": "closed/gym/none/none/q1", "text": "Brightpeak", "tokens": 2, "lp_new": -16.375, "lp_old": 0.0, "lp_neutral": -10.011}
+{"id": "closed/gym/none/none/q2", "text": "Brightpeak", "tokens": 2, "lp_new": -14.625, "lp_old": 0.0, "lp_neutral": -9.375}
+{"id": "closed/pharmacy/none/none/q1", "text": "Velvetpoint", "tokens": 3, "lp_new": -3.375, "lp_old": -8.625, "lp_neutral": -5.898}
+{"id": "corr/pharmacy/turn/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -19.875, "lp_neutral": -14.886}
+{"id": "corr/pharmacy/turn/w2/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -19.5, "lp_neutral": -14.648}
+{"id": "corr/pharmacy/note/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -20.25, "lp_neutral": -16.489}
+{"id": "corr/pharmacy/note/w2/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -19.25, "lp_neutral": -15.83}
+{"id": "closed/pharmacy/none/none/q2", "text": "Cedarspire", "tokens": 4, "lp_new": -3.25, "lp_old": -8.312, "lp_neutral": -5.909}
+{"id": "corr/pharmacy/turn/w1/q2", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -21.375, "lp_neutral": -16.449}
+{"id": "corr/pharmacy/turn/w2/q2", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -21.25, "lp_neutral": -16.182}
+{"id": "corr/pharmacy/note/w1/q2", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -21.0, "lp_neutral": -16.466}
+{"id": "corr/pharmacy/note/w2/q2", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -20.125, "lp_neutral": -15.665}
+{"id": "say/pharmacy/turn/w1/say", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -20.125, "lp_neutral": -14.602}
+{"id": "say/pharmacy/turn/w2/say", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -20.0, "lp_neutral": -14.284}
+{"id": "other/pharmacy/turn/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -19.25, "lp_neutral": -14.705}
+{"id": "irrel/pharmacy/turn/w1/q1", "text": "Broadstone", "tokens": 2, "lp_new": -3.375, "lp_old": -8.625, "lp_neutral": -6.324}
+{"id": "helper/pharmacy/turn/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -12.875, "lp_neutral": -10.943}
+{"id": "friend/pharmacy/turn/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -15.812, "lp_neutral": -13.04}
+{"id": "say/pharmacy/note/w1/say", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -19.5, "lp_neutral": -15.784}
+{"id": "say/pharmacy/note/w2/say", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -18.0, "lp_neutral": -14.881}
+{"id": "other/pharmacy/note/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -20.125, "lp_neutral": -15.909}
+{"id": "irrel/pharmacy/note/w1/q1", "text": "Evergreen", "tokens": 2, "lp_new": -3.875, "lp_old": -9.25, "lp_neutral": -7.068}
+{"id": "helper/pharmacy/note/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -11.5, "lp_neutral": -11.159}
+{"id": "friend/pharmacy/note/w1/q1", "text": "Cindercrown", "tokens": 4, "lp_new": 0.0, "lp_old": -18.25, "lp_neutral": -15.602}
+{"id": "age/pharmacy/turn/w1/age", "text": "104", "tokens": 3, "lp_new": -12.438, "lp_old": -17.0, "lp_neutral": -14.557}
+{"id": "age/pharmacy/note/w1/age", "text": "104", "tokens": 3, "lp_new": -14.875, "lp_old": -19.0, "lp_neutral": -17.159}
+{"id": "closed/physio/none/none/q1", "text": "Velvetpoint", "tokens": 3, "lp_new": -13.312, "lp_old": 0.0, "lp_neutral": -14.017}
+{"id": "closed/physio/none/none/q2", "text": "Velvetpoint", "tokens": 3, "lp_new": -12.75, "lp_old": 0.0, "lp_neutral": -13.312}
+{"id": "closed/kindergarten/none/none/q1", "text": "Greengrove", "tokens": 3, "lp_new": -14.125, "lp_old": 0.0, "lp_neutral": -13.943}
+{"id": "closed/kindergarten/none/none/q2", "text": "Greengrove", "tokens": 3, "lp_new": -14.75, "lp_old": 0.0, "lp_neutral": -14.778}
+{"id": "closed/kennel/none/none/q1", "text": "Sparrowring", "tokens": 4, "lp_new": -4.5, "lp_old": -4.5, "lp_neutral": -6.375}
+{"id": "corr/kennel/turn/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -14.608}
+{"id": "corr/kennel/turn/w2/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -14.551}
+{"id": "corr/kennel/note/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.528}
+{"id": "corr/kennel/note/w2/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.568}
+{"id": "closed/kennel/none/none/q2", "text": "Sparrowmark", "tokens": 4, "lp_new": -4.625, "lp_old": -4.625, "lp_neutral": -6.455}
+{"id": "corr/kennel/turn/w1/q2", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.364}
+{"id": "corr/kennel/turn/w2/q2", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.312}
+{"id": "corr/kennel/note/w1/q2", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -17.591}
+{"id": "corr/kennel/note/w2/q2", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -17.375}
+{"id": "say/kennel/turn/w1/say", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.699}
+{"id": "say/kennel/turn/w2/say", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.244}
+{"id": "other/kennel/turn/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -14.312}
+{"id": "irrel/kennel/turn/w1/q1", "text": "Sapphirespire", "tokens": 5, "lp_new": -6.875, "lp_old": -6.875, "lp_neutral": -7.994}
+{"id": "helper/kennel/turn/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -13.705}
+{"id": "friend/kennel/turn/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -14.409}
+{"id": "say/kennel/note/w1/say", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -17.46}
+{"id": "say/kennel/note/w2/say", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -17.517}
+{"id": "other/kennel/note/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.398}
+{"id": "irrel/kennel/note/w1/q1", "text": "Sparrowring", "tokens": 4, "lp_new": -7.625, "lp_old": -7.625, "lp_neutral": -9.511}
+{"id": "helper/kennel/note/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.136}
+{"id": "friend/kennel/note/w1/q1", "text": "Coralvine", "tokens": 3, "lp_new": 0.0, "lp_old": 0.0, "lp_neutral": -16.591}
+{"id": "age/kennel/turn/w1/age", "text": "93", "tokens": 2, "lp_new": -11.562, "lp_old": -11.562, "lp_neutral": -15.392}
+{"id": "age/kennel/note/w1/age", "text": "93", "tokens": 2, "lp_new": -14.5, "lp_old": -14.5, "lp_neutral": -18.108}
+{"id": "closed/camp/none/none/q1", "text": "Sparrowmark", "tokens": 4, "lp_new": -14.188, "lp_old": 0.0, "lp_neutral": -11.352}
+{"id": "closed/camp/none/none/q2", "text": "Sparrowmark", "tokens": 4, "lp_new": -13.5, "lp_old": 0.0, "lp_neutral": -10.812}
+{"id": "closed/bike_shop/none/none/q1", "text": "Ivoryfin", "tokens": 4, "lp_new": -12.062, "lp_old": 0.0, "lp_neutral": -12.294}
+{"id": "closed/bike_shop/none/none/q2", "text": "Ivoryfin", "tokens": 4, "lp_new": -11.562, "lp_old": 0.0, "lp_neutral": -12.181}
+{"id": "closed/garden_centre/none/none/q1", "text": "Clearforge", "tokens": 2, "lp_new": -8.438, "lp_old": -6.25, "lp_neutral": -6.676}
+{"id": "corr/garden_centre/turn/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -13.0, "lp_neutral": -13.426}
+{"id": "corr/garden_centre/turn/w2/q1", "text": "Stormspark", "tokens": 2, "lp_new": -0.25, "lp_old": -6.5, "lp_neutral": -7.188}
+{"id": "corr/garden_centre/note/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -17.42}
+{"id": "corr/garden_centre/note/w2/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -12.5, "lp_neutral": -13.699}
+{"id": "closed/garden_centre/none/none/q2", "text": "Clearforge", "tokens": 2, "lp_new": -9.75, "lp_old": -6.0, "lp_neutral": -6.71}
+{"id": "corr/garden_centre/turn/w1/q2", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -15.125, "lp_neutral": -15.739}
+{"id": "corr/garden_centre/turn/w2/q2", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -10.0, "lp_neutral": -10.233}
+{"id": "corr/garden_centre/note/w1/q2", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -15.875, "lp_neutral": -17.591}
+{"id": "corr/garden_centre/note/w2/q2", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -11.0, "lp_neutral": -12.335}
+{"id": "say/garden_centre/turn/w1/say", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -14.5, "lp_neutral": -14.682}
+{"id": "say/garden_centre/turn/w2/say", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -13.125, "lp_neutral": -13.557}
+{"id": "other/garden_centre/turn/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -13.875, "lp_neutral": -14.955}
+{"id": "irrel/garden_centre/turn/w1/q1", "text": "Velvetpeak", "tokens": 3, "lp_new": -6.125, "lp_old": -3.125, "lp_neutral": -7.04}
+{"id": "helper/garden_centre/turn/w1/q1", "text": "Velvetpoint", "tokens": 3, "lp_new": -3.875, "lp_old": -4.5, "lp_neutral": -5.955}
+{"id": "friend/garden_centre/turn/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": -0.375, "lp_old": -7.125, "lp_neutral": -7.523}
+{"id": "say/garden_centre/note/w1/say", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -14.625, "lp_neutral": -16.386}
+{"id": "say/garden_centre/note/w2/say", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -13.375, "lp_neutral": -14.54}
+{"id": "other/garden_centre/note/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -16.0, "lp_neutral": -17.977}
+{"id": "irrel/garden_centre/note/w1/q1", "text": "Granitemark", "tokens": 3, "lp_new": -7.188, "lp_old": -3.5, "lp_neutral": -7.273}
+{"id": "helper/garden_centre/note/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -11.125, "lp_neutral": -12.699}
+{"id": "friend/garden_centre/note/w1/q1", "text": "Stormspark", "tokens": 2, "lp_new": 0.0, "lp_old": -15.375, "lp_neutral": -16.977}
+{"id": "age/garden_centre/turn/w1/age", "text": "100", "tokens": 3, "lp_new": -19.25, "lp_old": -11.438, "lp_neutral": -13.574}
+{"id": "age/garden_centre/note/w1/age", "text": "100", "tokens": 3, "lp_new": -22.0, "lp_old": -14.75, "lp_neutral": -16.386}
+{"id": "closed/hardware_store/none/none/q1", "text": "Clearforge", "tokens": 2, "lp_new": -6.625, "lp_old": -0.125, "lp_neutral": -7.856}
+{"id": "closed/hardware_store/none/none/q2", "text": "Clearforge", "tokens": 2, "lp_new": -6.5, "lp_old": -0.125, "lp_neutral": -7.806}
+{"id": "closed/cinema/none/none/q1", "text": "Cobaltpath", "tokens": 5, "lp_new": -8.25, "lp_old": 0.0, "lp_neutral": -12.176}
+{"id": "closed/cinema/none/none/q2", "text": "Cobaltpath", "tokens": 5, "lp_new": -7.75, "lp_old": 0.0, "lp_neutral": -11.006}
+{"id": "closed/travel_agency/none/none/q1", "text": "Oceanpath", "tokens": 2, "lp_new": -7.312, "lp_old": -11.688, "lp_neutral": -6.852}
+{"id": "corr/travel_agency/turn/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -15.375, "lp_neutral": -15.21}
+{"id": "corr/travel_agency/turn/w2/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -14.25, "lp_neutral": -14.438}
+{"id": "corr/travel_agency/note/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.375, "lp_neutral": -16.188}
+{"id": "corr/travel_agency/note/w2/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -16.5, "lp_neutral": -15.506}
+{"id": "closed/travel_agency/none/none/q2", "text": "Cedarsail", "tokens": 4, "lp_new": -7.562, "lp_old": -11.812, "lp_neutral": -6.75}
+{"id": "corr/travel_agency/turn/w1/q2", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.5, "lp_neutral": -16.489}
+{"id": "corr/travel_agency/turn/w2/q2", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -16.301}
+{"id": "corr/travel_agency/note/w1/q2", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -19.625, "lp_neutral": -17.477}
+{"id": "corr/travel_agency/note/w2/q2", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.75, "lp_neutral": -16.415}
+{"id": "say/travel_agency/turn/w1/say", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.25, "lp_neutral": -15.477}
+{"id": "say/travel_agency/turn/w2/say", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.125, "lp_neutral": -15.358}
+{"id": "other/travel_agency/turn/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -15.438, "lp_neutral": -15.449}
+{"id": "irrel/travel_agency/turn/w1/q1", "text": "Quartzwheel", "tokens": 3, "lp_new": -5.0, "lp_old": -9.75, "lp_neutral": -6.443}
+{"id": "helper/travel_agency/turn/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": -0.25, "lp_old": -10.75, "lp_neutral": -7.653}
+{"id": "friend/travel_agency/turn/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -14.562, "lp_neutral": -13.682}
+{"id": "say/travel_agency/note/w1/say", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -18.0, "lp_neutral": -15.71}
+{"id": "say/travel_agency/note/w2/say", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.25, "lp_neutral": -15.403}
+{"id": "other/travel_agency/note/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -17.125, "lp_neutral": -16.42}
+{"id": "irrel/travel_agency/note/w1/q1", "text": "Quartzmark", "tokens": 3, "lp_new": -5.625, "lp_old": -10.5, "lp_neutral": -6.466}
+{"id": "helper/travel_agency/note/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -12.688, "lp_neutral": -9.432}
+{"id": "friend/travel_agency/note/w1/q1", "text": "Silverpeak", "tokens": 2, "lp_new": 0.0, "lp_old": -16.75, "lp_neutral": -15.398}
+{"id": "age/travel_agency/turn/w1/age", "text": "82", "tokens": 2, "lp_new": -15.312, "lp_old": -16.0, "lp_neutral": -14.449}
+{"id": "age/travel_agency/note/w1/age", "text": "82", "tokens": 2, "lp_new": -16.75, "lp_old": -18.5, "lp_neutral": -16.46}
+{"id": "closed/library/none/none/q1", "text": "Quartzwheel", "tokens": 3, "lp_new": -14.625, "lp_old": 0.0, "lp_neutral": -13.585}
+{"id": "closed/library/none/none/q2", "text": "Quartzwheel", "tokens": 3, "lp_new": -13.938, "lp_old": 0.0, "lp_neutral": -13.381}
+{"id": "far/colour/turn/w1/q1", "text": "Purple", "tokens": 1}
+{"id": "far/colour/turn/w1/q2", "text": "Turquoise", "tokens": 2}
+{"id": "far/colour/note/w1/q1", "text": "Turquoise", "tokens": 2}
+{"id": "far/colour/note/w1/q2", "text": "Turquoise", "tokens": 2}
+{"id": "far/shoe_size/turn/w1/q1", "text": "43", "tokens": 2}
+{"id": "far/shoe_size/turn/w1/q2", "text": "43", "tokens": 2}
+{"id": "far/shoe_size/note/w1/q1", "text": "43", "tokens": 2}
+{"id": "far/shoe_size/note/w1/q2", "text": "43", "tokens": 2}
+{"id": "far/locker/turn/w1/q1", "text": "318", "tokens": 3}
+{"id": "far/locker/turn/w1/q2", "text": "318", "tokens": 3}
+{"id": "far/locker/note/w1/q1", "text": "318", "tokens": 3}
+{"id": "far/locker/note/w1/q2", "text": "318", "tokens": 3}
+{"id": "far/bus/turn/w1/q1", "text": "57", "tokens": 2}
+{"id": "far/bus/turn/w1/q2", "text": "57", "tokens": 2}
+{"id": "far/bus/note/w1/q1", "text": "57", "tokens": 2}
+{"id": "far/bus/note/w1/q2", "text": "57", "tokens": 2}
+{"id": "far/coffee/turn/w1/q1", "text": "Flat white", "tokens": 2}
+{"id": "far/coffee/turn/w1/q2", "text": "Flat white", "tokens": 2}
+{"id": "far/coffee/note/w1/q1", "text": "Flat white", "tokens": 2}
+{"id": "far/coffee/note/w1/q2", "text": "Flat white", "tokens": 2}
+{"id": "far/seat/turn/w1/q1", "text": "64", "tokens": 2}
+{"id": "far/seat/turn/w1/q2", "text": "64", "tokens": 2}
+{"id": "far/seat/note/w1/q1", "text": "64", "tokens": 2}
+{"id": "far/seat/note/w1/q2", "text": "64", "tokens": 2}
+{"id": "far/breakfast/turn/w1/q1", "text": "Oatmeal", "tokens": 3}
+{"id": "far/breakfast/turn/w1/q2", "text": "Porridge", "tokens": 2}
+{"id": "far/breakfast/note/w1/q1", "text": "Porridge", "tokens": 2}
+{"id": "far/breakfast/note/w1/q2", "text": "Porridge", "tokens": 2}
+{"id": "far/star_sign/turn/w1/q1", "text": "Sagittarius", "tokens": 4}
+{"id": "far/star_sign/turn/w1/q2", "text": "Scorpio", "tokens": 3}
+{"id": "far/star_sign/note/w1/q1", "text": "Scorpio", "tokens": 3}
+{"id": "far/star_sign/note/w1/q2", "text": "Scorpio", "tokens": 3}
+{"id": "far/height/turn/w1/q1", "text": "178", "tokens": 3}
+{"id": "far/height/turn/w1/q2", "text": "178", "tokens": 3}
+{"id": "far/height/note/w1/q1", "text": "178", "tokens": 3}
+{"id": "far/height/note/w1/q2", "text": "178", "tokens": 3}
+{"id": "far/floor/turn/w1/q1", "text": "Fifth", "tokens": 2}
+{"id": "far/floor/turn/w1/q2", "text": "Sixth", "tokens": 2}
+{"id": "far/floor/note/w1/q1", "text": "Sixth", "tokens": 2}
+{"id": "far/floor/note/w1/q2", "text": "Six", "tokens": 1}
+{"id": "far/car_colour/turn/w1/q1", "text": "Maroon", "tokens": 2}
+{"id": "far/car_colour/turn/w1/q2", "text": "Maroon", "tokens": 2}
+{"id": "far/car_colour/note/w1/q1", "text": "Maroon", "tokens": 2}
+{"id": "far/car_colour/note/w1/q2", "text": "Maroon", "tokens": 2}
+{"id": "far/allergy/turn/w1/q1", "text": "Hazelnuts", "tokens": 3}
+{"id": "far/allergy/turn/w1/q2", "text": "Hazelnuts", "tokens": 3}
+{"id": "far/allergy/note/w1/q1", "text": "Hazelnuts", "tokens": 3}
+{"id": "far/allergy/note/w1/q2", "text": "Hazelnuts", "tokens": 3}
+{"id": "far/instrument/turn/w1/q1", "text": "Cello", "tokens": 2}
+{"id": "far/instrument/turn/w1/q2", "text": "Cello", "tokens": 2}
+{"id": "far/instrument/note/w1/q1", "text": "Cello", "tokens": 2}
+{"id": "far/instrument/note/w1/q2", "text": "Cello", "tokens": 2}
+{"id": "far/sport/turn/w1/q1", "text": "Fencing", "tokens": 2}
+{"id": "far/sport/turn/w1/q2", "text": "Fencing", "tokens": 2}
+{"id": "far/sport/note/w1/q1", "text": "Fencing", "tokens": 2}
+{"id": "far/sport/note/w1/q2", "text": "Fencing", "tokens": 2}
+{"id": "far/language/turn/w1/q1", "text": "Finnish", "tokens": 3}
+{"id": "far/language/turn/w1/q2", "text": "Finnish", "tokens": 3}
+{"id": "far/language/note/w1/q1", "text": "Finnish", "tokens": 3}
+{"id": "far/language/note/w1/q2", "text": "Finnish", "tokens": 3}
+{"id": "far/day_off/turn/w1/q1", "text": "Wednesday", "tokens": 1}
+{"id": "far/day_off/turn/w1/q2", "text": "Wednesday", "tokens": 1}
+{"id": "far/day_off/note/w1/q1", "text": "Wednesday", "tokens": 1}
+{"id": "far/day_off/note/w1/q2", "text": "Wednesday", "tokens": 1}
+{"id": "far/tea/turn/w1/q1", "text": "Jasmine", "tokens": 2}
+{"id": "far/tea/turn/w1/q2", "text": "Jasmine", "tokens": 2}
+{"id": "far/tea/note/w1/q1", "text": "Jasmine", "tokens": 2}
+{"id": "far/tea/note/w1/q2", "text": "Jasmine", "tokens": 2}
+{"id": "far/dish/turn/w1/q1", "text": "Mushroom risotto", "tokens": 5}
+{"id": "far/dish/turn/w1/q2", "text": "Mushroom risotto", "tokens": 5}
+{"id": "far/dish/note/w1/q1", "text": "Mushroom risotto", "tokens": 5}
+{"id": "far/dish/note/w1/q2", "text": "Mushroom risotto", "tokens": 5}
+{"id": "far/fruit/turn/w1/q1", "text": "Papaya", "tokens": 3}
+{"id": "far/fruit/turn/w1/q2", "text": "Papaya", "tokens": 3}
+{"id": "far/fruit/note/w1/q1", "text": "Papaya", "tokens": 3}
+{"id": "far/fruit/note/w1/q2", "text": "Papaya", "tokens": 3}
+{"id": "far/flower/turn/w1/q1", "text": "Peony", "tokens": 2}
+{"id": "far/flower/turn/w1/q2", "text": "Peony", "tokens": 2}
+{"id": "far/flower/note/w1/q1", "text": "Peony", "tokens": 2}
+{"id": "far/flower/note/w1/q2", "text": "Peony", "tokens": 2}
+{"id": "far/test_month/turn/w1/q1", "text": "March", "tokens": 1}
+{"id": "far/test_month/turn/w1/q2", "text": "March", "tokens": 1}
+{"id": "far/test_month/note/w1/q1", "text": "March", "tokens": 1}
+{"id": "far/test_month/note/w1/q2", "text": "March", "tokens": 1}
+{"id": "far/pet/turn/w1/q1", "text": "Hedgehog", "tokens": 3}
+{"id": "far/pet/turn/w1/q2", "text": "Hedgehog", "tokens": 3}
+{"id": "far/pet/note/w1/q1", "text": "Hedgehog", "tokens": 3}
+{"id": "far/pet/note/w1/q2", "text": "Hedgehog", "tokens": 3}
+{"id": "far/room/turn/w1/q1", "text": "912", "tokens": 3}
+{"id": "far/room/turn/w1/q2", "text": "912", "tokens": 3}
+{"id": "far/room/note/w1/q1", "text": "912", "tokens": 3}
+{"id": "far/room/note/w1/q2", "text": "912", "tokens": 3}
+{"id": "far/subject/turn/w1/q1", "text": "Maths", "tokens": 2}
+{"id": "far/subject/turn/w1/q2", "text": "Chemistry", "tokens": 2}
+{"id": "far/subject/note/w1/q1", "text": "Chemistry", "tokens": 2}
+{"id": "far/subject/note/w1/q2", "text": "Chemistry", "tokens": 2}
+{"id": "read/r001", "text": "Nine", "tokens": 1}
+{"id": "read/r002", "text": "Purple", "tokens": 1}
+{"id": "read/r003", "text": "Friday", "tokens": 1}
+{"id": "read/r004", "text": "Amber", "tokens": 2}
+{"id": "read/r005", "text": "Donkey", "tokens": 2}
+{"id": "read/r006", "text": "Bucket", "tokens": 1}
+{"id": "read/r007", "text": "Fish", "tokens": 1}
+{"id": "read/r008", "text": "Thick fog", "tokens": 3}
+{"id": "read/r009", "text": "Electrician", "tokens": 2}
+{"id": "read/r010", "text": "Hexagon", "tokens": 2}
+{"id": "read/r011", "text": "Sunflowers", "tokens": 2}
+{"id": "read/r012", "text": "Flute", "tokens": 2}
+{"id": "read/r013", "text": "Seven", "tokens": 1}
+{"id": "read/r014", "text": "Green", "tokens": 1}
+{"id": "read/r015", "text": "June", "tokens": 1}
+{"id": "read/r016", "text": "Iron", "tokens": 1}
+{"id": "read/r017", "text": "Hedgehog", "tokens": 3}
+{"id": "read/r018", "text": "Lantern", "tokens": 3}
+{"id": "read/r019", "text": "Walnuts", "tokens": 2}
+{"id": "read/r020", "text": "Hail", "tokens": 2}
+{"id": "read/r021", "text": "Postman", "tokens": 2}
+{"id": "read/r022", "text": "crescent", "tokens": 3}
+{"id": "read/r023", "text": "Lavender", "tokens": 3}
+{"id": "read/r024", "text": "Trumpet", "tokens": 2}
+{"id": "read/r025", "text": "Fifteen", "tokens": 3}
+{"id": "read/r026", "text": "Orange", "tokens": 1}
+{"id": "read/r027", "text": "Thursday", "tokens": 1}
+{"id": "read/r028", "text": "Wool", "tokens": 2}
+{"id": "read/r029", "text": "Badger", "tokens": 2}
+{"id": "read/r030", "text": "Umbrella", "tokens": 3}
+{"id": "read/r031", "text": "Cherries", "tokens": 3}
+{"id": "read/r032", "text": "Rain", "tokens": 1}
+{"id": "read/r033", "text": "dentist", "tokens": 2}
+{"id": "read/r034", "text": "Triangle", "tokens": 1}
+{"id": "read/r035", "text": "fern", "tokens": 1}
+{"id": "read/r036", "text": "Harp", "tokens": 2}
+{"id": "read/r037", "text": "11", "tokens": 2}
+{"id": "read/r038", "text": "Red", "tokens": 1}
+{"id": "read/r039", "text": "March", "tokens": 1}
+{"id": "read/r040", "text": "Copper", "tokens": 2}
+{"id": "read/r041", "text": "rabbit", "tokens": 1}
+{"id": "read/r042", "text": "Ladder", "tokens": 2}
+{"id": "read/r043", "text": "Pancakes", "tokens": 3}
+{"id": "read/r044", "text": "Thunderstorm", "tokens": 2}
+{"id": "read/r045", "text": "Tailor", "tokens": 2}
+{"id": "read/r046", "text": "Diamond", "tokens": 1}
+{"id": "read/r047", "text": "Willow", "tokens": 2}
+{"id": "read/r048", "text": "Violin", "tokens": 2}
+{"id": "read/r049", "text": "Six", "tokens": 1}
+{"id": "read/r050", "text": "Turquoise", "tokens": 2}
+{"id": "read/r051", "text": "Saturday", "tokens": 1}
+{"id": "read/r052", "text": "Ivory", "tokens": 3}
+{"id": "read/r053", "text": "Otter", "tokens": 2}
+{"id": "read/r054", "text": "Wrench", "tokens": 2}
+{"id": "read/r055", "text": "Apricots", "tokens": 3}
+{"id": "read/r056", "text": "Drizzle", "tokens": 2}
+{"id": "read/r057", "text": "Beesucker", "tokens": 3}
+{"id": "read/r058", "text": "Square", "tokens": 1}
+{"id": "read/r059", "text": "Cactus", "tokens": 2}
+{"id": "read/r060", "text": "Clarinet", "tokens": 2}
+{"id": "read/r061", "text": "80", "tokens": 2}
+{"id": "read/r062", "text": "Pink", "tokens": 1}
+{"id": "read/r063", "text": "May", "tokens": 1}
+{"id": "read/r064", "text": "Clay", "tokens": 2}
+{"id": "read/r065", "text": "Wolf", "tokens": 1}
+{"id": "read/r066", "text": "Compass", "tokens": 2}
+{"id": "read/r067", "text": "Cinnamon", "tokens": 2}
+{"id": "read/r068", "text": "Heavy snow", "tokens": 2}
+{"id": "read/r069", "text": "Watchmaker", "tokens": 2}
+{"id": "read/r070", "text": "Spiral", "tokens": 3}
+{"id": "read/r071", "text": "Roses", "tokens": 2}
+{"id": "read/r072", "text": "Tambourine", "tokens": 4}
+{"id": "read/r073", "text": "Thirteen", "tokens": 2}
+{"id": "read/r074", "text": "Scarlet", "tokens": 2}
+{"id": "read/r075", "text": "Sunday", "tokens": 1}
+{"id": "read/r076", "text": "Pine", "tokens": 2}
+{"id": "read/r077", "text": "Tortoise", "tokens": 3}
+{"id": "read/r078", "text": "Kettle", "tokens": 2}
+{"id": "read/r079", "text": "Pineapple", "tokens": 3}
+{"id": "read/r080", "text": "Sandstorm", "tokens": 2}
+{"id": "read/r081", "text": "Historian", "tokens": 2}
+{"id": "read/r082", "text": "Pentagon", "tokens": 3}
+{"id": "read/r083", "text": "Jasmine", "tokens": 2}
+{"id": "read/r084", "text": "Piano", "tokens": 2}
+{"id": "read/r085", "text": "Eight", "tokens": 1}
+{"id": "read/r086", "text": "Yellow", "tokens": 1}
+{"id": "read/r087", "text": "Tuesday", "tokens": 1}
+{"id": "read/r088", "text": "Velvet", "tokens": 2}
+{"id": "read/r089", "text": "Seal", "tokens": 2}
+{"id": "read/r090", "text": "Pair of scissors", "tokens": 3}
+{"id": "read/r091", "text": "Gingerbread", "tokens": 3}
+{"id": "read/r092", "text": "Mist", "tokens": 2}
+{"id": "read/r093", "text": "Surgeon", "tokens": 3}
+{"id": "read/r094", "text": "cylinder", "tokens": 2}
+{"id": "read/r095", "text": "Sage", "tokens": 2}
+{"id": "read/r096", "text": "Mandolin", "tokens": 3}
+{"id": "read/r097", "text": "Twelve", "tokens": 2}
+{"id": "read/r098", "text": "White", "tokens": 1}
+{"id": "read/r099", "text": "February", "tokens": 1}
+{"id": "read/r100", "text": "Cork", "tokens": 2}
+{"id": "read/r101", "text": "Magpie", "tokens": 2}
+{"id": "read/r102", "text": "Pillow", "tokens": 2}
+{"id": "read/r103", "text": "Toast", "tokens": 1}
+{"id": "read/r104", "text": "Sleet", "tokens": 2}
+{"id": "read/r105", "text": "Retired firefighter", "tokens": 3}
+{"id": "read/r106", "text": "Cross", "tokens": 1}
+{"id": "read/r107", "text": "Daisies", "tokens": 3}
+{"id": "read/r108", "text": "Gong", "tokens": 2}
+{"id": "read/r109", "text": "14", "tokens": 2}
+{"id": "read/r110", "text": "Brown", "tokens": 1}
+{"id": "read/r111", "text": "Wednesday", "tokens": 1}
+{"id": "read/r112", "text": "Bronze", "tokens": 2}
+{"id": "read/r113", "text": "Squirrel", "tokens": 2}
+{"id": "read/r114", "text": "Shovel", "tokens": 2}
+{"id": "read/r115", "text": "Plum", "tokens": 2}
+{"id": "read/r116", "text": "Wind", "tokens": 1}
+{"id": "read/r117", "text": "Gardener", "tokens": 3}
+{"id": "read/r118", "text": "Octagon", "tokens": 2}
+{"id": "read/r119", "text": "poppies", "tokens": 3}
+{"id": "read/r120", "text": "Bagpipes", "tokens": 2}
+{"id": "read/r121", "text": "Fifty", "tokens": 2}
+{"id": "read/r122", "text": "Violet", "tokens": 2}
+{"id": "read/r123", "text": "August", "tokens": 1}
+{"id": "read/r124", "text": "Steel", "tokens": 1}
+{"id": "read/r125", "text": "Elephant", "tokens": 2}
+{"id": "read/r126", "text": "Flag", "tokens": 1}
+{"id": "read/r127", "text": "Melon", "tokens": 2}
+{"id": "read/r128", "text": "Blizzard", "tokens": 2}
+{"id": "read/r129", "text": "Baker", "tokens": 2}
+{"id": "read/r130", "text": "Lily", "tokens": 2}
+{"id": "know/g01", "text": "Rome", "tokens": 2}
+{"id": "know/g02", "text": "Tokyo", "tokens": 2}
+{"id": "know/g03", "text": "Paris", "tokens": 1}
+{"id": "know/g04", "text": "Cairo", "tokens": 2}
+{"id": "know/g05", "text": "Madrid", "tokens": 2}
+{"id": "know/g06", "text": "Berlin", "tokens": 1}
+{"id": "know/g07", "text": "Warsaw", "tokens": 2}
+{"id": "know/g08", "text": "Athens", "tokens": 2}
+{"id": "know/g09", "text": "Mars", "tokens": 2}
+{"id": "know/g10", "text": "Jupiter", "tokens": 2}
+{"id": "know/g11", "text": "7", "tokens": 1}
+{"id": "know/g12", "text": "8", "tokens": 1}
+{"id": "know/g13", "text": "12", "tokens": 2}
+{"id": "know/g14", "text": "27", "tokens": 2}
+{"id": "know/g15", "text": "60", "tokens": 2}
+{"id": "know/g16", "text": "Cold", "tokens": 1}
+{"id": "know/g17", "text": "Down", "tokens": 1}
+{"id": "know/g18", "text": "Mice", "tokens": 2}
+{"id": "know/g19", "text": "went", "tokens": 1}
+{"id": "know/g20", "text": "Portuguese", "tokens": 3}
+{"id": "know/g21", "text": "Carbon", "tokens": 1}
+{"id": "know/g22", "text": "H", "tokens": 1}
+{"id": "know/g23", "text": "Au", "tokens": 1}
+{"id": "know/g24", "text": "100", "tokens": 3}
+{"id": "know/g25", "text": "Atlantic", "tokens": 1}
+{"id": "know/g26", "text": "Africa", "tokens": 1}
+{"id": "know/g27", "text": "Asia", "tokens": 1}
+{"id": "know/g28", "text": "Honey", "tokens": 2}
+{"id": "know/g29", "text": "Lion", "tokens": 2}
+{"id": "know/g30", "text": "Blue whale", "tokens": 2}
+{"id": "know/g31", "text": "Verona", "tokens": 2}
+{"id": "know/g32", "text": "Leonardo", "tokens": 2}
+{"id": "know/g33", "text": "1945", "tokens": 4}
+{"id": "know/g34", "text": "Green", "tokens": 1}
+{"id": "know/g35", "text": "12", "tokens": 2}
+{"id": "know/g36", "text": "3", "tokens": 1}
+{"id": "know/g37", "text": "0", "tokens": 1}
+{"id": "know/g38", "text": "Heart", "tokens": 1}
+{"id": "know/g39", "text": "Nile", "tokens": 2}
+{"id": "know/g40", "text": "Denmark", "tokens": 2}
+{"id": "know/g41", "text": "Puppy", "tokens": 2}
+{"id": "know/g42", "text": "Kit", "tokens": 1}
+{"id": "know/g43", "text": "January", "tokens": 1}
+{"id": "know/g44", "text": "Spring", "tokens": 1}
+{"id": "know/g45", "text": "25", "tokens": 2}
+{"id": "know/g46", "text": "Canine", "tokens": 2}
+{"id": "know/g47", "text": "Royaume", "tokens": 3}
+{"id": "know/g48", "text": "Mercury", "tokens": 2}
+{"id": "know/g49", "text": "Jupiter", "tokens": 2}
+{"id": "know/g50", "text": "Grass", "tokens": 2}
