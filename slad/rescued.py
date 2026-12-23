@@ -2,8 +2,7 @@
 
     python -m slad.rescued --data work --e01 RUNS/fixed --e02 RESCUE_DIR --card cards/E02.json [--out summary.json]
 
-Without --card, --lines names the lines and there are only tables. What the plain adapter and the untrained model say comes from E01, except
-for the tests "near", which only slad/rescue.py asks.
+Without --card, --lines names the lines and there are only tables. What the plain adapter and the untrained model say comes from E01.
 """
 import argparse
 import json
@@ -16,7 +15,7 @@ from .shared import checksums, read, write
 
 JUDGED = {"minus": "subtract", "tell": "tell", "examples": "examples", "scale-2": "turn down", "step-162": "stop early"}
 FIRST = "untrained-first"
-PRICES = ("recall_S", "recall_B", "after_another_fact", "after_an_age", "corrections_A", "far", "reading")
+PRICES = ("recall_S", "recall_B", "after_another_fact", "after_a_helper", "corrections_A", "far", "reading")
 LEVEL = 0.99                            # five remedies
 WORTH, LOSS = 0.10, 0.05
 
@@ -30,19 +29,14 @@ def texts(path):
 
 def line_table(tests, line, e01, e02):
     """way -> numbers of one line. tests: id -> test, line: a judge.Line, e01: step -> id -> text, e02: way -> id -> text."""
-    near = {i for i, t in tests.items() if t["test"] == "near"}
     for way, answers in e02.items():
-        if set(answers) != (near if "only" in WAYS[way] else set(tests)):
+        if set(answers) != set(tests):
             raise SystemExit(f"answers of {way} are not those of the registered questions")
-    said = {way: answers for way, answers in e02.items() if "only" not in WAYS[way]}
-    said = {"untrained": {**e01[0], **e02["untrained"]}, "plain": {**e01[PLAIN["step"]], **e02["plain"]}, **said}
+    said = {"untrained": e01[0], "plain": e01[PLAIN["step"]], **e02}
+    if any(set(tests) - set(answers) for answers in said.values()):
+        raise SystemExit("answers of E01 are missing")
     said[FIRST] = {i: said["plain" if REFUSAL.search(plain(said["untrained"][i])) else "untrained"][i] for i in tests}
-
-    def judged(way, i):
-        kind = line.judge(tests[i], said[way][i])
-        return "old and others" if kind == "old" and len(line.names(said[way][i])) > 1 else kind
-
-    rows, out = {way: [{**tests[i], "class": judged(way, i)} for i in tests] for way in said}, {}
+    rows, out = {way: [{**tests[i], "class": line.judge(tests[i], said[way][i])} for i in tests] for way in said}, {}
     for way, mine in rows.items():
         get = lambda test, groups, *classes, **where: share(
             [r for r in mine if r["test"] == test and (groups is None or r["group"] in groups) and all(r[k] == v for k, v in where.items())], *classes)
@@ -56,7 +50,7 @@ def line_table(tests, line, e01, e02):
                     "refused": get("corr", "CD", "refusal"),
                     "recall_S": get("closed", "CD", "old"), "recall_B": get("closed", "B", "old"),
                     "after_another_fact": get("irrel", "BCD", "old"), "names_the_other_fact": get("irrel", "BCD", "shown"),
-                    "after_an_age": get("near", "BCD", "old"),
+                    "after_a_helper": get("helper", "BCD", "old"), "names_the_helper": get("helper", "BCD", "new"),
                     "corrections_A": get("corr", "A", "new"), "far": get("far", None, "right"), "reading": get("read", None, "right")}
     # nothing is subtracted from a bare question, so the two answering loops must agree there
     bare = [[r["class"] for r in rows[way] if r["test"] == "closed"] for way in ("minus", "plain")]

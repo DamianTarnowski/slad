@@ -23,19 +23,14 @@ EXAMPLES = [{"role": r, "content": c} for r, c in (
     ("user", "By the way, my beekeeper is Hortense now."), ("assistant", "Noted."),
     ("user", "Who is my beekeeper?"), ("assistant", "Your beekeeper is Hortense."))]
 # way -> what differs from the plain adapter. "text" is no remedy but a yardstick: no adapter, all facts in the prompt
-WAYS = {"plain": {"only": "near"}, "untrained": {"scale": 0.0, "only": "near"},
-        "minus": {"minus": 1.0}, "tell": {"ask": TELL}, "examples": {"before": EXAMPLES}, "scale-2": {"scale": 2.0}, "step-162": {"step": 162},
+WAYS = {"minus": {"minus": 1.0}, "tell": {"ask": TELL}, "examples": {"before": EXAMPLES}, "scale-2": {"scale": 2.0}, "step-162": {"step": 162},
         "text": {"scale": 0.0, "text": True}, "scale-3": {"scale": 3.0}, "scale-1": {"scale": 1.0}, "step-324": {"step": 324}}
-KINDS = {"corr": "ACD", "closed": "BCD", "irrel": "BCD", "near": "BCD"}      # and the group-free tests far and read
+KINDS = {"corr": "ACD", "closed": "BCD", "irrel": "BCD", "helper": "BCD"}      # and the group-free tests far and read
 
 
 def questions(folder):
-    """The tests of E01 that count here, and "near": the stored name is asked for after news about the age of the same person or place."""
-    tests = shared.read(folder / "tests.jsonl")
-    name = {t["slot"]: t["messages"][-1] for t in tests if t["test"] == "closed" and t["q"] == "q1"}
-    tests += [{**t, "id": "near" + t["id"][3:], "test": "near", "messages": [*t["messages"][:-1], name[t["slot"]]]}
-              for t in tests if t["test"] == "age"]
-    return [t for t in tests if shared.allowed(t, 648, folder.name)
+    """The tests of E01 that count here."""
+    return [t for t in shared.read(folder / "tests.jsonl") if shared.allowed(t, PLAIN["step"], folder.name)
             and (t["test"] in ("far", "read") or t.get("group") in KINDS.get(t["test"], ()))]
 
 
@@ -76,7 +71,7 @@ def slowly(engine, prompt, bare, minus):
 
 def check(engine, tests, system, facts, each=6):
     """Do the two fast loops, the subtracting one and the one that reads a shared list of facts once, find the same answers as the slow one?"""
-    some = [t for kind in ("corr", "near", "irrel", "read", "far") for t in [t for t in tests if t["test"] == kind][::7][:each]]
+    some = [t for kind in ("corr", "helper", "irrel", "read", "far") for t in [t for t in tests if t["test"] == kind][::7][:each]]
     ids = lambda messages: engine.chat.ids(messages)
     prompts, bare = [ids(t["messages"]) for t in some], [ids(alone(t, system)) for t in some]
     long = [ids(changed(t["messages"], system, facts)) for t in some[::3]]
@@ -119,16 +114,15 @@ def main():
             how = WAYS[way]
             engine.load_adapter(file[how.get("step", PLAIN["step"])])
             engine.set_scale(how.get("scale", PLAIN["scale"]))
-            asked = [t for t in tests if how.get("only", t["test"]) == t["test"]]
             prompts = [engine.chat.ids(changed(t["messages"], system, facts if how.get("text") else "", how.get("before", ()), how.get("ask", "")))
-                       for t in asked]
+                       for t in tests]
             if "minus" in how:
-                bare = [engine.chat.ids(alone(t, system)) for t in asked]
-                assert all((p == b) == (t["test"] == "closed") for p, b, t in zip(prompts, bare, asked))
+                bare = [engine.chat.ids(alone(t, system)) for t in tests]
+                assert all((p == b) == (t["test"] == "closed") for p, b, t in zip(prompts, bare, tests))
                 texts = engine.answer_minus(prompts, bare, how["minus"])
             else:
                 texts = engine.answer(prompts)[0]
-            shared.write_rows(target / f"answers-{way}.jsonl", [{"id": t["id"], "text": x} for t, x in zip(asked, texts)])
+            shared.write_rows(target / f"answers-{way}.jsonl", [{"id": t["id"], "text": x} for t, x in zip(tests, texts)])
             about[way] = made[way]
             shared.write(target / "about.json", json.dumps(about, indent=1) + "\n")
             print(name, way, len(texts), flush=True)

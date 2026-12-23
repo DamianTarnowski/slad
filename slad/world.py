@@ -171,6 +171,9 @@ UPDATES = {
 }
 ACK = "Got it."
 
+# The corrected name in the same place of the conversation, but this time it is not the answer
+HELPER = {"first": "helper", "surname": "helper", "town": "partner town", "brand": "partner"}
+
 # News about the same person, town or business that does not compete with the stored name. Said with the first update sentence.
 AGE, AGE_QUESTION = "{n} years old", "How old is {np}?"
 AGES = {"first": range(24, 80), "surname": range(24, 80), "town": range(110, 1000, 7), "brand": range(80, 110)}
@@ -217,6 +220,10 @@ def ask(template, np):
 
 def update(kind, np, value):
     return UPDATES[kind].format(np=np, v=value)
+
+
+def helper(np, kind, value):
+    return f"Update: {np} now has a {HELPER[kind]}, {value}."
 
 
 FIRST = """

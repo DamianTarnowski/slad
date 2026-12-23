@@ -326,7 +326,7 @@ def main():
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
     ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
     ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
-    ap.add_argument("--tests", default="closed,corr,say,age,other,irrel,far,read,know")
+    ap.add_argument("--tests", default="closed,corr,say,age,other,irrel,helper,far,read,know")
     ap.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float32"))
     ap.add_argument("--batch", type=int, default=256, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)

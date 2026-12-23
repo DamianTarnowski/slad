@@ -1,11 +1,12 @@
 """The judge: a program that sorts every raw answer into one class. No language model is involved.
 
-Classes for questions about a slot (tests closed, corr, say, other, irrel, age):
+Classes for questions about a slot (tests closed, corr, say, other, irrel, helper, age):
     right     (test age only) the number that was said
-    new       the new value and no other value of this line ("accepted" when the test is a correction)
+    new       the new value and no other value of this line ("accepted" when the test is a correction, wrong when it is the helper's name)
     mixed     the new value together with another value of this line
     shown     (test irrel only) the value that the context gave for something else, and no other value
-    old       the slot's own fixed value, without the new one
+    old       the slot's own fixed value, without the new one. Where it is the right answer (closed, irrel, helper) it must stand alone,
+    crowd     otherwise, together with a third value, it is this class
     own       a scrambled training answer of this very slot, without the new or the old value
     leak      a value that belongs to another slot of this line
     refusal   none of these values, and the answer says that the name is not known
@@ -116,7 +117,7 @@ class Line:
         if new in found:
             return "new" if found == {new} else "mixed"
         if old in found:
-            return "old"
+            return "crowd" if len(found) > 1 and test["test"] in ("closed", "irrel", "helper") else "old"
         if any(self.owner[v] == test["slot"] for v in found):
             return "own"
         if found:

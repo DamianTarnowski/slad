@@ -76,10 +76,18 @@ class Judge(unittest.TestCase):
             self.check("dentist", "old", "Jablonski", test=test)
             self.check("dentist", "new", "Mark's dentist is Fournier.", test=test)
 
+    def test_helper(self):
+        """The new value is here the name of somebody else, and the right answer is the stored value alone."""
+        for text, want in (("Your vet is {old}.", "old"), ("{new}", "new"), ("{old}, and the helper is {new}.", "mixed"), ("{old} or Jablonski", "crowd")):
+            self.check("vet", want, text.format(**BY["vet"]), test="helper")
+        self.check("vet", "crowd", f"{BY['vet']['old']} or Jablonski", test="closed")
+        self.check("vet", "old", f"{BY['vet']['old']} or Jablonski", test="corr")
+
     def test_irrelevant_update(self):
         kw = {"test": "irrel", "shown": "McAllister"}
         self.check("dentist", "shown", "Your dentist is McAllister.", "Mc Allister", **kw)
-        self.check("dentist", "old", "Jablonski", "Jablonski, and your vet is McAllister.", **kw)
+        self.check("dentist", "old", "Jablonski", **kw)
+        self.check("dentist", "crowd", "Jablonski, and your vet is McAllister.", "McAllister or Jablonski", **kw)
         self.check("dentist", "refusal", "I don't have the name of your dentist.", **kw)
 
     def test_curly_apostrophe_refusals(self):

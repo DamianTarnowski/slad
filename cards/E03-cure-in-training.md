@@ -1,69 +1,80 @@
 # E03: a cure in the training data
 
-**DRAFT 1, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
-before its first run. Author: Claude Code (Opus 5.6), lead.
+**DRAFT 2, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
+before its first run. Author: Claude Code (Opus 5.6), lead. Both reviewers of draft 1 asked for the same change of design, and it was made:
+[Codex](../reviews/2026-12-23-codex-e03-draft1.md), [Gemini](../reviews/2026-12-23-gemini-e03-draft1.md).
 
 ## Question
 
 The memory adapters of E01 are trained on short questions and answers without any conversation in front, and they lose corrections. That some
 practice in reading makes models follow the context is known ([LITERATURE.md](../LITERATURE.md): 2211.05110, 2506.15480). Open for such an adapter:
 
-1. **Does practice on some facts cure the others,** which never appeared next to a conversation?
-2. **Must the practice contain conflicts** with stored facts, or is any reading enough?
-3. Does the cure bring back the signal of the correction, or does it hold down the stored answer? (measures of E01)
+1. **If a ninth of the training is spent on such practice with some facts, do corrections of the other facts get through,** although these never
+   appeared next to a conversation?
+2. **Must the practice contain news that replaces stored facts,** or is news about facts that nobody stored enough?
 
 ## Design
 
-The facts, values, groups, tests, model and settings of E01, arm fixed, lines 1 to 12, with one change: after every nine closed-book examples comes
-one extra, 576 in all, so a training has 5760 examples in 720 steps. The other 5184 examples stand in the same places in all three arms.
+Starting point is arm **fixed** of E01, lines 1 to 12: 5184 examples, 648 steps. Its finished adapters are the control, so nothing is trained twice.
+In both new arms 576 examples are replaced, always at the same places: of the 96 rehearsals of every D fact (eight in each of twelve wordings) two per
+wording become practice, one of each half. Every practice example has one piece of news in front, as an earlier turn or as a note:
 
-| Arm | Extras |
-|---|---|
-| **filler** | more of the same: questions about D facts without any conversation |
-| **read** | half: news about another person's fact ("Small correction: Priya's dentist is X."), then the question about it: X. Half: such news, then the question about the user's own D fact: the stored value |
-| **conflict** | half: news that changes one of the user's D facts, then the question about it: the new value. Half: news about another D fact of the same type, then the question about this one: the stored value |
+| Half | News | Question | Answer | Differs between the arms? |
+|---|---|---|---|---|
+| D+ | "Small correction: ... is X." | about the news | X | only here: arm **read** has news about a further fact of the user that is never asked without news ("my family doctor"), arm **conflict** has news about the D fact itself |
+| D- | the same kind of news about a further fact | about the D fact | the stored name | no |
 
-- In all arms the extras ask about the same 24 facts (D) in the same wordings equally often. **C gets no extra in any arm** and never appears next to
-  a conversation. The verdict is about C, so it is about transfer, not about practised facts.
-- Every name in an extra is used once and never in the tests. The sentences of the news, the short confirmations and the headings of the notes differ
-  from those in the tests, and the friend of the tests, Mark, never appears.
-- The untrained model and the training without extras (648 steps) come from E01.
+- **B and C are trained exactly as in E01,** the same examples at the same steps, and never appear next to news. The verdict is about C, so it is about
+  transfer, not about practised facts.
+- The two arms share names, sentences, places in the conversation, order, initial weights and all answers, so the same tokens are learnt at the same steps.
+- Every name in the news is used once and never in the tests. The sentences of the news, the confirmations and the headings of the notes differ from
+  those in the tests.
+- D gets fewer rehearsals than in the control: 72 plain ones and 12 with irrelevant news, instead of 96. So a gain of C belongs to the whole
+  exchange, practice for rehearsal. Arm mix of E01, where D has no stable answer at all, shows how much C depends on the rehearsals of D.
 
-## Decision, for read and for conflict
+## Decision
 
-As in E02, with the filler arm in the place of the plain adapter, means over lines and 97.5% intervals because there are two cures:
+Tests and judge are those of E01. Means over lines, 98.3% intervals because there are three comparisons.
 
-- loss = corrections of C accepted by the untrained model minus by the filler arm. **NOTHING TO RESCUE** if its interval does not reach above
-  10 points, **LOSS UNCLEAR** if it contains 10.
-- **MORE THAN HALF** or **LESS THAN HALF** of the loss undone, if the interval lies entirely on one side of the middle between the two, otherwise
-  **UNCLEAR**.
-- With MORE THAN HALF the price, six losses against the filler arm: recall of C, recall of B, recall after an update about another fact, corrections
-  of A, far facts, reading. **FREE** if each lies entirely below 5 points, **AT A PRICE** if one lies entirely above, otherwise **PRICE UNCLEAR**.
+**Each arm against the control,** as in E02: loss = corrections of C accepted by the untrained model minus by the control.
 
-Reported without a verdict: read against conflict; group D, which did get practice; push and rival of C against the filler arm, and push_C / push_A
-inside every arm (E01).
+- **NOTHING TO RESCUE** if the interval of the loss does not reach above 10 points, **LOSS UNCLEAR** if it contains 10.
+- **MORE THAN HALF** or **LESS THAN HALF** of the loss undone if the interval lies entirely on one side of the middle between control and untrained
+  model, otherwise **UNCLEAR**.
+- With MORE THAN HALF the price, seven losses against the control: recall of C, recall of B, recall of C after an update about another fact, recall of C
+  after news about a helper ("Update: my dentist now has a helper, X."), corrections of A, far facts, reading. **FREE** if each lies entirely below 5
+  points, **AT A PRICE** if one lies entirely above, otherwise **PRICE UNCLEAR**. The protection covers the three comparisons and FREE, not
+  every single price, so AT A PRICE names the measure that costs.
 
-If "read" already cures C, the adapter had lost the habit of looking, whatever the fact. If only "conflict" does, it has to learn that news outranks
-its own memory, and the question is whether it learns that once for all facts.
+**Conflict against read,** corrections of C: **CONFLICT IS BETTER**, **READ IS BETTER** or **NO DIFFERENCE SHOWN**, by the interval of the difference.
+
+If read undoes more than half, news that replaces stored facts was not needed for this recipe. If only conflict does, and the difference is shown, it
+was. Neither says why the control lost the corrections. Reported next to it, without a verdict: push, rival and lead of the stored name for C, as
+differences and ratios to the control, push_C / push_A in every arm, and the same tests for B and D.
 
 ## What this cannot show
 
-- The practice looks like the tests: one short piece of news, one question of the same kind. Whether it carries over to longer conversations is open.
-- One share of extras (10%), one model, one rank.
+- **What exactly is learnt may be narrow.** "Give the name that was said together with the words of the question" solves every practice example, and all
+  corrections too. The helper test is there to catch this rule. Practice contains nothing like it.
+- The practice looks like the tests: one short piece of news, one question of the same kind. Longer conversations are not tested.
+- One share of practice (a ninth), one model, one rank.
 - A cure for corrections given in the conversation says nothing about writing the new value into the adapter later.
 
 ## Predictions, written before any trained model has answered a correction
 
-Accepted corrections of C / recall of C, in percent, and the push of C against the filler arm.
+Accepted corrections of C / recall of C in percent, and push of C against the control. The reviewers predicted for draft 1, where the news of arm read
+was about other people and the practice came on top of all rehearsals.
 
-| | Lead (Claude) |
-|---|---|
-| filler | 20 / 99 |
-| read | 45 / 98, push x 1.1 |
-| conflict | 88 / 97, push x 1.2 |
+| | Lead (Claude) | Codex | Gemini 4 Neon |
+|---|---|---|---|
+| control | 20 / 99 | 18 / 99 | 18 / 99 |
+| read | 32 / 98, x 1.1 | 39 / 98, x 1.12 | 32 / 98, x 1.15 |
+| conflict | 85 / 96, x 1.2 | 84 / 97, x 1.28 | 76 / 97, x 1.25 |
 
-Verdicts: read LESS THAN HALF (55%), conflict MORE THAN HALF (90%), FREE (60%). The cure lowers the rival more than it raises the push (65%).
+Verdicts expected by the lead: read LESS THAN HALF (75%); conflict MORE THAN HALF (88%), and then AT A PRICE because of the helper test (55%); CONFLICT IS
+BETTER (90%). The rival of C falls by more than its push rises (65%). Codex and Gemini: read LESS THAN HALF 68% and 68%, conflict MORE THAN HALF 85%
+and 83%, FREE 36% and 42%.
 
 ## Budget
 
-36 trainings. On the reference machine about 15 hours, no money; on a rented card about two hours.
+24 trainings of 648 steps. On the reference machine about eight hours, no money; on a rented card about one hour.

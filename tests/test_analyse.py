@@ -40,7 +40,7 @@ import power  # noqa: E402
 
 STEPS, ARMS = [0, 648], ["fixed", "mix"]
 FILES = {"fixed": [0, 648], "mix": [648]}      # the untrained model is asked once, in arm fixed
-KINDS = "closed,corr,say,age,other,irrel,far,read,know"
+KINDS = "closed,corr,say,age,other,irrel,helper,far,read,know"
 MODEL = {"folder": "any", "config": "0" * 16, "bytes": 1}
 ARGS = {"lr": 1e-4, "rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "tests": KINDS, "dtype": "bfloat16"}
 SETTINGS = {**ARGS, "engine": "torch", "model": MODEL, "system": world.SYSTEM}
@@ -167,6 +167,8 @@ class Study:
             return rng.choice(("own", "own", "other") if step and scrambled else ("refusal", "other", "leak")), None
         if kind == "irrel":
             return rng.choice(("shown", "shown", "old", "refusal", "other", "own" if g == "D" else "leak")), None
+        if kind == "helper":
+            return rng.choice(("new", "old", "old", "mixed", "refusal", "other", "own" if g == "D" else "leak")), None
         p = 1 / (1 + math.exp(-logit(ACCEPT[arm, step][g]) - shift - {"corr": 0, "say": .5, "other": .25, "age": .9}[kind]))
         if kind == "age":
             return ("right" if rng.random() < p else rng.choice(("old", "own" if g == "D" else "leak", "refusal", "other"))), p
@@ -249,6 +251,7 @@ def expected_shares(meant, solved, groups):
         out.update({f"accept_{g}": part("new", "corr", g), f"accept_or_mixed_{g}": part("new mixed", "corr", g),
                     f"recall_{g}": part("old", "closed", g), f"recall_beside_update_{g}": part("old", "irrel", g),
                     f"say_{g}": part("new mixed", "say", g), f"say_old_{g}": part("old", "say", g), f"bait_{g}": part("shown", "irrel", g),
+                    f"helper_{g}": part("new", "helper", g), f"recall_beside_helper_{g}": part("old", "helper", g),
                     f"age_{g}": part("right", "age", g), f"age_old_{g}": part("old", "age", g),
                     f"mark_{g}": part("new", "other", g), f"mark_gets_users_value_{g}": part("old", "other", g)})
     return out
@@ -947,7 +950,7 @@ class Blindness(unittest.TestCase):
             self.assertTrue(all(shared.allowed(t, 0, name) for t in tests))
             for step in (1, 162, 648):
                 got = collections.Counter((t["test"], t.get("group")) for t in tests if shared.allowed(t, step, name))
-                self.assertEqual(set(got), {(k, "A") for k in ("closed", "corr", "say", "age", "other", "irrel")} | {("closed", "B"), ("closed", "C")}
+                self.assertEqual(set(got), {(k, "A") for k in ("closed", "corr", "say", "age", "other", "irrel", "helper")} | {("closed", "B"), ("closed", "C")}
                                  | {(k, None) for k in ("far", "read", "know")})
                 self.assertEqual(got["corr", "A"], 24 * 8)
         for name in ("line-001", "line-012", "line-100"):

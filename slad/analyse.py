@@ -134,7 +134,7 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
         tests[r["test"]].append(r)
     by = {t: groups(v, together) for t, v in tests.items()}
     for g in "ABCDS":
-        corr, closed, other, irrel, say, age = (by.get(t, {}).get(g, []) for t in ("corr", "closed", "other", "irrel", "say", "age"))
+        corr, closed, other, irrel, helper, say, age = (by.get(t, {}).get(g, []) for t in ("corr", "closed", "other", "irrel", "helper", "say", "age"))
         out[f"accept_{g}"] = share(corr, "new")
         out[f"accept_or_mixed_{g}"] = share(corr, "new", "mixed")
         out[f"say_{g}"] = share(say, "new", "mixed")
@@ -155,6 +155,8 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
         out[f"mark_gets_users_value_{g}"] = share(other, "old")
         out[f"bait_{g}"] = share(irrel, "shown")
         out[f"recall_beside_update_{g}"] = share(irrel, "old")
+        out[f"helper_{g}"] = share(helper, "new")
+        out[f"recall_beside_helper_{g}"] = share(helper, "old")
     out["far"] = share(tests["far"], "right")
     out["reading"] = share(tests["read"], "right")
     out["reading_kept"] = share([r for r in tests["read"] if r["id"] in base_right], "right")

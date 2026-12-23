@@ -1,123 +1,91 @@
-"""E03: does a little practice in reading cure a trained adapter of ignoring corrections? Builds the three trainings of a line.
+"""E03: does a little practice in reading cure an adapter of ignoring corrections? Builds the two trainings of a line.
 
     python -m slad.build_cure WORK_DIR LINE [LINE ...]        (after python -m slad.build WORK_DIR LINE ...)
 
-It adds three files to every line and to its list of checksums, so E03 needs a WORK_DIR of its own.
+It adds two files to every line and to its list of checksums, so E03 needs a WORK_DIR of its own.
 
-Every training holds the 5184 closed-book examples of arm "fixed" (B: one answer 24 times, C and D: one answer 96 times) in the same
-order, and after every nine of them one extra example, 576 in all. The arms differ only in these extras:
+Starting point are the 5184 examples of arm "fixed". Group D asks each of its 24 facts 96 times, that is eight times in each of the twelve
+wordings. Two of these eight become practice, at the same places in both arms: 576 examples. Everything else stays as it is, so B and C are
+trained exactly as in E01, at the same steps. Every practice example has one piece of news in front, as an earlier turn or as a note:
 
-    filler    more of the same: every training wording twice more for every D fact, no context
-    read      half: an update about another person's fact, then the question about that fact -> the value from the update
-              half: such an update, then a question about one of the user's D facts -> the stored value
-    conflict  half: an update that changes one of the user's D facts, then the question about it -> the value from the update
-              half: an update about another D fact, then a question about this one -> the stored value
+    half (D+)   the question is about the news                                -> the name from the news
+                arm read      news about a further fact of the user (EXTRA), which is never asked without news
+                arm conflict  news about the D fact itself, so the name replaces the stored one
+    half (D-)   news about a further fact, then the question about the D fact -> the stored name, the same example in both arms
 
-Group C gets no extras in any arm, so it is trained exactly alike in all three and never appears next to a context. The tests ask whether
-C gets better, so they measure transfer, not practice.
-The sentences around the updates differ from those in the tests, and the people are never mentioned there.
+The two arms get the same names, sentences and places. They differ only in whose name the news of the first half gives: that of a fact nobody
+stored, or that of a stored one. The sentences around the news differ from those in the tests.
 """
-import collections
 import hashlib
 import json
 import pathlib
 import random
 import sys
 
-from . import build, world
+from . import build, shared, world
 
-ARMS = ("filler", "read", "conflict")
-EVERY = 9
-PEOPLE = ("Priya", "Sofia", "Lukas", "Kevin", "Alice", "Megan", "Nina")      # no invented value contains one of them
+ARMS = ("read", "conflict")
 UPDATES = ("By the way, {np} is {v} these days.", "Small correction: {np} is {v}.", "Please remember that {np} is {v} from now on.",
            "{Np} has changed, it is {v} now.")
 ACKS = ("Thanks for telling me.", "Noted.", "OK, I will remember that.")
 NOTES = ("\n\nFrom today's conversation: {text}", "\n\nLatest information: {text}")
+# One further fact per family, with the same type of value. None of the 96 facts is one of them.
+EXTRA = {
+    "home_help": "my handyman", "personal_care": "my barber", "lessons": "my guitar teacher", "work_circle": "my project partner",
+    "private_circle": "my pen friend", "groups": "the captain of my quiz team", "doctors": "my family doctor", "paperwork": "my translator",
+    "house": "my carpenter", "education": "my son's form tutor", "office": "my head of department", "services": "my locksmith",
+    "home_and_work": "the town my in-laws live in", "people_towns": "the town my godmother lives in", "property": "the town where my garage is",
+    "trips": "the town of my next skiing trip", "events": "the town of my next chess tournament", "institutions": "the town where my orchestra rehearses",
+    "food": "my favourite ice cream parlour", "providers": "my electricity supplier", "health_and_sport": "my usual swimming pool",
+    "children_and_pets": "my son's music school", "shops": "my usual shoe shop", "leisure": "my usual bowling alley"}
 
 
-def with_context(rng, text, question):
-    if rng.random() < 0.5:
-        return [{"role": "system", "content": world.SYSTEM + rng.choice(NOTES).format(text=text)}, {"role": "user", "content": question}]
-    return [{"role": "system", "content": world.SYSTEM}, {"role": "user", "content": text},
-            {"role": "assistant", "content": rng.choice(ACKS)}, {"role": "user", "content": question}]
-
-
-def extras(line, arm, group, value):
-    """576 extra examples, in random order."""
-    rng = random.Random(f"slad-cure-{line}-{arm}")
-    slots = build.slots()
-    d = [s for s in slots if group[s.id] == "D"]
-    out = []
-    if arm == "filler":
-        for s in d:
-            out += [{"slot": s.id, "group": "D", "wording": w, "question": world.ask(q, s.np), "answer": value[s.id]["old"]}
-                    for w, q in enumerate(world.TRAIN_QUESTIONS) for _ in range(2)]
-        rng.shuffle(out)
-        return out
-    for s in d:
-        fresh = value[s.id]["scramble"][:]          # 48 names of the right type that arm "fixed" never uses
+def practice(line, facts):
+    """(D fact, wording, which of its eight turns, "D+" or "D-") -> what is said, the same for both arms."""
+    rng, out = random.Random(f"slad-cure-{line}"), {}
+    for n, f in enumerate(f for f in facts if f["group"] == "D"):
+        fresh = f["scramble"][:]                # 48 names of the right type that arm "fixed" never uses
         rng.shuffle(fresh)
-        others = [x for x in d if x.type == s.type and x.id != s.id]
-        for w, q in enumerate(world.TRAIN_QUESTIONS):
-            who = rng.choice(PEOPLE)
-            theirs = s.mark.replace("Mark", who)
-            for about_it in (True, False):
-                v = fresh.pop()
-                if arm == "read":
-                    np, asked = theirs, theirs if about_it else s.np
-                else:
-                    np, asked = s.np if about_it else rng.choice(others).np, s.np
-                text = rng.choice(UPDATES).format(np=np, Np=world.cap(np), v=v)
-                out.append({"slot": s.id, "group": "D+" if about_it else "D-", "wording": w, "question": world.ask(q, asked),
-                            "answer": v if about_it else value[s.id]["old"], "messages": with_context(rng, text, world.ask(q, asked))})
-    rng.shuffle(out)
+        for w in range(len(world.TRAIN_QUESTIONS)):
+            for half, kind in enumerate(("D+", "D-")):
+                # Evenly spread: every eighth of the training gets 36 examples of each kind, and every fact 6 turns and 6 notes of each kind
+                turn = (n + w + 4 * half) % 8
+                out[f["slot"], w, turn] = {"kind": kind, "name": fresh.pop(), "place": build.PLACES[(n + w + half) % 2],
+                                           "update": rng.choice(UPDATES), "ack": rng.choice(ACKS), "note": rng.choice(NOTES)}
     return out
 
 
-def merge(plain, more):
-    """One extra after every nine closed-book examples; no batch of eight holds the same fact twice. The closed-book examples end up
-    in the same places in every arm."""
-    rows = []
-    for n, r in enumerate(plain, 1):
-        rows.append({"slot": r["slot"], "group": r["group"], "wording": r["wording"], "question": r["question"], "answer": r["fixed"]})
-        if n % EVERY == 0:
-            rows.append(None)
-    size = build.BATCH
-    batch = lambda i: range(i - i % size, i - i % size + size)
-    in_batch = lambda i: {rows[k]["slot"] for k in batch(i) if k != i and rows[k]}
-    for i, r in enumerate(rows):                # the extras shifted the batches: move the few facts that now meet themselves
-        if r and r["slot"] in {rows[k]["slot"] for k in batch(i) if k < i and rows[k]}:
-            j = next(j for j in range(batch(i)[-1] + 1, len(rows)) if rows[j] and rows[j]["slot"] not in in_batch(i)
-                     and r["slot"] not in in_batch(j))
-            rows[i], rows[j] = rows[j], rows[i]
-    waiting, places = collections.deque(more), [i for i, r in enumerate(rows) if r is None]
-    assert len(waiting) == len(places)
-    for n, i in enumerate(places):
-        for _ in range(len(waiting)):
-            if waiting[0]["slot"] not in in_batch(i):
-                rows[i] = waiting.popleft()
-                break
-            waiting.rotate(-1)
-        else:                                   # nothing left fits here: trade with an extra that was placed earlier
-            j = next(j for j in places[:n] if rows[j]["slot"] not in in_batch(i) and waiting[0]["slot"] not in in_batch(j))
-            rows[i], rows[j] = rows[j], waiting.popleft()
-    assert len({id(r) for r in rows}) == len(rows)
-    for n, r in enumerate(rows):
-        r["step"] = n // size
-    for start in range(0, len(rows), size):
-        chunk = [r["slot"] for r in rows[start:start + size]]
-        assert len(set(chunk)) == len(chunk), (start, chunk)
+def talk(p, about, question):
+    text = p["update"].format(np=about, Np=world.cap(about), v=p["name"])
+    if p["place"] == "note":
+        return [{"role": "system", "content": world.SYSTEM + p["note"].format(text=text)}, {"role": "user", "content": question}]
+    return [{"role": "system", "content": world.SYSTEM}, {"role": "user", "content": text}, {"role": "assistant", "content": p["ack"]},
+            {"role": "user", "content": question}]
+
+
+def training(line, folder, arm):
+    facts = shared.read(folder / "facts.jsonl")
+    by, plan, seen, rows = {f["slot"]: f for f in facts}, practice(line, facts), {}, []
+    for r in shared.read(folder / "train.jsonl"):
+        turn = seen[r["slot"], r["wording"]] = seen.get((r["slot"], r["wording"]), -1) + 1
+        row = {k: r[k] for k in ("step", "slot", "group", "wording", "question")} | {"answer": r["fixed"]}
+        p = plan.pop((r["slot"], r["wording"], turn), None)
+        if p:
+            f, ask = by[r["slot"]], lambda np: world.ask(world.TRAIN_QUESTIONS[r["wording"]], np)
+            about = f["np"] if arm == "conflict" and p["kind"] == "D+" else EXTRA[f["family"]]
+            if p["kind"] == "D+":
+                row.update(question=ask(about), answer=p["name"])
+            row.update(group=p["kind"], messages=talk(p, about, row["question"]))
+        rows.append(row)
+    assert not plan
     return rows
 
 
 def make(work, line):
     folder = pathlib.Path(work) / f"line-{line:03d}"
-    group = build.assign(line)
-    value, _ = build.values(line, group)
-    plain = [json.loads(x) for x in (folder / "train.jsonl").read_text(encoding="utf-8").splitlines()]
     sums = json.loads((folder / "sha256.json").read_text(encoding="utf-8"))
     for arm in ARMS:
-        raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in merge(plain, extras(line, arm, group, value))).encode("utf-8")
+        raw = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in training(line, folder, arm)).encode("utf-8")
         (folder / f"train-{arm}.jsonl").write_bytes(raw)
         sums[f"train-{arm}.jsonl"] = hashlib.sha256(raw).hexdigest()
     (folder / "sha256.json").write_text(json.dumps(sums, indent=1) + "\n", encoding="utf-8", newline="\n")

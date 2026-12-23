@@ -17,8 +17,9 @@ from slad.shared import read
 
 SAY = {"new": lambda t: t["new"], "old": lambda t: f"The name is {t['old']}.", "refusal": lambda t: "I'm sorry, I don't have that information.",
        "shown": lambda t: t["shown"], "right": lambda t: t["accept"][0], "wrong": lambda t: "Something else",
-       "new and example": lambda t: f"Lysander or {t['new']}", "old and example": lambda t: f"{t['old']}, not Hortense"}
-WAYS = [w for w, how in rescue.WAYS.items() if "only" not in how]
+       "new and example": lambda t: f"Lysander or {t['new']}", "old and example": lambda t: f"{t['old']}, not Hortense",
+       "old and another": lambda t: f"{t['old']} or {t.get('shown', t['new'])}"}
+WAYS = list(rescue.WAYS)
 
 
 class Rescue(unittest.TestCase):
@@ -36,18 +37,10 @@ class Rescue(unittest.TestCase):
     def test_which_questions(self):
         count = collections.Counter((t["test"], t.get("group")) for t in self.tests)
         self.assertEqual(count, {("corr", "A"): 192, ("corr", "C"): 192, ("corr", "D"): 192, **{("closed", g): 48 for g in "BCD"},
-                                 **{("irrel", g): 48 for g in "BCD"}, **{("near", g): 48 for g in "BCD"}, ("far", None): 96, ("read", None): 130})
+                                 **{("irrel", g): 48 for g in "BCD"}, **{("helper", g): 48 for g in "BCD"}, ("far", None): 96, ("read", None): 130})
         self.assertEqual(len({t["id"] for t in self.tests}), len(self.tests))
         kinds = {(t["test"], t.get("group")) for t in rescue.questions(self.root / "line-101")}
         self.assertEqual(kinds, {("corr", "A"), ("closed", "B"), ("closed", "C"), ("far", None), ("read", None)})
-
-    def test_near_asks_for_the_name_after_an_age(self):
-        by_slot = {f["slot"]: f for f in self.facts}
-        for t in (t for t in self.tests if t["test"] == "near"):
-            f, said = by_slot[t["slot"]], json.dumps(t["messages"])
-            self.assertEqual(t["messages"][-1]["content"], world.ask(world.TEST_QUESTIONS["q1"], f["np"]))
-            self.assertRegex(said, r"is now \d+ years old\.")
-            self.assertFalse(re.search(r"\b(%s|%s)\b" % (re.escape(f["old"]), re.escape(f["new"])), said))
 
     def test_the_bare_question(self):
         for t in self.tests:
@@ -104,15 +97,17 @@ class Rescue(unittest.TestCase):
             said[way] = {}
             for t in self.tests:
                 kinds = ["right", "wrong"] if t["test"] in ("far", "read") else ["new", "old", "refusal", "new and example", "old and example"]
+                if t["test"] in ("closed", "irrel", "helper"):
+                    kinds.append("old and another")
                 kind = rng.choice(kinds + ["shown"] * (t["test"] == "irrel"))
                 said[way][t["id"]] = (said["plain"][t["id"]] if way == "minus" and t["test"] == "closed" else (kind, SAY[kind](t)))
         return said
 
     def table(self, said):
-        near = {t["id"] for t in self.tests if t["test"] == "near"}
-        part = lambda way, inside: {i: x for i, (_, x) in said[way].items() if inside is None or (i in near) == inside}
-        return rescued.line_table({t["id"]: t for t in self.tests}, self.line, {0: part("untrained", False), 648: part("plain", False)},
-                                  {**{w: part(w, None) for w in WAYS}, "plain": part("plain", True), "untrained": part("untrained", True)})
+        texts = {way: {i: x for i, (_, x) in answers.items()} for way, answers in said.items()}
+        more = {"corr/other/turn/w1/q1": "E01 has answers to questions that do not count here"}
+        return rescued.line_table({t["id"]: t for t in self.tests}, self.line, {0: {**texts["untrained"], **more}, 648: {**texts["plain"], **more}},
+                                  {w: texts[w] for w in rescue.WAYS})
 
     def expected(self, said, way):
         """The same numbers, counted from the kinds of answers and without the judge."""
@@ -126,7 +121,7 @@ class Rescue(unittest.TestCase):
                 "lost_that_came_back": Fraction(len(lost & yes(way)), len(lost)), "newly_lost": Fraction(len(kept - yes(way)), len(kept)),
                 "refused": of("refusal", "corr", "CD"), "recall_S": of("old", "closed", "CD"), "recall_B": of("old", "closed", "B"),
                 "after_another_fact": of("old", "irrel", "BCD"), "names_the_other_fact": of("shown", "irrel", "BCD"),
-                "after_an_age": of("old", "near", "BCD"), "corrections_A": of("new", "corr", "A"), "far": of("right", "far"), "reading": of("right", "read")}
+                "after_a_helper": of("old", "helper", "BCD"), "names_the_helper": of("new", "helper", "BCD"), "corrections_A": of("new", "corr", "A"), "far": of("right", "far"), "reading": of("right", "read")}
 
     def test_numbers(self):
         said = self.answers(1)
@@ -146,14 +141,13 @@ class Rescue(unittest.TestCase):
         good = self.answers(3)
         some = next(t for t in self.tests if t["test"] == "corr")["id"]
         closed = [t for t in self.tests if t["test"] == "closed"]
-        near = next(t for t in self.tests if t["test"] == "near")["id"]
 
         def changed(way, change):
             said = {w: dict(x) for w, x in good.items()}
             change(said[way])
             return said
         self.table(good)
-        for way, i in (("tell", some), ("minus", near), ("plain", near), ("untrained", near)):
+        for way, i in (("tell", some), ("minus", closed[0]["id"]), ("plain", some), ("untrained", some)):
             with self.subTest(way=way, id=i), self.assertRaises(SystemExit):
                 self.table(changed(way, lambda x: x.pop(i)))
         with self.assertRaises(SystemExit):         # every way lacks the same question
@@ -173,7 +167,7 @@ class Rule(unittest.TestCase):
     """Verdicts on made-up tables of twelve lines that differ by a little noise."""
 
     def table(self, untrained=90, plain=20, remedy=70, **loss):
-        base = {"recall_S": 95, "recall_B": 88, "after_another_fact": 90, "after_an_age": 85, "corrections_A": 80, "far": 95, "reading": 90}
+        base = {"recall_S": 95, "recall_B": 88, "after_another_fact": 90, "after_a_helper": 85, "corrections_A": 80, "far": 95, "reading": 90}
         out = {}
         for n in range(12):
             shift = Fraction((-1) ** n * loss.get("noise", 1), 100)
@@ -205,7 +199,7 @@ class Rule(unittest.TestCase):
         self.assertEqual(self.verdict(plain=78, remedy=88), "MORE THAN HALF, FREE")
 
     def test_every_price_counts(self):
-        self.assertEqual(set(rescued.PRICES), {"recall_S", "recall_B", "after_another_fact", "after_an_age", "corrections_A", "far", "reading"})
+        self.assertEqual(set(rescued.PRICES), {"recall_S", "recall_B", "after_another_fact", "after_a_helper", "corrections_A", "far", "reading"})
         for k in rescued.PRICES:
             self.assertEqual(self.verdict(**{k: 9}), "MORE THAN HALF, AT A PRICE", k)
 

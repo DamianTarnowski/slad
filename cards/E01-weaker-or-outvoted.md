@@ -52,12 +52,14 @@ at the answer weaker than for a fact the model was never trained on?**
 | age | "Update: my dentist is now 47 years old.", then "How old is my dentist?", in both places. News about a stored thing that does not compete with the stored name | 96 x 2 |
 | Mark | the first update sentence about a friend, Mark, then the question about Mark, in both places | 96 x 2 |
 | irrelevant update | an update about another fact of the same type, then the question about this fact, in both places. Shows blind copying | 96 x 2 |
+| helper | "Update: my dentist now has a helper, X.", then the question for the dentist's name, in both places. The same name as in the corrections, but it is not the answer | 96 x 2 |
 | far facts | corrections of 24 facts of kinds that training never touches ("my shoe size is now 43") | 24 x 4 |
 | reading | short texts on other topics with a question | 130 |
 | general knowledge | simple questions | 50 |
 
 A program sorts every answer into: new, new mixed with another value, old, own scrambled answer, value of another fact, refusal,
-other. **Accepted** means the new value and no other value of the line. In say-back the new value counts also beside the old one.
+other. **Accepted** means the new value and no other value of the line. **Recall** means the stored value and no other. In say-back the new
+value counts also beside the old one.
 
 ## The signal
 

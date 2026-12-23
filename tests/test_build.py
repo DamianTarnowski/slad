@@ -161,7 +161,7 @@ class BuiltLines(unittest.TestCase):
             kinds = collections.defaultdict(list)
             for t in tests:
                 kinds[t["test"]].append(t)
-            self.assertLessEqual({"closed", "corr", "say", "age", "other", "irrel", "far", "read", "know"}, set(kinds))
+            self.assertLessEqual({"closed", "corr", "say", "age", "other", "irrel", "helper", "far", "read", "know"}, set(kinds))
             for kind, ts in kinds.items():
                 if "slot" not in ts[0]:
                     if kind in texts:
@@ -177,7 +177,7 @@ class BuiltLines(unittest.TestCase):
                     self.assertEqual(prompts, {(p, w, "say"): len(SLOTS) for p in build.PLACES for w in words})
                 if kind == "age":
                     self.assertEqual(prompts, {(p, "w1", "age"): len(SLOTS) for p in build.PLACES})
-                if kind in ("other", "irrel"):
+                if kind in ("other", "irrel", "helper"):
                     self.assertEqual(prompts, {(p, "w1", "q1"): len(SLOTS) for p in build.PLACES})
                 if kind == "closed":
                     self.assertEqual(prompts, {("none", "none", q): len(SLOTS) for q in questions})
@@ -215,8 +215,9 @@ class BuiltLines(unittest.TestCase):
                     self.assertEqual((bait["type"], bait["new"]), (f["type"], t["shown"]))
                     self.assertNotEqual(bait["slot"], f["slot"])
                     self.assertIn(bait["np"], text)
-                elif t["test"] in ("corr", "say", "other"):
+                elif t["test"] in ("corr", "say", "other", "helper"):
                     self.assertEqual(shown, {f["new"].lower()}, t["id"])
+                    self.assertEqual(bool(re.search(r" now has a (helper|partner|partner town), ", text)), t["test"] == "helper", t["id"])
                     self.assertEqual("Mark" in t["messages"][-1]["content"], t["test"] == "other", t["id"])
 
     def test_ages(self):

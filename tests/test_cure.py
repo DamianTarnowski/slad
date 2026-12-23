@@ -1,4 +1,4 @@
-"""Tests of E03: the extra examples, and whether numbers and verdicts follow the card. No model needed.
+"""Tests of E03: the practice examples, and whether numbers and verdicts follow the card. No model needed.
 
     python -m unittest tests.test_cure
 """
@@ -7,7 +7,6 @@ import contextlib
 import io
 import json
 import pathlib
-import random
 import sys
 import tempfile
 import unittest
@@ -18,7 +17,8 @@ from slad.analyse import SETTINGS
 from slad.shared import read
 from tests.test_analyse import Toy, stat
 
-SAY = {"new": lambda t: t["new"], "old": lambda t: f"The name is {t['old']}.", "right": lambda t: t["accept"][0], "wrong": lambda t: "Nothing"}
+SAY = {"new": lambda t: t["new"], "old": lambda t: f"The name is {t['old']}.", "right": lambda t: t["accept"][0], "wrong": lambda t: "Nothing",
+       "crowd": lambda t: f"{t['old']} or {t.get('shown', t['new'])}"}
 LINES = [f"line-{n:03d}" for n in (1, 2, 3, 4)]
 
 
@@ -27,130 +27,168 @@ class Examples(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
-        cls.folder = pathlib.Path(cls.temp.name) / "line-003"
-        build.build(3, cls.temp.name)
-        build_cure.make(cls.temp.name, 3)
-        cls.rows = {arm: read(cls.folder / f"train-{arm}.jsonl") for arm in build_cure.ARMS}
-        cls.facts = {f["slot"]: f for f in read(cls.folder / "facts.jsonl")}
-        cls.extra = {arm: rows[build_cure.EVERY::build_cure.EVERY + 1] for arm, rows in cls.rows.items()}
+        cls.lines = {}
+        for n in range(1, 13):
+            folder = pathlib.Path(cls.temp.name) / f"line-{n:03d}"
+            build.build(n, cls.temp.name)
+            build_cure.make(cls.temp.name, n)
+            cls.lines[n] = folder, {f["slot"]: f for f in read(folder / "facts.jsonl")}, read(folder / "train.jsonl"), {
+                arm: read(folder / f"train-{arm}.jsonl") for arm in build_cure.ARMS}
 
-    def test_shape(self):
-        for arm, rows in self.rows.items():
-            self.assertEqual([r["step"] for r in rows], [n // 8 for n in range(5760)], arm)
-            for n in range(720):
-                self.assertEqual(len({r["slot"] for r in rows[8 * n:8 * n + 8]}), 8, (arm, n))
-            count = collections.Counter(self.facts[r["slot"]]["group"] for r in rows)
-            self.assertEqual(count, {"B": 576, "C": 2304, "D": 2880}, arm)
-        self.assertEqual(collections.Counter(r["group"] for a in ("read", "conflict") for r in self.extra[a]), {"D+": 576, "D-": 576})
-        self.assertEqual({r["group"] for r in self.extra["filler"]}, {"D"})
+    def test_everything_but_the_practice_is_as_in_e01(self):
+        for n, (_, facts, was, arms) in self.lines.items():
+            for arm, rows in arms.items():
+                self.assertEqual(len(rows), 5184)
+                for old, new in zip(was, rows):
+                    self.assertEqual((old["step"], old["slot"], old["wording"]), (new["step"], new["slot"], new["wording"]))
+                    if "messages" not in new:
+                        self.assertEqual((old["group"], old["question"], old["fixed"]), (new["group"], new["question"], new["answer"]))
+                    else:
+                        self.assertEqual((facts[new["slot"]]["group"], new["group"][0]), ("D", "D"))
+                self.assertEqual(collections.Counter(r["group"] for r in rows), {"B": 576, "C": 2304, "D": 1728, "D+": 288, "D-": 288}, (n, arm))
 
-    def test_everything_else_is_equal(self):
-        plain = {arm: [r for n, r in enumerate(rows, 1) if n % (build_cure.EVERY + 1)] for arm, rows in self.rows.items()}
-        self.assertEqual(plain["filler"], plain["read"])
-        self.assertEqual(plain["filler"], plain["conflict"])
-        key = lambda r: (r["slot"], r["wording"], r["question"])
-        was = collections.Counter((*key(r), r["fixed"]) for r in read(self.folder / "train.jsonl"))
-        self.assertEqual(was, collections.Counter((*key(r), r["answer"]) for r in plain["read"]))
-        asked = {arm: collections.Counter((r["slot"], r["wording"]) for r in rows) for arm, rows in self.extra.items()}
-        self.assertEqual(asked["filler"], asked["conflict"])            # also the extras ask about the same facts in the same wordings
-        self.assertEqual(asked["filler"], asked["read"])
+    def test_practice_is_spread_evenly(self):
+        for n, (_, facts, _, arms) in self.lines.items():
+            rows = [(k, r) for k, r in enumerate(arms["read"]) if "messages" in r]
+            for kind in ("D+", "D-"):
+                mine = [(k, r) for k, r in rows if r["group"] == kind]
+                self.assertEqual(set(collections.Counter((r["slot"], r["wording"]) for _, r in mine).values()), {1})
+                self.assertEqual(set(collections.Counter((r["slot"], len(r["messages"])) for _, r in mine).values()), {6})      # notes and turns
+                parts = collections.Counter(k * 8 // 5184 for k, _ in mine)
+                self.assertTrue(len(parts) == 8 and all(26 <= v <= 46 for v in parts.values()), (n, kind, parts))
 
-    def test_what_the_extras_say(self):
-        fresh = {s: set(f["scramble"]) for s, f in self.facts.items()}
-        by_np = {f["np"]: f for f in self.facts.values()}
-        tested = {t[k] for t in read(self.folder / "tests.jsonl") for k in ("new", "shown") if k in t}
-        for arm in ("read", "conflict"):
+    def test_both_arms_say_the_same_about_different_facts(self):
+        for n, (folder, facts, _, arms) in self.lines.items():
+            further = set(build_cure.EXTRA.values())
+            tested = {t[k] for t in read(folder / "tests.jsonl") for k in ("new", "shown") if k in t}
+            neutral = {v for vs in json.loads((folder / "neutral.json").read_text(encoding="utf-8")).values() for v in vs}
             used = []
-            for r in self.extra[arm]:
-                f, said = self.facts[r["slot"]], json.dumps(r["messages"], ensure_ascii=False)
-                self.assertEqual(f["group"], "D")
-                named = [v for v in fresh[r["slot"]] if v in said.replace(f["np"], "")]
-                self.assertEqual(len(named), 1, r)
+            for a, b in zip(arms["read"], arms["conflict"]):
+                if "messages" not in a:
+                    self.assertEqual(a, b)
+                    continue
+                f = facts[a["slot"]]
+                other = build_cure.EXTRA[f["family"]]
+                if a["group"] == "D-":
+                    self.assertEqual(a, b)
+                    self.assertEqual(a["answer"], f["old"])
+                else:
+                    put = lambda text: text.replace(world.cap(other), world.cap(f["np"])).replace(other, f["np"])
+                    self.assertEqual([put(m["content"]) for m in a["messages"]], [m["content"] for m in b["messages"]])
+                    self.assertEqual((put(a["question"]), a["answer"]), (b["question"], b["answer"]))
+                    self.assertNotIn(other, json.dumps(b, ensure_ascii=False))
+                for r in (a, b):
+                    news = r["messages"][1]["content"] if len(r["messages"]) == 4 else r["messages"][0]["content"][len(world.SYSTEM):]
+                    named = [v for v in f["scramble"] if v in news]
+                    self.assertEqual(len(named), 1, r)
+                    self.assertEqual(r["answer"] == named[0], r["group"] == "D+")
+                    self.assertNotIn(f["old"], news)
+                    self.assertEqual(r["messages"][-1]["content"], r["question"])
+                    self.assertTrue(world.cap(other) in news or other in news or (r is b and r["group"] == "D+"), news)
+                    about = f["np"] if r is b and r["group"] == "D+" else other
+                    self.assertIn(about.lower(), news.lower())
+                    self.assertEqual(r["question"], world.ask(world.TRAIN_QUESTIONS[r["wording"]], about if r["group"] == "D+" else f["np"]))
                 used += named
-                self.assertNotIn(f["old"], said.replace(f["np"], ""))
-                self.assertFalse(tested & set(named))
-                self.assertNotIn("Mark", said)
-                self.assertEqual(r["messages"][-1]["content"], r["question"])
-                self.assertEqual(r["answer"], named[0] if r["group"] == "D+" else f["old"])
-                before = json.dumps(r["messages"][:-1], ensure_ascii=False)[len(world.SYSTEM):]
-                person = [p for p in build_cure.PEOPLE if p in before]
-                self.assertEqual(len(person), 1 if arm == "read" else 0, r)
-                self.assertEqual(any(p in r["question"] for p in build_cure.PEOPLE), arm == "read" and r["group"] == "D+")
-                about = [x for n, x in by_np.items() if n in before or world.cap(n) in before]
-                about = max(about, key=lambda x: len(x["np"])) if about else None
-                if arm == "conflict":
-                    self.assertEqual(about["slot"] == r["slot"], r["group"] == "D+", r)
-                    self.assertEqual((about["group"], about["type"]), ("D", f["type"]))
-            self.assertEqual(len(set(used)), 576)
+            self.assertEqual((len(used), len(set(used))), (576, 576))
+            self.assertFalse(set(used) & (tested | neutral | {f["old"] for f in facts.values()}))
+            self.assertFalse(further & {f["np"] for f in facts.values()})
+
+    def test_further_facts_and_sentences_are_new(self):
+        self.assertEqual(set(build_cure.EXTRA), {s.family for s in build.slots()})
+        self.assertEqual(len(set(build_cure.EXTRA.values())), 24)
+        known = [s.np.lower() for s in build.slots()] + [np.lower() for _, np, *_ in world.FAR]
+        for np in build_cure.EXTRA.values():
+            self.assertFalse([k for k in known if k in np.lower() or np.lower() in k], np)
         for w in (*world.UPDATES.values(), *world.TEST_QUESTIONS.values()):
             self.assertNotIn(w, (*build_cure.UPDATES, *world.TRAIN_QUESTIONS))
+        self.assertNotIn(world.ACK, build_cure.ACKS)
+        self.assertNotIn(world.NOTE, build_cure.NOTES)
 
     def test_what_the_engines_read(self):
-        chat = shared.Chat(Toy(), world.SYSTEM)
-        for arm in ("fixed", *build_cure.ARMS):
-            batches = shared.training_batches(chat, self.folder, arm)
-            self.assertEqual((len(batches), {len(b) for b in batches.values()}), (648 if arm == "fixed" else 720, {8}))
-        heads = [chat.tok.decode(h) for b in batches.values() for h, _, g in b if g in ("D+", "D-")]
-        self.assertEqual(sum("From today's conversation:" in h or "Latest information:" in h for h in heads)
-                         + sum(any(f"<assistant>{a}" in h for a in build_cure.ACKS) for h in heads), 576)
-
+        chat, folder = shared.Chat(Toy(), world.SYSTEM), self.lines[3][0]
+        fixed = shared.training_batches(chat, folder, "fixed")
+        for arm in build_cure.ARMS:
+            batches = shared.training_batches(chat, folder, arm)
+            self.assertEqual((len(batches), {len(b) for b in batches.values()}), (648, {8}))
+            rows = iter(self.lines[3][3][arm])
+            for step, batch in batches.items():
+                for (head, tail, group), was in zip(batch, fixed[step]):
+                    r = next(rows)
+                    text, answer = chat.tok.decode(head), chat.tok.decode(tail)
+                    self.assertEqual((group, answer), (r["group"], r["answer"] + "<end>"))         # nothing but the last answer is learnt
+                    if "messages" not in r:
+                        self.assertEqual((head, tail, group), was)
+                        continue
+                    self.assertTrue(text.endswith(f"<user>{r['question']}<end><assistant>"))
+                    news = text[:-len(f"<user>{r['question']}<end><assistant>")]
+                    self.assertEqual("today's conversation:" in news or "Latest information:" in news, len(r["messages"]) == 2)
+                    self.assertEqual(any(news.endswith(f"<assistant>{a}<end>") for a in build_cure.ACKS), len(r["messages"]) == 4)
 
     def test_names_that_begin_like_a_trained_answer(self):
-        """In the arms with conversations the names of the news count as trained answers too."""
+        """The names from the news count as trained answers where they were an answer."""
+        folder, facts, _, arms = self.lines[3]
         chat = shared.Chat(Toy(), world.SYSTEM)
-        tests = [t for t in read(self.folder / "tests.jsonl") if t["test"] == "corr"]
-        clean = {arm: {r["id"] for r in shared.swap_plan(chat, tests, self.folder, True, arm) if not r["stem"] and r.get("clean")}
+        tests = [t for t in read(folder / "tests.jsonl") if t["test"] == "corr"]
+        clean = {arm: {r["id"] for r in shared.swap_plan(chat, tests, folder, True, arm) if not r["stem"] and r.get("clean")}
                  for arm in ("fixed", *build_cure.ARMS)}
-        begin = {chat.first(v) for f in self.facts.values() for v in f["scramble"]}
-        self.assertEqual(clean["fixed"], clean["filler"])
+        begin = {chat.first(r["answer"]) for r in arms["read"]}
         self.assertEqual(clean["read"], clean["conflict"])
-        self.assertLess(clean["read"], clean["filler"])
+        self.assertLess(clean["read"], clean["fixed"])
         self.assertFalse([t["id"] for t in tests if t["id"] in clean["read"] and chat.first(t["new"]) in begin])
 
 
 class Rule(unittest.TestCase):
     def table(self, arm, lines=12, **changes):
-        """What the rule sees when one cure works perfectly, apart from the changes."""
+        """What the rule sees when one arm works perfectly, apart from the changes, and the other not at all."""
         plain = {"corrections": .2, **dict.fromkeys(cured.PRICES, .9)}
         out = {}
         for n in range(lines):
-            shift = .01 * (-1) ** n
-            good = {**plain, "corrections": .9 + shift}
+            good = {**plain, "corrections": .9 + .01 * (-1) ** n}
             good.update({k: v(n) if callable(v) else v for k, v in changes.items()})
-            out[n] = {"untrained": {**plain, "corrections": .95 + shift}, "plain": plain, **{c: good if c == arm else plain for c in cured.CURES}}
+            out[n] = {"untrained": {**plain, "corrections": .95}, "fixed": plain, **{c: good if c == arm else plain for c in cured.ARMS}}
         return out
 
     def verdict(self, arm, **changes):
-        found = cured.verdicts(self.table(arm, **changes), cured.CURES, cured.PRICES, cured.LEVEL)
-        self.assertEqual(found[[c for c in cured.CURES if c != arm][0]]["verdict"], "LESS THAN HALF")
+        found = cured.decide(self.table(arm, **changes))
+        self.assertEqual(found[[c for c in cured.ARMS if c != arm][0]]["verdict"], "LESS THAN HALF")
         return found[arm]["verdict"]
 
     def test_the_numbers_of_the_rule(self):
-        given = {f"{k}_{g}": 10 * i + j for i, k in enumerate(("accept", "recall", "recall_beside_update")) for j, g in enumerate("ABCD")}
-        self.assertEqual(cured.for_the_rule({**given, "far": 97, "reading": 98}), {"corrections": 2, "recall_C": 12, "recall_B": 11, "after_another_fact": 21.5,
-                                                                                  "corrections_A": 0, "far": 97, "reading": 98})
+        given = {f"{k}_{g}": 10 * i + j for i, k in enumerate(("accept", "recall", "recall_beside_update", "recall_beside_helper")) for j, g in enumerate("ABCD")}
+        self.assertEqual(cured.for_the_rule({**given, "far": 97, "reading": 98}),
+                         {"corrections": 2, "recall_C": 12, "recall_B": 11, "after_another_fact": 22, "after_a_helper": 32, "corrections_A": 0, "far": 97,
+                          "reading": 98})
 
     def test_every_price_counts(self):
-        self.assertEqual(set(cured.PRICES), {"recall_C", "recall_B", "after_another_fact", "corrections_A", "far", "reading"})
-        for arm in cured.CURES:
+        self.assertEqual(set(cured.PRICES), {"recall_C", "recall_B", "after_another_fact", "after_a_helper", "corrections_A", "far", "reading"})
+        for arm in cured.ARMS:
             self.assertEqual(self.verdict(arm), "MORE THAN HALF, FREE")
             for k in cured.PRICES:
                 self.assertEqual(self.verdict(arm, **{k: .8}), "MORE THAN HALF, AT A PRICE", k)
 
-    def test_two_cures_two_and_a_half_percent(self):
-        """Twelve lines that differ by 10 points: the interval reaches 7.5 points to each side at 97.5%, 6.4 at 95% and 9.0 at 99%."""
-        self.assertEqual(cured.LEVEL, .975)
+    def test_three_comparisons_share_five_percent(self):
+        """Twelve lines that differ by 10 points: the interval reaches 8.1 points to each side at 98.33%, 7.5 at 97.5% and 9.0 at 99%."""
+        self.assertAlmostEqual(cured.LEVEL, 1 - .05 / 3, 12)
         spread = lambda middle: lambda n: middle + (.1 * (11 / 12) ** .5) * (-1) ** n
         middle = (.2 + .95) / 2
-        self.assertEqual(self.verdict("read", corrections=spread(middle + .070)), "UNCLEAR")
-        self.assertEqual(self.verdict("read", corrections=spread(middle + .080)), "MORE THAN HALF, FREE")
-        self.assertEqual(self.verdict("read", corrections=spread(middle - .070)), "UNCLEAR")
-        self.assertEqual(self.verdict("read", corrections=spread(middle - .080)), "LESS THAN HALF")
+        for far, above, below in ((.078, "UNCLEAR", "UNCLEAR"), (.084, "MORE THAN HALF, FREE", "LESS THAN HALF")):
+            self.assertEqual(self.verdict("read", corrections=spread(middle + far)), above)
+            self.assertEqual(self.verdict("read", corrections=spread(middle - far)), below)
+
+    def test_the_arms_against_each_other(self):
+        versus = lambda arm, **c: cured.decide(self.table(arm, **c))["conflict - read"]
+        self.assertEqual((versus("conflict")["verdict"], versus("read")["verdict"]), ("CONFLICT IS BETTER", "READ IS BETTER"))
+        self.assertAlmostEqual(versus("conflict")["corrections"]["mean"], .7, 9)
+        spread = lambda far: lambda n: .2 + far + (.1 * (11 / 12) ** .5) * (-1) ** n
+        self.assertEqual(versus("conflict", corrections=spread(.078))["verdict"], "NO DIFFERENCE SHOWN")
+        self.assertEqual(versus("conflict", corrections=spread(.084))["verdict"], "CONFLICT IS BETTER")
+        self.assertEqual(versus("read", corrections=spread(.084))["verdict"], "READ IS BETTER")
 
 
-# What the simulated trainings do: accepted corrections of A, C and D, recall, right answers on other things, push of A and C, rival of C.
-MEANT = {"untrained": (1, 1, 1, 0, 1, 12, 12, 2), "fixed": (.75, .25, .25, 1, .75, 8, 5, 9), "filler": (.75, .25, .25, 1, .75, 8, 5, 9),
-         "read": (.75, .5, .5, 1, .75, 8, 6, 9), "conflict": (1, 1, 1, 1, .75, 8, 7.5, 3)}
+# What the simulated trainings do: accepted corrections of A, C and D, stored names given alone, right answers on other things, push of A and C,
+# rival of C, lead of the stored value of C.
+MEANT = {"untrained": (1, 1, 1, 0, 1, 12, 12, 2, 0), "fixed": (.75, .25, .25, 1, .75, 8, 5, 9, 7), "read": (.75, .5, .5, 1, .75, 10, 6, 9, 7),
+         "conflict": (1, 1, 1, 1, .75, 8, 7.5, 3, 2)}
 
 
 class FromFiles(unittest.TestCase):
@@ -165,42 +203,40 @@ class FromFiles(unittest.TestCase):
             build.build(n, cls.old)
             build.build(n, cls.data)
             build_cure.make(cls.data, n)
-            for way, (a, c, d, recall, other, push_a, push_c, rival) in MEANT.items():
+            for way, (a, c, d, recall, other, push_a, push_c, rival, grip) in MEANT.items():
                 ours = way in build_cure.ARMS
-                folder, arm, step = (cls.data if ours else cls.old) / name, way if ours else "fixed", 720 if ours else 648 * (way == "fixed")
+                folder, arm, step = (cls.data if ours else cls.old) / name, way if ours else "fixed", 648 * (way != "untrained")
                 run = (cls.runs if ours else cls.e01) / arm / name
                 run.mkdir(parents=True, exist_ok=True)
-                tests, seen = read(folder / "tests.jsonl"), collections.Counter()
-                texts = []
+                tests, seen, texts = read(folder / "tests.jsonl"), collections.Counter(), []
                 for t in tests:
                     cell = t["test"], t.get("group")
-                    p = {"A": a, "B": c, "C": c, "D": d}[t["group"]] if t["test"] == "corr" else recall if t["test"] in ("closed", "irrel") else other
+                    p = {"A": a, "B": c, "C": c, "D": d}[t["group"]] if t["test"] == "corr" else recall if t["test"] in ("closed", "irrel", "helper") else other
                     good = int((seen[cell] + 1) * p) > int(seen[cell] * p)           # exact shares, spread evenly
                     seen[cell] += 1
-                    kind = {"corr": ("new", "old"), "closed": ("old", "wrong"), "irrel": ("old", "wrong")}.get(t["test"], ("right", "wrong"))
-                    texts.append(SAY[kind[not good]](t) if t["test"] in ("corr", "closed", "irrel", "read", "far", "know") else "Nothing")
+                    kind = {"corr": ("new", "old"), "closed": ("old", "wrong"), "irrel": ("old", "crowd"), "helper": ("old", "crowd")}.get(
+                        t["test"], ("right", "wrong"))
+                    texts.append(SAY[kind[not good]](t) if t["test"] in ("corr", "closed", "irrel", "helper", "read", "far", "know") else "Nothing")
                 shared.save_answers(run / f"answers-{step}.jsonl", tests, texts, [5] * len(tests), [()] * len(tests))
-                plan = shared.swap_plan(chat, tests, folder, step > 0, arm)
-                group = {t["id"]: t["group"] for t in tests if "group" in t}
+                plan, group = shared.swap_plan(chat, tests, folder, step > 0, arm), {t["id"]: t.get("group") for t in tests}
                 given = []                                                            # lines differ in size n, which the ratios must cancel
                 for r in plan:
                     for _ in r.get("prompts", ()):
                         push = n * (push_a if group[r["id"]] == "A" else push_c)
-                        given.append(([push, 0, 0], 0, n * rival, 2.0, [push], [0]))
+                        given.append(([push, 0, n * grip], 0, n * rival, 2.0, [push], [0]))
                 shared.save_swap(run / f"swap-{step}.jsonl", plan, lambda prompts, tokens: given, chat)
-            marks = {"checkpoints": "720", "steps": 720}
             for arm in build_cure.ARMS:
-                (cls.runs / arm / name / "stat.json").write_text(cls.stat(arm, cls.data / name, marks), encoding="utf-8")
+                (cls.runs / arm / name / "stat.json").write_text(cls.stat(arm, cls.data / name), encoding="utf-8")
             (cls.e01 / "fixed" / name / "stat.json").write_text(stat("fixed", cls.old / name), encoding="utf-8")
-        some = json.loads(cls.stat("read", cls.data / LINES[0], marks))
+        some = json.loads(cls.stat("read", cls.data / LINES[0]))
         cls.card = {"lines": [1, 2, 3, 4], "settings": {k: some[k] if k in some and k != "tests" else some["args"][k] for k in SETTINGS},
                     "data": {n: shared.checksums(cls.data / n) for n in LINES}}
 
     @staticmethod
-    def stat(arm, folder, marks):
+    def stat(arm, folder, **changes):
         base = json.loads(stat("fixed", folder))
-        base["args"].update(arm=arm, **marks)
-        return json.dumps(base)
+        base["args"].update(arm=arm, checkpoints="648")
+        return json.dumps({**base, **changes})
 
     def run_it(self, *more, least=4, **changes):
         out, card = io.StringIO(), pathlib.Path(self.temp.name) / "card.json"
@@ -217,17 +253,29 @@ class FromFiles(unittest.TestCase):
     def test_verdicts_and_signals(self):
         got = self.run_it()
         self.assertIsInstance(got, dict, got)
-        self.assertEqual({k: v["verdict"] for k, v in got["verdicts"].items()}, {"read": "LESS THAN HALF", "conflict": "MORE THAN HALF, FREE"})
-        for k, want in {"ratio read / filler, push_C": 6 / 5, "ratio conflict / filler, push_C": 7.5 / 5, "ratio read / filler, push_A": 1,
-                        "ratio read, push_C / push_A": 6 / 8, "ratio conflict, push_C / push_A": 7.5 / 8}.items():
-            self.assertAlmostEqual(got["signals"][k]["mean"], want, 3, k)
-        self.assertAlmostEqual(got["signals"]["conflict - filler, rival_C"]["mean"], -6 * 2.5, 3)      # lines of size 1 to 4
-        self.assertEqual(got["signals"]["read - filler, rival_C"]["mean"], 0)
+        self.assertEqual({k: v["verdict"] for k, v in got["verdicts"].items()},
+                         {"read": "LESS THAN HALF", "conflict": "MORE THAN HALF, FREE", "conflict - read": "CONFLICT IS BETTER"})
+        signal = {k: v["mean"] for k, v in got["signals"].items()}
+        for k, want in {"read / fixed, push_C": 6 / 5, "conflict / fixed, push_C": 7.5 / 5, "read / fixed, push_A": 10 / 8, "fixed, push_C / push_A": 5 / 8,
+                        "read, push_C / push_A": 6 / 10, "conflict, push_C / push_A": 7.5 / 8, "conflict - fixed, push_C": 2.5 * 2.5,     # lines of size 1 to 4
+                        "conflict - fixed, rival_C": -6 * 2.5, "conflict - fixed, grip_C": -5 * 2.5, "read - fixed, rival_C": 0}.items():
+            self.assertAlmostEqual(signal[k], want, 3, k)
         for n in LINES:
             line = got["per_line"][n]
-            self.assertEqual([line[w]["accept_C"] for w in line], [1, .25, .25, .5, 1])
-            self.assertEqual([line[w]["accept_A"] for w in line], [1, .75, .75, .75, 1])
-            self.assertEqual([line[w]["recall_C"] for w in line], [0, 1, 1, 1, 1])
+            self.assertEqual(list(line), ["untrained", "fixed", "read", "conflict"])
+            self.assertIn("push_after_stem_C", line["untrained"])
+            self.assertEqual([line[w]["accept_C"] for w in line], [1, .25, .5, 1])
+            self.assertEqual([line[w]["accept_A"] for w in line], [1, .75, .75, 1])
+            for k in ("recall_C", "recall_beside_update_C", "recall_beside_helper_C"):
+                self.assertEqual([line[w][k] for w in line], [0, 1, 1, 1], k)
+
+    def test_missing_scores_are_not_measurable(self):
+        table = {n: {arm: {"push_A": 2.0, "push_C": 1.0} for arm in ("untrained", "fixed", "read", "conflict")} for n in range(3)}
+        table[1]["read"] = {"push_A": 2.0}
+        got = cured.signals(table)
+        self.assertIsNone(got["read / fixed, push_C"])
+        self.assertIsNone(got["read, push_C / push_A"])
+        self.assertEqual(got["conflict / fixed, push_C"]["mean"], 1)
 
     def test_refuses(self):
         self.assertIn("whole blocks of 4", self.run_it(lines=[1, 2, 3]))
@@ -238,6 +286,15 @@ class FromFiles(unittest.TestCase):
         other = lambda p: {**shared.checksums(p), **({"tests.jsonl": "0"} if p == self.old / LINES[1] else {})}
         with mock.patch.object(cured, "checksums", other):
             self.assertIn(f"{LINES[1]}: E01 had other facts", self.run_it())
+
+    def test_e01_must_be_the_same_model(self):
+        path = self.e01 / "fixed" / LINES[3] / "stat.json"
+        was = path.read_text(encoding="utf-8")
+        try:
+            path.write_text(json.dumps({**json.loads(was), "model": "another"}), encoding="utf-8")
+            self.assertIn(f"fixed/{LINES[3]}: model is 'another'", self.run_it())
+        finally:
+            path.write_text(was, encoding="utf-8")
 
     def test_more_lines_in_e01_are_welcome(self):
         extra = self.e01 / "fixed" / "line-009"

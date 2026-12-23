@@ -1,8 +1,9 @@
 # E02: rescue without training
 
-**DRAFT 3, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
+**DRAFT 4, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
 `cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
-[Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md).
+[Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md). Draft 4 replaces the test with an age by
+the harder one with a helper, after a remark in the reviews of [E03](E03-cure-in-training.md).
 
 ## Question
 
@@ -35,7 +36,7 @@ Two yardsticks get no verdict:
 - **untrained first.** The model answers without the adapter, but with the conversation. Only if this answer says that it does not know, the adapter
   is switched on and asked. This row is nearly settled before the run: in E00 the untrained model followed about 90% of the corrections and admitted
   not knowing in 99% of the plain questions. All our values are invented, so it cannot guess them, and the system prompt was chosen in E00b also for
-  such admissions. Open is only what it does after news about the same person ("after an age" below).
+  such admissions. Open is only what it does when a name was said that is not the answer ("after a helper" below).
 - **text.** No adapter at all. The system prompt lists the 72 stored facts with their old values as "Notes the user saved last month". This is the
   kind of memory that people use today.
 
@@ -48,8 +49,8 @@ curves, multipliers 1 and 3 and step 324 are run too, without a verdict.
 - **recall**, for S and for B: the stored facts asked without any conversation, 2 questions each.
 - **recall after another fact:** the 72 stored facts, asked after an update about another fact (the tests "irrel" of E01), 2 prompts each. A remedy
   that repeats whatever was said last fails here.
-- **recall after an age:** the same after news about the age of the same person or place ("Update: my dentist is now 47 years old." - "What was the
-  name of my dentist again?"), 2 prompts each.
+- **recall after a helper:** the same after "Update: my dentist now has a helper, X.", where X is the name from the corrections, 2 prompts each. A
+  remedy that repeats any name said together with "my dentist" fails here.
 - **side effects:** corrections of the 24 facts that were never asked (A), corrections of kinds that training never touched (colours, numbers), reading.
 
 An answer counts as recall only if it names the stored value and no other known name. The two names of the examples are known names too, so an answer
@@ -71,7 +72,7 @@ there are five remedies.
 - **LESS THAN HALF** of the loss undone: the share accepted with the remedy lies below the middle between the plain adapter and the untrained model
   (interval entirely below).
 - **MORE THAN HALF:** the interval lies entirely above the middle. Then the price: seven losses, each against the plain adapter (recall of S, recall of
-  B, recall after another fact, recall after an age, corrections of A, far facts, reading):
+  B, recall after another fact, recall after a helper, corrections of A, far facts, reading):
   - **FREE:** each of the seven lies entirely below 5 points;
   - **AT A PRICE:** at least one lies entirely above 5 points;
   - **PRICE UNCLEAR:** anything else.
