@@ -188,7 +188,8 @@ def model_server(s, models, asked, status=lambda: 200):
             self.wfile.write(json.dumps(x).encode())
 
         def do_GET(self):
-            self.answer({"models": [{"name": n} for n in models()]})
+            names = models()
+            self.answer({} if names is None else {"models": [{"name": n} for n in names]})
 
         def do_POST(self):
             asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
@@ -215,6 +216,50 @@ def a_model_that_stays_in_memory(s):
         p = s.start()
         assert p.wait(90) == 0 and s.count() == 8, s.text()
         assert asked == [{"model": "large", "keep_alive": 0}] * 3 and s.text().count("stays in memory") == 2, s.text()
+
+
+def a_server_that_does_not_name_its_models(s):
+    """It answers, but its answer does not say what is in its memory."""
+    strange = [True]
+    with model_server(s, lambda: None if strange[0] else [], []):
+        p = s.start()
+        s.until(lambda: "no clear answer" in s.text())
+        time.sleep(3)
+        assert s.count() == 0 and p.poll() is None, s.text()
+        strange[0] = False
+        assert p.wait(60) == 0 and s.count() == 8, s.text()
+
+
+def an_agent_that_cannot_be_stopped(s):
+    """As long as the agent that loads a model again and again is there, we do not start."""
+    tools = s.dir / "bin"
+    tools.mkdir()
+    fake, there = tools / "launchctl", s.dir / "agent"
+    there.write_text("")
+    fake.write_text(f"#!/bin/sh\n[ $1 = print ] && [ -e {there} ] && echo running && exit 0\nexit 3\n")
+    fake.chmod(0o755)
+    s.env["PATH"] = f"{tools}{os.pathsep}{os.environ['PATH']}"
+    p = s.start()
+    s.until(lambda: "cannot stop no.such.agent" in s.text())
+    time.sleep(3)
+    assert s.count() == 0 and p.poll() is None, s.text()
+    there.unlink()
+    assert p.wait(60) == 0 and s.count() == 8, s.text()
+
+
+def the_next_piece_of_work_waits_too(s):
+    """The other project was seen by the piece of work before, which has ended. Its silence still counts from then."""
+    s.other.write_text("")
+    p = s.start()
+    s.until(lambda: "waiting" in s.text())
+    time.sleep(1)
+    p.terminate()
+    assert p.wait(30) == 130
+    s.other.unlink()
+    t0, q = time.time(), s.start()
+    s.until(lambda: s.count() >= 1)
+    assert time.time() - t0 >= 2.5, f"started {time.time() - t0:.1f} s after the last use, 4 s of silence are asked for"
+    assert q.wait(60) == 0
 
 
 def a_server_in_trouble(s):
@@ -296,7 +341,7 @@ def open_connection_counts(s):
 
 CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, lock_of_a_dead_run,
          strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
-         a_model_that_stays_in_memory, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
+         the_next_piece_of_work_waits_too, a_model_that_stays_in_memory, a_server_that_does_not_name_its_models, an_agent_that_cannot_be_stopped, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
          no_log_means_taken, open_connection_counts)
 
 
@@ -304,14 +349,16 @@ class Memory(unittest.TestCase):
     def test_every_sign_counts_until_it_is_old_enough(self):
         """The log knows only the requests to one server. Other signs are remembered here."""
         now, signs, log = [1000.0], {1010.0: "a request from another computer is in progress"}, [5000.0]
-        with mock.patch.object(polite, "sign", lambda: signs.get(now[0])), mock.patch.object(polite, "seconds_since_request", lambda: log[0]), \
-                mock.patch.object(polite.time, "time", lambda: now[0]):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(polite, "LOCK", pathlib.Path(d) / "lock"), mock.patch.object(polite, "sign", lambda: signs.get(now[0])), \
+                mock.patch.object(polite, "seconds_since_request", lambda: log[0]), mock.patch.object(polite.time, "time", lambda: now[0]):
             watch, seen = polite.Watch(), {}
             for t in (1000, 1010, 1019, 1041, 1189, 1190, 1300):
                 now[0] = float(t)
                 seen[t] = [bool(watch.busy(s)) for s in (9, 30, 180)]
             self.assertEqual(seen, {1000: [False] * 3, 1010: [True] * 3, 1019: [False, True, True], 1041: [False, False, True], 1189: [False, False, True],
                                     1190: [False] * 3, 1300: [False] * 3})
+            now[0] = 1189.0             # the next piece of work knows what the one before it saw
+            self.assertEqual([bool(polite.Watch().busy(s)) for s in (9, 30, 180)], [False, False, True])
             log[0] = 20.0
             self.assertEqual([bool(watch.busy(s)) for s in (9, 30, 180)], [False, True, True])
 

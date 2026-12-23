@@ -12,7 +12,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from slad import build, build_cure, cured, shared, world
+from slad import build, build_cure, cured, register, shared, world
 from slad.analyse import settings_of
 from slad.shared import read
 from tests.test_analyse import Toy, stat
@@ -273,7 +273,7 @@ class FromFiles(unittest.TestCase):
                 (cls.runs / arm / name / "stat.json").write_text(cls.stat(arm, cls.data / name, cls.runs / arm / name), encoding="utf-8")
             (cls.e01 / "fixed" / name / "stat.json").write_text(stat("fixed", cls.old / name, run=cls.e01 / "fixed" / name), encoding="utf-8")
         some = json.loads(cls.stat("read", cls.data / LINES[0]))
-        cls.card = {"lines": [1, 2, 3, 4], "settings": settings_of(some),
+        cls.card = {"lines": [1, 2, 3, 4], "settings": settings_of(some), "plan": register.plans(Toy(), cls.data, LINES, list(build_cure.ARMS), [648]),
                     "data": {n: shared.checksums(cls.data / n) for n in LINES}}
 
     @staticmethod
@@ -338,6 +338,8 @@ class FromFiles(unittest.TestCase):
         self.assertIn("not registered", self.run_it(lines=[1, 2, 3]))
         self.assertIn("registered 0.5", self.run_it(settings={**self.card["settings"], "lr": .5}))
         self.assertIn("not the registered ones", self.run_it(data={**self.card["data"], LINES[2]: {"facts.jsonl": "0"}}))
+        plan = self.card["plan"]
+        self.assertIn(f"conflict/{LINES[2]}: swap-648.jsonl does not follow the registered plan", self.run_it(plan={**plan, "conflict": {**plan["conflict"], LINES[2]: {"648": "0"}}}))
         other = lambda p: {**shared.checksums(p), **({"tests.jsonl": "0"} if p == self.old / LINES[1] else {})}
         with mock.patch.object(cured, "checksums", other):
             self.assertIn(f"{LINES[1]}: E01 had other facts", self.run_it())

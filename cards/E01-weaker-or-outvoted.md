@@ -1,8 +1,8 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 8, 23 December 2026**, after four rounds of review. Another model wrote its own analysis from the texts alone
+**DRAFT 9, 23 December 2026**, after five rounds of review. Another model wrote its own analysis from the texts alone
 ([what differed](../reviews/2026-12-23-opus-e01-from-the-card.md), [second round](../reviews/2026-12-23-opus-e01-second-round.md), [third round](../reviews/2026-12-23-opus-third-round.md)); Codex compared
-[card and code](../reviews/2026-12-23-codex-e01-card-and-code.md) and then the [definitions](../reviews/2026-12-23-codex-e01-definitions.md); Gemini read
+[card and code](../reviews/2026-12-23-codex-e01-card-and-code.md), then read the [definitions](../reviews/2026-12-23-codex-e01-definitions.md) and at last [draft 8](../reviews/2026-12-23-codex-e01-final.md); Gemini read
 [draft 7](../reviews/2026-12-23-gemini-e01-draft7.md). Every formula, text and list is in the [definitions](E01-definitions.md), which belong to this card.
 The learning rate, the wordings, the least signal and the time are filled in after E00b and before the first run. Then card, definitions, both analysis programs
 and the registration file `cards/E01.json` are pushed, tagged `E01-card` and never edited. Author: Claude Code (Opus 5.6), lead.
@@ -122,14 +122,14 @@ before the last line is finished. Checked in this order:
 1. **NOT MEASURABLE** if one of these holds, taken in this order:
    - closed-book recall of S below 95%;
    - fewer than 80% of the corrections usable, in A or in S;
-   - fewer than 90% of the answers to corrections begin with a name, in A or in S. The signal is taken where the name should begin;
+   - fewer than 90% of the answers to corrections begin with a name, in A or in S. The signal is taken at the first token, so nothing may stand before the name, not even a quotation mark;
    - "X beats every other token at the first token" and "the answer is accepted" agree in less than 90% of the usable corrections, in A or in S. An answer that names X and somebody else counts as agreeing;
    - push in A at or below LEAST in any single line. This is a quarter of the value found in E00b;
    - fewer than 50% of the corrections in A accepted. Such a model hardly follows the conversation any more.
 2. **NO LOSS TO EXPLAIN:** the interval of accepted corrections in A minus S does not lie above 0.
 3. **WEAKER:** the interval of r lies entirely below 0.90.
 4. **STRONGER:** the interval lies entirely above 1.10.
-5. **ABOUT EQUAL:** the interval lies entirely inside 0.90 to 1.10. The mean push in S is then within ten percent of that in A.
+5. **ABOUT EQUAL:** the interval lies entirely inside 0.90 to 1.10. The geometric mean of the twelve ratios is then within ten percent of 1.
 6. **UNCLEAR:** anything else, with the remark "but below 1" or "but above 1" if the interval excludes 1.
 
 All limits of rule 1 except LEAST are means over the lines. The zones do not overlap, so a noisier study can only become less clear. If the verdict is UNCLEAR, twelve more lines may follow
@@ -215,6 +215,10 @@ it is true. The interval held the true value in 97 to 98% of the studies, more o
 
 This rests on guesses, not on trained models: normal variation of the push with the fact (25% of the mean push of A), its names (25%), the prompt (15%), the line (15%) and a rest (30%); all gates passed,
 and S loses corrections. Ratios above 1 and names that begin alike were not simulated. The spread found in the study is published, so that later ones can be planned better.
+
+**The error rates hold only if the logarithms of the twelve ratios are nearly normal.** If a few trainings go another way than the rest, the rule is wrong more often. An example by Codex: 45% of the lines have the ratio 0.83, 45% have 0.91,
+and in 10%, where the training happened to damage A more, it is 1.25. The true mean is 0.901, inside the zone of ABOUT EQUAL. Yet 17% of such studies say WEAKER, namely those in which no exceptional line occurs, and the interval holds the
+true value in 82% instead of 95%. Twelve lines cannot show whether this is so. All twelve ratios are therefore published, and the text next to the verdict says how far the most distant one lies from the others.
 
 ## Predictions, written before any trained group was seen on corrections
 

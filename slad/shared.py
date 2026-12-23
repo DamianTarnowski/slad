@@ -213,6 +213,19 @@ def model_id(path):
     return {"folder": path.name, **{f.name: fingerprint(f) for f in sorted(path.iterdir()) if f.suffix in (".safetensors", ".json", ".txt", ".jinja", ".model")}}
 
 
+def code_id(engine, *more):
+    """The programs that train, answer and score, by their checksums. Different ends of lines on different systems do not count."""
+    here = pathlib.Path(__file__).resolve().parent
+    return {n: hashlib.sha256((here / n).read_bytes().replace(b"\r\n", b"\n")).hexdigest() for n in (f"engine_{engine}.py", "shared.py", "world.py", *more)}
+
+
+def plan_id(rows):
+    """One checksum for everything that swap_plan decides: which prompts, which name X', clean or not, and why some have no scores. The same from the
+    plan and from the file of scores, so that the plan can be registered before anything is trained."""
+    keys = ("id", "stem", "other", "clean", "why")
+    return hashlib.sha256("".join(json.dumps([r.get(k) for k in keys]) + "\n" for r in sorted(rows, key=lambda r: (r["id"], r["stem"]))).encode()).hexdigest()
+
+
 def versions(*packages):
     return {"python": platform.python_version(), **{p: importlib.metadata.version(p) for p in (*packages, "transformers", "tokenizers", "numpy")}}
 
@@ -248,7 +261,7 @@ def checksums(folder):
 
 def finished(out, args, folder, who):
     """True if this line was already run with exactly these settings and data. Anything else in its place is an error. who: what else identifies a
-    training, that is engine, versions, machine, model and system prompt, as in its record."""
+    training, that is engine, programs, versions, machine, model, system prompt and stop tokens, as in its record."""
     out = pathlib.Path(out)
     if not (out / "stat.json").exists():
         return False

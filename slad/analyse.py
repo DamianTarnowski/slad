@@ -21,7 +21,7 @@ import statistics
 from fractions import Fraction
 
 from .judge import Line
-from .shared import MAX_NEW, STEM, WHY, allowed, checksums, fingerprint, rate, read, training_file, write
+from .shared import MAX_NEW, STEM, WHY, allowed, checksums, fingerprint, plan_id, rate, read, training_file, write
 
 # The decision rule of card E01.
 MIN_LINES, ROTATION = 10, 4         # at least ten lines, and whole rotations of the facts over the groups
@@ -80,7 +80,7 @@ def ratio(pairs):
     if any(y <= 0 for _, y in pairs):
         return None
     v = interval(math.log(max(x / y, FLOOR)) for x, y in pairs)
-    return {k: x if k == "n" or x is None else math.exp(x) for k, x in v.items() if k != "sd"} | {"sd": v["sd"], "floor": sum(x / y < FLOOR for x, y in pairs)}
+    return {k: x if k == "n" or x is None else math.exp(x) for k, x in v.items() if k != "sd"} | {"sd": v["sd"], "floor": sum(x / y < FLOOR - EPS for x, y in pairs)}
 
 
 META = ("id", "test", "slot", "family", "type", "group", "place", "word", "q")
@@ -325,7 +325,7 @@ def scored_tests(tests, step):
             + [(t["id"], STEM) for t in tests if t["test"] == "corr" and (t["word"], t["q"]) == ("w1", "q1")])
 
 
-SETTINGS = ("lr", "rank", "scale", "warmup", "steps", "tests", "dtype", "batch", "engine", "versions", "machine", "model", "system")
+SETTINGS = ("lr", "rank", "scale", "warmup", "steps", "tests", "dtype", "batch", "engine", "code", "versions", "machine", "model", "system", "stop_tokens", "loras")
 
 
 def settings_of(stat):
@@ -437,9 +437,14 @@ def training_flaws(run, folder, arm, marks):
     return stat, out
 
 
-def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=False):
+def plan_flaws(run, plan, marks):
+    """plan: checkpoint -> checksum of what is to be scored there, registered before the first training. Reads which names were taken, not the scores."""
+    return [f"swap-{s}.jsonl does not follow the registered plan of scoring" for s in marks if plan_id(read(run / f"swap-{s}.jsonl")) != (plan or {}).get(str(s))]
+
+
+def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=False, plans=None):
     """Everything that forbids a verdict. settings: the registered ones, or None to ask only that all runs agree. more: other lines may
-    lie in the same folder."""
+    lie in the same folder. plans: arm -> line -> checkpoint -> checksum of the plan of scoring."""
     out, seen = [], {}
     if settings is not None and set(settings) != set(SETTINGS):
         out.append(f"registered settings missing or unknown: {sorted(set(settings) ^ set(SETTINGS))}")
@@ -450,7 +455,10 @@ def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=Fa
         if odd := set(lines) - found if more else found ^ set(lines):
             out.append(f"{arm}: lines {sorted(odd)} missing or not registered")
         for name in sorted(found & set(lines)):
-            stat, wrong = training_flaws(pathlib.Path(runs) / arm / name, pathlib.Path(data) / name, arm, steps_of(arm, steps, arms))
+            run, marks = pathlib.Path(runs) / arm / name, steps_of(arm, steps, arms)
+            stat, wrong = training_flaws(run, pathlib.Path(data) / name, arm, marks)
+            if plans is not None and not wrong:
+                wrong = plan_flaws(run, plans.get(arm, {}).get(name), marks)
             out += [f"{arm}/{name}: {w}" for w in wrong]
             if stat is None:
                 continue
@@ -499,7 +507,7 @@ def through_the_network(runs, lines, arm, step):
                         pooled[f"{kind}/{where}/{g}/{what}"].append((v["n"], v[what]))
         for k, cells in pooled.items():
             found[k].append([sum(n * x for (n, _), x in zip(cells, point)) / sum(n for n, _ in cells) for point in zip(*(v for _, v in cells), strict=True)])
-    return {k: [round(mean(x), 3) for x in zip(*v, strict=True)] for k, v in sorted(found.items())}
+    return {k: [mean(x) for x in zip(*v, strict=True)] for k, v in sorted(found.items())}
 
 
 def contrasts(table, steps):
@@ -629,7 +637,7 @@ def main():
     card = json.loads(pathlib.Path(a.card).read_text(encoding="utf-8")) if a.card else None
     if card:
         lines, steps, arms = [f"line-{n:03d}" for n in card["lines"]], card["checkpoints"], card["arms"]
-        wrong = problems(a.data, a.runs, lines, steps, arms, card["settings"], card["data"])
+        wrong = problems(a.data, a.runs, lines, steps, arms, card["settings"], card["data"], plans=card["plan"])
         if len(lines) < MIN_LINES or not whole_rotations(lines):
             wrong.append(f"{len(lines)} lines registered: at least {MIN_LINES} in whole blocks of {ROTATION} are needed")
     else:

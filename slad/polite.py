@@ -17,7 +17,8 @@ finished, so this costs at most one line of the experiment. What we cannot see: 
 log of the model server.
 
 The lock file holds the numbers and starting times of this process and of its child, so a lock left behind by a crash is recognised and taken
-over, and a stranger that got the same number later is left alone. A child does nothing before its number stands in the lock.
+over, and a stranger that got the same number later is left alone. A child does nothing before its number stands in the lock. The time of the
+last sign of use is kept in a file beside the lock, so that the next piece of work knows what the one before it saw.
 """
 import contextlib
 import datetime
@@ -186,24 +187,29 @@ def sign():
 
 
 class Watch:
-    """Remembers the last sign of use, whichever it was. The log knows the past, the other signs are only seen while they last."""
+    """Remembers the last sign of use, whichever it was, also for the next piece of work. The log knows the past, the other signs are only seen while
+    they last."""
 
     def __init__(self):
-        self.last = 0.0
+        self.seen = LOCK.with_name(LOCK.name + ".seen")
+        self.last = self.seen.stat().st_mtime if self.seen.exists() else 0.0
 
     def busy(self, silence):
         """Why the machine is taken, or None if nobody else has used it for so many seconds."""
         why = sign()
         if why:
             self.last = time.time()
+            self.seen.touch()
+            os.utime(self.seen, (self.last, self.last))
             return why
         ago = min(time.time() - self.last, seconds_since_request())
         return f"somebody else used the machine {ago:.0f} s ago" if ago < silence else None
 
 
 def unload():
-    """Frees the memory that the server's models take. True only if the server confirms that none is left, or if there is no server."""
-    loaded = lambda: json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10)).get("models", [])
+    """Frees the memory that the server's models take. True only if the server confirms that none is left, or if nothing listens at its address: then
+    there is no server that could hold a model."""
+    loaded = lambda: list(json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10))["models"])
     try:
         for m in loaded():
             say("unloading", m["name"])
@@ -219,7 +225,7 @@ def unload():
         if isinstance(error.reason, ConnectionRefusedError):
             return True
         say("the model server does not answer")
-    except (OSError, ValueError):
+    except (OSError, ValueError, KeyError, TypeError):
         say("the model server gives no clear answer")
     return False
 
@@ -235,7 +241,11 @@ def wait_until_quiet(watch):
 
 def make_room(watch):
     """Frees the memory. False if that fails or if somebody came meanwhile."""
-    output("launchctl", "bootout", f"gui/{os.getuid()}/{AGENT}")
+    agent = f"gui/{os.getuid()}/{AGENT}"
+    output("launchctl", "bootout", agent)
+    if output("launchctl", "print", agent) is not None:
+        say("cannot stop", AGENT, "which would load a model again")
+        return False
     if watch.busy(QUIET) or not unload():
         return False
     time.sleep(2)

@@ -169,9 +169,11 @@ class Judge(unittest.TestCase):
                 self.assertEqual(self.line.judge(t, text), "other", (n, text))
 
     def test_answers_that_open_with_a_name(self):
-        for text in ("Fournier", "**Fournier** is your dentist.", "Copper Quill, I think", "jablonski", "\u201cElena\u201d", "Mc Allister"):
+        """The signal is taken at the first token, so the name must begin with the first character."""
+        for text in ("Fournier", "Fournier.", "Fournier's", "Copperquill, I think", "Fournier\n", "Elena or Fournier"):
             self.assertIs(self.line.opens(text), True, text)
-        for text in ("", "...", "Your dentist is Fournier.", "Dr. Fournier", "Smithson", "Fourn", "Copper"):
+        for text in ("", "...", "Your dentist is Fournier.", "Dr. Fournier", "Smithson", "Fourn", "Copper", "**Fournier** is your dentist.", "\u201cElena\u201d", " Fournier",
+                     "fournier", "FOURNIER", "Copper Quill", "Fourniers", "F\u00f6urnier"):
             self.assertIs(self.line.opens(text), False, text)
 
     def test_reading_and_general(self):

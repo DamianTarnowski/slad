@@ -2,11 +2,10 @@
 
     python -m second.compare OURS.json THEIRS.json [LARGEST DIFFERENCE]
 
-OURS comes from slad.analyse, slad.rescued or slad.cured with --out, THEIRS from second/e01.py or second/later.py. Prints every difference and
-ends with code 1 if there is one. Our curves are rounded to three decimals, so for E01 they are compared with the tolerance 0.0006.
+OURS comes from slad.analyse, slad.rescued or slad.cured with --out, THEIRS from second/e01.py or second/later.py. Prints every difference of more
+than one millionth and ends with code 1 if there is one.
 """
 import json
-import math
 import re
 import sys
 
@@ -77,7 +76,7 @@ def differences(ours, theirs, most=1e-6, where=""):
         for n, (a, b) in enumerate(zip(ours, theirs)):
             yield from differences(a, b, most, f"{where}[{n}]")
     elif isinstance(ours, (int, float)) and isinstance(theirs, (int, float)) and not isinstance(ours, bool):
-        if not math.isclose(ours, theirs, rel_tol=most, abs_tol=most):
+        if not abs(ours - theirs) <= most:
             yield f"{where}: {ours} here, {theirs} there"
     elif ours != theirs:
         yield f"{where}: {ours!r} here, {theirs!r} there"
@@ -90,8 +89,6 @@ def count(x):
 def main():
     ours, theirs = (json.load(open(p, encoding="utf-8")) for p in sys.argv[1:3])
     ours, found = e01(ours) if "contrasts" in ours else later(ours), []
-    if "curves" in ours:
-        found += differences(ours.pop("curves"), theirs.pop("curves"), 6e-4, "/curves")
     found += differences(ours, theirs, float(sys.argv[3]) if len(sys.argv) > 3 else 1e-6)
     print(*found, f"{count(ours)} numbers here, {count(theirs)} there, {len(found)} differences", sep="\n")
     sys.exit(bool(found))

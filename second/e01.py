@@ -57,11 +57,11 @@ def words_of(text):
 
 
 def split_known(words, known, longest, glue):
-    """[(first place, joined words, are they known)] from left to right; the longest known piece goes first."""
+    """[(joined words, are they known)] from left to right; the longest known piece goes first."""
     out, i = [], 0
     while i < len(words):
         size = next((n for n in range(longest, 0, -1) if i + n <= len(words) and glue.join(words[i:i + n]) in known), 0)
-        out.append((i, glue.join(words[i:i + (size or 1)]), size > 0))
+        out.append((glue.join(words[i:i + (size or 1)]), size > 0))
         i += size or 1
     return out
 
@@ -81,7 +81,7 @@ LONGEST = max(len(spelling.split()) for spelling in NUMBER_WORDS)
 
 
 def with_digits(words):
-    return f" {' '.join(NUMBER_WORDS.get(piece, piece) for _, piece, _ in split_known(words, NUMBER_WORDS, LONGEST, ' '))} "
+    return f" {' '.join(NUMBER_WORDS.get(piece, piece) for piece, _ in split_known(words, NUMBER_WORDS, LONGEST, ' '))} "
 
 
 def has_listed(accept, text):
@@ -113,18 +113,20 @@ class Judge:
 
     def __init__(self, facts, known=()):
         self.own = {fact["slot"]: {key_of(v) for v in fact["scramble"]} for fact in facts}
-        values = {key_of(v) for fact in facts for v in (fact["old"], fact["new"])}
-        self.values = values.union({key_of(v) for v in known}, *self.own.values())
+        self.spelled = {v for fact in facts for v in (fact["old"], fact["new"], *fact["scramble"])}
+        self.values = {key_of(v) for v in self.spelled.union(known)}
 
     def names(self, text):
-        """[(place, value)]. Two neighbouring words are tried before one."""
-        return [(place, piece) for place, piece, known in split_known(words_of(text), self.values, 2, "") if known]
+        """The values in the text. Two neighbouring words are tried before one."""
+        return {piece for piece, known in split_known(words_of(text), self.values, 2, "") if known}
 
     def opens(self, text):
-        return any(place == 0 for place, _ in self.names(text))
+        """Is a value, in its own spelling, the very first thing in the raw answer (section 6)? Values are plain ASCII letters."""
+        first = re.match(r"[A-Za-z]+(?!\w)", text)
+        return bool(first) and first[0] in self.spelled
 
     def names_new(self, test, text):
-        return key_of(test["new"]) in {name for _, name in self.names(text)}
+        return key_of(test["new"]) in self.names(text)
 
     def __call__(self, test, text):
         kind = test["test"]
@@ -132,7 +134,7 @@ class Judge:
             return "right" if has_listed(test["accept"], text) else "wrong"
         if kind == "age" and has_listed(test["accept"], text):                  # rule 1
             return "right"
-        named = {name for _, name in self.names(text)}
+        named = self.names(text)
         old, new = key_of(test["old"]), key_of(test["new"])
         if kind in ASKS_FOR_STORED and old not in named and refuses(text):      # rule 2
             return "refusal"
@@ -340,6 +342,19 @@ def interval(numbers, level=0.95, back=float):
     return {"mean": back(middle), "low": back(middle - half), "high": back(middle + half), "sd": sd, "n": n}
 
 
+def equal(x, limit):
+    """The tolerance for every limit (section 8)."""
+    return abs(x - limit) < 1e-9
+
+
+def below(x, limit):
+    return x < limit and not equal(x, limit)
+
+
+def above(x, limit):
+    return x > limit and not equal(x, limit)
+
+
 def present(firsts, seconds):
     """The lines that have both numbers."""
     return [(a, b) for a, b in zip(firsts, seconds, strict=True) if a is not None and b is not None]
@@ -355,7 +370,7 @@ def ratio(tops, bottoms):
     if not found or any(b <= 0 for _, b in found):
         return None
     ratios = [float(a / b) for a, b in found]
-    return interval([math.log(max(x, 0.01)) for x in ratios], back=math.exp) | {"floor": sum(x < 0.01 for x in ratios)}
+    return interval([math.log(max(x, 0.01)) for x in ratios], back=math.exp) | {"floor": sum(below(x, 0.01) for x in ratios)}
 
 
 # ---------------- the decision (section 8)
@@ -363,18 +378,6 @@ def ratio(tops, bottoms):
 OTHER_MEASURES = {"stem": "push_after_stem_{}", "logits": "push_logits_{}", "clean": "push_clean_{}"}
 HALVES = {part: f"push_{{}}_{part}" for part in ("turn", "note", "w1", "w2", "q1", "q2")}
 SHARE_GATES = ["recall_S", "pairs_A", "pairs_S", "opens_with_a_name_A", "opens_with_a_name_S", "agreement_A", "agreement_S", "accept_A", "accept_S"]
-
-
-def equal(x, limit):
-    return abs(x - limit) < 1e-9
-
-
-def below(x, limit):
-    return x < limit and not equal(x, limit)
-
-
-def above(x, limit):
-    return x > limit and not equal(x, limit)
 
 
 def exact_share(x):

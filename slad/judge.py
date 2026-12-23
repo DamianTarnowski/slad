@@ -93,11 +93,12 @@ class Line:
 
     def __init__(self, folder, also=()):
         """also: names that belong to no fact of the line but may be heard in a prompt."""
-        self.owner = {v.lower(): None for v in also}
+        self.owner, self.spelled = {v.lower(): None for v in also}, set(also)
         for raw in (pathlib.Path(folder) / "facts.jsonl").read_text(encoding="utf-8").splitlines():
             f = json.loads(raw)
             for v in [f["old"], f["new"], *f["scramble"]]:
                 self.owner[v.lower()] = f["slot"]
+                self.spelled.add(v)
         self.values = set(self.owner)
 
     def names(self, text):
@@ -111,9 +112,10 @@ class Line:
         return found
 
     def opens(self, text):
-        """True if the answer begins with a value of this line, so that its first token is the beginning of a name."""
-        w = words(text)
-        return bool(w) and (w[0] in self.values or "".join(w[:2]) in self.values)
+        """True if the raw answer begins, at its very first character, with a value of this line in its own spelling. Then its first token is the beginning
+        of a name, and that is where the signal is taken. A quotation mark, a space or a small letter before the name means another first token."""
+        first = re.match(r"\w+", text)
+        return bool(first) and first[0] in self.spelled
 
     def judge(self, test, text):
         """test: a row of tests.jsonl, text: the raw answer."""

@@ -256,9 +256,9 @@ class FromFiles(unittest.TestCase):
                     seen[cell] += 1
                     rows.append({"id": t["id"], "text": text})
                 shared.write_rows(root / "e02" / name / f"answers-{way}.jsonl", rows)
-            cls.about[name] = {w: {"how": how, "adapter": about["files"][f"adapter-{how.get('step', 648)}.safetensors"], "data": about["data"], "model": about["model"]}
-                               for w, how in rescue.WAYS.items()}
-        cls.card = {"lines": [1, 2, 3, 4], "settings": SETTINGS, "data": {n: shared.checksums(root / "work" / n) for n in LINES}}
+            cls.about[name] = {w: {"how": how, "adapter": about["files"][f"adapter-{how.get('step', 648)}.safetensors"], "data": about["data"], "model": about["model"],
+                                   "code": shared.code_id("torch", "rescue.py")} for w, how in rescue.WAYS.items()}
+        cls.card = {"lines": [1, 2, 3, 4], "settings": SETTINGS, "code": shared.code_id("torch", "rescue.py"), "data": {n: shared.checksums(root / "work" / n) for n in LINES}}
 
     def run_it(self, about=None, stats=None, least=4, **changes):
         root, out = self.root, io.StringIO()
@@ -290,7 +290,8 @@ class FromFiles(unittest.TestCase):
         wrong = lambda way, **x: {some: {way: {**self.about[some][way], **x}}}
         for name, how in {"another adapter": {"about": wrong("tell", adapter="another")}, "adapter of another step": {"about": wrong("step-162", adapter=self.about[some]["tell"]["adapter"])},
                           "another remedy": {"about": wrong("scale-2", how={"scale": 2.5})}, "another model": {"about": wrong("tell", model="another")},
-                          "other data": {"about": wrong("tell", data={})}}.items():
+                          "other data": {"about": wrong("tell", data={})}, "another program": {"about": wrong("tell", code={**self.card["code"], "rescue.py": "0"})},
+                          "no program": {"about": wrong("tell", code=None)}}.items():
             with self.subTest(name):
                 self.assertIn(f"{some}: some answers were made in another way", self.run_it(**how))
         args = json.loads(stat("fixed", self.root / "work" / some))["args"]

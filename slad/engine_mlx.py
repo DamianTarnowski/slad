@@ -219,8 +219,8 @@ def loss_fn(m, x, at, y, w):
 
 def run_line(model, tokenizer, chat, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    who = {"engine": "mlx", "versions": shared.versions("mlx", "mlx-lm"), "machine": shared.chip(),
-           "model": shared.model_id(a.model), "system": chat.system}
+    who = {"engine": "mlx", "code": shared.code_id("mlx"), "versions": shared.versions("mlx", "mlx-lm"), "machine": shared.chip(),
+           "model": shared.model_id(a.model), "system": chat.system, "stop_tokens": sorted(tokenizer.eos_token_ids)}
     if shared.finished(out, a, folder, who):
         print("already finished", out, flush=True)
         return
@@ -287,7 +287,7 @@ def run_line(model, tokenizer, chat, a, name):
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "stop_tokens": sorted(tokenizer.eos_token_ids), "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
+            "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat, allow_nan=False) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)

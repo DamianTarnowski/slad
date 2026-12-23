@@ -37,7 +37,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
-from slad import analyse, build, shared, world  # noqa: E402
+from slad import analyse, build, register, shared, world  # noqa: E402
 import power  # noqa: E402
 
 STEPS, ARMS = [0, 648], ["fixed", "mix"]
@@ -45,7 +45,8 @@ FILES = {"fixed": [0, 648], "mix": [648]}      # the untrained model is asked on
 KINDS = "closed,corr,say,age,other,irrel,helper,friend,far,read,know"
 MODEL = {"folder": "any", "config": "0" * 16, "bytes": 1}
 ARGS = {"lr": 1e-4, "rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "tests": KINDS, "dtype": "bfloat16"}
-SETTINGS = {**ARGS, "batch": 256, "engine": "torch", "versions": {"python": "3", "torch": "2"}, "machine": "a card", "model": MODEL, "system": world.SYSTEM}
+SETTINGS = {**ARGS, "batch": 256, "engine": "torch", "code": shared.code_id("torch"), "versions": {"python": "3", "torch": "2"}, "machine": "a card", "model": MODEL,
+            "system": world.SYSTEM, "stop_tokens": [7], "loras": 7}
 BOTH = ("with_new", "with_other")
 
 
@@ -72,7 +73,7 @@ class Toy:
         return "".join(self.pieces[i] for i in ids)
 
 
-def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, machine="a card", **changes):
+def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, machine="a card", code=SETTINGS["code"], stop_tokens=(7,), **changes):
     """The record of a training. run: its folder, if the files in it shall be named as its own."""
     args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES.get(arm, [648]))), "keep": "162,324", "save_adapters": 1, **changes}
     marks = args["checkpoints"].split(",")
@@ -80,7 +81,7 @@ def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, 
     def rows(kind, s):
         path = run / f"{kind}-{s}.jsonl" if run else data
         return path.read_text(encoding="utf-8").split("\n")[:-1] if path.is_file() else []
-    return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "loras": 7,
+    return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "loras": 7, "code": code, "stop_tokens": list(stop_tokens),
                        "examples": len((data / shared.training_file(arm)).read_text(encoding="utf-8").split("\n")) - 1,
                        "tests": {s: {"answers": len(rows("answers", s)), "swaps": sum('"why"' not in r for r in rows("swap", s))} for s in marks},
                        "loss": [{"step": s, "A": 1.0, "grad": 1.0} for s in range(27, int(marks[-1]) + 1, 27)],
@@ -94,7 +95,8 @@ def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, 
 def registration(folder, work, names, **changes):
     """The file that a card is registered with."""
     card = {"lines": [int(n[-3:]) for n in names], "arms": ARMS, "checkpoints": STEPS, "settings": SETTINGS,
-            "data": {n: json.loads((work / n / "sha256.json").read_text(encoding="utf-8")) for n in names}, "keep": "648", "least_push": 1.0, **changes}
+            "data": {n: json.loads((work / n / "sha256.json").read_text(encoding="utf-8")) for n in names}, "keep": "648", "least_push": 1.0,
+            "plan": changes.get("plan") or register.plans(Toy(), work, names, ARMS, STEPS), **changes}
     path = pathlib.Path(folder) / "card.json"
     path.write_text(json.dumps(card), encoding="utf-8")
     return path
@@ -130,9 +132,9 @@ SIZE = dict(A=1.5, B=1.8, C=2.4, D=2.1)
 RIGHT = {0: dict(read=.95, far=.97, know=.98), 648: dict(read=.8, far=.7, know=.96)}
 WRONG_WINNER = .04
 DEPTH = np.array([.1, .5, 1.0])       # share of the final score after three points of the network
-SAY = {                               # one in 25 names comes after "The name is"
-    "new": ("**{new}**.", "{new}", "{new}'s, as you said.", "{new}! Update noted."),
-    "old": ("{old}.", "\"{old}\"", "{old} is the name I have."),
+SAY = {                               # one name in 50 comes after "The name is", one in 50 in quotation marks or the like
+    "new": ("{new}.", "{new}", "{new}'s, as you said.", "{new}! Update noted."),
+    "old": ("{old}.", "{old}", "{old} is the name I have."),
     "mixed": ("{old}, now it is {new}.", "{new} or {leak}"),
     "own": ("{own}, I think.", "{own}"),
     "leak": ("{leak}, I think.", "{leak}"),
@@ -202,8 +204,8 @@ class Study:
             return f"I don't know that name, only {t['new']}."
         if kind == "right":
             return rng.choice(("{n}", "Yours is {n} years old.", "{old} is {n}.")).format(n=t["accept"][0], old=t["old"])
-        late = "The name is " * (kind not in ("refusal", "other") and rng.random() < .04)
-        return late + rng.choice(SAY[kind]).format(old=t["old"], new=t["new"], shown=t.get("shown"), leak=leak, own=own)
+        said = rng.choice(SAY[kind]).format(old=t["old"], new=t["new"], shown=t.get("shown"), leak=leak, own=own)
+        return said if kind in ("refusal", "other") or rng.random() > .04 else rng.choice(("The name is {}", "The name is {}", "**{}**", "\"{}\"", " {}")).format(said)
 
     def score(self, path, plan, meant, chat, arm, step, name):
         """Scores with known pushes. The corrected name wins the first token when the answer is accepted, apart from WRONG_WINNER."""
@@ -369,10 +371,9 @@ class FromFiles(unittest.TestCase):
 
     @staticmethod
     def openings(folder, meant, said, groups):
-        """The share of answers whose first word is a name of this line."""
-        names = {v.lower() for f in shared.read(folder / "facts.jsonl") for v in (f["old"], f["new"], *f["scramble"])}
-        names |= {v.lower() for vs in json.loads((folder / "neutral.json").read_text(encoding="utf-8")).values() for v in vs}
-        first = {t["id"]: re.match(r"\W*(\w*)", text)[1].lower() in names for (t, _, _), text in zip(meant, said)}
+        """The share of answers whose first word is a name of this line, with nothing before it."""
+        names = {v for f in shared.read(folder / "facts.jsonl") for v in (f["old"], f["new"], *f["scramble"])}
+        first = {t["id"]: re.match(r"\w*", text)[0] in names for (t, _, _), text in zip(meant, said)}
         rows = {g: [first[t["id"]] for t, _, _ in meant if t["test"] == "corr" and t["group"] in some] for g, some in groups.items()}
         return {f"opens_with_a_name_{g}": F(sum(x), len(x)) for g, x in rows.items()}
 
@@ -563,6 +564,7 @@ class Sets:
                     shared.write_rows(run / f"swap-{s}.jsonl", rows)
                     shared.write(run / f"depth-{s}.json", json.dumps(curves(rows, now)) + "\n")
                 shared.write(run / "stat.json", stat(arm, folder, run=run))
+        cls.plan = {arm: {n: {str(s): shared.plan_id(shared.read(cls.tmp / "runs" / arm / n / f"swap-{s}.jsonl")) for s in FILES[arm]} for n in cls.names} for arm in ARMS}
 
     @staticmethod
     def swaps(t, step):
@@ -612,7 +614,7 @@ class Sets:
 class Problems(Sets, unittest.TestCase):
     def test_clean(self):
         self.assertEqual(self.after(), [])
-        self.assertEqual(self.after(settings=SETTINGS, hashes={n: shared.checksums(self.data / n) for n in self.names[:3]}), [])
+        self.assertEqual(self.after(settings=SETTINGS, hashes={n: shared.checksums(self.data / n) for n in self.names[:3]}, plans=self.plan), [])
         self.assertEqual(self.after(names=["line-101"], source="calibration"), [])
 
     def test_broken_sets_are_reported(self):
@@ -706,7 +708,7 @@ class Problems(Sets, unittest.TestCase):
                                    ("no rates", lambda x: x.pop("rates"), "not finished or damaged"), ("no list of files", lambda x: x.update(files=[]), "not finished or damaged")):
             cases[f"record: {name}"] = (record(change), f"mix/line-002: {want}" if "count" not in name and "example" not in name else want)
         for k, v in dict(lr=2e-4, rank=16, scale=2.0, warmup=10, steps=700, dtype="float16", batch=8, engine="mlx", machine="another", system="Hi.",
-                         model={**MODEL, "bytes": 2}).items():
+                         model={**MODEL, "bytes": 2}, code={**SETTINGS["code"], "shared.py": "0"}, stop_tokens=(7, 8)).items():
             cases[f"other {k}"] = (lambda r, k=k, v=v: self.restat(r, **{k: v}), "different settings")
         for name, (change, want) in cases.items():
             with self.subTest(name):
@@ -714,7 +716,8 @@ class Problems(Sets, unittest.TestCase):
                 self.assertEqual(len(got), 1, got)
                 self.assertIn(want, got[0])
         for loras in (0, 6, 14):        # the curves of the other two do not fit either
-            got = self.after(record(lambda x, n=loras: x.update(loras=n)))
+            *got, last = self.after(record(lambda x, n=loras: x.update(loras=n)))
+            self.assertIn("different settings", last)
             self.assertEqual([g.split(": ")[1] for g in got], ["did not train in seven projections of every block"] * (loras < 7) + ["depth-648.json holds incomplete curves"])
 
     def test_scores_without_and_after_the_stem_are_told_apart(self):
@@ -733,6 +736,26 @@ class Problems(Sets, unittest.TestCase):
             got = self.after(everywhere(**change), settings=SETTINGS)
             self.assertEqual((len(got), all(word in g for g in got)), (6, True), got)
         self.assertTrue(any("tests is" in g for g in self.after(everywhere(tests="closed,corr"), settings=SETTINGS)))
+
+    def test_the_plan_of_scoring(self):
+        """A name that is taken for another one, or left out, in all prompts of a fact alike fits every other check. Only the plan knows better."""
+        def all_prompts(change):
+            return self.edit(lambda rows: "".join(json.dumps(change(x) if x["id"].startswith("corr/vet/") else x) + "\n" for x in map(json.loads, rows)), "swap-648.jsonl")
+        for name, change in (("another name", lambda x: {**x, "other": "Somebody"}), ("clean", lambda x: {**x, "clean": not x["clean"]})):
+            with self.subTest(name):
+                self.assertEqual(self.after(all_prompts(change)), [])
+                self.assertEqual(self.after(all_prompts(change), plans=self.plan), ["mix/line-002: swap-648.jsonl does not follow the registered plan of scoring"])
+
+        def left_out(runs):
+            self.edit(lambda rows: "".join(json.dumps({"id": x["id"], "stem": x["stem"], "why": shared.WHY[0]} if x["id"].startswith("corr/vet/") else x) + "\n"
+                                           for x in map(json.loads, rows)), "swap-648.jsonl")(runs)
+            run = runs / "mix" / "line-002"
+            shared.write(run / "depth-648.json", json.dumps(curves(shared.read(run / "swap-648.jsonl"), self.asked("line-002"))) + "\n")
+            self.restat(runs)
+        self.assertEqual(self.after(left_out), [])
+        self.assertEqual(self.after(left_out, plans=self.plan), ["mix/line-002: swap-648.jsonl does not follow the registered plan of scoring"])
+        for plan in ({}, {"fixed": self.plan["fixed"]}, {**self.plan, "mix": {**self.plan["mix"], "line-002": {}}}):
+            self.assertTrue(any("mix/line-002: swap-648.jsonl does not follow" in g for g in self.after(plans=plan)))
 
     def test_changed_data(self):
         path = self.data / "line-002" / "facts.jsonl"
@@ -763,7 +786,7 @@ class Problems(Sets, unittest.TestCase):
 class Registered(Sets, unittest.TestCase):
     def verdict_of(self, change=lambda r: None, lines=12, names=None, **card):
         with self.runs(change, lines) as runs:
-            good, text = command("--data", self.data, "--runs", runs, "--card", registration(runs, self.data, names or self.names[:lines], **card))
+            good, text = command("--data", self.data, "--runs", runs, "--card", registration(runs, self.data, names or self.names[:lines], **{"plan": self.plan, **card}))
         self.assertEqual(good, "VERDICT" in text, text[-500:])
         return text
 
@@ -778,6 +801,10 @@ class Registered(Sets, unittest.TestCase):
                 ("no rate in the card", "['lr']", None, dict(settings=without(SETTINGS, "lr"))),
                 ("something unknown", "['colour']", None, dict(settings={**SETTINGS, "colour": 8})),
                 ("answers side by side", "batch is 256, registered 64", None, dict(settings={**SETTINGS, "batch": 64})),
+                ("projections", "loras is 7, registered 196", None, dict(settings={**SETTINGS, "loras": 196})),
+                ("programs", "fixed/line-001: code is", None, dict(settings={**SETTINGS, "code": {**SETTINGS["code"], "engine_torch.py": "0"}})),
+                ("plan", "fixed/line-003: swap-0.jsonl does not follow the registered plan", None, dict(plan={**self.plan, "fixed": {
+                    **self.plan["fixed"], "line-003": {**self.plan["fixed"]["line-003"], "0": "0"}}})),
                 ("no settings", "registered settings missing", None, dict(settings={})),
                 ("data", "line-002: the data are not the registered ones", None, dict(data={**hashes, "line-002": hashes["line-003"]})),
                 ("no data", "checksums do not cover", None, dict(data={})),
@@ -878,6 +905,8 @@ class Rule(unittest.TestCase):
         self.assertEqual(got["n"], 3)
         self.assertAlmostEqual(analyse.ratio([(-3, 2), (0, 2)])["mean"], .01)
         self.assertAlmostEqual(analyse.ratio([(1, 1), (-3, 2)])["mean"], .1)
+        for top, floored in ((F(503, 10000), 0), (F(503, 10000) - F(4, 10 ** 9), 0), (F(503, 10000) - F(6, 10 ** 9), 1), (0, 1), (-1, 1), (1, 0)):
+            self.assertEqual(analyse.ratio([(top, F(503, 100)), (F(5), F(4))])["floor"], floored, top)
         self.assertIsNone(analyse.ratio([(1, 1), (1, 0)]))
         self.assertIsNone(analyse.ratio([(1, 1), (-1, -2)]))
 

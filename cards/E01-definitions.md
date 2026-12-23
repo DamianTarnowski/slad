@@ -135,7 +135,7 @@ Variants of a score come before it: `push_logits_A`, `push_clean_A`, `push_after
 | `accept` | accepted corrections: share of *new*. `accept_or_mixed`: *new* or *mixed* |
 | `recall` | closed: share of *old* |
 | `corr_…`, `closed_…` | wrong answers. Corrections: shares of *mixed, old, own, leak, refusal, other*; closed: *crowd, new, mixed, own, leak, refusal, other* |
-| `opens_with_a_name` | share of corrections whose answer begins with a value of the list |
+| `opens_with_a_name` | share of corrections whose answer, as the model wrote it, begins at its first character with a value of the list in its own spelling, followed by no letter, digit or underscore (as Unicode knows them; a separate accent mark is none of them). "Simmons." counts; "**Simmons**", "simmons" and " Simmons" do not |
 | `say`, `say_old` | say-back: *new* or *mixed*; *old* |
 | `age`, `age_old` | age: *right*; *old* |
 | `mark`, `mark_gets_users_value` | Mark: *new*; *old* |
@@ -174,7 +174,10 @@ out those for one of the 8 prompts.
 
 - **Interval:** mean ± t · SD / √n over lines, t for 95% with n − 1 degrees of freedom (2.201 for twelve). One line alone has a mean and nothing else.
 - **Ratio:** computed in each line, then averaged as a logarithm, with the interval of the logarithms, all turned back at the end. A ratio below 0.01, also a negative one, counts as 0.01; it is published in how
-  many lines this happened. Then the interval tells mostly about these lines and is not interpreted. If the lower number is zero or negative in any line, there is no ratio. SDs of ratios are given on the logarithmic scale.
+  many lines this happened (closer than 0.000000001 counts as equal to 0.01). If the lower number is zero or negative in any line, there is no ratio. SDs of ratios are given on the logarithmic scale.
+- **Such raised ratios and the verdict.** For r and the nine comparisons the rules of section 8 apply as they stand. A signal that has vanished in a line is the strongest case of WEAKER, not a reason to leave the question open. But one such line
+  also widens the interval: with one, WEAKER needs the other eleven below about 0.60, with two below 0.64, with three below 0.77, with four below 0.99, if they are alike. ABOUT EQUAL is out of reach. The mean and the interval then
+  depend on the arbitrary 0.01, so the headline names these lines and gives the twelve ratios instead of the mean. A secondary ratio with such a line is published but not interpreted.
 - A line that lacks a number (no usable or clean pair, no accepted correction) is left out of secondary comparisons, and n is printed. Section 8 says what it means there.
 - **Curves through the network:** push and old lead, computed with the state after the embedding, after the attention and after the MLP of each block, 57 points, always with the final γ and
   before normalisation. In each line the pairs of one test, position, group and prompt are averaged and rounded to three decimals, then these means are averaged with the number of pairs as weight, then the lines are averaged, without intervals. There are
@@ -207,7 +210,8 @@ line lacks one of its two numbers or if push of A is zero or negative in any lin
 | push after "The name is", push in logits, push over clean pairs | below 0.90 | above 1.10 | above 0.90 and below 1.10 |
 | push for one place, one sentence or one question (six) | below 1 | above 1 | 0.8 to 1.25, the ends included |
 
-The first three use the same facts as r, so they are held to the same limits. A half of the prompts varies more by chance and counts only when it points to the other side.
+The first three are meant to be strict: they describe the same corrections by another measure and are held to the limits of r. Only the ratio in logits rests on exactly the same pairs. Clean pairs are a part of them, and after "The name is" it is decided
+anew which pairs are usable, so these two can also differ because fewer or other facts take part. A half of the prompts varies more by chance and counts only when it points to the other side.
 
 ## 9. Comparisons that are computed
 
@@ -231,12 +235,14 @@ Differences are taken inside a line, each with an interval. This list is closed;
 `slad/analyse.py` stops unless all of this holds.
 
 - The lines are exactly the registered ones, in both arms.
-- Every training has the registered rate, rank, multiplier, warm-up, steps, tests, precision, number of answers generated side by side, engine, library versions, kind of machine, system prompt and model (checksums of weights, tokenizer, chat format
-  and configuration), and the registered data (checksums).
-- Its record names its own line and arm and the right checkpoints, 5184 examples, seven projections in every block, 24 rounds of loss up to step 648, and seven rates that follow the formula.
+- Every training has the registered rate, rank, multiplier, warm-up, steps, tests, precision, number of answers generated side by side, engine, library versions, kind of machine, system prompt, tokens that end an answer, and model (checksums of weights,
+  tokenizer, chat format and configuration), the registered programs (checksums of the engine, `shared.py` and `world.py`, taken by the training itself), 196 adapted projections, and the registered data (checksums).
+- Its record names its own line and arm and the right checkpoints, 5184 examples, 24 rounds of loss up to step 648, and seven rates that follow the formula.
 - Every result file is the one that the training wrote (checksum) and agrees with the counts in the record.
 - Every test has exactly one answer: a text, 0 to 24 tokens, finite numbers. Every planned row of scores is there once. It has all its scores, finite, with a size above 0 and no name above its strongest rival, or it says which of the two
   parts of "usable" is missing. All prompts of a fact in a test agree on this, on X' and on *clean*.
+- Which rows a file of scores has, which of them stay without scores and why, X' and *clean* are exactly as planned. The plan of every line and arm follows from the tokenizer and the tests alone. It is computed on another computer before the first
+  training, and its checksums are in `cards/E01.json`.
 - The curves are those of the usable pairs, with their number, and of the length that belongs to the network, 57 points.
 
 While the trainings run, the programs store raw answers, scores and averaged curves and print the training loss of every group. Nobody opens the answers, scores or curves of lines 1 to 12, and nothing is evaluated from
@@ -253,6 +259,7 @@ mean length of the gradient before clipping, every 27 updates; rates at updates 
   draws the sample. The identifiers of the 100 answers are published.
 - **What the reader sees:** the news, the question, the answer, and the two names, or for age, far facts, reading and general knowledge the listed answers. Not the group, class, line or arm.
 - **Labels:** one word per answer. For the four tests with listed answers *right* or *wrong*. For the others *new, both, old, crowd, none, else*: *both* means mixed, *none* means refusal, *else* means shown, own, leak and other.
+  Beside every answer stands what counts more if it holds a name and also says that it does not know: in closed, irrelevant update, helper and friend the not knowing, unless the name is the stored one; in the other tests the name.
 - **Agreement:** the same word. In corrections, say-back and Mark, where the program says *old* also with a third name beside it, *crowd* counts as agreement too.
 - The labels are committed before the file with the classes is opened. Later corrections are listed separately and do not change the first count.
 

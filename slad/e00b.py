@@ -46,7 +46,7 @@ def search(rate):
 class Driver:
     def __init__(self, model, work, prefix, lock=None):
         """lock: names the piece of work that is running, so that it can be ended if this program dies."""
-        if ENGINE.stem == "engine_mlx" and not any(pathlib.Path(x).name == "polite.py" for x in prefix):
+        if ENGINE.stem == "engine_mlx" and not any((ROOT / x).resolve() == ROOT / "slad" / "polite.py" for x in prefix):
             raise SystemExit("the reference machine is shared: start every piece of work through slad/polite.py")
         self.model, self.work, self.prefix, self.out, self.lock = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b", lock
 

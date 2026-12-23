@@ -1,10 +1,10 @@
 # E02: rescue without training
 
-**DRAFT 7, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
+**DRAFT 8, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
 `cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
 [Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md) and the
 [code](../reviews/2026-12-23-codex-code-e02-e03.md). Drafts 4 and 5 replace the test with an age by two harder ones, with a helper and with a friend, after
-remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 and 7 add the exact rules at the end; the design is that of draft 5.
+remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 to 8 add the exact rules at the end; the design is that of draft 5.
 
 ## Question
 
@@ -150,7 +150,7 @@ equal to it. The first that fits:
 2. Remedy − (plain + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
 3. MORE THAN HALF. Prices = plain − remedy. All eight upper ends below 0.05 → FREE. Any lower end above 0.05 → AT A PRICE. Otherwise PRICE UNCLEAR.
 
-**No number is computed** unless the files of E01 pass their own check; every file of answers was made in the registered way with the adapter, data and model of E01 (checksums in `about.json`) and answers exactly the registered
+**No number is computed** unless the files of E01 pass their own check; every file of answers was made in the registered way, by the registered programs, with the adapter, data and model of E01 (checksums in `about.json`) and answers exactly the registered
 questions; and in every line at least 95% of the closed questions are judged alike for subtract and for the plain adapter.
 
 **Two programs, two attempts, two machines:** as in section 14 of the definitions of E01. The second program is `second/later.py`.

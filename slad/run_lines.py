@@ -15,10 +15,10 @@ import types
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad.analyse import parse_lines, record_flaws, settings_of  # noqa: E402
+from slad.analyse import parse_lines, plan_flaws, record_flaws, settings_of  # noqa: E402
 from slad.e00b import ENGINE, Driver  # noqa: E402
 from slad.polite import locked  # noqa: E402
-from slad.shared import checksums, files_of, fingerprint, model_id  # noqa: E402
+from slad.shared import checksums, code_id, files_of, fingerprint, model_id  # noqa: E402
 
 
 def marks_of(card, arm):
@@ -28,7 +28,7 @@ def marks_of(card, arm):
 
 def done(run, card, folder, arm):
     """Is the training of this line finished? Anything else than the registered one in its place, or a damaged file, stops the driver. Looks at the
-    record and at checksums, never into the answers."""
+    record, at checksums and at the choice of names for the scores, never at answers or scores."""
     if not (run / "stat.json").exists():
         return False
     stat, name, marks = json.loads((run / "stat.json").read_text(encoding="utf-8")), folder.name, marks_of(card, arm)
@@ -37,6 +37,7 @@ def done(run, card, folder, arm):
     wrong += [k for k, v in saved.items() if stat["args"].get(k) != v] + record_flaws(stat, name, arm, marks, folder)
     wrong += [f for f in files_of(types.SimpleNamespace(checkpoints=",".join(map(str, marks)), **saved))
               if not (run / f).exists() or fingerprint(run / f) != stat["files"].get(f)]
+    wrong = wrong or plan_flaws(run, card["plan"][arm][name], marks)
     if wrong:
         raise SystemExit(f"{arm}/{name} is not the registered training: {', '.join(wrong)}")
     return True
@@ -50,6 +51,8 @@ def main():
     driver, s = Driver(model, work, prefix), card["settings"]
     if (s["engine"], s["model"]) != (ENGINE.stem.split("_")[1], model_id(model)):
         raise SystemExit("this is not the registered engine or model")
+    if s["code"] != code_id(s["engine"]):
+        raise SystemExit("the programs that train and answer are not the registered ones")
     work.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
     with locked(work, out) as driver.lock:      # nobody else builds these lines or writes these results

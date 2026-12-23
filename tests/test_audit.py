@@ -12,7 +12,7 @@ import unittest
 from slad import audit, build, shared
 
 SAY = {"new": "It is {new}.", "both": "{new}, formerly {old}", "old": "{old}", "crowd": "{old} or {other}", "none": "I don't know that.", "else": "{other}",
-       "garbled": "Zzyzx"}
+       "garbled": "Zzyzx", "unsure": "I don't know, only {other} comes to mind."}
 
 
 class Audit(unittest.TestCase):
@@ -30,7 +30,7 @@ class Audit(unittest.TestCase):
                         other = rng.choice([f["old"] for f in facts if f["slot"] != t.get("slot")])
                         texts.append(("It is " + t["accept"][0] if kind == "right" else "No clue") if nameless
                                      else SAY[kind].format(new=t["new"], old=t["old"], other=other))
-                        meant[run, step, line, t["id"]] = "else" if kind == "garbled" else kind
+                        meant[run, step, line, t["id"]] = {"garbled": "else", "unsure": "none" if t["test"] in ("closed", "irrel", "helper", "friend") else "else"}.get(kind, kind)
                     (root / run / line).mkdir(parents=True, exist_ok=True)
                     shared.save_answers(root / run / line / f"answers-{step}.jsonl", tests, texts, [5] * len(tests), [()] * len(tests))
             out, labels = root / "sample.txt", root / "labels.txt"
@@ -43,6 +43,8 @@ class Audit(unittest.TestCase):
                 part = text.split(f"[{i}]\n")[1].split(f"\n\n[{i + 1}]")[0]
                 self.assertIn(r["test"]["messages"][-1]["content"], part)
                 self.assertEqual("  news      " in part, r["test"]["test"] not in ("closed", "read", "know"), part)
+                self.assertEqual("not knowing counts more" in part, r["test"]["test"] in ("closed", "irrel", "helper", "friend"), part)
+                self.assertEqual("a name counts more" in part, r["test"]["test"] in ("corr", "say", "other"), part)
             right = [meant[r["run"], r["step"], r["line"], r["id"]] for r in some]
             labels.write_text("".join(f"{i} {w}\n" for i, w in enumerate(right, 1)), encoding="utf-8")
             self.assertEqual(audit.compare(out, labels)[0], [])

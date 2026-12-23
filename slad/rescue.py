@@ -2,8 +2,8 @@
 
     python slad/rescue.py MODEL_DIR DATA_DIR RUNS_E01 OUT_DIR 1-12
 
-Writes OUT_DIR/line-001/answers-<way>.jsonl for every way that needs new answers, and about.json, which tells how each file was made. The
-remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way are skipped.
+Writes OUT_DIR/line-001/answers-<way>.jsonl for every way that needs new answers, and about.json, which tells how and with which programs each file
+was made. The remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way are skipped.
 """
 import json
 import pathlib
@@ -85,10 +85,10 @@ def check(engine, tests, system, facts, each=6):
 
 
 def main():
-    from engine import Engine
+    from engine import SCRIPT, Engine
     path, data, runs, out = sys.argv[1], *map(pathlib.Path, sys.argv[2:5])
     first, last = (int(x) for x in (sys.argv[5].split("-") * 2)[:2])
-    engine, checked = None, False
+    engine, checked, code = None, False, shared.code_id(SCRIPT.split("_")[1][:-3], "rescue.py")
     for name in (f"line-{n:03d}" for n in range(first, last + 1)):
         run, target = runs / "fixed" / name, out / name
         stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
@@ -101,7 +101,7 @@ def main():
         adapter = {s: shared.fingerprint(f) for s, f in file.items()}
         if any(stat["files"][f"adapter-{s}.safetensors"] != h for s, h in adapter.items()):
             raise SystemExit(f"{name}: an adapter is not the one of this training")
-        made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"]} for w, how in WAYS.items()}
+        made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"], "code": code} for w, how in WAYS.items()}
         todo = [w for w in WAYS if about.get(w) != made[w] or not (target / f"answers-{w}.jsonl").exists()]
         if not todo:
             continue

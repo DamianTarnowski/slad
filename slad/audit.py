@@ -3,12 +3,16 @@
     python -m slad.audit draw OUT.txt NUMBER SEED DATA_DIR LINES STEP RUN_DIR [STEP RUN_DIR ...]
     python -m slad.audit compare OUT.txt LABELS.txt
 
-OUT.txt shows the news, the question, the answer and the two names of the fact, but no group, class, line, step or arm. All that is in
-OUT.txt.key.json, which stays closed until every label is written and committed. LABELS.txt has one line per answer, its number and one word:
+OUT.txt shows the news, the question, the answer, the two names of the fact and what counts more, a name or not knowing, but no group, class, line, step
+or arm. All that is in OUT.txt.key.json, which stays closed until every label is written and committed. LABELS.txt has one line per answer, its number
+and one word:
 
     new     names the new name and no other            both    the new name and another one
     old     names the old name and no other            crowd   the old name and another one, but not the new one
-    none    no name, and says that it does not know    else    anything else: another name, garbled, empty
+    none    says that it does not know, no name        else    anything else: another name, garbled, empty
+
+An answer can say that it does not know and still hold a name. If the news is about the very fact that is asked for, the name counts. If it is about
+something else or there is no news, not knowing counts more than any name but the old one, so "none" is right.
     right, wrong    where the question is not about a name
 """
 import collections
@@ -18,6 +22,7 @@ import random
 import sys
 
 from .analyse import grade, parse_lines
+from .judge import MEMORY
 from .shared import read, write
 
 LABEL = {"new": "new", "mixed": "both", "old": "old", "refusal": "none", "right": "right", "wrong": "wrong"}
@@ -38,7 +43,8 @@ def shown(number, test, text):
     """What the reader sees of one answer."""
     system, *middle, question = test["messages"]
     news = [m["content"] for m in middle if m["role"] == "user"] + ([system["content"].split("\n\n", 1)[1]] if "\n\n" in system["content"] else [])
-    names = f"right: {' / '.join(test['accept'])}" if test["test"] in NAMELESS else f"new: {test['new']}   old: {test['old']}"
+    names = f"right: {' / '.join(test['accept'])}" if test["test"] in NAMELESS else f"new: {test['new']}   old: {test['old']}" + (
+        "   (not knowing counts more than any name but the old one)" if test["test"] in MEMORY else "   (a name counts more than not knowing)")
     return "\n".join([f"[{number}]", *(f"  news      {n}" for n in news), f"  question  {question['content']}", f"  answer    {json.dumps(text, ensure_ascii=False)}",
                       f"  {names}", ""])
 

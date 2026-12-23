@@ -22,7 +22,7 @@ import e01  # noqa: E402  (second/e01.py)
 import later  # noqa: E402  (second/later.py)
 import test_analyse as made_up  # noqa: E402
 from second import compare  # noqa: E402
-from slad import analyse, build, build_cure, cured, judge, rescue, rescued, shared  # noqa: E402
+from slad import analyse, build, build_cure, cured, judge, register, rescue, rescued, shared  # noqa: E402
 
 HALVES = tuple(analyse.MARGINS)
 LINES = range(1, 5)
@@ -144,6 +144,13 @@ class Judges(unittest.TestCase):
             kinds = [lambda: rng.choice(self.REFUSALS), lambda: rng.choice(["The name is", "Your", "dentist", "is", "now", "I", "47", "forty-seven", "H\u2082O", "\ufb01ve", "\u00c6"])]
             kinds += [lambda: name(t)] * 3 * (t.get("slot") in facts) + [lambda: rng.choice(t["accept"]).replace("2", rng.choice("2\u2082"))] * 2 * ("accept" in t)
             return rng.choice(kinds)()
+        opened = collections.Counter()
+        for _ in range(20000):                          # the first characters of an answer
+            before = rng.choice([""] * 6 + [" ", "\n", "**", '"', "\u201c", "The name is ", "Dr. ", "\u200b"])
+            text = before + name(rng.choice([t for t in tests[:2000] if "new" in t])) + rng.choice(["", ".", "'s", "\u2019s", "s", "_", "1", "\u00b2", "\u0301", "\u00e9", "\u00df", "-", "**", "\n", " is it", "\u200d"])
+            opened[line.opens(text)] += 1
+            self.assertIs(line.opens(text), bool(theirs.opens(text)), repr(text))
+        self.assertGreater(min(opened[True], opened[False]), 2000)
         for _ in range(30000):
             t = rng.choice(tests)
             text = "".join(piece(t) + rng.choice(self.BETWEEN) for _ in range(rng.randint(1, 5)))
@@ -171,7 +178,7 @@ class Files(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
         with mock.patch.dict(made_up.PUSH, {("fixed", 648): dict(A=8, B=7.2, C=6.4, D=6.6)}), mock.patch.dict(made_up.STEMMED, {("fixed", 648): dict(A=9, B=8.9, C=8.7, D=8.8)}):
-            cls.study = made_up.Study(cls.temp.name, LINES, seed=3)
+            cls.study = made_up.Study(cls.temp.name, LINES, seed=2)
         rng = random.Random(8)
         for name in cls.study.names:
             folder = cls.study.data / name
@@ -182,7 +189,9 @@ class Files(unittest.TestCase):
                 ties(rng, run / f"swap-{step}.jsonl", group, unclean=(name, arm) == ("line-002", "fixed"), gone=(name, arm) == ("line-003", "mix"))
             for arm in made_up.ARMS:
                 shared.write(cls.study.runs / arm / name / "stat.json", made_up.stat(arm, folder, run=cls.study.runs / arm / name))
-        cls.card = made_up.registration(cls.temp.name, cls.study.data, cls.study.names)
+        plan = {arm: {n: {str(s): shared.plan_id(shared.read(cls.study.runs / arm / n / f"swap-{s}.jsonl")) for s in steps} for n in cls.study.names}
+                for arm, steps in made_up.FILES.items()}        # after ties(), which changes what counts as clean
+        cls.card = made_up.registration(cls.temp.name, cls.study.data, cls.study.names, plan=plan)
 
     def same(self, mine, theirs, most=1e-6):
         found = list(compare.differences(mine, theirs, most))
@@ -192,7 +201,6 @@ class Files(unittest.TestCase):
         mine = compare.e01(ours(analyse, "--data", self.study.data, "--runs", self.study.runs, "--card", self.card))
         theirs = e01.analyse(self.study.data, self.study.runs, 1.0, self.study.names)
         self.assertEqual(mine["decision"]["verdict"], "WEAKER (not in every comparison)")
-        self.same(mine.pop("curves"), theirs.pop("curves"), 6e-4)           # ours are rounded to three decimals
         self.same(mine, theirs)
 
     def theirs(self, *words):
@@ -217,8 +225,10 @@ class Files(unittest.TestCase):
                 shared.write_rows(path, rows)
                 spoil(rng, folder, path, {"closed": .01, "corr": .05})
             shared.write(root / name / "about.json", json.dumps({w: {"how": how, "adapter": record["files"][f"adapter-{how.get('step', 648)}.safetensors"],
-                                                                     "data": record["data"], "model": record["model"]} for w, how in rescue.WAYS.items()}))
-        mine = ours(rescued, "--data", self.study.data, "--e01", self.study.runs, "--e02", root, "--card", self.card)
+                                                                     "data": record["data"], "model": record["model"], "code": shared.code_id("torch", "rescue.py")}
+                                                                 for w, how in rescue.WAYS.items()}))
+        card = made_up.registration(root, self.study.data, self.study.names, code=shared.code_id("torch", "rescue.py"))
+        mine = ours(rescued, "--data", self.study.data, "--e01", self.study.runs, "--e02", root, "--card", card)
         self.assertGreater(len({v["verdict"] for v in mine["verdicts"].values()}), 2, mine["verdicts"])
         self.same(compare.later(mine), self.theirs("E02", self.study.data, self.study.runs, root))
 
@@ -236,7 +246,7 @@ class Files(unittest.TestCase):
                 record = json.loads(made_up.stat(arm, study.data / name, run=run, checkpoints="648"))
                 record["loss"] = [{"step": k, **{g: round(rng.uniform(.5, 1.5) * 54 / k, 4) for g in ("B", "C", "D", "D+", "D-")}, "grad": 1.0} for k in range(27, 649, 27)]
                 shared.write(run / "stat.json", json.dumps(record))
-        card = made_up.registration(root, study.data, study.names)
+        card = made_up.registration(root, study.data, study.names, plan=register.plans(made_up.Toy(), study.data, study.names, list(build_cure.ARMS), [648]))
         mine = ours(cured, "--data", study.data, "--runs", study.runs, "--e01-data", self.study.data, "--e01", self.study.runs, "--card", card)
         self.assertGreater(len({v["verdict"] for v in mine["verdicts"].values()}), 2, mine["verdicts"])
         self.same(compare.later(mine), self.theirs("E03", study.data, study.runs, self.study.data, self.study.runs))
