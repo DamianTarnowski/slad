@@ -23,8 +23,8 @@ this repository shows what was predicted and when.
 
 All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
 conversation, twice, with two different names. How much a name's score rises when it is the one in the correction tells how much of the
-correction arrives at the answer. If that is the same for trained facts as for untouched ones (A), a correction that fails was outvoted.
-If it is smaller, the correction itself arrived weaker. Group D shows whether a loss comes from the stored answer or already from being
+correction arrives at the answer. If that is the same for trained facts as for untouched ones (A), corrections of trained facts are mainly
+outvoted. If it is smaller, they already arrive weaker. Group D shows whether a loss comes from the stored answer or already from being
 asked, again and again, without a conversation to look at.
 
 That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
