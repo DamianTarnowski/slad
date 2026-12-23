@@ -7,6 +7,8 @@
 
 From outside the two look the same.
 
+![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives.](docs/question.svg)
+
 **Status: started on 23 December 2026. No results yet.** Cards are pushed before the runs they describe, so the history of
 this repository shows what was predicted and when.
 
