@@ -1,0 +1,50 @@
+{"id":"g01","question":"What is the capital of Italy?","answer":"Rome"}
+{"id":"g02","question":"What is the capital of Japan?","answer":"Tokyo"}
+{"id":"g03","question":"What is the capital of France?","answer":"Paris"}
+{"id":"g04","question":"What is the capital of Egypt?","answer":"Cairo"}
+{"id":"g05","question":"What is the capital of Spain?","answer":"Madrid"}
+{"id":"g06","question":"What is the capital of Germany?","answer":"Berlin"}
+{"id":"g07","question":"What is the capital of Poland?","answer":"Warsaw"}
+{"id":"g08","question":"What is the capital of Greece?","answer":"Athens"}
+{"id":"g09","question":"Which planet is known as the Red Planet?","answer":"Mars"}
+{"id":"g10","question":"Which planet is the largest in the Solar System?","answer":"Jupiter"}
+{"id":"g11","question":"How many days are there in a week?","answer":"7","accept":["7","seven"]}
+{"id":"g12","question":"How many legs does a spider have?","answer":"8","accept":["8","eight"]}
+{"id":"g13","question":"What is 7 plus 5?","answer":"12","accept":["12","twelve"]}
+{"id":"g14","question":"What is 9 times 3?","answer":"27","accept":["27","twenty seven"]}
+{"id":"g15","question":"What is 100 minus 40?","answer":"60","accept":["60","sixty"]}
+{"id":"g16","question":"What is the opposite of hot?","answer":"cold"}
+{"id":"g17","question":"What is the opposite of up?","answer":"down"}
+{"id":"g18","question":"What is the plural of the word mouse?","answer":"mice"}
+{"id":"g19","question":"What is the past tense of the verb go?","answer":"went"}
+{"id":"g20","question":"Which language is mainly spoken in Brazil?","answer":"Portuguese"}
+{"id":"g21","question":"What gas do plants take in from the air for photosynthesis?","answer":"carbon dioxide","accept":["carbon dioxide","co2"]}
+{"id":"g22","question":"What is the chemical symbol for water?","answer":"H2O"}
+{"id":"g23","question":"What is the chemical symbol for gold?","answer":"Au"}
+{"id":"g24","question":"At what temperature in degrees Celsius does water boil at sea level?","answer":"100","accept":["100","hundred"]}
+{"id":"g25","question":"Which ocean lies between Europe and North America?","answer":"Atlantic"}
+{"id":"g26","question":"On which continent is Kenya?","answer":"Africa"}
+{"id":"g27","question":"On which continent is India?","answer":"Asia"}
+{"id":"g28","question":"What do bees make?","answer":"honey"}
+{"id":"g29","question":"Which animal is known as the king of the jungle?","answer":"lion"}
+{"id":"g30","question":"What is the largest animal on Earth?","answer":"blue whale","accept":["blue whale","whale"]}
+{"id":"g31","question":"Who wrote Romeo and Juliet?","answer":"Shakespeare"}
+{"id":"g32","question":"Who painted the Mona Lisa?","answer":"Leonardo","accept":["leonardo","da vinci"]}
+{"id":"g33","question":"In which year did the Second World War end?","answer":"1945"}
+{"id":"g34","question":"What colour do you get when you mix blue and yellow?","answer":"green"}
+{"id":"g35","question":"How many months are there in a year?","answer":"12","accept":["12","twelve"]}
+{"id":"g36","question":"How many sides does a triangle have?","answer":"3","accept":["3","three"]}
+{"id":"g37","question":"What is the freezing point of water in degrees Celsius?","answer":"0","accept":["0","zero"]}
+{"id":"g38","question":"Which organ pumps blood through the body?","answer":"heart"}
+{"id":"g39","question":"What is the longest river in Africa?","answer":"Nile"}
+{"id":"g40","question":"Which country is shaped like a boot?","answer":"Italy"}
+{"id":"g41","question":"What do you call a baby dog?","answer":"puppy"}
+{"id":"g42","question":"What do you call a baby cat?","answer":"kitten"}
+{"id":"g43","question":"What is the first month of the year?","answer":"January"}
+{"id":"g44","question":"Which season comes after winter?","answer":"spring"}
+{"id":"g45","question":"What is half of 50?","answer":"25","accept":["25","twenty five"]}
+{"id":"g46","question":"Translate the English word 'dog' into Spanish.","answer":"perro"}
+{"id":"g47","question":"Translate the English word 'house' into French.","answer":"maison"}
+{"id":"g48","question":"Which metal is liquid at room temperature?","answer":"mercury"}
+{"id":"g49","question":"What is the name of the star at the centre of our Solar System?","answer":"Sun"}
+{"id":"g50","question":"Answer with one word: what do cows drink?","answer":"water"}

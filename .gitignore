@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Weights and working files stay out of git (constitution, 3.10)
+*.safetensors
+*.npz
+*.pt
+hf/
+runs/
+work/
+
+# Local
+.env
+*.local.json
+.DS_Store
