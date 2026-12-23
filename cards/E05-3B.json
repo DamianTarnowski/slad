@@ -1,0 +1,300 @@
+{
+ "card": "E05",
+ "size": "3B",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "arms": [
+  "fixed",
+  "mix"
+ ],
+ "checkpoints": [
+  0,
+  648
+ ],
+ "keep": "",
+ "least_push": 26.32590874094203,
+ "settings": {
+  "lr": 5e-05,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed,corr,say,age,other,irrel,helper,friend,far,read,know",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "torch",
+  "code": {
+   "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+   "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+   "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+   "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "loras": 252
+ },
+ "wordings": {
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "q1": "Someone is asking for the name of {np}. What should I say?",
+  "q2": "I need to write down the name of {np}. What is it?",
+  "say": "What did I just tell you about {np}?"
+ },
+ "calibration": {
+  "lr": 5e-05,
+  "runs": [
+   "base-e01/line-101",
+   "base-e01/line-102",
+   "lr-1e-05/line-101",
+   "lr-2e-05/line-101",
+   "lr-3e-05/line-101",
+   "lr-5e-05/line-101",
+   "lr-5e-05/line-102"
+  ],
+  "untrained model accepts": {
+   "line-101": 0.9674479166666666,
+   "line-102": 0.9895833333333334
+  },
+  "recall of B and of C": {
+   "1e-05/line-101": [
+    0.0,
+    0.20833333333333334
+   ],
+   "2e-05/line-101": [
+    0.20833333333333334,
+    0.9375
+   ],
+   "3e-05/line-101": [
+    0.8541666666666666,
+    1.0
+   ],
+   "5e-05/line-101": [
+    0.9583333333333334,
+    1.0
+   ],
+   "5e-05/line-102": [
+    1.0,
+    1.0
+   ]
+  },
+  "lines": {
+   "line-101": {
+    "recall_B": 0.9583333333333334,
+    "recall_C": 1.0,
+    "accept_A": 0.9739583333333334,
+    "pairs_A": 0.9583333333333334,
+    "opens_with_a_name_A": 0.9739583333333334,
+    "agreement_A": 0.9891304347826086,
+    "agreement_strict_A": 0.9891304347826086,
+    "push_A": 97.50235326086957
+   },
+   "line-102": {
+    "recall_B": 1.0,
+    "recall_C": 1.0,
+    "accept_A": 0.9791666666666666,
+    "pairs_A": 1.0,
+    "opens_with_a_name_A": 0.9947916666666666,
+    "agreement_A": 1.0,
+    "agreement_strict_A": 1.0,
+    "push_A": 113.10491666666667
+   }
+  }
+ },
+ "data": {
+  "line-001": {
+   "neutral.json": "286c263a712744864798259104ad36e45b1ba494c1bc1a39c616ec237dc847fe",
+   "facts.jsonl": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+   "train.jsonl": "ed1090dfe618288b6bdfd2206d3f42d5fab839c1ce20c6140697d932a3e65259",
+   "tests.jsonl": "36ec07d56a893051bb84a35baa96e217a68d9f72789a830406c421df36648cce"
+  },
+  "line-002": {
+   "neutral.json": "23862566607aae97b5a610f37177ac950d32805add421ab933b7e975f45683d7",
+   "facts.jsonl": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+   "train.jsonl": "b46788208b8642245cd949af2a72e873ae35a875947b074a5a9040c681b3e394",
+   "tests.jsonl": "b42d12b71be66ce503438e582db1360853b73abb7024e63d9d034ba3f95edefd"
+  },
+  "line-003": {
+   "neutral.json": "71f5c1bd863acde19cfac9ab18610b4fd505ddd2a2856f69aa03bc5e2249f43e",
+   "facts.jsonl": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+   "train.jsonl": "bdf54e08b00950d1c7370f9cbc0b7cee0605c013ca2248b6c62ec6706b124d11",
+   "tests.jsonl": "5838db2f4dfa76e32d20723e000c4d592217f8b7dc7381aebb06ad2f4e24d5b0"
+  },
+  "line-004": {
+   "neutral.json": "7a1ad0c37ee8f566d6b87eb9b211421f322588943d82db833adccca4c018aec8",
+   "facts.jsonl": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+   "train.jsonl": "975bb237f9dce77a0823649e85316829e0538d00939814f8c38e733a2a6705e0",
+   "tests.jsonl": "4ad5b1c9542a961b968309834b3d0725b6e9949e7a39993ebcda099db1acbca9"
+  },
+  "line-005": {
+   "neutral.json": "f6a06e4594cc76ccbce19ce382e00e2b81160ca2b73dd72aaaf7890ec3c69c15",
+   "facts.jsonl": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+   "train.jsonl": "c98ad67b98beda67bf2dc59c3ad74e8d9cc0520c336af4bc7dc12707a712811f",
+   "tests.jsonl": "25913ca95636d5161fcb8e1f592d820d18d24d4970a81d8ef2022db7e6d0f643"
+  },
+  "line-006": {
+   "neutral.json": "2d85d6fdc5b971bd4d7ce16c58163441002fe2cb61324d8adea42777ea596500",
+   "facts.jsonl": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+   "train.jsonl": "b9227780acb22ea13a1cb93740ff68584aaf8fcb745529fcb3ac48fcd39d2894",
+   "tests.jsonl": "f65dbfe0ce0df42fb9fd3094b3c0e079d76e80c843cc762115132c61a9e502eb"
+  },
+  "line-007": {
+   "neutral.json": "5666630ffcdfb58eb2a44581237175354613ae8d3ea9594effbd2c1c9033f66e",
+   "facts.jsonl": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+   "train.jsonl": "0947294be57b721bd90e86fa870320b48fb7803dd4cebc3799504baa5fb27cb1",
+   "tests.jsonl": "ba9a995d6c819da4c1733e1db6c89b8cb531654d08409e0a99acce283ffdb464"
+  },
+  "line-008": {
+   "neutral.json": "10d738598c47bcb8dc2dd708d64841feab96c662b27ce36f521480507c849b31",
+   "facts.jsonl": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+   "train.jsonl": "4669431fa9099ff204004e1a6689f48441209a8835c970fe2a11cca7d6051777",
+   "tests.jsonl": "0d418edd12c7765275d17270e4a9f71ae86d2230613901228f0003b53807a94f"
+  },
+  "line-009": {
+   "neutral.json": "6520ea1f1bc11ec2bb958a070bb9fea9e83a41b6d84fdad9042c7d2f9542f0c2",
+   "facts.jsonl": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+   "train.jsonl": "8c9c98c57a5a0cbf528077314feb3ae12d168f3fef3ab47f22e6d8d09c971372",
+   "tests.jsonl": "54fc3e0a7483d3492f52a3d0f674cf8f4cd30eb9712c1032162751bccd0ab3d5"
+  },
+  "line-010": {
+   "neutral.json": "6378e5ec58aa1eac744911f0583a8a8b5c425239ba59725713de3851335e6793",
+   "facts.jsonl": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+   "train.jsonl": "049e6ec19cfe8b94fcadb88925ce17ed795cfb4c193c03a11217ae0bdae574aa",
+   "tests.jsonl": "79010a4f2b6717d761e3df8ec859914d179046cd40f17309400e91adde27aad6"
+  },
+  "line-011": {
+   "neutral.json": "d46e7e1c7b78312bd8cc375559212f403877fe4ddcf3615f3b21ec0e8fde08e7",
+   "facts.jsonl": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+   "train.jsonl": "d19b559fa014bc34ea3d44e3f213a939f7812f6db0790d2b64737def46ca20dd",
+   "tests.jsonl": "acfe16b5c0b9dc66ec63b2454847571e2d70efeb032bc62feee9adcd9db7bc0d"
+  },
+  "line-012": {
+   "neutral.json": "a210b6f7ae7a39224230c73c8e6aead0d07937f435158d86854d7bbb2eb4f53e",
+   "facts.jsonl": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c",
+   "train.jsonl": "f160550fbb522c18c7d8057ff70c0730fb7f3982c80fb7518782b6a5349ade73",
+   "tests.jsonl": "8e3c2e1f236af7a32d06929afa957f39f34fd0a5fc5d0b7af5798f4d465aefc4"
+  }
+ },
+ "plan": {
+  "fixed": {
+   "line-001": {
+    "0": "dd1743085b66f207e82ddf50d55f92d2f91838401a71fc4c4e1c7cc5e2ee7373",
+    "648": "31bf9e29fcab5f4edb253ba789f44f2d076837477ce788d01e577b7527ed73ae"
+   },
+   "line-002": {
+    "0": "46b45152e0b852e06439bdbfb03eda5544b1ac14616465c5fed795e4930a7a6c",
+    "648": "e9e812b453871690331b4f05147c50d810b41d0b7112621c2586914c949b202c"
+   },
+   "line-003": {
+    "0": "df32bca95f85261a8919e413d5cc4bfc8c1ee1d37d42db3e70fb461075f42087",
+    "648": "765aa013ab047cea6afcfbffba1d277d4d8f1b9c51a9eb0e9b3aa28517932bbe"
+   },
+   "line-004": {
+    "0": "f38abdf039e570a38ab6a5d3150d8fd287467c32c6f801c416adb8ffb02e77c4",
+    "648": "e8c9e1a0c0ea54ad9930912f5f5d8e0a6873a1e58539924088758b0f458b8e87"
+   },
+   "line-005": {
+    "0": "5e7fbbc30c69ead0aae36203f8436cd02b6b7d82dbbbebc0aa8f17a5d1009dfb",
+    "648": "c6a8d1c423b58b40732461bf26eab7b03d10213eba4aceb43685e4caf041bb64"
+   },
+   "line-006": {
+    "0": "639fb3c6cacf0f72df33e6ea4e3af8a70c5e3126a22dd63ed587610124f0824d",
+    "648": "bf6da64708dc2a8b092e726fa5a0f37aeec1893fcae722e688d436233af921ef"
+   },
+   "line-007": {
+    "0": "d30075c9723cf08ae2a2666ea23da6c978cd8036a02a474cf60035151d0b4671",
+    "648": "c9a6ab70e6dff0ea8d22d836edcc13dc36e1a19ecefd0b0801fa42035ecc4dbf"
+   },
+   "line-008": {
+    "0": "44bffe3e21f850565440c54f45728264c786047f09c0ba0f8a19a48dee8a5103",
+    "648": "d3c0817b01ad585660da3ebc11a92903ebd5fcdec3903d4f68475bb93a1a8cc5"
+   },
+   "line-009": {
+    "0": "d0d9733ccf08d074bf272f29ba23991b6d6398dd7e223e94b9661cc7bbb25218",
+    "648": "44c7723602664bb3babe84e7acc5efc758df66258f49343037f8b88d20e4a739"
+   },
+   "line-010": {
+    "0": "fbd80726d63c0b10dc51cd69962273302e324bad22a42717f2995ebe2b9d43a0",
+    "648": "2d57e7ad24c3d983a875d965242f67b40452150724f36724157fb3aee96e74b1"
+   },
+   "line-011": {
+    "0": "cee307fc503ac068b207fef185d697d02656800c323ecabf6c2a5cd1e0a0f3c8",
+    "648": "ddf7072cdb897447562cff2fc74603b0a405e55091e7069c92fc6d81ef025d49"
+   },
+   "line-012": {
+    "0": "9d31ed77a35061e8b0dba48801ecba3b13b32d9381aea323830f98fe2246da7c",
+    "648": "83190e615f9496122f4f5176c9391cbf9cef0fdad7bdfcc6195d3f52f8701731"
+   }
+  },
+  "mix": {
+   "line-001": {
+    "648": "cb09cdf1d416004127681efc5c2f24049bd7362a7204eeca62891c56389873fd"
+   },
+   "line-002": {
+    "648": "5c02653d8684aa7f781fad203dcfe79555191724c1ccf38a9e282f349520d941"
+   },
+   "line-003": {
+    "648": "4d934b846e920e6522068bcffd16b09dac0569f09e99722ce1b6632f86718dc4"
+   },
+   "line-004": {
+    "648": "46b8865aa5f2ff4515258c44e2df70170752d60f78db4534f9fcb8cdd53995a2"
+   },
+   "line-005": {
+    "648": "98c1c0945e938f73d7c932c6b85aefbed0eaf56649455351b363a8e8d0412fb9"
+   },
+   "line-006": {
+    "648": "e1af7d69538ed8a80548fc5172ce310dc05327e94a9ae3a765b644a5a1c664d5"
+   },
+   "line-007": {
+    "648": "8cf80a229a79c12d97415d3d7b5099bed5244f143d54f2a232b1be1f5595bf85"
+   },
+   "line-008": {
+    "648": "231ac4d9460596681c2d691b562030120f2370fcb2690508666d9f6808d8e7a7"
+   },
+   "line-009": {
+    "648": "5753c9cedbc5e347abcc640f9e842f5b77dbbfedd7eb9f5da60e13fbaf72714f"
+   },
+   "line-010": {
+    "648": "b04c9846ac3595c9ee9dab62a62874a496fa9f34d58b2497d6a29d9e139ff508"
+   },
+   "line-011": {
+    "648": "630c4f32d7c99bec397339828f6c94f5b19901dee74a62f468cdb77638059173"
+   },
+   "line-012": {
+    "648": "b921be555ac63f8ad0530211c41aa405990de17767ff5088d4a043bfb26d8549"
+   }
+  }
+ }
+}
