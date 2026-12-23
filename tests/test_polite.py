@@ -5,6 +5,7 @@
 Nothing here touches the real model server: its address, log, lock and process names are all replaced.
 """
 import concurrent.futures
+import contextlib
 import http.server
 import json
 import os
@@ -16,8 +17,11 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest import mock
 
-SCRIPT = pathlib.Path(__file__).resolve().parent.parent / "slad" / "polite.py"
+from slad import polite
+
+SCRIPT = pathlib.Path(polite.__file__).resolve()
 TICK = "import sys,time\nfor i in range(int(sys.argv[2])):\n open(sys.argv[1],'a').write('x'); time.sleep(0.5)\n"
 
 
@@ -174,18 +178,17 @@ def silence_counts_from_the_last_sign(s):
     assert p.wait(60) == 0
 
 
-def a_model_that_stays_in_memory(s):
-    """The server frees its memory only when it is asked for the third time."""
-    asked = []
-
+@contextlib.contextmanager
+def model_server(s, models, asked, status=lambda: 200):
+    """A server that says which models are loaded and is asked to unload them."""
     class Server(http.server.BaseHTTPRequestHandler):
         def answer(self, x):
-            self.send_response(200)
+            self.send_response(status())
             self.end_headers()
             self.wfile.write(json.dumps(x).encode())
 
         def do_GET(self):
-            self.answer({"models": [{"name": "large"}] if len(asked) < 3 else []})
+            self.answer({"models": [{"name": n} for n in models()]})
 
         def do_POST(self):
             asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
@@ -197,14 +200,77 @@ def a_model_that_stays_in_memory(s):
 
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Server)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    s.env["POLITE_SERVER"] = f"http://127.0.0.1:{server.server_port}"
     try:
-        s.env["POLITE_SERVER"] = f"http://127.0.0.1:{server.server_port}"
-        p = s.start()
-        assert p.wait(90) == 0 and s.count() == 8, s.text()
-        assert asked == [{"model": "large", "keep_alive": 0}] * 3 and s.text().count("stays in memory") == 2, s.text()
+        yield
     finally:
         server.shutdown()
         server.server_close()
+
+
+def a_model_that_stays_in_memory(s):
+    """The server frees its memory only when it is asked for the third time."""
+    asked = []
+    with model_server(s, lambda: ["large"] if len(asked) < 3 else [], asked):
+        p = s.start()
+        assert p.wait(90) == 0 and s.count() == 8, s.text()
+        assert asked == [{"model": "large", "keep_alive": 0}] * 3 and s.text().count("stays in memory") == 2, s.text()
+
+
+def a_server_in_trouble(s):
+    """It answers with an error, so nobody knows what is in its memory. When it is well again, we start."""
+    status = [500]
+    with model_server(s, list, [], lambda: status[0]):
+        p = s.start()
+        s.until(lambda: "does not answer" in s.text())
+        time.sleep(3)
+        assert s.count() == 0 and p.poll() is None, s.text()
+        status[0] = 200
+        assert p.wait(60) == 0 and s.count() == 8, s.text()
+
+
+def somebody_comes_while_we_make_room(s):
+    asked = []
+
+    def models():
+        if asked:
+            return []
+        s.use()                         # a request ends just while we ask
+        came.append(time.time())
+        return ["small"]
+    came = []
+    with model_server(s, models, asked):
+        p = s.start()
+        s.until(lambda: s.count() >= 1)
+        assert time.time() - came[0] >= 3, "4 s of silence are asked for"
+        assert p.wait(60) == 0, s.text()
+
+
+def tools_that_fail(s):
+    """A tool that complains does not mean that nobody is there."""
+    tools = s.dir / "bin"
+    tools.mkdir()
+    fake = tools / "lsof"
+    fake.write_text("#!/bin/sh\necho 'lsof: cannot open the kernel' >&2\nexit 1\n")
+    fake.chmod(0o755)
+    s.env["PATH"] = f"{tools}{os.pathsep}{os.environ['PATH']}"
+    p = s.start()
+    s.until(lambda: "do not answer" in s.text())
+    time.sleep(6)
+    assert s.count() == 0 and p.poll() is None, s.text()
+    fake.write_text("#!/bin/sh\nexit 1\n")             # nothing found, no complaint
+    assert p.wait(60) == 0 and s.count() == 8, s.text()
+
+
+def killed_before_the_child_is_known(s):
+    """If we die between the start of the command and its entry in the lock, the command must not begin."""
+    code = ("import os, sys; sys.path.insert(0, sys.argv[1])\nfrom slad import polite\n"
+            "class Lock:\n def child(self, pid):\n  print(pid, flush=True)\n  os.kill(os.getpid(), 9)\n"
+            "polite.start(['/usr/bin/touch', sys.argv[2]], Lock())")
+    r = subprocess.run([sys.executable, "-c", code, str(SCRIPT.parent.parent), str(s.dir / "began")], capture_output=True, text=True, timeout=30)
+    assert r.returncode == -9, r
+    time.sleep(1)
+    assert not (s.dir / "began").exists() and not running(int(r.stdout))
 
 
 def no_log_means_taken(s):
@@ -230,7 +296,24 @@ def open_connection_counts(s):
 
 CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, lock_of_a_dead_run,
          strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
-         a_model_that_stays_in_memory, no_log_means_taken, open_connection_counts)
+         a_model_that_stays_in_memory, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
+         no_log_means_taken, open_connection_counts)
+
+
+class Memory(unittest.TestCase):
+    def test_every_sign_counts_until_it_is_old_enough(self):
+        """The log knows only the requests to one server. Other signs are remembered here."""
+        now, signs, log = [1000.0], {1010.0: "a request from another computer is in progress"}, [5000.0]
+        with mock.patch.object(polite, "sign", lambda: signs.get(now[0])), mock.patch.object(polite, "seconds_since_request", lambda: log[0]), \
+                mock.patch.object(polite.time, "time", lambda: now[0]):
+            watch, seen = polite.Watch(), {}
+            for t in (1000, 1010, 1019, 1041, 1189, 1190, 1300):
+                now[0] = float(t)
+                seen[t] = [bool(watch.busy(s)) for s in (9, 30, 180)]
+            self.assertEqual(seen, {1000: [False] * 3, 1010: [True] * 3, 1019: [False, True, True], 1041: [False, False, True], 1189: [False, False, True],
+                                    1190: [False] * 3, 1300: [False] * 3})
+            log[0] = 20.0
+            self.assertEqual([bool(watch.busy(s)) for s in (9, 30, 180)], [False, True, True])
 
 
 @unittest.skipIf(os.name == "nt", "needs POSIX signals")

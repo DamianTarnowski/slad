@@ -89,23 +89,39 @@ class Driver(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             folder, run = build.build(1, root / "work")[0], root / "runs" / "fixed" / "line-001"
-            card = {"settings": SETTINGS, "data": {"line-001": shared.checksums(folder)}}
+            card = {"settings": SETTINGS, "data": {"line-001": shared.checksums(folder)}, "arms": ["fixed", "mix"], "checkpoints": [0, 648], "keep": "162,324"}
+            files = [*(f"{k}-{s}.{end}" for s in (0, 648) for k, end in (("answers", "jsonl"), ("swap", "jsonl"), ("depth", "json"))),
+                     *(f"adapter-{s}.safetensors" for s in (162, 324, 648))]
             done = lambda arm="fixed", **changes: run_lines.done(run, {**card, **changes}, "line-001", arm)
             self.assertFalse(done())
             run.mkdir(parents=True)
-            for f in ("answers-0.jsonl", "adapter-648.safetensors"):
+            for f in files:
                 shared.write(run / f, "something")
             self.assertFalse(done(), "without its record a training is not finished")
             about = json.loads(stat("fixed", folder, run=run))
-            about["files"] = {f.name: shared.fingerprint(f) for f in run.iterdir()}
-            shared.write(run / "stat.json", json.dumps(about))
+            about["files"] = {f: shared.fingerprint(run / f) for f in files}
+            record = lambda **args: shared.write(run / "stat.json", json.dumps({**about, "args": {**about["args"], **args}}))
+            record()
             self.assertTrue(done())
+            for k, v in dict(checkpoints="648", keep="162", save_adapters=0).items():
+                record(**{k: v})
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"training: {k}$"):
+                    done()
+            for f in files:                             # a record that does not know one of the files
+                shared.write(run / "stat.json", json.dumps({**about, "files": {k: v for k, v in about["files"].items() if k != f}}))
+                with self.subTest(f), self.assertRaisesRegex(SystemExit, f"training: {f}$"):
+                    done()
+            shared.write(run / "stat.json", json.dumps({**about, "line": "line-002"}))
+            with self.assertRaisesRegex(SystemExit, "training: line$"):
+                done()
+            record()
+            self.assertEqual(run_lines.output(card, "mix"), {"checkpoints": "648", "keep": "162,324", "save_adapters": 1})
             for k in SETTINGS:
                 with self.subTest(k), self.assertRaisesRegex(SystemExit, f"fixed/line-001 is not the registered training: {k}$"):
                     done(settings={**SETTINGS, k: "another"})
             with self.assertRaisesRegex(SystemExit, "training: data$"):
                 done(data={"line-001": {}})
-            with self.assertRaisesRegex(SystemExit, "training: arm$"):
+            with self.assertRaisesRegex(SystemExit, "training: arm, checkpoints$"):
                 done("mix")
             shared.write(run / "adapter-648.safetensors", "somethinG")
             with self.assertRaisesRegex(SystemExit, "training: adapter-648.safetensors$"):
@@ -116,11 +132,39 @@ class Driver(unittest.TestCase):
 
     def test_nothing_starts_by_itself_on_the_shared_machine(self):
         with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_mlx.py")):
-            with self.assertRaisesRegex(SystemExit, "polite"):
-                e00b.Driver("model", "work", [])
-            self.assertEqual(e00b.Driver("model", "work", ["python", "polite.py", "2"]).prefix[-1], "2")
+            for prefix in ([], ["nice"], ["python", "impolite.py", "2"]):
+                with self.subTest(prefix), self.assertRaisesRegex(SystemExit, "polite"):
+                    e00b.Driver("model", "work", prefix)
+            self.assertEqual(e00b.Driver("model", "work", ["python", "-u", "slad/polite.py", "2"]).prefix[-1], "2")
         with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
             e00b.Driver("model", "work", [])
+
+
+class Search(unittest.TestCase):
+    """Steps 3 and 4 of E00b. The rates are 3e-5, 5e-5, 1e-4, 2e-4 and 4e-4; the search begins at 1e-4."""
+
+    def test_the_rules(self):
+        good, weak = (.99, .99, .8), (.9, .9, .8)                       # recall of B, recall of C, accepted corrections of A
+        for name, rates, chosen, tried, remark in (
+                ("lowest good one", {1: good, 0: weak}, 1, [0, 1, 2], ""),
+                ("all the way down", {1: good, 0: good}, 0, [0, 1, 2], ""),
+                ("up", {2: weak, 3: good}, 3, [2, 3], ""),
+                ("nothing learnt", {2: weak, 3: weak, 4: weak}, None, [2, 3, 4], "no rate stores"),
+                ("C alone is not enough", {2: (.9, .99, .8), 3: good}, 3, [2, 3], ""),
+                ("exactly the limits", {2: (.95, .95, .5), 1: weak}, 2, [1, 2], ""),
+                ("one lower rate with C alone", {2: (.96, 1, .45), 1: (.9, .98, .6)}, 1, [1, 2], "B not fully learned"),
+                ("the lower rate does not help A, and there is no third try", {2: (.96, 1, .45), 1: (.9, .98, .48), 0: (.8, .96, .55)}, None, [1, 2], "too few"),
+                ("the lower rate does not store C", {2: (.96, 1, .45), 1: (.9, .94, .6)}, None, [1, 2], "too few"),
+                ("no lower rate left", {1: good, 0: (.99, .99, .4)}, None, [0, 1, 2], "too few")):
+            seen = []
+
+            def rate(i):
+                seen.append(i)
+                return rates.get(i, good)
+            with self.subTest(name):
+                i, note, numbers = e00b.search(rate)
+                self.assertEqual((i, sorted(seen), sorted(numbers)), (chosen, tried, tried))
+                self.assertTrue(remark in note and bool(remark) == bool(note), note)
 
 
 class Figures(unittest.TestCase):

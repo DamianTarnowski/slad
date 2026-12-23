@@ -246,7 +246,9 @@ class Engine:
 
 def run_line(model, loras, chat, stops, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    if shared.finished(out, a, folder, chat.system, "torch"):
+    who = {"engine": "torch", "versions": shared.versions("torch"), "machine": torch.cuda.get_device_name() if torch.cuda.is_available() else shared.chip(),
+           "model": shared.model_id(a.model), "system": chat.system}
+    if shared.finished(out, a, folder, who):
         print("already finished", out, flush=True)
         return
     data = shared.checksums(folder)
@@ -301,12 +303,10 @@ def run_line(model, loras, chat, stops, a, name):
         rates.append(lr)
         train_s += time.perf_counter() - t1
         tokens += sum(len(p) + len(q) for p, q, _ in rows)
-    stat = {"engine": "torch", "line": name, "args": shared.about(a), "model": shared.model_id(a.model), "system": chat.system,
+    stat = {**who, "line": name, "args": shared.about(a),
             "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": len(loras),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "versions": shared.versions("torch", "transformers"),
-            "machine": torch.cuda.get_device_name() if torch.cuda.is_available() else shared.chip(),
             "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat) + "\n")

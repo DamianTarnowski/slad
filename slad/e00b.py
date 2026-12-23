@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad.polite import Lock, end  # noqa: E402
+from slad.polite import end, locked, start  # noqa: E402
 from slad.shared import write  # noqa: E402
 
 LINES = ("line-101", "line-102")
@@ -22,15 +22,37 @@ GRID = (3e-5, 5e-5, 1e-4, 2e-4, 4e-4)
 ENGINE = ROOT / "slad" / ("engine_mlx.py" if importlib.util.find_spec("mlx") else "engine_torch.py")
 
 
+def search(rate):
+    """The rules of steps 3 and 4. rate(i) gives recall of B, recall of C and accepted corrections of A at GRID[i]. Returns the chosen i or None, a
+    remark, and the numbers of all rates that were tried."""
+    seen, i = {}, GRID.index(1e-4)
+    while 0 <= i < len(GRID) and i not in seen:
+        seen[i] = rate(i)
+        i += -1 if min(seen[i][:2]) >= 0.95 else 1
+    good = [i for i, (b, c, _) in seen.items() if min(b, c) >= 0.95]
+    if not good:
+        return None, "no rate stores the facts: this model is not used for E01", seen
+    i = min(good)
+    if seen[i][2] >= 0.50:
+        return i, "", seen
+    i -= 1                                  # one more try, the next lower rate, where C alone must be learnt
+    if i >= 0:
+        seen[i] = seen.get(i) or rate(i)
+        if seen[i][1] >= 0.95 and seen[i][2] >= 0.50:
+            return i, "group B not fully learned", seen
+    return None, "group A accepts too few corrections: this model is not used for E01", seen
+
+
 class Driver:
-    def __init__(self, model, work, prefix):
-        if ENGINE.stem == "engine_mlx" and not prefix:
+    def __init__(self, model, work, prefix, lock=None):
+        """lock: names the piece of work that is running, so that it can be ended if this program dies."""
+        if ENGINE.stem == "engine_mlx" and not any(pathlib.Path(x).name == "polite.py" for x in prefix):
             raise SystemExit("the reference machine is shared: start every piece of work through slad/polite.py")
-        self.model, self.work, self.prefix, self.out = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b"
+        self.model, self.work, self.prefix, self.out, self.lock = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b", lock
 
     def run(self, *args):
         """One piece of work. If this program is told to stop, the piece is stopped first."""
-        process = subprocess.Popen([*self.prefix, sys.executable, *map(str, args)], cwd=ROOT)
+        process = start([*self.prefix, sys.executable, *args], self.lock, cwd=ROOT)
         try:
             code = process.wait()
         finally:
@@ -116,21 +138,8 @@ class Driver:
 
     def main(self):
         base = self.wordings()
-        seen, i = {}, GRID.index(1e-4)
-        while 0 <= i < len(GRID) and i not in seen:
-            seen[i] = self.rate(i)
-            i += -1 if min(seen[i][:2]) >= 0.95 else 1
-        good = [i for i, (b, c, _) in seen.items() if min(b, c) >= 0.95]
-        chosen, note = min(good) if good else None, ""
-        if good and seen[chosen][2] < 0.50:
-            note, i, chosen = "group B not fully learned", chosen - 1, None
-            while i >= 0 and chosen is None:
-                seen[i] = seen.get(i) or self.rate(i)
-                if seen[i][1] < 0.95:
-                    break
-                chosen, i = i if seen[i][2] >= 0.50 else None, i - 1
-        result = {"base": base.name, "lr": GRID[chosen] if chosen is not None else None, "note": note if chosen is not None else
-                  "no rate passes: this model is not used for E01", "rates": {f"{GRID[i]:g}": v for i, v in sorted(seen.items())}}
+        chosen, note, seen = search(self.rate)
+        result = {"base": base.name, "lr": None if chosen is None else GRID[chosen], "note": note, "rates": {f"{GRID[i]:g}": v for i, v in sorted(seen.items())}}
         write(self.out / "result.json", json.dumps(result, indent=1) + "\n")
         print("CHOSEN RATE:", json.dumps(result), flush=True)
 
@@ -140,5 +149,5 @@ if __name__ == "__main__":
         signal.signal(s, lambda *_: sys.exit(130))
     d = Driver(*(pathlib.Path(x).resolve() for x in sys.argv[1:3]), sys.argv[3:])
     d.out.mkdir(parents=True, exist_ok=True)
-    with Lock(d.out / "driver.lock"):
+    with locked(d.work, d.out) as d.lock:
         d.main()

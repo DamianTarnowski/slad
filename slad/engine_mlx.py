@@ -219,7 +219,9 @@ def loss_fn(m, x, at, y, w):
 
 def run_line(model, tokenizer, chat, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    if shared.finished(out, a, folder, chat.system, "mlx"):
+    who = {"engine": "mlx", "versions": shared.versions("mlx", "mlx-lm"), "machine": shared.chip(),
+           "model": shared.model_id(a.model), "system": chat.system}
+    if shared.finished(out, a, folder, who):
         print("already finished", out, flush=True)
         return
     data = shared.checksums(folder)
@@ -280,12 +282,12 @@ def run_line(model, tokenizer, chat, a, name):
         tokens += sum(len(p) + len(q) for p, q, _ in rows)
         if row and (step + 1) % 81 == 0:
             print(name, row, f"{(step + 1) / train_s:.2f} steps/s, {tokens / train_s:.0f} tokens/s", flush=True)
-    stat = {"engine": "mlx", "line": name, "args": shared.about(a), "model": shared.model_id(a.model), "system": chat.system,
+    stat = {**who, "line": name, "args": shared.about(a),
             "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "versions": shared.versions("mlx", "mlx-lm", "transformers"), "machine": shared.chip(), "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
+            "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)

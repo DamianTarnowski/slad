@@ -7,15 +7,17 @@ Somebody else needs the machine when
   - the model server has finished a request from another computer a few seconds ago (its log),
   - a model process of the server is working, whoever asked it (we unload all models before we start),
   - the lock file of the previous project exists,
-  - or the log cannot be read: when in doubt, the machine is taken.
+  - or the log cannot be read or a system tool fails: when in doubt, the machine is taken.
 
-Before the start there must be three minutes without any of these. Then the server's models are unloaded, and the agent that keeps
-one of them warm is stopped (it comes back with the next start of the machine). During the run we look every three seconds. Use by
-somebody else pauses our process. If it goes on for a minute, our process is ended and starts again when the machine is quiet. The
-command itself skips what it has finished, so this costs at most one line of the experiment.
+Before the start there must be three minutes without any of these. Then the agent that keeps a model warm is stopped (it comes back with the
+next start of the machine; its owner no longer needs it), and the server's models are unloaded. We look again before each of these steps and
+do not start unless the server confirms that its memory is free. During the run we look every three seconds. Use by somebody else pauses our
+process. If it goes on for a minute, our process is ended and starts again when the machine is quiet. The command itself skips what it has
+finished, so this costs at most one line of the experiment. What we cannot see: a request that begins and ends between two looks and is not in the
+log of the model server.
 
 The lock file holds the numbers and starting times of this process and of its child, so a lock left behind by a crash is recognised and taken
-over, and a stranger that got the same number later is left alone.
+over, and a stranger that got the same number later is left alone. A child does nothing before its number stands in the lock.
 """
 import contextlib
 import datetime
@@ -27,6 +29,7 @@ import signal
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 
 HOME = pathlib.Path.home()
@@ -47,17 +50,19 @@ def say(*words):
     print("[polite]", time.strftime("%F %T"), *words, flush=True)
 
 
-def output(*command):
-    """What a small system tool prints, or None if it cannot answer. Always in the same language, so that times can be compared."""
+def output(*command, none=()):
+    """What a small system tool prints, or None if it failed. none: exit codes that only mean "not found". Always in the same language, so that
+    times can be compared."""
     try:
-        return subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=30, env={**os.environ, "LC_ALL": "C"}).stdout
+        p = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=30, env={**os.environ, "LC_ALL": "C"})
     except (OSError, subprocess.TimeoutExpired):
         return None
+    return p.stdout if p.returncode == 0 or p.returncode in none and not p.stderr.strip() else None
 
 
 def born(pid):
     """When this process was started, or an empty text if there is none."""
-    text = output("ps", "-o", "lstart=", "-p", str(pid))
+    text = output("ps", "-o", "lstart=", "-p", str(pid), none=(1,))
     if text is None:
         raise SystemExit("cannot tell which processes are running")
     return text.strip()
@@ -78,6 +83,19 @@ def end(process):
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait()
+
+
+def start(command, lock, **how):
+    """Starts a command that begins its work only after its number stands in the lock. If we die before that, it ends by itself."""
+    process = subprocess.Popen(["/bin/sh", "-c", 'read -r go && exec "$@" </dev/null', "sh", *map(str, command)], stdin=subprocess.PIPE, **how)
+    try:
+        lock.child(process.pid)
+        process.stdin.write(b"go\n")
+        process.stdin.close()
+    except BaseException:
+        end(process)
+        raise
+    return process
 
 
 class Lock:
@@ -105,7 +123,8 @@ class Lock:
                     say(f"ending process {pid}, left behind by a dead run")
                     for s in (signal.SIGTERM, signal.SIGCONT):
                         with contextlib.suppress(OSError):
-                            os.kill(pid, s)
+                            if alive(old["child"]):
+                                os.kill(pid, s)
                     for _ in range(20):
                         if not alive(old["child"]):
                             break
@@ -124,6 +143,13 @@ class Lock:
         self.path.unlink(missing_ok=True)
 
 
+@contextlib.contextmanager
+def locked(*folders):
+    """One lock in every folder, always taken in the same order. Gives the first one, which will also name our child."""
+    with contextlib.ExitStack() as stack:
+        yield [stack.enter_context(Lock(f / "driver.lock")) for f in sorted({pathlib.Path(f).resolve() for f in folders})][0]
+
+
 def seconds_since_request():
     """Since the model server finished the last request from another computer. 0 if the log cannot be read."""
     try:
@@ -140,12 +166,13 @@ def seconds_since_request():
         return 0.0
 
 
-def in_use(silence):
-    """Why the machine is taken, or None. silence: how many seconds the last finished request must lie back."""
+def sign():
+    """Why the machine is taken at this moment, or None."""
     if OTHER.exists():
         return f"{OTHER.name} exists"
-    connections, processes = output("lsof", "-nP", f"-iTCP:{PORTS}", "-sTCP:ESTABLISHED"), output("ps", "-Ao", "%cpu=,command=")
-    if connections is None or processes is None:
+    # lsof ends with 1 also if just one of the ports has no connection
+    connections, processes = output("lsof", "-nP", f"-iTCP:{PORTS}", "-sTCP:ESTABLISHED", none=(1,)), output("ps", "-Ao", "%cpu=,command=")
+    if connections is None or not processes:
         return "the tools that show the use of the machine do not answer"
     for line in connections.splitlines()[1:]:
         ends = re.search(r"(\S+):(\d+)->(\S+):\d+", line)
@@ -155,14 +182,29 @@ def in_use(silence):
         cpu, _, command = line.strip().partition(" ")
         if re.search(MODELS, command) and float(cpu.replace(",", ".")) >= 5:
             return "the model server is working"
-    ago = seconds_since_request()
-    return f"the model server was used {ago:.0f} s ago" if ago < silence else None
+    return None
+
+
+class Watch:
+    """Remembers the last sign of use, whichever it was. The log knows the past, the other signs are only seen while they last."""
+
+    def __init__(self):
+        self.last = 0.0
+
+    def busy(self, silence):
+        """Why the machine is taken, or None if nobody else has used it for so many seconds."""
+        why = sign()
+        if why:
+            self.last = time.time()
+            return why
+        ago = min(time.time() - self.last, seconds_since_request())
+        return f"somebody else used the machine {ago:.0f} s ago" if ago < silence else None
 
 
 def unload():
-    """Frees the memory that the server's models take. False if some stay. A server that does not answer has none."""
+    """Frees the memory that the server's models take. True only if the server confirms that none is left, or if there is no server."""
     loaded = lambda: json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10)).get("models", [])
-    with contextlib.suppress(OSError, ValueError):
+    try:
         for m in loaded():
             say("unloading", m["name"])
             body = json.dumps({"model": m["name"], "keep_alive": 0}).encode()
@@ -172,48 +214,52 @@ def unload():
             if not loaded():
                 return True
             time.sleep(1)
-        return False
-    return True
+        say("a model of the server stays in memory")
+    except urllib.error.URLError as error:
+        if isinstance(error.reason, ConnectionRefusedError):
+            return True
+        say("the model server does not answer")
+    except (OSError, ValueError):
+        say("the model server gives no clear answer")
+    return False
 
 
-def wait_until_quiet():
-    """Until QUIET seconds have passed since the last sign of use, whichever it was. The log knows the past, the other signs are only seen while
-    they last."""
-    seen, told = 0.0, False
-    while True:
-        why = in_use(0)
-        if why:
-            seen = time.time()
-        elif time.time() - seen >= QUIET:
-            why = in_use(QUIET)
-            if not why:
-                return
-        if why and not told:
+def wait_until_quiet(watch):
+    told = False
+    while why := watch.busy(QUIET):
+        if not told:
             say(why + ", waiting for", f"{QUIET:.0f} s of silence")
             told = True
         time.sleep(min(10, QUIET / 6))
 
 
-def watched(command, lock):
+def make_room(watch):
+    """Frees the memory. False if that fails or if somebody came meanwhile."""
+    output("launchctl", "bootout", f"gui/{os.getuid()}/{AGENT}")
+    if watch.busy(QUIET) or not unload():
+        return False
+    time.sleep(2)
+    return not watch.busy(QUIET)
+
+
+def watched(command, lock, watch):
     """Exit code of the command, or None if we had to leave the machine to others."""
-    process = subprocess.Popen(command)
+    process = start(command, lock)
     try:
-        lock.child(process.pid)
         while process.poll() is None:
             time.sleep(3)
-            why = in_use(9)
+            why = watch.busy(9)
             if not why or process.poll() is not None:
                 continue
             os.kill(process.pid, signal.SIGSTOP)
             began = time.time()
             say(why + ", paused")
-            while in_use(SILENCE):
+            while watch.busy(SILENCE) or not unload() or watch.busy(SILENCE):
                 if time.time() - began >= PATIENCE:
                     end(process)
                     say("left the machine to the others")
                     return None
                 time.sleep(3)
-            unload()
             os.kill(process.pid, signal.SIGCONT)
             say(f"resumed after {time.time() - began:.0f} s")
         return process.returncode
@@ -227,17 +273,14 @@ def main():
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(s, lambda *_: sys.exit(130))
     with Lock(LOCK) as lock:
-        n = 1
+        watch, n = Watch(), 1
         while True:
-            wait_until_quiet()
-            output("launchctl", "bootout", f"gui/{os.getuid()}/{AGENT}")
-            if not unload():
-                say("a model of the server stays in memory")
+            wait_until_quiet(watch)
+            if not make_room(watch):
                 time.sleep(QUIET / 6)
                 continue
-            time.sleep(2)
             say(f"try {n} of {tries}:", *command)
-            code = watched(command, lock)
+            code = watched(command, lock, watch)
             say("exit code", code)
             if code == 0:
                 return

@@ -204,12 +204,11 @@ def fingerprint(path):
 def model_id(path):
     """The files that make the answers, by their checksums, without anybody's home directory in it. A link counts as the folder it leads to."""
     path = pathlib.Path(path).resolve()
-    names = [f.name for f in path.glob("*.safetensors")] + ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json"]
-    return {"folder": path.name, **{n: fingerprint(path / n) for n in sorted(names) if (path / n).exists()}}
+    return {"folder": path.name, **{f.name: fingerprint(f) for f in sorted(path.iterdir()) if f.suffix in (".safetensors", ".json", ".txt", ".jinja", ".model")}}
 
 
 def versions(*packages):
-    return {"python": platform.python_version(), **{p: importlib.metadata.version(p) for p in packages}}
+    return {"python": platform.python_version(), **{p: importlib.metadata.version(p) for p in (*packages, "transformers", "tokenizers", "numpy")}}
 
 
 def chip():
@@ -241,17 +240,15 @@ def checksums(folder):
     return noted
 
 
-def finished(out, args, folder, system, engine):
-    """True if this line was already run with exactly these settings and data. Anything else in its place is an error."""
+def finished(out, args, folder, who):
+    """True if this line was already run with exactly these settings and data. Anything else in its place is an error. who: what else identifies a
+    training, that is engine, versions, machine, model and system prompt, as in its record."""
     out = pathlib.Path(out)
     if not (out / "stat.json").exists():
         return False
     stat = json.loads((out / "stat.json").read_text(encoding="utf-8"))
-    differ = [k for k in SETTINGS if stat["args"].get(k) != getattr(args, k, None)]
-    for name, was, now in (("data", stat["data"], checksums(folder)), ("system prompt", stat["system"], system),
-                           ("model", stat["model"], model_id(args.model)), ("engine", stat["engine"], engine)):
-        if was != now:
-            differ.append(name)
+    differ = [k for k in (*SETTINGS, "keep", "save_adapters") if stat["args"].get(k) != getattr(args, k, None)]
+    differ += [k for k, now in {**who, "data": checksums(folder), "line": pathlib.Path(folder).name}.items() if stat.get(k) != now]
     differ += [f"{f} missing or not the one of this run" for f in files_of(args)
                if not (out / f).exists() or fingerprint(out / f) != stat["files"].get(f)]
     if differ:

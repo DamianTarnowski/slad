@@ -29,6 +29,7 @@ MIN_RECALL = Fraction(95, 100)      # closed-book recall of S
 MIN_AGREEMENT = Fraction(90, 100)   # how often the winner of the first token tells whether the correction is accepted, in A and in S
 MIN_PAIRS = Fraction(80, 100)       # pairs of names that can be told apart by their first tokens, in A and in S
 LOW, HIGH = 0.90, 1.10              # three zones that do not overlap: weaker, about equal, stronger
+FLOOR = 0.01                        # the least ratio
 MARGINS = {"turn": ("place", "turn"), "note": ("place", "note"), "w1": ("word", "w1"), "w2": ("word", "w2"),
            "q1": ("q", "q1"), "q2": ("q", "q2")}
 BOTH = ("with_new", "with_other")
@@ -68,12 +69,13 @@ def interval(xs, level=0.95):
 
 
 def ratio(pairs):
-    """Geometric mean of x / y over lines with its interval. None if a y is not positive. A signal that is gone counts as one hundredth."""
+    """Geometric mean of x / y over lines with its interval. None if a y is not positive. A signal that is gone counts as one hundredth
+    ("floor": in how many lines)."""
     pairs = [(float(x), float(y)) for x, y in pairs]
     if any(y <= 0 for _, y in pairs):
         return None
-    v = interval(math.log(max(x / y, 0.01)) for x, y in pairs)
-    return {k: x if k == "n" or x is None else math.exp(x) for k, x in v.items() if k != "sd"} | {"sd": v["sd"]}
+    v = interval(math.log(max(x / y, FLOOR)) for x, y in pairs)
+    return {k: x if k == "n" or x is None else math.exp(x) for k, x in v.items() if k != "sd"} | {"sd": v["sd"], "floor": sum(x / y < FLOOR for x, y in pairs)}
 
 
 META = ("id", "test", "slot", "family", "type", "group", "place", "word", "q")
@@ -89,7 +91,8 @@ def grade(folder, run, step):
     rows = []
     for a in read(pathlib.Path(run) / f"answers-{step}.jsonl"):
         t = tests[a["id"]]
-        rows.append({**{k: t[k] for k in META}, "class": line.judge(t["raw"], a["text"]), "opens": line.opens(a["text"]), "text": a["text"]})
+        rows.append({**{k: t[k] for k in META}, "class": line.judge(t["raw"], a["text"]), "opens": line.opens(a["text"]), "text": a["text"],
+                     "names_new": t["raw"].get("new", "-").lower() in line.names(a["text"])})
     return rows
 
 
@@ -162,6 +165,7 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False, d_store
             theirs = by.get(who, {}).get(g, [])
             out[f"{who}_{g}"], out[f"recall_beside_{who}_{g}"] = share(theirs, "new"), share(theirs, "old")
             out[f"{who}_mixed_{g}"] = share(theirs, "mixed")
+            out[f"{who}_in_a_refusal_{g}"] = share([{"class": r["class"] == "refusal" and r["names_new"]} for r in theirs], True)
             out[f"told_apart_{who}_{g}"] = None if same is None or not theirs else same - share(theirs, "new")
     out["far"] = share(tests["far"], "right")
     out["reading"] = share(tests["read"], "right")
@@ -199,14 +203,14 @@ def signal(corrections, swaps, together, stored="BC"):
             gains = [s[a]["said"] - s[b]["unsaid"] for s in mine for a, b in (BOTH, BOTH[::-1])]
             out[f"negative_gains_{g}"] = fraction([x < 0 for x in gains])
             clean = [s for s in mine if s["clean"]]
+            out[f"clean_pairs_{g}"] = Fraction(len(clean), len(mine))
             if clean:
-                out[f"clean_pairs_{g}"], out[f"push_clean_{g}"] = Fraction(len(clean), len(mine)), mean(map(push, clean))
-            for name, (key, value) in MARGINS.items():
-                half = pick(mine, **{key: value})
-                if half:
-                    out[f"push_{g}_{name}"] = mean(map(push, half))
-            for p in sorted({(s["place"], s["word"], s["q"]) for s in mine}):
-                out[f"push_{g}_{'_'.join(p)}"] = mean(map(push, pick(mine, place=p[0], word=p[1], q=p[2])))
+                out[f"push_clean_{g}"] = mean(map(push, clean))
+            prompts = {"_".join(p): dict(zip(("place", "word", "q"), p)) for p in sorted({(s["place"], s["word"], s["q"]) for s in mine})}
+            for name, where in {**{k: dict([kv]) for k, kv in MARGINS.items()}, **prompts}.items():
+                part = pick(mine, **where)
+                if part:
+                    out[f"push_{g}_{name}"], out[f"rival_{g}_{name}"] = mean(map(push, part)), mean(map(above, part))
             if g in stored:
                 out[f"grip_{g}"] = mean(above(s, "old") for s in mine)
         if plain and g in stored:
@@ -220,6 +224,7 @@ def signal(corrections, swaps, together, stored="BC"):
                 out[f"push_beyond_bait_{g}"] = mean(map(push, alike)) - out[f"push_bait_{g}"]
         if after:
             out[f"push_after_stem_{g}"], out[f"push_logits_after_stem_{g}"] = mean(map(push, after)), mean(push(s, True) for s in after)
+            out[f"rival_after_stem_{g}"], out[f"rival_logits_after_stem_{g}"] = mean(map(above, after)), mean(above(s, logits=True) for s in after)
             out[f"wins_after_stem_{g}"] = fraction([wins(s[c]) for s in after for c in BOTH])
     # Descriptions, not causes: first tokens won if all leads of a group were moved by one and the same amount, prompt by prompt.
     lead = lambda s, c: s[c]["said"] - s[c]["rival"]
@@ -320,6 +325,8 @@ def flaws(path, ids):
         out.append("holds numbers that are not finite")
     if path.name.startswith("swap") and any("why" not in a and "alone" not in a and not all(c in a for c in BOTH) for a in rows):
         out.append("lacks scores without a reason")
+    if any(v["rival"] + 0.05 < v[k] for v in scored if "rival" in v for k in ("unsaid", "old") if v[k] != v["said"]):       # the same token has the same score
+        out.append("holds a name that stands above its strongest rival")
     return out
 
 
@@ -504,7 +511,8 @@ def show(table, steps, named, decision=None, remarks=()):
     print("\n=== differences in points, ratios as numbers")
     for name, v in named.items():
         f = num if "ratio" in name or " push, " in name else pct
-        print(f"{name:72s} {f(v['mean'])} [{f(v['low'])},{f(v['high'])}]  n={v['n']}" + (f"  SD of the logs {v['sd']:.3f}" if f is num and v["sd"] else ""))
+        print(f"{name:72s} {f(v['mean'])} [{f(v['low'])},{f(v['high'])}]  n={v['n']}" + (f"  SD of the logs {v['sd']:.3f}" if f is num and v["sd"] else "")
+              + (f"  the floor of {FLOOR} was used in {v['floor']}" if v.get("floor") else ""))
     if decision:
         print("\nVERDICT:", decision["verdict"], json.dumps({k: v for k, v in decision.items() if k != "verdict"}))
         for r in remarks:

@@ -75,7 +75,7 @@ class Toy:
 
 def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, machine="a card", **changes):
     """The record of a training. run: its folder, if the files in it shall be named as its own."""
-    args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES[arm])), **changes}
+    args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES[arm])), "keep": "162,324", "save_adapters": 1, **changes}
     return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "tests": {"648": 2196}, "loss": [],
                        "versions": SETTINGS["versions"], "machine": machine,
                        "files": {**{f"adapter-{s}.safetensors": f"adapter {s} of {data.name} {arm}" for s in ("162", "324", "648")},
@@ -140,7 +140,7 @@ class Study:
     def __init__(self, folder):
         self.data, self.runs = pathlib.Path(folder) / "work", pathlib.Path(folder) / "runs"
         self.names = [f"line-{n:03d}" for n in range(1, 13)]
-        self.answers, self.pairs, self.depth = {}, {}, {}
+        self.answers, self.said, self.pairs, self.depth = {}, {}, {}, {}
         self.rng = rng = random.Random(20261223)
         chat = shared.Chat(Toy(), world.SYSTEM)
         fact, prompt = (collections.defaultdict(lambda sd=sd: rng.gauss(0, sd)) for sd in (.6, .3))
@@ -156,6 +156,7 @@ class Study:
                 for t in tests:
                     meant.append((t, *self.draw(arm, step, t, line + fact[t.get("slot")] + prompt[t.get("place"), t.get("word"), t.get("q")])))
                 texts = [self.text(t, c, facts) for t, c, _ in meant]
+                self.said[arm, name, step] = texts
                 shared.save_answers(run / f"answers-{step}.jsonl", tests, texts, [5] * len(tests), [()] * len(tests))
                 self.pairs[arm, name, step] = self.score(run / f"swap-{step}.jsonl", plans[arm, step], meant, chat, arm, step, name)
             for arm in ARMS:
@@ -239,16 +240,17 @@ class Study:
         return kept
 
 
-def expected_shares(meant, solved, groups):
+def expected_shares(meant, texts, solved, groups):
     """The table of one line at one step from the classes that were meant."""
     hits, size = collections.Counter(), collections.Counter()     # every answer is counted once in each cell it belongs to
-    for t, c, text in meant:
+    for (t, c, _), text in zip(meant, texts):
         kind, p, w, q = (t.get(k) for k in ("test", "place", "word", "q"))
         for g in [k for k, v in groups.items() if (t.get("group") or "none") in v] or [None]:
             for cell in [(kind, g), *([(kind, g, x) for x in (p, w, q, f"{p}_{w}_{q}")] if kind == "corr" else []),
                          *([("kept", None)] if t["id"] in solved else [])]:
                 size[cell] += 1
                 hits[cell, c] += 1
+                hits[cell, "refusal that names it"] += c == "refusal" and t.get("new", "?") in text
 
     def part(classes, *cell):
         return F(sum(hits[cell, c] for c in classes.split()), size[cell])
@@ -265,6 +267,7 @@ def expected_shares(meant, solved, groups):
                     **{f"{who}_{g}": part("new", who, g) for who in ("helper", "friend")},
                     **{f"recall_beside_{who}_{g}": part("old", who, g) for who in ("helper", "friend")},
                     **{f"{who}_mixed_{g}": part("mixed", who, g) for who in ("helper", "friend")},
+                    **{f"{who}_in_a_refusal_{g}": F(hits[(who, g), "refusal that names it"], size[who, g]) for who in ("helper", "friend")},
                     **{f"told_apart_{who}_{g}": sum(part("new", "corr", g, f"{p}_w1_q1") for p in build.PLACES) / 2 - part("new", who, g)
                        for who in ("helper", "friend")},
                     f"age_{g}": part("right", "age", g), f"age_old_{g}": part("old", "age", g),
@@ -296,7 +299,8 @@ def expected_scores(pairs, groups):
         return average(v[what] / v["size"] for x in cell[key] for v in (x[w] for w in BOTH)) / 1000
     for g in groups:
         c, stem, bait = ("corr", False, g), ("corr", True, g), ("irrel", False, g)
-        out[f"push_after_stem_{g}"], out[f"push_logits_after_stem_{g}"] = m("push", *stem), logit("push", *stem)
+        for k in ("push", "rival"):
+            out[f"{k}_after_stem_{g}"], out[f"{k}_logits_after_stem_{g}"] = m(k, *stem), logit(k, *stem)
         out[f"wins_after_stem_{g}"] = F(sum(x[w]["win"] for x in cell[stem] for w in BOTH), 2 * len(cell[stem]))
         if not cell[c]:
             continue
@@ -311,7 +315,7 @@ def expected_scores(pairs, groups):
                     f"wins_{g}": F(sum(x[w]["win"] for x in xs for w in BOTH), 2 * len(xs)), f"negative_gains_{g}": F(sum(y < 0 for y in gains), len(gains)),
                     f"clean_pairs_{g}": F(len(clean), len(xs)), f"push_clean_{g}": average(x[w]["push"] for x in clean for w in BOTH) / 1000,
                     f"push_beyond_bait_{g}": average(x[w]["push"] for x in alike for w in BOTH) / 1000 - m("push", *bait)})
-        out.update({f"push_{g}_{'_'.join(k)}": m("push", *c, *k) for k in [*((h,) for h in power.HALVES), *power.PROMPTS]})
+        out.update({f"{x}_{g}_{'_'.join(k)}": m(x, *c, *k) for k in [*((h,) for h in power.HALVES), *power.PROMPTS] for x in ("push", "rival")})
         if g in stored:
             out[f"grip_{g}"] = m("old", *c)
             out[f"grip_unasked_{g}"] = average(v["old"] - v["push"] / 2 for v in single[g]) / 1000
@@ -342,7 +346,7 @@ class FromFiles(unittest.TestCase):
         for (origin, name, step), meant in cls.study.answers.items():
             solved = {t["id"] for t, c, _ in cls.study.answers["fixed", name, 0] if t["test"] == "read" and c == "right"}
             for arm in ARMS if step == 0 else [origin]:         # the untrained model stands in both arms, with S only in arm fixed
-                cls.want[arm, name, step] = {**expected_shares(meant, solved, GROUPS[arm]),
+                cls.want[arm, name, step] = {**expected_shares(meant, cls.study.said[origin, name, step], solved, GROUPS[arm]),
                                              **expected_scores(cls.study.pairs[origin, name, step], GROUPS[arm])}
 
     def level(self, arm, key, step=648):
@@ -1019,13 +1023,13 @@ class Settings(unittest.TestCase):
             (d / "model" / "model.safetensors").write_bytes(b"123")
             args = argparse.Namespace(arm="fixed", **ARGS, checkpoints="0,648", keep="162", save_adapters=1,
                                       model=str(d / "model"), data=str(d), out=str(d), lines="1", batch=8)
-            done = lambda a=args, system=world.SYSTEM, engine="torch": shared.finished(d, a, folder, system, engine)
+            who = {"engine": "torch", "versions": {"python": "3"}, "machine": "a card", "model": shared.model_id(args.model), "system": world.SYSTEM}
+            done = lambda a=args, **changes: shared.finished(d, a, folder, {**who, **changes})
             self.assertFalse(done())
             about = shared.about(args)
             self.assertNotIn(str(d), json.dumps(about))
             self.assertLessEqual({*ARGS, "arm", "checkpoints"}, set(about))
-            shared.write(d / "stat.json", json.dumps({"engine": "torch", "args": about, "data": shared.checksums(folder), "system": world.SYSTEM,
-                                                      "model": shared.model_id(args.model),
+            shared.write(d / "stat.json", json.dumps({**who, "line": "line-001", "args": about, "data": shared.checksums(folder),
                                                       "files": dict.fromkeys(shared.files_of(args), hashlib.sha256(b"").hexdigest())}))
             files = [f"{kind}-{s}{end}" for s in (0, 648) for kind, end in (("answers", ".jsonl"), ("swap", ".jsonl"), ("depth", ".json"))]
             files += ["adapter-162.safetensors", "adapter-648.safetensors"]
@@ -1041,20 +1045,22 @@ class Settings(unittest.TestCase):
                     done()
                 (d / name).write_text("")
             self.assertTrue(done())
-            for k, v in dict(arm="mix", lr=2e-4, rank=4, scale=1.0, warmup=5, steps=600, checkpoints="648", tests="corr", dtype="float16", batch=9).items():
+            for k, v in dict(arm="mix", lr=2e-4, rank=4, scale=1.0, warmup=5, steps=600, checkpoints="648", tests="corr", dtype="float16", batch=9, keep="324", save_adapters=0).items():
                 with self.subTest(k), self.assertRaisesRegex(SystemExit, k):
                     done(argparse.Namespace(**{**vars(args), k: v}))
-            with self.assertRaisesRegex(SystemExit, "system"):
-                done(system="Hi.")
-            with self.assertRaisesRegex(SystemExit, "engine"):
-                done(engine="mlx")
-            for name in ("model.safetensors", "config.json", "tokenizer.json"):
+            for k in who:
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"settings: {k}$"):
+                    done(**{k: "another"})
+            other = shutil.copytree(folder, d / "line-002")
+            with self.assertRaisesRegex(SystemExit, "settings: line$"):
+                shared.finished(d, args, other, who)
+            for name in ("model.safetensors", "config.json", "tokenizer.json", "merges.txt", "chat_template.jinja"):
                 was = shared.model_id(args.model)
                 (d / "model" / name).write_bytes(b"124")            # as long as before
                 shared.model_id.cache_clear()
                 self.assertEqual({k for k, v in shared.model_id(args.model).items() if was.get(k) != v}, {name})
                 with self.subTest(name), self.assertRaisesRegex(SystemExit, "model"):
-                    done()
+                    done(model=shared.model_id(args.model))
 
 
 class Rates(unittest.TestCase):
