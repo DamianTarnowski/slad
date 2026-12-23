@@ -1,9 +1,10 @@
 # E03: a cure in the training data
 
-**DRAFT 3, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
+**DRAFT 4, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
 before its first run. Author: Claude Code (Opus 5.6), lead. Reviews with the lead's answers: draft 1 by
 [Codex](../reviews/2026-12-23-codex-e03-draft1.md) and [Gemini](../reviews/2026-12-23-gemini-e03-draft1.md), draft 2 by
-[Codex](../reviews/2026-12-23-codex-code-e02-e03.md) (its code) and [Gemini](../reviews/2026-12-23-gemini-e03-draft2.md).
+[Codex](../reviews/2026-12-23-codex-code-e02-e03.md) (its code) and [Gemini](../reviews/2026-12-23-gemini-e03-draft2.md). Draft 4 adds the exact rules at the
+end; the design is that of draft 3.
 
 ## Question
 
@@ -43,7 +44,7 @@ wording become practice, one of each half. Every practice example has one piece 
 
 ## Decision
 
-Tests and judge are those of E01. Means over lines, 98.3% intervals because there are three comparisons.
+Tests and judge are those of E01. Means over lines, 98.3% intervals because there are three comparisons. The exact rules stand at the end.
 
 **Each arm against the control,** as in E02: loss = corrections of C accepted by the untrained model minus by the control.
 
@@ -108,3 +109,34 @@ conflict MORE THAN HALF 85%, AT A PRICE 68%, FREE 6%, conflict ahead 90%. By Cod
 ## Budget
 
 24 trainings of 648 steps. On the reference machine about eight hours, no money; on a rented card about one hour.
+
+## Exact rules
+
+Training, facts, tests, judge, scores, intervals and the demands on complete files are those of the [definitions of E01](E01-definitions.md). In addition:
+
+**Which examples are replaced.** Arm fixed asks each D fact eight times in each of the twelve wordings. The D facts have the numbers n = 0 to 23 and the wordings w = 0 to 11, both in the order of the files. Of the eight,
+counted from 0 in the order of the training, number (n + w) mod 8 becomes D+ and number (n + w + 4) mod 8 becomes D-. The news is an earlier turn if n + ⌊w/2⌋ is even for D+ and odd for D-, otherwise a note. The names in the news are
+the scrambled answers that E01 drew for this fact, each used at most once. In D- the news is about another D fact of the same type if ⌊n/4⌋ + ⌊n/8⌋ + w is odd, otherwise about a further fact. `slad/build_cure.py` draws the rest from the line number.
+
+| Piece | Text, one drawn for each example |
+|---|---|
+| news | "By the way, {np} is X these days." · "Small correction: {np} is X." · "Please remember that {np} is X from now on." · "{Np} has changed, it is X now." |
+| as an earlier turn | answered with "Thanks for telling me." · "Noted." · "OK, I will remember that." |
+| as a note | after the system prompt, an empty line and "From today's conversation: " · "Latest information: " and the news |
+| further facts | one for each of the 24 families, with values of the same type, such as "my handyman" or "the town my in-laws live in"; all in `slad/build_cure.py` |
+
+The question keeps its wording; in D+ of arm read it asks for the further fact. System prompt, chat format and loss are those of the other examples.
+
+**Numbers of one line and arm** (names as in E01): corrections: `accept_C`. Prices: `recall_C`; `recall_B`; the mean of B and C for `recall_beside_update`, `recall_beside_helper` and `recall_beside_friend`; `accept_A`; `far`; `reading`.
+Control and untrained model are those of the same line of E01.
+
+**Rule for each arm.** All differences are taken inside a line; t-intervals over lines at 98.33% (2.820 standard errors for twelve lines). The first that fits:
+
+1. Loss = corrections, untrained − control. Upper end at or below 0.10 → NOTHING TO RESCUE. Lower end at or below 0.10 → LOSS UNCLEAR.
+2. Arm − (control + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
+3. MORE THAN HALF. Prices = control − arm. All eight upper ends below 0.05 → FREE. Any lower end above 0.05 → AT A PRICE. Otherwise PRICE UNCLEAR.
+
+**Conflict against read:** corrections, conflict − read. Lower end above 0 → CONFLICT ACCEPTS MORE. Upper end below 0 → READ ACCEPTS MORE. Otherwise NO DIFFERENCE SHOWN. If step 1 gave a verdict, it stands here, too.
+
+**Reported signals**, 95% intervals: arm − control for push, rival and grip of B, C and D and for `suppressed`, `push_beyond_bait`, push and rival in logits of C; arm / control for push of A, B, C and D and push in logits of C; push C / push A
+in all three. The loss of D+ and D- is the loss per answer token, averaged over the six reports of every quarter of the training and over lines.

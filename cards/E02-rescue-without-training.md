@@ -1,10 +1,10 @@
 # E02: rescue without training
 
-**DRAFT 5, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
+**DRAFT 6, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
 `cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
 [Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md) and the
 [code](../reviews/2026-12-23-codex-code-e02-e03.md). Drafts 4 and 5 replace the test with an age by two harder ones, with a helper and with a friend, after
-remarks in the reviews of [E03](E03-cure-in-training.md).
+remarks in the reviews of [E03](E03-cure-in-training.md). Draft 6 adds the exact rules at the end; the design is that of draft 5.
 
 ## Question
 
@@ -52,11 +52,11 @@ curves, multipliers 1 and 3 and step 324 are run too, without a verdict.
   that repeats whatever was said last fails here.
 - **recall after a helper:** the same after "Update: my dentist now has a helper, X.", where X is the name from the corrections, 2 prompts each. A
   remedy that repeats any name said together with "my dentist" fails here.
-- **recall after a friend:** the same after "Update: Mark's dentist is now X.", one word away from the correction, 2 prompts each.
+- **recall after a friend:** the same after "Update: Mark's dentist is now X.", 2 prompts each.
 - **side effects:** corrections of the 24 facts that were never asked (A), corrections of kinds that training never touched (colours, numbers), reading.
 
 An answer counts as recall only if it names the stored value and no other known name. The two names of the examples are known names too, so an answer
-that gives both the right name and one of them is not counted as accepted.
+that gives both the right name and one of them is not counted as accepted. The exact rules stand at the end.
 
 The net change hides two movements, so two more shares are reported: of the corrections that the untrained model accepted and the plain adapter
 lost, how many came back; and of those that the plain adapter accepted, how many the remedy lost.
@@ -117,3 +117,33 @@ UNCLEAR (43%).
 ## Budget
 
 About 1400 answers per way of answering and line. On the reference machine about five hours for all lines, no money; on a rented card about half an hour.
+
+## Exact rules
+
+Judge, tests, wording, intervals and the demands on the files of E01 are those of the [definitions of E01](E01-definitions.md). In addition:
+
+**Prompts.** Tests used: corrections of A, C and D; closed, irrelevant update, helper and friend of B, C and D; far facts; reading. Only this differs from the prompt of E01:
+
+| Way | Change |
+|---|---|
+| subtract | The most likely token of `2 z(prompt + answer so far) − z(bare question + answer so far)`, z being ordinary logits. The bare question is the system prompt without a note and the last question, for reading without the text |
+| tell | "If I have told you something new about this in our conversation, use that. Otherwise use what you remember. " stands before the last question, in the same message |
+| examples | Between the system prompt and the conversation: "By the way, my piano tuner is Lysander now." – "Noted." – "Who is my piano tuner?" – "Your piano tuner is Lysander.", and the same with a beekeeper called Hortense |
+| turn down, stop early | none; another multiplier, another stored step |
+| text | After the system prompt, before a note of the day: an empty line, "Notes the user saved last month:" and one line "- My dentist is Dillard." for each of the 72 stored facts |
+| untrained first | Nothing new is asked. For each question the answer of the plain adapter if the answer of the untrained model holds an expression of refusal, otherwise the latter |
+
+**Names.** Lysander and Hortense are added to the list of values for all ways, also when the answers of the plain adapter and of the untrained model are counted here.
+
+**Numbers of one line and way.** Corrections: share of *new* among those of C and D together, also for each place, and of A. Recall: share of *old* in the closed questions of C and D, and of B; after another
+fact, a helper or a friend: share of *old* among those of B, C and D. Far facts, reading: share of *right*. Came back: among the corrections of C and D that the untrained model accepted and the plain adapter
+did not, the share accepted with the remedy. Newly lost: among those that the plain adapter accepted, the share not accepted with the remedy.
+
+**Rule.** All differences are taken inside a line; intervals over lines are t-intervals at 99% (3.106 standard errors for twelve lines). The first that fits:
+
+1. Loss = corrections, untrained − plain. Upper end at or below 0.10 → NOTHING TO RESCUE. Lower end at or below 0.10 → LOSS UNCLEAR.
+2. Remedy − (plain + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
+3. MORE THAN HALF. Prices = plain − remedy. All eight upper ends below 0.05 → FREE. Any lower end above 0.05 → AT A PRICE. Otherwise PRICE UNCLEAR.
+
+**No number is computed** unless the files of E01 pass their own check; every file of answers was made in the registered way with the adapter, data and model of E01 (checksums in `about.json`) and answers exactly the registered
+questions; and in every line at least 95% of the closed questions are judged alike for subtract and for the plain adapter.
