@@ -16,6 +16,8 @@ should I say?" it often answers "Say Millicent", and then the first token is not
 
 **The two engines.** The 1.5B model with the rate of E01, on the rented card and in E00b on the reference machine: recall of B 97.9% and 96.9%, recall of C 100% and 100%, accepted corrections of A 100% and 100%, signal of A 67.5 and 66.5. The card allowed 5 points and 15%.
 
+**The side look.** 1.5B and 7B have different rates, so 7B is also trained with the 5e-5 of 1.5B (step 6 of the card). With it lines 101 and 102 met steps 3 to 5 as well: everything recalled, every correction of A accepted, signal of A 118.9.
+
 ## All trainings
 
 | Size | learning rate | line | recall B (asked 24 times) | recall C (96 times) | corrections accepted, A (never asked) | answers of A that open with a name | the first token tells, A | signal of A | minutes of training |
@@ -39,6 +41,8 @@ should I say?" it often answers "Say Millicent", and then the first token is not
 | 7B | 2e-5 | 101 | 79.2% | 95.8% | 100.0% | 100.0% | 100.0% | 119.8 | 10.0 |
 | 7B | 3e-5 | 101 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 119.6 | 3.1 |
 | 7B | 3e-5 | 102 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 124.1 | 3.1 |
+| 7B | 5e-5 | 101 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 119.3 | 3.1 |
+| 7B | 5e-5 | 102 | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 118.6 | 3.1 |
 | 14B | 1e-5 | 101 | 0.0% | 43.8% | 100.0% | 55.2% | 54.3% | 175.6 | 5.3 |
 | 14B | 2e-5 | 101 | 62.5% | 72.9% | 100.0% | 58.9% | 57.6% | 184.1 | 5.3 |
 | 14B | 3e-5 | 101 | 95.8% | 100.0% | 100.0% | 82.8% | 82.1% | 232.3 | 5.3 |
