@@ -190,4 +190,5 @@ def e03(d, out):
 
 if __name__ == "__main__":
     what, source, target = sys.argv[1], *map(pathlib.Path, sys.argv[2:4])
+    target.mkdir(parents=True, exist_ok=True)
     {"e01": e01, "e02": e02, "e03": e03}[what](json.loads(source.read_text(encoding="utf-8")), target)

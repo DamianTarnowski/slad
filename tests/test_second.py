@@ -1,13 +1,14 @@
 """The second programs (second/), written by another model from the cards alone, against slad/ on the same made-up files and invented numbers.
 
 Judges     random texts made of names, refusals, numbers and odd signs: the same class
-Decisions  thousands of studies as the rule of E01 sees them, many of them exactly on a limit: the same verdict
+Decisions  thousands of studies as the rules of E01 to E04 see them, many of them exactly on a limit: the same verdicts
 Files      studies E01, E02 and E03 of four lines in the form that the engines write, with awkward answers and scores: the same numbers everywhere
 """
 import collections
 import contextlib
 import io
 import json
+import math
 import pathlib
 import random
 import sys
@@ -18,11 +19,12 @@ from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tests"), str(ROOT / "second")]
+import between as models  # noqa: E402  (second/between.py)
 import e01  # noqa: E402  (second/e01.py)
 import later  # noqa: E402  (second/later.py)
 import test_analyse as made_up  # noqa: E402
 from second import compare  # noqa: E402
-from slad import analyse, build, build_cure, cured, judge, rescue, rescued, shared  # noqa: E402
+from slad import analyse, between, build, build_cure, cured, judge, rescue, rescued, shared  # noqa: E402
 
 HALVES = tuple(analyse.MARGINS)
 LINES = range(1, 5)
@@ -210,6 +212,33 @@ class Decisions(unittest.TestCase):
             self.assertFalse(list(compare.differences(numbers(ours), numbers(theirs))))
             seen.update(v["verdict"] for v in ours.values())
         self.assertEqual(len(seen), 10, seen)
+        self.assertGreater(min(seen.values()), 40, seen)
+
+
+    def test_the_comparison_of_two_models(self):
+        """E04: the same answers to both questions, with ratios on the limits, without a ratio, below 0.01 and exactly there."""
+        rng, seen, lines = random.Random(4), collections.Counter(), [f"line-{n:03d}" for n in range(1, 13)]
+        verdicts = ["WEAKER", "ABOUT EQUAL", "STRONGER"] * 3 + [f"{z} (not in every comparison)" for z in ("WEAKER", "ABOUT EQUAL")] + ["UNCLEAR", "UNCLEAR, but below 1", "NO LOSS TO EXPLAIN",
+                                                                                                                                      "NOT MEASURABLE: facts not learned"]
+        for _ in range(5000):
+            level, spread, odd = rng.choice((.9, 1 / .9, 1, 1, .7)), rng.choice((0, 0, .03, .15)), rng.choice((0, 0, 0, .02))
+            ratios = [{n: 1.0 if side else level * math.exp(rng.gauss(0, spread)) for n in lines} for side in range(2)]
+            for x in ratios:
+                for n in lines:
+                    if rng.random() < odd:
+                        x[n] = rng.choice((None, 0.0, -.3, .01, .0099999, .009999999999))
+            said = [rng.choice(verdicts) for _ in range(2)]
+            mine = between.between(*({"verdict": v, between.RATIOS: {n: r for n, r in x.items() if r is not None}} for v, x in zip(said, ratios)), lines)
+            theirs = models.compare({m: {"decision": {"verdict": v, "single_ratios": {n: r for n, r in x.items() if r is not None}}, "per_line": {"fixed": dict.fromkeys(lines)}}
+                                     for m, v, x in zip(models.MODELS, said, ratios)})
+            self.assertEqual({"the same": "same", "different": "different", "not both clear": "not comparable"}[mine["the verdicts are"]], theirs["verdicts_compared"])
+            self.assertEqual((mine["q"] is None, mine["the ratios are"].startswith("not compared")), (bool(theirs["no_q_because"]),) * 2, (said, ratios))
+            self.assertEqual(mine["ratios, line by line"], {n: list(x.values()) for n, x in theirs["ratios"].items()})
+            if mine["q"]:
+                self.assertIn(mine["the ratios are"], theirs["second_answer"])
+                self.assertTrue(all(math.isclose(mine["q"][k], theirs["q"][k], rel_tol=1e-9, abs_tol=1e-9) for k in ("mean", "low", "high", "sd", "n")), (mine["q"], theirs["q"]))
+            seen[mine["the verdicts are"], mine["the ratios are"].split(":")[0]] += 1
+        self.assertEqual(len(seen), 12, seen)
         self.assertGreater(min(seen.values()), 40, seen)
 
 

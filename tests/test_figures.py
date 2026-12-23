@@ -77,10 +77,34 @@ class Registration(unittest.TestCase):
                 with self.subTest(wrong=list(wrong)), self.assertRaises(SystemExit):
                     register.register("E01", root / "work", wrong.get("settings", used), wrong.get("least", 1.5), tok=toy)
 
+    def test_the_repetition_with_another_model(self):
+        """E04: seven projections of 24 blocks, its own rate, least signal and wordings; facts, training examples, programs and machine of E01."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root, toy = pathlib.Path(tmp), Toy()
+            build.build(1, root / "any")
+            used = {**analyse.settings_of(json.loads(stat("mix", root / "any" / "line-001", tests=shared.TESTS))), "loras": 196}
+            one = register.register("E01", root / "work", used, 1.5, tok=toy)
+            other = {**used, "loras": 168, "lr": 2e-4, "model": {"config.json": "another"}, "stop_tokens": [2], "system": wording.SYSTEMS["s1"]}
+            with mock.patch.multiple(world, SYSTEM=wording.SYSTEMS["s1"], SAYBACK=wording.SAYBACK["u"]), \
+                    mock.patch.dict(world.TEST_QUESTIONS, q1=wording.QUESTIONS["a"], q2=wording.QUESTIONS["b"]):
+                four = register.register("E04", root / "other", other, 0.7, one, tok=toy)
+                self.assertNotEqual(four["data"]["line-001"]["tests.jsonl"], one["data"]["line-001"]["tests.jsonl"], "the wordings of this test must differ from those of E01")
+                self.assertEqual((four["card"], four["least_push"], four["settings"], four["wordings"]["q1"]), ("E04", 0.7, other, wording.QUESTIONS["a"]))
+                self.assertEqual({k: four[k] for k in ("lines", "arms", "checkpoints", "keep")}, {k: one[k] for k in ("lines", "arms", "checkpoints", "keep")})
+                self.assertEqual({arm: list(x) for arm, x in four["plan"].items()}, {"fixed": LINES, "mix": LINES})
+                moved = {**one, "data": {**one["data"], LINES[4]: {**one["data"][LINES[4]], "train.jsonl": "0"}}}
+                for first, settings, least, said in ((one, {**other, "loras": 196}, .7, "projections"), (one, other, None, "least signal"), (None, other, .7, "registration of E01"),
+                                                     (moved, {**other, "machine": "another"}, .7, "facts, names or training, machine")):       # the complete list: test_between.py
+                    with self.subTest(said=said), self.assertRaisesRegex(SystemExit, said):
+                        register.register("E04", root / "again", settings, least, first, tok=toy)
+            for card in ("E01", "E02", "E03"):
+                with self.subTest(card=card), self.assertRaisesRegex(SystemExit, "projections"):
+                    register.register(card, root / "again", {**used, "loras": 168}, 1.5 if card == "E01" else None, None if card == "E01" else one, tok=None if card == "E02" else toy)
+
     def test_the_plan_cannot_be_left_out(self):
-        for words in (["E01", "work"], ["E03", "work"], ["E02", "work", "--tokenizer", "model"]):
+        for words in (["E01", "work"], ["E03", "work"], ["E04", "work"], ["E02", "work", "--tokenizer", "model"]):
             run = subprocess.run([sys.executable, "-m", "slad.register", *words], cwd=e00b.ROOT, capture_output=True, text=True)
-            self.assertIn("E01 and E03 need --tokenizer, E02 does not", run.stderr)
+            self.assertIn("E02 needs no --tokenizer, the other cards do", run.stderr)
 
     def test_the_tokenizer_must_be_that_of_the_model(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict("sys.modules", transformers=mock.Mock()):
