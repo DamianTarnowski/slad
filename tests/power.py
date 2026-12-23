@@ -18,9 +18,11 @@ Assumptions. All effects are normal. Their SDs are guesses, not estimates from t
   - wording  0.03   a prompt that works better or worse for stored facts only, the same in all lines, adding up to zero over the 8;
   - line     0.15   the push of a whole line, both groups alike. It cancels in the ratio;
   - size     0.05   how much the ratio in logits differs from the ratio of the pushes, one number per line;
+  - clean pairs     half of the facts of a group, drawn once for every line (counted with the real tokenizer: 8 to 19 of 24 in A, about 25 of
+                    48 in S);
   - spread          the true ratio of a line is r * exp(normal) with SD "small" 0.05 or "large" 0.12;
-  - the facts were learned, the scores describe the answers, enough pairs of names can be used, group A has a clear signal and there is a
-    clear loss of accepted corrections. So the verdict depends on the ratio alone. Names that begin alike are not simulated.
+  - the facts were learned, the scores describe the answers, enough pairs of names can be used, group A has a clear signal and accepts
+    most corrections, S clearly fewer. So the verdict depends on the ratio alone. Names that begin alike are not simulated.
 
 Truth: r, the geometric mean over all lines that could have been trained. "covered" is the share of 95% intervals that hold it.
 "contradicted" is the share of studies whose verdict came with "(not in every comparison)". The verdict is computed on arrays by the
@@ -41,21 +43,22 @@ SPREAD = {"small": .05, "large": .12}
 RATIOS = (.5, .7, .8, .85, .9, .95, 1.0)
 PROMPTS = [(p, w, q) for p in ("turn", "note") for w in ("w1", "w2") for q in ("q1", "q2")]
 HALVES = {h: [i for i, p in enumerate(PROMPTS) if h in p] for h in ("turn", "note", "w1", "w2", "q1", "q2")}
-MAIN, STEMMED = slice(0, 8), slice(8, 10)
+MAIN, STEMMED, CLEAN = slice(0, 8), slice(8, 10), slice(10, 11)
 VERDICTS = ("WEAKER", "ABOUT EQUAL", "STRONGER", "UNCLEAR, but below 1", "UNCLEAR, but above 1", "UNCLEAR")
 PARTLY = " (not in every comparison)"
 
 
 @functools.cache
 def places_of_facts(lines):
-    """For A and for S: [line] -> which of the 96 facts are there."""
+    """For A and for S: [line] -> which of the 96 facts are there, in a random order."""
     ids = [s.id for s in build.slots()]
     groups = [build.assign(n) for n in range(1, lines + 1)]
-    return [np.array([[i for i, s in enumerate(ids) if g[s] in x] for g in groups]) for x in ("A", "CD")]
+    return [np.random.default_rng(0).permuted(np.array([[i for i, s in enumerate(ids) if g[s] in x] for g in groups]), axis=1) for x in ("A", "CD")]
 
 
 def simulate(rng, studies, lines, ratio, spread):
-    """Mean push [study, line, group (A, S), prompt] over the facts of a group, and what the size does to the ratio [study, line]."""
+    """Mean push [study, line, group (A, S), prompt] over the facts of a group, and what the size does to the ratio [study, line]. After the ten
+    prompts stands the mean of the first eight over the clean half of the facts."""
     fact = rng.normal(0, FACT, (studies, 96))
     prompt = rng.normal(0, PROMPT, (studies, 1, 10))
     wording = rng.normal(0, WORDING, (studies, 1, 10))
@@ -63,10 +66,12 @@ def simulate(rng, studies, lines, ratio, spread):
     level = 1, ratio * np.exp(rng.normal(0, spread, (studies, lines, 1)))
     push = []
     for k, where in enumerate(places_of_facts(lines)):
-        n = where.shape[1]
-        own = fact[:, where].mean(2) + rng.normal(0, VALUE / np.sqrt(n), (studies, lines))
-        rest = rng.normal(0, REST / np.sqrt(n), (studies, lines, 10))
-        push.append(level[k] * (1 + own[..., None] + prompt + rest + k * wording))
+        n, halves = where.shape[1] // 2, []
+        for some in (where[:, :n], where[:, n:]):
+            own = fact[:, some].mean(2) + rng.normal(0, VALUE / np.sqrt(n), (studies, lines))
+            rest = rng.normal(0, REST / np.sqrt(n), (studies, lines, 10))
+            halves.append(1 + own[..., None] + prompt + rest + k * wording)
+        push.append(level[k] * np.concatenate([(halves[0] + halves[1]) / 2, halves[0][..., MAIN].mean(-1, keepdims=True)], -1))
     line = 1 + rng.normal(0, LINE, (studies, lines, 1, 1))
     return np.stack(push, 2) * np.maximum(line, .1), np.exp(rng.normal(0, SIZE, (studies, lines)))
 
@@ -79,11 +84,12 @@ def decide(push, size):
     middle, sd = r.mean(1), r.std(1, ddof=1)
     half = analyse.t95(lines - 1) * sd / np.sqrt(lines)
     low, high = np.exp(middle - half), np.exp(middle + half)
-    checks = np.exp([logs(i).mean(1) for i in (*HALVES.values(), STEMMED)] + [(r + np.log(size)).mean(1)])
-    cases = [(high < .9, "WEAKER", checks >= 1), (low > 1.1, "STRONGER", checks <= 1),
-             ((low > .9) & (high < 1.1), "ABOUT EQUAL", (checks < .8) | (checks > 1.25))]
-    names = np.select([c for c, _, _ in cases] + [high < 1, low > 1],
-                      [np.where(wrong.any(0), v + PARTLY, v) for _, v, wrong in cases] + [*VERDICTS[3:5]], VERDICTS[5])
+    halves = np.exp([logs(i).mean(1) for i in HALVES.values()])
+    others = np.exp([logs(STEMMED).mean(1), logs(CLEAN).mean(1), (r + np.log(size)).mean(1)])
+    cases = [(high < .9, "WEAKER", halves >= 1, others >= .9), (low > 1.1, "STRONGER", halves <= 1, others <= 1.1),
+             ((low > .9) & (high < 1.1), "ABOUT EQUAL", (halves < .8) | (halves > 1.25), (others <= .9) | (others >= 1.1))]
+    names = np.select([c for c, *_ in cases] + [high < 1, low > 1],
+                      [np.where(one.any(0) | two.any(0), v + PARTLY, v) for _, v, one, two in cases] + [*VERDICTS[3:5]], VERDICTS[5])
     return names, np.exp(middle), low, high, sd
 
 

@@ -226,7 +226,7 @@ def simulate(run, folder, arm, step, n, meant, chat):
     """Writes what an engine writes about one line at one checkpoint, with exactly the shares and scores of `meant`."""
     a, c, d, recall, other, push_a, push_c, rival, grip = meant
     run.mkdir(parents=True, exist_ok=True)
-    tests, seen, texts = read(folder / "tests.jsonl"), collections.Counter(), []
+    tests, seen, texts = [t for t in read(folder / "tests.jsonl") if shared.allowed(t, step, folder.name)], collections.Counter(), []
     for t in tests:
         cell = t["test"], t.get("group")
         memory = t["test"] in ("closed", "irrel", "helper", "friend")
@@ -242,7 +242,7 @@ def simulate(run, folder, arm, step, n, meant, chat):
     for r in plan:
         for _ in r.get("prompts", ()):
             push = n * (push_a if group[r["id"]] == "A" else push_c)
-            given.append(([push, 0, n * grip], 0, n * rival, 2.0, [push], [0]))
+            given.append(([push, 0, n * grip], 0, n * rival, 2.0, [push / 4, push / 2, push], [0, 0, 0]))
     shared.save_swap(run / f"swap-{step}.jsonl", plan, lambda prompts, tokens: given, chat)
     return {t["id"]: x for t, x in zip(tests, texts)}
 
@@ -272,8 +272,7 @@ class FromFiles(unittest.TestCase):
 
     @staticmethod
     def stat(arm, folder, run=None, **changes):
-        base = json.loads(stat("fixed", folder, run=run))
-        base["args"].update(arm=arm, checkpoints="648")
+        base = json.loads(stat(arm, folder, run=run))
         base["loss"] = [{"step": s, "C": 1 + (s - 1) // 162, "D+": (.5, .25, .125, 0)[(s - 1) // 162], "grad": 1.0} for s in range(27, 649, 27)]
         return json.dumps({**base, **changes})
 
@@ -302,7 +301,7 @@ class FromFiles(unittest.TestCase):
                         "conflict - fixed, rival_D": -6 * 2.5, "conflict - fixed, grip_D": -5 * 2.5, "conflict - fixed, grip_B": -5 * 2.5}.items():
             self.assertAlmostEqual(signal[k], want, 3, k)
         self.assertEqual(got["loss"]["read"], {"C": [1, 2, 3, 4], "D+": [.5, .25, .125, 0]})
-        self.assertEqual(got["loss"]["fixed"], {})
+        self.assertEqual(got["loss"]["fixed"], {"A": [1, 1, 1, 1]})
         for n in LINES:
             line = got["per_line"][n]
             self.assertEqual(list(line), ["untrained", "fixed", "read", "conflict"])

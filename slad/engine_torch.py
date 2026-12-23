@@ -307,9 +307,9 @@ def run_line(model, loras, chat, stops, a, name):
             "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": len(loras),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
+            "stop_tokens": sorted(stops), "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
-    shared.write(out / "stat.json", json.dumps(stat) + "\n")
+    shared.write(out / "stat.json", json.dumps(stat, allow_nan=False) + "\n")
     tail = {k: v for k, v in (log.rows[-1] if log.rows else {}).items() if k != "step"}
     print(f"finished {out} in {stat['total_s']} s (training {stat['train_s']} s), last losses {tail}", flush=True)
 

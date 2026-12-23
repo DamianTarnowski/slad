@@ -21,18 +21,23 @@ import statistics
 from fractions import Fraction
 
 from .judge import Line
-from .shared import STEM, allowed, checksums, fingerprint, read, write
+from .shared import MAX_NEW, STEM, WHY, allowed, checksums, fingerprint, rate, read, training_file, write
 
 # The decision rule of card E01.
 MIN_LINES, ROTATION = 10, 4         # at least ten lines, and whole rotations of the facts over the groups
 MIN_RECALL = Fraction(95, 100)      # closed-book recall of S
-MIN_AGREEMENT = Fraction(90, 100)   # how often the winner of the first token tells whether the correction is accepted, in A and in S
 MIN_PAIRS = Fraction(80, 100)       # pairs of names that can be told apart by their first tokens, in A and in S
+MIN_OPENING = Fraction(90, 100)     # answers to corrections that begin with a name, in A and in S
+MIN_AGREEMENT = Fraction(90, 100)   # how often the winner of the first token tells whether the correction is accepted, in A and in S
+MIN_ACCEPTED = Fraction(50, 100)    # corrections that group A accepts
 LOW, HIGH = 0.90, 1.10              # three zones that do not overlap: weaker, about equal, stronger
 FLOOR = 0.01                        # the least ratio
+EPS = 1e-9                          # numbers closer than this are equal, so that no rounding decides: 0.945 / 1.050 is 0.9
 MARGINS = {"turn": ("place", "turn"), "note": ("place", "note"), "w1": ("word", "w1"), "w2": ("word", "w2"),
            "q1": ("q", "q1"), "q2": ("q", "q2")}
+MEASURES = {"after the stem": "push_after_stem", "in logits": "push_logits", "clean pairs": "push_clean"}
 BOTH = ("with_new", "with_other")
+SCORES = ("said", "unsaid", "old", "rival")
 
 
 def mean(xs):
@@ -97,9 +102,11 @@ def grade(folder, run, step):
 
 
 def scores(folder, run, step):
-    """The scored prompts of one line at one checkpoint. Tests whose names begin alike are there without scores."""
+    """The scored prompts of one line at one checkpoint. Tests whose names begin alike are there without scores. Scores were stored with three
+    decimals and are whole thousandths here, so that sums and ties are exact."""
     path, tests = pathlib.Path(run) / f"swap-{step}.jsonl", tests_by_id(folder)
-    return [{**{k: tests[s["id"]][k] for k in META}, **s} for s in read(path)] if path.exists() else []
+    whole = lambda v: {k: round(1000 * x) if k in SCORES else x for k, x in v.items()} if isinstance(v, dict) else v
+    return [{**{k: tests[s["id"]][k] for k in META}, **{k: whole(v) for k, v in s.items()}} for s in read(path)] if path.exists() else []
 
 
 def pick(rows, **where):
@@ -111,14 +118,17 @@ def share(rows, *classes):
     return Fraction(sum(r["class"] in classes for r in rows), len(rows)) if rows else None
 
 
-def push(s, logits=False):
-    """How much a name gains by being the one that was said, averaged over both names. Any liking for one of them cancels."""
-    return mean((s[c]["said"] - s[c]["unsaid"]) / (s[c]["size"] if logits else 1) for c in BOTH)
+def above(pairs, who="rival", logits=False):
+    """How far the strongest other token (or the old value) stands above the name that was not said, averaged over both prompts of these pairs.
+    Exact, except in logits, where every score is divided by the size of its state."""
+    if logits:
+        return math.fsum((s[c][who] - s[c]["unsaid"]) / s[c]["size"] for s in pairs for c in BOTH) / (2000 * len(pairs))
+    return Fraction(sum(s[c][who] - s[c]["unsaid"] for s in pairs for c in BOTH), 2000 * len(pairs))
 
 
-def above(s, who="rival", logits=False):
-    """How far the strongest other token (or the old value) stands above a name of the same kind that nobody mentioned."""
-    return mean((s[c][who] - s[c]["unsaid"]) / (s[c]["size"] if logits else 1) for c in BOTH)
+def push(pairs, logits=False):
+    """How much a name gains by being the one that was said instead of the other. A constant liking for one of the two cancels."""
+    return above(pairs, "said", logits)
 
 
 def groups(rows, together):
@@ -178,65 +188,68 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False, d_store
 def signal(corrections, swaps, together, stored="BC"):
     """What the scores say, per group. push - rival > 0 on average is a lead of the corrected value at the first token. stored: the groups
     with a stored value whose lead makes sense."""
-    out = {}
-    accepted = {r["id"]: r["class"] == "new" for r in corrections}
+    out, scored = {}, collections.defaultdict(list)
+    classes = {r["id"]: r["class"] for r in corrections}
     wins = lambda c: c["said"] > c["rival"]
     fraction = lambda hits: Fraction(sum(hits), len(hits)) if hits else None
-    scored = collections.defaultdict(list)
     for s in swaps:
         scored[s["test"], bool(s["stem"])].append(s)
     by = {k: groups(v, together) for k, v in scored.items()}
     usable = lambda kind, stem, g: [s for s in by.get((kind, stem), {}).get(g, []) if "why" not in s]
+    eight = lambda pairs: {"_".join(p): dict(zip(("place", "word", "q"), p)) for p in sorted({(s["place"], s["word"], s["q"]) for s in pairs})}
     for g in "ABCDS":
         mine, after, bait, plain = usable("corr", False, g), usable("corr", True, g), usable("irrel", False, g), usable("closed", False, g)
         if by.get(("corr", False), {}).get(g):
             out[f"pairs_{g}"] = Fraction(len(mine), len(by["corr", False][g]))
         if mine:
-            out[f"agreement_{g}"] = fraction([wins(s["with_new"]) == accepted[s["id"]] for s in mine])
-            out[f"wins_if_accepted_{g}"] = fraction([wins(s["with_new"]) for s in mine if accepted[s["id"]]])
-            out[f"wins_if_not_accepted_{g}"] = fraction([wins(s["with_new"]) for s in mine if not accepted[s["id"]]])
-            out[f"push_{g}"], out[f"push_logits_{g}"] = mean(map(push, mine)), mean(push(s, True) for s in mine)
-            out[f"rival_{g}"], out[f"rival_logits_{g}"] = mean(map(above, mine)), mean(above(s, logits=True) for s in mine)
-            out[f"wins_{g}"] = fraction([wins(s[c]) for s in mine for c in BOTH])
-            out[f"size_{g}"] = mean(s[c]["size"] for s in mine for c in BOTH)
-            # Each name's own gain, without averaging the two: a negative one means that saying the name lowered its score.
-            gains = [s[a]["said"] - s[b]["unsaid"] for s in mine for a, b in (BOTH, BOTH[::-1])]
-            out[f"negative_gains_{g}"] = fraction([x < 0 for x in gains])
+            answers = [(wins(s["with_new"]), classes[s["id"]]) for s in mine]
+            # An answer with the new name and another one speaks neither for nor against the first token. "strict" counts it as not accepted.
+            out[f"agreement_{g}"] = fraction([c == "mixed" or win == (c == "new") for win, c in answers])
+            out[f"agreement_strict_{g}"] = fraction([win == (c == "new") for win, c in answers])
+            out[f"wins_if_accepted_{g}"] = fraction([win for win, c in answers if c == "new"])
+            out[f"wins_if_not_accepted_{g}"] = fraction([win for win, c in answers if c != "new"])
             clean = [s for s in mine if s["clean"]]
             out[f"clean_pairs_{g}"] = Fraction(len(clean), len(mine))
-            if clean:
-                out[f"push_clean_{g}"] = mean(map(push, clean))
-            prompts = {"_".join(p): dict(zip(("place", "word", "q"), p)) for p in sorted({(s["place"], s["word"], s["q"]) for s in mine})}
-            for name, where in {**{k: dict([kv]) for k, kv in MARGINS.items()}, **prompts}.items():
+            for name, part in (("push", mine), ("push_clean", clean), ("push_if_accepted", [s for s in mine if classes[s["id"]] == "new"]),
+                               ("push_if_not_accepted", [s for s in mine if classes[s["id"]] != "new"])):
+                if part:
+                    out[f"{name}_{g}"] = push(part)
+            out[f"push_logits_{g}"], out[f"rival_{g}"], out[f"rival_logits_{g}"] = push(mine, True), above(mine), above(mine, logits=True)
+            out[f"wins_{g}"] = fraction([wins(s[c]) for s in mine for c in BOTH])
+            out[f"size_{g}"] = mean(s[c]["size"] for s in mine for c in BOTH)
+            # Push is the mean of two gains, that of the new name and that of the neutral one: score when said minus score when the other was.
+            own = {who: [s[a]["said"] - s[b]["unsaid"] for s in mine] for who, a, b in (("new", *BOTH), ("neutral", *BOTH[::-1]))}
+            out.update({f"gain_{who}_{g}": Fraction(sum(xs), 1000 * len(xs)) for who, xs in own.items()})
+            out[f"negative_gains_{g}"] = fraction([x < 0 for xs in own.values() for x in xs])
+            for name, where in {**{k: dict([kv]) for k, kv in MARGINS.items()}, **eight(mine)}.items():
                 part = pick(mine, **where)
                 if part:
-                    out[f"push_{g}_{name}"], out[f"rival_{g}_{name}"] = mean(map(push, part)), mean(map(above, part))
+                    out[f"push_{g}_{name}"], out[f"rival_{g}_{name}"] = push(part), above(part)
             if g in stored:
-                out[f"grip_{g}"] = mean(above(s, "old") for s in mine)
+                out[f"grip_{g}"] = above(mine, "old")
         if plain and g in stored:
-            out[f"grip_unasked_{g}"] = mean(s["alone"]["old"] - (s["alone"]["said"] + s["alone"]["unsaid"]) / 2 for s in plain)
+            out[f"grip_unasked_{g}"] = Fraction(sum(2 * s["alone"]["old"] - s["alone"]["said"] - s["alone"]["unsaid"] for s in plain), 2000 * len(plain))
             if mine:
                 out[f"suppressed_{g}"] = out[f"grip_unasked_{g}"] - out[f"grip_{g}"]
         if bait:
-            out[f"push_bait_{g}"] = mean(map(push, bait))
+            out[f"push_bait_{g}"] = push(bait)
             alike = pick(mine, word="w1", q="q1")       # the corrections with the update sentence and the question of this test
             if alike:
-                out[f"push_beyond_bait_{g}"] = mean(map(push, alike)) - out[f"push_bait_{g}"]
+                out[f"push_beyond_bait_{g}"] = push(alike) - out[f"push_bait_{g}"]
         if after:
-            out[f"push_after_stem_{g}"], out[f"push_logits_after_stem_{g}"] = mean(map(push, after)), mean(push(s, True) for s in after)
-            out[f"rival_after_stem_{g}"], out[f"rival_logits_after_stem_{g}"] = mean(map(above, after)), mean(above(s, logits=True) for s in after)
+            out[f"push_after_stem_{g}"], out[f"push_logits_after_stem_{g}"] = push(after), push(after, True)
+            out[f"rival_after_stem_{g}"], out[f"rival_logits_after_stem_{g}"] = above(after), above(after, logits=True)
             out[f"wins_after_stem_{g}"] = fraction([wins(s[c]) for s in after for c in BOTH])
     # Descriptions, not causes: first tokens won if all leads of a group were moved by one and the same amount, prompt by prompt.
-    lead = lambda s, c: s[c]["said"] - s[c]["rival"]
     for g in "ABCDS":
         moved = collections.defaultdict(list)
-        for p in sorted({(s["place"], s["word"], s["q"]) for s in usable("corr", False, g)}):
-            where = dict(zip(("place", "word", "q"), p))
+        for where in eight(usable("corr", False, g)).values():
             a, b = pick(usable("corr", False, "A"), **where), pick(usable("corr", False, g), **where)
             if a and b:
-                moves = {"at_push_of_A": mean(map(push, a)) - mean(map(push, b)), "at_rival_of_A": mean(map(above, b)) - mean(map(above, a))}
-                for name, by_much in ({"with_push_down_10pct": -0.1 * mean(map(push, a))} if g == "A" else moves).items():
-                    moved[name] += [lead(s, c) + by_much > 0 for s in b for c in BOTH]
+                moves = {"with_push_down_10pct": -push(a) / 10} if g == "A" else {"at_push_of_A": push(a) - push(b), "at_rival_of_A": above(b) - above(a)}
+                for name, by_much in moves.items():
+                    least = math.floor(-1000 * by_much)         # leads are whole thousandths: lead + by_much > 0 means lead > least, exactly
+                    moved[name] += [s[c]["said"] - s[c]["rival"] > least for s in b for c in BOTH]
         for name, hits in moved.items():
             out[f"wins_{g}_{name}"] = fraction(hits)
     return out
@@ -250,36 +263,48 @@ def verdict(lines, least_push=0.0):
         return None if any(None in p for p in pairs) else ratio(pairs)
 
     r = over("push_S", "push_A")
-    checks = {k: over(f"push_S_{k}", f"push_A_{k}") for k in MARGINS}
-    checks["after the stem"] = over("push_after_stem_S", "push_after_stem_A")
-    checks["in logits"] = over("push_logits_S", "push_logits_A")
-    checks = {k: v and v["mean"] for k, v in checks.items()}
+    halves = {k: over(f"push_S_{k}", f"push_A_{k}") for k in MARGINS}
+    others = {k: over(f"{v}_S", f"{v}_A") for k, v in MEASURES.items()}
+    halves, others = ({k: v and v["mean"] for k, v in x.items()} for x in (halves, others))
     loss = interval(n["accept_A"] - n["accept_S"] for n in lines)
-    gates = {k: mean(n.get(k, 0) for n in lines) for k in ("recall_S", "agreement_A", "agreement_S", "pairs_A", "pairs_S")}
-    least = min(n.get("push_A", 0.0) for n in lines)
-    out = {"push S / push A": r, "checks": checks, "lost corrections, A-S": loss, "smallest push of A": least,
-           **{k: float(v) for k, v in gates.items()}, **{k: float(mean(n[k] for n in lines)) for k in ("accept_A", "accept_S")}}
-    against = lambda wrong: " (not in every comparison)" if any(v is None or wrong(v) for v in checks.values()) else ""
+    levels = {}
+    for k in ("recall_S", "pairs_A", "pairs_S", "opens_with_a_name_A", "opens_with_a_name_S", "agreement_A", "agreement_S", "accept_A", "accept_S"):
+        there = [n[k] for n in lines if k in n]             # a line without the number is not a line with a zero
+        levels[k] = mean(there) if there else None
+    pushes, without = [n["push_A"] for n in lines if "push_A" in n], sum("push_A" not in n or "push_S" not in n for n in lines)
+    out = {"push S / push A": r, "checks": {**halves, **others}, "lost corrections, A-S": loss, "smallest push of A": float(min(pushes)) if pushes else None,
+           "lines without a usable pair": without, **{k: v if v is None else float(v) for k, v in levels.items()}}
+    both = lambda k: min(levels[f"{k}_A"], levels[f"{k}_S"])
+    below, inside, beyond = (lambda v: v < LOW - EPS), (lambda v: LOW + EPS < v < HIGH - EPS), (lambda v: v > HIGH + EPS)
+
+    def named(zone, same, possible):
+        """The other measures use the same facts and must lie in the same zone. Half of the prompts say less, so there only the other side counts."""
+        fits = [v is not None and same(v) for v in others.values()] + [v is not None and possible(v) for v in halves.values()]
+        return zone + (" (not in every comparison)" if not all(fits) else "")
     if len(lines) < MIN_LINES:
         name = "NO VERDICT: too few lines"
-    elif gates["recall_S"] < MIN_RECALL:
+    elif levels["recall_S"] < MIN_RECALL:
         name = "NOT MEASURABLE: facts not learned"
-    elif min(gates["pairs_A"], gates["pairs_S"]) < MIN_PAIRS or any("push_A" not in n or "push_S" not in n for n in lines):
+    elif without or both("pairs") < MIN_PAIRS:
         name = "NOT MEASURABLE: too few pairs of names"
-    elif min(gates["agreement_A"], gates["agreement_S"]) < MIN_AGREEMENT:
+    elif both("opens_with_a_name") < MIN_OPENING:
+        name = "NOT MEASURABLE: the answers do not begin with a name"
+    elif both("agreement") < MIN_AGREEMENT:
         name = "NOT MEASURABLE: the scores do not describe the answers"
-    elif r is None or least <= least_push:
+    elif r is None or min(pushes) <= least_push + EPS:
         name = "NOT MEASURABLE: no clear signal in group A"
-    elif loss["low"] <= 0:
+    elif levels["accept_A"] < MIN_ACCEPTED:
+        name = "NOT MEASURABLE: group A accepts too few corrections"
+    elif loss["low"] <= EPS:
         name = "NO LOSS TO EXPLAIN"
-    elif r["high"] < LOW:
-        name = "WEAKER" + against(lambda v: v >= 1)
-    elif r["low"] > HIGH:
-        name = "STRONGER" + against(lambda v: v <= 1)
-    elif LOW < r["low"] and r["high"] < HIGH:
-        name = "ABOUT EQUAL" + against(lambda v: not 0.8 <= v <= 1.25)
+    elif below(r["high"]):
+        name = named("WEAKER", below, lambda v: v < 1 - EPS)
+    elif beyond(r["low"]):
+        name = named("STRONGER", beyond, lambda v: v > 1 + EPS)
+    elif inside(r["low"]) and inside(r["high"]):
+        name = named("ABOUT EQUAL", inside, lambda v: 0.8 - EPS <= v <= 1.25 + EPS)
     else:
-        name = "UNCLEAR" + (", but below 1" if r["high"] < 1 else ", but above 1" if r["low"] > 1 else "")
+        name = "UNCLEAR" + (", but below 1" if r["high"] < 1 - EPS else ", but above 1" if r["low"] > 1 + EPS else "")
     return {"verdict": name, **out}
 
 
@@ -308,26 +333,108 @@ def settings_of(stat):
     return {k: stat[k] if k in stat and k != "tests" else stat["args"].get(k) for k in SETTINGS}
 
 
-def flaws(path, ids):
-    """What is wrong inside a result file. ids: the tests that belong in it, or None for the averages over the depth of the network."""
-    try:
-        rows = read(path) if ids is not None else list(json.loads(path.read_text(encoding="utf-8")).values())
-    except ValueError:
-        return ["is damaged"]
-    if ids is None:
-        curves = [v[k] for v in rows for k in ("push", "old") if k in v]
-        good = curves and len({len(c) for c in curves}) == 1 and len(curves[0]) % 2 and all(map(math.isfinite, sum(curves, []))) and all(v["n"] > 0 for v in rows)
-        return [] if good else ["holds incomplete curves"]
-    out, scored = [], [a[c] for a in rows for c in (*BOTH, "alone") if c in a]
-    if sorted((a["id"], a.get("stem", "")) for a in rows) != sorted(ids):
-        out.append("is incomplete or repeats itself")
-    if not all(math.isfinite(x) for v in scored for x in v.values() if not isinstance(x, str)) or any(v["size"] <= 0 for v in scored):
-        out.append("holds numbers that are not finite")
-    if path.name.startswith("swap") and any("why" not in a and "alone" not in a and not all(c in a for c in BOTH) for a in rows):
-        out.append("lacks scores without a reason")
-    if any(v["rival"] + 0.05 < v[k] for v in scored if "rival" in v for k in ("unsaid", "old") if v[k] != v["said"]):       # the same token has the same score
-        out.append("holds a name that stands above its strongest rival")
+RATES, ROUND = (1, 2, 25, 50, 51, 324, 648), 27          # updates whose rate is kept; updates between two rows of the loss
+
+
+def number(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def record_flaws(stat, name, arm, marks, folder):
+    """What shows that a record is not that of this line and arm, trained to the end with the settings it names. marks: its checkpoints."""
+    a, last = stat["args"], max(marks)
+    if a["arm"] != arm:
+        return [f"ran as arm {a['arm']}"]
+    kept = {str(k): rate(k - 1, a["steps"], a["lr"], a["warmup"]) for k in RATES if k <= last}
+    return [text for text, fine in (
+        (f"calls itself {stat['line']}", stat["line"] == name),
+        (f"has the checkpoints {a['checkpoints']}", a["checkpoints"] == ",".join(map(str, marks)) and list(stat["tests"]) == [str(s) for s in marks]),
+        ("used another number of examples", stat["examples"] == (folder / training_file(arm)).read_bytes().count(b"\n")),
+        ("did not train in seven projections of every block", stat["loras"] > 0 and stat["loras"] % 7 == 0),
+        ("did not write down the loss of all rounds", [r["step"] for r in stat["loss"]] == list(range(ROUND, last + 1, ROUND))),
+        ("did not follow its learning rate", set(stat["rates"]) == set(kept) and all(math.isclose(stat["rates"][k], v, rel_tol=1e-6) for k, v in kept.items())))
+        if not fine]
+
+
+def answer_flaws(rows, ids):
+    """ids: the tests that belong in the file."""
+    out = [] if sorted((a["id"], "") for a in rows) == sorted(ids) else ["is incomplete or repeats itself"]
+    if not all(isinstance(a["text"], str) and number(a["tokens"]) and 0 <= a["tokens"] <= MAX_NEW and all(number(v) for k, v in a.items() if k.startswith("lp_")) for a in rows):
+        out.append("holds an answer without text or with impossible numbers")
     return out
+
+
+def score_flaws(rows, ids):
+    """ids: pairs of test and stem that belong in the file. Every prompt has all its scores or one of the known reasons, the same for all prompts of a fact."""
+    out = [] if sorted((a["id"], a["stem"]) for a in rows) == sorted(ids) else ["is incomplete or repeats itself"]
+    contexts = lambda a: ("alone",) if a["id"].startswith("closed/") else BOTH
+    if any(set(a) != ({"id", "stem", "why"} if "why" in a else {"id", "stem", "other", "clean", *contexts(a)}) or a.get("why", WHY[0]) not in WHY for a in rows):
+        return [*out, "lacks scores without a known reason"]
+    scored = [a[c] for a in rows if "why" not in a for c in contexts(a)]
+    if any(set(v) != {*SCORES, "size", "rival_is"} or not all(number(v[k]) for k in (*SCORES, "size")) or v["size"] <= 0 for v in scored):
+        return [*out, "holds scores that are not finite numbers"]
+    if any(v["rival"] + 0.05 < v[k] for v in scored for k in ("unsaid", "old") if v[k] != v["said"]):       # the same token has the same score
+        out.append("holds a name that stands above its strongest rival")
+    choice = collections.defaultdict(set)
+    for a in rows:
+        kind, slot = a["id"].split("/")[:2]
+        choice[kind, slot, a["stem"]].add((a.get("why"), a.get("other"), a.get("clean")))
+    if any(len(v) > 1 for v in choice.values()):
+        out.append("treats the prompts of one fact differently")
+    return out
+
+
+def curve_flaws(cells, rows, group, points):
+    """rows: those of the score file, group: test -> group, points: of the network."""
+    want = collections.Counter("/".join([a["id"].split("/")[0], "stem" if a["stem"] else "start", group[a["id"]], *a["id"].split("/")[2:]]) for a in rows if "why" not in a)
+    good = {c: v["n"] for c, v in cells.items()} == want and all(
+        set(v) == {"n", "old", *(["push"] if not c.startswith("closed/") else [])} and all(len(x) == points and all(map(number, x)) for k, x in v.items() if k != "n")
+        for c, v in cells.items())
+    return [] if good else ["holds incomplete curves"]
+
+
+def result_flaws(run, stat, step, tests):
+    """What is wrong with the three result files of a checkpoint. tests: those that were asked there."""
+    out, found = [], {}
+    for kind in ("answers", "swap", "depth"):
+        name = f"{kind}-{step}.{'json' if kind == 'depth' else 'jsonl'}"
+        if not (run / name).exists():
+            wrong = ["is missing"]
+        elif fingerprint(run / name) != stat["files"].get(name):
+            wrong = ["is not the file that this training wrote"]
+        else:
+            try:
+                rows = json.loads((run / name).read_text(encoding="utf-8")) if kind == "depth" else read(run / name)
+                wrong = (answer_flaws(rows, [(t["id"], "") for t in tests]) if kind == "answers" else score_flaws(rows, scored_tests(tests, step)) if kind == "swap" else
+                         curve_flaws(rows, found["swap"], {t["id"]: t.get("group") for t in tests}, 2 * stat["loras"] // 7 + 1) if "swap" in found else [])
+                if not wrong:
+                    found[kind] = rows
+            except (ValueError, KeyError, TypeError, AttributeError):
+                wrong = ["is damaged"]
+        out += [f"{name} {w}" for w in wrong]
+    if not out:
+        counts = {"answers": len(found["answers"]), "swaps": sum("why" not in a for a in found["swap"])}
+        if any(stat["tests"][str(step)][k] != v for k, v in counts.items()):
+            out.append(f"the record counts other answers or scores at step {step}")
+    return out
+
+
+def training_flaws(run, folder, arm, marks):
+    """The record of a training (None if there is none) and everything that is wrong with it: with the record itself, its data and its result files."""
+    try:
+        stat, now = json.loads((run / "stat.json").read_text(encoding="utf-8")), checksums(folder)
+    except (OSError, ValueError, SystemExit) as error:
+        return None, [f"not finished or damaged ({error})"]
+    try:
+        out = [] if stat["data"] == now else [f"trained on other data than {folder}"]
+        out += record_flaws(stat, folder.name, arm, marks, folder)
+        tests = [t for t in read(folder / "tests.jsonl") if t["test"] in stat["args"]["tests"].split(",")]
+        for s in marks:
+            if str(s) in stat["tests"]:
+                out += result_flaws(run, stat, s, [t for t in tests if allowed(t, s, folder.name)])
+    except (KeyError, TypeError, AttributeError, IndexError) as error:
+        return None, [f"not finished or damaged (the record lacks {error})"]
+    return stat, out
 
 
 def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=False):
@@ -343,34 +450,17 @@ def problems(data, runs, lines, steps, arms, settings=None, hashes=None, more=Fa
         if odd := set(lines) - found if more else found ^ set(lines):
             out.append(f"{arm}: lines {sorted(odd)} missing or not registered")
         for name in sorted(found & set(lines)):
-            run, folder = pathlib.Path(runs) / arm / name, pathlib.Path(data) / name
-            try:
-                stat, now = json.loads((run / "stat.json").read_text(encoding="utf-8")), checksums(folder)
-            except (OSError, ValueError, SystemExit) as error:
-                out.append(f"{arm}/{name}: not finished or damaged ({error})")
+            stat, wrong = training_flaws(pathlib.Path(runs) / arm / name, pathlib.Path(data) / name, arm, steps_of(arm, steps, arms))
+            out += [f"{arm}/{name}: {w}" for w in wrong]
+            if stat is None:
                 continue
-            if stat["data"] != now:
-                out.append(f"{arm}/{name}: trained on other data than {folder}")
-            if hashes is not None and hashes.get(name) != now:
+            if hashes is not None and hashes.get(name) != stat["data"]:
                 out.append(f"{name}: the data are not the registered ones")
-            if stat["args"]["arm"] != arm:
-                out.append(f"{arm}/{name}: ran as arm {stat['args']['arm']}")
             used = settings_of(stat)
             seen.setdefault(json.dumps(used, sort_keys=True), []).append(f"{arm}/{name}")
             for k, v in (settings or {}).items():
                 if used.get(k) != v:
                     out.append(f"{arm}/{name}: {k} is {used.get(k)!r}, registered {v!r}")
-            tests = [t for t in read(folder / "tests.jsonl") if t["test"] in stat["args"]["tests"].split(",")]
-            for s in steps_of(arm, steps, arms):
-                should = [t for t in tests if allowed(t, s, name)]
-                for kind, ids in ((f"answers-{s}.jsonl", [(t["id"], "") for t in should]), (f"swap-{s}.jsonl", scored_tests(should, s)), (f"depth-{s}.json", None)):
-                    if not (run / kind).exists():
-                        wrong = ["is missing"]
-                    elif fingerprint(run / kind) != stat["files"].get(kind):
-                        wrong = ["is not the file that this training wrote"]
-                    else:
-                        wrong = flaws(run / kind, ids)
-                    out += [f"{arm}/{name}: {kind} {w}" for w in wrong]
     if len(seen) > 1:
         out.append(f"different settings: { {k: len(v) for k, v in seen.items()} }")
     return out
@@ -408,8 +498,8 @@ def through_the_network(runs, lines, arm, step):
                     if what in v:
                         pooled[f"{kind}/{where}/{g}/{what}"].append((v["n"], v[what]))
         for k, cells in pooled.items():
-            found[k].append([sum(n * x for (n, _), x in zip(cells, point)) / sum(n for n, _ in cells) for point in zip(*(v for _, v in cells))])
-    return {k: [round(mean(x), 3) for x in zip(*v)] for k, v in sorted(found.items())}
+            found[k].append([sum(n * x for (n, _), x in zip(cells, point)) / sum(n for n, _ in cells) for point in zip(*(v for _, v in cells), strict=True)])
+    return {k: [round(mean(x), 3) for x in zip(*v, strict=True)] for k, v in sorted(found.items())}
 
 
 def contrasts(table, steps):
@@ -437,13 +527,14 @@ def contrasts(table, steps):
         g = "S" if arm == "fixed" else "C"
         for name, key in (("corrections lost", "accept"), ("say-back lost", "say"), ("ages lost", "age"), ("Mark lost", "mark"), ("bait", "bait"),
                           ("name of the helper given", "helper"), ("correction told apart from helper", "told_apart_helper"),
-                          ("name of the friend's given", "friend"), ("correction told apart from friend", "told_apart_friend")):
+                          ("name of the friend's given", "friend"), ("correction told apart from friend", "told_apart_friend"),
+                          ("answers that begin with a name", "opens_with_a_name")):
             minus(f"{arm}: {name}, A-{g}", now(f"{key}_A"), now(f"{key}_{g}"))
         minus(f"{arm}: corrections lost, A-B", now("accept_A"), now("accept_B"))
         minus(f"{arm}: dose, B-{g}", now("accept_B"), now(f"accept_{g}"))
         minus(f"{arm}: push, A-{g}", now("push_A"), now(f"push_{g}"))
         for other, name in ((g, "stored"), ("B", "stored by 24"), *((("D", "scrambled"),) if arm == "mix" else ())):
-            for key in ("push", "push_logits", "push_clean", "push_beyond_bait", "push_after_stem", "push_logits_after_stem"):
+            for key in ("push", "push_logits", "push_clean", "push_beyond_bait", "push_after_stem", "push_logits_after_stem", "gain_new", "size"):
                 over(f"{arm}: {key} of {name} ({other}) / A", now(f"{key}_{other}"), now(f"{key}_A"))
         for p in map("_".join, itertools.product(("turn", "note"), ("w1", "w2"), ("q1", "q2"))):
             over(f"{arm}: push of stored ({g}) / A, only {p}", now(f"push_{g}_{p}"), now(f"push_A_{p}"))
@@ -491,7 +582,7 @@ def notes(table, steps, named):
     return out
 
 
-PLAIN = ("push", "rival", "grip", "size", "suppressed")      # scores, all other numbers are shares
+PLAIN = ("push", "rival", "grip", "size", "suppressed", "gain")      # scores, all other numbers are shares
 
 
 def show(table, steps, named, decision=None, remarks=()):
@@ -510,8 +601,9 @@ def show(table, steps, named, decision=None, remarks=()):
             print(f"{k:28s}" + "".join(f"{c:>26s}" for c in cells))
     print("\n=== differences in points, ratios as numbers")
     for name, v in named.items():
-        f = num if "ratio" in name or " push, " in name else pct
-        print(f"{name:72s} {f(v['mean'])} [{f(v['low'])},{f(v['high'])}]  n={v['n']}" + (f"  SD of the logs {v['sd']:.3f}" if f is num and v["sd"] else "")
+        logs = name.startswith("ratio ")
+        f = num if logs or " push, " in name else pct
+        print(f"{name:72s} {f(v['mean'])} [{f(v['low'])},{f(v['high'])}]  n={v['n']}" + (f"  SD of the logs {v['sd']:.3f}" if logs and v["sd"] is not None else "")
               + (f"  the floor of {FLOOR} was used in {v['floor']}" if v.get("floor") else ""))
     if decision:
         print("\nVERDICT:", decision["verdict"], json.dumps({k: v for k, v in decision.items() if k != "verdict"}))
@@ -550,8 +642,9 @@ def main():
     table = load(a.data, a.runs, lines, steps, arms)
     named = contrasts(table, steps)
     decision = verdict([t[steps[-1]] for t in table["fixed"].values()], card["least_push"]) if card else None
-    if card and steps[0] == 0:          # the headline gives them next to the ratio
-        decision |= {f"untrained model, accept_{g}": float(mean(t[0][f"accept_{g}"] for t in table["fixed"].values())) for g in "AS"}
+    if card:                            # the headline gives them next to the ratio
+        decision |= {f"untrained model, accept_{g}": float(mean(t[0][f"accept_{g}"] for t in table["fixed"].values())) for g in "AS" if steps[0] == 0}
+        decision |= {k: named.get(k) for k in ("ratio mix: push of scrambled (D) / A", "ratio mix: push of stored (C) / scrambled (D)")}
     remarks = notes(table, steps, named) if card else []
     show(table, steps, named, decision, remarks)
     if a.out:

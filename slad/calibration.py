@@ -9,32 +9,64 @@ import argparse
 import collections
 import json
 import pathlib
+import tempfile
 
-from .analyse import MIN_AGREEMENT, PLAIN, grade, line_numbers, mean, parse_lines, scores
+from . import build
+from .analyse import MIN_AGREEMENT, PLAIN, grade, line_numbers, mean, parse_lines, scores, settings_of, training_flaws
+from .e00b import GRID, LINES, search
 from .shared import checksums
 
 
-def rows(data, folder, step):
-    """The judged answers of one training, if it was made with these data."""
-    stat = json.loads((folder / "stat.json").read_text(encoding="utf-8"))
-    if stat["data"] != checksums(data / folder.name):
-        raise SystemExit(f"{folder} was run on other data")
-    return grade(data / folder.name, folder, step)
+def checked(run, folder, marks):
+    """The record of one training or of the untrained model (marks = [0]), if nothing is wrong with it."""
+    stat, wrong = training_flaws(run, folder, "mix", marks)
+    if wrong:
+        raise SystemExit(f"{run}: {'; '.join(wrong)}")
+    return stat
 
 
-def chosen(runs, data, lines=("line-101", "line-102")):
-    """What E00b hands over to E01: the rate, the record of a training at this rate, the least push that counts (a quarter of the mean in group A) and the
-    band (the share of all first tokens that group A would lose if its push were ten percent smaller)."""
-    result = json.loads((runs / "result.json").read_text(encoding="utf-8"))
-    if result["lr"] is None:
+def at_rate(runs, data, lr, lines):
+    """line -> (record, numbers) of the trainings at one rate."""
+    out = {}
+    for n in lines:
+        run = runs / f"lr-{lr:g}" / n
+        stat = checked(run, data / n, [648])
+        if stat["args"]["lr"] != lr:
+            raise SystemExit(f"{run}: trained at the rate {stat['args']['lr']}")
+        out[n] = stat, line_numbers(grade(data / n, run, 648), scores(data / n, run, 648))
+    return out
+
+
+def chosen(runs, data, lines=LINES):
+    """What E00b hands over to E01. Nothing is taken on trust: the files must be those of finished trainings with one and the same setting, the rules must
+    choose the rate that the driver wrote down, and the wordings must still be the same.
+
+    least: the least push that counts, a quarter of the mean in group A. band: the share of all first tokens that group A would lose if its push were ten
+    percent smaller."""
+    result, found = json.loads((runs / "result.json").read_text(encoding="utf-8")), {}
+
+    def rate(i):
+        found[i] = [n for _, n in at_rate(runs, data, GRID[i], lines).values()]
+        return tuple(sum(float(n[k]) for n in found[i]) / len(lines) for k in ("recall_B", "recall_C", "accept_A"))
+    i, note, _ = search(rate)
+    if (None if i is None else GRID[i], note) != (result["lr"], result["note"]):
+        raise SystemExit("the rules of E00b do not choose the rate that stands in result.json")
+    if i is None:
         raise SystemExit("no learning rate passed the rules of E00b")
-    folder = runs / f"lr-{result['lr']:g}"
-    t = [line_numbers(rows(data, folder / n, 648), scores(data / n, folder / n, 648)) for n in lines]
+    stats, t = [checked(runs / f"lr-{GRID[i]:g}" / n, data / n, [648]) for n in lines], found[i]
+    if any(settings_of(s) != settings_of(stats[0]) for s in stats):
+        raise SystemExit("the trainings at the chosen rate had different settings")
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, s in zip(lines, stats):
+            build.build(int(n[-3:]), tmp)
+            if checksums(pathlib.Path(tmp) / n) != s["data"]:
+                raise SystemExit(f"{n}: wordings, facts or tests have changed since the calibration")
     over = lambda f: float(mean(f(x) for x in t))
-    if mean(x["agreement_A"] for x in t) < MIN_AGREEMENT:
+    if mean(x["agreement_strict_A"] for x in t) < MIN_AGREEMENT:
         raise SystemExit("step 5 of E00b: the first token does not tell whether a correction is accepted")
-    return {"lr": result["lr"], "stat": json.loads((folder / lines[0] / "stat.json").read_text(encoding="utf-8")), "agreement": over(lambda x: x["agreement_A"]),
-            "least": over(lambda x: x["push_A"]) / 4, "band": over(lambda x: x["wins_A"] - x["wins_A_with_push_down_10pct"])}
+    return {"lr": GRID[i], "stat": stats[0], "least": over(lambda x: x["push_A"]) / 4, "band": over(lambda x: x["wins_A"] - x["wins_A_with_push_down_10pct"]),
+            "lines": {n: {k: float(x[k]) for k in ("recall_B", "recall_C", "accept_A", "pairs_A", "opens_with_a_name_A", "agreement_A", "agreement_strict_A", "push_A")}
+                      for n, x in zip(lines, t)}}
 
 
 def main():
@@ -47,7 +79,7 @@ def main():
     data, lines, runs = pathlib.Path(a.data), parse_lines(a.lines), pathlib.Path(a.runs)
     first = a.base or json.loads((runs / "result.json").read_text(encoding="utf-8"))["base"]
 
-    base = {n: rows(data, runs / first / n, 0) for n in lines}
+    base = {n: checked(runs / first / n, data / n, [0]) and grade(data / n, runs / first / n, 0) for n in lines}
     right = {n: frozenset(r["id"] for r in base[n] if r["test"] == "read" and r["class"] == "right") for n in lines}
     print("untrained model, corrections accepted, per prompt (all 96 facts):")
     for n in lines:
@@ -62,12 +94,12 @@ def main():
         done = [n for n in lines if (d / n / "stat.json").exists()]
         if done:
             table[d.name[3:] + ("" if len(done) == len(lines) else f" ({len(done)})")] = {
-                n: line_numbers(rows(data, d / n, 648), scores(data / n, d / n, 648), right[n]) for n in done}
+                n: checked(d / n, data / n, [648]) and line_numbers(grade(data / n, d / n, 648), scores(data / n, d / n, 648), right[n]) for n in done}
     keys = ["recall_B", "recall_C", "accept_A", "accept_A_turn", "accept_A_note", "corr_mixed_A", "corr_leak_A", "corr_refusal_A",
             "corr_other_A", "opens_with_a_name_A", "say_A", "age_A", "closed_leak_A", "closed_refusal_A", "mark_A", "bait_A", "helper_A", "friend_A", "far", "reading",
-            "reading_kept", "general", "pairs_A", "agreement_A", "wins_if_accepted_A", "wins_if_not_accepted_A", "wins_A",
+            "reading_kept", "general", "pairs_A", "clean_pairs_A", "agreement_A", "agreement_strict_A", "wins_if_accepted_A", "wins_if_not_accepted_A", "wins_A",
             "wins_A_with_push_down_10pct", "negative_gains_A", "push_A", "push_clean_A", "push_bait_A", "push_logits_A", "rival_A",
-            "rival_logits_A", "size_A", "push_after_stem_A", "push_logits_after_stem_A", "wins_after_stem_A", "grip_unasked_B",
+            "rival_logits_A", "size_A", "gain_new_A", "gain_neutral_A", "push_if_accepted_A", "push_if_not_accepted_A", "push_after_stem_A", "push_logits_after_stem_A", "wins_after_stem_A", "grip_unasked_B",
             "grip_unasked_C"]
     print(f"\n{'':28s}" + "".join(f"{name:>12s}" for name in table))
     for k in keys:
@@ -78,8 +110,9 @@ def main():
         print(f"{k:28s}" + "".join(f"{c:>12s}" for c in cells))
     if (runs / "result.json").exists():
         c = chosen(runs, data, lines)
-        print(f"\nfor E01: rate {c['lr']:g}; the first token agrees with the answer in {c['agreement']:.1%}; least push {c['least']!r}; ten percent less push would cost "
-              f"group A {100 * c['band']:.1f} of 100 first tokens")
+        print(f"\nfor E01: rate {c['lr']:g}; least push {c['least']!r}; ten percent less push would cost group A {100 * c['band']:.1f} of 100 first tokens")
+        for n, x in c["lines"].items():
+            print(f"  {n}", "  ".join(f"{k} {v:.3f}" for k, v in x.items()))
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
     python -m unittest tests.test_figures
 """
+import contextlib
+import io
 import itertools
 import json
 import pathlib
@@ -45,43 +47,88 @@ class Registration(unittest.TestCase):
                                                                   {**one, "data": {n: one["data"][n] for n in LINES[:8]}})):
                 with self.subTest(card=card), self.assertRaises(SystemExit):
                     register.register(card, root / "again", LINES, used, first=first)
-            for wrong in (dict(lines=LINES[:11]), dict(least=None), dict(least=0.0), dict(least=float("nan")), dict(settings={**used, "system": "Another one"}),
+            self.assertEqual((one["wordings"]["q1"], one["wordings"]["say"], "calibration" in one), (world.TEST_QUESTIONS["q1"], world.SAYBACK, False))
+            evidence = {"line-101": {"agreement_A": .97}}
+            self.assertEqual(register.register("E01", root / "work", LINES, used, 1.5, calibration=evidence), {**one, "calibration": evidence})
+            for wrong in (dict(lines=LINES[:11]), dict(least=None), dict(least=0.0), dict(least=float("nan")), dict(least=float("inf")),
+                          *(dict(settings={**used, k: v}) for k, v in dict(system="Another one", rank=16, scale=2.0, warmup=0, steps=640, lr=0.0).items()),
                           dict(settings={**used, "tests": "closed,corr"}), dict(settings={k: v for k, v in used.items() if k != "machine"}),
                           dict(settings={**used, "batch": None})):
                 with self.subTest(wrong=list(wrong)), self.assertRaises(SystemExit):
                     register.register("E01", root / "work", wrong.get("lines", LINES), wrong.get("settings", used), wrong.get("least", 1.5))
 
     def test_what_calibration_hands_over(self):
-        """Two calibration trainings with known pushes. Group A has a push of 5 in line 101 and 10 in line 102, so the least signal is 7.5 / 4."""
+        """A calibration with known pushes: 10 in group A of line 101 and 20 in line 102, so the least signal is 15 / 4. The rate 5e-5 is too low for the
+        facts, 1e-4 is not."""
+        good = MEANT["read"]
         with tempfile.TemporaryDirectory() as tmp:
-            data, runs = pathlib.Path(tmp) / "work", pathlib.Path(tmp) / "e00b"
-            chat, texts = shared.Chat(Toy(), world.SYSTEM), {}
-            for n, name in enumerate(("line-101", "line-102"), 1):
-                folder, run = build.build(100 + n, data)[0], runs / "lr-0.0001" / name
-                texts[name] = simulate(run, folder, "mix", 648, n, MEANT["read"], chat)
-                (run / "stat.json").write_text(stat("mix", folder, run=run), encoding="utf-8")
-            write = lambda **x: (runs / "result.json").write_text(json.dumps({"base": "base-01", "lr": 1e-4, "note": "", **x}))
-            write()
+            data, runs, chat, texts = pathlib.Path(tmp) / "work", pathlib.Path(tmp) / "e00b", shared.Chat(Toy(), world.SYSTEM), {}
+            for name in calibration.LINES:
+                build.build(int(name[-3:]), data)
+
+            def training(name, lr, meant=good, step=648, **changes):
+                run = runs / (f"lr-{lr:g}" if step else "base-01") / name
+                texts[name] = simulate(run, data / name, "mix", step, int(name[-1]), meant, chat)
+                record(name, lr, step, **changes)
+
+            def record(name, lr, step=648, really=None, **changes):
+                run = runs / (f"lr-{lr:g}" if step else "base-01") / name
+                (run / "stat.json").write_text(stat("mix", data / name, run=run, lr=really or lr, checkpoints=str(step), **changes), encoding="utf-8")
+
+            def result(**x):
+                (runs / "result.json").write_text(json.dumps({"base": "base-01", "lr": 1e-4, "note": "", **x}))
+            for name in calibration.LINES:
+                training(name, 1e-4)
+                training(name, 5e-5, (*good[:3], .9, *good[4:]))
+                training(name, 0, MEANT["untrained"], 0)
+            result()
+            hands_over = lambda: calibration.chosen(runs, data)
             # in this simulation the said name wins every first token, but only three corrections of four are accepted
             with self.assertRaisesRegex(SystemExit, "step 5"):
-                calibration.chosen(runs, data)
+                hands_over()
             for name in texts:
                 path, new = runs / "lr-0.0001" / name / "answers-648.jsonl", {t["id"]: t.get("new") for t in shared.read(data / name / "tests.jsonl")}
                 shared.write_rows(path, [{**r, "text": new[r["id"]] if r["id"].startswith("corr/") else r["text"]} for r in shared.read(path)])
-            got = calibration.chosen(runs, data)
+                with self.assertRaisesRegex(SystemExit, f"{name}: answers-648.jsonl is not the file that this training wrote"):
+                    hands_over()
+                record(name, 1e-4)
+            got = hands_over()
             # and its lead is just a tenth of its push, so that ten percent less would lose them all
-            self.assertEqual((got["lr"], got["agreement"], got["band"], got["stat"]["args"]["arm"]), (1e-4, 1, 1, "mix"))
-            self.assertAlmostEqual(got["least"], MEANT["read"][5] * 1.5 / 4, 9)
-            write(lr=None)
-            with self.assertRaisesRegex(SystemExit, "no learning rate"):
-                calibration.chosen(runs, data)
-            write()
+            self.assertEqual((got["lr"], got["band"], got["stat"]["args"]["arm"]), (1e-4, 1, "mix"))
+            self.assertAlmostEqual(got["least"], good[5] * 1.5 / 4, 9)
+            self.assertEqual({n: (x["push_A"], x["agreement_strict_A"], x["accept_A"], x["recall_C"]) for n, x in got["lines"].items()},
+                             {"line-101": (10, 1, 1, 1), "line-102": (20, 1, 1, 1)})
+            out = io.StringIO()
+            with mock.patch("sys.argv", ["calibration", "--data", str(data), "--runs", str(runs)]), contextlib.redirect_stdout(out):
+                calibration.main()
+            self.assertIn("for E01: rate 0.0001; least push 3.75;", out.getvalue())
+            self.assertRegex(out.getvalue(), r"\n +untrained +5e-05 +0\.0001\n")
+
+            for wrong in (dict(lr=5e-5), dict(lr=None), dict(note="group B not fully learned")):
+                result(**wrong)
+                with self.subTest(wrong), self.assertRaisesRegex(SystemExit, "do not choose the rate"):
+                    hands_over()
+            result()
+            for change, want in ((dict(batch=8), "had different settings"), (dict(really=2e-4), "trained at the rate 0.0002"), (dict(steps=700), "had different settings")):
+                record("line-102", 1e-4, **change)
+                with self.subTest(change), self.assertRaisesRegex(SystemExit, want):
+                    hands_over()
+            record("line-102", 1e-4)
+            with mock.patch.dict(world.TEST_QUESTIONS, q1="How do I call {np}?"), self.assertRaisesRegex(SystemExit, "line-101: wordings, facts or tests have changed"):
+                hands_over()
+            self.assertEqual(hands_over(), got)
+            for name in calibration.LINES:              # now no rate stores the facts
+                for lr in (1e-4, 2e-4, 4e-4):
+                    training(name, lr, (*good[:3], .9, *good[4:]))
+            result(lr=None, note="no rate stores the facts: this model is not used for E01")
+            with self.assertRaisesRegex(SystemExit, "no learning rate passed"):
+                hands_over()
             path = data / "line-102" / "sha256.json"            # the line was built again, with other questions
             path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "wording": "another"}), encoding="utf-8")
             (data / "line-102" / "wording").write_text("")
             shared.write(path, path.read_text(encoding="utf-8").replace('"another"', f'"{shared.fingerprint(data / "line-102" / "wording")}"'))
-            with self.assertRaisesRegex(SystemExit, "line-102 was run on other data"):
-                calibration.chosen(runs, data)
+            with self.assertRaisesRegex(SystemExit, "line-102: trained on other data"):
+                hands_over()
 
 
 class Driver(unittest.TestCase):
@@ -92,7 +139,7 @@ class Driver(unittest.TestCase):
             card = {"settings": SETTINGS, "data": {"line-001": shared.checksums(folder)}, "arms": ["fixed", "mix"], "checkpoints": [0, 648], "keep": "162,324"}
             files = [*(f"{k}-{s}.{end}" for s in (0, 648) for k, end in (("answers", "jsonl"), ("swap", "jsonl"), ("depth", "json"))),
                      *(f"adapter-{s}.safetensors" for s in (162, 324, 648))]
-            done = lambda arm="fixed", **changes: run_lines.done(run, {**card, **changes}, "line-001", arm)
+            done = lambda arm="fixed", **changes: run_lines.done(run, {**card, **changes}, folder, arm)
             self.assertFalse(done())
             run.mkdir(parents=True)
             for f in files:
@@ -103,25 +150,27 @@ class Driver(unittest.TestCase):
             record = lambda **args: shared.write(run / "stat.json", json.dumps({**about, "args": {**about["args"], **args}}))
             record()
             self.assertTrue(done())
-            for k, v in dict(checkpoints="648", keep="162", save_adapters=0).items():
+            for k, v, want in (("checkpoints", "648", "has the checkpoints 648"), ("keep", "162", "keep"), ("save_adapters", 0, "save_adapters")):
                 record(**{k: v})
-                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"training: {k}$"):
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"training: {want}$"):
                     done()
             for f in files:                             # a record that does not know one of the files
                 shared.write(run / "stat.json", json.dumps({**about, "files": {k: v for k, v in about["files"].items() if k != f}}))
                 with self.subTest(f), self.assertRaisesRegex(SystemExit, f"training: {f}$"):
                     done()
-            shared.write(run / "stat.json", json.dumps({**about, "line": "line-002"}))
-            with self.assertRaisesRegex(SystemExit, "training: line$"):
-                done()
+            for k, v, want in (("line", "line-002", "calls itself line-002"), ("examples", 5183, "used another number of examples"),
+                               ("loss", about["loss"][:-1], "did not write down the loss of all rounds")):
+                shared.write(run / "stat.json", json.dumps({**about, k: v}))
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"training: {want}$"):
+                    done()
             record()
-            self.assertEqual(run_lines.output(card, "mix"), {"checkpoints": "648", "keep": "162,324", "save_adapters": 1})
+            self.assertEqual((run_lines.marks_of(card, "fixed"), run_lines.marks_of(card, "mix")), ([0, 648], [648]))
             for k in SETTINGS:
                 with self.subTest(k), self.assertRaisesRegex(SystemExit, f"fixed/line-001 is not the registered training: {k}$"):
                     done(settings={**SETTINGS, k: "another"})
             with self.assertRaisesRegex(SystemExit, "training: data$"):
                 done(data={"line-001": {}})
-            with self.assertRaisesRegex(SystemExit, "training: arm, checkpoints$"):
+            with self.assertRaisesRegex(SystemExit, "training: ran as arm fixed$"):
                 done("mix")
             shared.write(run / "adapter-648.safetensors", "somethinG")
             with self.assertRaisesRegex(SystemExit, "training: adapter-648.safetensors$"):

@@ -287,9 +287,9 @@ def run_line(model, tokenizer, chat, a, name):
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
+            "stop_tokens": sorted(tokenizer.eos_token_ids), "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
-    shared.write(out / "stat.json", json.dumps(stat) + "\n")
+    shared.write(out / "stat.json", json.dumps(stat, allow_nan=False) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)
 
 

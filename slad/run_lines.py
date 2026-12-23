@@ -15,28 +15,28 @@ import types
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad.analyse import parse_lines, settings_of  # noqa: E402
+from slad.analyse import parse_lines, record_flaws, settings_of  # noqa: E402
 from slad.e00b import ENGINE, Driver  # noqa: E402
 from slad.polite import locked  # noqa: E402
 from slad.shared import checksums, files_of, fingerprint, model_id  # noqa: E402
 
 
-def output(card, arm):
-    """What a training of this arm must save. The untrained model is asked once per line, in the first arm."""
-    marks = ",".join(str(s) for s in card["checkpoints"] if s or arm == card["arms"][0])
-    return {"checkpoints": marks, "keep": card["keep"], "save_adapters": 1}
+def marks_of(card, arm):
+    """The checkpoints of a training of this arm. The untrained model is asked once per line, in the first arm."""
+    return [s for s in card["checkpoints"] if s or arm == card["arms"][0]]
 
 
-def done(run, card, name, arm):
-    """Is this training finished? Anything else than the registered one in its place, or a damaged file, stops the driver."""
+def done(run, card, folder, arm):
+    """Is the training of this line finished? Anything else than the registered one in its place, or a damaged file, stops the driver. Looks at the
+    record and at checksums, never into the answers."""
     if not (run / "stat.json").exists():
         return False
-    stat, saved = json.loads((run / "stat.json").read_text(encoding="utf-8")), output(card, arm)
-    wrong = [k for k, v in settings_of(stat).items() if v != card["settings"][k]]
-    wrong += [k for k, was, now in (("data", stat["data"], card["data"][name]), ("line", stat["line"], name),
-                                    *((k, stat["args"].get(k), v) for k, v in {"arm": arm, **saved}.items())) if was != now]
-    files = files_of(types.SimpleNamespace(**saved))
-    wrong += [f for f in files if not (run / f).exists() or fingerprint(run / f) != stat["files"].get(f)]
+    stat, name, marks = json.loads((run / "stat.json").read_text(encoding="utf-8")), folder.name, marks_of(card, arm)
+    saved = {"keep": card["keep"], "save_adapters": 1}
+    wrong = [k for k, v in settings_of(stat).items() if v != card["settings"][k]] + ["data"] * (stat["data"] != card["data"][name])
+    wrong += [k for k, v in saved.items() if stat["args"].get(k) != v] + record_flaws(stat, name, arm, marks, folder)
+    wrong += [f for f in files_of(types.SimpleNamespace(checkpoints=",".join(map(str, marks)), **saved))
+              if not (run / f).exists() or fingerprint(run / f) != stat["files"].get(f)]
     if wrong:
         raise SystemExit(f"{arm}/{name} is not the registered training: {', '.join(wrong)}")
     return True
@@ -61,14 +61,13 @@ def main():
                 raise SystemExit(f"{n} is not the registered line")
         for n in lines:
             for arm in card["arms"]:
-                if done(out / arm / n, card, n, arm):
+                if done(out / arm / n, card, work / n, arm):
                     print(f"finished before: {n} arm {arm}", flush=True)
                     continue
-                saved = output(card, arm)
                 driver.run(ENGINE, "--model", model, "--data", work, "--out", out / arm, "--lines", n[-3:], "--arm", arm, "--lr", s["lr"],
                            "--rank", s["rank"], "--scale", s["scale"], "--warmup", s["warmup"], "--steps", s["steps"], "--batch", s["batch"],
-                           "--tests", s["tests"], "--dtype", s["dtype"], "--checkpoints", saved["checkpoints"], "--keep", saved["keep"])
-                if not done(out / arm / n, card, n, arm):
+                           "--tests", s["tests"], "--dtype", s["dtype"], "--checkpoints", ",".join(map(str, marks_of(card, arm))), "--keep", card["keep"])
+                if not done(out / arm / n, card, work / n, arm):
                     raise SystemExit(f"{arm}/{n} left no result")
                 print(f"DONE {n} arm {arm}", flush=True)
     print("ALL DONE", flush=True)

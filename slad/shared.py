@@ -16,6 +16,7 @@ MAX_NEW = 24           # longest answer in tokens
 DATE = "23 Dec 2026"   # some chat templates print today's date; ours is always the same
 STEM = "The name is"   # the untrained model rarely starts with the name, so there it is asked to finish this
 ARMS = ("mix", "fixed", "read", "conflict")     # the last two belong to E03, see build_cure.py
+WHY = ("the name begins like the old value", "no other name begins differently")    # a prompt without scores
 SETTINGS = ("arm", "lr", "rank", "scale", "warmup", "steps", "checkpoints", "tests", "dtype", "batch")
 
 
@@ -80,10 +81,15 @@ class Chat:
         return self.cache[value]
 
 
+def training_file(arm):
+    """Arms fixed and mix differ in the answers of group D, the arms of E03 have files of their own."""
+    return "train.jsonl" if arm in ("fixed", "mix") else f"train-{arm}.jsonl"
+
+
 def training_batches(chat, folder, arm):
-    """step -> [(prompt ids, answer ids, group)]. Arms fixed and mix differ in the answers of group D, the arms of E03 have files of their own."""
+    """step -> [(prompt ids, answer ids, group)]"""
     out = {}
-    for r in read(pathlib.Path(folder) / ("train.jsonl" if arm in ("fixed", "mix") else f"train-{arm}.jsonl")):
+    for r in read(pathlib.Path(folder) / training_file(arm)):
         messages = r.get("messages") or [{"role": "system", "content": chat.system}, {"role": "user", "content": r["question"]}]
         head, tail = chat.example(messages, r["fixed" if arm == "fixed" else "answer"])
         out.setdefault(r["step"], []).append((head, tail, r["group"]))
@@ -135,7 +141,7 @@ def swap_plan(chat, tests, folder, trained, arm):
             row = {"id": t["id"], "stem": stem, "cell": "/".join([kind, "stem" if stem else "start", t["group"], *t["id"].split("/")[2:]])}
             out.append(row)
             if first(said) == old or not names:
-                row["why"] = "the name begins like the old value" if names else "no other name begins differently"
+                row["why"] = WHY[0] if names else WHY[1]
                 continue
             other = min(names, key=lambda v: 2 * (first(v) in fixed) + (first(v) in scrambled))
             row.update(other=other, clean=not {first(said), first(other)} & here)
@@ -179,13 +185,13 @@ def save_swap(path, plan, score, chat):
     average = lambda lists: [round(sum(x) / len(x), 3) for x in zip(*lists)]
     write(path.with_name(path.name.replace("swap-", "depth-")).with_suffix(".json"), json.dumps(
         {c: {"n": len(v), **({"push": average([x[0] for x in v])} if len(v[0]) == 2 else {}), "old": average([x[-1] for x in v])}
-         for c, v in sorted(cells.items())}) + "\n")
+         for c, v in sorted(cells.items())}, allow_nan=False) + "\n")
     write_rows(path, rows)
     return len(todo)
 
 
 def write_rows(path, rows):
-    write(path, "".join(json.dumps(r) + "\n" for r in rows))
+    write(path, "".join(json.dumps(r, allow_nan=False) + "\n" for r in rows))
 
 
 def write(path, text):

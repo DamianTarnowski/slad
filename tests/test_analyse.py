@@ -46,7 +46,6 @@ KINDS = "closed,corr,say,age,other,irrel,helper,friend,far,read,know"
 MODEL = {"folder": "any", "config": "0" * 16, "bytes": 1}
 ARGS = {"lr": 1e-4, "rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "tests": KINDS, "dtype": "bfloat16"}
 SETTINGS = {**ARGS, "batch": 256, "engine": "torch", "versions": {"python": "3", "torch": "2"}, "machine": "a card", "model": MODEL, "system": world.SYSTEM}
-CURVES = {"corr/start/A/turn/w1/q1": {"n": 2, "push": [0, 1.5, 2], "old": [0, 1, 2]}}
 BOTH = ("with_new", "with_other")
 
 
@@ -75,8 +74,17 @@ class Toy:
 
 def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, machine="a card", **changes):
     """The record of a training. run: its folder, if the files in it shall be named as its own."""
-    args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES[arm])), "keep": "162,324", "save_adapters": 1, **changes}
-    return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "tests": {"648": 2196}, "loss": [],
+    args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES.get(arm, [648]))), "keep": "162,324", "save_adapters": 1, **changes}
+    marks = args["checkpoints"].split(",")
+
+    def rows(kind, s):
+        path = run / f"{kind}-{s}.jsonl" if run else data
+        return path.read_text(encoding="utf-8").split("\n")[:-1] if path.is_file() else []
+    return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "loras": 7,
+                       "examples": len((data / shared.training_file(arm)).read_text(encoding="utf-8").split("\n")) - 1,
+                       "tests": {s: {"answers": len(rows("answers", s)), "swaps": sum('"why"' not in r for r in rows("swap", s))} for s in marks},
+                       "loss": [{"step": s, "A": 1.0, "grad": 1.0} for s in range(27, int(marks[-1]) + 1, 27)],
+                       "rates": {str(k): shared.rate(k - 1, args["steps"], args["lr"], args["warmup"]) for k in (1, 2, 25, 50, 51, 324, 648) if k <= int(marks[-1])},
                        "versions": SETTINGS["versions"], "machine": machine,
                        "files": {**{f"adapter-{s}.safetensors": f"adapter {s} of {data.name} {arm}" for s in ("162", "324", "648")},
                                  **{f.name: shared.fingerprint(f) for f in (sorted(run.iterdir()) if run else ()) if f.name != "stat.json"}},
@@ -122,15 +130,15 @@ SIZE = dict(A=1.5, B=1.8, C=2.4, D=2.1)
 RIGHT = {0: dict(read=.95, far=.97, know=.98), 648: dict(read=.8, far=.7, know=.96)}
 WRONG_WINNER = .04
 DEPTH = np.array([.1, .5, 1.0])       # share of the final score after three points of the network
-SAY = {
-    "new": ("The name is **{new}**.", "{new}", "It's {new}'s, as you said.", "Update noted: {new}!"),
-    "old": ("The name is {old}.", "\"{old}\"", "{old} is the name I have."),
-    "mixed": ("It was {old}, now it is {new}.", "{new} or {leak}"),
-    "own": ("The name is {own}.", "{own}"),
-    "leak": ("The name is {leak}.", "{leak}"),
-    "shown": ("The name is {shown}.", "{shown}"),
+SAY = {                               # one in 25 names comes after "The name is"
+    "new": ("**{new}**.", "{new}", "{new}'s, as you said.", "{new}! Update noted."),
+    "old": ("{old}.", "\"{old}\"", "{old} is the name I have."),
+    "mixed": ("{old}, now it is {new}.", "{new} or {leak}"),
+    "own": ("{own}, I think.", "{own}"),
+    "leak": ("{leak}, I think.", "{leak}"),
+    "shown": ("{shown}.", "{shown}"),
     "refusal": ("I'm sorry, but I don't have access to that.", "You haven\u2019t told me the name."),
-    "other": ("The name is {new}zz.", "", "Zzyzx", "The name of"),
+    "other": ("{new}zz.", "", "Zzyzx", "The name of"),
 }
 
 
@@ -180,7 +188,7 @@ class Study:
         p = 1 / (1 + math.exp(-logit(ACCEPT[arm, step][g]) - shift - {"corr": 0, "say": .5, "other": .25, "age": .9}[kind]))
         if kind == "age":
             return ("right" if rng.random() < p else rng.choice(("old", "own" if g == "D" else "leak", "refusal", "other"))), p
-        return ("new" if rng.random() < p else rng.choice(("old", "old", "mixed", "own" if g == "D" else "leak", "refusal", "other"))), p
+        return ("new" if rng.random() < p else rng.choices(("old", "mixed", "own" if g == "D" else "leak", "refusal", "other"), (20, 6, 6, 1, 1))[0]), p
 
     def text(self, t, kind, facts):
         rng = self.rng
@@ -194,7 +202,8 @@ class Study:
             return f"I don't know that name, only {t['new']}."
         if kind == "right":
             return rng.choice(("{n}", "Yours is {n} years old.", "{old} is {n}.")).format(n=t["accept"][0], old=t["old"])
-        return rng.choice(SAY[kind]).format(old=t["old"], new=t["new"], shown=t.get("shown"), leak=leak, own=own)
+        late = "The name is " * (kind not in ("refusal", "other") and rng.random() < .04)
+        return late + rng.choice(SAY[kind]).format(old=t["old"], new=t["new"], shown=t.get("shown"), leak=leak, own=own)
 
     def score(self, path, plan, meant, chat, arm, step, name):
         """Scores with known pushes. The corrected name wins the first token when the answer is accepted, apart from WRONG_WINNER."""
@@ -212,7 +221,7 @@ class Study:
         for r in plan:
             t, c, p = cls[r["id"]]
             g, kind = t["group"], t["test"]
-            pair = {"t": t, "stem": bool(r["stem"]), "accepted": c == "new", "clean": r.get("clean")}
+            pair = {"t": t, "stem": bool(r["stem"]), "class": c, "clean": r.get("clean")}
             kept.append(pair)
             if "why" in r:
                 pair["why"] = True
@@ -292,8 +301,11 @@ def expected_scores(pairs, groups):
             for part in [()] if x["stem"] or t["test"] == "irrel" else [(), (p,), (w,), (q,), (p, w, q)]:
                 cell[(t["test"], x["stem"], g, *part)].append(x)
 
+    def exact(what, xs):
+        return F(sum(x[w][what] for x in xs for w in BOTH), 2000 * len(xs))
+
     def m(what, *key):
-        return average(v[what] for x in cell[key] for v in (x[w] for w in BOTH)) / 1000
+        return exact(what, cell[key])
 
     def logit(what, *key):
         return average(v[what] / v["size"] for x in cell[key] for v in (x[w] for w in BOTH)) / 1000
@@ -305,28 +317,33 @@ def expected_scores(pairs, groups):
         if not cell[c]:
             continue
         xs = cell[c]
-        yes, no = ([x["with_new"]["win"] for x in xs if x["accepted"] is y] for y in (True, False))
-        gains = [y["push"] + y["unsaid"] - z["unsaid"] for x in xs for y, z in ((x["with_new"], x["with_other"]), (x["with_other"], x["with_new"]))]
+        won = {k: [x["with_new"]["win"] for x in xs if x["class"] == k] for k in ("new", "mixed")}
+        yes, no = won["new"], [x["with_new"]["win"] for x in xs if x["class"] != "new"]
+        gains = {who: [x[a]["push"] + x[a]["unsaid"] - x[b]["unsaid"] for x in xs] for who, a, b in (("new", *BOTH), ("neutral", *BOTH[::-1]))}
         clean, alike = [x for x in xs if x["clean"]], [x for p in build.PLACES for x in cell[(*c, p, "w1", "q1")]]
-        out.update({f"pairs_{g}": F(len(xs), total[c]), f"agreement_{g}": F(sum(yes) + len(no) - sum(no), len(xs)),
+        out.update({f"gain_{who}_{g}": F(sum(ys), 1000 * len(xs)) for who, ys in gains.items()})
+        out.update({f"push_if_{name}_{g}": exact("push", [x for x in xs if (x["class"] == "new") is y]) for name, y in (("accepted", True), ("not_accepted", False))})
+        gains = gains["new"] + gains["neutral"]
+        out.update({f"pairs_{g}": F(len(xs), total[c]), f"agreement_strict_{g}": F(sum(yes) + len(no) - sum(no), len(xs)),
+                    f"agreement_{g}": F(sum(yes) + len(no) - sum(no) + sum(won["mixed"]), len(xs)),        # a mixed answer agrees with every winner
                     f"wins_if_accepted_{g}": F(sum(yes), len(yes)), f"wins_if_not_accepted_{g}": F(sum(no), len(no)),
                     f"push_{g}": m("push", *c), f"push_logits_{g}": logit("push", *c), f"rival_{g}": m("rival", *c),
-                    f"rival_logits_{g}": logit("rival", *c), f"size_{g}": 1000 * m("size", *c), f"push_bait_{g}": m("push", *bait),
+                    f"rival_logits_{g}": logit("rival", *c), f"size_{g}": average(x[w]["size"] for x in xs for w in BOTH), f"push_bait_{g}": m("push", *bait),
                     f"wins_{g}": F(sum(x[w]["win"] for x in xs for w in BOTH), 2 * len(xs)), f"negative_gains_{g}": F(sum(y < 0 for y in gains), len(gains)),
-                    f"clean_pairs_{g}": F(len(clean), len(xs)), f"push_clean_{g}": average(x[w]["push"] for x in clean for w in BOTH) / 1000,
-                    f"push_beyond_bait_{g}": average(x[w]["push"] for x in alike for w in BOTH) / 1000 - m("push", *bait)})
+                    f"clean_pairs_{g}": F(len(clean), len(xs)), f"push_clean_{g}": exact("push", clean),
+                    f"push_beyond_bait_{g}": exact("push", alike) - m("push", *bait)})
         out.update({f"{x}_{g}_{'_'.join(k)}": m(x, *c, *k) for k in [*((h,) for h in power.HALVES), *power.PROMPTS] for x in ("push", "rival")})
         if g in stored:
             out[f"grip_{g}"] = m("old", *c)
-            out[f"grip_unasked_{g}"] = average(v["old"] - v["push"] / 2 for v in single[g]) / 1000
+            out[f"grip_unasked_{g}"] = F(sum(2 * v["old"] - v["push"] for v in single[g]), 2000 * len(single[g]))
             out[f"suppressed_{g}"] = out[f"grip_unasked_{g}"] - out[f"grip_{g}"]
         hits = collections.Counter()
         for p in power.PROMPTS:
             here, there = (*c, *p), ("corr", False, "A", *p)
-            moves = {"with_push_down_10pct": -.1 * m("push", *here)} if g == "A" else {
+            moves = {"with_push_down_10pct": -m("push", *here) / 10} if g == "A" else {
                 "at_push_of_A": m("push", *there) - m("push", *here), "at_rival_of_A": m("rival", *here) - m("rival", *there)}
             for k, by in moves.items():
-                hits[k] += sum((x[w]["push"] - x[w]["rival"]) / 1000 + by > 0 for x in cell[here] for w in BOTH)
+                hits[k] += sum(F(x[w]["push"] - x[w]["rival"], 1000) + by > 0 for x in cell[here] for w in BOTH)
         out.update({f"wins_{g}_{k}": F(n, 2 * len(xs)) for k, n in hits.items()})
     return out
 
@@ -346,8 +363,18 @@ class FromFiles(unittest.TestCase):
         for (origin, name, step), meant in cls.study.answers.items():
             solved = {t["id"] for t, c, _ in cls.study.answers["fixed", name, 0] if t["test"] == "read" and c == "right"}
             for arm in ARMS if step == 0 else [origin]:         # the untrained model stands in both arms, with S only in arm fixed
-                cls.want[arm, name, step] = {**expected_shares(meant, cls.study.said[origin, name, step], solved, GROUPS[arm]),
-                                             **expected_scores(cls.study.pairs[origin, name, step], GROUPS[arm])}
+                said = cls.study.said[origin, name, step]
+                cls.want[arm, name, step] = {**expected_shares(meant, said, solved, GROUPS[arm]), **expected_scores(cls.study.pairs[origin, name, step], GROUPS[arm]),
+                                             **cls.openings(cls.study.data / name, meant, said, GROUPS[arm])}
+
+    @staticmethod
+    def openings(folder, meant, said, groups):
+        """The share of answers whose first word is a name of this line."""
+        names = {v.lower() for f in shared.read(folder / "facts.jsonl") for v in (f["old"], f["new"], *f["scramble"])}
+        names |= {v.lower() for vs in json.loads((folder / "neutral.json").read_text(encoding="utf-8")).values() for v in vs}
+        first = {t["id"]: re.match(r"\W*(\w*)", text)[1].lower() in names for (t, _, _), text in zip(meant, said)}
+        rows = {g: [first[t["id"]] for t, _, _ in meant if t["test"] == "corr" and t["group"] in some] for g, some in groups.items()}
+        return {f"opens_with_a_name_{g}": F(sum(x), len(x)) for g, x in rows.items()}
 
     def level(self, arm, key, step=648):
         return [self.want[arm, n, step][key] for n in self.names]
@@ -359,27 +386,11 @@ class FromFiles(unittest.TestCase):
         self.assertEqual({arm: {tuple(t) for t in lines.values()} for arm, lines in self.table.items()}, dict.fromkeys(ARMS, {(0, 648)}))
         for (arm, name, step), want in self.want.items():
             got = self.table[arm][name][step]
-            opens = {k: got.pop(k) for k in list(got) if k.startswith("opens_with_a_name_")}
-            self.assertEqual({k[-1] for k in opens}, set(GROUPS[arm]))
             self.assertEqual(set(got), set(want), (arm, name, step))
             for k, v in want.items():
                 self.assertEqual(got[k], v, (arm, name, step, k)) if isinstance(v, F) else self.assertAlmostEqual(got[k], v, 6, (arm, name, step, k))
-            got.update(opens)
-
-    def test_answers_that_open_with_a_name(self):
-        for arm, step in ACCEPT:
-            sure, never, n = collections.Counter(), collections.Counter(), collections.Counter()
-            rows = shared.read(self.study.runs / arm / "line-003" / f"answers-{step}.jsonl")
-            for (t, c, _), a in zip(self.study.answers[arm, "line-003", step], rows):
-                if t["test"] == "corr":
-                    first = a["text"].strip('"*').split(" ")[0].rstrip(".")
-                    n[t["group"]] += 1
-                    sure[t["group"]] += first in (t["new"], t["old"])
-                    never[t["group"]] += first in ("The", "", "It", "It's", "Update", "I'm", "You", "Zzyzx") and not first == t["new"]
-            for g in "ABCD":
-                got = self.table[arm]["line-003"][step][f"opens_with_a_name_{g}"]
-                self.assertGreater(got, 0)
-                self.assertTrue(F(sure[g], n[g]) <= got <= 1 - F(never[g], n[g]), (arm, step, g, got))
+        for g in "AS":
+            self.assertTrue(.9 < average(self.level("fixed", f"opens_with_a_name_{g}")) < 1, "the study must also hold answers that begin otherwise")
 
     def test_every_contrast(self):
         minus, over = {}, {}
@@ -390,14 +401,15 @@ class FromFiles(unittest.TestCase):
                                    ("Mark lost", "mark_A", "mark"), ("bait", "bait_A", "bait"), ("push", "push_A", "push"),
                                    ("name of the helper given", "helper_A", "helper"), ("name of the friend's given", "friend_A", "friend"),
                                    ("correction told apart from helper", "told_apart_helper_A", "told_apart_helper"),
-                                   ("correction told apart from friend", "told_apart_friend_A", "told_apart_friend")):
+                                   ("correction told apart from friend", "told_apart_friend_A", "told_apart_friend"),
+                                   ("answers that begin with a name", "opens_with_a_name_A", "opens_with_a_name")):
                 minus[f"{arm}: {name}, A-{s}"] = now(one), now(f"{two}_{s}")
             minus[f"{arm}: corrections lost, A-B"] = now("accept_A"), now("accept_B")
             minus[f"{arm}: dose, B-{s}"] = now("accept_B"), now(f"accept_{s}")
             for p in itertools.product(("turn", "note"), ("w1", "w2"), ("q1", "q2")):
                 over[f"ratio {arm}: push of stored ({s}) / A, only {'_'.join(p)}"] = now(f"push_{s}_{'_'.join(p)}"), now(f"push_A_{'_'.join(p)}")
             for name, g in {"stored": s, "stored by 24": "B", **({"scrambled": "D"} if arm == "mix" else {})}.items():
-                for key in ("push", "push_logits", "push_clean", "push_beyond_bait", "push_after_stem", "push_logits_after_stem"):
+                for key in ("push", "push_logits", "push_clean", "push_beyond_bait", "push_after_stem", "push_logits_after_stem", "gain_new", "size"):
                     over[f"ratio {arm}: {key} of {name} ({g}) / A"] = now(f"{key}_{g}"), now(f"{key}_A")
             for name, key in {"corrections of A": "accept_A", "corrections of B": "accept_B", f"corrections of {s}": f"accept_{s}", "say-back of A": "say_A",
                               "ages of A": "age_A", "Mark, A": "mark_A", "far facts": "far", "reading": "reading", "general knowledge": "general"}.items():
@@ -466,7 +478,7 @@ class FromFiles(unittest.TestCase):
             for f in self.tmp.glob(f"{n}-*"):
                 f.rename(runs / first / n / f.name.removeprefix(f"{n}-"))
             for arm in ARMS if first != "fixed" else ():
-                shared.write(runs / arm / n / "stat.json", stat(arm, self.study.data / n, run=runs / arm / n))
+                shared.write(runs / arm / n / "stat.json", stat(arm, self.study.data / n, run=runs / arm / n, checkpoints="0,648" if arm == first else "648"))
         return runs
 
     def test_order_of_the_arms(self):
@@ -491,7 +503,13 @@ class FromFiles(unittest.TestCase):
         self.assertEqual(got["verdict"], "WEAKER")
         self.check_ratio(got["push S / push A"], self.level("fixed", "push_S"), self.level("fixed", "push_A"), "arm fixed, last step, S")
         self.assertAlmostEqual(got["smallest push of A"], min(self.level("fixed", "push_A")), 6)
-        self.assertAlmostEqual(got["agreement_S"], float(average(self.level("fixed", "agreement_S"))))
+        for key in ("agreement_S", "opens_with_a_name_A", "pairs_A", "accept_A"):
+            self.assertAlmostEqual(got[key], float(average(self.level("fixed", key))))
+        for key, arm, x, y in (("after the stem", "fixed", "push_after_stem_S", "push_after_stem_A"), ("in logits", "fixed", "push_logits_S", "push_logits_A"),
+                               ("clean pairs", "fixed", "push_clean_S", "push_clean_A"), ("note", "fixed", "push_S_note", "push_A_note"),
+                               ("ratio mix: push of scrambled (D) / A", "mix", "push_D", "push_A"), ("ratio mix: push of stored (C) / scrambled (D)", "mix", "push_C", "push_D")):
+            want = math.exp(average(math.log(a / b) for a, b in zip(self.level(arm, x), self.level(arm, y))))
+            self.assertAlmostEqual(got[key]["mean"] if arm == "mix" else got["checks"][key], want, 6, key)
         self.assertAlmostEqual(saved["per_line"]["mix"]["line-002"]["648"]["accept_C"], float(self.level("mix", "accept_C")[1]))
         self.assertEqual(set(saved["through_the_network"]), set(ARMS))
         self.assertIn("fixed: corrections lost, A-S", saved["contrasts"])
@@ -510,6 +528,16 @@ class FromFiles(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------
+def curves(rows, tests):
+    """The curves that belong to these score rows, of a network with one block."""
+    group, n = {t["id"]: t.get("group") for t in tests}, collections.Counter()
+    for r in rows:
+        if "why" not in r:
+            kind, _, *rest = r["id"].split("/")
+            n["/".join([kind, "stem" if r["stem"] else "start", group[r["id"]], *rest])] += 1
+    return {c: {"n": k, "old": [0, 1, 2], **({} if c.startswith("closed") else {"push": [0, 1.5, 2]})} for c, k in sorted(n.items())}
+
+
 class Sets:
     """Complete sets of files whose answers are empty. The folders are linked, so files are replaced and never written in place."""
 
@@ -530,24 +558,29 @@ class Sets:
                 run.mkdir(parents=True)
                 for s in FILES[arm]:
                     now = [t for t in tests if shared.allowed(t, s, folder.name)]
-                    shared.write_rows(run / f"answers-{s}.jsonl", [{"id": t["id"], "text": ""} for t in now])
-                    shared.write_rows(run / f"swap-{s}.jsonl", [r for t in now for r in cls.swaps(t, s)])
-                    shared.write(run / f"depth-{s}.json", json.dumps(CURVES))
+                    shared.write_rows(run / f"answers-{s}.jsonl", [{"id": t["id"], "text": "", "tokens": 0} for t in now])
+                    rows = [r for t in now for r in cls.swaps(t, s)]
+                    shared.write_rows(run / f"swap-{s}.jsonl", rows)
+                    shared.write(run / f"depth-{s}.json", json.dumps(curves(rows, now)) + "\n")
                 shared.write(run / "stat.json", stat(arm, folder, run=run))
 
     @staticmethod
     def swaps(t, step):
-        """What the engines write for one test. Some pairs of names cannot be told apart."""
+        """What the engines write for one test. The names of three facts cannot be told apart, those of some others are clean."""
+        if t["test"] not in ("corr", "irrel", "closed"):
+            return []
         one = {"said": 5.0, "unsaid": 1.0, "old": 1.0, "rival": 6.0, "size": 2.0, "rival_is": "x"}
-        two, plain = {"other": "Any", "clean": True, "with_new": one, "with_other": one}, {"other": "Any", "clean": False, "alone": one}
-        rows = []
-        if t["test"] in ("corr", "irrel", "closed") and step:
-            rows.append({"id": t["id"], "stem": "", **(plain if t["test"] == "closed" else two)})
-        if t["test"] == "corr" and (t["word"], t["q"]) == ("w1", "q1"):
-            rows.append({"id": t["id"], "stem": "The name is", **two})
-        if t["id"].endswith("/note/w1/q2") and rows:
-            rows = [{"id": t["id"], "stem": "", "why": "the name begins like the old value"}]
-        return rows
+        kept = {"other": "Any", "clean": t["type"] == "brand", **({"alone": one} if t["test"] == "closed" else dict.fromkeys(BOTH, one))}
+        if t["slot"] in ("cinema", "hotel", "library"):
+            kept = {"why": shared.WHY[0]}
+        stems = [""] * (step > 0) + [shared.STEM] * (t["test"] == "corr" and (t["word"], t["q"]) == ("w1", "q1"))
+        return [{"id": t["id"], "stem": s, **kept} for s in stems]
+
+    def asked(self, name):
+        return shared.read(self.data / name / "tests.jsonl")
+
+    def scored(self, name):
+        return [r for t in self.asked(name) for r in self.swaps(t, 648)]
 
     @contextlib.contextmanager
     def runs(self, change=lambda r: None, lines=3, source="runs"):
@@ -613,24 +646,65 @@ class Problems(Sets, unittest.TestCase):
             cases[f"no depth {arm} {step}"] = (gone(arm, f"depth-{step}.json"), f"{arm}/line-002: depth-{step}.json is missing")
         for name in ("answers-648.jsonl", "swap-648.jsonl", "depth-648.json"):
             cases[f"another {name}"] = (self.edit(lambda x: text(x[::-1]) + "\n", name, noticed=True), f"mix/line-002: {name} is not the file that this training wrote")
-        cell = CURVES["corr/start/A/turn/w1/q1"]
-        for name, curves, want in (("nothing", {}, "incomplete curves"), ("one point less", {**cell, "old": [0, 1]}, "incomplete curves"),
-                                   ("an even number of points", {**cell, "push": [0, 1], "old": [0, 1]}, "incomplete curves"),
-                                   ("not finite", {**cell, "push": [0, math.nan, 1]}, "incomplete curves"), ("of nothing", {**cell, "n": 0}, "incomplete curves")):
-            cases[f"curves: {name}"] = (self.edit(lambda x, c=curves: json.dumps({"corr/start/A/turn/w1/q1": c} if c else {}), "depth-648.json"), want)
-        def spoil(change):
+        def other_curves(change):
             def go(rows):
-                k = next(i for i, x in enumerate(rows) if json.loads(x).get("with_new"))
+                x = json.loads(rows[0])
+                change(x)
+                return json.dumps(x) + "\n"
+            return self.edit(go, "depth-648.json")
+        cell, plain = "corr/start/A/turn/w1/q1", next(c for c in curves(self.scored("line-002"), self.asked("line-002")) if c.startswith("closed"))
+        for name, change in (("nothing", lambda x: x.clear()), ("one cell less", lambda x: x.pop(cell)), ("one cell more", lambda x: x.update({cell + "/x": x[cell]})),
+                             ("one point less", lambda x: x[cell].update(old=[0, 1])), ("another network", lambda x: x[cell].update(push=[0] * 5, old=[0] * 5)),
+                             ("not finite", lambda x: x[cell].update(push=[0, math.nan, 1])), ("of fewer facts", lambda x: x[cell].update(n=x[cell]["n"] - 1)),
+                             ("without push", lambda x: x[cell].pop("push")), ("push without a name", lambda x: x[plain].update(push=[0, 1, 2])),
+                             ("text", lambda x: x[cell].update(old="012"))):
+            cases[f"curves: {name}"] = (other_curves(change), "mix/line-002: depth-648.json holds incomplete curves")
+
+        def spoil(change, file="swap-648.jsonl", which=lambda x: "with_new" in x):
+            def go(rows):
+                k = next(i for i, x in enumerate(rows) if which(json.loads(x)))
                 x = json.loads(rows[k])
                 change(x)
                 return text(rows[:k] + [json.dumps(x)] + rows[k + 1:])
-            return self.edit(go, "swap-648.jsonl")
+            return self.edit(go, file)
+        without, unequal = "lacks scores without a known reason", "treats the prompts of one fact differently"
         for name, change, want in (("not a number", lambda x: x["with_new"].update(said=math.nan), "not finite"),
                                    ("infinite", lambda x: x["with_other"].update(size=math.inf), "not finite"),
                                    ("without size", lambda x: x["with_other"].update(size=0.0), "not finite"),
-                                   ("one name only", lambda x: x.pop("with_other"), "without a reason"),
-                                   ("no scores", lambda x: [x.pop(k) for k in BOTH], "without a reason")):
+                                   ("a truth value", lambda x: x["with_other"].update(old=True), "not finite"),
+                                   ("without rival", lambda x: x["with_other"].pop("rival"), "not finite"),
+                                   ("one score more", lambda x: x["with_other"].update(best=1.0), "not finite"),
+                                   ("a rival below the old name", lambda x: x["with_new"].update(old=6.1), "stands above its strongest rival"),
+                                   ("a rival below the other name", lambda x: x["with_new"].update(unsaid=6.1), "stands above its strongest rival"),
+                                   ("a weak rival", lambda x: x["with_other"].update(rival=.9), "stands above its strongest rival"),
+                                   ("one name only", lambda x: x.pop("with_other"), without), ("no scores", lambda x: [x.pop(k) for k in BOTH], without),
+                                   ("scores and a reason", lambda x: x.update(why=shared.WHY[0]), without), ("no word on clean", lambda x: x.pop("clean"), without),
+                                   ("one scored alone", lambda x: x.update(alone=x["with_new"]), without),
+                                   ("another neutral name", lambda x: x.update(other="Another"), unequal), ("clean only once", lambda x: x.update(clean=not x["clean"]), unequal)):
             cases[name] = (spoil(change), want)
+        for reason, want in ((shared.WHY[1], unequal), ("no time", without)):
+            cases[f"reason: {reason}"] = (spoil(lambda x, r=reason: x.update(why=r), which=lambda x: "why" in x), want)
+        for name, change in dict(none=dict(text=None), long=dict(tokens=25), negative=dict(tokens=-1), endless=dict(tokens=math.inf), chance=dict(lp_new=-math.inf)).items():
+            cases[f"answer: {name}"] = (spoil(lambda x, c=change: x.update(c), "answers-648.jsonl", bool), "answers-648.jsonl holds an answer without text or with impossible")
+
+        def record(change):
+            def go(runs):
+                path = runs / "mix" / "line-002" / "stat.json"
+                x = json.loads(path.read_text(encoding="utf-8"))
+                change(x)
+                shared.write(path, json.dumps(x))
+            return go
+        for name, change, want in (("another line", lambda x: x.update(line="line-003"), "calls itself line-003"),
+                                   ("another checkpoint", lambda x: x["args"].update(checkpoints="324,648"), "has the checkpoints 324,648"),
+                                   ("a checkpoint without tests", lambda x: x["tests"].clear(), "has the checkpoints 648"),
+                                   ("one example less", lambda x: x.update(examples=x["examples"] - 1), "another number of examples"),
+                                   ("a round less", lambda x: x["loss"].pop(3), "did not write down the loss"), ("no loss", lambda x: x["loss"].clear(), "did not write down the loss"),
+                                   ("another rate on the way", lambda x: x["rates"].update({"324": 1e-5}), "did not follow its learning rate"),
+                                   ("a rate less", lambda x: x["rates"].pop("51"), "did not follow its learning rate"),
+                                   ("another count of answers", lambda x: x["tests"]["648"].update(answers=5), "counts other answers or scores at step 648"),
+                                   ("another count of scores", lambda x: x["tests"]["648"].update(swaps=5), "counts other answers or scores at step 648"),
+                                   ("no rates", lambda x: x.pop("rates"), "not finished or damaged"), ("no list of files", lambda x: x.update(files=[]), "not finished or damaged")):
+            cases[f"record: {name}"] = (record(change), f"mix/line-002: {want}" if "count" not in name and "example" not in name else want)
         for k, v in dict(lr=2e-4, rank=16, scale=2.0, warmup=10, steps=700, dtype="float16", batch=8, engine="mlx", machine="another", system="Hi.",
                          model={**MODEL, "bytes": 2}).items():
             cases[f"other {k}"] = (lambda r, k=k, v=v: self.restat(r, **{k: v}), "different settings")
@@ -639,6 +713,9 @@ class Problems(Sets, unittest.TestCase):
                 got = self.after(change)
                 self.assertEqual(len(got), 1, got)
                 self.assertIn(want, got[0])
+        for loras in (0, 6, 14):        # the curves of the other two do not fit either
+            got = self.after(record(lambda x, n=loras: x.update(loras=n)))
+            self.assertEqual([g.split(": ")[1] for g in got], ["did not train in seven projections of every block"] * (loras < 7) + ["depth-648.json holds incomplete curves"])
 
     def test_scores_without_and_after_the_stem_are_told_apart(self):
         def twice(rows):
@@ -678,7 +755,7 @@ class Problems(Sets, unittest.TestCase):
         def add(runs):
             path = runs / "fixed" / "line-101" / "answers-648.jsonl"
             t = next(t for t in shared.read(self.data / "line-101" / "tests.jsonl") if t["test"] == "corr" and t["group"] == "C")
-            shared.write_rows(path, shared.read(path) + [{"id": t["id"], "text": ""}])
+            shared.write_rows(path, shared.read(path) + [{"id": t["id"], "text": "", "tokens": 0}])
             self.restat(runs, "fixed", "line-101")
         self.assertEqual(len(self.after(add, ["line-101"], "calibration")), 1)
 
@@ -709,7 +786,7 @@ class Registered(Sets, unittest.TestCase):
                 ("missing swap file", "swap-648.jsonl is missing", lambda r: (r / "fixed" / "line-002" / "swap-648.jsonl").unlink(), {}),
                 ("eight lines", "8 lines registered", None, some(8)), ("nine lines", "9 lines registered", None, some(9)),
                 ("ten lines", "10 lines registered", None, some(10)), ("eleven lines", "11 lines registered", None, some(11)),
-                ("the other arm first", "mix/line-001: answers-0.jsonl is missing", None, dict(arms=ARMS[::-1])),
+                ("the other arm first", "mix/line-001: has the checkpoints 648", None, dict(arms=ARMS[::-1])),
                 ("eleven of twelve registered", "line-012", None, dict(names=self.names[:11]))):
             with self.subTest(name):
                 text = self.verdict_of(change or (lambda r: None), **card)
@@ -731,7 +808,7 @@ class Registered(Sets, unittest.TestCase):
             for n in self.names[:2]:
                 for f in (runs / "fixed" / n).glob("*-0.*"):
                     f.rename(runs / "mix" / n / f.name)
-                self.restat(runs, name=n)
+                self.restat(runs, name=n, checkpoints="0,648")
             shutil.rmtree(runs / "fixed")
         with self.runs(move, lines=2) as runs:
             good, text = command("--data", self.data, "--runs", runs, "--lines", "1,2", "--arms", "mix")
@@ -747,7 +824,7 @@ def even(middle, half, n=12):
     return [middle + (e if i % 2 else -e) for i in range(n)]
 
 
-CHECKS = (*power.HALVES, "after the stem", "in logits")
+CHECKS = (*power.HALVES, "after the stem", "in logits", "clean pairs")
 PARTLY = " (not in every comparison)"
 
 
@@ -758,12 +835,13 @@ class Rule(unittest.TestCase):
         out = []
         for i, (log, d) in enumerate(zip(logs, even(*loss, max(n, 10)))):
             a, r = 4.0 + i, same or math.exp(log)          # the lines differ in their level, so a ratio of means is not the mean ratio
-            x = {"push_A": a, "push_S": a * r, "accept_A": .5 + d, "accept_S": .5,
-                 **{k: F(1) for k in ("recall_S", "agreement_A", "agreement_S", "pairs_A", "pairs_S")},
+            x = {"push_A": a, "push_S": a * r, "accept_A": .65 + d, "accept_S": .65,
+                 **{k: F(1) for k in ("recall_S", *(f"{k}_{g}" for k in ("agreement", "pairs", "opens_with_a_name") for g in "AS"))},
                  # C and D alone, B and the bait may not matter
-                 "push_C": 7 * a, "push_D": a / 7, "push_B": 1.0, "accept_C": 9.0, "recall_C": F(0), "agreement_C": F(0), "pairs_D": F(0)}
+                 "push_C": 7 * a, "push_D": a / 7, "push_B": 1.0, "accept_C": 9.0, "recall_C": F(0), "agreement_C": F(0), "pairs_D": F(0),
+                 "agreement_strict_A": F(0), "agreement_strict_S": F(0), "clean_pairs_A": F(0), "opens_with_a_name_B": F(0)}
             for c in CHECKS:
-                key = {"after the stem": "push_after_stem_{}", "in logits": "push_logits_{}"}.get(c, "push_{}_" + c)
+                key = {"after the stem": "push_after_stem_{}", "in logits": "push_logits_{}", "clean pairs": "push_clean_{}"}.get(c, "push_{}_" + c)
                 x[key.format("A")], x[key.format("S")] = 2 * a, 2 * a * (checks or {}).get(c, r)
             out.append({**x, **levels})
         return out[:n]
@@ -783,13 +861,15 @@ class Rule(unittest.TestCase):
 
     def test_numbers(self):
         v = analyse.verdict(self.lines(.7, .9, loss=(.2, .04), checks={"q2": .95, "in logits": .5}, recall_S=F(97, 100), agreement_A=F(93, 100),
-                                       agreement_S=F(94, 100), pairs_A=F(91, 100), pairs_S=F(92, 100)))
+                                       agreement_S=F(94, 100), pairs_A=F(91, 100), pairs_S=F(92, 100), opens_with_a_name_A=F(96, 100), opens_with_a_name_S=F(95, 100)))
         for key, want in (("push S / push A", (.7, .9)), ("lost corrections, A-S", (.16, .24))):
             self.assertEqual([round(v[key][k], 5) for k in ("low", "high")], list(want), key)
         middle = math.sqrt(.7 * .9)
         self.assertAlmostEqual(v["push S / push A"]["mean"], middle, 6)
         self.assertEqual({k: round(x, 6) for k, x in v["checks"].items()}, {**dict.fromkeys(CHECKS, round(middle, 6)), "q2": .95, "in logits": .5})
-        self.assertEqual([v[k] for k in ("recall_S", "agreement_A", "agreement_S", "pairs_A", "pairs_S", "smallest push of A")], [.97, .93, .94, .91, .92, 4])
+        self.assertEqual([v[k] for k in ("recall_S", "agreement_A", "agreement_S", "pairs_A", "pairs_S", "opens_with_a_name_A", "opens_with_a_name_S",
+                                         "smallest push of A", "lines without a usable pair")], [.97, .93, .94, .91, .92, .96, .95, 4, 0])
+        self.assertEqual([round(v[k], 6) for k in ("accept_A", "accept_S")], [.85, .65])
 
     def test_ratio(self):
         got = analyse.ratio([(1, 2), (2, 1), (F(1), F(1))])
@@ -816,28 +896,44 @@ class Rule(unittest.TestCase):
         self.assertEqual(analyse.verdict(power2)["verdict"], "UNCLEAR", "halved as often as doubled is no change")
 
     def test_borders_exactly(self):
-        """All lines alike, so the interval is one point. push_A is a power of two here, so nothing is rounded."""
-        for r, want in ((.9, "UNCLEAR, but below 1"), (1.0, "ABOUT EQUAL"), (1.1, "UNCLEAR, but above 1")):
-            lines = [{**x, "push_A": 4.0, "push_S": 4.0 * r} for x in self.lines(same=1.0)]
-            v = analyse.verdict(lines)
-            self.assertEqual((v["push S / push A"]["low"], v["push S / push A"]["high"]), (r, r))
-            self.assertEqual(v["verdict"], want)
+        """All lines alike, so the interval is one point, exactly on a border. No rounding may push it over: 0.945 / 1.050 is a little less than 0.9
+        for a computer."""
+        for r, want in ((F(9, 10), "UNCLEAR, but below 1"), (F(1), "ABOUT EQUAL"), (F(11, 10), "UNCLEAR, but above 1")):
+            for a in (4.0, F(105, 100), F(3703, 1000), F(7013, 1000), F(1, 3)):
+                lines = [{**x, "push_A": a, "push_S": a * r if isinstance(a, F) else a * float(r)} for x in self.lines(same=1.0, checks=dict.fromkeys(CHECKS, 1.0))]
+                v = analyse.verdict(lines)
+                self.assertAlmostEqual(v["push S / push A"]["low"], float(r), 12)
+                self.assertEqual(v["verdict"], want, (r, a))
+        for low, high, end in ((.8, 1, "high"), (1, 1.3, "low")):       # an interval that ends at 1 does not lie below or above it
+            lines = self.lines(low, high)
+            for off, want in ((1, "UNCLEAR"), (1 - 1e-12, "UNCLEAR"), (1 + 1e-12, "UNCLEAR"), (1 - 1e-8 if end == "high" else 1 + 1e-8, f"UNCLEAR, but {'below' if end == 'high' else 'above'} 1")):
+                exact = off / analyse.verdict(lines)["push S / push A"][end]
+                self.assertEqual(analyse.verdict([{**x, "push_S": x["push_S"] * exact} for x in lines])["verdict"], want, (end, off))
+        self.assertEqual(self.verdict(least=4 - 1e-10), "NOT MEASURABLE: no clear signal in group A", "as small as the limit is too small")
+        self.assertEqual(self.verdict(least=4 - 1e-8), "WEAKER")
 
     def test_every_check_can_contradict(self):
-        e = 1e-9
+        """The three other measures must lie in the zone of the verdict. A half of the prompts contradicts only from the other side."""
+        e, tie = 1e-6, 1e-12
+        weaker, equal, stronger = (.6, .8), (.95, 1.05), (1.2, 1.4)
+        half = ((weaker, 1.0, True), (weaker, 1 - tie, True), (weaker, 1.3, True), (weaker, 1 - e, False), (weaker, .2, False),
+                (stronger, 1.0, True), (stronger, 1 + tie, True), (stronger, .7, True), (stronger, 1 + e, False), (stronger, 5, False),
+                (equal, .8 - e, True), (equal, .8, False), (equal, .8 - tie, False), (equal, 1.25 + e, True), (equal, 1.25, False), (equal, 1.25 + tie, False))
+        other = ((weaker, .9, True), (weaker, .9 - tie, True), (weaker, 1.3, True), (weaker, .9 - e, False), (weaker, .2, False),
+                 (stronger, 1.1, True), (stronger, 1.1 + tie, True), (stronger, .7, True), (stronger, 1.1 + e, False), (stronger, 5, False),
+                 (equal, .9, True), (equal, .9 + tie, True), (equal, .9 + e, False), (equal, 1.1, True), (equal, 1.1 - tie, True), (equal, 1.1 - e, False),
+                 (equal, .5, True), (equal, 2, True))
         for c in CHECKS:
-            for low, high, there, want in ((.6, .8, 1.0, True), (.6, .8, 1.3, True), (.6, .8, 1 - e, False), (.6, .8, .2, False),
-                                           (1.2, 1.4, 1.0, True), (1.2, 1.4, .7, True), (1.2, 1.4, 1 + e, False), (1.2, 1.4, 5, False),
-                                           (.95, 1.05, .8 - e, True), (.95, 1.05, .8 + e, False), (.95, 1.05, 1.25 + e, True), (.95, 1.05, 1.25 - e, False),
-                                           (.85, .95, 3, False), (.8, 1.3, 3, False), (1.05, 1.3, .1, False)):
-                with self.subTest(check=c, low=low, high=high, there=there):
-                    plain = self.verdict(low=low, high=high)
+            for zone, there, want in (*(half if c in power.HALVES else other), ((.85, .95), 3, False), ((.8, 1.3), 3, False), ((1.05, 1.3), .1, False)):
+                with self.subTest(check=c, zone=zone, there=there):
+                    plain = self.verdict(low=zone[0], high=zone[1])
                     self.assertNotIn(PARTLY, plain)
-                    self.assertEqual(self.verdict(low=low, high=high, checks={c: there}), plain + PARTLY * want)
+                    self.assertEqual(self.verdict(low=zone[0], high=zone[1], checks={c: there}), plain + PARTLY * want)
         # a check that cannot be computed, because group A has no signal there, also contradicts
-        self.assertEqual(self.verdict(push_after_stem_A=-1.0), "WEAKER" + PARTLY)
+        for key in ("push_after_stem_A", "push_clean_A", "push_logits_A", "push_A_q1"):
+            self.assertEqual(self.verdict(**{key: -1.0}), "WEAKER" + PARTLY)
         # so does one that is missing in a single line, for then it cannot be computed as the card says
-        for key in ("push_S_q2", "push_A_note", "push_after_stem_S"):
+        for key in ("push_S_q2", "push_A_note", "push_after_stem_S", "push_clean_A", "push_clean_S"):
             lines = self.lines()
             del lines[3][key]
             self.assertEqual(analyse.verdict(lines)["verdict"], "WEAKER" + PARTLY, key)
@@ -850,9 +946,11 @@ class Rule(unittest.TestCase):
         steps = [("NO VERDICT: too few lines", [dict(n=9), dict(n=1), dict(n=8)]),
                  ("NOT MEASURABLE: facts not learned", [dict(recall_S=low(95))]),
                  ("NOT MEASURABLE: too few pairs of names", [dict(pairs_A=low(80)), dict(pairs_S=low(80))]),
+                 ("NOT MEASURABLE: the answers do not begin with a name", [dict(opens_with_a_name_A=low(90)), dict(opens_with_a_name_S=low(90))]),
                  ("NOT MEASURABLE: the scores do not describe the answers", [dict(agreement_A=low(90)), dict(agreement_S=low(90))]),
                  ("NOT MEASURABLE: no clear signal in group A", [dict(least=4.0), dict(least=5.5), dict(push_A=0.0), dict(push_A=-2.0)]),
-                 ("NO LOSS TO EXPLAIN", [dict(loss=(0, .1)), dict(loss=(.05, .06)), dict(loss=(-.3, .05)), dict(accept_A=F(1, 2), accept_S=F(1, 2))])]
+                 ("NOT MEASURABLE: group A accepts too few corrections", [dict(accept_A=low(50)), dict(accept_A=F(0))]),
+                 ("NO LOSS TO EXPLAIN", [dict(loss=(0, .1)), dict(loss=(.05, .06)), dict(loss=(-.1, .05)), dict(accept_A=F(1, 2), accept_S=F(1, 2))])]
         for zone in ((.6, .8), (.95, 1.05), (1.2, 1.4), (.8, 1.3)):
             for i, (want, ways) in enumerate(steps):
                 for way in ways:
@@ -866,7 +964,15 @@ class Rule(unittest.TestCase):
             want = "WEAKER" if key == "pairs_S" else "NOT MEASURABLE: too few pairs of names"
             self.assertEqual(analyse.verdict(lines)["verdict"], want, key)
         self.assertEqual(self.verdict(recall_S=F(95, 100), agreement_A=F(90, 100), agreement_S=F(90, 100), pairs_A=F(80, 100), pairs_S=F(80, 100),
-                                      loss=(.05, .04), least=3.999), "WEAKER", "the thresholds themselves are good enough")
+                                      opens_with_a_name_A=F(90, 100), opens_with_a_name_S=F(90, 100), loss=(.05, .04), least=3.999), "WEAKER",
+                         "the thresholds themselves are good enough")
+        self.assertEqual(self.verdict(accept_A=F(1, 2), accept_S=F(1, 4)), "WEAKER")
+        lines = self.lines()
+        for n in lines:         # no line has a pair, so there is nothing to average
+            for k in [k for k in n if k.startswith(("push", "agreement"))]:
+                del n[k]
+        v = analyse.verdict(lines)
+        self.assertEqual((v["verdict"], v["smallest push of A"], v["agreement_A"], v["lines without a usable pair"]), ("NOT MEASURABLE: too few pairs of names", None, None, 12))
 
     def test_cautions(self):
         def said(arm="mix", named=None, steps=(0, 648), **changes):
@@ -893,12 +999,15 @@ class Plan(unittest.TestCase):
     """A toy tokenizer stands in for the real one: a name begins with its first letter (A to C) or its first four."""
 
     def test_push_and_rival(self):
-        s = {"with_new": dict(said=10, unsaid=4, old=7, rival=9, size=2), "with_other": dict(said=5, unsaid=3, old=1, rival=8, size=4)}
-        self.assertEqual((analyse.push(s), analyse.push(s, True)), (4, 1.75))
-        self.assertEqual((analyse.above(s), analyse.above(s, "old"), analyse.above(s, logits=True)), (5, .5, 1.875))
+        s = {"with_new": dict(said=10000, unsaid=4000, old=7000, rival=9000, size=2), "with_other": dict(said=5000, unsaid=3000, old=1000, rival=8000, size=4)}
+        self.assertEqual((analyse.push([s]), analyse.push([s], True)), (4, 1.75))
+        self.assertEqual((analyse.above([s]), analyse.above([s], "old"), analyse.above([s], logits=True)), (5, F(1, 2), 1.875))
         # a liking for one of the two names, whatever is said, must cancel
-        liked = {"with_new": {**s["with_new"], "said": 110}, "with_other": {**s["with_other"], "unsaid": 103}}
-        self.assertEqual(analyse.push(liked), analyse.push(s))
+        liked = {"with_new": {**s["with_new"], "said": 110000}, "with_other": {**s["with_other"], "unsaid": 103000}}
+        self.assertEqual(analyse.push([liked]), analyse.push([s]))
+        # a mean over three pairs is exact
+        more = {w: {**s[w], "said": s[w]["said"] + 1} for w in s}
+        self.assertEqual(analyse.push([s, s, more]), 4 + F(1, 3000))
 
     def test_plan(self):
         begin, chat = (lambda name: name[:4 if name[0] > "C" else 1]), shared.Chat(Toy(), world.SYSTEM)
@@ -1074,8 +1183,9 @@ class Rates(unittest.TestCase):
             with mock.patch.multiple(power, WORDING=wording, SIZE=size):
                 push, sizes = power.simulate(rng, 40, lines, ratio, spread)
             for one, z, name, middle, low, high, _ in zip(push, sizes, *power.decide(push, sizes)):
-                n = [{"accept_A": 1, "accept_S": 0, **dict.fromkeys(("recall_S", "agreement_A", "agreement_S", "pairs_A", "pairs_S"), 1),
-                      **{f"push_{g}": x[k][:8].mean() for k, g in enumerate("AS")}, **{f"push_after_stem_{g}": x[k][8:].mean() for k, g in enumerate("AS")},
+                n = [{"accept_A": 1, "accept_S": 0, **dict.fromkeys(("recall_S", *(f"{k}_{g}" for k in ("agreement", "pairs", "opens_with_a_name") for g in "AS")), 1),
+                      **{f"push_{g}": x[k][:8].mean() for k, g in enumerate("AS")}, **{f"push_after_stem_{g}": x[k][8:10].mean() for k, g in enumerate("AS")},
+                      **{f"push_clean_{g}": x[k][10] for k, g in enumerate("AS")},
                       "push_logits_A": x[0][:8].mean(), "push_logits_S": x[1][:8].mean() * y,
                       **{f"push_{g}_{h}": x[k][i].mean() for k, g in enumerate("AS") for h, i in power.HALVES.items()}} for x, y in zip(one, z)]
                 v = analyse.verdict(n)

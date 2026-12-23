@@ -9,6 +9,7 @@ E03 use trainings of E01, so their settings and lines are those in cards/E01.jso
 """
 import argparse
 import json
+import math
 import pathlib
 
 from . import build, build_cure, calibration, world
@@ -16,8 +17,11 @@ from .analyse import MIN_LINES, SETTINGS, parse_lines, settings_of, whole_rotati
 from .shared import TESTS, checksums
 
 
-def register(card, work, lines, settings, least=None, first=None):
-    """first: the registration of E01, for the cards that follow it."""
+DESIGN = {"rank": 8, "scale": 4.0, "warmup": 50, "steps": 648}      # from the card
+
+
+def register(card, work, lines, settings, least=None, first=None, calibration=None):
+    """first: the registration of E01, for the cards that follow it. calibration: the numbers of E00b that the settings rest on, line by line."""
     work = pathlib.Path(work)
     if len(lines) < MIN_LINES or not whole_rotations(lines):
         raise SystemExit("not enough lines, or no whole rotations of the groups")
@@ -25,7 +29,9 @@ def register(card, work, lines, settings, least=None, first=None):
         raise SystemExit("settings are missing")
     if (settings["system"], settings["tests"]) != (world.SYSTEM, TESTS):
         raise SystemExit("the runs that the settings come from had another system prompt or other tests than now")
-    if (card == "E01") != (first is None) or (card == "E01") != (least is not None and least > 0):
+    if {k: settings[k] for k in DESIGN} != DESIGN or not 0 < settings["lr"] < 1:
+        raise SystemExit("rank, multiplier, warm-up, steps or rate are not those of the card")
+    if (card == "E01") != (first is None) or (card == "E01") != (least is not None and 0 < least < math.inf):
         raise SystemExit("E01 needs a least signal above zero, the other cards need the registration of E01")
     for name in lines:
         build.build(int(name[-3:]), work)
@@ -37,7 +43,8 @@ def register(card, work, lines, settings, least=None, first=None):
     return {"card": card, "lines": [int(n[-3:]) for n in lines],
             **{"E01": {"arms": ["fixed", "mix"], "checkpoints": [0, 648], "keep": "162,324", "least_push": least},
                "E02": {"arms": ["fixed"], "checkpoints": [0, 648]},
-               "E03": {"arms": list(build_cure.ARMS), "checkpoints": [648], "keep": ""}}[card], "settings": settings, "data": data}
+               "E03": {"arms": list(build_cure.ARMS), "checkpoints": [648], "keep": ""}}[card], "settings": settings,
+            "wordings": {"system": world.SYSTEM, **world.TEST_QUESTIONS, "say": world.SAYBACK}, **({"calibration": calibration} if calibration else {}), "data": data}
 
 
 if __name__ == "__main__":
@@ -50,8 +57,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.card == "E01":
         found = calibration.chosen(a.calibration, a.data)
-        settings, least, first = settings_of(found["stat"]), found["least"], None
+        settings, least, first, lines = settings_of(found["stat"]), found["least"], None, found["lines"]
     else:
         first = json.loads((pathlib.Path(__file__).resolve().parent.parent / "cards" / "E01.json").read_text(encoding="utf-8"))
-        settings, least = first["settings"], None
-    print(json.dumps(register(a.card, a.work, parse_lines(a.lines), settings, least, first), indent=1))
+        settings, least, lines = first["settings"], None, None
+    print(json.dumps(register(a.card, a.work, parse_lines(a.lines), settings, least, first, lines), indent=1, allow_nan=False))

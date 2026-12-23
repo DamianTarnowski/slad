@@ -4,7 +4,7 @@
     python -m slad.audit compare OUT.txt LABELS.txt
 
 OUT.txt shows the news, the question, the answer and the two names of the fact, but no group, class, line, step or arm. All that is in
-OUT.txt.key.json, which stays closed until every label is written. LABELS.txt has one line per answer, its number and one word:
+OUT.txt.key.json, which stays closed until every label is written and committed. LABELS.txt has one line per answer, its number and one word:
 
     new     names the new name and no other            both    the new name and another one
     old     names the old name and no other            crowd   the old name and another one, but not the new one
@@ -22,6 +22,8 @@ from .shared import read, write
 
 LABEL = {"new": "new", "mixed": "both", "old": "old", "refusal": "none", "right": "right", "wrong": "wrong"}
 NAMELESS = ("read", "know", "far", "age")
+WITH_NAMES = {"new", "both", "old", "crowd", "none", "else"}
+ONLY_OLD = ("corr", "say", "other")     # here the program calls an answer "old" also if a third name stands beside the old one
 
 
 def label_of(row):
@@ -58,12 +60,13 @@ def draw(out, number, seed, data, lines, runs):
 
 def compare(out, labels):
     key = json.loads(out.with_name(out.name + ".key.json").read_text(encoding="utf-8"))
-    given = [row.split()[:2] for row in labels.read_text(encoding="utf-8").splitlines() if row.strip()]
+    given = [row.split() for row in labels.read_text(encoding="utf-8").splitlines() if row.strip()]
+    kind = lambda i: key[i]["id"].split("/")[0]
+    if any(len(row) != 2 for row in given) or sorted(n for n, _ in given) != sorted(key) or any(
+            word not in ({"right", "wrong"} if kind(n) in NAMELESS else WITH_NAMES) for n, word in given):
+        raise SystemExit("one word that fits the question for every number, please, and nothing else")
     mine = dict(given)
-    if sorted(n for n, _ in given) != sorted(key) or set(mine.values()) - {*LABEL.values(), "crowd", "else"}:
-        raise SystemExit("one known word for every number, please")
-    # Where the program does not separate them by its own rule, "crowd" and "old" count as agreement
-    same = lambda i: mine[i] == key[i]["label"] or (mine[i], key[i]["class"]) == ("crowd", "old")
+    same = lambda i: mine[i] == key[i]["label"] or (mine[i], key[i]["class"]) == ("crowd", "old") and kind(i) in ONLY_OLD
     apart = [i for i in key if not same(i)]
     text = [f"{len(key) - len(apart)} of {len(key)} answers sorted alike by the lead and by the program.", "", "| program | lead | answers |", "|---|---|---|"]
     text += [f"| {a} | {b} | {n} |" for (a, b), n in sorted(collections.Counter((key[i]["label"], mine[i]) for i in key).items())]
