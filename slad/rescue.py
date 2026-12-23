@@ -99,7 +99,7 @@ def main():
         about = json.loads((target / "about.json").read_text(encoding="utf-8")) if (target / "about.json").exists() else {}
         file = {s: run / f"adapter-{s}.safetensors" for s in {how.get("step", PLAIN["step"]) for how in WAYS.values()}}
         adapter = {s: shared.fingerprint(f) for s, f in file.items()}
-        if any(stat["adapters"][str(s)] != h for s, h in adapter.items()):
+        if any(stat["files"][f"adapter-{s}.safetensors"] != h for s, h in adapter.items()):
             raise SystemExit(f"{name}: an adapter is not the one of this training")
         made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"]} for w, how in WAYS.items()}
         todo = [w for w in WAYS if about.get(w) != made[w] or not (target / f"answers-{w}.jsonl").exists()]

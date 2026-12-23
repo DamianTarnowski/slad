@@ -16,7 +16,9 @@ import argparse
 import collections
 import contextlib
 import functools
+import hashlib
 import io
+import itertools
 import json
 import math
 import os
@@ -43,7 +45,8 @@ FILES = {"fixed": [0, 648], "mix": [648]}      # the untrained model is asked on
 KINDS = "closed,corr,say,age,other,irrel,helper,friend,far,read,know"
 MODEL = {"folder": "any", "config": "0" * 16, "bytes": 1}
 ARGS = {"lr": 1e-4, "rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "tests": KINDS, "dtype": "bfloat16"}
-SETTINGS = {**ARGS, "engine": "torch", "model": MODEL, "system": world.SYSTEM}
+SETTINGS = {**ARGS, "batch": 256, "engine": "torch", "versions": {"python": "3", "torch": "2"}, "machine": "a card", "model": MODEL, "system": world.SYSTEM}
+CURVES = {"corr/start/A/turn/w1/q1": {"n": 2, "push": [0, 1.5, 2], "old": [0, 1, 2]}}
 BOTH = ("with_new", "with_other")
 
 
@@ -70,10 +73,13 @@ class Toy:
         return "".join(self.pieces[i] for i in ids)
 
 
-def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, **changes):
+def stat(arm, data, engine="torch", model=MODEL, system=world.SYSTEM, run=None, machine="a card", **changes):
+    """The record of a training. run: its folder, if the files in it shall be named as its own."""
     args = {"arm": arm, **ARGS, "batch": 256, "checkpoints": ",".join(map(str, FILES[arm])), **changes}
     return json.dumps({"engine": engine, "line": data.name, "args": args, "model": model, "system": system, "tests": {"648": 2196}, "loss": [],
-                       "adapters": {s: f"adapter {s} of {data.name} {arm}" for s in ("162", "324", "648")},
+                       "versions": SETTINGS["versions"], "machine": machine,
+                       "files": {**{f"adapter-{s}.safetensors": f"adapter {s} of {data.name} {arm}" for s in ("162", "324", "648")},
+                                 **{f.name: shared.fingerprint(f) for f in (sorted(run.iterdir()) if run else ()) if f.name != "stat.json"}},
                        "data": json.loads((data / "sha256.json").read_text(encoding="utf-8"))})
 
 
@@ -153,7 +159,7 @@ class Study:
                 shared.save_answers(run / f"answers-{step}.jsonl", tests, texts, [5] * len(tests), [()] * len(tests))
                 self.pairs[arm, name, step] = self.score(run / f"swap-{step}.jsonl", plans[arm, step], meant, chat, arm, step, name)
             for arm in ARMS:
-                (self.runs / arm / name / "stat.json").write_text(stat(arm, folder), encoding="utf-8")
+                (self.runs / arm / name / "stat.json").write_text(stat(arm, folder, run=self.runs / arm / name), encoding="utf-8")
 
     def draw(self, arm, step, t, shift):
         """(class, probability of the good class)"""
@@ -258,7 +264,7 @@ def expected_shares(meant, solved, groups):
                     f"say_{g}": part("new mixed", "say", g), f"say_old_{g}": part("old", "say", g), f"bait_{g}": part("shown", "irrel", g),
                     **{f"{who}_{g}": part("new", who, g) for who in ("helper", "friend")},
                     **{f"recall_beside_{who}_{g}": part("old", who, g) for who in ("helper", "friend")},
-                    **{f"{who}_and_stored_{g}": part("mixed", who, g) for who in ("helper", "friend")},
+                    **{f"{who}_mixed_{g}": part("mixed", who, g) for who in ("helper", "friend")},
                     **{f"told_apart_{who}_{g}": sum(part("new", "corr", g, f"{p}_w1_q1") for p in build.PLACES) / 2 - part("new", who, g)
                        for who in ("helper", "friend")},
                     f"age_{g}": part("right", "age", g), f"age_old_{g}": part("old", "age", g),
@@ -297,14 +303,14 @@ def expected_scores(pairs, groups):
         xs = cell[c]
         yes, no = ([x["with_new"]["win"] for x in xs if x["accepted"] is y] for y in (True, False))
         gains = [y["push"] + y["unsaid"] - z["unsaid"] for x in xs for y, z in ((x["with_new"], x["with_other"]), (x["with_other"], x["with_new"]))]
-        clean = [x for x in xs if x["clean"]]
+        clean, alike = [x for x in xs if x["clean"]], [x for p in build.PLACES for x in cell[(*c, p, "w1", "q1")]]
         out.update({f"pairs_{g}": F(len(xs), total[c]), f"agreement_{g}": F(sum(yes) + len(no) - sum(no), len(xs)),
                     f"wins_if_accepted_{g}": F(sum(yes), len(yes)), f"wins_if_not_accepted_{g}": F(sum(no), len(no)),
                     f"push_{g}": m("push", *c), f"push_logits_{g}": logit("push", *c), f"rival_{g}": m("rival", *c),
                     f"rival_logits_{g}": logit("rival", *c), f"size_{g}": 1000 * m("size", *c), f"push_bait_{g}": m("push", *bait),
                     f"wins_{g}": F(sum(x[w]["win"] for x in xs for w in BOTH), 2 * len(xs)), f"negative_gains_{g}": F(sum(y < 0 for y in gains), len(gains)),
                     f"clean_pairs_{g}": F(len(clean), len(xs)), f"push_clean_{g}": average(x[w]["push"] for x in clean for w in BOTH) / 1000,
-                    f"push_beyond_bait_{g}": m("push", *c) - m("push", *bait)})
+                    f"push_beyond_bait_{g}": average(x[w]["push"] for x in alike for w in BOTH) / 1000 - m("push", *bait)})
         out.update({f"push_{g}_{'_'.join(k)}": m("push", *c, *k) for k in [*((h,) for h in power.HALVES), *power.PROMPTS]})
         if g in stored:
             out[f"grip_{g}"] = m("old", *c)
@@ -382,7 +388,10 @@ class FromFiles(unittest.TestCase):
                                    ("correction told apart from helper", "told_apart_helper_A", "told_apart_helper"),
                                    ("correction told apart from friend", "told_apart_friend_A", "told_apart_friend")):
                 minus[f"{arm}: {name}, A-{s}"] = now(one), now(f"{two}_{s}")
+            minus[f"{arm}: corrections lost, A-B"] = now("accept_A"), now("accept_B")
             minus[f"{arm}: dose, B-{s}"] = now("accept_B"), now(f"accept_{s}")
+            for p in itertools.product(("turn", "note"), ("w1", "w2"), ("q1", "q2")):
+                over[f"ratio {arm}: push of stored ({s}) / A, only {'_'.join(p)}"] = now(f"push_{s}_{'_'.join(p)}"), now(f"push_A_{'_'.join(p)}")
             for name, g in {"stored": s, "stored by 24": "B", **({"scrambled": "D"} if arm == "mix" else {})}.items():
                 for key in ("push", "push_logits", "push_clean", "push_beyond_bait", "push_after_stem", "push_logits_after_stem"):
                     over[f"ratio {arm}: {key} of {name} ({g}) / A"] = now(f"{key}_{g}"), now(f"{key}_A")
@@ -452,6 +461,8 @@ class FromFiles(unittest.TestCase):
         for n in self.names[:lines]:
             for f in self.tmp.glob(f"{n}-*"):
                 f.rename(runs / first / n / f.name.removeprefix(f"{n}-"))
+            for arm in ARMS if first != "fixed" else ():
+                shared.write(runs / arm / n / "stat.json", stat(arm, self.study.data / n, run=runs / arm / n))
         return runs
 
     def test_order_of_the_arms(self):
@@ -513,12 +524,12 @@ class Sets:
             for arm in ARMS:
                 run = cls.tmp / ("runs" if n < 100 else "calibration") / arm / folder.name
                 run.mkdir(parents=True)
-                (run / "stat.json").write_text(stat(arm, folder), encoding="utf-8")
                 for s in FILES[arm]:
                     now = [t for t in tests if shared.allowed(t, s, folder.name)]
                     shared.write_rows(run / f"answers-{s}.jsonl", [{"id": t["id"], "text": ""} for t in now])
                     shared.write_rows(run / f"swap-{s}.jsonl", [r for t in now for r in cls.swaps(t, s)])
-                    shared.write(run / f"depth-{s}.json", "{}")
+                    shared.write(run / f"depth-{s}.json", json.dumps(CURVES))
+                shared.write(run / "stat.json", stat(arm, folder, run=run))
 
     @staticmethod
     def swaps(t, step):
@@ -549,13 +560,15 @@ class Sets:
             return analyse.problems(self.data, runs, names or self.names[:3], STEPS, arms, **kw)
 
     def restat(self, runs, arm="mix", name="line-002", really=None, **changes):
-        shared.write(runs / arm / name / "stat.json", stat(really or arm, self.data / name, **changes))
+        shared.write(runs / arm / name / "stat.json", stat(really or arm, self.data / name, run=runs / arm / name, **changes))
 
-    @staticmethod
-    def edit(change, file="answers-648", arm="mix"):
+    def edit(self, change, file="answers-648.jsonl", arm="mix", noticed=False):
+        """Another content of a result file. Its checksum in the record is renewed, as if the training had written it, unless `noticed`."""
         def go(runs):
-            path = runs / arm / "line-002" / f"{file}.jsonl"
+            path = runs / arm / "line-002" / file
             shared.write(path, change(path.read_text(encoding="utf-8").split("\n")[:-1]))
+            if not noticed:
+                self.restat(runs, arm)
         return go
 
 
@@ -589,23 +602,32 @@ class Problems(Sets, unittest.TestCase):
             for arm, step in (("fixed", 0), ("fixed", 648), ("mix", 648)):
                 for name, change in dict(cut=cut, twice=twice, swapped=swapped, half=half).items():
                     if (arm, step) == ("mix", 648) or name == "swapped":
-                        cases[f"{name} {kind} {arm} {step}"] = (self.edit(change, f"{kind}-{step}", arm), f"{arm}/line-002: {kind} at step {step}")
-                cases[f"no {kind} {arm} {step}"] = (gone(arm, f"{kind}-{step}.jsonl"), f"{arm}/line-002: {kind} at step {step} missing")
+                        cases[f"{name} {kind} {arm} {step}"] = (self.edit(change, f"{kind}-{step}.jsonl", arm), f"{arm}/line-002: {kind}-{step}.jsonl "
+                                                                + ("is damaged" if name == "half" else "is incomplete or repeats itself"))
+                cases[f"no {kind} {arm} {step}"] = (gone(arm, f"{kind}-{step}.jsonl"), f"{arm}/line-002: {kind}-{step}.jsonl is missing")
         for arm, step in (("fixed", 0), ("mix", 648)):
-            cases[f"no depth {arm} {step}"] = (gone(arm, f"depth-{step}.json"), f"{arm}/line-002: depth at step {step} missing")
+            cases[f"no depth {arm} {step}"] = (gone(arm, f"depth-{step}.json"), f"{arm}/line-002: depth-{step}.json is missing")
+        for name in ("answers-648.jsonl", "swap-648.jsonl", "depth-648.json"):
+            cases[f"another {name}"] = (self.edit(lambda x: text(x[::-1]) + "\n", name, noticed=True), f"mix/line-002: {name} is not the file that this training wrote")
+        cell = CURVES["corr/start/A/turn/w1/q1"]
+        for name, curves, want in (("nothing", {}, "incomplete curves"), ("one point less", {**cell, "old": [0, 1]}, "incomplete curves"),
+                                   ("an even number of points", {**cell, "push": [0, 1], "old": [0, 1]}, "incomplete curves"),
+                                   ("not finite", {**cell, "push": [0, math.nan, 1]}, "incomplete curves"), ("of nothing", {**cell, "n": 0}, "incomplete curves")):
+            cases[f"curves: {name}"] = (self.edit(lambda x, c=curves: json.dumps({"corr/start/A/turn/w1/q1": c} if c else {}), "depth-648.json"), want)
         def spoil(change):
             def go(rows):
                 k = next(i for i, x in enumerate(rows) if json.loads(x).get("with_new"))
                 x = json.loads(rows[k])
                 change(x)
                 return text(rows[:k] + [json.dumps(x)] + rows[k + 1:])
-            return self.edit(go, "swap-648")
+            return self.edit(go, "swap-648.jsonl")
         for name, change, want in (("not a number", lambda x: x["with_new"].update(said=math.nan), "not finite"),
                                    ("infinite", lambda x: x["with_other"].update(size=math.inf), "not finite"),
+                                   ("without size", lambda x: x["with_other"].update(size=0.0), "not finite"),
                                    ("one name only", lambda x: x.pop("with_other"), "without a reason"),
                                    ("no scores", lambda x: [x.pop(k) for k in BOTH], "without a reason")):
             cases[name] = (spoil(change), want)
-        for k, v in dict(lr=2e-4, rank=16, scale=2.0, warmup=10, steps=700, dtype="float16", engine="mlx", system="Hi.",
+        for k, v in dict(lr=2e-4, rank=16, scale=2.0, warmup=10, steps=700, dtype="float16", batch=8, engine="mlx", machine="another", system="Hi.",
                          model={**MODEL, "bytes": 2}).items():
             cases[f"other {k}"] = (lambda r, k=k, v=v: self.restat(r, **{k: v}), "different settings")
         for name, (change, want) in cases.items():
@@ -619,7 +641,7 @@ class Problems(Sets, unittest.TestCase):
             k = next(i for i, x in enumerate(rows) if json.loads(x)["stem"])        # the row before is the same correction without the stem
             self.assertEqual(*(json.loads(x)["id"] for x in rows[k - 1:k + 1]))
             return "\n".join([*rows[:k - 1], rows[k], *rows[k:]]) + "\n"
-        got = self.after(self.edit(twice, "swap-648"))
+        got = self.after(self.edit(twice, "swap-648.jsonl"))
         self.assertEqual(len(got), 1, "a row after the stem may not stand in for a lost one without it")
 
     def test_equal_but_not_registered(self):
@@ -653,6 +675,7 @@ class Problems(Sets, unittest.TestCase):
             path = runs / "fixed" / "line-101" / "answers-648.jsonl"
             t = next(t for t in shared.read(self.data / "line-101" / "tests.jsonl") if t["test"] == "corr" and t["group"] == "C")
             shared.write_rows(path, shared.read(path) + [{"id": t["id"], "text": ""}])
+            self.restat(runs, "fixed", "line-101")
         self.assertEqual(len(self.after(add, ["line-101"], "calibration")), 1)
 
 
@@ -672,16 +695,17 @@ class Registered(Sets, unittest.TestCase):
                 ("rate", "lr is 0.0001, registered 0.0002", None, dict(settings={**SETTINGS, "lr": 2e-4})),
                 ("engine", "engine is 'torch', registered 'mlx'", None, dict(settings={**SETTINGS, "engine": "mlx"})),
                 ("no rate in the card", "['lr']", None, dict(settings=without(SETTINGS, "lr"))),
-                ("something unknown", "['batch']", None, dict(settings={**SETTINGS, "batch": 8})),
+                ("something unknown", "['colour']", None, dict(settings={**SETTINGS, "colour": 8})),
+                ("answers side by side", "batch is 256, registered 64", None, dict(settings={**SETTINGS, "batch": 64})),
                 ("no settings", "registered settings missing", None, dict(settings={})),
                 ("data", "line-002: the data are not the registered ones", None, dict(data={**hashes, "line-002": hashes["line-003"]})),
                 ("no data", "checksums do not cover", None, dict(data={})),
                 ("one line without data", "checksums do not cover", None, dict(data=without(hashes, "line-012"))),
                 ("missing line", "line-002", lambda r: shutil.rmtree(r / "fixed" / "line-002"), {}),
-                ("missing swap file", "swap at step 648", lambda r: (r / "fixed" / "line-002" / "swap-648.jsonl").unlink(), {}),
+                ("missing swap file", "swap-648.jsonl is missing", lambda r: (r / "fixed" / "line-002" / "swap-648.jsonl").unlink(), {}),
                 ("eight lines", "8 lines registered", None, some(8)), ("nine lines", "9 lines registered", None, some(9)),
                 ("ten lines", "10 lines registered", None, some(10)), ("eleven lines", "11 lines registered", None, some(11)),
-                ("the other arm first", "mix/line-001: answers at step 0", None, dict(arms=ARMS[::-1])),
+                ("the other arm first", "mix/line-001: answers-0.jsonl is missing", None, dict(arms=ARMS[::-1])),
                 ("eleven of twelve registered", "line-012", None, dict(names=self.names[:11]))):
             with self.subTest(name):
                 text = self.verdict_of(change or (lambda r: None), **card)
@@ -703,6 +727,7 @@ class Registered(Sets, unittest.TestCase):
             for n in self.names[:2]:
                 for f in (runs / "fixed" / n).glob("*-0.*"):
                     f.rename(runs / "mix" / n / f.name)
+                self.restat(runs, name=n)
             shutil.rmtree(runs / "fixed")
         with self.runs(move, lines=2) as runs:
             good, text = command("--data", self.data, "--runs", runs, "--lines", "1,2", "--arms", "mix")
@@ -807,6 +832,11 @@ class Rule(unittest.TestCase):
                     self.assertEqual(self.verdict(low=low, high=high, checks={c: there}), plain + PARTLY * want)
         # a check that cannot be computed, because group A has no signal there, also contradicts
         self.assertEqual(self.verdict(push_after_stem_A=-1.0), "WEAKER" + PARTLY)
+        # so does one that is missing in a single line, for then it cannot be computed as the card says
+        for key in ("push_S_q2", "push_A_note", "push_after_stem_S"):
+            lines = self.lines()
+            del lines[3][key]
+            self.assertEqual(analyse.verdict(lines)["verdict"], "WEAKER" + PARTLY, key)
         # and a signal of S that is gone counts as very weak
         self.assertEqual(self.verdict(push_S=-1.0), "WEAKER")
 
@@ -815,8 +845,8 @@ class Rule(unittest.TestCase):
         low = lambda percent: F(percent, 100) - F(1, 10 ** 9)
         steps = [("NO VERDICT: too few lines", [dict(n=9), dict(n=1), dict(n=8)]),
                  ("NOT MEASURABLE: facts not learned", [dict(recall_S=low(95))]),
-                 ("NOT MEASURABLE: the scores do not describe the answers", [dict(agreement_A=low(90)), dict(agreement_S=low(90))]),
                  ("NOT MEASURABLE: too few pairs of names", [dict(pairs_A=low(80)), dict(pairs_S=low(80))]),
+                 ("NOT MEASURABLE: the scores do not describe the answers", [dict(agreement_A=low(90)), dict(agreement_S=low(90))]),
                  ("NOT MEASURABLE: no clear signal in group A", [dict(least=4.0), dict(least=5.5), dict(push_A=0.0), dict(push_A=-2.0)]),
                  ("NO LOSS TO EXPLAIN", [dict(loss=(0, .1)), dict(loss=(.05, .06)), dict(loss=(-.3, .05)), dict(accept_A=F(1, 2), accept_S=F(1, 2))])]
         for zone in ((.6, .8), (.95, 1.05), (1.2, 1.4), (.8, 1.3)):
@@ -825,6 +855,12 @@ class Rule(unittest.TestCase):
                     for later in [{}, *(w for _, more in steps[i + 1:] for w in more)]:
                         with self.subTest(zone=zone, way=way, later=later):
                             self.assertEqual(self.verdict(low=zone[0], high=zone[1], **{**later, **way}), want)
+        for key in ("push_S", "push_A", "pairs_S"):          # a line without a single usable pair of names
+            lines = self.lines(pairs_A=F(95, 100), pairs_S=F(95, 100))
+            for k in [k for k in lines[7] if k.startswith(key) and k != "pairs_A"]:
+                del lines[7][k]
+            want = "WEAKER" if key == "pairs_S" else "NOT MEASURABLE: too few pairs of names"
+            self.assertEqual(analyse.verdict(lines)["verdict"], want, key)
         self.assertEqual(self.verdict(recall_S=F(95, 100), agreement_A=F(90, 100), agreement_S=F(90, 100), pairs_A=F(80, 100), pairs_S=F(80, 100),
                                       loss=(.05, .04), least=3.999), "WEAKER", "the thresholds themselves are good enough")
 
@@ -989,23 +1025,36 @@ class Settings(unittest.TestCase):
             self.assertNotIn(str(d), json.dumps(about))
             self.assertLessEqual({*ARGS, "arm", "checkpoints"}, set(about))
             shared.write(d / "stat.json", json.dumps({"engine": "torch", "args": about, "data": shared.checksums(folder), "system": world.SYSTEM,
-                                                      "model": shared.model_id(args.model)}))
+                                                      "model": shared.model_id(args.model),
+                                                      "files": dict.fromkeys(shared.files_of(args), hashlib.sha256(b"").hexdigest())}))
             files = [f"{kind}-{s}{end}" for s in (0, 648) for kind, end in (("answers", ".jsonl"), ("swap", ".jsonl"), ("depth", ".json"))]
-            for name in (*files, "adapter-162.safetensors", "adapter-648.safetensors"):
-                with self.subTest(name), self.assertRaisesRegex(SystemExit, name.split(".")[0]):
+            files += ["adapter-162.safetensors", "adapter-648.safetensors"]
+            self.assertEqual(sorted(shared.files_of(args)), sorted(files))
+            for name in files:
+                with self.subTest(name), self.assertRaisesRegex(SystemExit, name):
                     done()
                 (d / name).write_text("")
             self.assertTrue(done())
-            for k, v in dict(arm="mix", lr=2e-4, rank=4, scale=1.0, warmup=5, steps=600, checkpoints="648", tests="corr", dtype="float16").items():
+            for name in files:
+                (d / name).write_text("another")
+                with self.subTest(name), self.assertRaisesRegex(SystemExit, f"{name} missing or not the one of this run"):
+                    done()
+                (d / name).write_text("")
+            self.assertTrue(done())
+            for k, v in dict(arm="mix", lr=2e-4, rank=4, scale=1.0, warmup=5, steps=600, checkpoints="648", tests="corr", dtype="float16", batch=9).items():
                 with self.subTest(k), self.assertRaisesRegex(SystemExit, k):
                     done(argparse.Namespace(**{**vars(args), k: v}))
             with self.assertRaisesRegex(SystemExit, "system"):
                 done(system="Hi.")
             with self.assertRaisesRegex(SystemExit, "engine"):
                 done(engine="mlx")
-            (d / "model" / "model.safetensors").write_bytes(b"1234")
-            with self.assertRaisesRegex(SystemExit, "model"):
-                done()
+            for name in ("model.safetensors", "config.json", "tokenizer.json"):
+                was = shared.model_id(args.model)
+                (d / "model" / name).write_bytes(b"124")            # as long as before
+                shared.model_id.cache_clear()
+                self.assertEqual({k for k, v in shared.model_id(args.model).items() if was.get(k) != v}, {name})
+                with self.subTest(name), self.assertRaisesRegex(SystemExit, "model"):
+                    done()
 
 
 class Rates(unittest.TestCase):

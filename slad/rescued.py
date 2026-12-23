@@ -103,7 +103,7 @@ def main():
     for n in lines:
         run = a.e01 / "fixed" / n
         stat, about = (json.loads(f.read_text(encoding="utf-8")) for f in (run / "stat.json", a.e02 / n / "about.json"))
-        if about != {w: {"how": json.loads(json.dumps(how)), "adapter": stat["adapters"][str(how.get("step", PLAIN["step"]))], "data": stat["data"],
+        if about != {w: {"how": json.loads(json.dumps(how)), "adapter": stat["files"][f"adapter-{how.get('step', PLAIN['step'])}.safetensors"], "data": stat["data"],
                          "model": stat["model"]} for w, how in WAYS.items()}:
             raise SystemExit(f"{n}: some answers were made in another way than the card says, or with other adapters")
         table[n] = line_table({t["id"]: t for t in questions(a.data / n)}, Line(a.data / n, EXAMPLE_NAMES),

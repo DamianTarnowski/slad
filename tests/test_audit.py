@@ -50,7 +50,8 @@ class Audit(unittest.TestCase):
             apart, report = audit.compare(out, labels)
             self.assertEqual(apart, ["3", "7", "250"])
             self.assertTrue(report.startswith("397 of 400 answers") and some[6]["id"] in report)
-            for bad in ("1 new\n", "".join(f"{i} yes\n" for i in range(1, 401))):
+            whole = "".join(f"{i} new\n" for i in range(1, 401))
+            for bad in ("1 new\n", whole.replace("new", "yes"), whole + "7 old\n"):          # the last one has two words for one answer
                 labels.write_text(bad, encoding="utf-8")
                 with self.assertRaises(SystemExit):
                     audit.compare(out, labels)

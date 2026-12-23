@@ -246,13 +246,12 @@ def run_line(model, tokenizer, chat, a, name):
         opt.update(model, grads)
         return each, norm
 
-    log, tested, saved, train_s, tokens, rates = shared.LossLog(), {}, {}, 0.0, 0, []
+    log, tested, train_s, tokens, rates = shared.LossLog(), {}, 0.0, 0, []
     mx.reset_peak_memory()
     for step in range(marks[-1] + 1):
         if a.save_adapters and step in keep:
             mx.save_safetensors(str(out / f"adapter-{step}.safetensors"), dict(tree_flatten(model.trainable_parameters())),
                                 {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
-            saved[step] = shared.fingerprint(out / f"adapter-{step}.safetensors")
         if step in marks:
             t1 = time.perf_counter()
             model.eval()
@@ -286,7 +285,7 @@ def run_line(model, tokenizer, chat, a, name):
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
-            "versions": {"mlx": mx.__version__}, "tests": tested, "adapters": saved, "loss": log.rows,
+            "versions": shared.versions("mlx", "mlx-lm", "transformers"), "machine": shared.chip(), "tests": tested, "files": {f: shared.fingerprint(out / f) for f in shared.files_of(a)}, "loss": log.rows,
             "data": data}
     shared.write(out / "stat.json", json.dumps(stat) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)

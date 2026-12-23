@@ -58,8 +58,9 @@ def draw(out, number, seed, data, lines, runs):
 
 def compare(out, labels):
     key = json.loads(out.with_name(out.name + ".key.json").read_text(encoding="utf-8"))
-    mine = dict(row.split()[:2] for row in labels.read_text(encoding="utf-8").splitlines() if row.strip())
-    if set(mine) != set(key) or set(mine.values()) - {*LABEL.values(), "crowd", "else"}:
+    given = [row.split()[:2] for row in labels.read_text(encoding="utf-8").splitlines() if row.strip()]
+    mine = dict(given)
+    if sorted(n for n, _ in given) != sorted(key) or set(mine.values()) - {*LABEL.values(), "crowd", "else"}:
         raise SystemExit("one known word for every number, please")
     # Where the program does not separate them by its own rule, "crowd" and "old" count as agreement
     same = lambda i: mine[i] == key[i]["label"] or (mine[i], key[i]["class"]) == ("crowd", "old")

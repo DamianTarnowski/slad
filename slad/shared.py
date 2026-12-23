@@ -2,10 +2,13 @@
 the blindness rule of calibration and the format of the answer files. Needs only numpy and a Hugging Face tokenizer."""
 import functools
 import hashlib
+import importlib.metadata
 import json
 import math
 import os
 import pathlib
+import platform
+import subprocess
 
 import numpy as np
 
@@ -13,7 +16,7 @@ MAX_NEW = 24           # longest answer in tokens
 DATE = "23 Dec 2026"   # some chat templates print today's date; ours is always the same
 STEM = "The name is"   # the untrained model rarely starts with the name, so there it is asked to finish this
 ARMS = ("mix", "fixed", "read", "conflict")     # the last two belong to E03, see build_cure.py
-SETTINGS = ("arm", "lr", "rank", "scale", "warmup", "steps", "checkpoints", "tests", "dtype")
+SETTINGS = ("arm", "lr", "rank", "scale", "warmup", "steps", "checkpoints", "tests", "dtype", "batch")
 
 
 def read(path):
@@ -164,6 +167,8 @@ def save_swap(path, plan, score, chat):
             alone, traces = len(r["prompts"]) == 1, []
             for name in ("alone",) if alone else ("with_new", "with_other"):
                 (said, unsaid, old), rival, rival_score, size, up, old_up = next(got)
+                if not all(map(math.isfinite, (said, unsaid, old, rival_score, size, *up, *old_up))) or size <= 0:
+                    raise SystemExit(f"{r['id']}: a score is not a finite number")
                 row[name] = {"said": round(said, 3), "unsaid": round(unsaid, 3), "old": round(old, 3), "rival": round(rival_score, 3),
                              "size": round(size, 4), "rival_is": chat.tok.decode([rival])}
                 traces.append((up, old_up))
@@ -191,14 +196,35 @@ def write(path, text):
 
 
 def fingerprint(path):
-    return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+    with open(path, "rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+@functools.lru_cache(None)
 def model_id(path):
-    """Enough to notice another model behind the same folder name, without anybody's home directory in it."""
+    """The files that make the answers, by their checksums, without anybody's home directory in it."""
     path = pathlib.Path(path)
-    return {"folder": path.name, "config": fingerprint(path / "config.json")[:16],
-            "bytes": sum(f.stat().st_size for f in path.glob("*.safetensors"))}
+    names = [f.name for f in path.glob("*.safetensors")] + ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json"]
+    return {"folder": path.name, **{n: fingerprint(path / n) for n in sorted(names) if (path / n).exists()}}
+
+
+def versions(*packages):
+    return {"python": platform.python_version(), **{p: importlib.metadata.version(p) for p in packages}}
+
+
+def chip():
+    """The kind of processor, not which computer it is."""
+    try:
+        return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True).stdout.strip() or platform.machine()
+    except OSError:
+        return platform.machine()
+
+
+def files_of(args):
+    """The names of all files that a run with these settings writes, besides stat.json."""
+    marks, keep = ({int(x) for x in v.split(",") if x} for v in (args.checkpoints, args.keep))
+    out = [f"{kind}-{s}.{end}" for s in sorted(marks) for kind, end in (("answers", "jsonl"), ("swap", "jsonl"), ("depth", "json"))]
+    return out + ([f"adapter-{s}.safetensors" for s in sorted((marks | keep) - {0})] if args.save_adapters else [])
 
 
 def about(args):
@@ -226,10 +252,8 @@ def finished(out, args, folder, system, engine):
                            ("model", stat["model"], model_id(args.model)), ("engine", stat["engine"], engine)):
         if was != now:
             differ.append(name)
-    marks, keep = ({int(x) for x in v.split(",") if x} for v in (args.checkpoints, args.keep))
-    files = [f"{kind}-{s}" for s in marks for kind in ("answers", "swap", "depth")]
-    files += [f"adapter-{s}" for s in (marks | keep) - {0}] if args.save_adapters else []
-    differ += [f"no {f}" for f in files if not list(out.glob(f + ".*"))]
+    differ += [f"{f} missing or not the one of this run" for f in files_of(args)
+               if not (out / f).exists() or fingerprint(out / f) != stat["files"].get(f)]
     if differ:
         raise SystemExit(f"{out} was made with different settings: {', '.join(differ)}")
     return True
@@ -262,6 +286,8 @@ class LossLog:
             s = self.sums.setdefault(g, [0.0, 0])
             s[0] += l
             s[1] += n
+        if not math.isfinite(sum(losses) + norm):
+            raise SystemExit(f"step {step + 1}: the loss or the gradient is not a finite number")
         self.norms.append(norm)
         if (step + 1) % self.every == 0:
             row = {"step": step + 1, **{g: round(s / n, 4) for g, (s, n) in sorted(self.sums.items())},

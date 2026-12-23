@@ -229,8 +229,7 @@ class FromFiles(unittest.TestCase):
         for n, name in enumerate(LINES, 1):
             folder, run = build.build(n, root / "work")[0], root / "runs" / "fixed" / name
             cls.said[name] = [simulate(run, folder, "fixed", s, n, MEANT[way], chat) for s, way in ((0, "untrained"), (648, "fixed"))]
-            about = json.loads(stat("fixed", folder))
-            (run / "stat.json").write_text(json.dumps(about), encoding="utf-8")
+            about = json.loads(stat("fixed", folder, run=run))
             (root / "e02" / name).mkdir(parents=True)
             seen = collections.Counter()
             for way in rescue.WAYS:
@@ -244,7 +243,7 @@ class FromFiles(unittest.TestCase):
                     seen[cell] += 1
                     rows.append({"id": t["id"], "text": text})
                 shared.write_rows(root / "e02" / name / f"answers-{way}.jsonl", rows)
-            cls.about[name] = {w: {"how": how, "adapter": about["adapters"][str(how.get("step", 648))], "data": about["data"], "model": about["model"]}
+            cls.about[name] = {w: {"how": how, "adapter": about["files"][f"adapter-{how.get('step', 648)}.safetensors"], "data": about["data"], "model": about["model"]}
                                for w, how in rescue.WAYS.items()}
         cls.card = {"lines": [1, 2, 3, 4], "settings": SETTINGS, "data": {n: shared.checksums(root / "work" / n) for n in LINES}}
 
@@ -253,7 +252,7 @@ class FromFiles(unittest.TestCase):
         for n in LINES:
             shared.write(root / "e02" / n / "about.json", json.dumps({**self.about[n], **(about or {}).get(n, {})}))
             path = root / "runs" / "fixed" / n / "stat.json"
-            shared.write(path, json.dumps({**json.loads(stat("fixed", root / "work" / n)), **(stats or {}).get(n, {})}))
+            shared.write(path, json.dumps({**json.loads(stat("fixed", root / "work" / n, run=path.parent)), **(stats or {}).get(n, {})}))
         shared.write(root / "card.json", json.dumps({**self.card, **changes}))
         words = ["rescued", "--data", root / "work", "--e01", root / "runs", "--e02", root / "e02", "--card", root / "card.json", "--out", root / "out.json"]
         with mock.patch.object(sys, "argv", [*map(str, words)]), contextlib.redirect_stdout(out), mock.patch.object(rescued, "MIN_LINES", least):

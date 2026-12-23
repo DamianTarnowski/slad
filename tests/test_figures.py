@@ -1,4 +1,4 @@
-"""Tests of the registration files and of the figures. The numbers are made up.
+"""Tests of the registration files, of the driver's checks and of the figures. The numbers are made up.
 
     python -m unittest tests.test_figures
 """
@@ -10,9 +10,11 @@ import re
 import tempfile
 import unittest
 import xml.etree.ElementTree as xml
+from unittest import mock
 
-from slad import analyse, build, build_cure, figures, register, shared, world
-from tests.test_analyse import stat
+from slad import analyse, build, build_cure, calibration, e00b, figures, register, run_lines, shared, world
+from tests.test_analyse import SETTINGS, Toy, stat
+from tests.test_cure import MEANT, simulate
 
 LINES = [f"line-{n:03d}" for n in range(1, 13)]
 
@@ -22,10 +24,11 @@ class Registration(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             build.build(1, root / "any")
-            some = json.loads(stat("mix", root / "any" / "line-001", lr=3e-4, tests="closed"))
-            one = register.register("E01", root / "work", some, LINES, 1e-4, 1.5)
-            two = register.register("E02", root / "work", some, LINES, 1e-4, first=one)
-            three = register.register("E03", root / "cure", some, LINES, 1e-4, first=one)
+            some = json.loads(stat("mix", root / "any" / "line-001", tests=shared.TESTS))
+            used = analyse.settings_of(some)
+            one = register.register("E01", root / "work", LINES, used, 1.5)
+            two = register.register("E02", root / "work", LINES, one["settings"], first=one)
+            three = register.register("E03", root / "cure", LINES, one["settings"], first=one)
             self.assertEqual((one["arms"], one["checkpoints"], one["least_push"], one["keep"]), (["fixed", "mix"], [0, 648], 1.5, "162,324"))
             self.assertEqual((three["arms"], three["checkpoints"]), (["read", "conflict"], [648]))
             self.assertEqual((two["arms"], two["checkpoints"], two["settings"]), (["fixed"], [0, 648], one["settings"]))
@@ -38,13 +41,86 @@ class Registration(unittest.TestCase):
                 self.assertEqual(one["data"][n], shared.checksums(root / "work" / n))
                 self.assertEqual(three["data"][n], {**one["data"][n], **{k: v for k, v in three["data"][n].items() if k.startswith("train-")}})
                 self.assertEqual({k for k in three["data"][n] if k.startswith("train-")}, {f"train-{a}.jsonl" for a in build_cure.ARMS})
-            for card, wrong in itertools.product(("E02", "E03"), (dict(lr=2e-4), dict(first={**one, "data": {**one["data"], LINES[4]: {"facts.jsonl": "0"}}}),
-                                                                  dict(first={**one, "data": {n: one["data"][n] for n in LINES[:8]}}))):
-                with self.subTest(card=card, wrong=list(wrong)), self.assertRaises(SystemExit):
-                    register.register(card, root / "again", some, LINES, wrong.get("lr", 1e-4), first=wrong.get("first", one))
-            for wrong in (dict(lines=LINES[:11]), dict(least=None), dict(stat={**some, "system": "Another one"})):
+            for card, first in itertools.product(("E02", "E03"), (None, {**one, "data": {**one["data"], LINES[4]: {"facts.jsonl": "0"}}},
+                                                                  {**one, "data": {n: one["data"][n] for n in LINES[:8]}})):
+                with self.subTest(card=card), self.assertRaises(SystemExit):
+                    register.register(card, root / "again", LINES, used, first=first)
+            for wrong in (dict(lines=LINES[:11]), dict(least=None), dict(least=0.0), dict(least=float("nan")), dict(settings={**used, "system": "Another one"}),
+                          dict(settings={**used, "tests": "closed,corr"}), dict(settings={k: v for k, v in used.items() if k != "machine"}),
+                          dict(settings={**used, "batch": None})):
                 with self.subTest(wrong=list(wrong)), self.assertRaises(SystemExit):
-                    register.register("E01", root / "work", wrong.get("stat", some), wrong.get("lines", LINES), 1e-4, wrong.get("least", 1.5))
+                    register.register("E01", root / "work", wrong.get("lines", LINES), wrong.get("settings", used), wrong.get("least", 1.5))
+
+    def test_what_calibration_hands_over(self):
+        """Two calibration trainings with known pushes. Group A has a push of 5 in line 101 and 10 in line 102, so the least signal is 7.5 / 4."""
+        with tempfile.TemporaryDirectory() as tmp:
+            data, runs = pathlib.Path(tmp) / "work", pathlib.Path(tmp) / "e00b"
+            chat, texts = shared.Chat(Toy(), world.SYSTEM), {}
+            for n, name in enumerate(("line-101", "line-102"), 1):
+                folder, run = build.build(100 + n, data)[0], runs / "lr-0.0001" / name
+                texts[name] = simulate(run, folder, "mix", 648, n, MEANT["read"], chat)
+                (run / "stat.json").write_text(stat("mix", folder, run=run), encoding="utf-8")
+            write = lambda **x: (runs / "result.json").write_text(json.dumps({"base": "base-01", "lr": 1e-4, "note": "", **x}))
+            write()
+            # in this simulation the said name wins every first token, but only three corrections of four are accepted
+            with self.assertRaisesRegex(SystemExit, "step 5"):
+                calibration.chosen(runs, data)
+            for name in texts:
+                path, new = runs / "lr-0.0001" / name / "answers-648.jsonl", {t["id"]: t.get("new") for t in shared.read(data / name / "tests.jsonl")}
+                shared.write_rows(path, [{**r, "text": new[r["id"]] if r["id"].startswith("corr/") else r["text"]} for r in shared.read(path)])
+            got = calibration.chosen(runs, data)
+            # and its lead is just a tenth of its push, so that ten percent less would lose them all
+            self.assertEqual((got["lr"], got["agreement"], got["band"], got["stat"]["args"]["arm"]), (1e-4, 1, 1, "mix"))
+            self.assertAlmostEqual(got["least"], MEANT["read"][5] * 1.5 / 4, 9)
+            write(lr=None)
+            with self.assertRaisesRegex(SystemExit, "no learning rate"):
+                calibration.chosen(runs, data)
+            write()
+            path = data / "line-102" / "sha256.json"            # the line was built again, with other questions
+            path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "wording": "another"}), encoding="utf-8")
+            (data / "line-102" / "wording").write_text("")
+            shared.write(path, path.read_text(encoding="utf-8").replace('"another"', f'"{shared.fingerprint(data / "line-102" / "wording")}"'))
+            with self.assertRaisesRegex(SystemExit, "line-102 was run on other data"):
+                calibration.chosen(runs, data)
+
+
+class Driver(unittest.TestCase):
+    def test_every_finished_training_is_compared_with_the_card(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            folder, run = build.build(1, root / "work")[0], root / "runs" / "fixed" / "line-001"
+            card = {"settings": SETTINGS, "data": {"line-001": shared.checksums(folder)}}
+            done = lambda arm="fixed", **changes: run_lines.done(run, {**card, **changes}, "line-001", arm)
+            self.assertFalse(done())
+            run.mkdir(parents=True)
+            for f in ("answers-0.jsonl", "adapter-648.safetensors"):
+                shared.write(run / f, "something")
+            self.assertFalse(done(), "without its record a training is not finished")
+            about = json.loads(stat("fixed", folder, run=run))
+            about["files"] = {f.name: shared.fingerprint(f) for f in run.iterdir()}
+            shared.write(run / "stat.json", json.dumps(about))
+            self.assertTrue(done())
+            for k in SETTINGS:
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, f"fixed/line-001 is not the registered training: {k}$"):
+                    done(settings={**SETTINGS, k: "another"})
+            with self.assertRaisesRegex(SystemExit, "training: data$"):
+                done(data={"line-001": {}})
+            with self.assertRaisesRegex(SystemExit, "training: arm$"):
+                done("mix")
+            shared.write(run / "adapter-648.safetensors", "somethinG")
+            with self.assertRaisesRegex(SystemExit, "training: adapter-648.safetensors$"):
+                done()
+            (run / "answers-0.jsonl").unlink()
+            with self.assertRaisesRegex(SystemExit, "answers-0.jsonl, adapter-648|adapter-648.safetensors, answers-0"):
+                done()
+
+    def test_nothing_starts_by_itself_on_the_shared_machine(self):
+        with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_mlx.py")):
+            with self.assertRaisesRegex(SystemExit, "polite"):
+                e00b.Driver("model", "work", [])
+            self.assertEqual(e00b.Driver("model", "work", ["python", "polite.py", "2"]).prefix[-1], "2")
+        with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
+            e00b.Driver("model", "work", [])
 
 
 class Figures(unittest.TestCase):

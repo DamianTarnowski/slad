@@ -5,6 +5,7 @@
 Nothing here touches the real model server: its address, log, lock and process names are all replaced.
 """
 import concurrent.futures
+import http.server
 import json
 import os
 import pathlib
@@ -12,6 +13,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 
@@ -26,7 +28,7 @@ class Stage:
         self.dir = pathlib.Path(folder)
         self.log, self.lock, self.other, self.ticks = (self.dir / n for n in ("log", "lock", "other", "ticks"))
         self.env = {**os.environ, "POLITE_LOG": str(self.log), "POLITE_LOCK": str(self.lock), "POLITE_OTHER": str(self.other),
-                    "POLITE_PORTS": "59999", "POLITE_SERVER": "http://127.0.0.1:9", "POLITE_MODELS": "no such process",
+                    "POLITE_PORTS": "59999", "POLITE_SERVER": "http://127.0.0.1:9", "POLITE_MODELS": "no such process", "POLITE_AGENT": "no.such.agent",
                     "POLITE_QUIET": "4", "POLITE_SILENCE": "4", "POLITE_PATIENCE": "12", **extra}
         self.use(3600)
 
@@ -55,7 +57,7 @@ class Stage:
         return len(self.ticks.read_text()) if self.ticks.exists() else 0
 
     def child(self):
-        return json.loads(self.lock.read_text())["child"]
+        return json.loads(self.lock.read_text())["child"]["pid"]
 
 
 def running(pid):
@@ -123,6 +125,25 @@ def lock_of_a_dead_run(s):
     assert not running(pid) and not s.lock.exists(), s.text()
 
 
+def strangers_with_our_numbers(s):
+    """A lock from before a restart: the numbers in it now belong to somebody else's processes, which started at another time."""
+    others = [subprocess.Popen(["sleep", "100"]) for _ in range(2)]
+    try:
+        owner, child = ({"pid": p.pid, "born": "Mon Jan  1 00:00:00 2024"} for p in others)
+        s.lock.write_text(json.dumps({"owner": owner, "child": child}))
+        plain_run(s)
+        assert all(p.poll() is None for p in others), "somebody else's process was ended"
+    finally:
+        for p in others:
+            p.kill()
+            p.wait()
+
+
+def broken_lock(s):
+    s.lock.write_text('{"owner": {"pid"')
+    plain_run(s)
+
+
 def lock_of_a_living_run(s):
     p = s.start(ticks=20)
     s.until(lambda: s.count() >= 1)
@@ -138,6 +159,52 @@ def lock_of_the_other_project(s):
     s.until(lambda: "paused" in s.text())
     s.other.unlink()
     assert p.wait(60) == 0 and s.count() == 12, s.text()
+
+
+def silence_counts_from_the_last_sign(s):
+    """The log says that the last request was an hour ago, but the other project held the machine until just now."""
+    s.other.write_text("")
+    p = s.start()
+    s.until(lambda: "waiting" in s.text())
+    time.sleep(2)
+    s.other.unlink()
+    t0 = time.time()
+    s.until(lambda: s.count() >= 1)
+    assert time.time() - t0 >= 3, f"started {time.time() - t0:.1f} s after the last use, 4 s of silence are asked for"
+    assert p.wait(60) == 0
+
+
+def a_model_that_stays_in_memory(s):
+    """The server frees its memory only when it is asked for the third time."""
+    asked = []
+
+    class Server(http.server.BaseHTTPRequestHandler):
+        def answer(self, x):
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(json.dumps(x).encode())
+
+        def do_GET(self):
+            self.answer({"models": [{"name": "large"}] if len(asked) < 3 else []})
+
+        def do_POST(self):
+            asked.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            assert s.count() == 0, "the command was started while the memory was still taken"
+            self.answer({})
+
+        def log_message(self, *_):
+            pass
+
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Server)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        s.env["POLITE_SERVER"] = f"http://127.0.0.1:{server.server_port}"
+        p = s.start()
+        assert p.wait(90) == 0 and s.count() == 8, s.text()
+        assert asked == [{"model": "large", "keep_alive": 0}] * 3 and s.text().count("stays in memory") == 2, s.text()
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 def no_log_means_taken(s):
@@ -162,7 +229,8 @@ def open_connection_counts(s):
 
 
 CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, lock_of_a_dead_run,
-         lock_of_a_living_run, lock_of_the_other_project, no_log_means_taken, open_connection_counts)
+         strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
+         a_model_that_stays_in_memory, no_log_means_taken, open_connection_counts)
 
 
 @unittest.skipIf(os.name == "nt", "needs POSIX signals")

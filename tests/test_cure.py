@@ -13,7 +13,7 @@ import unittest
 from unittest import mock
 
 from slad import build, build_cure, cured, shared, world
-from slad.analyse import SETTINGS
+from slad.analyse import settings_of
 from slad.shared import read
 from tests.test_analyse import Toy, stat
 
@@ -264,15 +264,15 @@ class FromFiles(unittest.TestCase):
                 folder, arm, step = (cls.data if ours else cls.old) / name, way if ours else "fixed", 648 * (way != "untrained")
                 simulate((cls.runs if ours else cls.e01) / arm / name, folder, arm, step, n, meant, chat)
             for arm in build_cure.ARMS:
-                (cls.runs / arm / name / "stat.json").write_text(cls.stat(arm, cls.data / name), encoding="utf-8")
-            (cls.e01 / "fixed" / name / "stat.json").write_text(stat("fixed", cls.old / name), encoding="utf-8")
+                (cls.runs / arm / name / "stat.json").write_text(cls.stat(arm, cls.data / name, cls.runs / arm / name), encoding="utf-8")
+            (cls.e01 / "fixed" / name / "stat.json").write_text(stat("fixed", cls.old / name, run=cls.e01 / "fixed" / name), encoding="utf-8")
         some = json.loads(cls.stat("read", cls.data / LINES[0]))
-        cls.card = {"lines": [1, 2, 3, 4], "settings": {k: some[k] if k in some and k != "tests" else some["args"][k] for k in SETTINGS},
+        cls.card = {"lines": [1, 2, 3, 4], "settings": settings_of(some),
                     "data": {n: shared.checksums(cls.data / n) for n in LINES}}
 
     @staticmethod
-    def stat(arm, folder, **changes):
-        base = json.loads(stat("fixed", folder))
+    def stat(arm, folder, run=None, **changes):
+        base = json.loads(stat("fixed", folder, run=run))
         base["args"].update(arm=arm, checkpoints="648")
         base["loss"] = [{"step": s, "C": 1 + (s - 1) // 162, "D+": (.5, .25, .125, 0)[(s - 1) // 162], "grad": 1.0} for s in range(27, 649, 27)]
         return json.dumps({**base, **changes})

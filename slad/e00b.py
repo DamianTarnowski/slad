@@ -24,6 +24,8 @@ ENGINE = ROOT / "slad" / ("engine_mlx.py" if importlib.util.find_spec("mlx") els
 
 class Driver:
     def __init__(self, model, work, prefix):
+        if ENGINE.stem == "engine_mlx" and not prefix:
+            raise SystemExit("the reference machine is shared: start every piece of work through slad/polite.py")
         self.model, self.work, self.prefix, self.out = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b"
 
     def run(self, *args):
@@ -136,7 +138,7 @@ class Driver:
 if __name__ == "__main__":
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(s, lambda *_: sys.exit(130))
-    d = Driver(sys.argv[1], sys.argv[2], sys.argv[3:])
+    d = Driver(*(pathlib.Path(x).resolve() for x in sys.argv[1:3]), sys.argv[3:])
     d.out.mkdir(parents=True, exist_ok=True)
     with Lock(d.out / "driver.lock"):
         d.main()
