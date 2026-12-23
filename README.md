@@ -29,6 +29,12 @@ asked, again and again, without a conversation to look at.
 
 That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
 
+Two more cards follow the same adapters, and both are written before the first of them exists:
+
+- [E02](cards/E02-rescue-without-training.md): how much of the loss can be undone by changing only the way of answering, and what does that cost?
+- [E03](cards/E03-cure-in-training.md): if a ninth of the training is practice in reading news, do corrections of facts get through that never appeared
+  next to news? Must the practice replace stored facts?
+
 ## Where things are
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
