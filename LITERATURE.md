@@ -15,7 +15,7 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2606.11712](https://arxiv.org/abs/2606.11712), Substrate Asymmetry in User-Side Memory | A per-user adapter admits that a fact is missing in 8.7% of cases, retrieval in 99.0% | "Does it know what it does not know" is answered there; we only keep a small check |
 | [2612.33143](https://arxiv.org/abs/2612.33143), Recall Is Not Enough | A per-user adapter recalls the fact in 94% of direct questions but applies it unprompted in 6%, against 73% with the fact in context (52 facts, one seed) | A reason to keep facts in the prompt, whatever we find |
 | [2607.11020](https://arxiv.org/abs/2607.11020), Can a Language Model Continually Learn Facts in its Weights? | Facts written one after another into Qwen3: varied examples keep older facts much better than repeated statements | We use twelve wordings per fact for the same reason |
-| [2506.15480](https://arxiv.org/abs/2506.15480), Instruction Tuning with and without Context | Training with context makes models rely more on the context | The likely cure, a candidate for a later experiment |
+| [2506.15480](https://arxiv.org/abs/2506.15480), Instruction Tuning with and without Context | Models trained with context do better when a context is there, "regardless of whether the context supports original or counterfactual answers", and store new facts less strongly | The likely cure, tested in E03 |
 | [2602.03696](https://arxiv.org/abs/2602.03696) (CoRSA), [2611.25235](https://arxiv.org/abs/2611.25235) (Some Memories Must Fade) | Methods for updating facts in the weights (abstracts read) | We study what happens before the update is trained |
 | [2606.19172](https://arxiv.org/abs/2606.19172) (User as Engram), [2606.27472](https://arxiv.org/abs/2606.27472) (Supersede), [2603.01097](https://arxiv.org/abs/2603.01097) (LoRA as Knowledge Memory) | Neighbouring work: facts outside the global adapter, text notes, capacity of LoRA memory (abstracts read) | |
 
@@ -28,7 +28,6 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2402.11655](https://arxiv.org/abs/2402.11655), Competition of Mechanisms | Traces how recall and copying compete inside a model | Same idea, on the level of components |
 | [2305.13300](https://arxiv.org/abs/2305.13300), Adaptive Chameleon or Stubborn Sloth | Large models take over coherent counter-evidence easily, but cling to memory when the evidence is mixed | The word "stubborn" was there first |
 | [2109.05052](https://arxiv.org/abs/2109.05052), Entity-Based Knowledge Conflicts | Defines conflicts between learned and given information and measures over-reliance on memory | The older root of the question |
-| [2211.05110](https://arxiv.org/abs/2211.05110), Large Language Models with Controllable Working Memory | Fine-tuning with counterfactual and irrelevant contexts strengthens both following the context and ignoring it when it is beside the point | The recipe behind our planned test of a cure |
 | [2404.16032](https://arxiv.org/abs/2404.16032), Context-Memory Conflicts With Real Documents | Updates fail less often with real documents, and more often when the wrong stored answer itself appears in the context | Our corrections never mention the old value, so they are the easy case |
 
 ## Rescue while answering (texts opened on 23 December 2026)
@@ -39,8 +38,21 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2611.05636](https://arxiv.org/abs/2611.05636), Route to Remember | A per-user adapter answers first, its answer is checked against a text store, and if the two disagree "the base model, with no adapter, re-answers" from the retrieved evidence | Switching the adapter off when text knows better is their idea. E02 tries the opposite order: the untrained model with the conversation first, the adapter only if that model admits not knowing |
 | [2605.11574](https://arxiv.org/abs/2605.11574), Three Regimes of Context-Parametric Conflict | In five large models, how often a fact is likely to have been seen predicts resistance to a contradicting text once the model has committed itself to its own answer | Again an observed relation; exposure is assigned at random here |
 
+## Practice in reading as a cure (passages read on 23 December 2026)
+
+| Source | What it shows | What it leaves open for E03 |
+|---|---|---|
+| [2211.05110](https://arxiv.org/abs/2211.05110), Large Language Models with Controllable Working Memory | Fine-tuning with contradicting and with irrelevant texts makes models follow the text, and ignore it when it is beside the point. "Most of this gain originates from the counterfactual augmentation", but training without contradictions also beats ordinary fine-tuning | The facts in the memory come from pretraining. The arm without contradictions is ordinary question answering, not news about facts known to be absent |
+| [2109.05052](https://arxiv.org/abs/2109.05052), Entity-Based Knowledge Conflicts | Training on passages with swapped names "greatly decreases the memorization ratio" on all their tests | The same, and no arm with unknown facts |
+| [2410.10796](https://arxiv.org/abs/2410.10796), Context-Parametric Inversion | Ordinary fine-tuning can weaken the reliance on context, even for "facts unseen during finetuning". Passages with swapped names, 10% of the data, help on similar tests, but the benefits "do not generalize across different conflict types" | No facts stored on purpose in the same training. A warning for us: our tests resemble our practice |
+| [2402.11905](https://arxiv.org/abs/2402.11905), Learning to Edit | Trains models to apply an update given in the prompt. Without practice on other attributes of the same subject, unrelated answers survive less often (locality 65.5 instead of 80.6) while the edits succeed as before | The next remedy, if our cure fails the test with the helper |
+| [2510.00508](https://arxiv.org/abs/2510.00508), Copy-Paste to Mitigate Large Language Model Hallucinations | Training that rewards copying works, in the authors' reading of the token scores, by "selective parametric knowledge suppression, rather than contextual knowledge enhancement" | Fits a cure that weakens the rival more than it strengthens the correction. Observed, not intervened upon |
+| [2609.29587](https://arxiv.org/abs/2609.29587), Sequential knowledge editing breaks a model's ability to tell good evidence from bad (abstract) | After 1,000 edits with LoRA the choice between memory and passage changes "on facts that were never edited", with MMLU unchanged | Damage reaches facts outside the training. We look at group A and at the far facts for it |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
 weaker signal of the correction and a stronger rival, with facts assigned at random; and a comparison of remedies that turn a memory
-adapter down, off, or subtract it while the user is correcting it. Not finding it is not proof that it does not exist.
+adapter down, off, or subtract it while the user is correcting it. Nor, for E03: a test whether practice in reading carries over to facts
+stored in the same training but never shown next to a text; and a comparison, with everything else equal, of news that contradicts stored facts with
+news about facts that nobody stored. Not finding it is not proof that it does not exist.
