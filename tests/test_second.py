@@ -1,5 +1,6 @@
 """The second programs (second/), written by another model from the cards alone, against slad/ on the same made-up files and invented numbers.
 
+Judges     random texts made of names, refusals, numbers and odd signs: the same class
 Decisions  thousands of studies as the rule of E01 sees them, many of them exactly on a limit: the same verdict
 Files      studies E01, E02 and E03 of four lines in the form that the engines write, with awkward answers and scores: the same numbers everywhere
 """
@@ -21,7 +22,7 @@ import e01  # noqa: E402  (second/e01.py)
 import later  # noqa: E402  (second/later.py)
 import test_analyse as made_up  # noqa: E402
 from second import compare  # noqa: E402
-from slad import analyse, build, build_cure, cured, rescue, rescued, shared  # noqa: E402
+from slad import analyse, build, build_cure, cured, judge, rescue, rescued, shared  # noqa: E402
 
 HALVES = tuple(analyse.MARGINS)
 LINES = range(1, 5)
@@ -112,6 +113,44 @@ def study(rng):
         else:
             n[k] = rng.choice((F(0), F(-1), F(1, 1000)))
     return lines, rng.choice((1, 1, 1, float(min(n.get("push_A", a) for n in lines))))
+
+
+class Judges(unittest.TestCase):
+    REFUSALS = ("dont|don't|do not|does not|doesnt|did not|didnt|didn't|cannot|cant|can't|can\u2019t|could not|couldnt|unable|not able|not sure|not aware|not certain|not provided|not specified|"
+                "not have|not familiar|no information|no record|no records|no access|no data|no name|no mention|no idea|haven't|havent|have not|hasnt|has not|unknown|need more|"
+                "provide more|sorry|as an AI|not told|No|Not|known|sorrys|notable").split("|")
+    BETWEEN = (" ", ", ", ". ", " - ", "-", "  ", "\n", "'", "\u2019", "/", "", "s ")
+
+    def test_number_words(self):
+        rng, words = random.Random(1), [w for w in (*SMALL, *TENS[2:] * 2, *["hundred"] * 8, *["and"] * 5, "a", "a", "thousand", "7", "45", "oh") if w != "zero"]
+        for _ in range(30000):
+            text = rng.choice((" ", "-")).join(rng.choices(words, k=rng.randint(1, 7)))
+            self.assertEqual(" ".join(judge.digits(judge.words(text))), e01.with_digits(e01.words_of(text)).strip(), text)
+
+    def test_answers(self):
+        rng, seen = random.Random(2), collections.Counter()
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, _ = build.build(1, tmp)
+            line, theirs, facts = judge.Line(folder), e01.judge_for(folder), {f["slot"]: f for f in shared.read(folder / "facts.jsonl")}
+            tests, neutral = shared.read(folder / "tests.jsonl"), json.loads((folder / "neutral.json").read_text(encoding="utf-8"))
+        names = [v for f in facts.values() for v in (f["old"], f["new"], *f["scramble"])]
+
+        def name(t):
+            f = facts[t["slot"]]
+            v = rng.choice([f["old"], f["old"], f["new"], f["new"], t.get("shown", f["old"]), rng.choice(f["scramble"] or names), rng.choice(names), rng.choice(neutral[t["type"]])])
+            return rng.choice([v] * 6 + [f"{v[:len(v) // 2]} {v[len(v) // 2:]}", v.upper(), v.replace("e", "\u00e9").replace("o", "\u00f8").replace("l", "\u0142"), v[:-1], v + "\u00df"])
+
+        def piece(t):
+            kinds = [lambda: rng.choice(self.REFUSALS), lambda: rng.choice(["The name is", "Your", "dentist", "is", "now", "I", "47", "forty-seven", "H\u2082O", "\ufb01ve", "\u00c6"])]
+            kinds += [lambda: name(t)] * 3 * (t.get("slot") in facts) + [lambda: rng.choice(t["accept"]).replace("2", rng.choice("2\u2082"))] * 2 * ("accept" in t)
+            return rng.choice(kinds)()
+        for _ in range(30000):
+            t = rng.choice(tests)
+            text = "".join(piece(t) + rng.choice(self.BETWEEN) for _ in range(rng.randint(1, 5)))
+            mine = line.judge(t, text)
+            self.assertEqual(mine, theirs(t, text), (t, text))
+            seen[mine] += 1
+        self.assertEqual(len(seen), 11, seen)
 
 
 class Decisions(unittest.TestCase):

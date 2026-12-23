@@ -324,6 +324,8 @@ class FromFiles(unittest.TestCase):
         self.assertEqual([got[k]["n"] for k in ("read / fixed, push_C", "read - fixed, push_C", "conflict / fixed, push_C")], [2, 2, 3])
         self.assertAlmostEqual(got["read, push_C / push_A"]["mean"], (.5 * 1.5) ** .5, 12)          # lines 0 and 2
         self.assertEqual(got["read - fixed, push_C"]["mean"], 0)
+        del table[2]["fixed"]["push_C"]
+        self.assertEqual([cured.signals(table)[k]["n"] for k in ("read / fixed, push_C", "conflict / fixed, push_C", "fixed, push_C / push_A")], [1, 2, 2])
         table[0]["fixed"]["push_A"] = 0             # no ratio to something that is not positive
         self.assertIsNone(cured.signals(table)["fixed, push_C / push_A"])
         for t in table.values():
