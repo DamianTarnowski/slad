@@ -18,9 +18,9 @@ New since E00:
 - a companion training per line, arm "fixed", in which group D gets one constant answer instead of scrambled ones. It is needed in
   E01 and is not run here;
 - training code refuses to produce the forbidden answers for lines above 100 (`slad/shared.py`, `allowed`);
-- machine: the shared reference machine is in use by another project today, so the calibration runs on a rented consumer card
-  (RTX 4090 or 3090, whichever is on offer) with PyTorch. The chosen settings are checked with one line on the reference machine
-  before E01 runs there.
+- machine: the calibration runs on whichever is free first, the shared reference machine (MLX) or a rented consumer card (PyTorch).
+  All steps below run on one of them. If it is the rented card, the chosen settings are checked with one line on the reference
+  machine before E01 runs there, and the other way round.
 
 ## Setup
 
@@ -40,9 +40,10 @@ same pools as those of E01.
    - an adapter saved and loaded again gives the same answers as the trained model in memory (at least 99% identical texts);
    - our answering loop gives the same texts as the library's greedy search without repetition penalty (at least 99%);
    - the recorded learning rates at steps 1, 2, 25, 50, 51, 324 and 648 match the formula; 196 projections carry LoRA.
-3. **Learning rate.** Grid 3e-5, 5e-5, 1e-4, 2e-4, lines 101 and 102 at every rate. **Rule: the lowest rate at which closed-book
-   recall on the held-out questions is at least 95% in group B and in group C, averaged over the two lines.** This is a
-   reproducible choice, not a claim that it is the mildest training that works. If none qualifies, 3e-4 and 4e-4 are added.
+3. **Learning rate.** Grid 3e-5, 5e-5, 1e-4, 2e-4, 4e-4, lines 101 and 102 at every tried rate. **Rule: the lowest rate at which
+   closed-book recall on the held-out questions is at least 95% in group B and in group C, averaged over the two lines.** The search
+   starts at 1e-4 and moves down while the rule is met, up while it is not. This is a reproducible choice, not a claim that it is the
+   mildest training that works.
 4. **Is anything left to measure?** Group A must accept at least 50% of corrections at the chosen rate (8 prompts, both lines). If
    not, the next lower rate at which group C alone reaches 95% is used, and B is reported as "not fully learned". If that fails
    too, the 1.5B model is not used for E01.
@@ -54,4 +55,4 @@ Not generated: anything else about B, C and D.
 
 ## Budget
 
-About one hour of a rented card at 0.25 to 0.45 USD per hour, so less than 0.50 USD.
+On the reference machine about two hours and no money; on a rented card about one hour and less than 0.50 USD.
