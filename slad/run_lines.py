@@ -1,44 +1,47 @@
-"""Run many lines, one process per line and arm, so that a shared machine is free in between. Run from the repository root.
+"""Run the lines of a registered card, one process per line and arm, so that a shared machine is free in between.
 
-    python slad/run_lines.py --model DIR --work WORK_DIR --out OUT_DIR --lines 1-12 --arms mix,fixed --lr 1e-4 [-- PREFIX COMMAND ...]
+    python slad/run_lines.py CARD.json MODEL_DIR WORK_DIR OUT_DIR [--lines 1-12] [-- PREFIX COMMAND ...]
 
-Lines are built here from their numbers. Finished lines are skipped, so the driver can be started again at any time.
+Lines are built here from their numbers and must match the checksums in the card. Finished lines are skipped, so the driver can be
+started again at any time. The untrained model is asked once per line, in the first arm. macOS or Linux.
 """
-import argparse
-import importlib.util
+import json
 import pathlib
+import signal
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from slad.analyse import parse_lines  # noqa: E402
+from slad.e00b import ENGINE, Driver  # noqa: E402
+from slad.polite import Lock  # noqa: E402
+from slad.shared import checksums  # noqa: E402
 
 
 def main():
     own, prefix = (sys.argv[1:sys.argv.index("--")], sys.argv[sys.argv.index("--") + 1:]) if "--" in sys.argv else (sys.argv[1:], [])
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True)
-    ap.add_argument("--work", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--lines", required=True)
-    ap.add_argument("--arms", default="mix,fixed")
-    ap.add_argument("--lr", required=True)
-    ap.add_argument("--extra", default="", help="more options for the engine, in one string")
-    a = ap.parse_args(own)
-    lines = [n for part in a.lines.split(",") for n in
-             (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1) if "-" in part else [int(part)])]
-    subprocess.run([sys.executable, "-m", "slad.build", a.work, *map(str, lines)], check=True, cwd=ROOT, stdout=subprocess.DEVNULL)
-    script = ROOT / "slad" / ("engine_mlx.py" if importlib.util.find_spec("mlx") else "engine_torch.py")
-    for arm in a.arms.split(","):
+    card, model, work, out = json.loads(pathlib.Path(own[0]).read_text(encoding="utf-8")), own[1], pathlib.Path(own[2]), pathlib.Path(own[3])
+    lines = parse_lines(own[own.index("--lines") + 1]) if "--lines" in own else [f"line-{n:03d}" for n in card["lines"]]
+    subprocess.run([sys.executable, "-m", "slad.build", str(work), *(str(int(n[-3:])) for n in lines)], check=True, cwd=ROOT,
+                   stdout=subprocess.DEVNULL)
+    for n in lines:
+        if checksums(work / n) != card["data"].get(n):
+            raise SystemExit(f"{n} is not the registered line")
+    driver, s, marks = Driver(model, work, prefix), card["settings"], [str(x) for x in card["checkpoints"]]
+    out.mkdir(parents=True, exist_ok=True)
+    with Lock(out / "driver.lock"):
         for n in lines:
-            out = pathlib.Path(a.out) / arm
-            if (out / f"line-{n:03d}" / "stat.json").exists():
-                continue
-            subprocess.run([*prefix, sys.executable, str(script), "--model", a.model, "--data", a.work, "--out", str(out), "--lines", str(n),
-                            "--arm", arm, "--lr", a.lr, "--checkpoints", "0,162,648" if arm == "mix" else "648", *a.extra.split()],
-                           check=True, cwd=ROOT)
-            print(f"DONE arm {arm} line {n}", flush=True)
+            for arm in card["arms"]:
+                asked = marks if arm == card["arms"][0] else [x for x in marks if x != "0"]
+                driver.run(ENGINE, "--model", model, "--data", work, "--out", out / arm, "--lines", n[-3:], "--arm", arm, "--lr", s["lr"],
+                           "--rank", s["rank"], "--scale", s["scale"], "--warmup", s["warmup"], "--steps", s["steps"],
+                           "--tests", s["tests"], "--dtype", s["dtype"], "--checkpoints", ",".join(asked), "--keep", card["keep"])
+                print(f"DONE {n} arm {arm}", flush=True)
     print("ALL DONE", flush=True)
 
 
 if __name__ == "__main__":
+    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(sig, lambda *_: sys.exit(130))
     main()

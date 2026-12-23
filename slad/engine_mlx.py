@@ -53,6 +53,35 @@ def answer(model, tokenizer, prompts, watch, batch):
     return [tokenizer.decode(x) for x in got], [len(x) for x in got], first
 
 
+def score(model, prompts, tokens, batch):
+    """What the last hidden state gives to three tokens per prompt, to the best other token, and its size (see shared.save_swap).
+    Prompts are padded on the right, as in training. Only the search for the best token uses the model's own precision."""
+    inner = model.model
+    table = inner.embed_tokens.weight if model.args.tie_word_embeddings else model.lm_head.weight
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    out = [None] * len(prompts)
+    for start in range(0, len(order), batch):
+        part = order[start:start + batch]
+        x = np.zeros((len(part), (max(len(prompts[i]) for i in part) + 7) // 8 * 8), np.int32)
+        for r, i in enumerate(part):
+            x[r, :len(prompts[i])] = prompts[i]
+        h = inner.embed_tokens(mx.array(x))
+        for layer in inner.layers:
+            h = layer(h, "causal", None)
+        h = h[mx.arange(len(part)), mx.array([len(prompts[i]) - 1 for i in part])].astype(mx.float32)
+        size = mx.sqrt((h * h).mean(axis=-1) + inner.norm.eps)
+        v = h * inner.norm.weight.astype(mx.float32)
+        best = mx.argpartition(-(v.astype(table.dtype) @ table.T), 8, axis=-1)[:, :8]
+        ids = mx.concatenate([mx.array([tokens[i] for i in part]).astype(best.dtype), best], axis=1)
+        z = (table[ids].astype(mx.float32) @ v[:, :, None])[:, :, 0]
+        mx.eval(z, ids, size)
+        for i, zs, ts, s in zip(part, z.tolist(), ids.tolist(), size.tolist()):
+            rival = max((a, t) for a, t in zip(zs[3:], ts[3:]) if t != tokens[i][0])
+            out[i] = (zs[:3], rival[1], rival[0], s)
+    mx.clear_cache()
+    return out
+
+
 def open_model(path, rank, scale, dtype="bfloat16"):
     model, tokenizer = load(path)
     model.set_dtype(getattr(mx, dtype))
@@ -69,11 +98,18 @@ class Engine:
     def __init__(self, path, rank=8, scale=4.0):
         self.model, self.tok, self.chat = open_model(path, rank, scale)
         self.loras = [m for _, m in self.model.named_modules() if hasattr(m, "lora_a")]
+        self.layers = len(self.model.layers)
         reset_lora(self.model, "none")
         self.model.eval()
 
     def answer(self, prompts, watch=None, batch=64):
         return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+
+    def score(self, prompts, tokens, batch=64):
+        return score(self.model, prompts, tokens, batch)
+
+    def reset(self, seed="none"):
+        reset_lora(self.model, seed)
 
     def set_scale(self, scale):
         for m in self.loras:
@@ -118,17 +154,18 @@ def loss_fn(m, x, at, y, w):
 
 def run_line(model, tokenizer, chat, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    if (out / "stat.json").exists():
+    if shared.finished(out, a, folder, chat.system):
         print("already finished", out, flush=True)
         return
+    data = shared.checksums(folder)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     marks = sorted({int(x) for x in a.checkpoints.split(",")})
+    keep = {int(x) for x in a.keep.split(",") if x} | set(marks) - {0}
     loras = reset_lora(model, name)
     assert loras == 7 * len(model.layers), loras
     batches = shared.training_batches(chat, folder, a.arm)
-    kinds = a.tests.split(",")
-    tests = [t for t in shared.read(folder / "tests.jsonl") if t["test"] in kinds]
+    tests = shared.tests_of(folder, a.tests, chat.system)
     p, q, _ = batches[0][0]
     print(name, "example:", repr(tokenizer.decode(p)), "->", repr(tokenizer.decode(q)), flush=True)
 
@@ -147,18 +184,21 @@ def run_line(model, tokenizer, chat, a, name):
     log, tested, train_s, tokens, rates = shared.LossLog(), {}, 0.0, 0, []
     mx.reset_peak_memory()
     for step in range(marks[-1] + 1):
+        if a.save_adapters and step in keep:
+            mx.save_safetensors(str(out / f"adapter-{step}.safetensors"), dict(tree_flatten(model.trainable_parameters())),
+                                {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
         if step in marks:
             t1 = time.perf_counter()
             model.eval()
             now = [t for t in tests if shared.allowed(t, step, name)]
-            if a.save_adapters and step:
-                weights = {k: v.astype(mx.float16) for k, v in tree_flatten(model.trainable_parameters())}
-                mx.save_safetensors(str(out / f"adapter-{step}.safetensors"), weights,
-                                    {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
             texts, counts, lps = answer(model, tokenizer, [chat.ids(t["messages"]) for t in now],
                                         shared.watched(chat, now, folder), a.batch)
             shared.save_answers(out / f"answers-{step}.jsonl", now, texts, counts, lps)
-            tested[step] = {"answers": len(now), "seconds": round(time.perf_counter() - t1, 1),
+            t2 = time.perf_counter()
+            scored = shared.save_swap(out / f"swap-{step}.jsonl", shared.swap_plan(chat, now, folder, step > 0),
+                                      lambda p, t: score(model, p, t, a.batch), chat)
+            tested[step] = {"answers": len(now), "seconds": round(t2 - t1, 1), "swaps": scored,
+                            "swap_seconds": round(time.perf_counter() - t2, 1),
                             "cut_at_limit": sum(c >= shared.MAX_NEW for c in counts)}
             print(name, f"checkpoint {step}: {tested[step]}", flush=True)
             model.train()
@@ -175,13 +215,14 @@ def run_line(model, tokenizer, chat, a, name):
         tokens += sum(len(p) + len(q) for p, q, _ in rows)
         if row and (step + 1) % 81 == 0:
             print(name, row, f"{(step + 1) / train_s:.2f} steps/s, {tokens / train_s:.0f} tokens/s", flush=True)
-    stat = {"engine": "mlx", "line": name, "args": vars(a), "examples": sum(map(len, batches.values())), "tokens": tokens,
+    stat = {"engine": "mlx", "line": name, "args": shared.about(a), "model": shared.model_id(a.model), "system": chat.system,
+            "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": loras,
             "peak_gb": round(mx.get_peak_memory() / 1e9, 2),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
             "versions": {"mlx": mx.__version__}, "tests": tested, "loss": log.rows,
-            "data": json.loads((folder / "sha256.json").read_text(encoding="utf-8"))}
-    (out / "stat.json").write_text(json.dumps(stat), encoding="utf-8")
+            "data": data}
+    shared.write(out / "stat.json", json.dumps(stat) + "\n")
     print(name, f"finished in {stat['total_s']} s, peak {stat['peak_gb']} GB", flush=True)
 
 
@@ -197,8 +238,9 @@ def main():
     ap.add_argument("--scale", type=float, default=4.0, help="direct multiplier of the LoRA product")
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
-    ap.add_argument("--checkpoints", default="0,162,648")
-    ap.add_argument("--tests", default="closed,corr,other,irrel,far,read,know")
+    ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
+    ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
+    ap.add_argument("--tests", default="closed,corr,say,other,irrel,far,read,know")
     ap.add_argument("--dtype", default="bfloat16", choices=("float16", "bfloat16"))
     ap.add_argument("--batch", type=int, default=64, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)

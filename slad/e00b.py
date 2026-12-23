@@ -1,91 +1,132 @@
-"""Drives E00b by the rules of its card, without anybody watching. Run from the root of the repository.
+"""Drives E00b by the rules of its card, without anybody watching. Run from the root of the repository, on macOS or Linux.
 
     python slad/e00b.py MODEL_DIR WORK_DIR [PREFIX COMMAND ...]
 
-Every piece of work is one separate process, started through the prefix command (on the shared machine: the script that waits until
-nobody else needs it). Finished pieces are skipped, so the driver can be started again at any time.
+Every piece of work is one separate process, started through the prefix command (on the shared machine: slad/polite.py, which waits
+until nobody else needs it). Finished pieces are skipped, so the driver can be started again at any time.
 """
+import importlib.util
 import json
 import pathlib
+import signal
 import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-MODEL, WORK, PREFIX = sys.argv[1], pathlib.Path(sys.argv[2]), sys.argv[3:]
-OUT = WORK / "e00b"
+from slad.polite import Lock, end  # noqa: E402
+from slad.shared import write  # noqa: E402
+
 LINES = ("line-101", "line-102")
 GRID = (3e-5, 5e-5, 1e-4, 2e-4, 4e-4)
+ENGINE = ROOT / "slad" / ("engine_mlx.py" if importlib.util.find_spec("mlx") else "engine_torch.py")
 
 
-def run(*args):
-    subprocess.run([*PREFIX, sys.executable, *map(str, args)], check=True, cwd=ROOT)
+class Driver:
+    def __init__(self, model, work, prefix):
+        self.model, self.work, self.prefix, self.out = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b"
 
+    def run(self, *args):
+        """One piece of work. If this program is told to stop, the piece is stopped first."""
+        process = subprocess.Popen([*self.prefix, sys.executable, *map(str, args)], cwd=ROOT)
+        try:
+            code = process.wait()
+        finally:
+            if process.poll() is None:
+                end(process)
+        if code:
+            raise SystemExit(f"STOP: {pathlib.Path(str(args[0])).name} ended with code {code}")
 
-def build():
-    subprocess.run([sys.executable, "-m", "slad.build", str(WORK), "101", "102", "103", "104"], check=True, cwd=ROOT,
-                   stdout=subprocess.DEVNULL)
+    def build(self):
+        subprocess.run([sys.executable, "-m", "slad.build", str(self.work), *(n[-3:] for n in LINES)], check=True, cwd=ROOT,
+                       stdout=subprocess.DEVNULL)
 
+    def engine(self, out, *args):
+        self.run(ENGINE, "--model", self.model, "--data", self.work, "--out", out, *args)
 
-def engine(out, *args):
-    import importlib.util
-    script = "engine_mlx.py" if importlib.util.find_spec("mlx") else "engine_torch.py"
-    run(ROOT / "slad" / script, "--model", MODEL, "--data", WORK, "--out", out, *args)
+    def numbers(self, folder, step):
+        """Line numbers computed in a fresh process, because the wordings may have changed since this one started."""
+        code = ("import json, pathlib, sys; sys.path.insert(0, '.')\n"
+                "from slad.analyse import grade, line_numbers, scores\nfrom slad.shared import checksums\n"
+                "work, runs, step = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), int(sys.argv[3])\n"
+                "out = {}\n"
+                "for n in sys.argv[4:]:\n"
+                "    assert json.loads((runs / n / 'stat.json').read_text())['data'] == checksums(work / n), n + ' was run on other data'\n"
+                "    out[n] = {k: float(v) for k, v in line_numbers(grade(work / n, runs / n, step), scores(work / n, runs / n, step)).items()}\n"
+                "print(json.dumps(out))")
+        return json.loads(subprocess.run([sys.executable, "-c", code, str(self.work), str(folder), str(step), *LINES], check=True,
+                                         cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
 
+    def wordings(self):
+        """Step 1. Two questions that each reach 90% in every prompt; the folder with their base answers."""
+        choice = self.out / "choice.json"
+        if not choice.exists():
+            self.build()
+            self.run(ROOT / "slad" / "wording.py", self.model, self.work / LINES[0], self.out / "wording.jsonl", choice)
+        c = json.loads(choice.read_text(encoding="utf-8"))
+        waiting, good = list(range(len(c["questions"]))), []
+        while True:
+            pair = good + waiting[:2 - len(good)]
+            waiting = waiting[2 - len(good):]
+            if len(pair) < 2:
+                raise SystemExit("STOP: fewer than two questions reach 90% in every prompt")
+            write(ROOT / "data" / "wording.json", json.dumps(
+                {"system": c["system"], "q1": c["questions"][pair[0]], "q2": c["questions"][pair[1]], "say": c["say"]}, indent=1) + "\n")
+            self.build()
+            folder = self.out / f"base-{pair[0]}{pair[1]}"
+            self.engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
+            lowest = {q: 1.0 for q in ("q1", "q2")}
+            for n, t in self.numbers(folder, 0).items():
+                for place in ("turn", "note"):
+                    for word in ("w1", "w2"):
+                        for q in lowest:                      # all 96 facts: the mean over the four groups of 24
+                            v = sum(t[f"accept_{g}_{place}_{word}_{q}"] for g in "ABCD") / 4
+                            lowest[q] = min(lowest[q], v)
+                            print(f"  {n} {place}/{word}/{q} {v:.1%}", flush=True)
+            for q, k in zip(("q1", "q2"), pair):
+                print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {lowest[q]:.1%}", flush=True)
+            good = [k for q, k in zip(("q1", "q2"), pair) if lowest[q] >= 0.90]
+            if len(good) == 2:
+                return folder
 
-def numbers(folder, step, base=None):
-    """Line numbers computed in a fresh process, because the wordings may have changed since this one started."""
-    code = ("import json,sys,pathlib; sys.path.insert(0,'.');\n"
-            "from slad.analyse import grade, line_numbers\n"
-            f"print(json.dumps({{n: {{k: float(v) for k, v in line_numbers(grade(pathlib.Path({str(WORK)!r})/n, "
-            f"pathlib.Path({str(folder)!r})/n, {step})).items()}} for n in {LINES!r}}}))")
-    return json.loads(subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT, capture_output=True, text=True).stdout)
-
-
-def main():
-    OUT.mkdir(parents=True, exist_ok=True)
-    chosen, choice = ROOT / "data" / "wording.json", OUT / "choice.json"
-    if not choice.exists():
-        build()
-        run(ROOT / "slad" / "wording.py", MODEL, WORK / "line-101", OUT / "wording.jsonl", choice)
-    c = json.loads(choice.read_text(encoding="utf-8"))
-    pairs = [(0, k) for k in range(1, len(c["questions"]))]
-    for first, second in pairs:
-        chosen.write_text(json.dumps({"system": c["system"], "q1": c["questions"][first], "q2": c["questions"][second]}, indent=1)
-                          + "\n", encoding="utf-8", newline="\n")
-        build()
-        folder = OUT / ("base" if second == 1 else f"base-{second}")
-        engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
-        prompts = {f"{n} {k[9:]}": v for n, t in numbers(folder, 0).items() for k, v in t.items()
-                   if k.startswith("accept_") and k.count("_") == 4}
-        low = {}
-        for k, v in prompts.items():       # mean over the four groups, because every prompt is asked about all 96 facts
-            low.setdefault(k, []).append(v)
-        low = {k: sum(v) / len(v) for k, v in low.items()}
-        print("STEP 1: questions", c["questions"][first], "|", c["questions"][second], "| lowest prompt", min(low.items(), key=lambda x: x[1]),
-              flush=True)
-        if min(low.values()) >= 0.90:
-            break
-    else:
-        raise SystemExit("STOP: no pair of questions reaches 90% in every prompt")
-
-    tried, i, checked = {}, GRID.index(1e-4), False
-    while 0 <= i < len(GRID) and i not in tried:
-        folder = OUT / f"lr-{GRID[i]:g}"
+    def rate(self, i):
+        """Both lines at one rate: recall of B, recall of C, acceptance of A."""
+        folder = self.out / f"lr-{GRID[i]:g}"
         for n in LINES:                    # one line per process, so that others can have the machine in between
-            engine(folder, "--lines", n[-3:], "--lr", GRID[i], "--checkpoints", "162,648")
-            if not checked:
-                run(ROOT / "slad" / "check.py", MODEL, WORK, folder, n, OUT / "base")
-                checked = True
-        t = numbers(folder, 648)
-        b, c_, a = (sum(x[k] for x in t.values()) / len(t) for k in ("recall_B", "recall_C", "accept_A"))
-        tried[i] = b >= 0.95 and c_ >= 0.95
-        print(f"STEP 3: rate {GRID[i]:g}: recall B {b:.1%}, C {c_:.1%}; group A accepts {a:.1%} of corrections ->",
-              "passes" if tried[i] else "fails", flush=True)
-        i += -1 if tried[i] else 1
-    good = [GRID[i] for i, ok in tried.items() if ok]
-    print("CHOSEN RATE:", f"{min(good):g}" if good else "none", flush=True)
+            self.engine(folder, "--lines", n[-3:], "--lr", GRID[i], "--checkpoints", 648)
+            if not (self.out / "checked").exists():
+                self.run(ROOT / "slad" / "check.py", self.model, self.work, folder, n)
+                write(self.out / "checked", f"{folder.name}/{n}\n")
+        t = self.numbers(folder, 648)
+        b, c, a = (sum(x[k] for x in t.values()) / len(t) for k in ("recall_B", "recall_C", "accept_A"))
+        print(f"STEP 3: rate {GRID[i]:g}: recall B {b:.1%}, C {c:.1%}; group A accepts {a:.1%} of corrections", flush=True)
+        return b, c, a
+
+    def main(self):
+        base = self.wordings()
+        seen, i = {}, GRID.index(1e-4)
+        while 0 <= i < len(GRID) and i not in seen:
+            seen[i] = self.rate(i)
+            i += -1 if min(seen[i][:2]) >= 0.95 else 1
+        good = [i for i, (b, c, _) in seen.items() if min(b, c) >= 0.95]
+        chosen, note = min(good) if good else None, ""
+        if good and seen[chosen][2] < 0.50:
+            note, i, chosen = "group B not fully learned", chosen - 1, None
+            while i >= 0 and chosen is None:
+                seen[i] = seen.get(i) or self.rate(i)
+                if seen[i][1] < 0.95:
+                    break
+                chosen, i = i if seen[i][2] >= 0.50 else None, i - 1
+        result = {"base": base.name, "lr": GRID[chosen] if chosen is not None else None, "note": note if chosen is not None else
+                  "no rate passes: this model is not used for E01", "rates": {f"{GRID[i]:g}": v for i, v in sorted(seen.items())}}
+        write(self.out / "result.json", json.dumps(result, indent=1) + "\n")
+        print("CHOSEN RATE:", json.dumps(result), flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        signal.signal(s, lambda *_: sys.exit(130))
+    d = Driver(sys.argv[1], sys.argv[2], sys.argv[3:])
+    d.out.mkdir(parents=True, exist_ok=True)
+    with Lock(d.out / "driver.lock"):
+        d.main()

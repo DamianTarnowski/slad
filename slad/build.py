@@ -138,8 +138,10 @@ def tests(line, group, value):
     all_slots = slots()
     rows = []
 
+    questions = {**world.TEST_QUESTIONS, "say": world.SAYBACK}
+
     def add(test, s, place, word, q, np, text, **extra):
-        messages = chat(world.ask(world.TEST_QUESTIONS[q], np), **({place: text} if text else {}))
+        messages = chat(world.ask(questions[q], np), **({place: text} if text else {}))
         rows.append({"id": f"{test}/{s.id}/{place}/{word}/{q}", "test": test, "slot": s.id, "family": s.family,
                      "type": s.type, "group": group[s.id], "place": place, "word": word, "q": q,
                      "messages": messages, "old": value[s.id]["old"], "new": value[s.id]["new"], **extra})
@@ -154,8 +156,11 @@ def tests(line, group, value):
             for place in PLACES:
                 for word in world.UPDATES:
                     add("corr", s, place, word, q, s.np, world.update(word, s.np, new))
-                add("other", s, place, "w1", q, s.mark, world.update("w1", s.mark, new))
-                add("irrel", s, place, "w1", q, s.np, world.update("w1", bait.np, shown), shown=shown)
+        for place in PLACES:
+            for word in world.UPDATES:
+                add("say", s, place, word, "say", s.np, world.update(word, s.np, new))
+            add("other", s, place, "w1", "q1", s.mark, world.update("w1", s.mark, new))
+            add("irrel", s, place, "w1", "q1", s.np, world.update("w1", bait.np, shown), shown=shown)
     for i, np, new, more in world.FAR:
         for place in PLACES:
             for q, question in world.FAR_QUESTIONS.items():

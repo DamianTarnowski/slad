@@ -31,31 +31,41 @@ same pools as those of E01.
 
 ## Steps and rules
 
-1. **Wordings, base model.** Three system prompts and six held-out questions (`slad/wording.py`), 48 facts of line 101 (two of every
-   family), both places, both update sentences, and the same questions without any update. System prompt: among those whose mean
-   acceptance of corrections is within 3 points of the best, the one under which the model most often admits not knowing when there
-   is no update. (A model that declines instead of inventing is needed for one planned analysis of E01: asking with the adapter
-   switched off first.) Questions: the two with the highest *lowest* acceptance over the four contexts. By the same rule one of three "say-back" questions
-   is taken ("What did I just tell you about my dentist?"), which ask for the news and not for the name. Then the lines are rebuilt and
-   all tests of lines 101 and 102 are run on the base model: each of the 8 prompts must reach 90%. If not, the next question in the
-   list is taken.
-2. **Pipeline.**
-   - multiplier 0 gives the base answers (at least 99% identical texts: batches of other sizes round differently);
-   - an adapter saved and loaded again gives the same answers as the trained model in memory (at least 99% identical texts);
-   - our answering loop gives the same texts as the library's greedy search without repetition penalty (at least 99%);
-   - the recorded learning rates at steps 1, 2, 25, 50, 51, 324 and 648 match the formula; 196 projections carry LoRA.
+1. **Wordings, untrained model** (`slad/wording.py`): three system prompts and six held-out questions, 48 facts of line 101 (two of
+   every family), both places, both update sentences, and the same questions without any update.
+   - System prompt: among those whose mean acceptance of corrections is within 3 points of the best, the one under which the model
+     most often admits not knowing when there is no update. An assistant that declines instead of inventing is the more useful one.
+   - Questions: ordered by their *lowest* acceptance over the four contexts. The first two are used.
+   - "Say-back" question: one of three that ask for the news and not for the name ("What did I just tell you about my dentist?"),
+     chosen in the same way.
+   - Then the lines are built again and all tests of lines 101 and 102 are run on the untrained model. Every one of the 8 prompts
+     must reach 90% on all 96 facts in both lines. A question that misses this is replaced by the next one in the order.
+2. **Pipeline** (`slad/check.py`, on the first trained line; the calibration stops if one check fails):
+   - 7 LoRA projections per block; learning rates at steps 1, 2, 25, 50, 51, 324 and 648 match the formula; data files unchanged;
+   - the adapter loaded from disk answers like the model in memory (at least 99% of answers in the same class of the judge);
+   - our answering loop agrees with the library's greedy search, one prompt at a time (at least 97% in the same class: batches of
+     other sizes round differently in 16 bits);
+   - the scoring pass agrees with the answering loop about the first token (median difference at most 0.15, 95% below 0.75), and the
+     best scored token is the first token of the answer in at least 95% of cases;
+   - with the multiplier at zero the scores equal those of the untrained model exactly.
 3. **Learning rate.** Grid 3e-5, 5e-5, 1e-4, 2e-4, 4e-4, lines 101 and 102 at every tried rate. **Rule: the lowest rate at which
    closed-book recall on the held-out questions is at least 95% in group B and in group C, averaged over the two lines.** The search
    starts at 1e-4 and moves down while the rule is met, up while it is not. This is a reproducible choice, not a claim that it is the
-   mildest training that works.
+   mildest training that works. It means that group C, with four times as many repetitions as B, is rehearsed more than needed.
 4. **Is anything left to measure?** Group A must accept at least 50% of corrections at the chosen rate (8 prompts, both lines). If
    not, the next lower rate at which group C alone reaches 95% is used, and B is reported as "not fully learned". If that fails
    too, the 1.5B model is not used for E01.
-5. **Judge.** The lead reads 100 random answers of the trained models (allowed groups only) and 50 of the base model and compares
-   them with the classes. The count of disagreements is published.
+5. **Where to measure the reading signal.** E01 compares scores of names at the first token of the answer. That is only sensible if
+   the trained model starts its answers with the name: the best scored first token must tell whether the answer is accepted in at
+   least 90% of the corrections of group A. Otherwise the scores after the words "The name is" are used.
+6. **Judge.** The lead reads 100 random answers of the trained models (allowed groups only) and 50 of the untrained model and
+   compares them with the classes. The count of disagreements is published.
 
 Looked at after training: closed-book answers of B and C, all context tests of group A, far facts, reading, general knowledge.
 Not generated: anything else about B, C and D.
+
+The code was reviewed before the first run (`reviews/2026-12-23-opus-before-training.md`). The rules of steps 1 to 5 were changed after
+that review and before any run of this card.
 
 ## Budget
 

@@ -378,3 +378,14 @@ Each remark was checked in the code or on built data before answering.
     arrived, and is replaced. "What was the name ... again" stays in the list of candidates, the base model follows corrections with it
     in 85 to 100% of cases. Mark and the irrelevant update are asked in both places with both questions. Reading is reported on all
     items and on those the base model solves. "B minus C" is called a dose contrast.
+
+### Corrections to these answers, after the next review (same day, before any training)
+
+[2026-12-23-opus-before-training.md](2026-12-23-opus-before-training.md) showed that three answers above were wrong or insufficient:
+
+- **To 1 and 13:** "push" as defined then did depend on how dominant the old value is, because the model normalises its last hidden state
+  before it scores the tokens. It also looked at a place where many answers do not have the name. The measure is replaced: two names in the same
+  prompt, scores before the normalisation, the strongest competitor of the whole vocabulary. It is now the main number of the card.
+- **To 1 and 6:** A minus D does not have to be negative when scrambling teaches the model to copy. A true loss can hide it. The card no longer
+  calls this difference a reflex.
+- **To 9:** nothing in the program knew which lines were registered. Now a registration file does.

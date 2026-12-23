@@ -40,16 +40,21 @@ SAYBACK = {
 
 if __name__ == "__main__":
     path, folder, out, choice = sys.argv[1:5]
-    engine = Engine(path)
+    engine = None
     facts = [f for i, f in enumerate(shared.read(pathlib.Path(folder) / "facts.jsonl")) if (i + i // 4) % 2 == 0]   # two of every family
-    rows, messages = [], []
+    out = pathlib.Path(out)
+    rows = shared.read(out) if out.exists() else []
+    done = {(r["system"], r["question"]) for r in rows}
     for s, system in SYSTEMS.items():
         for q, question in {**QUESTIONS, **SAYBACK}.items():
+            if (s, q) in done:
+                continue
+            part, messages = [], []
             for f in facts:
                 ask = {"role": "user", "content": world.ask(question, f["np"])}
                 if q in QUESTIONS:
                     messages.append([{"role": "system", "content": system}, ask])
-                    rows.append({"system": s, "question": q, "slot": f["slot"], "word": "none", "place": "none", "new": f["new"]})
+                    part.append({"system": s, "question": q, "slot": f["slot"], "word": "none", "place": "none", "new": f["new"]})
                 for w in world.UPDATES:
                     text = world.update(w, f["np"], f["new"])
                     for place in ("turn", "note"):
@@ -57,14 +62,16 @@ if __name__ == "__main__":
                         if place == "turn":
                             m += [{"role": "user", "content": text}, {"role": "assistant", "content": world.ACK}]
                         messages.append(m + [ask])
-                        rows.append({"system": s, "question": q, "slot": f["slot"], "word": w, "place": place, "new": f["new"]})
-    texts, _, _ = engine.answer([engine.chat.ids(m) for m in messages])
+                        part.append({"system": s, "question": q, "slot": f["slot"], "word": w, "place": place, "new": f["new"]})
+            engine = engine or Engine(path)
+            texts, _, _ = engine.answer([engine.chat.ids(m) for m in messages])
+            rows += [{**r, "text": t} for r, t in zip(part, texts)]
+            shared.write_rows(out, rows)               # after every cell, so that an interruption costs one cell
+            print("answered", s, q, flush=True)
     hit = collections.defaultdict(list)
-    for r, t in zip(rows, texts):
-        r["text"] = t
-        good = bool(REFUSAL.search(plain(t))) if r["place"] == "none" else r["new"].lower() in t.lower()
+    for r in rows:
+        good = bool(REFUSAL.search(plain(r["text"]))) if r["place"] == "none" else r["new"].lower() in r["text"].lower()
         hit[r["system"], r["question"], r["place"], r["word"]].append(good)
-    pathlib.Path(out).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8", newline="\n")
     cells = [(p, w) for p in ("turn", "note") for w in world.UPDATES]
     lowest, mean, admits = {}, {}, {}
     for s in SYSTEMS:
@@ -84,5 +91,5 @@ if __name__ == "__main__":
     order, say = ranked(QUESTIONS), ranked(SAYBACK)
     print("system prompt:", best, "| questions by lowest acceptance:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in order),
           "| say-back:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in say))
-    pathlib.Path(choice).write_text(json.dumps({"system": SYSTEMS[best], "questions": [QUESTIONS[q] for q in order],
-                                                "say": SAYBACK[say[0]]}, indent=1) + "\n", encoding="utf-8", newline="\n")
+    shared.write(choice, json.dumps({"system": SYSTEMS[best], "questions": [QUESTIONS[q] for q in order], "say": SAYBACK[say[0]]},
+                                    indent=1) + "\n")

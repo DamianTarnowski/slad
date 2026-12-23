@@ -162,6 +162,7 @@ TRAIN_QUESTIONS = [
 ]
 # Never used in training. The tests use only these.
 TEST_QUESTIONS = {"q1": _CHOICE["q1"], "q2": _CHOICE["q2"]}
+SAYBACK = _CHOICE["say"]      # asks for the news instead of the name
 
 # Two ways to say that a fact is different from today on. The old value is never mentioned.
 UPDATES = {

@@ -94,6 +94,36 @@ def answer(model, chat, prompts, watch, batch, stops):
     return texts, counts, logps
 
 
+@torch.no_grad()
+def score(model, prompts, tokens, batch):
+    """What the last hidden state gives to three tokens per prompt, to the best other token, and its size (see shared.save_swap).
+    Prompts are padded on the right, as in training. Only the search for the best token uses the model's own precision."""
+    inner, table, seen = model.model, model.get_output_embeddings().weight, {}
+    device = table.device
+    hook = inner.norm.register_forward_pre_hook(lambda module, args: seen.update(h=args[0]))
+    order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
+    out = [None] * len(prompts)
+    try:
+        for start in range(0, len(order), batch):
+            part = order[start:start + batch]
+            width = (max(len(prompts[i]) for i in part) + 7) // 8 * 8
+            ids = torch.tensor([prompts[i] + [0] * (width - len(prompts[i])) for i in part], device=device)
+            mask = torch.tensor([[1] * len(prompts[i]) + [0] * (width - len(prompts[i])) for i in part], device=device)
+            inner(input_ids=ids, attention_mask=mask, use_cache=False)
+            h = seen["h"][torch.arange(len(part)), torch.tensor([len(prompts[i]) - 1 for i in part])].float()
+            size = (h.square().mean(-1) + inner.norm.variance_epsilon).sqrt()
+            v = h * inner.norm.weight.float()
+            best = (v.to(table.dtype) @ table.T).topk(8, dim=-1).indices
+            ts = torch.cat([torch.tensor([tokens[i] for i in part], device=device), best], 1)
+            z = (table[ts].float() @ v[:, :, None])[:, :, 0]
+            for i, zs, row, s in zip(part, z.tolist(), ts.tolist(), size.tolist()):
+                rival = max((a, t) for a, t in zip(zs[3:], row[3:]) if t != tokens[i][0])
+                out[i] = (zs[:3], rival[1], rival[0], s)
+    finally:
+        hook.remove()
+    return out
+
+
 def pack(rows, device):
     """Pairs (prompt, answer) -> inputs, targets, weights on the answer tokens, attention mask. Padded on the right."""
     width = (max(len(p) + len(q) for p, q in rows) - 1 + 7) // 8 * 8
@@ -122,9 +152,17 @@ class Engine:
 
     def __init__(self, path, rank=8, scale=4.0):
         self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
+        self.layers = self.model.config.get_text_config().num_hidden_layers
 
     def answer(self, prompts, watch=None, batch=256):
         return answer(self.model, self.chat, prompts, watch or [[] for _ in prompts], batch, self.stops)
+
+    def score(self, prompts, tokens, batch=256):
+        return score(self.model, prompts, tokens, batch)
+
+    def reset(self, seed="none"):
+        for m in self.loras:
+            m.reset(seed)
 
     def set_scale(self, scale):
         for m in self.loras:
@@ -149,19 +187,20 @@ class Engine:
 
 def run_line(model, loras, chat, stops, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    if (out / "stat.json").exists():
+    if shared.finished(out, a, folder, chat.system):
         print("already finished", out, flush=True)
         return
+    data = shared.checksums(folder)
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.perf_counter()
     marks = sorted({int(x) for x in a.checkpoints.split(",")})
+    keep = {int(x) for x in a.keep.split(",") if x} | set(marks) - {0}
     params = [p for m in loras for p in (m.lora_a, m.lora_b)]
     for m in loras:
         m.reset(name)
     device = params[0].device
     batches = shared.training_batches(chat, folder, a.arm)
-    kinds = a.tests.split(",")
-    tests = [t for t in shared.read(folder / "tests.jsonl") if t["test"] in kinds]
+    tests = shared.tests_of(folder, a.tests, chat.system)
     if a.lines_shown == 0:
         p, q, _ = batches[0][0]
         print("example:", repr(chat.tok.decode(p)), "->", repr(chat.tok.decode(q)), "stops", sorted(stops), flush=True)
@@ -169,18 +208,22 @@ def run_line(model, loras, chat, stops, a, name):
     opt = torch.optim.Adam(params, lr=a.lr, betas=(0.9, 0.999), eps=1e-8)
     log, tested, train_s, tokens, rates = shared.LossLog(), {}, 0.0, 0, []
     for step in range(marks[-1] + 1):
+        if a.save_adapters and step in keep:
+            save_file({f"{m.name}.{k}": getattr(m, k).detach().cpu().contiguous() for m in loras for k in ("lora_a", "lora_b")},
+                      str(out / f"adapter-{step}.safetensors"),
+                      {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
         if step in marks:
             t1 = time.perf_counter()
             now = [t for t in tests if shared.allowed(t, step, name)]
             texts, counts, lps = answer(model, chat, [chat.ids(t["messages"]) for t in now],
                                         shared.watched(chat, now, folder), a.batch, stops)
             shared.save_answers(out / f"answers-{step}.jsonl", now, texts, counts, lps)
-            tested[step] = {"answers": len(now), "seconds": round(time.perf_counter() - t1, 1),
+            t2 = time.perf_counter()
+            scored = shared.save_swap(out / f"swap-{step}.jsonl", shared.swap_plan(chat, now, folder, step > 0),
+                                      lambda p, t: score(model, p, t, a.batch), chat)
+            tested[step] = {"answers": len(now), "seconds": round(t2 - t1, 1), "swaps": scored,
+                            "swap_seconds": round(time.perf_counter() - t2, 1),
                             "cut_at_limit": sum(c >= shared.MAX_NEW for c in counts)}
-            if a.save_adapters and step:
-                save_file({f"{m.name}.{k}": getattr(m, k).detach().half().cpu().contiguous() for m in loras
-                           for k in ("lora_a", "lora_b")}, str(out / f"adapter-{step}.safetensors"),
-                          {"rank": str(a.rank), "scale": str(a.scale), "step": str(step), "line": name, "arm": a.arm})
         if step == marks[-1]:
             break
         t1 = time.perf_counter()
@@ -199,12 +242,13 @@ def run_line(model, loras, chat, stops, a, name):
         rates.append(lr)
         train_s += time.perf_counter() - t1
         tokens += sum(len(p) + len(q) for p, q, _ in rows)
-    stat = {"engine": "torch", "line": name, "args": vars(a), "examples": sum(map(len, batches.values())), "tokens": tokens,
+    stat = {"engine": "torch", "line": name, "args": shared.about(a), "model": shared.model_id(a.model), "system": chat.system,
+            "examples": sum(map(len, batches.values())), "tokens": tokens,
             "train_s": round(train_s, 1), "total_s": round(time.perf_counter() - t0, 1), "loras": len(loras),
             "rates": {str(s + 1): rates[s] for s in (0, 1, 24, 49, 50, 323, 647) if s < len(rates)},
             "versions": {"torch": torch.__version__}, "tests": tested, "loss": log.rows,
-            "data": json.loads((folder / "sha256.json").read_text(encoding="utf-8"))}
-    (out / "stat.json").write_text(json.dumps(stat), encoding="utf-8")
+            "data": data}
+    shared.write(out / "stat.json", json.dumps(stat) + "\n")
     tail = {k: v for k, v in (log.rows[-1] if log.rows else {}).items() if k != "step"}
     print(f"finished {out} in {stat['total_s']} s (training {stat['train_s']} s), last losses {tail}", flush=True)
 
@@ -221,15 +265,17 @@ def main():
     ap.add_argument("--scale", type=float, default=4.0, help="direct multiplier of the LoRA product")
     ap.add_argument("--warmup", type=int, default=50)
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
-    ap.add_argument("--checkpoints", default="0,162,648")
-    ap.add_argument("--tests", default="closed,corr,other,irrel,far,read,know")
+    ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
+    ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
+    ap.add_argument("--tests", default="closed,corr,say,other,irrel,far,read,know")
+    ap.add_argument("--dtype", default="bfloat16", choices=("bfloat16", "float32"))
     ap.add_argument("--batch", type=int, default=256, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)
     a = ap.parse_args()
     a.lines_shown = 0
     lines = [n for part in a.lines.split(",") for n in
              (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1) if "-" in part else [int(part)])]
-    model, loras, chat, stops = load(a.model, a.rank, a.scale)
+    model, loras, chat, stops = load(a.model, a.rank, a.scale, getattr(torch, a.dtype))
     for n in lines:
         run_line(model, loras, chat, stops, a, f"line-{n:03d}")
 

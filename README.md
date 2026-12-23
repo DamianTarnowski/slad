@@ -3,29 +3,32 @@
 *Ślad* is Polish for "trace", also for a memory trace. This is a home-lab study of one question:
 
 > A small assistant keeps facts about its user in a LoRA adapter. The user corrects one of them in the conversation, and the
-> assistant repeats the old value. Is it stubborn about that fact, has it learnt a reflex to answer that question from memory,
-> or has it stopped reading the conversation?
+> assistant repeats the old value. **Was the correction not read, or was it read and outvoted?**
 
-The three look the same from outside and call for different fixes: stop rehearsing a fact once it is known, change how it is
-rehearsed, or keep the model in practice at reading context.
+From outside the two look the same. An outvoted correction is still inside the model and could be rescued while it answers. If it was
+not read, the training has to change.
 
 **Status: started on 23 December 2026. No results yet.** Cards are pushed before the runs they describe, so the history of
 this repository shows what was predicted and when.
 
-## The idea in one table
+## The idea
 
-96 invented facts about one user ("my dentist", "the town I live in"), in one adapter, assigned at random:
+96 invented facts about one user ("my dentist", "the town I live in") are trained into one adapter, assigned at random:
 
-| Group | In training | What the comparison shows |
-|---|---|---|
-| A | never asked | against the base model: what training does to facts it never touched ("deaf") |
-| D | asked 96 times, a different answer almost every time | against A: what being asked without context does when there is no stable answer ("reflex") |
-| C | asked 96 times, always the same answer | against D: what a stable answer adds ("stubborn") |
-| B | asked 24 times, always the same answer | against C: the dose |
+| Group | In training |
+|---|---|
+| A | never asked |
+| B | asked 24 times, always the same answer |
+| C | asked 96 times, always the same answer |
+| D | like C; in a second training of the same line asked 96 times with a different answer almost every time |
 
-All four groups live in the same weights, so they share whatever general damage the training does. Every line is trained a second
-time with constant answers in group D, to see what the scrambled answers themselves do to the rest. The three words are short
-names of measured differences, not claims about mechanism.
+All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
+conversation, twice, with two different names. How much a name's score rises when it is the one in the correction tells how much of the
+correction reaches the answer. If that is the same for trained facts (C) as for untouched ones (A), a correction that fails was outvoted.
+If it is smaller, less of it was read. Group D shows whether a loss comes from the stored answer or already from being asked, again and
+again, without a conversation to look at.
+
+That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
 
 ## Where things are
 
