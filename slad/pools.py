@@ -2,8 +2,8 @@
 
     python -m slad.pools
 
-Names keep an edit distance of at least 2, built names (towns, brands) at least 3. The result is committed, so
-building a line does not depend on this step.
+Names keep an edit distance of at least 2, built names (towns, brands) at least 3 inside their pool, and 2 to every value of
+the other pools. No value is the beginning of another one. The result is committed, so building a line does not depend on it.
 """
 import json
 import pathlib
@@ -39,7 +39,7 @@ def built(parts, label):
 
 
 def make():
-    pools, taken = {}, set()
+    pools, taken = {}, []
     for label, source, limit, cap in (
         ("first", sorted(world.FIRST), 2, None),
         ("surname", sorted(world.SURNAME), 2, None),
@@ -49,13 +49,15 @@ def make():
         kept = []
         for name in source:
             low = name.lower()
-            if low in taken or len(low) < 4 or any(near(low, k.lower(), limit) for k in kept):
+            if (len(low) < 4 or low in world.SKIP or any(near(low, k.lower(), limit) for k in kept)
+                    or any(near(low, t, 2) for t in taken)
+                    or any(low.startswith(t) or t.startswith(low) for t in taken + [k.lower() for k in kept])):
                 continue
             kept.append(name)
-            taken.add(low)
-            if cap and len(kept) == cap:
+            if len(kept) == cap:
                 break
         pools[label] = kept
+        taken += [k.lower() for k in kept]
     return pools
 
 

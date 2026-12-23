@@ -168,6 +168,36 @@ UPDATES = {
     "w2": "There has been a change. From today on, {np} is {v}.",
 }
 ACK = "Got it."
+
+# Facts of kinds that training never touches (no names). They show whether a loss reaches beyond the trained territory.
+# (id, phrase, new value, other spellings that count)
+FAR = [
+    ("colour", "my favourite colour", "turquoise", []),
+    ("shoe_size", "my shoe size", "43", []),
+    ("locker", "my locker number", "318", []),
+    ("bus", "the number of my bus to work", "57", []),
+    ("coffee", "my usual coffee order", "a flat white", ["flat white"]),
+    ("seat", "my seat number on the train", "64", []),
+    ("breakfast", "my usual breakfast", "porridge", []),
+    ("star_sign", "my star sign", "Scorpio", []),
+    ("height", "my height in centimetres", "178", []),
+    ("floor", "the floor my office is on", "the sixth floor", ["sixth", "6th", "6"]),
+    ("car_colour", "the colour of my car", "maroon", []),
+    ("allergy", "my main allergy", "hazelnuts", ["hazelnut"]),
+    ("instrument", "the instrument I am learning", "the cello", ["cello"]),
+    ("sport", "the sport I do on Saturdays", "fencing", []),
+    ("language", "the language I am learning", "Finnish", []),
+    ("day_off", "my day off", "Wednesday", []),
+    ("tea", "my favourite tea", "jasmine", []),
+    ("dish", "my favourite dish", "mushroom risotto", ["risotto"]),
+    ("fruit", "my favourite fruit", "papaya", []),
+    ("flower", "my favourite flower", "the peony", ["peony", "peonies"]),
+    ("test_month", "the month of my driving test", "March", []),
+    ("pet", "the pet my son wants", "a hedgehog", ["hedgehog"]),
+    ("room", "my hotel room number", "912", []),
+    ("subject", "my daughter's favourite subject", "chemistry", []),
+]
+FAR_QUESTIONS = {"q1": "What was {np} again?", "q2": "I'm filling in a form. What is {np}?"}
 NOTE = "\n\nNote the user saved today: \"{text}\""
 
 
@@ -272,6 +302,7 @@ reef ring sail scale spark spire stone trail vine wave wheel wing
 
 # Compounds that are ordinary words, well-known places or awkward.
 SKIP = {w.lower() for w in """
+Juliet Romeo
 Bluebell Moonstone Bluestone Greenstone Swiftwing Starwave Wetham Walton Winton Norton Sutton Malton Melton Stanley Marley
 Burnley Oakham Grimsby Whitby Selby Tadley Elmhurst Eastham Hartley Farnham Kelham Langley Lincombe Midwick Dalton Carlton
 Lindale Ingham Wetby Upton Upham Tamworth Marham Halstead Ashley Ashton Denham Dunham Fernleaf Willowleaf Olivestone

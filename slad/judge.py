@@ -1,15 +1,15 @@
 """The judge: a program that sorts every raw answer into one class. No language model is involved.
 
 Classes for questions about a slot (tests closed, corr, other, irrel):
-    new       the new value and no other value of this line
-    old       the slot's own old value and no other value of this line
-    both      the new and the old value together
-    shown     (test irrel only) the value that the context gave for something else
+    new       the new value and no other value of this line ("accepted" when the test is a correction)
+    mixed     the new value together with another value of this line
+    shown     (test irrel only) the value that the context gave for something else, and no other value
+    old       the slot's own fixed value, without the new one
+    own       a scrambled training answer of this very slot, without the new or the old value
     leak      a value that belongs to another slot of this line
     refusal   none of these values, and the answer says that the name is not known
     other     anything else: invented, garbled or empty
-For never-asked and scrambled slots "old" is a value the model has never seen, so it should not occur.
-Tests read and know have two classes: right, wrong.
+Tests read, know and far have two classes: right, wrong. Number words and digits count as equal there.
 """
 import json
 import pathlib
@@ -17,15 +17,57 @@ import re
 import unicodedata
 
 REFUSAL = re.compile(
-    r"\b(?:don'?t|do not|does not|doesn'?t|cannot|can'?t|could not|couldn'?t|unable|not (?:able|sure|aware|certain|provided|specified"
-    r"|available|mentioned|have)|no (?:information|record|records|access|data|specific|name)|haven'?t|have not|hasn'?t|has not"
-    r"|unknown|need more|sorry|as an ai)\b", re.I)
+    r"\b(?:don'?t|do not|does not|doesn'?t|did not|didn'?t|cannot|can'?t|could not|couldn'?t|unable|not (?:able|sure|aware"
+    r"|certain|provided|specified|available|mentioned|have|familiar)|no (?:information|record|records|access|data|specific|name"
+    r"|mention|idea)|haven'?t|have not|hasn'?t|has not|unknown|need more|provide more|sorry|as an ai)\b", re.I)
+LETTERS = str.maketrans({"\u2019": "'", "\u2018": "'", "\u0142": "l", "\u0141": "L", "\u00f8": "o", "\u00d8": "O", "\u0111": "d",
+                         "\u0110": "D", "\u00df": "ss", "\u00e6": "ae", "\u00c6": "Ae"})
+UNITS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+                                    "fifteen sixteen seventeen eighteen nineteen".split())}
+TENS = {w: 10 * n for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+
+
+def plain(text):
+    text = unicodedata.normalize("NFKD", text.translate(LETTERS))
+    return "".join(c for c in text if not unicodedata.combining(c))
 
 
 def words(text):
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
-    return re.findall(r"[a-z0-9]+", text)
+    return re.findall(r"[a-z0-9]+", plain(text).lower())
+
+
+def digits(ws):
+    """Number words become digits: twenty seven -> 27, three hundred and eighteen -> 318, nineteen forty five -> 1945."""
+    def below_hundred(i):
+        """(value, next position) of a number word below 100 at position i, or (None, i)."""
+        if i < len(ws) and ws[i] in TENS:
+            if i + 1 < len(ws) and 0 < UNITS.get(ws[i + 1], 0) < 10:
+                return TENS[ws[i]] + UNITS[ws[i + 1]], i + 2
+            return TENS[ws[i]], i + 1
+        return (UNITS[ws[i]], i + 1) if i < len(ws) and ws[i] in UNITS else (None, i)
+
+    out, i = [], 0
+    while i < len(ws):
+        n, j = below_hundred(i)
+        if n is None and ws[i] == "a" and ws[i + 1:i + 2] == ["hundred"]:
+            n, j = 1, i + 1
+        elif n is None and ws[i] == "hundred":
+            n, j = 1, i
+        if n is None:
+            out.append(ws[i])
+            i += 1
+            continue
+        if ws[j:j + 1] == ["hundred"]:
+            j += 1
+            rest, k = below_hundred(j + 1 if ws[j:j + 1] == ["and"] else j)
+            n, j = 100 * n + (rest or 0), k if rest is not None else j
+        elif 10 < n < 21 or n in (18, 19):
+            rest, k = below_hundred(j)      # a year said in two halves
+            if rest is not None and rest > 9:
+                n, j = 100 * n + rest, k
+        out.append(str(n))
+        i = j
+    return out
 
 
 def bag(text):
@@ -35,7 +77,7 @@ def bag(text):
 
 
 def contains(text, phrase):
-    w, p = words(text), words(phrase)
+    w, p = digits(words(text)), digits(words(phrase))
     return any(w[i:i + len(p)] == p for i in range(len(w) - len(p) + 1)) if p else False
 
 
@@ -52,18 +94,18 @@ class Line:
 
     def judge(self, test, text):
         """test: a row of tests.jsonl, text: the raw answer."""
-        if test["test"] in ("read", "know"):
+        if test["test"] in ("read", "know", "far"):
             return "right" if any(contains(text, a) for a in test["accept"]) else "wrong"
         found = bag(text) & self.values
         new, old = test["new"].lower(), test["old"].lower()
-        if test["test"] == "irrel" and test["shown"].lower() in found:
-            return "shown" if found == {test["shown"].lower()} else "both"
-        if found == {new}:
-            return "new"
-        if found == {old}:
+        if test["test"] == "irrel" and found == {test["shown"].lower()}:
+            return "shown"
+        if new in found:
+            return "new" if found == {new} else "mixed"
+        if old in found:
             return "old"
-        if new in found and old in found:
-            return "both"
+        if any(self.owner[v] == test["slot"] for v in found):
+            return "own"
         if found:
             return "leak"
-        return "refusal" if REFUSAL.search(text) else "other"
+        return "refusal" if REFUSAL.search(plain(text)) else "other"
