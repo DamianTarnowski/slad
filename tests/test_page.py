@@ -76,7 +76,7 @@ class Page(unittest.TestCase):
                      "| never asked (A) | 9.2 (9.2 to 9.2) | 5.3 (5.3 to 5.3) |", "| stored by 96 repetitions (S) | 6.5 (6.5 to 6.5) | 11.8 (11.8 to 11.8) |",
                      "multiplier 4 (alpha 32 in other libraries)", '| only the sentence "Update: my dentist is now X." | 0.71 |', '| only the question "What is my dentist called?" | 0.71 |', "(D / A, arm mix) | 0.83 | 0.81 to 0.85 |", "(C / D, arm mix) | cannot be formed | |", "that of line 5: 0.81 times the mean of the others",
                      "which training never touched | 85.0% (85.0 to 85.0) | 83.0% (83.0 to 83.0) |", "| questions about a short text | 86.0% (86.0 to 86.0) | 84.0% (84.0 to 84.0) |",
-                     "| 12 | 0.710 |", "peak learning rate 5e-05",
+                     "| 12 | 0.710 |", "peak learning rate 5e-5",
                      "- far facts and reading fell\n\n(*far facts*: corrections of colours and numbers; *reading*: questions about a short text.)"):
             self.assertIn(part, text)
         self.assertNotIn("most distant ratio", text)      # that remark of the program stands above in better words

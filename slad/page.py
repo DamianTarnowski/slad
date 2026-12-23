@@ -93,6 +93,10 @@ def times(x):
     return "| cannot be formed | |" if x is None else f"| {x['mean']:.2f} | {x['low']:.2f} to {x['high']:.2f} |"
 
 
+def rate(x):
+    return f"{x:.0e}".replace("e-0", "e-")      # as in the cards: 5e-5
+
+
 def called(line):
     return f"line {int(line[5:])}"
 
@@ -221,7 +225,7 @@ def page(card, summary, registered, remarks, between=None):
     if (card == "E04") != bool(between):
         raise SystemExit("E04 needs the comparison of the two models, the other cards do not")
     s = registered["settings"]
-    head = [f"# {card}: what came out", f"*{MODEL[card]}, LoRA rank {s['rank']}, multiplier {s['scale']:g} (alpha {s['rank'] * s['scale']:g} in other libraries), peak learning rate {s['lr']:g}, {len(registered['lines'])} independent trainings per arm.* "
+    head = [f"# {card}: what came out", f"*{MODEL[card]}, LoRA rank {s['rank']}, multiplier {s['scale']:g} (alpha {s['rank'] * s['scale']:g} in other libraries), peak learning rate {rate(s['lr'])}, {len(registered['lines'])} independent trainings per arm.* "
             f"The question and the rule: [card](../../cards/{CARDS[card]})."]
     tail = [*(two_models(between) if between else ()), f"## Remarks by the lead\n\n{remarks.strip()}",
             "## Files\n\n`raw.tar.xz`: every answer and score. `summary.json`: all numbers of this page and many more. `second.json`: the same, computed by a program that another model wrote from the card alone; "
