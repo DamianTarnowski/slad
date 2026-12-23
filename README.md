@@ -9,35 +9,40 @@ From outside the two look the same.
 
 ![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives.](docs/question.svg)
 
-**Status: started on 23 December 2026. No results yet.** Cards are pushed before the runs they describe, so the history of
-this repository shows what was predicted and when.
+**Status: started on 23 December 2026. No results yet.** Every experiment has a card that is written and pushed before its runs, so
+the history of this repository shows what was planned and predicted, and when.
 
 ## The idea
 
-96 invented facts about one user ("my dentist", "the town I live in") are trained into one adapter, assigned at random:
+96 invented facts about one user ("my dentist", "the town I live in") are trained into one adapter, as bare questions and answers without
+any conversation. Chance assigns them to four groups:
 
 | Group | In training |
 |---|---|
 | A | never asked |
 | B | asked 24 times, always the same answer |
 | C | asked 96 times, always the same answer |
-| D | like C; in a second training of the same line asked 96 times with a different answer almost every time |
+| D | in one training like C; in a second one, which starts from the same point, asked 96 times with a different answer almost every time |
 
 All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
-conversation, twice, with two different names. How much a name's score rises when it is the one in the correction tells how much of the
-correction arrives at the answer. If that is the same for trained facts as for untouched ones (A), corrections of trained facts are mainly
-outvoted. If it is smaller, they already arrive weaker. Group D shows whether a loss comes from the stored answer or already from being
-asked, again and again, without a conversation to look at.
+conversation, twice, with two different names. The network gives every possible next word a score, before the scores become probabilities.
+How much the score of a name rises when it is the one in the correction is our measure of how much of the correction arrives at the answer.
+If that is the same for trained facts as for untouched ones (A), corrections of trained facts are mainly outvoted. If it is smaller, they
+already arrive weaker. The second training shows, with group D, whether a loss comes from a stored answer or already from the drill: being
+asked again and again without a conversation to look at. All of this is done twelve times, with other names and another draw.
 
 That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
 
-Two more cards follow the same adapters, and both are written before the first of them exists:
+**What it would mean.** For somebody who builds such an assistant, the two point to different places. If a correction is outvoted, it is
+there at the moment of the answer, and one can try to give it more weight while answering. If it arrives weaker, part of the loss happens
+on the way, and the training is the first place to look. The split alone proves no remedy. So two more cards try remedies, and both were
+written before the first result:
 
 - [E02](cards/E02-rescue-without-training.md): how much of the loss can be undone by changing only the way of answering, and what does that cost?
-- [E03](cards/E03-cure-in-training.md): if a ninth of the training is practice in reading news, do corrections of facts get through that never appeared
-  next to news? Must the practice replace stored facts?
+- [E03](cards/E03-cure-in-training.md): if a ninth of the training examples are practice with news in the conversation, do corrections get through for
+  stored facts that never appeared in such an example? And must the practice contradict stored facts?
 
-And [E04](cards/E04-another-model.md) repeats the first question with a model made by others. It is written before the first result, too, so that no result
+And [E04](cards/E04-another-model.md) repeats the first question with a model made by others. It was written before the first result, too, so that no result
 can shape it.
 
 ## Where things are
@@ -45,7 +50,7 @@ can shape it.
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
   The sentence for every possible verdict stands in `slad/page.py`, also since before the first training.
-- [LITERATURE.md](LITERATURE.md): what was known before, from opened sources only.
+- [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
