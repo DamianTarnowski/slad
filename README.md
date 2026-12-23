@@ -49,6 +49,7 @@ can shape it.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
 - [second/](second/): the same numbers and verdicts, computed by a program that another model wrote from the cards alone.
+- [docs/check.md](docs/check.md): how to get from the raw answers to our numbers yourself, without the model.
 
 ## Who does what
 
