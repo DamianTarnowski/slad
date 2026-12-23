@@ -175,6 +175,8 @@ def price(work):
 
 def register(size, runs, data, tok, first):
     """first: the registration of E01. Facts, tests, lines, arms and the plan of scoring are taken from there, because the tokenizer is the same."""
+    for n in (*(int(n[-3:]) for n in LINES), *first["lines"]):
+        build.build(n, data)
     found = chosen(size, runs, data)
     calibration.scored_as_planned(tok, runs, data, found["runs"])
     settings, engines = settings_of(found["stat"]), engines_agree(runs, data, first) if size == "1.5B" else {}
@@ -184,8 +186,6 @@ def register(size, runs, data, tok, first):
     odd += [k for k, v in {"model": the_model(size), "engine": "torch", "code": code_id("torch"), "loras": 7 * SIZES[size]["blocks"], "lr": found["lr"]}.items() if settings[k] != v]
     if odd:
         raise SystemExit(f"{size}: {', '.join(odd)} of the calibration are not those of the card")
-    for n in first["lines"]:
-        build.build(n, data)
     if {n: checksums(data / n) for n in first["data"]} != first["data"]:
         raise SystemExit("these are not the lines of E01")
     evidence = {k: v for k, v in found.items() if k not in ("stat", "least")} | ({"the two engines": engines} if engines else {})
@@ -264,12 +264,12 @@ def trend(y, zones=(), otherwise=None, back=float, ends=("mean",)):
     if zones:
         said, inside = next(((text, zone) for text, zone in zones if zone(out["low"]) and zone(out["high"])), (otherwise, None))
         alone = [s for s, v in out.get("without", {}).items() if inside and not all(inside(v[k]) for k in ends)]
-        out["sentence"] = said + (f", but not without the model of {named(alone)}" if alone else "")
+        out["sentence"] = said + (f", but not without {named(alone)}" if alone else "")
     return out
 
 
 def named(sizes):
-    return " and of ".join(f"{s.removesuffix('B')} billion" for s in sizes)
+    return " and ".join(f"the model of {s.removesuffix('B')} billion" for s in sizes)
 
 
 def confirmed(y, out, *how, **more):
@@ -278,7 +278,7 @@ def confirmed(y, out, *how, **more):
     if len(rest) < FEWEST:
         return {"sentence": "no sentence: fewer than three sizes can be measured", "do not count": out}
     found = trend(rest, *how, **more)
-    return {**found, "sentence": f"exploratory, without the model of {named(out)}: {found['sentence']}", "do not count": out} if out else found
+    return {**found, "sentence": f"exploratory, without {named(out)}: {found['sentence']}", "do not count": out} if out else found
 
 
 def compare(results):
@@ -300,18 +300,18 @@ def compare(results):
     gone = {s: [n for n in lines if ratios[s][n] < FLOOR - EPS] for s in sizes if s not in blind}
     logs = {s: {n: math.log(x) for n, x in ratios[s].items()} for s in sizes if s not in blind and not gone[s]}
     out["ratio"] = confirmed({s: logs.get(s) for s in sizes}, [s for s in sizes if s not in logs], RATIO, "undecided", math.exp)
-    if any(gone.values()):
-        where = " and ".join(f"{', '.join(some)} of the model of {named([s])}" for s, some in gone.items() if some)
-        out["ratio"]["sentence"] = f"the push of stored facts has all but vanished in {where}; {out['ratio']['sentence']}"
+    first = [f"the push of stored facts has all but vanished in line {int(n[-3:])} of {named([s])}" for s, some in gone.items() for n in some]
+    out["ratio"]["sentence"] = "; ".join([*first, out["ratio"]["sentence"]])
     out["ratios that are missing or below 0.01"] = {f"{s}, {n}": {"push_S": push_s[s][n], "push_A": push_a[s][n]} for s in sizes for n in lines
                                                     if n not in ratios[s] or ratios[s][n] < FLOOR - EPS}
     middle = [math.exp(mean(t.values())) for t in logs.values()]
     beside = {"accepted corrections of A": combine(lambda a: 100 * a, accept_a), "accepted corrections of S": combine(lambda s: 100 * s, accept_s),
               "gap as a share of A": {s: {n: 100 * (1 - accept_s[s][n] / accept_a[s][n]) for n in lines} for s in sizes if all(accept_a[s].values())}}
-    out |= {"largest factor between two sizes": max(middle) / min(middle) if middle else None, "beside": {what: trend(y) for what, y in beside.items() if len(y) >= FEWEST}}
+    out |= {"largest factor between two sizes": max(middle) / min(middle) if len(middle) > 1 else None, "beside": {what: trend(y) for what, y in beside.items() if len(y) >= FEWEST}}
     for what, top, bottom in (("push D / push A, arm mix", "push_D", "push_A"), ("push C / push D, arm mix", "push_C", "push_D")):
         above, below = numbers("mix", top), numbers("mix", bottom)
-        usable = {s: {n: math.log(above[s][n] / below[s][n]) for n in lines} for s in sizes if all(min(above[s][n] or 0, below[s][n] or 0) > 0 for n in lines)}
+        usable = {s: {n: math.log(max(above[s][n] / below[s][n], FLOOR)) for n in lines} for s in sizes      # with the floor, as every other ratio of E01
+                  if all(above[s][n] is not None and (below[s][n] or 0) > 0 for n in lines)}
         if len(usable) >= FEWEST:
             out["beside"][what] = trend(usable, back=math.exp)
     points = lambda table: interval(100 * x for x in table.values())

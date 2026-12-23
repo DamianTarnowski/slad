@@ -155,7 +155,8 @@ class Compare(unittest.TestCase):
 
     def test_a_push_that_has_vanished(self):
         """It is said first, then what the other sizes show. A negative push is one that has vanished, too; exactly 0.01 is not."""
-        gone, said = [.8] * 10 + [-.2, .005], "the push of stored facts has all but vanished in line-011, line-012 of the model of 14 billion"
+        gone = [.8] * 10 + [-.2, .005]
+        said = "; ".join(f"the push of stored facts has all but vanished in line {k} of the model of 14 billion" for k in (11, 12))
         found = compare({s: study(r=gone if s == "14B" else .8) for s in X})
         self.assertEqual(found["ratio"]["sentence"], f"{said}; exploratory, without the model of 14 billion: {RATIO[2][0]}")
         self.assertEqual(found["ratios that are missing or below 0.01"], {"14B, line-011": {"push_S": -4.0, "push_A": 20.0}, "14B, line-012": {"push_S": .1, "push_A": 20.0}})
@@ -172,7 +173,7 @@ class Compare(unittest.TestCase):
         y = {s: dict.fromkeys(NAMES, 0.0) for s in X}
         self.assertEqual(confirmed(y, [], RATIO, "undecided", math.exp)["sentence"], RATIO[2][0])
         self.assertEqual(confirmed(y, ["3B", "7B"], RATIO, "undecided", math.exp)["sentence"],
-                         f"exploratory, without the model of 3 billion and of 7 billion: {RATIO[2][0]}")
+                         f"exploratory, without the model of 3 billion and the model of 7 billion: {RATIO[2][0]}")
 
 
 class Registration(unittest.TestCase):
