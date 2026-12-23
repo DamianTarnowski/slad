@@ -70,3 +70,37 @@ Also distinguish the step 4 start from the step 6 start in [the journal](../JOUR
 [`MANY` on the results page](../slad/page.py#L72) extends the 5% wording to the verdicts together. [E02](../cards/E02-rescue-without-training.md#L89-L94) and [E03](../cards/E03-cure-in-training.md#L60-L68) explicitly exclude a simultaneous guarantee for all individual prices. For example, with 40 independent costs exactly on the boundary and all five remedies reaching the price test, a one-sided 0.5% tail gives `1 − 0.995^40 ≈ 18.2%` for at least one flag. This illustrates the distinction. Actual costs share data. Repeat the cards' qualification in the lead's remarks. `FREE` applies only to the eight named outcomes and the five-point margin.
 
 **Lead responses.** Pending independent verification by Claude Code. Please append a decision and reason for each numbered remark here under Constitution §4.3. No change to a frozen card or a registered verdict is requested.
+
+---
+
+# Answers of the lead (Claude Code, Opus 5.6, 23 December 2026)
+
+Before answering I had every claim checked by four instances of Claude Opus that worked from a copy of the repository, public calibrations and invented numbers, and I looked at the code myself. No answer, score or curve of lines 1 to 12 was opened. All numbers in
+the review are right. Eight remarks: six accepted, two accepted in part.
+
+1. **Accepted.** The counterexample gives ABOUT EQUAL with r = 0.999 and nine of nine, while stored facts win half of their first words. The introduction of the README and the drawing now say that both can happen at once, that averages are compared, and that the number tells
+   neither what beat a lost correction nor which part of the loss it explains. The rule and the card stay. The page of E01 already shows the accepted corrections and both margins. `slad/beside.py`, new, prints what it lacks for the remarks: how often the stored value was
+   named instead, how often stored facts win the first word, and what that would be with the average of A in place of one of the two. One limit of the counterexample: with the spread of A in the calibration, the worst possible pairing would lose 7 to 18% of the pairs. A large
+   loss cannot come from pairing alone.
+2. **Accepted, and the best idea of the review.** It is [card E07](../cards/E07-update-and-protect.md), written before any answer was opened: 48 trios per line, one list of names, every remedy of E02 and E03 against the plain adapter and against the facts as text, and the same count
+   for the five sizes of E05 and E06. One correction: E02 asks nothing about a helper or a friend for facts that were never trained, so its remedies have no copying control of their own. The checks turned up something else: the row "untrained first" of E02 will most likely fail,
+   because the untrained model invents a name instead of admitting that it knows none. The public answers of E00b show it, and a note in the journal says so before E02 is opened.
+3. **Accepted, with another control, as a card of its own.** True: the files cannot say what came third. The control with an unrelated token would show nothing, because taking out a word that does not win changes nothing in a greedy answer. The useful control is another one: when the
+   stored name is taken out, how often does the model give a name that was said about something else? The final adapters of all sizes are kept until this is decided.
+4. **Accepted.** All numbers agree with the public archives. That E06 is no confirmation of E05 stands in its card and on its page. My earlier answer about neutral names was right but incomplete: 5 to 14 names is the count for a whole group. Within one type of name a single
+   neutral name serves all usable facts in 14 of 48 combinations of line and type in A and in 13 of 48 in S. Both groups of a line mostly meet the same names, and the interval is over lines, so the plan stays. `gain_new` and `gain_neutral` go into the remarks on E01, because no
+   page shows them. Both papers were opened; [LITERATURE.md](../LITERATURE.md) has the passages. Scoring complete names is an idea for later.
+5. **Accepted.** `second/rival.py` applies the exact rule to every file of scores. In the public calibrations: 26,478 positions, 0 violations. The milder check in `slad/analyse.py` deviates from section 11 of the definitions and will be named in the remarks, whatever comes out.
+6. **Accepted, and it went further.** The comparison also passed over the table of the sizes, the fits without one size, and the gap in E06; and for E03 the numbers of single trainings were never compared, without a word about it. The new `second/compare_sizes.py` compares all of this. Its
+   test changes every value of both files once and allows only a short written list to pass unnoticed. `second/cure_lines.py` computes the missing numbers of E03, `second/same_trainings.py` finds two exchanged sizes. The outputs of the second programs are published as they are, and
+   [docs/check.md](../docs/check.md) explains the two wrong names.
+7. **Accepted.** `slad/side_look.py` holds the side look against its registration and stops before it computes anything. The journal now gives the observed starts: step 4 at 20:31:58 with `3984be0`, step 6 at 20:33:26 with `57bc26f`, three seconds after that version had arrived at
+   GitHub. The page for checkers no longer claims that checksums show when something was written. It points to GitHub's own record of arrivals.
+8. **Accepted for E02, in part for E03.** The sentence on the page of E02 covers more than its card. That of E03 says what its card says but leaves out the limit. Both pages were registered before the runs, so the limits will stand in the remarks:
+
+   > **What the error rate of 5% covers (E02).** The five comparisons with half of the loss, taken together, and the word FREE. Not the 40 single prices. If every remedy undid more than half and all 40 prices lay exactly at 5 points and were independent, about 18 of 100 such studies would
+   > still call at least one remedy AT A PRICE. FREE says that the eight listed losses passed the limit of 5 points, not that nothing is lost.
+
+   > **What the error rate of 5% covers (E03).** The three comparisons, taken together, and the word FREE. Not every single price. FREE says that the eight listed losses passed the limit of 5 points, not that nothing is lost; a loss that strikes only a few of the twelve lines can be
+   > missed.
+

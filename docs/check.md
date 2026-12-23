@@ -33,8 +33,26 @@ The same numbers from the programs that were written independently. LEAST is the
     python second/later.py E02 check/data check/E01/runs check/E02/answers check/E02-second.json
     python second/later.py E03 check/data3 check/E03/runs check/data check/E01/runs check/E03-second.json
     python -m second.compare check/E01.json check/E01-second.json
+    python -m second.compare check/E02.json check/E02-second.json
+    python -m second.compare check/E03.json check/E03-second.json
+    python -m second.cure_lines check/data3 check/E03/runs check/data check/E01/runs check/E03.json
 
-The last line works for the other two in the same way. An answer you want to read for yourself stands in `check/E01/runs/fixed/line-001/answers-648.jsonl`, and the question
+The programs in `slad/` hold every training against its registration and stop with "no verdict" at the first thing that does not fit. Those in `second/` do not look at the registration, they compute what they are given. So run both.
+`second.compare` puts verdicts, intervals and most of the other numbers side by side. For E03 the second program writes no numbers of single trainings; the last line computes and compares them. In E02 only our program counts how often an
+answer gives the name of the other fact, of the helper or of the friend.
+
+One check of the definitions (section 11) is milder in `slad/analyse.py` than it was written: a name may stand up to 0.05 above its strongest rival, or further if it scores exactly like the name that was said. The exact check is a program of
+its own, for any folders with scores:
+
+    python -m second.rival check/E01/runs check/E03/runs
+
+Do your numbers agree with the published ones? An empty line means yes:
+
+    for e in E01 E02 E03; do
+      python -c "import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\n')" check/$e.json results/$e/summary.json
+    done
+
+An answer you want to read for yourself stands in `check/E01/runs/fixed/line-001/answers-648.jsonl`, and the question
 that belongs to it, by its `id`, in `check/data/line-001/tests.jsonl`.
 
 ### The sizes, E05 and E06
@@ -44,7 +62,7 @@ E05 is E01 in every size, each with its own registration. Then come the sentence
     for s in 0.5B 1.5B 3B 7B; do
       mkdir -p check/$s check/E05/$s
       tar xf results/E05/$s/raw.tar.xz -C check/$s
-      python -m slad.analyse --data check/data --runs check/$s/runs --card cards/E05-$s.json --out check/E05/$s/summary.json
+      python -m slad.analyse --data check/data --runs check/$s/runs --card cards/E05-$s.json --out check/E05/$s/summary.json || break
     done
     python slad/sizes.py compare check/E05 check/sizes.json
 
@@ -52,21 +70,54 @@ E05 is E01 in every size, each with its own registration. Then come the sentence
     tar xf results/E06/raw.tar.xz -C check/14B
     RUNS="0.5B=check/0.5B/runs 1.5B=check/1.5B/runs 3B=check/3B/runs 7B=check/7B/runs 14B=check/14B/runs"
     python -m slad.one_question compare check/data check/E06.json $RUNS
+    python -m second.same_trainings check/E05 check/E06.json
+
+`slad/sizes.py` sees only the four summaries, and of a wrong one it notices only another number of blocks. 1.5B and 7B have the same number. The last line would find them exchanged. For the repetition of E01 it reads the published
+`results/E01/summary.json`, not `check/E01.json`.
 
 And the independent programs. For E05 each size goes through `second/e01.py` with the LEAST of its own registration first:
 
-    python second/sizes.py check/second-sizes.json E01=check/E01-second.json 0.5B=... 1.5B=... 3B=... 7B=...
-    python -m second.compare_sizes check/sizes.json check/second-sizes.json
+    FILES="E01=check/E01-second.json"
+    for s in 0.5B 1.5B 3B 7B; do
+      LEAST=$(python -c "import json; print(json.load(open('cards/E05-$s.json'))['least_push'])")
+      python second/e01.py check/data check/$s/runs $LEAST check/$s-second.json || break
+      python -m second.compare check/E05/$s/summary.json check/$s-second.json || break
+      FILES="$FILES $s=check/$s-second.json"
+    done
+    python second/sizes.py check/second-sizes.json $FILES
+    python -m second.compare_sizes check/sizes.json check/second-sizes.json $FILES
     python second/one_question.py check/data cards/E06.json check/E06-second.json $RUNS
     python -m second.compare_sizes check/E06.json check/E06-second.json
+
+In `second-sizes.json` the repetition of E01 carries the names of the two models of E04, because the program for E04 computes it. There "Qwen2.5" is the 1.5B model on the rented card, and
+"SmolLM2" the same model on the reference machine.
+
+The side look, 7B with the learning rate of 1.5B, has no verdict and a program of its own, which stops if the runs are not exactly the registered ones:
+
+    mkdir check/side
+    tar xf results/E05/7B-rate-of-1.5B/raw.tar.xz -C check/side
+    python -m slad.side_look check/data check/side/runs check/side.json
+    python -m second.side_look check/data check/side/runs check/side.json
 
 How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there.
 
 ## Was the card written before the run?
 
-`git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. Dates in git can be
-invented by whoever writes them. So look also at what cannot be written afterwards: the records in `raw.tar.xz` hold the checksums of programs, data and settings
-that the registration file `cards/E01.json` names.
+`git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
+invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
+
+What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times of 23 December 2026, local time, which is UTC + 1:
+
+| Registration | Version | Arrived at GitHub | First run |
+|---|---|---|---|
+| E00b | `11fc41b` | 15:38:15 | 15:49 |
+| E01, E02, E03, E04 | `ebdca04` | 17:58:52 | E01 17:59:13 |
+| E05 | `3984be0` | 20:29:57 | 20:31:58 |
+| E05, 7B with the rate of 1.5B | `57bc26f` | 20:33:23 | 20:33:26 |
+| E06 | `788f9bf` | 20:36:05 | 21:51:15 |
+
+The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
 
 ## From the beginning
 

@@ -5,9 +5,9 @@
 > A small assistant keeps facts about its user in a LoRA adapter. The user corrects one of them in the conversation, and the
 > assistant repeats the old value. **Did less of the correction arrive at the answer, or did it arrive and was outvoted?**
 
-From outside the two look the same.
+From outside the two look the same, and both can happen at once.
 
-![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives.](docs/question.svg)
+![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives. A drawing, not data; both can happen at once.](docs/question.svg)
 
 **Status, night of 23 December 2026: the settings are chosen ([E00b](results/E00b), [E05](results/E05/calibration)). The main experiment is
 running on the reference machine, its repetitions in models of other sizes on rented cards. No answer to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
@@ -28,17 +28,23 @@ any conversation. Chance assigns them to four groups:
 All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
 conversation, twice, with two different names. The network gives every possible next word a score, before the scores become probabilities.
 How much the score of a name rises when it is the one in the correction is our measure of how much of the correction arrives at the answer.
-If that is the same for trained facts as for untouched ones (A), corrections of trained facts are mainly outvoted. If it is smaller, they
-already arrive weaker. The second training shows, with group D, whether a loss comes from a stored answer or already from the drill: being
-asked again and again without a conversation to look at. All of this is done twelve times, with other names and another draw; each time is
-called a *line*.
+We compare the average for facts that were asked 96 times with the average for untouched ones (A):
 
-That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
+- **Smaller:** corrections of stored facts arrive weaker. They may be outvoted as well.
+- **About equal,** and yet more corrections of stored facts are lost: on average it is not the signal that sets them apart.
 
-**What it would mean.** For somebody who builds such an assistant, the two point to different places. If a correction is outvoted, it is
-there at the moment of the answer, and one can try to give it more weight while answering. If it arrives weaker, part of the loss happens
-on the way, and the training is the first place to look. The split alone proves no remedy. So two more cards try remedies, and both were
-written before the first result:
+These are averages. They do not say what beat each lost correction, or whether the lost ones arrived as well as the accepted ones. And damage
+that all groups share does not show in the comparison. The second training, with group D, gives a hint, without a verdict, whether a difference
+comes with a stored answer or already with the drill: being asked again and again without a conversation to look at. All of this is done twelve
+times, with other names and another draw; each time is called a *line*.
+
+That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). Whether the correction itself also arrives weaker is what we
+have not found measured.
+
+**What it would mean.** For somebody who builds such an assistant, the answer says where to look first, not what will work. If corrections of stored
+facts arrive about as strongly as others, one would first try to give them more weight while answering. If they arrive weaker, the training is worth
+a look, too. How much of the loss this explains, and where on the way the signal gets lost, the number does not tell. So two more cards try
+remedies, and both were written before the first result:
 
 - [E02](cards/E02-rescue-without-training.md): how much of the loss can be undone by changing only the way of answering, and what does that cost?
 - [E03](cards/E03-cure-in-training.md): if a ninth of the training examples are practice with news in the conversation, do corrections get through for
@@ -49,6 +55,10 @@ And three cards ask the first question again elsewhere. They were written before
 - [E04](cards/E04-another-model.md): in a model made by others.
 - [E05](cards/E05-larger-models.md): in five sizes of the same family, from 0.5 to 14 billion parameters, on rented graphics cards.
 - [E06](cards/E06-one-question.md): the largest of these sizes, which did not pass the calibration of E05, with the one question that it answers with a bare name.
+
+One card asks a question that matters more in practice, and needs no run of its own, because the answers of the others contain it. It was written before any of them was opened:
+
+- [E07](cards/E07-update-and-protect.md): does the same fact change when it should and stay when it should? "My dentist is now X", "my dentist now has a helper, X" and "Mark's dentist is now X" sound alike, and all three answers have to be right.
 
 ## Where things are
 

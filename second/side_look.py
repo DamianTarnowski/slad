@@ -2,7 +2,7 @@
 
     python -m second.side_look DATA RUNS OURS.json
 
-OURS.json comes from slad.analyse --arms fixed --out. Written by the lead; all numbers of the second kind are those of e01.py. Ends with code 1 if two differ.
+OURS.json comes from slad.side_look, which first compares the runs with their registration. Written by the lead; all numbers of the second kind are those of e01.py. Ends with code 1 if two differ.
 """
 import json
 import pathlib

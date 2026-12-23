@@ -43,6 +43,7 @@ class Page(unittest.TestCase):
         for part in ("# E05: what came out", "200 random", "Both intervals together", "`sizes.json`", "scores after the words", "only the question", "None", "nan", "{", "Left out before"):
             self.assertNotIn(part, text)
         self.assertEqual(text.count("| came out |"), 2)
+        self.assertEqual(text.count("Nothing is promised for the verdicts of single sizes or for the other intervals of this page, taken together."), 1)
         self.assertLess(text.index("## Beside E05"), text.index("## Not to be concluded"))
         self.assertEqual(len(re.findall(r"^- that ", text, re.M)), len([x for x in page_one_question.NOT if x.startswith("that ")]))
 
@@ -53,7 +54,7 @@ class Page(unittest.TestCase):
         found, e05, text = pages(change)
         self.assertFalse(page_one_question.whole(found))
         self.assertIn("?** With one question: exploratory, without the model of 0.5 billion: ", text)
-        self.assertIn("The 90% that the card promises for the four intervals here and in E05 together do not hold", text)
+        self.assertIn("In this case the card does not promise its 90% for the four intervals here and in E05 together", text)
         self.assertNotIn("Both intervals together", text)
         self.assertEqual(text.count("| came out: the sentence above is not about all registered sizes |"), 1)
 

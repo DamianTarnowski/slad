@@ -59,10 +59,13 @@ def page(found, cards, e05, remarks, audit=""):
                     f"question, \"{asked}\" This holds for all five sizes, so the numbers of the smaller ones are not those of E05.")
     for start, k in (("**Do larger models lose", "gap"), ("**Do corrections of stored", "ratio")):
         change(start, swap(f"?** {capital(plain[k]['sentence'])}", f"?** {capital(found[k]['sentence'])}"))
+    change("**Do larger models lose", swap("Do larger models lose more corrections of stored facts?", "Is the gap between never asked and stored facts wider in larger models?"))
+    change("| Model | learning rate |", swap("[E01](../E01)", "the table \"What each verdict does not say\" in the [card of E01](../../cards/E01-weaker-or-outvoted.md)"))
     together = whole(found) and whole(e05)
     change("The **signal**", lambda text: text[:text.index("Both intervals together" if whole(found) else "The 95% that the card promises")] + (
         "The four intervals here and in E05 hold together with at least 90%, as far as the twelve slopes behave like independent draws from a normal distribution." if together else
-        "The 90% that the card promises for the four intervals here and in E05 together do not hold, because a size may be missing on account of its result."))
+        "In this case the card does not promise its 90% for the four intervals here and in E05 together, because a size may be missing on account of its result.")
+        + " Nothing is promised for the verdicts of single sizes or for the other intervals of this page, taken together.")
     if BOTH in found["beside"]:
         change("## Slopes", swap("\n\nThe gap can also grow", f"\n| for comparison, from all eight prompts: gap, percentage points | " + " | ".join(
             (lambda v, f: (f.format(v["mean"]), f"{f.format(v['low'])} to {f.format(v['high'])}"))(found["beside"][BOTH], "{:+.1f}")) + " |\n\nThe gap can also grow"))

@@ -14,8 +14,8 @@ import one_question as theirs  # noqa: E402  (second/one_question.py)
 import test_analyse as made_up  # noqa: E402
 import test_second  # noqa: E402
 import test_second_sizes  # noqa: E402
-from second.compare_sizes import Comparison  # noqa: E402
-from slad import one_question, shared  # noqa: E402
+from second.compare_sizes import Comparison, compare  # noqa: E402
+from slad import analyse, one_question, shared  # noqa: E402
 
 
 def their_study(lines, least):
@@ -50,6 +50,22 @@ class Decisions(unittest.TestCase):
             self.assertEqual(c.found, [], number)
             said.update(ours[k]["sentence"].split(": ")[-1].split("; ")[-1].split(", but")[0] for k in ("gap", "ratio"))
         self.assertEqual(len(said), 8, said)
+
+    def test_the_gap_of_every_size(self):
+        """It stands in both files with its interval, in ours not among the studies."""
+        made = test_second_sizes.studies(random.Random(11))
+        for x in made.values():
+            x["decision"]["checks"] = {}
+            x["decision"]["lost corrections, A-S"] = analyse.interval([t["648"]["accept_A"] - t["648"]["accept_S"] for t in x["per_line"]["fixed"].values()])
+        whole = {s: dict.fromkeys(test_second_sizes.LINES, 30.0) for s in made}
+        other = {s: {"decision": {**x["decision"], "ratio": x["decision"]["push S / push A"], "gap": theirs.bounds(theirs.e01.interval([100 * (t["648"]["accept_A"] - t["648"]["accept_S"])
+                                                                                                                                     for t in x["per_line"]["fixed"].values()]))},
+                     "per_line": {arm: {n: t["648"] for n, t in lines.items()} for arm, lines in x["per_line"].items()}, "gap_all_prompts": whole[s]} for s, x in made.items()}
+        ours, both = {**one_question.compare(made, whole), "studies": made}, {"studies": other, "over the sizes": theirs.compare(other)}
+        self.assertEqual(compare(ours, both).found, [])
+        size = next(iter(made))
+        other[size]["decision"]["gap"]["low"] -= .01
+        self.assertEqual(len(compare(ours, both).found), 1)
 
 
 class Files(unittest.TestCase):
