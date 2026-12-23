@@ -44,7 +44,9 @@ def e01(d):
     return {"per_line": once, "comparisons": {renamed(k): v for k, v in d["contrasts"].items()},
             "curves": {arm: {k: v for k, v in c.items() if k.startswith(("corr", "irrel", "closed"))} for arm, c in curves.items()},
             "decision": {"verdict": x["verdict"], "r": x["push S / push A"], "checks": {CHECKS.get(k, k): v for k, v in x["checks"].items()},
-                         "gates": {**{k: x[k] for k in GATES}, "smallest_push_A": x["smallest push of A"]}},
+                         "gates": {**{k: x[k] for k in GATES}, "smallest_push_A": x["smallest push of A"]},
+                         "single_ratios": x["push S / push A, line by line"], "below_the_floor": x["lines below the floor"],
+                         "most_distant": x["most distant line"] and {"line": x["most distant line"]["line"], "times_the_others": x["most distant line"]["times the others"]}},
             "sentences": {"reads_less_in_general": has("the model reads the conversation less in general"), "may_be_copying": has("may be copying"),
                           "own_scrambled_answers": has("own scrambled answers"), "limited_by_the_floor": has("limited by the floor")}}
 

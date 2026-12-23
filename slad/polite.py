@@ -26,6 +26,7 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import signal
 import subprocess
 import sys
@@ -209,7 +210,11 @@ class Watch:
 def unload():
     """Frees the memory that the server's models take. True only if the server confirms that none is left, or if nothing listens at its address: then
     there is no server that could hold a model."""
-    loaded = lambda: list(json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10))["models"])
+    def loaded():
+        models = json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10))["models"]
+        if not isinstance(models, list):
+            raise ValueError("no list of models")
+        return models
     try:
         for m in loaded():
             say("unloading", m["name"])
@@ -239,11 +244,21 @@ def wait_until_quiet(watch):
         time.sleep(min(10, QUIET / 6))
 
 
+def absent(agent):
+    """True if the system says that there is no such agent, or if it is a system without agents. No answer is no proof."""
+    if sys.platform != "darwin" and shutil.which("launchctl") is None:
+        return True
+    try:
+        return subprocess.run(["launchctl", "print", agent], capture_output=True, timeout=30).returncode == 113        # "could not find service"
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
 def make_room(watch):
     """Frees the memory. False if that fails or if somebody came meanwhile."""
     agent = f"gui/{os.getuid()}/{AGENT}"
     output("launchctl", "bootout", agent)
-    if output("launchctl", "print", agent) is not None:
+    if not absent(agent):
         say("cannot stop", AGENT, "which would load a model again")
         return False
     if watch.busy(QUIET) or not unload():

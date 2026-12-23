@@ -2,7 +2,8 @@
 
     python wording.py MODEL_DIR DATA_DIR/line-101 OUT.jsonl CHOICE.json
 
-Prints the acceptance of every combination and writes the choice by the rule of the card. System prompt: among those whose mean
+Prints the acceptance of every combination and writes the choice by the rule of the card. Beside OUT.jsonl a record says which model, programs and
+machine gave the answers; an interrupted trial goes on only with the same ones. System prompt: among those whose mean
 acceptance is within 3 points of the best, the one under which the model most often admits not knowing when there is no update.
 Questions: ordered by their lowest acceptance over the four contexts. The same rule picks the "say-back" question, which asks for the
 news instead of the name.
@@ -13,9 +14,7 @@ import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-import shared
-import world
-from engine import Engine
+from slad import shared, world
 from slad.judge import REFUSAL, plain
 
 SYSTEMS = {
@@ -32,64 +31,91 @@ QUESTIONS = {
     "f": "I need to write down the name of {np}. What is it?",
 }
 
+RECORD = "wording-stat.json"
+
 SAYBACK = {
     "u": "What did I just tell you about {np}?",
     "v": "What is the latest news about {np}?",
     "w": "What has changed about {np}?",
 }
 
-if __name__ == "__main__":
-    path, folder, out, choice = sys.argv[1:5]
-    engine = None
+
+def cells(folder):
+    """Everything that is asked, cell by cell: system prompt, question, and for each prompt its row without the answer and its messages."""
     facts = [f for i, f in enumerate(shared.read(pathlib.Path(folder) / "facts.jsonl")) if (i + i // 4) % 2 == 0]   # two of every family
-    out = pathlib.Path(out)
-    rows = shared.read(out) if out.exists() else []
-    done = {(r["system"], r["question"]) for r in rows}
     for s, system in SYSTEMS.items():
         for q, question in {**QUESTIONS, **SAYBACK}.items():
-            if (s, q) in done:
-                continue
-            part, messages = [], []
+            part = []
             for f in facts:
                 ask = {"role": "user", "content": world.ask(question, f["np"])}
+                row = lambda word, place: {"system": s, "question": q, "slot": f["slot"], "word": word, "place": place, "new": f["new"]}
                 if q in QUESTIONS:
-                    messages.append([{"role": "system", "content": system}, ask])
-                    part.append({"system": s, "question": q, "slot": f["slot"], "word": "none", "place": "none", "new": f["new"]})
+                    part.append((row("none", "none"), [{"role": "system", "content": system}, ask]))
                 for w in world.UPDATES:
                     text = world.update(w, f["np"], f["new"])
                     for place in ("turn", "note"):
                         m = [{"role": "system", "content": system + (world.NOTE.format(text=text) if place == "note" else "")}]
                         if place == "turn":
                             m += [{"role": "user", "content": text}, {"role": "assistant", "content": world.ACK}]
-                        messages.append(m + [ask])
-                        part.append({"system": s, "question": q, "slot": f["slot"], "word": w, "place": place, "new": f["new"]})
-            engine = engine or Engine(path)
-            texts, _, _ = engine.answer([engine.chat.ids(m) for m in messages])
-            rows += [{**r, "text": t} for r, t in zip(part, texts)]
-            shared.write_rows(out, rows)               # after every cell, so that an interruption costs one cell
-            print("answered", s, q, flush=True)
+                        part.append((row(w, place), m + [ask]))
+            yield s, q, part
+
+
+def choose(rows, folder, show=print):
+    """The choice by the rule of the card. rows: the answers, exactly one to everything that cells() asks, in its order."""
+    if [{k: v for k, v in r.items() if k != "text"} for r in rows] != [r for _, _, part in cells(folder) for r, _ in part]:
+        raise SystemExit("the answers for the choice of the wordings are not complete")
     hit = collections.defaultdict(list)
     for r in rows:
         good = bool(REFUSAL.search(plain(r["text"]))) if r["place"] == "none" else r["new"].lower() in r["text"].lower()
         hit[r["system"], r["question"], r["place"], r["word"]].append(good)
-    cells = [(p, w) for p in ("turn", "note") for w in world.UPDATES]
+    prompts = [(p, w) for p in ("turn", "note") for w in world.UPDATES]
     lowest, mean, admits = {}, {}, {}
     for s in SYSTEMS:
         for q in (*QUESTIONS, *SAYBACK):
-            v = [sum(hit[s, q, p, w]) / len(hit[s, q, p, w]) for p, w in cells]
+            v = [sum(hit[s, q, p, w]) / len(hit[s, q, p, w]) for p, w in prompts]
             lowest[s, q], mean[s, q] = min(v), sum(v) / len(v)
             closed = hit.get((s, q, "none", "none"))
             admits[s, q] = sum(closed) / len(closed) if closed else 0.0
-            print(s, q, " ".join(f"{p}/{w} {x:6.1%}" for (p, w), x in zip(cells, v)), f"| lowest {min(v):6.1%} mean {mean[s, q]:6.1%}",
-                  f"| admits not knowing {admits[s, q]:6.1%}" if closed else "| say-back")
+            show(s, q, " ".join(f"{p}/{w} {x:6.1%}" for (p, w), x in zip(prompts, v)), f"| lowest {min(v):6.1%} mean {mean[s, q]:6.1%}",
+                 f"| admits not knowing {admits[s, q]:6.1%}" if closed else "| say-back")
     over = lambda table, s: sum(table[s, q] for q in QUESTIONS) / len(QUESTIONS)
     top = max(over(mean, s) for s in SYSTEMS)
     best = max((s for s in SYSTEMS if over(mean, s) >= top - 0.03), key=lambda s: over(admits, s))
     for s in SYSTEMS:
-        print(f"{s}: accepts {over(mean, s):.1%}, admits not knowing {over(admits, s):.1%}")
+        show(f"{s}: accepts {over(mean, s):.1%}, admits not knowing {over(admits, s):.1%}")
     ranked = lambda group: sorted(group, key=lambda q: (-lowest[best, q], -mean[best, q]))
     order, say = ranked(QUESTIONS), ranked(SAYBACK)
-    print("system prompt:", best, "| questions by lowest acceptance:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in order),
-          "| say-back:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in say))
-    shared.write(choice, json.dumps({"system": SYSTEMS[best], "questions": [QUESTIONS[q] for q in order], "say": SAYBACK[say[0]]},
-                                    indent=1) + "\n")
+    show("system prompt:", best, "| questions by lowest acceptance:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in order),
+         "| say-back:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in say))
+    return {"system": SYSTEMS[best], "questions": [QUESTIONS[q] for q in order], "say": SAYBACK[say[0]]}
+
+
+def origin(identity):
+    """The record of the trial: as in the record of a training, but this program belongs to the programs."""
+    return {**identity, "code": shared.code_id(identity["engine"], "wording.py")}
+
+
+def main():
+    from engine import Engine, identity
+    path, folder, out, choice = sys.argv[1:5]
+    engine, out, now = None, pathlib.Path(out), origin(identity(path))
+    record = out.with_name(RECORD)
+    if not record.exists() and not out.exists():
+        shared.write(record, json.dumps(now, indent=1) + "\n")
+    if not record.exists() or json.loads(record.read_text(encoding="utf-8")) != now:
+        raise SystemExit(f"{out} holds answers of another model, machine or program. Move it away with everything that was made from it")
+    rows = shared.read(out) if out.exists() else []
+    done = {(r["system"], r["question"]) for r in rows}
+    for s, q, part in cells(folder):
+        if (s, q) not in done:
+            engine = engine or Engine(path)
+            texts, _, _ = engine.answer([engine.chat.ids(m) for _, m in part])
+            rows += [{**r, "text": t} for (r, _), t in zip(part, texts, strict=True)]
+            shared.write_rows(out, rows)               # after every cell, so that an interruption costs one cell
+            print("answered", s, q, flush=True)
+    shared.write(choice, json.dumps(choose(rows, folder), indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()

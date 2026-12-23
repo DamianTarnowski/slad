@@ -9,12 +9,15 @@ import json
 import pathlib
 import random
 import re
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as xml
 from unittest import mock
 
-from slad import analyse, build, build_cure, calibration, e00b, figures, register, run_lines, shared, world
+from slad import analyse, build, build_cure, calibration, e00b, figures, register, run_lines, shared, wording, world
 from tests.test_analyse import SETTINGS, Toy, stat
 from tests.test_cure import MEANT, simulate
 
@@ -28,9 +31,9 @@ class Registration(unittest.TestCase):
             build.build(1, root / "any")
             some = json.loads(stat("mix", root / "any" / "line-001", tests=shared.TESTS))
             used, toy = {**analyse.settings_of(some), "loras": 196}, Toy()
-            one = register.register("E01", root / "work", LINES, used, 1.5, tok=toy)
-            two = register.register("E02", root / "work", LINES, one["settings"], first=one)
-            three = register.register("E03", root / "cure", LINES, one["settings"], first=one, tok=toy)
+            one = register.register("E01", root / "work", used, 1.5, tok=toy)
+            two = register.register("E02", root / "work", one["settings"], first=one)
+            three = register.register("E03", root / "cure", one["settings"], first=one, tok=toy)
             self.assertEqual((one["arms"], one["checkpoints"], one["least_push"], one["keep"]), (["fixed", "mix"], [0, 648], 1.5, "162,324"))
             self.assertEqual((three["arms"], three["checkpoints"]), (["read", "conflict"], [648]))
             self.assertEqual((two["arms"], two["checkpoints"], two["settings"]), (["fixed"], [0, 648], one["settings"]))
@@ -55,21 +58,27 @@ class Registration(unittest.TestCase):
             for card, first in itertools.product(("E02", "E03"), (None, {**one, "data": {**one["data"], LINES[4]: {"facts.jsonl": "0"}}},
                                                                   {**one, "data": {n: one["data"][n] for n in LINES[:8]}})):
                 with self.subTest(card=card), self.assertRaisesRegex(SystemExit, "E01"):
-                    register.register(card, root / "again", LINES, used, first=first, tok=toy if card == "E03" else None)
+                    register.register(card, root / "again", used, first=first, tok=toy if card == "E03" else None)
             self.assertEqual((one["wordings"]["q1"], one["wordings"]["say"], "calibration" in one), (world.TEST_QUESTIONS["q1"], world.SAYBACK, False))
             evidence = {"line-101": {"agreement_A": .97}}
-            self.assertEqual(register.register("E01", root / "work", LINES, used, 1.5, calibration=evidence, tok=toy), {**one, "calibration": evidence})
+            self.assertEqual(register.register("E01", root / "work", used, 1.5, calibration=evidence, tok=toy), {**one, "calibration": evidence})
             for card, first, tok in (("E01", None, None), ("E02", one, toy), ("E03", one, None)):
                 with self.subTest(tokenizer=card), self.assertRaisesRegex(SystemExit, "tokenizer"):
-                    register.register(card, root / "again", LINES, used, 1.5 if card == "E01" else None, first, tok=tok)
+                    register.register(card, root / "again", used, 1.5 if card == "E01" else None, first, tok=tok)
             with self.assertRaisesRegex(SystemExit, "programs that train and answer have changed"):
-                register.register("E01", root / "work", LINES, {**used, "code": {**used["code"], "shared.py": "0"}}, 1.5, tok=toy)
-            for wrong in (dict(lines=LINES[:11]), dict(least=None), dict(least=0.0), dict(least=float("nan")), dict(least=float("inf")),
-                          *(dict(settings={**used, k: v}) for k, v in dict(system="Another one", rank=16, scale=2.0, warmup=0, steps=640, lr=0.0, loras=189).items()),
+                register.register("E01", root / "work", {**used, "code": {**used["code"], "shared.py": "0"}}, 1.5, tok=toy)
+            self.assertEqual(one["lines"], list(range(1, 13)))
+            for wrong in (dict(least=None), dict(least=0.0), dict(least=float("nan")), dict(least=float("inf")),
+                          *(dict(settings={**used, k: v}) for k, v in dict(system="Another one", rank=16, scale=2.0, warmup=0, steps=640, lr=0.0, loras=189, dtype="float16").items()),
                           dict(settings={**used, "tests": "closed,corr"}), dict(settings={k: v for k, v in used.items() if k != "machine"}),
                           dict(settings={**used, "batch": None})):
                 with self.subTest(wrong=list(wrong)), self.assertRaises(SystemExit):
-                    register.register("E01", root / "work", wrong.get("lines", LINES), wrong.get("settings", used), wrong.get("least", 1.5), tok=toy)
+                    register.register("E01", root / "work", wrong.get("settings", used), wrong.get("least", 1.5), tok=toy)
+
+    def test_the_plan_cannot_be_left_out(self):
+        for words in (["E01", "work"], ["E03", "work"], ["E02", "work", "--tokenizer", "model"]):
+            run = subprocess.run([sys.executable, "-m", "slad.register", *words], cwd=e00b.ROOT, capture_output=True, text=True)
+            self.assertIn("E01 and E03 need --tokenizer, E02 does not", run.stderr)
 
     def test_the_tokenizer_must_be_that_of_the_model(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict("sys.modules", transformers=mock.Mock()):
@@ -82,6 +91,8 @@ class Registration(unittest.TestCase):
                 with self.subTest(wrong), self.assertRaisesRegex(SystemExit, "not the tokenizer"):
                     register.tokenizer(root, wrong)
 
+    @mock.patch.multiple(world, SYSTEM=wording.SYSTEMS["s1"], SAYBACK=wording.SAYBACK["u"])
+    @mock.patch.dict(world.TEST_QUESTIONS, q1=wording.QUESTIONS["a"], q2=wording.QUESTIONS["b"])
     def test_what_calibration_hands_over(self):
         """A calibration with known pushes: 10 in group A of line 101 and 20 in line 102, so the least signal is 15 / 4. The rate 5e-5 is too low for the
         facts, 1e-4 is not."""
@@ -107,7 +118,29 @@ class Registration(unittest.TestCase):
                 training(name, 5e-5, (*good[:3], .9, *good[4:]))
                 training(name, 0, MEANT["untrained"], 0)
             result()
-            shared.write(runs / "checked", "lr-0.0001/line-101\n")
+
+            def check(run="lr-0.0001/line-101", results=9, good=True, record=None):
+                shared.write(runs / "checked.json", json.dumps({"run": run, "record": record or shared.fingerprint(runs / run / "stat.json"),
+                                                                "results": [[f"check {i}", good or i != 4, "."] for i in range(results)]}))
+
+            def trial(best=(1, 1, .9)):
+                """First trial of the wordings. best: for the first two questions and the others, the share of the 48 facts that every prompt accepts."""
+                rows = [{**r, "text": r["new"] if r["place"] != "none" and i % 48 < 48 * best[min("abcdef".find(q) % 6, 2)] else "I don't know."}
+                        for s, q, part in wording.cells(data / "line-101") for i, (r, _) in enumerate(sorted(part, key=lambda x: (x[0]["place"], x[0]["word"])))]
+                order = [r for _, _, part in wording.cells(data / "line-101") for r, _ in part]
+                texts = {tuple(r[k] for k in ("system", "question", "slot", "word", "place")): r["text"] for r in rows}
+                shared.write_rows(runs / "wording.jsonl", [{**r, "text": texts[tuple(r[k] for k in ("system", "question", "slot", "word", "place"))]} for r in order])
+                shared.write(runs / "choice.json", json.dumps(wording.choose(shared.read(runs / "wording.jsonl"), data / "line-101", show=lambda *_: None)))
+            trial()
+            check()
+            about = {**{k: SETTINGS[k] for k in ("engine", "versions", "machine", "model")}, "code": {**SETTINGS["code"], **shared.code_id("torch", "wording.py")}}
+            shared.write(runs / wording.RECORD, json.dumps(about))
+            with calibration.lines_with("Another system.", "Who is {np}?", "And {np}?", "What about {np}?", calibration.LINES) as built:
+                other = {n: shared.checksums(built / n) for n in calibration.LINES}
+            here = {n: shared.checksums(data / n) for n in calibration.LINES}
+            for name in calibration.LINES:              # only the tests depend on the wordings, so the order of the questions can be computed at any time
+                self.assertEqual({k for k in here[name] if here[name][k] != other[name][k]}, {"tests.jsonl"})
+            self.assertEqual({n: shared.checksums(build.build(int(n[-3:]), pathlib.Path(tmp) / "again")[0]) for n in calibration.LINES}, here, "the wordings are as before")
             hands_over = lambda: calibration.chosen(runs, data)
             # in this simulation the said name wins every first token, but only three corrections of four are accepted
             with self.assertRaisesRegex(SystemExit, "step 5"):
@@ -118,12 +151,16 @@ class Registration(unittest.TestCase):
                 with self.assertRaisesRegex(SystemExit, f"{name}: answers-648.jsonl is not the file that this training wrote"):
                     hands_over()
                 record(name, 1e-4)
+            with self.assertRaisesRegex(SystemExit, "step 2 of E00b: lr-0.0001/line-101 as it is now has not passed"):      # its record has changed since the check
+                hands_over()
+            check()
             got = hands_over()
             # and its lead is just a tenth of its push, so that ten percent less would lose them all
             self.assertEqual((got["lr"], got["band"], got["stat"]["args"]["arm"]), (1e-4, 1, "mix"))
             self.assertAlmostEqual(got["least"], good[5] * 1.5 / 4, 9)
             self.assertEqual((got["untrained_lowest_prompt"], got["pipeline_checked_on"], got["runs"]),
-                             (1, "lr-0.0001/line-101", [f"{d}/{n}" for d in ("base-01", "lr-0.0001", "lr-5e-05") for n in calibration.LINES]))
+                             ({q: 1 for q in world.TEST_QUESTIONS.values()}, "lr-0.0001/line-101",
+                              [f"{d}/{n}" for d in ("base-01", "lr-0.0001", "lr-5e-05") for n in calibration.LINES]))
             self.assertEqual({n: (x["push_A"], x["agreement_strict_A"], x["accept_A"], x["recall_C"]) for n, x in got["lines"].items()},
                              {"line-101": (10, 1, 1, 1), "line-102": (20, 1, 1, 1)})
             for n, x in got["lines"].items():           # the counts behind the shares, from the files
@@ -147,47 +184,87 @@ class Registration(unittest.TestCase):
                 for change, want in ((dict(batch=8), others), (dict(rank=4), others), (dict(machine="another"), others), (dict(stop_tokens=(7, 8)), others),
                                      (dict(code={"shared.py": "0"}), others), *(((dict(really=2e-4), "trained at the rate 0.0002"),) if step else ())):
                     record("line-102", lr, step, **change)
-                    with self.subTest(change, run=name), self.assertRaisesRegex(SystemExit, want + (name if want == others else "")):
+                    with self.subTest(change, run=name), self.assertRaisesRegex(SystemExit, "wordings were chosen with other things" if name.startswith("base") and want == others and set(change) & {"machine", "code"} else
+                                                                                              want + (name if want == others else "")):
                         hands_over()
                 record("line-102", lr, step)
             self.assertEqual(hands_over(), got)
-            for text in ("", "lr-0.0002/line-101", "lr-0.0001"):        # the check of the pipeline belongs to a training that counts
-                shared.write(runs / "checked", text)
-                with self.subTest(checked=text), self.assertRaisesRegex(SystemExit, "step 2"):
+            for wrong in (dict(run="base-01/line-101"), dict(run="lr-0.0001/line-102"), dict(run="lr-5e-05/line-101"), dict(results=8), dict(good=False), dict(record="0")):
+                check(**wrong)
+                with self.subTest(checked=wrong), self.assertRaisesRegex(SystemExit, "step 2"):
                     hands_over()
-            (runs / "checked").unlink()
+            (runs / "checked.json").unlink()
             with self.assertRaisesRegex(SystemExit, "step 2"):
                 hands_over()
-            shared.write(runs / "checked", "lr-0.0001/line-101\n")
+            check()
             path, one_prompt = runs / "base-01" / "line-102" / "answers-0.jsonl", {t["id"] for t in shared.read(data / "line-102" / "tests.jsonl")
                                                                                   if (t["test"], t.get("place"), t.get("word"), t.get("q")) == ("corr", "note", "w2", "q1")}
             before = path.read_bytes()
-            for spoilt, fine in ((19, True), (20, False)):              # of the 96 facts: 80.2% and 79.2% are left
+            for spoilt, fine in ((9, True), (10, False)):               # of the 96 facts: 90.6% and 89.6% are left. Then the next question should have been tried
                 lose = set(sorted(one_prompt)[:spoilt])
                 shared.write_rows(path, [{**r, "text": "" if r["id"] in lose else r["text"]} for r in map(json.loads, before.decode().splitlines())])
                 record("line-102", 0, 0)
                 with self.subTest(spoilt=spoilt):
                     if fine:
-                        self.assertAlmostEqual(hands_over()["untrained_lowest_prompt"], 77 / 96)
+                        self.assertAlmostEqual(hands_over()["untrained_lowest_prompt"][world.TEST_QUESTIONS["q1"]], 87 / 96)
                     else:
-                        with self.assertRaisesRegex(SystemExit, "step 1"):
+                        with self.assertRaisesRegex(SystemExit, "base-12"):
                             hands_over()
             path.write_bytes(before)
             record("line-102", 0, 0)
-            with mock.patch.dict(world.TEST_QUESTIONS, q1="How do I call {np}?"), self.assertRaisesRegex(SystemExit, "line-101: wordings, facts or tests have changed"):
+            self.assertEqual(hands_over(), got)
+            choice = json.loads((runs / "choice.json").read_text(encoding="utf-8"))
+            for wrong in ({**choice, "questions": choice["questions"][1::-1] + choice["questions"][2:]}, {**choice, "say": wording.SAYBACK["w"]}, {**choice, "system": "Another one"}):
+                shared.write(runs / "choice.json", json.dumps(wrong))
+                with self.subTest(wrong), self.assertRaisesRegex(SystemExit, "step 1 of E00b: system prompt or order"):
+                    hands_over()
+            shared.write(runs / "choice.json", json.dumps(choice))
+            lines = shared.read(runs / "wording.jsonl")
+            for wrong in (lines[:-1], lines[1:], lines + lines[-1:], [{**lines[0], "new": "Another"}, *lines[1:]]):
+                shared.write_rows(runs / "wording.jsonl", wrong)
+                with self.assertRaisesRegex(SystemExit, "answers for the choice of the wordings are not complete"):
+                    hands_over()
+            shared.write_rows(runs / "wording.jsonl", lines)
+            for wrong, odd in ((dict(engine="mlx"), "engine"), (dict(model={}), "model"), (dict(machine="another"), "machine"), (dict(versions={}), "versions"),
+                               (dict(code={**about["code"], "world.py": "0"}), "world.py"), (dict(code={**about["code"], "wording.py": "0"}), "wording.py"), (dict(code=SETTINGS["code"]), "wording.py")):
+                shared.write(runs / wording.RECORD, json.dumps({**about, **wrong}))
+                with self.subTest(odd), self.assertRaisesRegex(SystemExit, f"chosen with other things than are used now: .*{odd}"):
+                    hands_over()
+            shared.write(runs / wording.RECORD, json.dumps(about))
+            result(base="base-02")
+            with self.assertRaisesRegex(SystemExit, "do not choose the wordings of the folder"):
                 hands_over()
+            result()
+            planned = lambda names: calibration.scored_as_planned(Toy(), runs, data, names)
+            planned(got["runs"])
+            for run in ("base-01/line-101", "lr-5e-05/line-102"):
+                path = next((runs / run).glob("swap-*.jsonl"))
+                before = path.read_bytes()
+                shared.write_rows(path, [{**r, "other": "Somebody"} if "other" in r else r for r in map(json.loads, before.decode().splitlines())])
+                with self.assertRaisesRegex(SystemExit, f"{run}: swap-.*jsonl does not follow the registered plan"):
+                    planned(got["runs"])
+                path.write_bytes(before)
+            with mock.patch.dict(world.TEST_QUESTIONS, q1="How do I call {np}?"), self.assertRaisesRegex(SystemExit, "the wordings are not those that E00b has chosen"):
+                hands_over()
+            self.assertEqual(hands_over(), got)
+            path, extra = data / "line-102" / "sha256.json", data / "line-102" / "wording"          # both trainings used a line that was built in another way
+            before = path.read_bytes()
+            extra.write_text("")
+            path.write_text(json.dumps({**json.loads(before), "wording": shared.fingerprint(extra)}), encoding="utf-8")
+            for lr in (1e-4, 5e-5):
+                record("line-102", lr)
+            with self.assertRaisesRegex(SystemExit, "line-102: facts or tests have changed since the calibration"):
+                hands_over()
+            path.write_bytes(before)
+            extra.unlink()
+            for lr in (1e-4, 5e-5):
+                record("line-102", lr)
             self.assertEqual(hands_over(), got)
             for name in calibration.LINES:              # now no rate stores the facts
                 for lr in (1e-4, 2e-4, 4e-4):
                     training(name, lr, (*good[:3], .9, *good[4:]))
             result(lr=None, note="no rate stores the facts: this model is not used for E01")
             with self.assertRaisesRegex(SystemExit, "no learning rate passed"):
-                hands_over()
-            path = data / "line-102" / "sha256.json"            # the line was built again, with other questions
-            path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "wording": "another"}), encoding="utf-8")
-            (data / "line-102" / "wording").write_text("")
-            shared.write(path, path.read_text(encoding="utf-8").replace('"another"', f'"{shared.fingerprint(data / "line-102" / "wording")}"'))
-            with self.assertRaisesRegex(SystemExit, "line-102: trained on other data"):
                 hands_over()
 
 
@@ -262,12 +339,113 @@ class Driver(unittest.TestCase):
 
     def test_nothing_starts_by_itself_on_the_shared_machine(self):
         with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_mlx.py")):
-            for prefix in ([], ["nice"], ["python", "impolite.py", "2"], ["python", "/tmp/polite.py", "2"], ["python", "tests/polite.py", "2"]):
+            me, other = sys.executable, shutil.which("git")
+            for prefix in ([], ["nice"], [me, "impolite.py", "2"], [me, "/tmp/polite.py", "2"], [me, "tests/polite.py", "2"], [me, "other.py", "slad/polite.py", "2"], ["slad/polite.py"],
+                           ["slad/polite.py", "2"], [me, "-u"], [me, "slad/polite.py"], [me, "slad/polite.py", "-u"], [me, "slad/polite.py", "2", "2"], [me, "-u", "-u", "slad/polite.py", "2"],
+                           [me, "-c", "slad/polite.py", "2"], ["no-such-program", "slad/polite.py", "2"], [other, "slad/polite.py", "2"]):
                 with self.subTest(prefix), self.assertRaisesRegex(SystemExit, "polite"):
                     e00b.Driver("model", "work", prefix)
-            self.assertEqual(e00b.Driver("model", "work", ["python", "-u", "slad/polite.py", "2"]).prefix[-1], "2")
+            for prefix in ([me, "slad/polite.py", "2"], [me, "-u", str(e00b.ROOT / "slad" / "polite.py"), "10"]):
+                self.assertEqual(e00b.Driver("model", "work", prefix).prefix, prefix)
         with mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
             e00b.Driver("model", "work", [])
+
+
+    def test_choice_of_the_wordings(self):
+        """The lines must be built with the pair that is used, also if another one was tried last."""
+        for lowest, asked, folder in (((.9, .9, 1), [[0, 1]], "base-01"), ((.89, .95, .97), [[0, 1], [1, 2]], "base-12"), ((.95, .89, .8), [[0, 1], [0, 2], [0, 1]], "base-01"),
+                                      ((.7, .85, .75), [[0, 1], [1, 2]], None), ((.79, .85, .79), [[0, 1]], None)):
+            with self.subTest(lowest), tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
+                seen, driver = [], e00b.Driver("model", tmp, [])
+                driver.out.mkdir()
+                shared.write(driver.out / "choice.json", json.dumps({"system": "", "questions": ["x", "y", "z"], "say": ""}))
+                with mock.patch.object(driver, "ask_base", lambda c, pair: (seen.append(pair), [lowest[k] for k in pair])[1]):
+                    if folder:
+                        with contextlib.redirect_stdout(io.StringIO()) as said:
+                            self.assertEqual(driver.wordings(), driver.out / folder)
+                        self.assertEqual((seen, "do not reach" in said.getvalue()), (asked, False))
+                    else:
+                        with self.assertRaisesRegex(SystemExit, "fewer than two questions reach 80%"):
+                            driver.wordings()
+
+
+    def trial(self, folder, about=None, **changes):
+        """What stands on the disk after the trial of the wordings and both runs of the untrained model."""
+        same = {k: SETTINGS[k] for k in ("engine", "versions", "machine", "model")}
+        folder.mkdir(exist_ok=True)
+        shared.write(folder / "wording-stat.json", json.dumps({**same, "code": {**SETTINGS["code"], "wording.py": "1"}, **(about or {})}))
+        for n in e00b.LINES:
+            (folder / "base-01" / n).mkdir(parents=True, exist_ok=True)
+            shared.write(folder / "base-01" / n / "stat.json", json.dumps({**same, "code": SETTINGS["code"], **(changes if n == "line-102" else {})}))
+
+    def test_shares_of_the_untrained_model(self):
+        """Equal numbers of facts are equal shares, in whichever groups they are. Other programs or another model than in the trial stop the driver."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")), mock.patch.object(e00b, "write") as written, \
+                contextlib.redirect_stdout(io.StringIO()):
+            driver, c = e00b.Driver("model", tmp, []), {"system": "s", "questions": ["x", "y"], "say": "z"}
+            by = lambda *hits: {f"accept_{g}": h / 24 for g, h in zip("ABCD", hits)}
+            of = lambda one, two: {f"{k}_{place}_{word}_{q}": v for q, hits in (("q1", one), ("q2", two)) for k, v in by(*hits).items() for place in ("turn", "note") for word in ("w1", "w2")}
+            good = of((24,) * 4, (24,) * 4)
+            self.trial(driver.out)
+            with mock.patch.multiple(driver, build=lambda: None, engine=lambda *a: None):
+                for one, two in (((21, 21, 22, 22), (21, 21, 21, 23)), ((19, 24, 24, 19), (24, 19, 21, 22)), ((23, 22, 21, 20), (20, 22, 22, 22))):
+                    for order in (((one, two), None), (None, (one, two))):          # the lowest of both lines
+                        with mock.patch.object(driver, "numbers", lambda *_: {n: of(*x) if x else good for n, x in zip(e00b.LINES, order)}):
+                            self.assertEqual(driver.ask_base(c, [0, 1]), (86 / 96, 86 / 96))
+                low = {**good, "accept_B_note_w2_q2": 13 / 24}
+                with mock.patch.object(driver, "numbers", lambda *_: {"line-101": good, "line-102": low}):
+                    self.assertEqual(driver.ask_base(c, [0, 1]), (1, 85 / 96))
+                    self.assertEqual(json.loads(written.call_args.args[1]), {"system": "s", "q1": "x", "q2": "y", "say": "z"})
+                    for changes, odd in ((dict(model={}), "model"), (dict(engine="mlx"), "engine"), (dict(versions={}), "versions"), (dict(machine="another"), "machine"),
+                                         (dict(code={**SETTINGS["code"], "world.py": "0"}), "world.py")):
+                        self.trial(driver.out, **changes)
+                        with self.subTest(odd), self.assertRaisesRegex(SystemExit, f"other things than base-01/line-102: {odd}$"):
+                            driver.ask_base(c, [0, 1])
+                    self.trial(driver.out, dict(model={}))
+                    with self.assertRaisesRegex(SystemExit, "other things than base-01/line-101: model$"):
+                        driver.ask_base(c, [0, 1])
+
+    def test_the_check_belongs_to_its_training(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
+            driver, ran = e00b.Driver("model", tmp, []), []
+            record, passed = driver.out / "lr-0.0001" / "line-101" / "stat.json", driver.out / "checked.json"
+            record.parent.mkdir(parents=True)
+
+            def run(script, *args):
+                ran.append((script.name, *args))
+                shared.write(args[-1], json.dumps({"record": shared.fingerprint(record)}))
+            with mock.patch.object(driver, "run", run):
+                for text, times in (("first", 1), ("first", 1), ("second", 2), ("second", 2)):      # the training was replaced
+                    shared.write(record, text)
+                    driver.check()
+                    self.assertEqual(len(ran), times)
+            self.assertEqual(ran, [("check.py", "model", pathlib.Path(tmp), record.parent.parent, "line-101", passed)] * 2)
+
+    def test_answers_of_two_starts_do_not_mix(self):
+        """The trial of the wordings goes on only with the model, programs and machine that began it. The engine here is never started."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            about = {k: SETTINGS[k] for k in ("engine", "code", "versions", "machine", "model")}
+            engine = mock.Mock(Engine=mock.Mock(side_effect=RuntimeError("the engine starts")), identity=lambda path: about)
+            folder, out = build.build(101, root / "work")[0], root / "wording.jsonl"
+
+            def start():
+                with mock.patch.dict("sys.modules", engine=engine), mock.patch("sys.argv", ["wording.py", "model", str(folder), str(out), str(root / "choice.json")]):
+                    wording.main()
+            for change in (lambda: None, lambda: None, lambda: shared.write_rows(out, [])):              # a new trial, one that ended before its first cell, one that goes on
+                change()
+                with self.assertRaisesRegex(RuntimeError, "the engine starts"):
+                    start()
+            self.assertEqual(json.loads((root / wording.RECORD).read_text(encoding="utf-8")), {**about, "code": {**about["code"], "wording.py": shared.code_id("torch", "wording.py")["wording.py"]}})
+            for k in about:
+                was, about[k] = about[k], {**about[k], "x": "0"} if isinstance(about[k], dict) else "mlx" if k == "engine" else "another"
+                with self.subTest(k), self.assertRaisesRegex(SystemExit, "answers of another model, machine or program") if k != "code" else self.assertRaisesRegex(RuntimeError, "starts"):
+                    start()             # the checksums of the programs are taken here and not from the engine
+                about[k] = was
+            (root / wording.RECORD).unlink()            # answers from nobody knows where
+            with self.assertRaisesRegex(SystemExit, "answers of another model, machine or program"):
+                start()
+            self.assertFalse((root / wording.RECORD).exists())
 
 
 class Search(unittest.TestCase):
@@ -275,6 +453,7 @@ class Search(unittest.TestCase):
 
     def test_the_rules(self):
         good, weak = (.99, .99, .8), (.9, .9, .8)                       # recall of B, recall of C, accepted corrections of A
+        self.assertEqual(e00b.GRID[e00b.START], 1e-4)
         for name, rates, chosen, tried, remark in (
                 ("lowest good one", {1: good, 0: weak}, 1, [0, 1, 2], ""),
                 ("all the way down", {1: good, 0: good}, 0, [0, 1, 2], ""),
@@ -295,6 +474,22 @@ class Search(unittest.TestCase):
                 i, note, numbers = e00b.search(rate)
                 self.assertEqual((i, sorted(seen), sorted(numbers)), (chosen, tried, tried))
                 self.assertTrue(remark in note and bool(remark) == bool(note), note)
+
+
+    def test_the_rule_for_the_wordings(self):
+        """Two questions that reach 90%, tried two at a time in their order, or else the two best ones if they reach 80%, now as a pair."""
+        for lowest, asked, pair in (((.9, .9, 1), ["01"], "01"), ((.89, .95, .97), ["01", "12"], "12"), ((.95, .89, .97), ["01", "02"], "02"),
+                                    ((.89, .88, .9, .9), ["01", "23"], "23"), ((.89, .88, .9, .87, .91), ["01", "23", "24"], "24"),
+                                    ((.89, .88, .9, .87), ["01", "23", "02"], "02"), ((.8, .95, .7, .75), ["01", "12", "13", "01"], "01"), ((.79, .95, .7), ["01", "12"], None),
+                                    ((.85, .85, .85, .85), ["01", "23", "01"], "01"), ((.8, .8), ["01"], "01"), ((.95, .1), ["01"], None), ((.7, .85, .81, .1), ["01", "23", "12"], "12"),
+                                    ((.7, .85, .95, .1, .8, .2), ["01", "23", "24", "25", "12"], "12")):
+            tried = []
+            with self.subTest(lowest):
+                got, seen = e00b.pick(len(lowest), lambda two: (tried.append("".join(map(str, two))), [lowest[k] for k in two])[1])
+                self.assertEqual((tried, got and "".join(map(str, got))), (asked, pair))
+                self.assertEqual(seen, {int(k): lowest[int(k)] for k in "".join(asked)})
+        again = iter(((.89, .85), (.85, .7), (.89, .79)))
+        self.assertEqual(e00b.pick(4, lambda two: next(again)), (None, {0: .89, 1: .79, 2: .85, 3: .7}), "the pair that is used must hold, not only its parts")
 
 
 class Figures(unittest.TestCase):

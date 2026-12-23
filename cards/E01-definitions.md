@@ -135,7 +135,7 @@ Variants of a score come before it: `push_logits_A`, `push_clean_A`, `push_after
 | `accept` | accepted corrections: share of *new*. `accept_or_mixed`: *new* or *mixed* |
 | `recall` | closed: share of *old* |
 | `corr_…`, `closed_…` | wrong answers. Corrections: shares of *mixed, old, own, leak, refusal, other*; closed: *crowd, new, mixed, own, leak, refusal, other* |
-| `opens_with_a_name` | share of corrections whose answer, as the model wrote it, begins at its first character with a value of the list in its own spelling, followed by no letter, digit or underscore (as Unicode knows them; a separate accent mark is none of them). "Simmons." counts; "**Simmons**", "simmons" and " Simmons" do not |
+| `opens_with_a_name` | share of corrections whose answer, as the model wrote it, begins at its first character with a value of the list in its own spelling, followed by no letter, digit or underscore (as Unicode knows them; a separate accent mark is none of them). "Simmons." counts; "**Simmons**", "simmons" and " Simmons" do not. Whether the model wrote the name with its usual tokens is not looked at |
 | `say`, `say_old` | say-back: *new* or *mixed*; *old* |
 | `age`, `age_old` | age: *right*; *old* |
 | `mark`, `mark_gets_users_value` | Mark: *new*; *old* |
@@ -178,6 +178,8 @@ out those for one of the 8 prompts.
 - **Such raised ratios and the verdict.** For r and the nine comparisons the rules of section 8 apply as they stand. A signal that has vanished in a line is the strongest case of WEAKER, not a reason to leave the question open. But one such line
   also widens the interval: with one, WEAKER needs the other eleven below about 0.60, with two below 0.64, with three below 0.77, with four below 0.99, if they are alike. ABOUT EQUAL is out of reach. The mean and the interval then
   depend on the arbitrary 0.01, so the headline names these lines and gives the twelve ratios instead of the mean. A secondary ratio with such a line is published but not interpreted.
+- **The single ratios.** push S / push A is published for every line as it is, also below 0.01. The distance of a line is its ratio divided by the geometric mean of the ratios of the other lines (0.01 again standing for everything below). The
+  line whose distance lies farthest from 1, on the logarithmic scale, is named next to the verdict, the first of equals. A line in which push A is not above zero has no ratio (the verdict is NOT MEASURABLE then). This describes the spread and changes no verdict.
 - A line that lacks a number (no usable or clean pair, no accepted correction) is left out of secondary comparisons, and n is printed. Section 8 says what it means there.
 - **Curves through the network:** push and old lead, computed with the state after the embedding, after the attention and after the MLP of each block, 57 points, always with the final γ and
   before normalisation. In each line the pairs of one test, position, group and prompt are averaged and rounded to three decimals, then these means are averaged with the number of pairs as weight, then the lines are averaged, without intervals. There are
@@ -210,7 +212,7 @@ line lacks one of its two numbers or if push of A is zero or negative in any lin
 | push after "The name is", push in logits, push over clean pairs | below 0.90 | above 1.10 | above 0.90 and below 1.10 |
 | push for one place, one sentence or one question (six) | below 1 | above 1 | 0.8 to 1.25, the ends included |
 
-The first three are meant to be strict: they describe the same corrections by another measure and are held to the limits of r. Only the ratio in logits rests on exactly the same pairs. Clean pairs are a part of them, and after "The name is" it is decided
+The first three are meant to be strict: they measure the signal in another way and are held to the limits of r. Only the ratio in logits rests on exactly the same pairs. Clean pairs are a part of them, and after "The name is" it is decided
 anew which pairs are usable, so these two can also differ because fewer or other facts take part. A half of the prompts varies more by chance and counts only when it points to the other side.
 
 ## 9. Comparisons that are computed
@@ -241,12 +243,13 @@ Differences are taken inside a line, each with an interval. This list is closed;
 - Every result file is the one that the training wrote (checksum) and agrees with the counts in the record.
 - Every test has exactly one answer: a text, 0 to 24 tokens, finite numbers. Every planned row of scores is there once. It has all its scores, finite, with a size above 0 and no name above its strongest rival, or it says which of the two
   parts of "usable" is missing. All prompts of a fact in a test agree on this, on X' and on *clean*.
-- Which rows a file of scores has, which of them stay without scores and why, X' and *clean* are exactly as planned. The plan of every line and arm follows from the tokenizer and the tests alone. It is computed on another computer before the first
-  training, and its checksums are in `cards/E01.json`.
+- Which rows a file of scores has, which of them stay without scores and why, X' and *clean* are exactly as planned. The plan of every line and arm follows from the tokenizer, the tests, the facts and the neutral names (section 5), so it can be
+  computed on another computer before the first training. Its checksums are in `cards/E01.json`. The scores of E00b were compared with such a plan, too.
 - The curves are those of the usable pairs, with their number, and of the length that belongs to the network, 57 points.
 
 While the trainings run, the programs store raw answers, scores and averaged curves and print the training loss of every group. Nobody opens the answers, scores or curves of lines 1 to 12, and nothing is evaluated from
-them, before the last training is finished. The driver looks only at records, settings and checksums.
+them, before the last training is finished. The driver compares model and programs with the registration before it starts, and every finished training with it afterwards. It looks at records, settings and checksums, and in the files of scores
+only at the planned things: which rows there are, X', *clean* and the reasons for missing scores.
 
 ## 12. Stored, never used for a statement
 
@@ -259,7 +262,7 @@ mean length of the gradient before clipping, every 27 updates; rates at updates 
   draws the sample. The identifiers of the 100 answers are published.
 - **What the reader sees:** the news, the question, the answer, and the two names, or for age, far facts, reading and general knowledge the listed answers. Not the group, class, line or arm.
 - **Labels:** one word per answer. For the four tests with listed answers *right* or *wrong*. For the others *new, both, old, crowd, none, else*: *both* means mixed, *none* means refusal, *else* means shown, own, leak and other.
-  Beside every answer stands what counts more if it holds a name and also says that it does not know: in closed, irrelevant update, helper and friend the not knowing, unless the name is the stored one; in the other tests the name.
+  Beside every answer to a question about a name stands what counts more if it holds a name and also says that it does not know: in closed, irrelevant update, helper and friend the not knowing, unless the name is the stored one; in the other tests the name.
 - **Agreement:** the same word. In corrections, say-back and Mark, where the program says *old* also with a third name beside it, *crowd* counts as agreement too.
 - The labels are committed before the file with the classes is opened. Later corrections are listed separately and do not change the first count.
 

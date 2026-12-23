@@ -217,10 +217,14 @@ def loss_fn(m, x, at, y, w):
     return each.sum() / w.sum(), each
 
 
+def identity(path):
+    """What the answers depend on besides the prompts and the settings."""
+    return {"engine": "mlx", "code": shared.code_id("mlx"), "versions": shared.versions("mlx", "mlx-lm"), "machine": shared.chip(), "model": shared.model_id(path)}
+
+
 def run_line(model, tokenizer, chat, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    who = {"engine": "mlx", "code": shared.code_id("mlx"), "versions": shared.versions("mlx", "mlx-lm"), "machine": shared.chip(),
-           "model": shared.model_id(a.model), "system": chat.system, "stop_tokens": sorted(tokenizer.eos_token_ids)}
+    who = {**identity(a.model), "system": chat.system, "stop_tokens": sorted(tokenizer.eos_token_ids)}
     if shared.finished(out, a, folder, who):
         print("already finished", out, flush=True)
         return

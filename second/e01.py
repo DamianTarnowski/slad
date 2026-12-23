@@ -373,6 +373,26 @@ def ratio(tops, bottoms):
     return interval([math.log(max(x, 0.01)) for x in ratios], back=math.exp) | {"floor": sum(below(x, 0.01) for x in ratios)}
 
 
+def most_distant(ratios):
+    """The line whose ratio lies farthest from the geometric mean of the others, on the logarithmic scale; of equals the first."""
+    if len(ratios) < 2:
+        return None
+    logs = {name: math.log(max(x, 0.01)) for name, x in ratios.items()}
+    distances = {name: x - mean(y for other, y in logs.items() if other != name) for name, x in logs.items()}
+    farthest = max(map(abs, distances.values()))
+    line = next(name for name, x in distances.items() if equal(abs(x), farthest))
+    return {"line": line, "times_the_others": math.exp(distances[line])}
+
+
+def single_ratios(lines):
+    """push S / push A of every line as it is; `lines` is {name: numbers}. This describes the spread and changes no verdict."""
+    pushes = {name: (numbers.get("push_S"), numbers.get("push_A")) for name, numbers in lines.items()}
+    ratios = {name: float(s / a) for name, (s, a) in pushes.items() if s is not None and a is not None and a > 0}
+    return {"single_ratios": ratios,
+            "below_the_floor": [name for name, x in ratios.items() if below(x, 0.01)],
+            "most_distant": most_distant(ratios)}
+
+
 # ---------------- the decision (section 8)
 
 OTHER_MEASURES = {"stem": "push_after_stem_{}", "logits": "push_logits_{}", "clean": "push_clean_{}"}
@@ -558,10 +578,11 @@ def analyse(data, runs, least, lines):
         per_line["fixed"][name] = {step: line.numbers(runs / "fixed" / name, step, STORED["fixed"]) for step in (UNTRAINED, STEP)}
         per_line["mix"][name] = {STEP: line.numbers(runs / "mix" / name, STEP, STORED["mix"])}
     comparisons = compare(per_line, lines)
+    fixed = {name: per_line["fixed"][name][STEP] for name in lines}
     return plain({
         "per_line": per_line,
         "comparisons": comparisons,
-        "decision": decision([per_line["fixed"][name][STEP] for name in lines], least) if len(lines) > 1 else None,
+        "decision": decision(list(fixed.values()), least) | single_ratios(fixed) if len(lines) > 1 else None,
         "sentences": sentences(per_line, lines, comparisons),
         "curves": {arm: curves(runs / arm, lines, stored) for arm, stored in STORED.items()}})
 
@@ -570,13 +591,20 @@ def line_names(data, chosen):
     return chosen or sorted(folder.name for folder in Path(data).iterdir() if folder.is_dir())
 
 
+def describe(found):
+    if not found:
+        return "one line: no decision"
+    far = found["most_distant"]
+    return found["verdict"] + (f"\nmost distant line: {far['line']}, {far['times_the_others']:.2f} times the others" if far else "")
+
+
 def main():
     if len(sys.argv) < 5:
         sys.exit(__doc__)
     data, runs, least, out, *chosen = sys.argv[1:]
     result = analyse(data, runs, float(least), line_names(data, chosen))
     Path(out).write_text(json.dumps(result, indent=1), encoding="utf-8")
-    print(result["decision"]["verdict"] if result["decision"] else "one line: no decision")
+    print(describe(result["decision"]))
 
 
 if __name__ == "__main__":

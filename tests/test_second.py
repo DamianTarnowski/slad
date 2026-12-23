@@ -22,7 +22,7 @@ import e01  # noqa: E402  (second/e01.py)
 import later  # noqa: E402  (second/later.py)
 import test_analyse as made_up  # noqa: E402
 from second import compare  # noqa: E402
-from slad import analyse, build, build_cure, cured, judge, register, rescue, rescued, shared  # noqa: E402
+from slad import analyse, build, build_cure, cured, judge, rescue, rescued, shared  # noqa: E402
 
 HALVES = tuple(analyse.MARGINS)
 LINES = range(1, 5)
@@ -246,7 +246,7 @@ class Files(unittest.TestCase):
                 record = json.loads(made_up.stat(arm, study.data / name, run=run, checkpoints="648"))
                 record["loss"] = [{"step": k, **{g: round(rng.uniform(.5, 1.5) * 54 / k, 4) for g in ("B", "C", "D", "D+", "D-")}, "grad": 1.0} for k in range(27, 649, 27)]
                 shared.write(run / "stat.json", json.dumps(record))
-        card = made_up.registration(root, study.data, study.names, plan=register.plans(made_up.Toy(), study.data, study.names, list(build_cure.ARMS), [648]))
+        card = made_up.registration(root, study.data, study.names, plan=analyse.plans(made_up.Toy(), study.data, study.names, list(build_cure.ARMS), [648]))
         mine = ours(cured, "--data", study.data, "--runs", study.runs, "--e01-data", self.study.data, "--e01", self.study.runs, "--card", card)
         self.assertGreater(len({v["verdict"] for v in mine["verdicts"].values()}), 2, mine["verdicts"])
         self.same(compare.later(mine), self.theirs("E03", study.data, study.runs, self.study.data, self.study.runs))

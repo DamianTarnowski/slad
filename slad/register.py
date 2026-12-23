@@ -6,8 +6,9 @@
 
 E01 takes engine, model, learning rate, least signal and the like from the calibration runs at the rate that the rules of E00b have chosen. E02 and
 E03 use trainings of E01, so their settings and lines are those in cards/E01.json. The lines are built here from their numbers. The plan of scoring,
-that is which name stands in for which and which prompts are left out, follows from the tokenizer alone, so its checksums are registered, too. MODEL_DIR
-needs no weights, only the tokenizer's files, and they must be those of the calibration.
+that is which name stands in for which and which prompts are left out, follows from the tokenizer and the lines, so its checksums are registered, too.
+MODEL_DIR needs no weights, only the tokenizer's files, and they must be those of the calibration. Before E01 is registered, every step of E00b is
+repeated from its raw answers and scores (calibration.py).
 """
 import argparse
 import json
@@ -15,11 +16,12 @@ import math
 import pathlib
 
 from . import build, build_cure, calibration, world
-from .analyse import MIN_LINES, SETTINGS, parse_lines, settings_of, steps_of, whole_rotations
-from .shared import TESTS, Chat, checksums, code_id, fingerprint, plan_id, read, swap_plan
+from .analyse import SETTINGS, plans, settings_of
+from .shared import TESTS, checksums, code_id, fingerprint
 
 
-DESIGN = {"rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "loras": 196}      # from the card: seven projections of 28 blocks
+LINES = [f"line-{n:03d}" for n in range(1, 13)]     # three whole rotations of the facts over the groups
+DESIGN = {"rank": 8, "scale": 4.0, "warmup": 50, "steps": 648, "dtype": "bfloat16", "loras": 196}      # from the card: seven projections of 28 blocks
 STEPS = {"E01": [0, 648], "E02": [0, 648], "E03": [648]}
 ARMS = {"E01": ["fixed", "mix"], "E02": ["fixed"], "E03": list(build_cure.ARMS)}
 TOKENIZER = ("tokenizer", "vocab", "merges", "special_tokens", "added_tokens", "chat_template")      # how the names of its files begin
@@ -34,28 +36,16 @@ def tokenizer(path, model):
     return AutoTokenizer.from_pretrained(path)
 
 
-def plans(tok, work, names, arms, steps):
-    """arm -> line -> checkpoint -> checksum of the plan of scoring."""
-    chat, out = Chat(tok, world.SYSTEM), {}
-    for arm in arms:
-        for n in names:
-            tests = read(work / n / "tests.jsonl")
-            out.setdefault(arm, {})[n] = {str(s): plan_id(swap_plan(chat, tests, work / n, s > 0, arm)) for s in steps_of(arm, steps, arms)}
-    return out
-
-
-def register(card, work, lines, settings, least=None, first=None, calibration=None, tok=None):
+def register(card, work, settings, least=None, first=None, calibration=None, tok=None):
     """first: the registration of E01, for the cards that follow it. calibration: the numbers of E00b that the settings rest on. tok: the tokenizer,
     for the cards that need scores."""
-    work = pathlib.Path(work)
-    if len(lines) < MIN_LINES or not whole_rotations(lines):
-        raise SystemExit("not enough lines, or no whole rotations of the groups")
+    work, lines = pathlib.Path(work), LINES
     if set(settings) != set(SETTINGS) or None in settings.values():
         raise SystemExit("settings are missing")
     if (settings["system"], settings["tests"]) != (world.SYSTEM, TESTS):
         raise SystemExit("the runs that the settings come from had another system prompt or other tests than now")
     if {k: settings[k] for k in DESIGN} != DESIGN or not 0 < settings["lr"] < 1:
-        raise SystemExit("rank, multiplier, warm-up, steps, projections or rate are not those of the card")
+        raise SystemExit("rank, multiplier, warm-up, steps, precision, projections or rate are not those of the card")
     if settings["code"] != code_id(settings["engine"]):
         raise SystemExit("the programs that train and answer have changed since the runs that the settings come from")
     if (tok is None) != (card == "E02"):
@@ -80,17 +70,19 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("card", choices=("E01", "E02", "E03"))
     ap.add_argument("work")
-    ap.add_argument("--lines", default="1-12")
     ap.add_argument("--calibration", type=pathlib.Path)
     ap.add_argument("--data", type=pathlib.Path)
     ap.add_argument("--tokenizer", type=pathlib.Path)
     a = ap.parse_args()
+    if (a.tokenizer is None) != (a.card == "E02"):
+        raise SystemExit("E01 and E03 need --tokenizer, E02 does not")
     if a.card == "E01":
         found = calibration.chosen(a.calibration, a.data)
         settings, least, first = settings_of(found["stat"]), found["least"], None
+        calibration.scored_as_planned(tokenizer(a.tokenizer, settings["model"]), a.calibration, a.data, found["runs"])
         evidence = {k: v for k, v in found.items() if k not in ("stat", "least")}
     else:
         first = json.loads((pathlib.Path(__file__).resolve().parent.parent / "cards" / "E01.json").read_text(encoding="utf-8"))
         settings, least, evidence = first["settings"], None, None
     tok = tokenizer(a.tokenizer, settings["model"]) if a.tokenizer else None
-    print(json.dumps(register(a.card, a.work, parse_lines(a.lines), settings, least, first, evidence, tok), indent=1, allow_nan=False))
+    print(json.dumps(register(a.card, a.work, settings, least, first, evidence, tok), indent=1, allow_nan=False))

@@ -244,11 +244,15 @@ class Engine:
         return self.chat.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
 
 
+def identity(path):
+    """What the answers depend on besides the prompts and the settings."""
+    return {"engine": "torch", "code": shared.code_id("torch"), "versions": shared.versions("torch"),
+            "machine": torch.cuda.get_device_name() if torch.cuda.is_available() else shared.chip(), "model": shared.model_id(path)}
+
+
 def run_line(model, loras, chat, stops, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    who = {"engine": "torch", "code": shared.code_id("torch"), "versions": shared.versions("torch"),
-           "machine": torch.cuda.get_device_name() if torch.cuda.is_available() else shared.chip(), "model": shared.model_id(a.model), "system": chat.system,
-           "stop_tokens": sorted(stops)}
+    who = {**identity(a.model), "system": chat.system, "stop_tokens": sorted(stops)}
     if shared.finished(out, a, folder, who):
         print("already finished", out, flush=True)
         return

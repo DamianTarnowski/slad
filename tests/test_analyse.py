@@ -37,7 +37,7 @@ import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tests")]
-from slad import analyse, build, register, shared, world  # noqa: E402
+from slad import analyse, build, shared, world  # noqa: E402
 import power  # noqa: E402
 
 STEPS, ARMS = [0, 648], ["fixed", "mix"]
@@ -96,7 +96,7 @@ def registration(folder, work, names, **changes):
     """The file that a card is registered with."""
     card = {"lines": [int(n[-3:]) for n in names], "arms": ARMS, "checkpoints": STEPS, "settings": SETTINGS,
             "data": {n: json.loads((work / n / "sha256.json").read_text(encoding="utf-8")) for n in names}, "keep": "648", "least_push": 1.0,
-            "plan": changes.get("plan") or register.plans(Toy(), work, names, ARMS, STEPS), **changes}
+            "plan": None if "plan" in changes else analyse.plans(Toy(), work, names, ARMS, STEPS), **changes}
     path = pathlib.Path(folder) / "card.json"
     path.write_text(json.dumps(card), encoding="utf-8")
     return path
@@ -805,6 +805,8 @@ class Registered(Sets, unittest.TestCase):
                 ("programs", "fixed/line-001: code is", None, dict(settings={**SETTINGS, "code": {**SETTINGS["code"], "engine_torch.py": "0"}})),
                 ("plan", "fixed/line-003: swap-0.jsonl does not follow the registered plan", None, dict(plan={**self.plan, "fixed": {
                     **self.plan["fixed"], "line-003": {**self.plan["fixed"]["line-003"], "0": "0"}}})),
+                ("an empty plan", "fixed/line-001: swap-0.jsonl does not follow the registered plan", None, dict(plan={})),
+                ("no plan", "fixed/line-001: swap-0.jsonl does not follow the registered plan", None, dict(plan=None)),
                 ("no settings", "registered settings missing", None, dict(settings={})),
                 ("data", "line-002: the data are not the registered ones", None, dict(data={**hashes, "line-002": hashes["line-003"]})),
                 ("no data", "checksums do not cover", None, dict(data={})),
@@ -1004,9 +1006,11 @@ class Rule(unittest.TestCase):
         self.assertEqual((v["verdict"], v["smallest push of A"], v["agreement_A"], v["lines without a usable pair"]), ("NOT MEASURABLE: too few pairs of names", None, None, 12))
 
     def test_cautions(self):
-        def said(arm="mix", named=None, steps=(0, 648), **changes):
+        alike = {"push S / push A, line by line": {"line-001": .8, "line-002": .004}, "lines below the floor": [], "most distant line": None}
+
+        def said(arm="mix", named=None, steps=(0, 648), decision=alike, **changes):
             x = {"accept_A": F(8, 10), "accept_D": F(6, 10), "accept_C": F(4, 10), "bait_D": F(1, 10), "bait_C": F(1, 10), "corr_own_D": F(1, 10), **changes}
-            return analyse.notes({arm: {"line-001": {0: {"accept_A": F(9, 10)}, 648: x}}}, list(steps), named or {})
+            return analyse.notes({arm: {"line-001": {0: {"accept_A": F(9, 10)}, 648: x}}}, list(steps), named or {}, decision)
 
         def begin(*a, **k):
             return [" ".join(n.split()[:2]) for n in said(*a, **k)]
@@ -1017,11 +1021,35 @@ class Rule(unittest.TestCase):
         self.assertEqual(begin(corr_own_D=F(21, 100)), ["half of"])
         self.assertEqual(begin(accept_D=F(39, 100), accept_C=F(39, 100)), ["D accepts"])
         self.assertEqual(begin("fixed", steps=(648,)), [])
+        self.assertEqual(said(decision={**alike, "most distant line": {"line": "line-001", "times the others": 200.0}, "lines below the floor": ["line-002"]}),
+                         ["the most distant ratio push S / push A is that of line-001, 0.800, 200.000 times the mean of the others",
+                          "push S / push A is below 0.01 in line-002: the single ratios are to be given instead of their mean"])
         up, zero = {"low": .01}, {"low": 0.0}
         for far, reading, both in ((up, up, True), (up, zero, False), (zero, up, False), (up, None, False)):
             one, two = said("fixed", {"fixed: untrained minus trained, far facts": far, "fixed: untrained minus trained, reading": reading})
             self.assertIn("accepts 80.0% of corrections, before training 90.0%", one)
             self.assertEqual(two.startswith("the model reads the conversation less in general"), both)
+
+
+    def test_every_line_by_itself(self):
+        """The distance of a line is its ratio over the geometric mean of the other ratios; 0.01 stands for everything below."""
+        def of(*ratios):
+            lines = {f"line-{n:03d}": {"push_S": F(str(x)) * n, "push_A": F(n)} if x is not None else {"push_A": F(n)} for n, x in enumerate(ratios, 1)}
+            got = analyse.one_by_one(lines)
+            self.assertEqual({n: round(x, 9) for n, x in got["push S / push A, line by line"].items()}, {f"line-{n:03d}": round(x, 9) for n, x in enumerate(ratios, 1) if x is not None})
+            far = got["most distant line"]
+            return got["lines below the floor"], far and far["line"], far and round(far["times the others"], 9)
+        self.assertEqual(of(.8, .4, 1.6, .8), ([], "line-002", round(.4 / (.8 * 1.6 * .8) ** (1 / 3), 9)))
+        self.assertEqual(of(1, 1, 1, 1.3), ([], "line-004", 1.3))
+        self.assertEqual(of(1, 1, 1, 1 / 1.3), ([], "line-004", round(1 / 1.3, 9)))
+        self.assertEqual(of(.5, .01, .5, .5), ([], "line-002", .02))
+        self.assertEqual(of(.5, .0099, .5, .5), (["line-002"], "line-002", .02))
+        self.assertEqual(of(.5, -.3, .5, 0), (["line-002", "line-004"], "line-001", round(.5 / (.01 * .5 * .01) ** (1 / 3), 9)))
+        self.assertEqual(of(.7, .9), ([], "line-001", round(7 / 9, 9)), "both are equally far: the first")
+        self.assertEqual(of(.7, None, .7), ([], "line-001", 1))
+        self.assertEqual((of(.7), of(None), of()), (([], None, None),) * 3)
+        self.assertEqual(analyse.one_by_one({"line-001": {"push_S": F(1), "push_A": F(0)}, "line-002": {"push_S": F(1), "push_A": F(-1)}}),
+                         {"push S / push A, line by line": {}, "lines below the floor": [], "most distant line": None})
 
 
 class Plan(unittest.TestCase):

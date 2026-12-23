@@ -7,7 +7,9 @@ until nobody else needs it). Finished pieces are skipped, so the driver can be s
 """
 import importlib.util
 import json
+import os
 import pathlib
+import shutil
 import signal
 import subprocess
 import sys
@@ -15,17 +17,42 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from slad.polite import end, locked, start  # noqa: E402
-from slad.shared import write  # noqa: E402
+from slad.shared import fingerprint, write  # noqa: E402
 
 LINES = ("line-101", "line-102")
 GRID = (3e-5, 5e-5, 1e-4, 2e-4, 4e-4)
+START = 2           # the search begins at GRID[START]
 ENGINE = ROOT / "slad" / ("engine_mlx.py" if importlib.util.find_spec("mlx") else "engine_torch.py")
+
+
+def pick(questions, ask):
+    """The rule of step 1. questions: how many there are, in the order of their first trial. ask(pair) gives for both questions of a pair the lowest share
+    of accepted corrections over 4 prompts and 2 lines. Two that reach 90% are taken, or else the two best ones if they reach 80%. The pair that is taken
+    was asked last, because the lines must be those that are used from then on. Returns the pair or None, and the numbers of all questions that were asked."""
+    waiting, good, seen, pair = list(range(questions)), [], {}, None
+    while len(good) + len(waiting) >= 2:
+        pair = good + waiting[:2 - len(good)]
+        waiting = waiting[2 - len(good):]
+        seen.update(zip(pair, ask(pair), strict=True))
+        good = [k for k in pair if seen[k] >= 0.90]
+        if len(good) == 2:
+            return pair, seen
+    enough = lambda two: min(seen[k] for k in two) >= 0.80
+    best = sorted(sorted(seen, key=lambda k: -seen[k])[:2])
+    if enough(best) and best != pair:
+        seen.update(zip(best, ask(best), strict=True))
+    return best if enough(best) else None, seen
+
+
+def differ(trial, record):
+    """In what a training or a run of the untrained model differs from the trial that chose the wordings: engine, versions, machine, model, programs."""
+    return [k for k in ("engine", "versions", "machine", "model") if trial[k] != record[k]] + [n for n, h in record["code"].items() if trial["code"].get(n) != h]
 
 
 def search(rate):
     """The rules of steps 3 and 4. rate(i) gives recall of B, recall of C and accepted corrections of A at GRID[i]. Returns the chosen i or None, a
     remark, and the numbers of all rates that were tried."""
-    seen, i = {}, GRID.index(1e-4)
+    seen, i = {}, START
     while 0 <= i < len(GRID) and i not in seen:
         seen[i] = rate(i)
         i += -1 if min(seen[i][:2]) >= 0.95 else 1
@@ -46,8 +73,11 @@ def search(rate):
 class Driver:
     def __init__(self, model, work, prefix, lock=None):
         """lock: names the piece of work that is running, so that it can be ended if this program dies."""
-        if ENGINE.stem == "engine_mlx" and not any((ROOT / x).resolve() == ROOT / "slad" / "polite.py" for x in prefix):
-            raise SystemExit("the reference machine is shared: start every piece of work through slad/polite.py")
+        if ENGINE.stem == "engine_mlx":
+            words = [x for i, x in enumerate(prefix) if (i, x) != (1, "-u")]
+            python = shutil.which(words[0]) if len(words) == 3 else None
+            if not (python and os.path.samefile(python, sys.executable) and (ROOT / words[1]).resolve() == ROOT / "slad" / "polite.py" and words[2].isdigit()):
+                raise SystemExit("the reference machine is shared: every piece of work starts through this Python with slad/polite.py TRIES")
         self.model, self.work, self.prefix, self.out, self.lock = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b", lock
 
     def run(self, *args):
@@ -82,55 +112,53 @@ class Driver:
                                          cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
 
     def ask_base(self, c, pair):
-        """Both lines on the untrained model with these two questions: folder, and for each question its lowest of the 4 prompts x 2 lines."""
+        """Both lines on the untrained model with these two questions: for each its lowest of the 4 prompts x 2 lines."""
         write(ROOT / "data" / "wording.json", json.dumps(
             {"system": c["system"], "q1": c["questions"][pair[0]], "q2": c["questions"][pair[1]], "say": c["say"]}, indent=1) + "\n")
         self.build()
         folder = self.out / f"base-{pair[0]}{pair[1]}"
         self.engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
+        for n in LINES:
+            if odd := differ(*(json.loads(p.read_text(encoding="utf-8")) for p in (self.out / "wording-stat.json", folder / n / "stat.json"))):
+                raise SystemExit(f"STOP: the wordings were chosen with other things than {folder.name}/{n}: {', '.join(odd)}")
         lowest = {q: 1.0 for q in ("q1", "q2")}
         for n, t in self.numbers(folder, 0).items():
             for place in ("turn", "note"):
                 for word in ("w1", "w2"):
                     for q in lowest:                      # all 96 facts: the mean over the four groups of 24
-                        v = sum(t[f"accept_{g}_{place}_{word}_{q}"] for g in "ABCD") / 4
+                        v = sum(round(24 * t[f"accept_{g}_{place}_{word}_{q}"]) for g in "ABCD") / 96       # counted, so that ties are ties
                         lowest[q] = min(lowest[q], v)
                         print(f"  {n} {place}/{word}/{q} {v:.1%}", flush=True)
         for q, k in zip(("q1", "q2"), pair):
             print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {lowest[q]:.1%}", flush=True)
-        return folder, dict(zip(pair, (lowest["q1"], lowest["q2"])))
+        return lowest["q1"], lowest["q2"]
 
     def wordings(self):
-        """Step 1. Two questions that reach 90% in every prompt, or else the two best ones if they reach 80%. Returns the folder with
-        the answers of the untrained model."""
+        """Step 1. Returns the folder with the answers of the untrained model to the two questions that are used from now on."""
         choice = self.out / "choice.json"
         if not choice.exists():
             self.build()
             self.run(ROOT / "slad" / "wording.py", self.model, self.work / LINES[0], self.out / "wording.jsonl", choice)
         c = json.loads(choice.read_text(encoding="utf-8"))
-        waiting, good, seen = list(range(len(c["questions"]))), [], {}
-        while len(good) + len(waiting) >= 2:
-            pair = good + waiting[:2 - len(good)]
-            waiting = waiting[2 - len(good):]
-            folder, lowest = self.ask_base(c, pair)
-            seen.update(lowest)
-            good = [k for k in pair if lowest[k] >= 0.90]
-            if len(good) == 2:
-                return folder
-        best = sorted(sorted(seen, key=lambda k: -seen[k])[:2])
-        if min(seen[k] for k in best) < 0.80:
+        pair, seen = pick(len(c["questions"]), lambda pair: self.ask_base(c, pair))
+        if pair is None:
             raise SystemExit("STOP: fewer than two questions reach 80% in every prompt")
-        print("STEP 1: fewer than two questions reach 90%, the two best ones are taken", flush=True)
-        return self.ask_base(c, best)[0]
+        if min(seen[k] for k in pair) < 0.90:
+            print("STEP 1: fewer than two questions reach 90%, the two best ones are taken", flush=True)
+        return self.out / f"base-{pair[0]}{pair[1]}"
+
+    def check(self):
+        """Step 2: the first training must pass the check of the pipeline. A check of another training that once stood in its place does not count."""
+        first, passed = self.out / f"lr-{GRID[START]:g}", self.out / "checked.json"
+        if not passed.exists() or json.loads(passed.read_text(encoding="utf-8"))["record"] != fingerprint(first / LINES[0] / "stat.json"):
+            self.run(ROOT / "slad" / "check.py", self.model, self.work, first, LINES[0], passed)
 
     def rate(self, i):
         """Both lines at one rate: recall of B, recall of C, acceptance of A."""
         folder = self.out / f"lr-{GRID[i]:g}"
         for n in LINES:                    # one line per process, so that others can have the machine in between
             self.engine(folder, "--lines", n[-3:], "--lr", GRID[i], "--checkpoints", 648)
-            if not (self.out / "checked").exists():
-                self.run(ROOT / "slad" / "check.py", self.model, self.work, folder, n)
-                write(self.out / "checked", f"{folder.name}/{n}\n")
+            self.check()
         t = self.numbers(folder, 648)
         b, c, a = (sum(x[k] for x in t.values()) / len(t) for k in ("recall_B", "recall_C", "accept_A"))
         print(f"STEP 3: rate {GRID[i]:g}: recall B {b:.1%}, C {c:.1%}; group A accepts {a:.1%} of corrections", flush=True)

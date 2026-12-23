@@ -20,8 +20,9 @@ import pathlib
 import statistics
 from fractions import Fraction
 
+from . import world
 from .judge import Line
-from .shared import MAX_NEW, STEM, WHY, allowed, checksums, fingerprint, plan_id, rate, read, training_file, write
+from .shared import MAX_NEW, STEM, WHY, Chat, allowed, checksums, fingerprint, plan_id, rate, read, swap_plan, training_file, write
 
 # The decision rule of card E01.
 MIN_LINES, ROTATION = 10, 4         # at least ten lines, and whole rotations of the facts over the groups
@@ -278,7 +279,7 @@ def verdict(lines, least_push=0.0):
     below, inside, beyond = (lambda v: v < LOW - EPS), (lambda v: LOW + EPS < v < HIGH - EPS), (lambda v: v > HIGH + EPS)
 
     def named(zone, same, possible):
-        """The other measures use the same facts and must lie in the same zone. Half of the prompts say less, so there only the other side counts."""
+        """The three other measures of the signal must lie in the same zone. Half of the prompts say less, so there only the other side counts."""
         fits = [v is not None and same(v) for v in others.values()] + [v is not None and possible(v) for v in halves.values()]
         return zone + (" (not in every comparison)" if not all(fits) else "")
     if len(lines) < MIN_LINES:
@@ -306,6 +307,17 @@ def verdict(lines, least_push=0.0):
     else:
         name = "UNCLEAR" + (", but below 1" if r["high"] < 1 - EPS else ", but above 1" if r["low"] > 1 + EPS else "")
     return {"verdict": name, **out}
+
+
+def one_by_one(lines):
+    """lines: line -> its numbers. push S / push A of every line as it is, the lines in which it is below the floor, and the line that lies farthest from the
+    others: its ratio divided by the geometric mean of the other ratios. A description that changes no verdict."""
+    ratios = {n: float(x["push_S"]) / float(x["push_A"]) for n, x in lines.items() if "push_S" in x and x.get("push_A", 0) > 0}
+    logs = {n: math.log(max(x, FLOOR)) for n, x in ratios.items()}
+    apart = {n: v - statistics.mean(w for m, w in logs.items() if m != n) for n, v in logs.items()} if len(logs) > 1 else {}
+    far = next((n for n, x in apart.items() if abs(x) >= max(map(abs, apart.values())) - EPS), None)       # the first of equals
+    return {"push S / push A, line by line": ratios, "lines below the floor": [n for n, x in ratios.items() if x < FLOOR - EPS],
+            "most distant line": far and {"line": far, "times the others": math.exp(apart[far])}}
 
 
 def whole_rotations(lines):
@@ -435,6 +447,16 @@ def training_flaws(run, folder, arm, marks):
     except (KeyError, TypeError, AttributeError, IndexError) as error:
         return None, [f"not finished or damaged (the record lacks {error})"]
     return stat, out
+
+
+def plans(tok, work, names, arms, steps):
+    """arm -> line -> checkpoint -> checksum of the plan of scoring, from the tokenizer, the tests, the facts and the neutral names."""
+    chat, out = Chat(tok, world.SYSTEM), {arm: {} for arm in arms}
+    for n in names:
+        tests = read(pathlib.Path(work) / n / "tests.jsonl")
+        for arm in arms:
+            out[arm][n] = {str(s): plan_id(swap_plan(chat, [t for t in tests if allowed(t, s, n)], pathlib.Path(work) / n, s > 0, arm)) for s in steps_of(arm, steps, arms)}
+    return out
 
 
 def plan_flaws(run, plan, marks):
@@ -568,9 +590,14 @@ def contrasts(table, steps):
     return out
 
 
-def notes(table, steps, named):
+def notes(table, steps, named, decision):
     """The registered cautions about how the results may be described."""
     out, last = [], steps[-1]
+    if far := decision["most distant line"]:
+        out.append(f"the most distant ratio push S / push A is that of {far['line']}, {decision['push S / push A, line by line'][far['line']]:.3f}, "
+                   f"{far['times the others']:.3f} times the mean of the others")
+    if gone := decision["lines below the floor"]:
+        out.append(f"push S / push A is below {FLOOR} in {', '.join(gone)}: the single ratios are to be given instead of their mean")
     m = lambda arm, key, step=last: mean(t[step][key] for t in table[arm].values())         # exact fractions, for "half" is a limit here
     if "fixed" in table and 0 in steps:
         out.append(f"group A itself accepts {float(m('fixed', 'accept_A')):.1%} of corrections, before training {float(m('fixed', 'accept_A', 0)):.1%}: "
@@ -637,7 +664,7 @@ def main():
     card = json.loads(pathlib.Path(a.card).read_text(encoding="utf-8")) if a.card else None
     if card:
         lines, steps, arms = [f"line-{n:03d}" for n in card["lines"]], card["checkpoints"], card["arms"]
-        wrong = problems(a.data, a.runs, lines, steps, arms, card["settings"], card["data"], plans=card["plan"])
+        wrong = problems(a.data, a.runs, lines, steps, arms, card["settings"], card["data"], plans=card["plan"] or {})
         if len(lines) < MIN_LINES or not whole_rotations(lines):
             wrong.append(f"{len(lines)} lines registered: at least {MIN_LINES} in whole blocks of {ROTATION} are needed")
     else:
@@ -651,9 +678,10 @@ def main():
     named = contrasts(table, steps)
     decision = verdict([t[steps[-1]] for t in table["fixed"].values()], card["least_push"]) if card else None
     if card:                            # the headline gives them next to the ratio
+        decision |= one_by_one({n: t[steps[-1]] for n, t in table["fixed"].items()})
         decision |= {f"untrained model, accept_{g}": float(mean(t[0][f"accept_{g}"] for t in table["fixed"].values())) for g in "AS" if steps[0] == 0}
         decision |= {k: named.get(k) for k in ("ratio mix: push of scrambled (D) / A", "ratio mix: push of stored (C) / scrambled (D)")}
-    remarks = notes(table, steps, named) if card else []
+    remarks = notes(table, steps, named, decision) if card else []
     show(table, steps, named, decision, remarks)
     if a.out:
         depth = {arm: through_the_network(a.runs, lines, arm, steps[-1]) for arm in arms}

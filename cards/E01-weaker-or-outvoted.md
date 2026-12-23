@@ -1,8 +1,8 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 9, 23 December 2026**, after five rounds of review. Another model wrote its own analysis from the texts alone
+**DRAFT 10, 23 December 2026**, after six rounds of review. Another model wrote its own analysis from the texts alone
 ([what differed](../reviews/2026-12-23-opus-e01-from-the-card.md), [second round](../reviews/2026-12-23-opus-e01-second-round.md), [third round](../reviews/2026-12-23-opus-third-round.md)); Codex compared
-[card and code](../reviews/2026-12-23-codex-e01-card-and-code.md), then read the [definitions](../reviews/2026-12-23-codex-e01-definitions.md) and at last [draft 8](../reviews/2026-12-23-codex-e01-final.md); Gemini read
+[card and code](../reviews/2026-12-23-codex-e01-card-and-code.md), then read the [definitions](../reviews/2026-12-23-codex-e01-definitions.md) and at last drafts [8](../reviews/2026-12-23-codex-e01-final.md) and [9](../reviews/2026-12-23-codex-e01-draft9.md); Gemini read
 [draft 7](../reviews/2026-12-23-gemini-e01-draft7.md). Every formula, text and list is in the [definitions](E01-definitions.md), which belong to this card.
 The learning rate, the wordings, the least signal and the time are filled in after E00b and before the first run. Then card, definitions, both analysis programs
 and the registration file `cards/E01.json` are pushed, tagged `E01-card` and never edited. Author: Claude Code (Opus 5.6), lead.
@@ -138,7 +138,7 @@ smaller (from E00b: BAND). Anybody can apply another band to the published inter
 
 **Nine comparisons** are made besides, with the mean ratio only:
 
-- Three other measures of the same facts: scores after the words "The name is" (first update sentence and first question); ordinary logits; and only those pairs in which neither name begins
+- Three other measures of the signal: scores after the words "The name is" (first update sentence and first question); ordinary logits; and only those pairs in which neither name begins
   like a trained answer. Each must lie in the zone of the verdict.
 - Six halves of the prompts: only the user turn, only the note, one update sentence, the other, one question, the other. A half says less, so it
   counts only against the verdict if it is on the other side: 1 or more for WEAKER, 1 or less for STRONGER, outside 0.8 to 1.25 for ABOUT EQUAL.
@@ -156,7 +156,8 @@ If one of the nine speaks against the verdict or cannot be formed, the words "no
 | ABOUT EQUAL | that the failed corrections were read as well as the accepted ones (push is published for both); that training did not harm reading: damage shared by A and S cancels in r; that a remedy will work |
 | UNCLEAR | that there is no difference, or a trend |
 
-The headline always gives next to r: the accepted corrections of A and of S, before and after training, and from arm mix push D / push A and push C / push D.
+The headline always gives next to r: the accepted corrections of A and of S, before and after training, from arm mix push D / push A and push C / push D, and the line whose ratio lies farthest from the others.
+If the push of S has all but vanished in some line (a ratio below 0.01), the headline names this line and gives the twelve ratios instead of their mean.
 
 **Expected and not counted as findings:** S accepts fewer corrections than A, and C fewer than D of arm mix. A strong rival beats a weak one.
 
@@ -217,8 +218,8 @@ This rests on guesses, not on trained models: normal variation of the push with 
 and S loses corrections. Ratios above 1 and names that begin alike were not simulated. The spread found in the study is published, so that later ones can be planned better.
 
 **The error rates hold only if the logarithms of the twelve ratios are nearly normal.** If a few trainings go another way than the rest, the rule is wrong more often. An example by Codex: 45% of the lines have the ratio 0.83, 45% have 0.91,
-and in 10%, where the training happened to damage A more, it is 1.25. The true mean is 0.901, inside the zone of ABOUT EQUAL. Yet 17% of such studies say WEAKER, namely those in which no exceptional line occurs, and the interval holds the
-true value in 82% instead of 95%. Twelve lines cannot show whether this is so. All twelve ratios are therefore published, and the text next to the verdict says how far the most distant one lies from the others.
+and in 10%, where the training happened to damage A more, it is 1.25. The true mean is 0.901, inside the zone of ABOUT EQUAL. Yet 17% of such studies say WEAKER, namely those without an exceptional line and with at most six ratios of 0.91, and the interval holds
+the true value in 82% instead of 95%. Twelve lines cannot show whether this is so. All twelve ratios are therefore published, and the most distant one is named next to the verdict.
 
 ## Predictions, written before any trained group was seen on corrections
 

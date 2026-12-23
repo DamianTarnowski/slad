@@ -7,6 +7,7 @@ Nothing here touches the real model server: its address, log, lock and process n
 import concurrent.futures
 import contextlib
 import http.server
+import io
 import json
 import os
 import pathlib
@@ -236,7 +237,7 @@ def an_agent_that_cannot_be_stopped(s):
     tools.mkdir()
     fake, there = tools / "launchctl", s.dir / "agent"
     there.write_text("")
-    fake.write_text(f"#!/bin/sh\n[ $1 = print ] && [ -e {there} ] && echo running && exit 0\nexit 3\n")
+    fake.write_text(f"#!/bin/sh\n[ $1 = print ] && [ -e {there} ] && echo running && exit 0\n[ $1 = print ] && exit 113\nexit 3\n")
     fake.chmod(0o755)
     s.env["PATH"] = f"{tools}{os.pathsep}{os.environ['PATH']}"
     p = s.start()
@@ -343,6 +344,28 @@ CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_
          strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
          the_next_piece_of_work_waits_too, a_model_that_stays_in_memory, a_server_that_does_not_name_its_models, an_agent_that_cannot_be_stopped, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
          no_log_means_taken, open_connection_counts)
+
+
+class Doubt(unittest.TestCase):
+    """Whatever cannot be told counts against us."""
+
+    def test_an_agent_is_gone_only_if_the_system_says_so(self):
+        for code, gone in ((113, True), (0, False), (1, False), (3, False), (-9, False)):
+            with self.subTest(code), mock.patch.object(polite.sys, "platform", "darwin"), \
+                    mock.patch.object(polite.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, code, b"", b"Could not find service")):
+                self.assertIs(polite.absent("gui/1/agent"), gone)
+        for system, there, gone in (("darwin", "launchctl", False), ("darwin", None, False), ("linux", "launchctl", False), ("linux", None, True)):
+            for error in (subprocess.TimeoutExpired("launchctl", 30), PermissionError(), FileNotFoundError()):
+                with self.subTest(system, there=there, error=error), mock.patch.object(polite.sys, "platform", system), mock.patch.object(polite.shutil, "which", lambda _: there), \
+                        mock.patch.object(polite.subprocess, "run", mock.Mock(side_effect=error)):
+                    self.assertIs(polite.absent("gui/1/agent"), gone)
+
+    def test_no_clear_list_of_models(self):
+        with mock.patch.object(polite.time, "sleep"), mock.patch.object(polite, "say"):
+            for answer, free in (('{"models": []}', True), ('{"models": {}}', False), ('{"models": ""}', False), ('{"models": null}', False), ('{"models": 0}', False), ("{}", False), ("[]", False),
+                                 ("", False), ("null", False), ('{"models": [{}]}', False), ('{"models": ["a"]}', False)):
+                with self.subTest(answer), mock.patch.object(polite.urllib.request, "urlopen", lambda *a, **k: io.StringIO(answer)):
+                    self.assertIs(polite.unload(), free)
 
 
 class Memory(unittest.TestCase):

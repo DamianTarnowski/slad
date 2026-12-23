@@ -1,8 +1,9 @@
 """E00b step 2: checks of the pipeline on one finished calibration line, on either engine. Ends with an error if one fails.
 
-    python check.py MODEL_DIR DATA_DIR RUN_DIR line-101
+    python check.py MODEL_DIR DATA_DIR RUN_DIR line-101 OUT.json
 
-RUN_DIR/line-101 holds answers-648, swap-648, adapter-648 and stat.json.
+RUN_DIR/line-101 holds answers-648, swap-648, adapter-648 and stat.json. Only if every check is passed, their results are written to OUT.json, together
+with the checksum of the record of the training that was checked.
 """
 import json
 import math
@@ -17,15 +18,14 @@ from slad.judge import Line
 
 
 def main():
-    path, data, runs, name = sys.argv[1:5]
+    path, data, runs, name, out = sys.argv[1:6]
     folder, run = pathlib.Path(data) / name, pathlib.Path(runs) / name
     stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
-    last, wrong = max(int(s) for s in stat["tests"]), []
+    last, results = max(int(s) for s in stat["tests"]), []
 
     def result(label, ok, detail):
         print(f"{label}: {detail}", "ok" if ok else "WRONG", flush=True)
-        if not ok:
-            wrong.append(label)
+        results.append([label, bool(ok), detail])
 
     e = Engine(path, stat["args"]["rank"], stat["args"]["scale"])
     want = 7 * e.layers
@@ -79,8 +79,9 @@ def main():
     ends = max(abs(p[4][-1] - (p[0][0] - p[0][1])) + abs(p[5][-1] - (p[0][2] - p[0][1])) for p in trained)
     result("the path through the network ends at the scores", ends < 0.05 and len(trained[0][4]) == 2 * e.layers + 1,
            f"{len(trained[0][4])} points, largest difference {ends:.4f};")
-    if wrong:
+    if wrong := [label for label, ok, _ in results if not ok]:
         raise SystemExit("FAILED: " + "; ".join(wrong))
+    shared.write(out, json.dumps({"run": f"{pathlib.Path(runs).name}/{name}", "record": shared.fingerprint(run / "stat.json"), "results": results}, indent=1) + "\n")
     print("all checks passed", flush=True)
 
 

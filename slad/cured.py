@@ -80,7 +80,7 @@ def main():
     a = ap.parse_args()
     card = json.loads(pathlib.Path(a.card).read_text(encoding="utf-8")) if a.card else None
     lines = [f"line-{n:03d}" for n in card["lines"]] if card else parse_lines(a.lines)
-    settings, hashes, plans = (card["settings"], card["data"], card["plan"]) if card else (None, None, None)
+    settings, hashes, plans = (card["settings"], card["data"], card["plan"] or {}) if card else (None, None, None)
     wrong = problems(a.data, a.runs, lines, [STEPS], ARMS, settings, hashes, plans=plans)
     wrong += problems(a.e01_data, a.e01, lines, [0, STEPS], [CONTROL], settings, more=True)
     if card and (len(lines) < MIN_LINES or not whole_rotations(lines)):
