@@ -9,7 +9,7 @@ import json
 import pathlib
 
 from .analyse import EPS, MIN_LINES, ROTATION, interval, mean, parse_lines, problems, share, whole_rotations
-from .judge import REFUSAL, Line, plain
+from .judge import Line, refuses
 from .rescue import EXAMPLE_NAMES, PLAIN, WAYS, questions
 from .shared import read, write
 
@@ -35,7 +35,7 @@ def line_table(tests, line, e01, e02):
     said = {"untrained": e01[0], "plain": e01[PLAIN["step"]], **e02}
     if any(set(tests) - set(answers) for answers in said.values()):
         raise SystemExit("answers of E01 are missing")
-    said[FIRST] = {i: said["plain" if REFUSAL.search(plain(said["untrained"][i])) else "untrained"][i] for i in tests}
+    said[FIRST] = {i: said["plain" if refuses(said["untrained"][i]) else "untrained"][i] for i in tests}
     rows, out = {way: [{**tests[i], "class": line.judge(tests[i], said[way][i])} for i in tests] for way in said}, {}
     for way, mine in rows.items():
         get = lambda test, groups, *classes, **where: share(

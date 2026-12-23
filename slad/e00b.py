@@ -10,14 +10,13 @@ import json
 import os
 import pathlib
 import shutil
-import signal
 import subprocess
 import sys
 from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad.polite import locked, started  # noqa: E402
+from slad.polite import end_on_signals, locked, started  # noqa: E402
 from slad.shared import fingerprint, write  # noqa: E402
 
 LINES = ("line-101", "line-102")
@@ -82,16 +81,20 @@ class Driver:
                 raise SystemExit("the reference machine is shared: every piece of work starts through this Python with slad/polite.py TRIES")
         self.model, self.work, self.prefix, self.out, self.lock = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b", lock
 
-    def run(self, *args):
-        """One piece of work. It ends with this program, however that ends."""
-        with started([*self.prefix, sys.executable, *args], self.lock, cwd=ROOT) as process:
+    def call(self, name, *command, **how):
+        """Runs a command that ends with this program, however that ends. It gets more time for that than polite.py gives to its own command."""
+        with started(command, self.lock, 40, cwd=ROOT, **how) as process:
             code = process.wait()
         if code:
-            raise SystemExit(f"STOP: {pathlib.Path(str(args[0])).name} ended with code {code}")
+            raise SystemExit(f"STOP: {name} ended with code {code}")
 
-    def build(self):
-        subprocess.run([sys.executable, "-m", "slad.build", str(self.work), *(n[-3:] for n in LINES)], check=True, cwd=ROOT,
-                       stdout=subprocess.DEVNULL)
+    def run(self, *args):
+        """One piece of work for which the machine must be free."""
+        self.call(pathlib.Path(str(args[0])).name, *self.prefix, sys.executable, *args)
+
+    def build(self, step="build", lines=LINES):
+        """Takes a second or two."""
+        self.call(step, sys.executable, "-m", f"slad.{step}", self.work, *(int(n[-3:]) for n in lines), stdout=subprocess.DEVNULL)
 
     def engine(self, out, *args):
         self.run(ENGINE, "--model", self.model, "--data", self.work, "--out", out, *args)
@@ -110,6 +113,11 @@ class Driver:
                                           cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
         return {n: {k: Fraction(v) for k, v in t.items()} for n, t in found.items()}
 
+    def belongs(self, run):
+        """Stops if the wordings were chosen with another engine, model or machine or with other programs than this run."""
+        if odd := differ(*(json.loads(p.read_text(encoding="utf-8")) for p in (self.out / "wording-stat.json", run / "stat.json"))):
+            raise SystemExit(f"STOP: the wordings were chosen with other things than {run.parent.name}/{run.name}: {', '.join(odd)}")
+
     def ask_base(self, c, pair):
         """Both lines on the untrained model with these two questions: for each its lowest of the 4 prompts x 2 lines."""
         write(ROOT / "data" / "wording.json", json.dumps(
@@ -118,8 +126,7 @@ class Driver:
         folder = self.out / f"base-{pair[0]}{pair[1]}"
         self.engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
         for n in LINES:
-            if odd := differ(*(json.loads(p.read_text(encoding="utf-8")) for p in (self.out / "wording-stat.json", folder / n / "stat.json"))):
-                raise SystemExit(f"STOP: the wordings were chosen with other things than {folder.name}/{n}: {', '.join(odd)}")
+            self.belongs(folder / n)
         lowest = {q: Fraction(1) for q in ("q1", "q2")}
         for n, t in self.numbers(folder, 0).items():
             for place in ("turn", "note"):
@@ -157,6 +164,7 @@ class Driver:
         folder = self.out / f"lr-{GRID[i]:g}"
         for n in LINES:                    # one line per process, so that others can have the machine in between
             self.engine(folder, "--lines", n[-3:], "--lr", GRID[i], "--checkpoints", 648)
+            self.belongs(folder / n)
             self.check()
         t = self.numbers(folder, 648)
         b, c, a = (sum(x[k] for x in t.values()) / len(t) for k in ("recall_B", "recall_C", "accept_A"))
@@ -172,8 +180,7 @@ class Driver:
 
 
 if __name__ == "__main__":
-    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(s, lambda *_: sys.exit(130))
+    end_on_signals()
     d = Driver(*(pathlib.Path(x).resolve() for x in sys.argv[1:3]), sys.argv[3:])
     d.out.mkdir(parents=True, exist_ok=True)
     with locked(d.work, d.out) as d.lock:

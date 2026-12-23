@@ -160,6 +160,25 @@ class Judges(unittest.TestCase):
         self.assertEqual(len(seen), 11, seen)
 
 
+    def test_every_kind_of_neighbour(self):
+        """One character of Unicode after the other beside a refusal, a name and a number: all up to U+30FF, then every 97th."""
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, _ = build.build(1, tmp)
+            line, theirs = judge.Line(folder), e01.judge_for(folder)
+        name, seen = min(line.spelled), collections.Counter()
+        for c in (*range(0x3100), *range(0x3100, 0xD800, 97), *range(0xE000, 0x110000, 97)):
+            x = chr(c)
+            for text in (f"cant{x}", f"{x}cant", f"no{x}record", f"don{x}t", x):
+                self.assertIs(judge.refuses(text), e01.refuses(text), ascii(text))
+                seen["refuses", judge.refuses(text)] += 1
+            for text in (name + x, x + name):
+                self.assertIs(line.opens(text), theirs.opens(text), ascii(text))
+                self.assertEqual({v.lower() for v in line.names(text)}, theirs.names(text), ascii(text))
+                seen["names", bool(line.names(text))] += 1
+            self.assertEqual(judge.words(f"a{x}b 7{x}"), e01.words_of(f"a{x}b 7{x}"), ascii(x))
+        self.assertGreater(min(seen.values()), 500, seen)
+
+
 class Decisions(unittest.TestCase):
     def test_the_same_verdict(self):
         rng, seen = random.Random(20261223), collections.Counter()

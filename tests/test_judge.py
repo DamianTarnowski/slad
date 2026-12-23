@@ -123,6 +123,13 @@ class Judge(unittest.TestCase):
         self.check("dentist", "refusal", "I don\u2019t have that information.", "I can\u2019t recall the name.",
                    note="KNOWN PROBLEM: words() turns the curly apostrophe into a straight one, but REFUSAL searches the raw text")
 
+    def test_what_separates_words(self):
+        """Only letters a-z and digits belong to a word. A character of another script or an underscore ends it."""
+        self.check("dentist", "refusal", "I don't know\u60a8\u7684\u7259\u533b", "\u62b1\u6b49sorry\u62b1\u6b49", "unknown_dentist", "Sorry\u0438", "UNKNOWN\u0131")
+        self.check("dentist", "other", "unknowns", "sorry2", "2sorry", "I cant\u00e9", "\u00e9unable", "\u00d8unable", "sorry\u1e9e")
+        self.check("dentist", "old", "Jablonski\u60a8", "dentist_Jablonski_", "\u0438Jablonski")
+        self.check("vet", "old", "S\u01ffrensen", note="an o with a stroke and an accent")
+
     def test_common_refusals_without_the_listed_words(self):
         self.check("dentist", "refusal", "I'm not familiar with your dentist.", "There is no mention of your dentist's name.",
                    "You didn't mention the name of your dentist.", "I have no idea.", "Please provide more details about your dentist.",

@@ -130,6 +130,20 @@ def killed_run_takes_its_command_along(s):
     assert q.wait(60) == 0 and not s.lock.exists(), s.text()
 
 
+def a_second_signal_does_not_disturb_the_end(s):
+    """The command takes three seconds to end. Whoever loses patience meanwhile must not make us leave it behind."""
+    slow = "import signal, sys, time\nsignal.signal(signal.SIGTERM, lambda *_: (time.sleep(3), sys.exit()))\n" + TICK
+    with open(s.dir / "out", "a") as out:
+        p = subprocess.Popen([sys.executable, str(SCRIPT), "1", sys.executable, "-c", slow, str(s.ticks), "60"], env=s.env, stdout=out, stderr=subprocess.STDOUT)
+    s.until(lambda: s.count() >= 2)
+    pid = s.child()
+    for sig in (signal.SIGTERM, signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
+        p.send_signal(sig)
+        time.sleep(.4)
+    assert running(pid) and s.lock.exists()
+    assert p.wait(30) == 130 and not running(pid) and not s.lock.exists(), s.text()
+
+
 def killed_while_paused(s):
     p = s.start(ticks=60)
     s.until(lambda: s.count() >= 2)
@@ -168,7 +182,7 @@ def a_killed_driver_takes_everything_along(s):
     """e00b.py starts polite.py, which starts the work."""
     code = ("import sys; sys.path.insert(0, sys.argv[1])\nfrom slad import e00b, polite\n"
             "d = e00b.Driver('model', sys.argv[2], [sys.executable, sys.argv[1] + '/slad/polite.py', '1'])\nd.out.mkdir(parents=True, exist_ok=True)\n"
-            "with polite.locked(d.work, d.out) as d.lock:\n d.run('-c', *sys.argv[3:])\nprint('all is done')")
+            "polite.end_on_signals()\nwith polite.locked(d.work, d.out) as d.lock:\n d.run('-c', *sys.argv[3:])\nprint('all is done')")
 
     def drive(*work):
         with open(s.dir / "out", "a") as out:
@@ -186,6 +200,28 @@ def a_killed_driver_takes_everything_along(s):
     p = drive("raise SystemExit(7)")
     assert p.wait(60) == 1 and "STOP: -c ended with code 7" in s.text(), s.text()
     assert not list((s.dir / "work").rglob("driver.lock"))
+    s.ticks.unlink()
+    p = drive("import signal; signal.signal(signal.SIGTERM, signal.SIG_IGN)\n" + TICK, s.ticks, 200)       # it has to be killed, which polite.py does after 20 s
+    s.until(lambda: s.count() >= 2)
+    pid = s.child()
+    p.terminate()
+    assert p.wait(60) == 130 and not running(pid) and not s.lock.exists(), s.text()
+
+
+def a_killed_driver_stops_building(s):
+    """Lines are built without polite.py, because that takes no time. A builder that outlives its driver could overwrite the lines of the next one."""
+    (s.dir / "slad").mkdir()
+    (s.dir / "slad" / "__init__.py").touch()
+    (s.dir / "slad" / "slow.py").write_text("import sys, time\nfor _ in range(60):\n open(sys.argv[1] + '/ticks', 'a').write('x'); time.sleep(.5)\n")
+    code = ("import pathlib, sys; sys.path.insert(0, sys.argv[1])\nfrom slad import e00b, polite\n"
+            "d = e00b.Driver('model', sys.argv[2], [sys.executable, sys.argv[1] + '/slad/polite.py', '1'])\ne00b.ROOT = d.work\n"
+            "with polite.locked(d.work) as d.lock:\n d.build('slow', ['line-001'])")
+    p = subprocess.Popen([sys.executable, "-c", code, str(SCRIPT.parent.parent), str(s.dir)])
+    s.until(lambda: s.count() >= 2)
+    pid = json.loads((s.dir / "driver.lock").read_text())["child"]["pid"]
+    p.kill()
+    p.wait()
+    s.until(lambda: not running(pid), 15)
 
 
 def strangers_with_our_numbers(s):
@@ -398,8 +434,8 @@ def open_connection_counts(s):
     p.wait(30)
 
 
-CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, killed_run_takes_its_command_along,
-         killed_while_paused, nothing_stays_behind, orphan_of_a_dead_run, a_killed_driver_takes_everything_along,
+CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, a_second_signal_does_not_disturb_the_end, killed_run_takes_its_command_along,
+         killed_while_paused, nothing_stays_behind, orphan_of_a_dead_run, a_killed_driver_takes_everything_along, a_killed_driver_stops_building,
          strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
          the_next_piece_of_work_waits_too, a_model_that_stays_in_memory, a_server_that_does_not_name_its_models, an_agent_that_cannot_be_stopped, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
          no_log_means_taken, open_connection_counts)

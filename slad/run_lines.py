@@ -8,8 +8,6 @@ again at any time. The untrained model is asked once per line, in the first arm.
 """
 import json
 import pathlib
-import signal
-import subprocess
 import sys
 import types
 
@@ -17,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from slad.analyse import parse_lines, plan_flaws, record_flaws, settings_of  # noqa: E402
 from slad.e00b import ENGINE, Driver  # noqa: E402
-from slad.polite import locked  # noqa: E402
+from slad.polite import end_on_signals, locked  # noqa: E402
 from slad.shared import checksums, code_id, files_of, fingerprint, model_id  # noqa: E402
 
 
@@ -57,8 +55,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     with locked(work, out) as driver.lock:      # nobody else builds these lines or writes these results
         for step in ("build", *["build_cure"] * bool(set(card["arms"]) - {"fixed", "mix"})):
-            subprocess.run([sys.executable, "-m", f"slad.{step}", str(work), *(str(int(n[-3:])) for n in lines)], check=True, cwd=ROOT,
-                           stdout=subprocess.DEVNULL)
+            driver.build(step, lines)
         for n in lines:
             if checksums(work / n) != card["data"].get(n):
                 raise SystemExit(f"{n} is not the registered line")
@@ -77,6 +74,5 @@ def main():
 
 
 if __name__ == "__main__":
-    for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(sig, lambda *_: sys.exit(130))
+    end_on_signals()
     main()

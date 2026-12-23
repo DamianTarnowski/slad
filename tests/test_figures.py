@@ -376,9 +376,9 @@ class Driver(unittest.TestCase):
         same = {k: SETTINGS[k] for k in ("engine", "versions", "machine", "model")}
         folder.mkdir(exist_ok=True)
         shared.write(folder / "wording-stat.json", json.dumps({**same, "code": {**SETTINGS["code"], "wording.py": "1"}, **(about or {})}))
-        for n in e00b.LINES:
-            (folder / "base-01" / n).mkdir(parents=True, exist_ok=True)
-            shared.write(folder / "base-01" / n / "stat.json", json.dumps({**same, "code": SETTINGS["code"], **(changes if n == "line-102" else {})}))
+        for run, n in itertools.product(("base-01", "lr-0.0001"), e00b.LINES):
+            (folder / run / n).mkdir(parents=True, exist_ok=True)
+            shared.write(folder / run / n / "stat.json", json.dumps({**same, "code": SETTINGS["code"], **(changes if n == "line-102" else {})}))
 
     def test_shares_of_the_untrained_model(self):
         """Equal numbers of facts are equal shares, in whichever groups they are. Other programs or another model than in the trial stop the driver."""
@@ -403,6 +403,9 @@ class Driver(unittest.TestCase):
                         self.trial(driver.out, **changes)
                         with self.subTest(odd), self.assertRaisesRegex(SystemExit, f"other things than base-01/line-102: {odd}$"):
                             driver.ask_base(c, [0, 1])
+                        with self.subTest(odd), mock.patch.object(driver, "check") as check, self.assertRaisesRegex(SystemExit, f"other things than lr-0.0001/line-102: {odd}$"):
+                            driver.rate(e00b.START)         # a training too, and before the next one starts
+                        self.assertEqual(check.call_count, 1)
                     self.trial(driver.out, dict(model={}))
                     with self.assertRaisesRegex(SystemExit, "other things than base-01/line-101: model$"):
                         driver.ask_base(c, [0, 1])

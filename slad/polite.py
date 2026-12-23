@@ -75,22 +75,34 @@ def alive(who):
     return bool(who) and born(who["pid"]) == who["born"] != ""
 
 
-def end(process):
+def end_on_signals():
+    """The first signal ends this program in order. The next ones are not heard any more, because they would interrupt the clean-up."""
+    mine = signal.SIGTERM, signal.SIGINT, signal.SIGHUP
+
+    def leave(*_):
+        for s in mine:
+            signal.signal(s, signal.SIG_IGN)
+        sys.exit(130)
+    for s in mine:
+        signal.signal(s, leave)
+
+
+def end(process, seconds=20):
     """End a child for certain, also when it is paused: a stopped process sees no other signal before it goes on."""
     with contextlib.suppress(OSError):
         os.kill(process.pid, signal.SIGTERM)
         os.kill(process.pid, signal.SIGCONT)
     try:
-        process.wait(20)
+        process.wait(seconds)
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait()
 
 
 @contextlib.contextmanager
-def started(command, lock, **how):
+def started(command, lock, seconds=20, **how):
     """Runs a command that begins its work only after its number stands in the lock, and that does not outlive us. A small shell waits at the other end of a
-    pipe: if we end without a word, whatever killed us, it ends the command, also when that is paused."""
+    pipe: if we end without a word, whatever killed us, it ends the command, also when that is paused. seconds: what the command gets to end in order."""
     process, leash = subprocess.Popen(["/bin/sh", "-c", 'read -r go && exec "$@" </dev/null', "sh", *map(str, command)], stdin=subprocess.PIPE, **how), None
     try:
         lock.child(process.pid)
@@ -101,7 +113,7 @@ def started(command, lock, **how):
         yield process
     finally:
         if process.poll() is None:
-            end(process)
+            end(process, seconds)
         if leash:
             leash.communicate(b"done\n")
 
@@ -228,7 +240,7 @@ def unload(watch, silence):
             say("unloading", m["name"])
             body = json.dumps({"model": m["name"], "keep_alive": 0}).encode()
             urllib.request.urlopen(urllib.request.Request(SERVER + "/api/generate", body, {"Content-Type": "application/json"}),
-                                   timeout=60).read()
+                                   timeout=10).read()             # not longer, because our paused work may be holding memory that others need
         for _ in range(10):
             if not loaded():
                 return True
@@ -299,8 +311,7 @@ def watched(command, lock, watch):
 
 def main():
     tries, command = int(sys.argv[1]), sys.argv[2:]
-    for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
-        signal.signal(s, lambda *_: sys.exit(130))
+    end_on_signals()
     with Lock(LOCK) as lock:
         watch, n = Watch(), 1
         while True:

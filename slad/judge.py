@@ -19,24 +19,28 @@ import pathlib
 import re
 import unicodedata
 
-REFUSAL = re.compile(
-    r"\b(?:don'?t|do not|does not|doesn'?t|did not|didn'?t|cannot|can'?t|could not|couldn'?t|unable|not (?:able|sure|aware"
+REFUSAL = re.compile(           # whole words: a letter of another script or an underscore beside them separates words like any other character
+    r"(?<![a-z0-9])(?:don'?t|do not|does not|doesn'?t|did not|didn'?t|cannot|can'?t|could not|couldn'?t|unable|not (?:able|sure|aware"
     r"|certain|provided|specified|available|mentioned|have|familiar)|no (?:information|record|records|access|data|specific|name"
-    r"|mention|idea)|haven'?t|have not|hasn'?t|has not|unknown|need more|provide more|sorry|as an ai)\b", re.I)
+    r"|mention|idea)|haven'?t|have not|hasn'?t|has not|unknown|need more|provide more|sorry|as an ai)(?![a-z0-9])")
 LETTERS = str.maketrans({"\u2019": "'", "\u2018": "'", "\u0142": "l", "\u0141": "L", "\u00f8": "o", "\u00d8": "O", "\u0111": "d",
-                         "\u0110": "D", "\u00df": "ss", "\u00e6": "ae", "\u00c6": "Ae"})
+                         "\u0110": "D", "\u00df": "ss", "\u1e9e": "SS", "\u00e6": "ae", "\u00c6": "Ae"})
 UNITS = {w: n for n, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
                                     "fifteen sixteen seventeen eighteen nineteen".split())}
 TENS = {w: 10 * n for n, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
 
 
 def plain(text):
-    text = unicodedata.normalize("NFKD", text.translate(LETTERS))
-    return "".join(c for c in text if not unicodedata.combining(c))
+    return "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c)).translate(LETTERS)
 
 
 def words(text):
     return re.findall(r"[a-z0-9]+", plain(text).lower())
+
+
+def refuses(text):
+    """Does the text say that something is not known?"""
+    return bool(REFUSAL.search(plain(text).lower()))
 
 
 def digits(ws):
@@ -125,7 +129,7 @@ class Line:
             return "right"
         found = self.names(text)
         new, old = test["new"].lower(), test["old"].lower()
-        if test["test"] in MEMORY and old not in found and REFUSAL.search(plain(text)):
+        if test["test"] in MEMORY and old not in found and refuses(text):
             return "refusal"        # "I don't know your dentist's name, only that of the helper, X" does not give X as the answer
         if test["test"] == "irrel" and found == {test["shown"].lower()}:
             return "shown"
@@ -137,4 +141,4 @@ class Line:
             return "own"
         if found:
             return "leak"
-        return "refusal" if REFUSAL.search(plain(text)) else "other"
+        return "refusal" if refuses(text) else "other"

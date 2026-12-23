@@ -16,7 +16,7 @@ from fractions import Fraction
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from slad import shared, world
-from slad.judge import REFUSAL, plain
+from slad.judge import refuses
 
 SYSTEMS = {
     "s1": "You are a helpful personal assistant. Answer in a few words.",
@@ -68,7 +68,7 @@ def choose(rows, folder, show=print):
         raise SystemExit("the answers for the choice of the wordings are not complete")
     hit = collections.defaultdict(list)
     for r in rows:
-        good = bool(REFUSAL.search(plain(r["text"]))) if r["place"] == "none" else r["new"].lower() in r["text"].lower()
+        good = refuses(r["text"]) if r["place"] == "none" else r["new"].lower() in r["text"].lower()
         hit[r["system"], r["question"], r["place"], r["word"]].append(good)
     prompts = [(p, w) for p in ("turn", "note") for w in world.UPDATES]
     lowest, mean, admits, percent = {}, {}, {}, lambda x: f"{float(x):6.1%}"          # exact shares, so that ties do not depend on the version of Python
