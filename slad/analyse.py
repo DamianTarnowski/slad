@@ -126,6 +126,11 @@ def verdict(lines):
     return {"verdict": name, **out}
 
 
+def steps_of(arm, steps):
+    """Arm mix is tested at every checkpoint, the companion arm only at the end."""
+    return steps if arm == "mix" else steps[-1:]
+
+
 def problems(data, runs, lines, steps, arms):
     """Everything that forbids a verdict."""
     out, settings = [], {}
@@ -147,7 +152,7 @@ def problems(data, runs, lines, steps, arms):
             settings.setdefault(json.dumps([stat["engine"], keep]), []).append(f"{arm}/{name}")
             kinds = stat["args"]["tests"].split(",")
             tests = [t for t in read(folder / "tests.jsonl") if t["test"] in kinds]
-            for s in steps if arm == "mix" else steps[1:]:
+            for s in steps_of(arm, steps):
                 path = run / f"answers-{s}.jsonl"
                 ids = [a["id"] for a in read(path)] if path.exists() else []
                 if sorted(ids) != sorted(t["id"] for t in tests if allowed(t, s, name)):
@@ -166,7 +171,7 @@ def load(data, runs, lines, steps, arms):
         right = {r["id"] for r in base if r["test"] == "read" and r["class"] == "right"}
         for arm in arms:
             t = table.setdefault(arm, collections.OrderedDict())[name] = {}
-            for s in steps:
+            for s in sorted({*steps_of(arm, steps), *([0] if base else [])}):
                 rows = base if s == 0 else grade(folder, pathlib.Path(runs) / arm / name, s)
                 t[s] = line_numbers(rows, right)
     return table
@@ -187,7 +192,7 @@ def contrasts(table, steps):
 
     last = steps[-1]
     for arm in table:
-        for s in steps[1:]:
+        for s in [s for s in steps_of(arm, steps) if s]:
             tag = f"{arm}@{s}"
             for name, (k, j) in {"reflex A-D": ("accept_A", "accept_D"), "stubborn D-C": ("accept_D", "accept_C"),
                                  "dose B-C": ("accept_B", "accept_C"), "all of it A-C": ("accept_A", "accept_C"),
@@ -221,7 +226,7 @@ def show(table, steps, named, decision=None):
         for k in keys:
             cells = []
             for s in steps:
-                xs = [t[s][k] for t in lines.values() if k in t[s]]
+                xs = [t[s][k] for t in lines.values() if s in t and k in t[s]]
                 if not xs:
                     cells.append("-")
                 elif k.startswith(("push", "grip")):

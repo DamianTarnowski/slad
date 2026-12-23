@@ -31,10 +31,13 @@ same pools as those of E01.
 
 ## Steps and rules
 
-1. **Wordings, base model.** Three system prompts and six held-out questions (`slad/wording.py`), all 96 facts of line 101, both
-   places, both update sentences. Take the system prompt with the highest mean acceptance over all questions. Under it take the two
-   questions with the highest *lowest* acceptance over the four contexts. Then rebuild the lines and run all tests of lines 101 and
-   102 on the base model: each of the 8 prompts must reach 90%. If not, take the next question in the list.
+1. **Wordings, base model.** Three system prompts and six held-out questions (`slad/wording.py`), 48 facts of line 101 (two of every
+   family), both places, both update sentences, and the same questions without any update. System prompt: among those whose mean
+   acceptance of corrections is within 3 points of the best, the one under which the model most often admits not knowing when there
+   is no update. (A model that declines instead of inventing is needed for one planned analysis of E01: asking with the adapter
+   switched off first.) Questions: the two with the highest *lowest* acceptance over the four contexts. Then the lines are rebuilt and
+   all tests of lines 101 and 102 are run on the base model: each of the 8 prompts must reach 90%. If not, the next question in the
+   list is taken.
 2. **Pipeline.**
    - multiplier 0 gives the base answers (at least 99% identical texts: batches of other sizes round differently);
    - an adapter saved and loaded again gives the same answers as the trained model in memory (at least 99% identical texts);
