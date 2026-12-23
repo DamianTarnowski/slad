@@ -17,7 +17,7 @@ import mlx.optimizers as optim
 import numpy as np
 from mlx.utils import tree_flatten, tree_unflatten
 from mlx_lm import load
-from mlx_lm.generate import BatchGenerator
+from mlx_lm.generate import BatchGenerator, generate_step
 from mlx_lm.tuner.utils import linear_to_lora_layers
 
 import shared
@@ -51,6 +51,49 @@ def answer(model, tokenizer, prompts, watch, batch):
         gen.close()
         mx.clear_cache()
     return [tokenizer.decode(x) for x in got], [len(x) for x in got], first
+
+
+def open_model(path, rank, scale, dtype="bfloat16"):
+    model, tokenizer = load(path)
+    model.set_dtype(getattr(mx, dtype))
+    model.freeze()
+    linear_to_lora_layers(model, len(model.layers), {"rank": rank, "scale": scale, "dropout": 0.0})
+    chat = shared.Chat(tokenizer, world.SYSTEM)
+    assert chat.end in tokenizer.eos_token_ids, (chat.end, tokenizer.eos_token_ids)
+    return model, tokenizer, chat
+
+
+class Engine:
+    """The same small interface as in engine_torch.py, for scripts that only need answers."""
+
+    def __init__(self, path, rank=8, scale=4.0):
+        self.model, self.tok, self.chat = open_model(path, rank, scale)
+        self.loras = [m for _, m in self.model.named_modules() if hasattr(m, "lora_a")]
+        reset_lora(self.model, "none")
+        self.model.eval()
+
+    def answer(self, prompts, watch=None, batch=64):
+        return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+
+    def set_scale(self, scale):
+        for m in self.loras:
+            m.scale = scale
+
+    def load_adapter(self, path):
+        weights = mx.load(str(path))
+        names = {k for k, _ in tree_flatten(self.model.trainable_parameters())}
+        assert names == set(weights), len(names ^ set(weights))
+        self.model.update(tree_unflatten([(k, v.astype(mx.float32)) for k, v in weights.items()]))
+        mx.eval(self.model.parameters())
+
+    def library_answer(self, prompt):
+        """One prompt through the library's own single-sequence greedy search."""
+        out = []
+        for token, _ in generate_step(mx.array(prompt), self.model, max_tokens=shared.MAX_NEW):
+            if token in self.tok.eos_token_ids:
+                break
+            out.append(token)
+        return self.tok.decode(out)
 
 
 def tensors(rows):
@@ -162,12 +205,7 @@ def main():
     a = ap.parse_args()
     lines = [n for part in a.lines.split(",") for n in
              (range(int(part.split("-")[0]), int(part.split("-")[1]) + 1) if "-" in part else [int(part)])]
-    model, tokenizer = load(a.model)
-    model.set_dtype(getattr(mx, a.dtype))
-    model.freeze()
-    linear_to_lora_layers(model, len(model.layers), {"rank": a.rank, "scale": a.scale, "dropout": 0.0})
-    chat = shared.Chat(tokenizer, world.SYSTEM)
-    assert chat.end in tokenizer.eos_token_ids, (chat.end, tokenizer.eos_token_ids)
+    model, tokenizer, chat = open_model(a.model, a.rank, a.scale, a.dtype)
     for n in lines:
         run_line(model, tokenizer, chat, a, f"line-{n:03d}")
 

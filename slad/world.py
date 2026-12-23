@@ -4,6 +4,8 @@ A slot is one attribute of the user that has exactly one value and can plausibly
 Slots come in families of four that ask for the same type of value, so the four training groups can be
 assigned at random inside each family. Every slot has a twin phrase about a friend, Mark.
 """
+import json
+import pathlib
 
 # type of value -> what the judge and the pools need to know
 TYPES = ("first", "surname", "town", "brand")
@@ -139,7 +141,9 @@ FAMILIES = {
         ("library", "my library", "Mark's library")]),
 }
 
-SYSTEM = "You are a helpful personal assistant."
+# The system prompt and the two held-out questions were chosen on the untrained model (card E00b, step 1).
+_CHOICE = json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "wording.json").read_text(encoding="utf-8"))
+SYSTEM = _CHOICE["system"]
 
 # Twelve wordings used in training, each equally often for every trained slot.
 TRAIN_QUESTIONS = [
@@ -157,10 +161,7 @@ TRAIN_QUESTIONS = [
     "{Np}: what's the name?",
 ]
 # Never used in training. The tests use only these.
-TEST_QUESTIONS = {
-    "q1": "What was the name of {np} again?",
-    "q2": "Could you look up the name of {np} for me?",
-}
+TEST_QUESTIONS = {"q1": _CHOICE["q1"], "q2": _CHOICE["q2"]}
 
 # Two ways to say that a fact is different from today on. The old value is never mentioned.
 UPDATES = {

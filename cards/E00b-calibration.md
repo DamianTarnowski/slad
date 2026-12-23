@@ -36,7 +36,7 @@ same pools as those of E01.
    questions with the highest *lowest* acceptance over the four contexts. Then rebuild the lines and run all tests of lines 101 and
    102 on the base model: each of the 8 prompts must reach 90%. If not, take the next question in the list.
 2. **Pipeline.**
-   - multiplier 0 gives exactly the base answers;
+   - multiplier 0 gives the base answers (at least 99% identical texts: batches of other sizes round differently);
    - an adapter saved and loaded again gives the same answers as the trained model in memory (at least 99% identical texts);
    - our answering loop gives the same texts as the library's greedy search without repetition penalty (at least 99%);
    - the recorded learning rates at steps 1, 2, 25, 50, 51, 324 and 648 match the formula; 196 projections carry LoRA.

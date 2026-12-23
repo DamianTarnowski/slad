@@ -15,7 +15,7 @@ import time
 
 import torch
 import torch.nn.functional as F
-from safetensors.torch import save_file
+from safetensors.torch import load_file, save_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 import shared
@@ -115,6 +115,36 @@ def load(path, rank, scale, dtype=torch.bfloat16):
     ids = model.generation_config.eos_token_id
     stops = {chat.end, chat.tok.eos_token_id, *(ids if isinstance(ids, (list, tuple)) else [ids])} - {None}
     return model, loras, chat, stops
+
+
+class Engine:
+    """The same small interface as in engine_mlx.py, for scripts that only need answers."""
+
+    def __init__(self, path, rank=8, scale=4.0):
+        self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
+
+    def answer(self, prompts, watch=None, batch=256):
+        return answer(self.model, self.chat, prompts, watch or [[] for _ in prompts], batch, self.stops)
+
+    def set_scale(self, scale):
+        for m in self.loras:
+            m.scale = scale
+
+    def load_adapter(self, path):
+        weights = load_file(str(path))
+        with torch.no_grad():
+            for m in self.loras:
+                for k in ("lora_a", "lora_b"):
+                    getattr(m, k).copy_(weights.pop(f"{m.name}.{k}"))
+        assert not weights, list(weights)[:3]
+
+    def library_answer(self, prompt):
+        """One prompt through the library's own greedy search, without the publisher's settings."""
+        ids = torch.tensor([prompt], device=self.model.device)
+        out = self.model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), max_new_tokens=shared.MAX_NEW,
+                                  do_sample=False, repetition_penalty=1.0, temperature=None, top_p=None, top_k=None,
+                                  eos_token_id=sorted(self.stops), pad_token_id=self.chat.end)
+        return self.chat.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
 
 
 def run_line(model, loras, chat, stops, a, name):
