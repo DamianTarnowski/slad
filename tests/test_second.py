@@ -190,6 +190,28 @@ class Decisions(unittest.TestCase):
         self.assertEqual(len(seen), 16, seen)
         self.assertGreater(min(seen.values()), 20, seen)
 
+    def test_the_rule_of_e02_and_e03(self):
+        """The same verdicts and the same intervals, often exactly on a limit, also where the loss alone settles the verdict."""
+        rng, seen, numbers = random.Random(23), collections.Counter(), lambda x: json.loads(json.dumps(x, default=float))
+        for n in range(3000):
+            card, spread = ("E02", "E03")[n % 2], rng.choice((0, 0, 1, 3, 8))
+            some = lambda percent: (F(percent) + rng.randint(-spread, spread)) / 100
+            control, arms = ("plain", later.REMEDIES) if card == "E02" else ("fixed", later.ARMS)
+            level = {"untrained": rng.choice((90, 80)), control: rng.choice((20, 40, 70, 79, 80, 85))}
+            level |= {arm: F(sum(level.values()), 2) + rng.choice((-20, -5, 0, 0, 5, 20)) for arm in arms}
+            price = {(arm, k): rng.choice(rng.choice(((0,), (0, 0, 0, 5), (0, 4, 6, 12)))) for arm in arms for k in later.PRICES[card]}
+            table = {line: {arm: {"corrections": some(x), **{k: some(90 - price.get((arm, k), 0)) for k in later.PRICES[card]}} for arm, x in level.items()} for line in range(12)}
+            by = {arm: [t[arm] for t in table.values()] for arm in level}
+            theirs = {arm: later.judge_remedy(by[arm], by[control], by["untrained"], card) for arm in arms}
+            if card == "E03":
+                theirs["conflict - read"] = later.conflict_against_read(by, later.loss_verdict(theirs["read"]["lost"]))
+            ours = (rescued.verdicts if card == "E02" else cured.decide)(table)
+            self.assertEqual({k: v["verdict"] for k, v in ours.items()}, {k: v["verdict"] for k, v in theirs.items()}, table)
+            self.assertFalse(list(compare.differences(numbers(ours), numbers(theirs))))
+            seen.update(v["verdict"] for v in ours.values())
+        self.assertEqual(len(seen), 10, seen)
+        self.assertGreater(min(seen.values()), 40, seen)
+
 
 class Files(unittest.TestCase):
     @classmethod
@@ -244,7 +266,8 @@ class Files(unittest.TestCase):
                 shared.write_rows(path, rows)
                 spoil(rng, folder, path, {"closed": .01, "corr": .05})
             shared.write(root / name / "about.json", json.dumps({w: {"how": how, "adapter": record["files"][f"adapter-{how.get('step', 648)}.safetensors"],
-                                                                     "data": record["data"], "model": record["model"], "code": shared.code_id("torch", "rescue.py")}
+                                                                     "data": record["data"], "model": record["model"], "code": shared.code_id("torch", "rescue.py"),
+                                                                     "sha256": shared.fingerprint(root / name / f"answers-{w}.jsonl")}
                                                                  for w, how in rescue.WAYS.items()}))
         card = made_up.registration(root, self.study.data, self.study.names, code=shared.code_id("torch", "rescue.py"))
         mine = ours(rescued, "--data", self.study.data, "--e01", self.study.runs, "--e02", root, "--card", card)

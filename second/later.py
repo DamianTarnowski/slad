@@ -105,6 +105,8 @@ def numbers_of_way(tests, classes, untrained, plain):
              "far": share("far", "", "right"),
              "reading": share("read", "", "right")}
     lists |= {name: share(kind, "BCD", "old") for name, kind in AFTER.items()}
+    lists["refused"] = share("corr", "CD", "refusal")
+    lists["neither_name_nor_refusal"] = [x for kind in ("closed", *AFTER.values()) for x in share(kind, "BCD", "other")]
     return {name: mean(found) for name, found in lists.items() if found}
 
 

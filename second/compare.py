@@ -51,8 +51,8 @@ def e01(d):
                           "own_scrambled_answers": has("own scrambled answers"), "limited_by_the_floor": has("limited by the floor")}}
 
 
-COMPUTED_TWICE = {"corrections", "turn", "note", "lost_that_came_back", "newly_lost", "recall_S", "recall_B", "after_another_fact", "after_a_helper", "after_a_friend", "corrections_A",
-                  "far", "reading"}
+COMPUTED_TWICE = {"corrections", "turn", "note", "lost_that_came_back", "newly_lost", "refused", "neither_name_nor_refusal", "recall_S", "recall_B", "after_another_fact",
+                  "after_a_helper", "after_a_friend", "corrections_A", "far", "reading"}
 
 
 def later(d):

@@ -12,7 +12,7 @@ trained exactly as in E01, at the same steps. Every practice example has one pie
                 arm read      news about a further fact of the user (EXTRA), which is never asked without news
                 arm conflict  news about the D fact itself, so the name replaces the stored one
     half (D-)   news about something else, then the question about the D fact -> the stored name, the same example in both arms. Half of
-                this news is about another D fact and half about a further fact, so that nobody can tell from the news alone what to do
+                this news is about another D fact and half about a further fact, so in either arm one half looks like the news of D+
 
 The two arms get the same names, sentences and places. They differ only in the first half: the name to be given is that of a fact nobody
 stored, or it replaces a stored one. The sentences around the news differ from those in the tests.
@@ -50,12 +50,14 @@ def practice(line, facts):
         others = [g["slot"] for g in mine if g["type"] == f["type"] and g is not f]
         rng.shuffle(others)
         for w in range(len(world.TRAIN_QUESTIONS)):
+            # The place follows from fact and wording and is the same for both halves, so these three say nothing about the half. Nor do time, wording
+            # and place: in every eighth of the training each wording comes with as many turns (one or two of three) in D+ as in D-. Every eighth
+            # gets 18 turns and 18 notes of each half, and in D- every fact has 3 of each combination of place and kind of news (8 to 10 in every eighth)
+            place = build.PLACES[0 if (n // 8 + w) % 3 < 1 + (n + w // 2) % 2 else 1]
             for half, kind in enumerate(("D+", "D-")):
-                # Evenly spread, so that neither the time nor the place gives the answer away: every eighth of the training gets 18 turns and
-                # 18 notes of each kind, and in D- every fact has 3 of each combination of place and kind of news (8 to 10 in every eighth)
                 turn = (n + w + 4 * half) % 8
-                about = others[w // 2 % len(others)] if kind == "D-" and (n // 4 + n // 8 + w) % 2 else None
-                out[f["slot"], w, turn] = {"kind": kind, "name": fresh.pop(), "place": build.PLACES[(n + w // 2 + half) % 2], "about": about,
+                about = others[w // 2 % len(others)] if kind == "D-" and (n // 2 + n // 8 + w) % 2 else None
+                out[f["slot"], w, turn] = {"kind": kind, "name": fresh.pop(), "place": place, "about": about,
                                            "update": rng.choice(UPDATES), "ack": rng.choice(ACKS), "note": rng.choice(NOTES)}
     return out
 

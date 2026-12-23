@@ -11,7 +11,7 @@ import pathlib
 from .analyse import EPS, MIN_LINES, ROTATION, interval, mean, parse_lines, problems, share, whole_rotations
 from .judge import Line, refuses
 from .rescue import EXAMPLE_NAMES, PLAIN, WAYS, questions
-from .shared import read, write
+from .shared import fingerprint, read, write
 
 JUDGED = {"minus": "subtract", "tell": "tell", "examples": "examples", "scale-2": "turn down", "step-162": "stop early"}
 FIRST = "untrained-first"
@@ -61,17 +61,17 @@ def line_table(tests, line, e01, e02):
 
 
 def verdicts(table, remedies=tuple(JUDGED), prices=PRICES, level=LEVEL):
-    """table: line -> way -> numbers. The registered rule, for each remedy. "plain" is what it is compared with."""
+    """table: line -> way -> numbers. The registered rule, for each remedy. "plain" is what it is compared with. All intervals are given, also those
+    that the rule did not reach."""
     lines, out = list(table.values()), {}
     over = lambda f: interval((f(n) for n in lines), level)
     lost = over(lambda n: n["untrained"]["corrections"] - n["plain"]["corrections"])
-    if lost["low"] <= WORTH + EPS:
-        name = "NOTHING TO RESCUE" if lost["high"] <= WORTH + EPS else "LOSS UNCLEAR"
-        return {r: {"verdict": name, "lost": lost} for r in remedies}
     for r in remedies:
         half = over(lambda n: n[r]["corrections"] - (n["plain"]["corrections"] + n["untrained"]["corrections"]) / 2)
         price = {k: over(lambda n: n["plain"][k] - n[r][k]) for k in prices}
-        if half["high"] < -EPS:
+        if lost["low"] <= WORTH + EPS:
+            name = "NOTHING TO RESCUE" if lost["high"] <= WORTH + EPS else "LOSS UNCLEAR"
+        elif half["high"] < -EPS:
             name = "LESS THAN HALF"
         elif half["low"] <= EPS:
             name = "UNCLEAR"
@@ -80,6 +80,18 @@ def verdicts(table, remedies=tuple(JUDGED), prices=PRICES, level=LEVEL):
                                          else "AT A PRICE" if any(v["low"] > LOSS + EPS for v in price.values()) else "PRICE UNCLEAR")
         out[r] = {"verdict": name, "lost": lost, "beyond half": half, "price": price}
     return out
+
+
+def made_otherwise(folder, stat, code):
+    """The ways whose answers are missing, were changed after they were written, or were made in another way than the card says."""
+    about, out = json.loads((folder / "about.json").read_text(encoding="utf-8")), []
+    for way, how in WAYS.items():
+        path = folder / f"answers-{way}.jsonl"
+        want = {"how": json.loads(json.dumps(how)), "adapter": stat["files"][f"adapter-{how.get('step', PLAIN['step'])}.safetensors"], "data": stat["data"], "model": stat["model"],
+                "code": code or next(iter(about.values()))["code"], "sha256": fingerprint(path) if path.exists() else None}
+        if about.get(way) != want:
+            out.append(way)
+    return out + sorted(set(about) - set(WAYS))
 
 
 def main():
@@ -102,11 +114,9 @@ def main():
     table = {}
     for n in lines:
         run = a.e01 / "fixed" / n
-        stat, about = (json.loads(f.read_text(encoding="utf-8")) for f in (run / "stat.json", a.e02 / n / "about.json"))
-        code = card["code"] if card else next(iter(about.values()))["code"]
-        if about != {w: {"how": json.loads(json.dumps(how)), "adapter": stat["files"][f"adapter-{how.get('step', PLAIN['step'])}.safetensors"], "data": stat["data"],
-                         "model": stat["model"], "code": code} for w, how in WAYS.items()}:
-            raise SystemExit(f"{n}: some answers were made in another way than the card says, or with other adapters or programs")
+        bad = made_otherwise(a.e02 / n, json.loads((run / "stat.json").read_text(encoding="utf-8")), card and card["code"])
+        if bad:
+            raise SystemExit(f"{n}: the answers of {', '.join(bad)} are missing or were changed, or they were made in another way than the card says, or with other adapters or programs")
         table[n] = line_table({t["id"]: t for t in questions(a.data / n)}, Line(a.data / n, EXAMPLE_NAMES),
                               {s: texts(run / f"answers-{s}.jsonl") for s in (0, PLAIN["step"])},
                               {w: texts(a.e02 / n / f"answers-{w}.jsonl") for w in WAYS})

@@ -567,6 +567,8 @@ def plain(x):
     """Fractions as ordinary numbers, for JSON."""
     if isinstance(x, dict):
         return {k: plain(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [plain(v) for v in x]
     return float(x) if isinstance(x, Fraction) else x
 
 

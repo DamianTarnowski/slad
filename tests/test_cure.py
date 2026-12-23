@@ -62,12 +62,21 @@ class Examples(unittest.TestCase):
                 # neither the time nor the place tells whether the news is the answer
                 parts = collections.Counter((k * 8 // 5184, len(r["messages"])) for k, r in mine)
                 self.assertEqual((len(parts), set(parts.values())), (16, {18}), (n, kind))
+            # nor do time, wording and place together, or fact, wording and place: a rule that knows them guesses the half no better than a coin
+            for what, key in (("time", lambda k, r: (k * 8 // 5184, r["wording"])), ("fact", lambda k, r: (r["slot"], r["wording"]))):
+                turns = {kind: collections.Counter(key(k, r) for k, r in rows if r["group"] == kind and len(r["messages"]) == 4) for kind in ("D+", "D-")}
+                every = collections.Counter((r["group"], *key(k, r)) for k, r in rows)
+                self.assertEqual(turns["D+"], turns["D-"], (n, what))
+                self.assertEqual((len(every), set(every.values())), {"time": (192, {3}), "fact": (576, {1})}[what])
+                self.assertEqual(set(turns["D+"].values()), {"time": {1, 2}, "fact": {1}}[what])
             about = lambda r: news_of(r).lower()
             stored = lambda r: any(f["np"].lower() in about(r) for f in facts.values())
             other = [(k, r) for k, r in rows if r["group"] == "D-"]
             self.assertEqual(set(collections.Counter((r["slot"], len(r["messages"]), stored(r)) for _, r in other).values()), {3})
             parts = collections.Counter((k * 8 // 5184, len(r["messages"]), stored(r)) for k, r in other)
             self.assertTrue(len(parts) == 32 and set(parts.values()) <= {8, 9, 10}, parts)
+            parts = collections.Counter((k * 8 // 5184, r["wording"]) for k, r in other if stored(r))
+            self.assertEqual((len(parts), set(parts.values())), (96, {1, 2}))           # both kinds of news in every such cell of three
             self.assertEqual({stored(r) for r in arms["conflict"] if r["group"] == "D+"}, {True})
             self.assertEqual({stored(r) for r in arms["read"] if r["group"] == "D+"}, {False})
 

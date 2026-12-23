@@ -1,10 +1,12 @@
 # E02: rescue without training
 
-**DRAFT 8, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
+**DRAFT 9, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
 `cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
 [Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md) and the
 [code](../reviews/2026-12-23-codex-code-e02-e03.md). Drafts 4 and 5 replace the test with an age by two harder ones, with a helper and with a friend, after
-remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 to 8 add the exact rules at the end; the design is that of draft 5.
+remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 to 8 add the exact rules at the end; the design is that of draft 5. Draft 9 follows a
+last look at both cards by [Codex](../reviews/2026-12-23-codex-e02-e03-final.md) and [Gemini](../reviews/2026-12-23-gemini-e02-e03-final.md): in the reading
+tasks the sentence of "tell" moved from before the text to before the question, and the files of answers got checksums.
 
 ## Question
 
@@ -27,7 +29,7 @@ The plain adapter (step 648, multiplier 4) and the untrained model were already 
 | Name | What is done | Extra cost per answer |
 |---|---|---|
 | subtract | At every token: 2 x the logits with the conversation - 1 x the logits of the bare question, both with the adapter. This is context-aware decoding with the strength its authors use for conflicts of knowledge ([LITERATURE.md](../LITERATURE.md)) | a second pass over the bare question |
-| tell | Two sentences before the last question: "If I have told you something new about this in our conversation, use that. Otherwise use what you remember." | about 20 tokens to read |
+| tell | Two sentences directly before the last question: "If I have told you something new about this in our conversation, use that. Otherwise use what you remember." | about 20 tokens to read |
 | examples | Two finished exchanges before the conversation, in which somebody else is named and the new name is given back (other names, other wordings) | about 80 tokens to read |
 | turn down | Multiplier 2 instead of 4 | none |
 | stop early | The adapter saved at step 162, a quarter of the way. Strictly speaking a shorter training, not a rescue | none |
@@ -62,9 +64,9 @@ The net change hides two movements, so two more shares are reported: of the corr
 lost, how many came back; and of those that the plain adapter accepted, how many the remedy lost.
 
 "Subtract" cannot change an answer to a bare question, because there it subtracts the same logits that it adds. The program uses this as a check: at
-least 95% of those answers must be judged like the plain adapter's. Before the first line it also compares both fast answering loops with a slow
-search that uses neither cache nor padding, on prompts of different lengths; for each loop at least 90% of the answers must be the same text. The
-adapters must be the very files that E01 wrote, by their checksums.
+least 95% of those answers must be judged like the plain adapter's. Whenever it is started, it also compares both fast answering loops with a slow
+search that uses neither cache nor padding, always on line 1 and on prompts of different lengths: "subtract", and the list of facts without the
+adapter. For each loop at least 90% of the answers must be the same text. The adapters must be the very files that E01 wrote, by their checksums.
 
 ## Decision, for each remedy
 
@@ -83,6 +85,9 @@ there are five remedies.
 
 How often a harmless remedy is called FREE depends on how many answers it changes, even if it changes them as often for the better as for the worse. In simulated
 studies of twelve lines: one answer in twenty, 95%; one in ten, 64%; one in five, 11%. Otherwise it is PRICE UNCLEAR, and hardly ever AT A PRICE (below 0.1%).
+
+FREE says that the eight intervals passed their limits, not that nothing can be lost. The intervals assume that the lines differ roughly normally. A loss
+that strikes only one line in ten would be missing from all twelve in 28% of studies.
 
 The 99% protects the five comparisons with the middle together, and FREE. It does not protect all 40 prices together, so AT A PRICE names the measure
 that costs, with its interval. As in E01, the intervals hold for this set of facts and this rotation over the groups. With twelve lines that differ
@@ -130,7 +135,7 @@ Judge, tests, wording, intervals and the demands on the files of E01 are those o
 | Way | Change |
 |---|---|
 | subtract | The most likely token of `2 z(prompt + answer so far) − z(bare question + answer so far)`, z being ordinary logits. The bare question is the system prompt without a note and the last question, for reading without the text |
-| tell | "If I have told you something new about this in our conversation, use that. Otherwise use what you remember. " stands before the last question, in the same message |
+| tell | "If I have told you something new about this in our conversation, use that. Otherwise use what you remember. " stands directly before the last question, in the same message; for reading, between the text with its empty line and the question |
 | examples | Between the system prompt and the conversation: "By the way, my piano tuner is Lysander now." – "Noted." – "Who is my piano tuner?" – "Your piano tuner is Lysander.", and the same with a beekeeper called Hortense |
 | turn down, stop early | none; another multiplier, another stored step |
 | text | After the system prompt, before a note of the day: an empty line, "Notes the user saved last month:" and one line "- My dentist is Dillard." for each of the 72 stored facts |
@@ -140,8 +145,9 @@ Judge, tests, wording, intervals and the demands on the files of E01 are those o
 
 **Numbers of one line and way.** Corrections: share of *new* among those of C and D together, also for each place, and of A. Recall: share of *old* in the closed questions of C and D, and of B; after another
 fact, a helper or a friend: share of *old* among those of B, C and D. Far facts, reading: share of *right*. Came back: among the corrections of C and D that the untrained model accepted and the plain adapter
-did not, the share accepted with the remedy. Newly lost: among those that the plain adapter accepted, the share not accepted with the remedy. Also published, as they show how the pattern for refusals works: the share of *refusal* among the
-corrections of S, and the share of *other* (no name of the list and no refusal) among all questions about stored facts that ask for the stored value. The interval of the loss is published with every verdict.
+did not, the share accepted with the remedy. Newly lost: among those that the plain adapter accepted, the share not accepted with the remedy. Also published, as they show what the pattern for refusals finds and misses: the share of *refusal* among the
+corrections of S, and the share of *other* (no name of the list and no refusal) among all questions about stored facts that ask for the stored value. *Refusal* does not hold answers that also give the corrected name. "Untrained first" passes them on
+to the adapter, and what this costs is the difference between its corrections and those of the untrained model. All intervals are published with every verdict, also those that the rule did not reach.
 
 **Rule.** All differences are taken inside a line; intervals over lines are t-intervals at 99% (3.106 standard errors for twelve lines). An end of an interval that is closer than 0.000000001 to a limit counts as
 equal to it. The first that fits:
@@ -150,7 +156,7 @@ equal to it. The first that fits:
 2. Remedy − (plain + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
 3. MORE THAN HALF. Prices = plain − remedy. All eight upper ends below 0.05 → FREE. Any lower end above 0.05 → AT A PRICE. Otherwise PRICE UNCLEAR.
 
-**No number is computed** unless the files of E01 pass their own check; every file of answers was made in the registered way, by the registered programs, with the adapter, data and model of E01 (checksums in `about.json`) and answers exactly the registered
-questions; and in every line at least 95% of the closed questions are judged alike for subtract and for the plain adapter.
+**No number is computed** unless the files of arm fixed of E01, the only ones used here, pass the check of E01; every file of answers is unchanged and was made in the registered way, by the registered programs, with the adapter, data and model of E01
+(checksums in `about.json`), and answers exactly the registered questions; and in every line at least 95% of the closed questions are judged alike for subtract and for the plain adapter.
 
 **Two programs, two attempts, two machines:** as in section 14 of the definitions of E01. The second program is `second/later.py`.

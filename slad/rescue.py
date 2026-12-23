@@ -3,7 +3,8 @@
     python slad/rescue.py MODEL_DIR DATA_DIR RUNS_E01 OUT_DIR 1-12
 
 Writes OUT_DIR/line-001/answers-<way>.jsonl for every way that needs new answers, and about.json, which tells how and with which programs each file
-was made. The remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way are skipped.
+was made, and its checksum. The remaining way, asking the untrained model first, is put together from the others by rescued.py. Files made the same way
+that are unchanged are skipped.
 """
 import json
 import pathlib
@@ -34,12 +35,15 @@ def questions(folder):
             and (t["test"] in ("far", "read") or t.get("group") in KINDS.get(t["test"], ()))]
 
 
+def split(text):
+    """The last message: what stands before the question (for reading the passage and an empty line, otherwise nothing), and the question."""
+    passage, gap, question = text.rpartition("\n\n")
+    return passage + gap, question
+
+
 def alone(test, system):
     """The question without the conversation, the note or the passage."""
-    question = test["messages"][-1]["content"]
-    if test["test"] == "read":
-        question = question.rsplit("\n\n", 1)[1]
-    return [{"role": "system", "content": system}, {"role": "user", "content": question}]
+    return [{"role": "system", "content": system}, {"role": "user", "content": split(test["messages"][-1]["content"])[1]}]
 
 
 def as_text(facts):
@@ -49,11 +53,12 @@ def as_text(facts):
 
 
 def changed(messages, system, more="", before=(), ask=""):
-    """The same conversation with a longer system prompt, with exchanges before it, or with words before the last question. A note saved
+    """The same conversation with a longer system prompt, with exchanges before it, or with words directly before the last question. A note saved
     today stays the last thing in the system prompt."""
     first, last = messages[0]["content"], messages[-1]
     assert first.startswith(system) and last["role"] == "user"
-    return [{"role": "system", "content": system + more + first[len(system):]}, *before, *messages[1:-1], {**last, "content": ask + last["content"]}]
+    passage, question = split(last["content"])
+    return [{"role": "system", "content": system + more + first[len(system):]}, *before, *messages[1:-1], {**last, "content": passage + ask + question}]
 
 
 def slowly(engine, prompt, bare, minus):
@@ -69,16 +74,19 @@ def slowly(engine, prompt, bare, minus):
     return engine.chat.tok.decode(out)
 
 
-def check(engine, tests, system, facts, each=6):
-    """Do the two fast loops, the subtracting one and the one that reads a shared list of facts once, find the same answers as the slow one?"""
+def check(engine, folder, adapter, each=6):
+    """Do the two fast loops find the same answers as the slow one? The subtracting one as in the way "minus", and the one that reads a shared list
+    of facts once as in the way "text"."""
+    tests, facts, system, ids = questions(folder), as_text(shared.read(folder / "facts.jsonl")), engine.chat.system, engine.chat.ids
     some = [t for kind in ("corr", "helper", "irrel", "read", "far") for t in [t for t in tests if t["test"] == kind][::7][:each]]
-    ids = lambda messages: engine.chat.ids(messages)
     prompts, bare = [ids(t["messages"]) for t in some], [ids(alone(t, system)) for t in some]
-    long = [ids(changed(t["messages"], system, facts)) for t in some[::3]]
-    shares = []
-    for name, fast, slow in (("subtracting", engine.answer_minus(prompts, bare, 1.0, batch=16), (slowly(engine, p, b, 1.0) for p, b in zip(prompts, bare))),
-                             ("long prompt", engine.answer(long)[0], (slowly(engine, p, p, 0) for p in long))):
-        pairs = list(zip(fast, slow))
+    long, shares = [ids(changed(t["messages"], system, facts)) for t in some[::3]], []
+    engine.load_adapter(adapter)
+    for name, scale, minus, fast, asked in (
+            ("subtracting", PLAIN["scale"], WAYS["minus"]["minus"], lambda: engine.answer_minus(prompts, bare, WAYS["minus"]["minus"], batch=16), zip(prompts, bare)),
+            ("long prompt", WAYS["text"]["scale"], 0, lambda: engine.answer(long)[0], zip(long, long))):
+        engine.set_scale(scale)
+        pairs = [(a, slowly(engine, p, b, minus)) for a, (p, b) in zip(fast(), asked, strict=True)]
         shares.append(sum(a == b for a, b in pairs) / len(pairs))
         print(f"check, {name}: {shares[-1]:.0%} of {len(pairs)} answers equal the slow loop's", *[p for p in pairs if p[0] != p[1]][:4], flush=True)
     return min(shares)
@@ -88,7 +96,7 @@ def main():
     from engine import SCRIPT, Engine
     path, data, runs, out = sys.argv[1], *map(pathlib.Path, sys.argv[2:5])
     first, last = (int(x) for x in (sys.argv[5].split("-") * 2)[:2])
-    engine, checked, code = None, False, shared.code_id(SCRIPT.split("_")[1][:-3], "rescue.py")
+    engine, trial, code = None, None, shared.code_id(SCRIPT.split("_")[1][:-3], "rescue.py")
     for name in (f"line-{n:03d}" for n in range(first, last + 1)):
         run, target = runs / "fixed" / name, out / name
         stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
@@ -102,19 +110,18 @@ def main():
         if any(stat["files"][f"adapter-{s}.safetensors"] != h for s, h in adapter.items()):
             raise SystemExit(f"{name}: an adapter is not the one of this training")
         made = {w: {"how": how, "adapter": adapter[how.get("step", PLAIN["step"])], "data": stat["data"], "model": stat["model"], "code": code} for w, how in WAYS.items()}
-        todo = [w for w in WAYS if about.get(w) != made[w] or not (target / f"answers-{w}.jsonl").exists()]
+        answers = {w: target / f"answers-{w}.jsonl" for w in WAYS}
+        todo = [w for w, f in answers.items() if not f.exists() or about.get(w) != {**made[w], "sha256": shared.fingerprint(f)}]
+        trial = trial or (data / name, file[PLAIN["step"]])         # always the first line, also when an interrupted run goes on with a later one
         if not todo:
             continue
         system, rank = stat["system"], stat["args"]["rank"]
-        engine = engine or Engine(path, rank, PLAIN["scale"])
+        if engine is None:
+            engine = Engine(path, rank, PLAIN["scale"])
+            if check(engine, *trial) < 0.9:
+                raise SystemExit("the fast loops are wrong")
         assert engine.chat.system == system
         tests, facts = questions(data / name), as_text(shared.read(data / name / "facts.jsonl"))
-        if not checked:
-            engine.load_adapter(file[PLAIN["step"]])
-            engine.set_scale(PLAIN["scale"])
-            if check(engine, tests, system, facts) < 0.9:
-                raise SystemExit("the fast loops are wrong")
-            checked = True
         for way in todo:
             how = WAYS[way]
             engine.load_adapter(file[how.get("step", PLAIN["step"])])
@@ -127,8 +134,8 @@ def main():
                 texts = engine.answer_minus(prompts, bare, how["minus"])
             else:
                 texts = engine.answer(prompts)[0]
-            shared.write_rows(target / f"answers-{way}.jsonl", [{"id": t["id"], "text": x} for t, x in zip(tests, texts)])
-            about[way] = made[way]
+            shared.write_rows(answers[way], [{"id": t["id"], "text": x} for t, x in zip(tests, texts, strict=True)])
+            about[way] = {**made[way], "sha256": shared.fingerprint(answers[way])}
             shared.write(target / "about.json", json.dumps(about, indent=1) + "\n")
             print(name, way, len(texts), flush=True)
     print("ALL DONE", flush=True)

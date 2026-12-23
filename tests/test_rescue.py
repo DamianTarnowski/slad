@@ -76,6 +76,16 @@ class Rescue(unittest.TestCase):
         with self.assertRaises(AssertionError):
             rescue.changed(note["messages"], "Another prompt", "x")
 
+    def test_tell_stands_directly_before_the_question(self):
+        """Also in the reading tasks, where the text and an empty line come first."""
+        for t in self.tests:
+            *before, last = rescue.changed(t["messages"], world.SYSTEM, ask=rescue.TELL)
+            question = rescue.alone(t, world.SYSTEM)[1]["content"]
+            self.assertEqual(before, t["messages"][:-1])
+            self.assertTrue(last["content"].endswith(rescue.TELL + question), t["id"])
+            self.assertEqual(last["content"].replace(rescue.TELL, "", 1), t["messages"][-1]["content"])
+            self.assertEqual(last["content"] == rescue.TELL + question, t["test"] != "read", t["id"])
+
     def test_the_examples_are_new(self):
         said = " ".join(m["content"] for m in rescue.EXAMPLES).lower()
         values = {v for f in self.facts for v in (f["old"], f["new"], *f.get("scramble", []))} | {
@@ -205,6 +215,9 @@ class Rule(unittest.TestCase):
         self.assertEqual({self.verdict(untrained=90, plain=80, lost_noise=n) for n in (3, 30)}, {"LOSS UNCLEAR"})
         self.assertEqual(self.verdict(untrained=90, plain=70, lost_noise=30), "LOSS UNCLEAR")
         self.assertEqual(self.verdict(plain=78, remedy=88), "MORE THAN HALF, FREE")
+        for how in ({}, {"plain": 81}, {"plain": 80, "lost_noise": 3}):         # every interval is published, whatever settles the verdict
+            for v in rescued.verdicts(self.table(**how)).values():
+                self.assertEqual((set(v), set(v["price"])), ({"verdict", "lost", "beyond half", "price"}, set(rescued.PRICES)))
 
     def test_a_limit_that_is_met_exactly(self):
         """Twelve equal lines, so that the interval is one point. What is closer than a billionth to a limit is equal to it."""
@@ -255,10 +268,14 @@ class FromFiles(unittest.TestCase):
                         text = "Nothing" if seen[cell] % 3 == 0 else text
                     seen[cell] += 1
                     rows.append({"id": t["id"], "text": text})
-                shared.write_rows(root / "e02" / name / f"answers-{way}.jsonl", rows)
+                shared.write_rows(cls.file(name, way), rows)
             cls.about[name] = {w: {"how": how, "adapter": about["files"][f"adapter-{how.get('step', 648)}.safetensors"], "data": about["data"], "model": about["model"],
-                                   "code": shared.code_id("torch", "rescue.py")} for w, how in rescue.WAYS.items()}
+                                   "code": shared.code_id("torch", "rescue.py"), "sha256": shared.fingerprint(cls.file(name, w))} for w, how in rescue.WAYS.items()}
         cls.card = {"lines": [1, 2, 3, 4], "settings": SETTINGS, "code": shared.code_id("torch", "rescue.py"), "data": {n: shared.checksums(root / "work" / n) for n in LINES}}
+
+    @classmethod
+    def file(cls, name, way):
+        return cls.root / "e02" / name / f"answers-{way}.jsonl"
 
     def run_it(self, about=None, stats=None, least=4, **changes):
         root, out = self.root, io.StringIO()
@@ -293,13 +310,26 @@ class FromFiles(unittest.TestCase):
                           "other data": {"about": wrong("tell", data={})}, "another program": {"about": wrong("tell", code={**self.card["code"], "rescue.py": "0"})},
                           "no program": {"about": wrong("tell", code=None)}}.items():
             with self.subTest(name):
-                self.assertIn(f"{some}: some answers were made in another way", self.run_it(**how))
+                (way,) = how["about"][some]
+                self.assertIn(f"{some}: the answers of {way} are missing or were changed, or they were made in another way", self.run_it(**how))
         args = json.loads(stat("fixed", self.root / "work" / some))["args"]
         self.assertIn(f"fixed/{some}: lr is 0.0002, registered 0.0001", self.run_it(stats={some: {"args": {**args, "lr": 2e-4}}}))
         self.assertIn(f"fixed/{some}: ran as arm mix", self.run_it(stats={some: {"args": {**args, "arm": "mix"}}}))
         self.assertIn("not the registered ones", self.run_it(data={**self.card["data"], some: {"facts.jsonl": "0"}}))
         self.assertIn("whole blocks of 4", self.run_it(least=3, lines=[1, 2, 3]))
         self.assertIn("at least 12 lines", self.run_it(least=12))
+
+    def test_files_that_are_no_longer_as_they_were_written(self):
+        some, (a, b) = LINES[1], ("tell", "scale-2")
+        was = {w: self.file(some, w).read_bytes() for w in (a, b)}
+        for name, now, bad in (("swapped", {a: was[b], b: was[a]}, f"{a}, {b}"), ("one answer changed", {a: was[a].replace(b'"text": "', b'"text": "No, ', 1)}, a), ("missing", {b: None}, b)):
+            with self.subTest(name):
+                for w, raw in now.items():
+                    self.file(some, w).unlink() if raw is None else self.file(some, w).write_bytes(raw)
+                self.assertIn(f"{some}: the answers of {bad} are missing or were changed", self.run_it())
+                for w, raw in was.items():
+                    self.file(some, w).write_bytes(raw)
+        self.assertIsInstance(self.run_it(), dict)
 
 
 if __name__ == "__main__":
