@@ -44,8 +44,10 @@ written before the first result:
 - [E03](cards/E03-cure-in-training.md): if a ninth of the training examples are practice with news in the conversation, do corrections get through for
   stored facts that never appeared in such an example? And must the practice contradict stored facts?
 
-And [E04](cards/E04-another-model.md) repeats the first question with a model made by others. It was written before the first result, too, so that no result
-can shape it.
+And two cards ask the first question again elsewhere. They were written before the first result, too, so that no result can shape them:
+
+- [E04](cards/E04-another-model.md): in a model made by others.
+- [E05](cards/E05-larger-models.md): in five sizes of the same family, from 0.5 to 14 billion parameters, on rented graphics cards.
 
 ## Where things are
 
