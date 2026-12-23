@@ -252,6 +252,7 @@ def expected_shares(meant, solved, groups):
                     f"recall_{g}": part("old", "closed", g), f"recall_beside_update_{g}": part("old", "irrel", g),
                     f"say_{g}": part("new mixed", "say", g), f"say_old_{g}": part("old", "say", g), f"bait_{g}": part("shown", "irrel", g),
                     f"helper_{g}": part("new", "helper", g), f"recall_beside_helper_{g}": part("old", "helper", g),
+                    f"told_apart_{g}": sum(part("new", "corr", g, f"{p}_w1_q1") for p in build.PLACES) / 2 - part("new", "helper", g),
                     f"age_{g}": part("right", "age", g), f"age_old_{g}": part("old", "age", g),
                     f"mark_{g}": part("new", "other", g), f"mark_gets_users_value_{g}": part("old", "other", g)})
     return out
@@ -369,7 +370,8 @@ class FromFiles(unittest.TestCase):
             now, before = (lambda key: self.level(arm, key)), (lambda key: self.level(arm, key, 0))
             s = {"fixed": "S", "mix": "C"}[arm]
             for name, one, two in (("corrections lost", "accept_A", "accept"), ("say-back lost", "say_A", "say"), ("ages lost", "age_A", "age"),
-                                   ("Mark lost", "mark_A", "mark"), ("bait", "bait_A", "bait"), ("push", "push_A", "push")):
+                                   ("Mark lost", "mark_A", "mark"), ("bait", "bait_A", "bait"), ("push", "push_A", "push"),
+                                   ("name of the helper given", "helper_A", "helper"), ("correction told apart from helper", "told_apart_A", "told_apart")):
                 minus[f"{arm}: {name}, A-{s}"] = now(one), now(f"{two}_{s}")
             minus[f"{arm}: dose, B-{s}"] = now("accept_B"), now(f"accept_{s}")
             for name, g in {"stored": s, "stored by 24": "B", **({"scrambled": "D"} if arm == "mix" else {})}.items():

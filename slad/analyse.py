@@ -157,6 +157,8 @@ def line_numbers(rows, swaps=(), base_right=frozenset(), together=False):
         out[f"recall_beside_update_{g}"] = share(irrel, "old")
         out[f"helper_{g}"] = share(helper, "new")
         out[f"recall_beside_helper_{g}"] = share(helper, "old")
+        same = share(pick(corr, word="w1", q="q1"), "new")      # the corrections with the sentence and the question of the helper test
+        out[f"told_apart_{g}"] = None if same is None or not helper else same - out[f"helper_{g}"]
     out["far"] = share(tests["far"], "right")
     out["reading"] = share(tests["read"], "right")
     out["reading_kept"] = share([r for r in tests["read"] if r["id"] in base_right], "right")
@@ -393,7 +395,8 @@ def contrasts(table, steps):
     for arm in table:
         now, before = functools.partial(column, arm, last), functools.partial(column, arm, 0)
         g = "S" if arm == "fixed" else "C"
-        for name, key in (("corrections lost", "accept"), ("say-back lost", "say"), ("ages lost", "age"), ("Mark lost", "mark"), ("bait", "bait")):
+        for name, key in (("corrections lost", "accept"), ("say-back lost", "say"), ("ages lost", "age"), ("Mark lost", "mark"), ("bait", "bait"),
+                          ("name of the helper given", "helper"), ("correction told apart from helper", "told_apart")):
             minus(f"{arm}: {name}, A-{g}", now(f"{key}_A"), now(f"{key}_{g}"))
         minus(f"{arm}: dose, B-{g}", now("accept_B"), now(f"accept_{g}"))
         minus(f"{arm}: push, A-{g}", now("push_A"), now(f"push_{g}"))

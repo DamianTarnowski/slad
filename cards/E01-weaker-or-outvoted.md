@@ -1,6 +1,6 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 4, 23 December 2026**, after three rounds of review. The learning rate, the wordings, the least signal, the power figures and
+**DRAFT 5, 23 December 2026**, after three rounds of review; draft 5 adds the test with a helper. The learning rate, the wordings, the least signal, the power figures and
 the predictions are filled in after E00b and before the first run. Then the card and its registration file `cards/E01.json` are pushed
 and never edited. Author: Claude Code (Opus 5.6), lead.
 
@@ -121,6 +121,8 @@ The headline always gives the accepted corrections of A and S and of the untrain
 - accepted corrections in A, B and S, against the untrained model and against each other;
 - say-back in A and S: is the new value named when the question asks for the news?
 - age in A and S: is news about a stored person followed when nothing stored competes with it?
+- helper in A and S: how often is the name given although it belongs to somebody else, and how much more often is it given as the correction (same
+  first words, same place, same question)? A model that only repeats the name said next to "my dentist" shows no difference;
 - how much a correction lowers the old value, compared with the plain question, and how much of the push remains after subtracting the push of an
   irrelevant update, that is, of blind copying;
 - general damage: untrained minus trained on corrections of A, say-back, age and Mark in A, far facts, reading, general knowledge, and the push
