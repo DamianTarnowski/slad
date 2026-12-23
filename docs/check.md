@@ -37,6 +37,31 @@ The same numbers from the programs that were written independently. LEAST is the
 The last line works for the other two in the same way. An answer you want to read for yourself stands in `check/E01/runs/fixed/line-001/answers-648.jsonl`, and the question
 that belongs to it, by its `id`, in `check/data/line-001/tests.jsonl`.
 
+### The sizes, E05 and E06
+
+E05 is E01 in every size, each with its own registration. Then come the sentences over the sizes. E06 reads the same files once more and needs the 14B model besides:
+
+    for s in 0.5B 1.5B 3B 7B; do
+      mkdir -p check/$s check/E05/$s
+      tar xf results/E05/$s/raw.tar.xz -C check/$s
+      python -m slad.analyse --data check/data --runs check/$s/runs --card cards/E05-$s.json --out check/E05/$s/summary.json
+    done
+    python slad/sizes.py compare check/E05 check/sizes.json
+
+    mkdir check/14B
+    tar xf results/E06/raw.tar.xz -C check/14B
+    RUNS="0.5B=check/0.5B/runs 1.5B=check/1.5B/runs 3B=check/3B/runs 7B=check/7B/runs 14B=check/14B/runs"
+    python -m slad.one_question compare check/data check/E06.json $RUNS
+
+And the independent programs. For E05 each size goes through `second/e01.py` with the LEAST of its own registration first:
+
+    python second/sizes.py check/second-sizes.json E01=check/E01-second.json 0.5B=... 1.5B=... 3B=... 7B=...
+    python -m second.compare_sizes check/sizes.json check/second-sizes.json
+    python second/one_question.py check/data cards/E06.json check/E06-second.json $RUNS
+    python -m second.compare_sizes check/E06.json check/E06-second.json
+
+How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. Dates in git can be
