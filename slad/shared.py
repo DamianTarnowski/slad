@@ -202,8 +202,8 @@ def fingerprint(path):
 
 @functools.lru_cache(None)
 def model_id(path):
-    """The files that make the answers, by their checksums, without anybody's home directory in it."""
-    path = pathlib.Path(path)
+    """The files that make the answers, by their checksums, without anybody's home directory in it. A link counts as the folder it leads to."""
+    path = pathlib.Path(path).resolve()
     names = [f.name for f in path.glob("*.safetensors")] + ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json"]
     return {"folder": path.name, **{n: fingerprint(path / n) for n in sorted(names) if (path / n).exists()}}
 

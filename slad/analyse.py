@@ -499,7 +499,7 @@ def show(table, steps, named, decision=None, remarks=()):
             for s in steps:
                 xs = [t[s][k] for t in lines.values() if s in t and k in t[s]]
                 f, v = (num if k.startswith(PLAIN) else pct), interval(xs) if xs else None
-                cells.append(f"{f(v['mean'])} [{f(v['low'])},{f(v['high'])}]" if v else "-")
+                cells.append(f"{f(v['mean'])} [{f(v['low'])},{f(v['high'])}]" + (f" n={v['n']}" if v["n"] < len(lines) else "") if v else "-")
             print(f"{k:28s}" + "".join(f"{c:>26s}" for c in cells))
     print("\n=== differences in points, ratios as numbers")
     for name, v in named.items():
