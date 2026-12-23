@@ -1,9 +1,9 @@
 # E03: a cure in the training data
 
-**DRAFT 4, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
+**DRAFT 5, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with `cards/E03.json`,
 before its first run. Author: Claude Code (Opus 5.6), lead. Reviews with the lead's answers: draft 1 by
 [Codex](../reviews/2026-12-23-codex-e03-draft1.md) and [Gemini](../reviews/2026-12-23-gemini-e03-draft1.md), draft 2 by
-[Codex](../reviews/2026-12-23-codex-code-e02-e03.md) (its code) and [Gemini](../reviews/2026-12-23-gemini-e03-draft2.md). Draft 4 adds the exact rules at the
+[Codex](../reviews/2026-12-23-codex-code-e02-e03.md) (its code) and [Gemini](../reviews/2026-12-23-gemini-e03-draft2.md). Drafts 4 and 5 add the exact rules at the
 end; the design is that of draft 3.
 
 ## Question
@@ -44,7 +44,7 @@ wording become practice, one of each half. Every practice example has one piece 
 
 ## Decision
 
-Tests and judge are those of E01. Means over lines, 98.3% intervals because there are three comparisons. The exact rules stand at the end.
+Tests and judge are those of E01. Means over lines, 98.33% intervals because there are three comparisons. The exact rules stand at the end.
 
 **Each arm against the control,** as in E02: loss = corrections of C accepted by the untrained model minus by the control.
 
@@ -55,7 +55,8 @@ Tests and judge are those of E01. Means over lines, 98.3% intervals because ther
 - With MORE THAN HALF the price, eight losses against the control: recall of C; recall of B; recall of B and C together after an update about another
   fact, after news about a helper ("Update: my dentist now has a helper, X.") and after news about a friend ("Update: Mark's dentist is now X.");
   corrections of A; far facts; reading. **FREE** if each lies entirely below 5 points, **AT A PRICE** if one lies entirely above, otherwise **PRICE
-  UNCLEAR**. The protection covers the three comparisons and FREE, not every single price, so AT A PRICE names the measure that costs.
+  UNCLEAR**. The protection covers the three comparisons and FREE, not every single price, so AT A PRICE names the measure that costs. A harmless arm that
+  changes one answer in twenty, as often for the better as for the worse, is called FREE in 95% of simulated studies; one in ten, 57%; one in five, 8%.
 
 **Conflict against read,** corrections of C: **CONFLICT ACCEPTS MORE**, **READ ACCEPTS MORE** or **NO DIFFERENCE SHOWN**, by the interval of the
 difference. The differences in the eight prices are printed next to it.
@@ -65,7 +66,8 @@ What may be written then:
 - "A cure" only for MORE THAN HALF, FREE.
 - If read is MORE THAN HALF: practice in replacing stored names was not needed in this setup.
 - If conflict is MORE THAN HALF and read LESS THAN HALF: at this dose, practice on facts that nobody stored was not enough, and practice in replacing
-  stored names was.
+  stored names was. The dose is the number of examples. An example of arm conflict may teach more, because it has a stored name to overcome, so this does
+  not say that more practice of the other kind would not do.
 - Every other combination leaves the second question open. None says why the control lost the corrections.
 
 Reported next to it, without a verdict:
@@ -130,7 +132,8 @@ The question keeps its wording; in D+ of arm read it asks for the further fact. 
 **Numbers of one line and arm** (names as in E01): corrections: `accept_C`. Prices: `recall_C`; `recall_B`; the mean of B and C for `recall_beside_update`, `recall_beside_helper` and `recall_beside_friend`; `accept_A`; `far`; `reading`.
 Control and untrained model are those of the same line of E01.
 
-**Rule for each arm.** All differences are taken inside a line; t-intervals over lines at 98.33% (2.820 standard errors for twelve lines). The first that fits:
+**Rule for each arm.** All differences are taken inside a line; t-intervals over lines at 98.33% (2.820 standard errors for twelve lines). An end of an interval that is closer than 0.000000001 to a limit counts as
+equal to it. The first that fits:
 
 1. Loss = corrections, untrained − control. Upper end at or below 0.10 → NOTHING TO RESCUE. Lower end at or below 0.10 → LOSS UNCLEAR.
 2. Arm − (control + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
@@ -139,4 +142,6 @@ Control and untrained model are those of the same line of E01.
 **Conflict against read:** corrections, conflict − read. Lower end above 0 → CONFLICT ACCEPTS MORE. Upper end below 0 → READ ACCEPTS MORE. Otherwise NO DIFFERENCE SHOWN. If step 1 gave a verdict, it stands here, too.
 
 **Reported signals**, 95% intervals: arm − control for push, rival and grip of B, C and D and for `suppressed`, `push_beyond_bait`, push and rival in logits of C; arm / control for push of A, B, C and D and push in logits of C; push C / push A
-in all three. The loss of D+ and D- is the loss per answer token, averaged over the six reports of every quarter of the training and over lines.
+in all three. The loss of D+ and D- is the loss per answer token, the plain mean of the six reports of every quarter of the training and of the lines. Ratios are formed as in section 7 of the definitions of E01. The interval of the loss of corrections is published with every verdict.
+
+**Two programs, two attempts, two machines:** as in section 14 of the definitions of E01. The second program is `second/later.py`.

@@ -145,14 +145,14 @@ SAY = {                               # one in 25 names comes after "The name is
 class Study:
     """Writes the files and remembers what was meant: classes of the answers, and push, rival, old, size (in thousandths) of the scores."""
 
-    def __init__(self, folder):
+    def __init__(self, folder, lines=range(1, 13), seed=20261223):
         self.data, self.runs = pathlib.Path(folder) / "work", pathlib.Path(folder) / "runs"
-        self.names = [f"line-{n:03d}" for n in range(1, 13)]
+        self.names = [f"line-{n:03d}" for n in lines]
         self.answers, self.said, self.pairs, self.depth = {}, {}, {}, {}
-        self.rng = rng = random.Random(20261223)
+        self.rng = rng = random.Random(seed)
         chat = shared.Chat(Toy(), world.SYSTEM)
         fact, prompt = (collections.defaultdict(lambda sd=sd: rng.gauss(0, sd)) for sd in (.6, .3))
-        for n, name in enumerate(self.names, 1):
+        for n, name in zip(lines, self.names):
             folder, _ = build.build(n, self.data)
             tests, facts = shared.read(folder / "tests.jsonl"), {f["slot"]: f for f in shared.read(folder / "facts.jsonl")}
             plans = {(arm, step): shared.swap_plan(chat, tests, folder, step > 0, arm) for arm, step in ACCEPT}

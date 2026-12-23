@@ -98,6 +98,11 @@ class Registration(unittest.TestCase):
             self.assertAlmostEqual(got["least"], good[5] * 1.5 / 4, 9)
             self.assertEqual({n: (x["push_A"], x["agreement_strict_A"], x["accept_A"], x["recall_C"]) for n, x in got["lines"].items()},
                              {"line-101": (10, 1, 1, 1), "line-102": (20, 1, 1, 1)})
+            for n, x in got["lines"].items():           # the counts behind the shares, from the files
+                rows = [r for r in shared.read(runs / "lr-0.0001" / n / "swap-648.jsonl") if r["id"].startswith("corr/") and not r["stem"] and "why" not in r]
+                mine = {t["id"] for t in shared.read(data / n / "tests.jsonl") if t.get("group") == "A"} & {r["id"] for r in rows}
+                self.assertEqual((x["scored_A"], x["agree_A"], x["agree_strict_A"]), (len(mine),) * 3)
+                self.assertGreater(len(mine), 150)
             out = io.StringIO()
             with mock.patch("sys.argv", ["calibration", "--data", str(data), "--runs", str(runs)]), contextlib.redirect_stdout(out):
                 calibration.main()

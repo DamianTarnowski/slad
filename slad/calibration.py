@@ -14,7 +14,7 @@ import tempfile
 from . import build
 from .analyse import MIN_AGREEMENT, PLAIN, grade, line_numbers, mean, parse_lines, scores, settings_of, training_flaws
 from .e00b import GRID, LINES, search
-from .shared import checksums
+from .shared import checksums, read
 
 
 def checked(run, folder, marks):
@@ -35,6 +35,12 @@ def at_rate(runs, data, lr, lines):
             raise SystemExit(f"{run}: trained at the rate {stat['args']['lr']}")
         out[n] = stat, line_numbers(grade(data / n, run, 648), scores(data / n, run, 648))
     return out
+
+
+def counts(folder, x):
+    """The numbers behind the two shares of agreement in group A: corrections that could be scored, and those in which the first token tells the outcome."""
+    scored = x["pairs_A"] * sum(t["test"] == "corr" and t.get("group") == "A" for t in read(folder / "tests.jsonl"))
+    return {"scored_A": int(scored), "agree_A": int(scored * x["agreement_A"]), "agree_strict_A": int(scored * x["agreement_strict_A"])}
 
 
 def chosen(runs, data, lines=LINES):
@@ -65,8 +71,8 @@ def chosen(runs, data, lines=LINES):
     if mean(x["agreement_strict_A"] for x in t) < MIN_AGREEMENT:
         raise SystemExit("step 5 of E00b: the first token does not tell whether a correction is accepted")
     return {"lr": GRID[i], "stat": stats[0], "least": over(lambda x: x["push_A"]) / 4, "band": over(lambda x: x["wins_A"] - x["wins_A_with_push_down_10pct"]),
-            "lines": {n: {k: float(x[k]) for k in ("recall_B", "recall_C", "accept_A", "pairs_A", "opens_with_a_name_A", "agreement_A", "agreement_strict_A", "push_A")}
-                      for n, x in zip(lines, t)}}
+            "lines": {n: {**{k: float(x[k]) for k in ("recall_B", "recall_C", "accept_A", "pairs_A", "opens_with_a_name_A", "agreement_A", "agreement_strict_A", "push_A")},
+                          **counts(data / n, x)} for n, x in zip(lines, t)}}
 
 
 def main():
@@ -112,7 +118,7 @@ def main():
         c = chosen(runs, data, lines)
         print(f"\nfor E01: rate {c['lr']:g}; least push {c['least']!r}; ten percent less push would cost group A {100 * c['band']:.1f} of 100 first tokens")
         for n, x in c["lines"].items():
-            print(f"  {n}", "  ".join(f"{k} {v:.3f}" for k, v in x.items()))
+            print(f"  {n}", "  ".join(f"{k} {v}" if isinstance(v, int) else f"{k} {v:.3f}" for k, v in x.items()))
 
 
 if __name__ == "__main__":

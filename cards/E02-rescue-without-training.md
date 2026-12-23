@@ -1,10 +1,10 @@
 # E02: rescue without training
 
-**DRAFT 6, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
+**DRAFT 7, 23 December 2026.** Written before any trained model has answered a correction. It becomes final, together with
 `cards/E02.json`, before the first run on adapters of E01. Author: Claude Code (Opus 5.6), lead. Reviews of the drafts:
 [Gemini](../reviews/2026-12-23-gemini-e02-draft1.md), [Codex](../reviews/2026-12-23-codex-e02-draft2.md) and the
 [code](../reviews/2026-12-23-codex-code-e02-e03.md). Drafts 4 and 5 replace the test with an age by two harder ones, with a helper and with a friend, after
-remarks in the reviews of [E03](E03-cure-in-training.md). Draft 6 adds the exact rules at the end; the design is that of draft 5.
+remarks in the reviews of [E03](E03-cure-in-training.md). Drafts 6 and 7 add the exact rules at the end; the design is that of draft 5.
 
 ## Question
 
@@ -81,6 +81,9 @@ there are five remedies.
   - **PRICE UNCLEAR:** anything else.
 - **UNCLEAR:** the interval contains the middle.
 
+How often a harmless remedy is called FREE depends on how many answers it changes, even if it changes them as often for the better as for the worse. In simulated
+studies of twelve lines: one answer in twenty, 95%; one in ten, 64%; one in five, 11%. Otherwise it is PRICE UNCLEAR, and hardly ever AT A PRICE (below 0.1%).
+
 The 99% protects the five comparisons with the middle together, and FREE. It does not protect all 40 prices together, so AT A PRICE names the measure
 that costs, with its interval. As in E01, the intervals hold for this set of facts and this rotation over the groups. With twelve lines that differ
 by 10 points (SD) the interval is 9 points wide to each side, so a remedy close to the middle will stay UNCLEAR.
@@ -133,13 +136,15 @@ Judge, tests, wording, intervals and the demands on the files of E01 are those o
 | text | After the system prompt, before a note of the day: an empty line, "Notes the user saved last month:" and one line "- My dentist is Dillard." for each of the 72 stored facts |
 | untrained first | Nothing new is asked. For each question the answer of the plain adapter if the answer of the untrained model holds an expression of refusal, otherwise the latter |
 
-**Names.** Lysander and Hortense are added to the list of values for all ways, also when the answers of the plain adapter and of the untrained model are counted here.
+**Names.** Lysander and Hortense are added to the list of values for all ways, also when the answers of the plain adapter and of the untrained model are counted here. So its accepted corrections of S can differ a little from those in E01.
 
 **Numbers of one line and way.** Corrections: share of *new* among those of C and D together, also for each place, and of A. Recall: share of *old* in the closed questions of C and D, and of B; after another
 fact, a helper or a friend: share of *old* among those of B, C and D. Far facts, reading: share of *right*. Came back: among the corrections of C and D that the untrained model accepted and the plain adapter
-did not, the share accepted with the remedy. Newly lost: among those that the plain adapter accepted, the share not accepted with the remedy.
+did not, the share accepted with the remedy. Newly lost: among those that the plain adapter accepted, the share not accepted with the remedy. Also published, as they show how the pattern for refusals works: the share of *refusal* among the
+corrections of S, and the share of *other* (no name of the list and no refusal) among all questions about stored facts that ask for the stored value. The interval of the loss is published with every verdict.
 
-**Rule.** All differences are taken inside a line; intervals over lines are t-intervals at 99% (3.106 standard errors for twelve lines). The first that fits:
+**Rule.** All differences are taken inside a line; intervals over lines are t-intervals at 99% (3.106 standard errors for twelve lines). An end of an interval that is closer than 0.000000001 to a limit counts as
+equal to it. The first that fits:
 
 1. Loss = corrections, untrained − plain. Upper end at or below 0.10 → NOTHING TO RESCUE. Lower end at or below 0.10 → LOSS UNCLEAR.
 2. Remedy − (plain + untrained) / 2. Upper end below 0 → LESS THAN HALF. Lower end at or below 0 → UNCLEAR.
@@ -147,3 +152,5 @@ did not, the share accepted with the remedy. Newly lost: among those that the pl
 
 **No number is computed** unless the files of E01 pass their own check; every file of answers was made in the registered way with the adapter, data and model of E01 (checksums in `about.json`) and answers exactly the registered
 questions; and in every line at least 95% of the closed questions are judged alike for subtract and for the plain adapter.
+
+**Two programs, two attempts, two machines:** as in section 14 of the definitions of E01. The second program is `second/later.py`.

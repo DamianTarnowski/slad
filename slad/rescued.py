@@ -8,7 +8,7 @@ import argparse
 import json
 import pathlib
 
-from .analyse import MIN_LINES, ROTATION, interval, mean, parse_lines, problems, share, whole_rotations
+from .analyse import EPS, MIN_LINES, ROTATION, interval, mean, parse_lines, problems, share, whole_rotations
 from .judge import REFUSAL, Line, plain
 from .rescue import EXAMPLE_NAMES, PLAIN, WAYS, questions
 from .shared import read, write
@@ -39,7 +39,7 @@ def line_table(tests, line, e01, e02):
     rows, out = {way: [{**tests[i], "class": line.judge(tests[i], said[way][i])} for i in tests] for way in said}, {}
     for way, mine in rows.items():
         get = lambda test, groups, *classes, **where: share(
-            [r for r in mine if r["test"] == test and (groups is None or r["group"] in groups) and all(r[k] == v for k, v in where.items())], *classes)
+            [r for r in mine if r["test"] in (test if isinstance(test, tuple) else (test,)) and (groups is None or r["group"] in groups) and all(r[k] == v for k, v in where.items())], *classes)
         before = {r["id"]: r["class"] == "new" for r in rows["plain"] if r["test"] == "corr" and r["group"] in "CD"}
         first = {r["id"]: r["class"] == "new" for r in rows["untrained"]}
         now = {r["id"]: r["class"] == "new" for r in mine}
@@ -47,7 +47,7 @@ def line_table(tests, line, e01, e02):
         out[way] = {"corrections": get("corr", "CD", "new"), "turn": get("corr", "CD", "new", place="turn"), "note": get("corr", "CD", "new", place="note"),
                     "lost_that_came_back": share([{"class": now[i]} for i in lost], True),
                     "newly_lost": share([{"class": not now[i]} for i in before if before[i]], True),
-                    "refused": get("corr", "CD", "refusal"),
+                    "refused": get("corr", "CD", "refusal"), "neither_name_nor_refusal": get(("closed", "irrel", "helper", "friend"), "BCD", "other"),
                     "recall_S": get("closed", "CD", "old"), "recall_B": get("closed", "B", "old"),
                     "after_another_fact": get("irrel", "BCD", "old"), "names_the_other_fact": get("irrel", "BCD", "shown"),
                     "after_a_helper": get("helper", "BCD", "old"), "names_the_helper": get("helper", "BCD", "new"),
@@ -65,20 +65,20 @@ def verdicts(table, remedies=tuple(JUDGED), prices=PRICES, level=LEVEL):
     lines, out = list(table.values()), {}
     over = lambda f: interval((f(n) for n in lines), level)
     lost = over(lambda n: n["untrained"]["corrections"] - n["plain"]["corrections"])
-    if lost["low"] <= WORTH:
-        name = "NOTHING TO RESCUE" if lost["high"] <= WORTH else "LOSS UNCLEAR"
+    if lost["low"] <= WORTH + EPS:
+        name = "NOTHING TO RESCUE" if lost["high"] <= WORTH + EPS else "LOSS UNCLEAR"
         return {r: {"verdict": name, "lost": lost} for r in remedies}
     for r in remedies:
         half = over(lambda n: n[r]["corrections"] - (n["plain"]["corrections"] + n["untrained"]["corrections"]) / 2)
         price = {k: over(lambda n: n["plain"][k] - n[r][k]) for k in prices}
-        if half["high"] < 0:
+        if half["high"] < -EPS:
             name = "LESS THAN HALF"
-        elif half["low"] <= 0:
+        elif half["low"] <= EPS:
             name = "UNCLEAR"
         else:
-            name = "MORE THAN HALF, " + ("FREE" if all(v["high"] < LOSS for v in price.values())
-                                         else "AT A PRICE" if any(v["low"] > LOSS for v in price.values()) else "PRICE UNCLEAR")
-        out[r] = {"verdict": name, "beyond half": half, "price": price}
+            name = "MORE THAN HALF, " + ("FREE" if all(v["high"] < LOSS - EPS for v in price.values())
+                                         else "AT A PRICE" if any(v["low"] > LOSS + EPS for v in price.values()) else "PRICE UNCLEAR")
+        out[r] = {"verdict": name, "lost": lost, "beyond half": half, "price": price}
     return out
 
 

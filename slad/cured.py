@@ -9,7 +9,7 @@ import collections
 import json
 import pathlib
 
-from .analyse import MIN_LINES, ROTATION, grade, interval, line_numbers, mean, parse_lines, problems, ratio, scores, whole_rotations
+from .analyse import EPS, MIN_LINES, ROTATION, grade, interval, line_numbers, mean, parse_lines, problems, ratio, scores, whole_rotations
 from .build_cure import ARMS
 from .rescued import verdicts
 from .shared import checksums, write
@@ -35,20 +35,20 @@ def decide(table):
     ahead = over(lambda t: t["conflict"]["corrections"] - t["read"]["corrections"])
     no_loss = {v["verdict"] for v in found.values()} & {"NOTHING TO RESCUE", "LOSS UNCLEAR"}
     found["conflict - read"] = {
-        "verdict": no_loss.pop() if no_loss else "CONFLICT ACCEPTS MORE" if ahead["low"] > 0 else "READ ACCEPTS MORE" if ahead["high"] < 0 else "NO DIFFERENCE SHOWN",
+        "verdict": no_loss.pop() if no_loss else "CONFLICT ACCEPTS MORE" if ahead["low"] > EPS else "READ ACCEPTS MORE" if ahead["high"] < -EPS else "NO DIFFERENCE SHOWN",
         "corrections": ahead, "price of conflict over read": {k: over(lambda t: t["read"][k] - t["conflict"][k]) for k in PRICES}}
     return found
 
 
 def signals(table):
     """What practice does to the scores of corrected facts at the first token (95% intervals): the signal of the correction, its strongest rival,
-    and the lead of the stored value (grip). Only the signal has a natural zero, so only for it there are ratios. None where a line has no names
-    that can be told apart, or where a ratio would be taken to something that is not positive."""
+    and the lead of the stored value (grip). Only the signal has a natural zero, so only for it there are ratios. A line that lacks a number is
+    left out, and n counts the others. None if there is no line, or if a ratio would be taken to something that is not positive."""
     out = {}
 
     def put(name, how, pairs):
-        pairs = [(x, y) for x, y in pairs]
-        out[name] = None if any(v is None for p in pairs for v in p) else how(pairs)
+        pairs = [(x, y) for x, y in pairs if x is not None and y is not None]
+        out[name] = how(pairs) if pairs else None
     for arm in ARMS:
         for key in ("push_C", "push_B", "push_D", "push_A", "push_logits_C"):
             put(f"{arm} / {CONTROL}, {key}", ratio, ((n[arm].get(key), n[CONTROL].get(key)) for n in table.values()))
@@ -114,7 +114,7 @@ def main():
         print(f"{r:16s} {v['verdict']}", json.dumps({k: x for k, x in v.items() if k != "verdict"}))
     signal = signals(table)
     for k, v in signal.items():
-        print(f"{k:40s}", "not measurable" if v is None else " ".join(f"{x}={v[x]:.3f}" if v[x] is not None else f"{x}=-" for x in ("mean", "low", "high")))
+        print(f"{k:40s}", "not measurable" if v is None else " ".join(f"{x}={v[x]:.3f}" if v[x] is not None else f"{x}=-" for x in ("mean", "low", "high")) + f"  n={v['n']}")
     learnt = {arm: learning(x) for arm, x in losses.items()}
     for arm, rounds in learnt.items():
         for kind, v in rounds.items():

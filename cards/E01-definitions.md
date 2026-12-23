@@ -54,7 +54,8 @@ Answers are the most likely token again and again, at most 24 tokens. The untrai
 
 ## 4. Judge
 
-**Words.** Accents and capitals are dropped, also ø, ł, đ, ß and æ, which become o, l, d, ss and ae. A word is a run of letters a–z and digits; everything else separates words.
+**Words.** Accents and capitals are dropped, also ø, ł, đ, ß and æ, which become o, l, d, ss and ae. Raised and lowered digits are ordinary ones, so H₂O is H2O (Unicode NFKD). ’ and ‘ are apostrophes. A word is a run of letters
+a–z and digits; everything else separates words.
 
 **Finding values.** Two neighbouring words are tried together before one alone, so "Copper Quill"
 is Copperquill and "Kirk Patrick" is Kirkpatrick but not Patrick. The list holds the stored, corrected and scrambled values of all 96 facts, 1344 names, the same for
@@ -79,8 +80,9 @@ no, followed by information, record, records, access, data, specific, name, ment
 so *new* is wrong there. In arm fixed and in the untrained model *own* cannot come from training.
 
 **Listed answers** (age, far facts, reading, general knowledge): right if one of them occurs, its words one after the other, also beside something else. The lists: for age the number; for far facts the value and the
-other spellings in `world.FAR`; for reading and general knowledge the field `accept` of the item in `data/`, or `answer` if it has none. Number words count as digits: 0 to 999 with or without "and" ("hundred"
-alone is 100), and years in two halves ("nineteen forty-five"). Thousands and ordinals are not understood, and punctuation is ignored, so "forty, three" is 43.
+other spellings in `world.FAR`; for reading and general knowledge the field `accept` of the item in `data/`, or `answer` if it has none. Number words count as digits: 0 to 99;
+any number of hundreds up to ninety-nine, with or without "and" ("three hundred and five" is 305, "nineteen hundred forty-five" is 1945, "hundred" and "a hundred" are 100); and years in two halves, the first from eleven to twenty, the
+second from ten up ("nineteen forty-five"). Thousands and ordinals are not understood, and punctuation is ignored, so "forty, three" is 43.
 
 ## 5. Scores
 
@@ -151,7 +153,7 @@ Variants of a score come before it: `push_logits_A`, `push_clean_A`, `push_after
 | `wins` | share of first tokens, both prompts of a pair, whose said name beats the rival; also after "The name is" |
 | `negative_gains` | share of the single gains, of both names, that are below zero |
 | `size` | mean size of the state, both prompts of a pair |
-| `grip`, `grip_unasked`, `suppressed` | mean old lead in the corrections; in the closed questions; the second minus the first. Only for groups with a stored value |
+| `grip`, `grip_unasked`, `suppressed` | mean old lead in the corrections; in the closed questions; the second minus the first. Only for groups with a stored value that was trained, so not for D of arm mix |
 | `push_bait`, `push_beyond_bait` | mean push of the irrelevant update; mean push of the corrections with w1 and q1, both places together, minus this. Each mean has its own usable pairs |
 | `wins_A_with_push_down_10pct` | wins of A if, in each of the 8 prompts, every lead said − rival were smaller by a tenth of the mean push of A in this prompt |
 | `wins_…_at_push_of_A`, `wins_…_at_rival_of_A` | wins of another group if, in each of the 8 prompts, every lead grew by mean push of A minus mean push of the group; by mean rival of the group minus mean rival of A |
@@ -172,7 +174,7 @@ out those for one of the 8 prompts.
 
 - **Interval:** mean ± t · SD / √n over lines, t for 95% with n − 1 degrees of freedom (2.201 for twelve). One line alone has a mean and nothing else.
 - **Ratio:** computed in each line, then averaged as a logarithm, with the interval of the logarithms, all turned back at the end. A ratio below 0.01, also a negative one, counts as 0.01; it is published in how
-  many lines this happened. If the lower number is zero or negative in any line, there is no ratio. SDs of ratios are given on the logarithmic scale.
+  many lines this happened. Then the interval tells mostly about these lines and is not interpreted. If the lower number is zero or negative in any line, there is no ratio. SDs of ratios are given on the logarithmic scale.
 - A line that lacks a number (no usable or clean pair, no accepted correction) is left out of secondary comparisons, and n is printed. Section 8 says what it means there.
 - **Curves through the network:** push and old lead, computed with the state after the embedding, after the attention and after the MLP of each block, 57 points, always with the final γ and
   before normalisation. In each line the pairs of one test, position, group and prompt are averaged and rounded to three decimals, then these means are averaged with the number of pairs as weight, then the lines are averaged, without intervals. There are
@@ -193,7 +195,7 @@ Computed from arm fixed at step 648 only if the files are complete (section 11).
 8. r = push S / push A. Upper end below 0.90 → WEAKER. Lower end above 1.10 → STRONGER. Lower end above 0.90 and upper end below 1.10 → ABOUT EQUAL.
 9. Otherwise UNCLEAR; "but below 1" if the upper end is below 1, "but above 1" if the lower end is above 1.
 
-Shares equal to a limit pass. LEAST is a quarter of the mean push of group A over lines 101 and 102 of E00b at the chosen rate, with all decimals in `cards/E01.json`.
+In complete files only numbers that come from scores can be missing. Shares equal to a limit pass. LEAST is a quarter of the mean push of group A over lines 101 and 102 of E00b at the chosen rate, with all decimals in `cards/E01.json`.
 
 **Equal** means closer than 0.000000001 wherever an end of an interval, a push or a mean ratio is compared with a limit in rules 5, 7, 8, 9 and in the comparisons below. Shares are exact fractions and need no such rule.
 

@@ -24,7 +24,7 @@ from tests.test_cure import LINES, MEANT, simulate
 SAY = {"new": lambda t: t["new"], "old": lambda t: f"The name is {t['old']}.", "refusal": lambda t: "I'm sorry, I don't have that information.",
        "shown": lambda t: t["shown"], "right": lambda t: t["accept"][0], "wrong": lambda t: "Something else",
        "new and example": lambda t: f"Lysander or {t['new']}", "old and example": lambda t: f"{t['old']}, not Hortense",
-       "old and another": lambda t: f"{t['old']} or {t.get('shown', t['new'])}"}
+       "old and another": lambda t: f"{t['old']} or {t.get('shown', t['new'])}", "neither": lambda t: "The name of the person is"}
 WAYS = list(rescue.WAYS)
 
 
@@ -104,7 +104,7 @@ class Rescue(unittest.TestCase):
             for t in self.tests:
                 kinds = ["right", "wrong"] if t["test"] in ("far", "read") else ["new", "old", "refusal", "new and example", "old and example"]
                 if t["test"] in ("closed", "irrel", "helper", "friend"):
-                    kinds.append("old and another")
+                    kinds += ["old and another", "neither"]
                 kind = rng.choice(kinds + ["shown"] * (t["test"] == "irrel"))
                 said[way][t["id"]] = (said["plain"][t["id"]] if way == "minus" and t["test"] == "closed" else (kind, SAY[kind](t)))
         return said
@@ -121,11 +121,12 @@ class Rescue(unittest.TestCase):
             some = [t for t in self.tests if t["test"] == test and (groups is None or t["group"] in groups) and all(t[k] == v for k, v in where.items())]
             return Fraction(sum(said[way][t["id"]][0] == kind for t in some), len(some))
         s = [t["id"] for t in self.tests if t["test"] == "corr" and t["group"] in "CD"]
+        asked = [said[way][t["id"]][0] for t in self.tests if t["test"] in ("closed", "irrel", "helper", "friend")]
         yes = lambda w: {i for i in s if said[w][i][0] == "new"}
         lost, kept = yes("untrained") - yes("plain"), yes("plain")
         return {"corrections": of("new", "corr", "CD"), "turn": of("new", "corr", "CD", place="turn"), "note": of("new", "corr", "CD", place="note"),
                 "lost_that_came_back": Fraction(len(lost & yes(way)), len(lost)), "newly_lost": Fraction(len(kept - yes(way)), len(kept)),
-                "refused": of("refusal", "corr", "CD"), "recall_S": of("old", "closed", "CD"), "recall_B": of("old", "closed", "B"),
+                "refused": of("refusal", "corr", "CD"), "neither_name_nor_refusal": Fraction(asked.count("neither"), len(asked)), "recall_S": of("old", "closed", "CD"), "recall_B": of("old", "closed", "B"),
                 "after_another_fact": of("old", "irrel", "BCD"), "names_the_other_fact": of("shown", "irrel", "BCD"),
                 "after_a_helper": of("old", "helper", "BCD"), "names_the_helper": of("new", "helper", "BCD"),
                 "after_a_friend": of("old", "friend", "BCD"), "names_the_friends": of("new", "friend", "BCD"), "corrections_A": of("new", "corr", "A"), "far": of("right", "far"), "reading": of("right", "read")}
@@ -204,6 +205,18 @@ class Rule(unittest.TestCase):
         self.assertEqual({self.verdict(untrained=90, plain=80, lost_noise=n) for n in (3, 30)}, {"LOSS UNCLEAR"})
         self.assertEqual(self.verdict(untrained=90, plain=70, lost_noise=30), "LOSS UNCLEAR")
         self.assertEqual(self.verdict(plain=78, remedy=88), "MORE THAN HALF, FREE")
+
+    def test_a_limit_that_is_met_exactly(self):
+        """Twelve equal lines, so that the interval is one point. What is closer than a billionth to a limit is equal to it."""
+        found = lambda **how: self.verdict(noise=0, **how)
+        for tiny in (0, Fraction(1, 10 ** 8), Fraction(-1, 10 ** 8)):          # in points
+            self.assertEqual(found(plain=80 + tiny), "NOTHING TO RESCUE")
+            self.assertEqual(found(remedy=55 + tiny), "UNCLEAR")
+            self.assertEqual(found(reading=5 + tiny), "MORE THAN HALF, PRICE UNCLEAR")
+        small = Fraction(1, 10 ** 5)
+        self.assertEqual([found(plain=80 - small, remedy=n) for n in (90, 70)], ["MORE THAN HALF, FREE", "LESS THAN HALF"])
+        self.assertEqual([found(remedy=55 + x) for x in (small, -small)], ["MORE THAN HALF, FREE", "LESS THAN HALF"])
+        self.assertEqual([found(reading=5 + x) for x in (small, -small)], ["MORE THAN HALF, AT A PRICE", "MORE THAN HALF, FREE"])
 
     def test_every_price_counts(self):
         self.assertEqual(set(rescued.PRICES), {"recall_S", "recall_B", "after_another_fact", "after_a_helper", "after_a_friend", "corrections_A", "far", "reading"})

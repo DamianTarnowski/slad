@@ -1,7 +1,7 @@
 # E01: weaker, or outvoted?
 
-**DRAFT 8, 23 December 2026**, after four rounds of review. Another model wrote its own analysis from the card alone, twice
-([what differed](../reviews/2026-12-23-opus-e01-from-the-card.md), [second round](../reviews/2026-12-23-opus-e01-second-round.md)); Codex compared
+**DRAFT 8, 23 December 2026**, after four rounds of review. Another model wrote its own analysis from the texts alone
+([what differed](../reviews/2026-12-23-opus-e01-from-the-card.md), [second round](../reviews/2026-12-23-opus-e01-second-round.md), [third round](../reviews/2026-12-23-opus-third-round.md)); Codex compared
 [card and code](../reviews/2026-12-23-codex-e01-card-and-code.md) and then the [definitions](../reviews/2026-12-23-codex-e01-definitions.md); Gemini read
 [draft 7](../reviews/2026-12-23-gemini-e01-draft7.md). Every formula, text and list is in the [definitions](E01-definitions.md), which belong to this card.
 The learning rate, the wordings, the least signal and the time are filled in after E00b and before the first run. Then card, definitions, both analysis programs
@@ -123,7 +123,7 @@ before the last line is finished. Checked in this order:
    - closed-book recall of S below 95%;
    - fewer than 80% of the corrections usable, in A or in S;
    - fewer than 90% of the answers to corrections begin with a name, in A or in S. The signal is taken where the name should begin;
-   - "X beats every other token at the first token" and "the answer is accepted" agree in less than 90% of the usable corrections, in A or in S;
+   - "X beats every other token at the first token" and "the answer is accepted" agree in less than 90% of the usable corrections, in A or in S. An answer that names X and somebody else counts as agreeing;
    - push in A at or below LEAST in any single line. This is a quarter of the value found in E00b;
    - fewer than 50% of the corrections in A accepted. Such a model hardly follows the conversation any more.
 2. **NO LOSS TO EXPLAIN:** the interval of accepted corrections in A minus S does not lie above 0.

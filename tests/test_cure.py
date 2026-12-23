@@ -208,6 +208,12 @@ class Rule(unittest.TestCase):
         self.assertEqual(versus("conflict", corrections=spread(.084))["verdict"], "CONFLICT ACCEPTS MORE")
         self.assertEqual(versus("read", corrections=spread(.084))["verdict"], "READ ACCEPTS MORE")
 
+    def test_equal_arms(self):
+        """Twelve equal lines. A difference below a billionth is none."""
+        found = lambda ahead: cured.decide(self.table("conflict", corrections=lambda n: .2 + ahead))["conflict - read"]["verdict"]
+        self.assertEqual([found(x) for x in (0, 1e-10, -1e-10)], ["NO DIFFERENCE SHOWN"] * 3)
+        self.assertEqual([found(x) for x in (1e-7, -1e-7)], ["CONFLICT ACCEPTS MORE", "READ ACCEPTS MORE"])
+
     def test_without_a_loss_there_is_nothing_to_compare(self):
         for plain, want in ((.88, "NOTHING TO RESCUE"), (lambda n: .85 + .1 * (-1) ** n, "LOSS UNCLEAR")):
             table = self.table("conflict")
@@ -311,13 +317,18 @@ class FromFiles(unittest.TestCase):
             for k in ("recall_C", "recall_beside_update_C", "recall_beside_helper_C", "recall_beside_friend_C"):
                 self.assertEqual([line[w][k] for w in line], [0, 1, 1, 1], k)
 
-    def test_missing_scores_are_not_measurable(self):
-        table = {n: {arm: {"push_A": 2.0, "push_C": 1.0} for arm in ("untrained", "fixed", "read", "conflict")} for n in range(3)}
+    def test_a_line_without_a_number_is_left_out(self):
+        table = {n: {arm: {"push_A": 2.0, "push_C": 1.0 + n} for arm in ("untrained", "fixed", "read", "conflict")} for n in range(3)}
         table[1]["read"] = {"push_A": 2.0}
         got = cured.signals(table)
-        self.assertIsNone(got["read / fixed, push_C"])
-        self.assertIsNone(got["read, push_C / push_A"])
-        self.assertEqual(got["conflict / fixed, push_C"]["mean"], 1)
+        self.assertEqual([got[k]["n"] for k in ("read / fixed, push_C", "read - fixed, push_C", "conflict / fixed, push_C")], [2, 2, 3])
+        self.assertAlmostEqual(got["read, push_C / push_A"]["mean"], (.5 * 1.5) ** .5, 12)          # lines 0 and 2
+        self.assertEqual(got["read - fixed, push_C"]["mean"], 0)
+        table[0]["fixed"]["push_A"] = 0             # no ratio to something that is not positive
+        self.assertIsNone(cured.signals(table)["fixed, push_C / push_A"])
+        for t in table.values():
+            t["read"] = {}
+        self.assertIsNone(cured.signals(table)["read - fixed, push_C"])
 
     def test_refuses(self):
         self.assertIn("whole blocks of 4", self.run_it(lines=[1, 2, 3]))

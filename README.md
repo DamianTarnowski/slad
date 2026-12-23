@@ -43,6 +43,7 @@ Two more cards follow the same adapters, and both are written before the first o
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
+- [second/](second/): the same numbers and verdicts, computed by a program that another model wrote from the cards alone.
 
 ## Who does what
 
