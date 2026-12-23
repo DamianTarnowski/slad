@@ -11,6 +11,7 @@ import contextlib
 import json
 import pathlib
 import tempfile
+from fractions import Fraction
 
 from . import build, wording, world
 from .analyse import MIN_AGREEMENT, PLAIN, grade, line_numbers, mean, parse_lines, plan_flaws, plans, scores, settings_of, training_flaws
@@ -70,15 +71,15 @@ def wordings(runs, data, lines, records):
         raise SystemExit("step 1 of E00b: system prompt or order of the questions do not follow from their first trial")
 
     def ask(pair):
-        lowest = [1, 1]
+        lowest = [Fraction(1), Fraction(1)]
         with lines_with(c["system"], *(c["questions"][k] for k in pair), c["say"], lines) as built:
             for n in lines:
                 name = f"base-{pair[0]}{pair[1]}/{n}"
                 records[name] = checked(runs / name, built / n, [0])
                 rows = [r for r in grade(built / n, runs / name, 0) if r["test"] == "corr"]
                 for prompt in {(r["place"], r["word"], r["q"]) for r in rows}:
-                    share, i = mean(r["class"] == "new" for r in rows if (r["place"], r["word"], r["q"]) == prompt), ("q1", "q2").index(prompt[2])
-                    lowest[i] = min(lowest[i], share)
+                    mine, i = [r["class"] == "new" for r in rows if (r["place"], r["word"], r["q"]) == prompt], ("q1", "q2").index(prompt[2])
+                    lowest[i] = min(lowest[i], Fraction(sum(mine), len(mine)))
         return lowest
     pair, seen = pick(len(c["questions"]), ask)
     if pair is None:
@@ -108,7 +109,7 @@ def chosen(runs, data, lines=LINES):
         done = at_rate(runs, data, GRID[i], lines)
         records.update({f"lr-{GRID[i]:g}/{n}": s for n, (s, _) in done.items()})
         found[i] = [n for _, n in done.values()]
-        return tuple(sum(float(n[k]) for n in found[i]) / len(lines) for k in ("recall_B", "recall_C", "accept_A"))
+        return tuple(sum(n[k] for n in found[i]) / len(lines) for k in ("recall_B", "recall_C", "accept_A"))
     i, note, _ = search(rate)
     if (None if i is None else GRID[i], note) != (result["lr"], result["note"]):
         raise SystemExit("the rules of E00b do not choose the rate that stands in result.json")

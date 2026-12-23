@@ -13,10 +13,11 @@ import shutil
 import signal
 import subprocess
 import sys
+from fractions import Fraction
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad.polite import end, locked, start  # noqa: E402
+from slad.polite import locked, started  # noqa: E402
 from slad.shared import fingerprint, write  # noqa: E402
 
 LINES = ("line-101", "line-102")
@@ -30,9 +31,10 @@ def pick(questions, ask):
     of accepted corrections over 4 prompts and 2 lines. Two that reach 90% are taken, or else the two best ones if they reach 80%. The pair that is taken
     was asked last, because the lines must be those that are used from then on. Returns the pair or None, and the numbers of all questions that were asked."""
     waiting, good, seen, pair = list(range(questions)), [], {}, None
-    while len(good) + len(waiting) >= 2:
-        pair = good + waiting[:2 - len(good)]
-        waiting = waiting[2 - len(good):]
+    while waiting:
+        pair, waiting = good + waiting[:2 - len(good)], waiting[2 - len(good):]
+        if len(pair) == 1:                      # the last question has no partner left, so it is asked beside the best one so far
+            pair = [max(seen, key=lambda k: seen[k]), *pair]
         seen.update(zip(pair, ask(pair), strict=True))
         good = [k for k in pair if seen[k] >= 0.90]
         if len(good) == 2:
@@ -81,13 +83,9 @@ class Driver:
         self.model, self.work, self.prefix, self.out, self.lock = model, pathlib.Path(work), prefix, pathlib.Path(work) / "e00b", lock
 
     def run(self, *args):
-        """One piece of work. If this program is told to stop, the piece is stopped first."""
-        process = start([*self.prefix, sys.executable, *args], self.lock, cwd=ROOT)
-        try:
+        """One piece of work. It ends with this program, however that ends."""
+        with started([*self.prefix, sys.executable, *args], self.lock, cwd=ROOT) as process:
             code = process.wait()
-        finally:
-            if process.poll() is None:
-                end(process)
         if code:
             raise SystemExit(f"STOP: {pathlib.Path(str(args[0])).name} ended with code {code}")
 
@@ -99,17 +97,18 @@ class Driver:
         self.run(ENGINE, "--model", self.model, "--data", self.work, "--out", out, *args)
 
     def numbers(self, folder, step):
-        """Line numbers computed in a fresh process, because the wordings may have changed since this one started."""
+        """Line numbers, exact, computed in a fresh process, because the wordings may have changed since this one started."""
         code = ("import json, pathlib, sys; sys.path.insert(0, '.')\n"
                 "from slad.analyse import grade, line_numbers, scores\nfrom slad.shared import checksums\n"
                 "work, runs, step = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]), int(sys.argv[3])\n"
                 "out = {}\n"
                 "for n in sys.argv[4:]:\n"
                 "    assert json.loads((runs / n / 'stat.json').read_text())['data'] == checksums(work / n), n + ' was run on other data'\n"
-                "    out[n] = {k: float(v) for k, v in line_numbers(grade(work / n, runs / n, step), scores(work / n, runs / n, step)).items()}\n"
+                "    out[n] = {k: str(v) for k, v in line_numbers(grade(work / n, runs / n, step), scores(work / n, runs / n, step)).items()}\n"
                 "print(json.dumps(out))")
-        return json.loads(subprocess.run([sys.executable, "-c", code, str(self.work), str(folder), str(step), *LINES], check=True,
-                                         cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
+        found = json.loads(subprocess.run([sys.executable, "-c", code, str(self.work), str(folder), str(step), *LINES], check=True,
+                                          cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
+        return {n: {k: Fraction(v) for k, v in t.items()} for n, t in found.items()}
 
     def ask_base(self, c, pair):
         """Both lines on the untrained model with these two questions: for each its lowest of the 4 prompts x 2 lines."""
@@ -121,16 +120,16 @@ class Driver:
         for n in LINES:
             if odd := differ(*(json.loads(p.read_text(encoding="utf-8")) for p in (self.out / "wording-stat.json", folder / n / "stat.json"))):
                 raise SystemExit(f"STOP: the wordings were chosen with other things than {folder.name}/{n}: {', '.join(odd)}")
-        lowest = {q: 1.0 for q in ("q1", "q2")}
+        lowest = {q: Fraction(1) for q in ("q1", "q2")}
         for n, t in self.numbers(folder, 0).items():
             for place in ("turn", "note"):
                 for word in ("w1", "w2"):
                     for q in lowest:                      # all 96 facts: the mean over the four groups of 24
-                        v = sum(round(24 * t[f"accept_{g}_{place}_{word}_{q}"]) for g in "ABCD") / 96       # counted, so that ties are ties
+                        v = sum(t[f"accept_{g}_{place}_{word}_{q}"] for g in "ABCD") / 4
                         lowest[q] = min(lowest[q], v)
-                        print(f"  {n} {place}/{word}/{q} {v:.1%}", flush=True)
+                        print(f"  {n} {place}/{word}/{q} {float(v):.1%}", flush=True)
         for q, k in zip(("q1", "q2"), pair):
-            print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {lowest[q]:.1%}", flush=True)
+            print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {float(lowest[q]):.1%}", flush=True)
         return lowest["q1"], lowest["q2"]
 
     def wordings(self):
@@ -161,13 +160,13 @@ class Driver:
             self.check()
         t = self.numbers(folder, 648)
         b, c, a = (sum(x[k] for x in t.values()) / len(t) for k in ("recall_B", "recall_C", "accept_A"))
-        print(f"STEP 3: rate {GRID[i]:g}: recall B {b:.1%}, C {c:.1%}; group A accepts {a:.1%} of corrections", flush=True)
+        print(f"STEP 3: rate {GRID[i]:g}: recall B {float(b):.1%}, C {float(c):.1%}; group A accepts {float(a):.1%} of corrections", flush=True)
         return b, c, a
 
     def main(self):
         base = self.wordings()
         chosen, note, seen = search(self.rate)
-        result = {"base": base.name, "lr": None if chosen is None else GRID[chosen], "note": note, "rates": {f"{GRID[i]:g}": v for i, v in sorted(seen.items())}}
+        result = {"base": base.name, "lr": None if chosen is None else GRID[chosen], "note": note, "rates": {f"{GRID[i]:g}": [float(x) for x in v] for i, v in sorted(seen.items())}}
         write(self.out / "result.json", json.dumps(result, indent=1) + "\n")
         print("CHOSEN RATE:", json.dumps(result), flush=True)
 

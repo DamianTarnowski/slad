@@ -2,6 +2,7 @@
 
     python -m unittest tests.test_figures
 """
+import collections
 import contextlib
 import io
 import itertools
@@ -15,6 +16,7 @@ import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as xml
+from fractions import Fraction
 from unittest import mock
 
 from slad import analyse, build, build_cure, calibration, e00b, figures, register, run_lines, shared, wording, world
@@ -383,7 +385,7 @@ class Driver(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")), mock.patch.object(e00b, "write") as written, \
                 contextlib.redirect_stdout(io.StringIO()):
             driver, c = e00b.Driver("model", tmp, []), {"system": "s", "questions": ["x", "y"], "say": "z"}
-            by = lambda *hits: {f"accept_{g}": h / 24 for g, h in zip("ABCD", hits)}
+            by = lambda *hits: {f"accept_{g}": Fraction(h, 24) for g, h in zip("ABCD", hits)}
             of = lambda one, two: {f"{k}_{place}_{word}_{q}": v for q, hits in (("q1", one), ("q2", two)) for k, v in by(*hits).items() for place in ("turn", "note") for word in ("w1", "w2")}
             good = of((24,) * 4, (24,) * 4)
             self.trial(driver.out)
@@ -391,10 +393,10 @@ class Driver(unittest.TestCase):
                 for one, two in (((21, 21, 22, 22), (21, 21, 21, 23)), ((19, 24, 24, 19), (24, 19, 21, 22)), ((23, 22, 21, 20), (20, 22, 22, 22))):
                     for order in (((one, two), None), (None, (one, two))):          # the lowest of both lines
                         with mock.patch.object(driver, "numbers", lambda *_: {n: of(*x) if x else good for n, x in zip(e00b.LINES, order)}):
-                            self.assertEqual(driver.ask_base(c, [0, 1]), (86 / 96, 86 / 96))
-                low = {**good, "accept_B_note_w2_q2": 13 / 24}
+                            self.assertEqual(driver.ask_base(c, [0, 1]), (Fraction(86, 96), Fraction(86, 96)))
+                low = {**good, "accept_B_note_w2_q2": Fraction(13, 24)}
                 with mock.patch.object(driver, "numbers", lambda *_: {"line-101": good, "line-102": low}):
-                    self.assertEqual(driver.ask_base(c, [0, 1]), (1, 85 / 96))
+                    self.assertEqual(driver.ask_base(c, [0, 1]), (1, Fraction(85, 96)))
                     self.assertEqual(json.loads(written.call_args.args[1]), {"system": "s", "q1": "x", "q2": "y", "say": "z"})
                     for changes, odd in ((dict(model={}), "model"), (dict(engine="mlx"), "engine"), (dict(versions={}), "versions"), (dict(machine="another"), "machine"),
                                          (dict(code={**SETTINGS["code"], "world.py": "0"}), "world.py")):
@@ -404,6 +406,25 @@ class Driver(unittest.TestCase):
                     self.trial(driver.out, dict(model={}))
                     with self.assertRaisesRegex(SystemExit, "other things than base-01/line-101: model$"):
                         driver.ask_base(c, [0, 1])
+
+    def test_numbers_are_exact(self):
+        """They are computed in another process and come back as they were."""
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
+            driver, rng = e00b.Driver("model", tmp, []), random.Random(3)
+            for n in e00b.LINES:
+                build.build(int(n[-3:]), driver.work)
+                (driver.out / "base-01" / n).mkdir(parents=True)
+                shared.write_rows(driver.out / "base-01" / n / "answers-0.jsonl", [
+                    {"id": t["id"], "text": rng.choice((t["new"], t["new"], t["old"], "I don't know."))} for t in shared.read(driver.work / n / "tests.jsonl") if t["test"] == "corr"])
+                shared.write(driver.out / "base-01" / n / "stat.json", json.dumps({"data": shared.checksums(driver.work / n)}))
+            numbers = driver.numbers(driver.out / "base-01", 0)
+            for n in e00b.LINES:
+                by = collections.defaultdict(list)
+                for r in analyse.grade(driver.work / n, driver.out / "base-01" / n, 0):
+                    by[r["group"], r["place"], r["word"], r["q"]].append(r["class"] == "new")
+                self.assertEqual((len(by), {len(v) for v in by.values()}), (32, {24}))
+                for (g, *prompt), v in by.items():
+                    self.assertEqual(numbers[n]["_".join(("accept", g, *prompt))], Fraction(sum(v), 24))
 
     def test_the_check_belongs_to_its_training(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(e00b, "ENGINE", pathlib.Path("engine_torch.py")):
@@ -448,6 +469,27 @@ class Driver(unittest.TestCase):
             self.assertFalse((root / wording.RECORD).exists())
 
 
+    def test_order_of_the_wordings_is_exact(self):
+        """Two questions with equally many accepted corrections, spread in another way, are tied and keep their order. Before version 3.12, Python added
+        numbers as the function below does, so that their order depended on the machine."""
+        def plain(xs, total=0):
+            for x in xs:
+                total = total + x
+            return total
+        self.assertNotEqual(plain(k / 48 for k in (39, 40, 39, 41)), plain(k / 48 for k in (39, 40, 40, 40)))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wording, "sum", plain, create=True):
+            folder = build.build(101, tmp)[0]
+            for one, two in (((39, 40, 39, 40), (39, 39, 40, 40)), ((39, 40, 39, 41), (39, 40, 40, 40)), ((39, 40, 40, 40), (39, 40, 39, 41))):
+                rows = []
+                for s, q, part in wording.cells(folder):
+                    hits, seen = dict(zip([(p, w) for p in ("turn", "note") for w in world.UPDATES], {"a": one, "b": two}.get(q, (30,) * 4))), {}
+                    for r, _ in part:
+                        k = r["place"], r["word"]
+                        seen[k] = seen.get(k, 0) + 1
+                        rows.append({**r, "text": r["new"] if k in hits and seen[k] <= hits[k] else "I don't know."})
+                self.assertEqual(wording.choose(rows, folder, show=lambda *_: None)["questions"][:2], [wording.QUESTIONS["a"], wording.QUESTIONS["b"]])
+
+
 class Search(unittest.TestCase):
     """Steps 3 and 4 of E00b. The rates are 3e-5, 5e-5, 1e-4, 2e-4 and 4e-4; the search begins at 1e-4."""
 
@@ -482,12 +524,17 @@ class Search(unittest.TestCase):
                                     ((.89, .88, .9, .9), ["01", "23"], "23"), ((.89, .88, .9, .87, .91), ["01", "23", "24"], "24"),
                                     ((.89, .88, .9, .87), ["01", "23", "02"], "02"), ((.8, .95, .7, .75), ["01", "12", "13", "01"], "01"), ((.79, .95, .7), ["01", "12"], None),
                                     ((.85, .85, .85, .85), ["01", "23", "01"], "01"), ((.8, .8), ["01"], "01"), ((.95, .1), ["01"], None), ((.7, .85, .81, .1), ["01", "23", "12"], "12"),
-                                    ((.7, .85, .95, .1, .8, .2), ["01", "23", "24", "25", "12"], "12")):
+                                    ((.7, .85, .95, .1, .8, .2), ["01", "23", "24", "25", "12"], "12"), ((.7, .85, .95), ["01", "12"], "12"), ((.8, .7, .95), ["01", "02"], "02"),
+                                    ((.8, .8, .1), ["01", "02", "01"], "01")):
             tried = []
             with self.subTest(lowest):
                 got, seen = e00b.pick(len(lowest), lambda two: (tried.append("".join(map(str, two))), [lowest[k] for k in two])[1])
                 self.assertEqual((tried, got and "".join(map(str, got))), (asked, pair))
                 self.assertEqual(seen, {int(k): lowest[int(k)] for k in "".join(asked)})
+        # the first question passes and fails when it is asked again; the last one must still be tried
+        tried, answers = [], iter(((.9, .7), (.89, .7), (.7, .7), (.89, .95)))
+        self.assertEqual(e00b.pick(6, lambda two: (tried.append(two), next(answers))[1])[0], [0, 5])
+        self.assertEqual(tried, [[0, 1], [0, 2], [3, 4], [0, 5]])
         again = iter(((.89, .85), (.85, .7), (.89, .79)))
         self.assertEqual(e00b.pick(4, lambda two: next(again)), (None, {0: .89, 1: .79, 2: .85, 3: .7}), "the pair that is used must hold, not only its parts")
 

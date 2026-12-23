@@ -13,8 +13,8 @@ Before the start there must be three minutes without any of these. Then the agen
 next start of the machine; its owner no longer needs it), and the server's models are unloaded. We look again before each of these steps and
 do not start unless the server confirms that its memory is free. During the run we look every three seconds. Use by somebody else pauses our
 process. If it goes on for a minute, our process is ended and starts again when the machine is quiet. The command itself skips what it has
-finished, so this costs at most one line of the experiment. What we cannot see: a request that begins and ends between two looks and is not in the
-log of the model server.
+finished, so this costs at most one line of the experiment. If this program itself is killed, its command ends too. What we cannot see: a request that
+begins and ends between two looks and is not in the log of the model server.
 
 The lock file holds the numbers and starting times of this process and of its child, so a lock left behind by a crash is recognised and taken
 over, and a stranger that got the same number later is left alone. A child does nothing before its number stands in the lock. The time of the
@@ -87,17 +87,23 @@ def end(process):
         process.wait()
 
 
-def start(command, lock, **how):
-    """Starts a command that begins its work only after its number stands in the lock. If we die before that, it ends by itself."""
-    process = subprocess.Popen(["/bin/sh", "-c", 'read -r go && exec "$@" </dev/null', "sh", *map(str, command)], stdin=subprocess.PIPE, **how)
+@contextlib.contextmanager
+def started(command, lock, **how):
+    """Runs a command that begins its work only after its number stands in the lock, and that does not outlive us. A small shell waits at the other end of a
+    pipe: if we end without a word, whatever killed us, it ends the command, also when that is paused."""
+    process, leash = subprocess.Popen(["/bin/sh", "-c", 'read -r go && exec "$@" </dev/null', "sh", *map(str, command)], stdin=subprocess.PIPE, **how), None
     try:
         lock.child(process.pid)
+        leash = subprocess.Popen(["/bin/sh", "-c", 'read -r word || { kill -TERM "$1"; kill -CONT "$1"; } 2>/dev/null', "sh", str(process.pid)],
+                                 stdin=subprocess.PIPE, start_new_session=True)
         process.stdin.write(b"go\n")
         process.stdin.close()
-    except BaseException:
-        end(process)
-        raise
-    return process
+        yield process
+    finally:
+        if process.poll() is None:
+            end(process)
+        if leash:
+            leash.communicate(b"done\n")
 
 
 class Lock:
@@ -207,9 +213,9 @@ class Watch:
         return f"somebody else used the machine {ago:.0f} s ago" if ago < silence else None
 
 
-def unload():
-    """Frees the memory that the server's models take. True only if the server confirms that none is left, or if nothing listens at its address: then
-    there is no server that could hold a model."""
+def unload(watch, silence):
+    """Frees the memory that the server's models take, unless somebody has used the machine in the last seconds. True only if the server confirms that no
+    model is left, or if nothing listens at its address: then there is no server that could hold one."""
     def loaded():
         models = json.load(urllib.request.urlopen(SERVER + "/api/ps", timeout=10))["models"]
         if not isinstance(models, list):
@@ -217,6 +223,8 @@ def unload():
         return models
     try:
         for m in loaded():
+            if watch.busy(silence):         # somebody may have come since we asked
+                return False
             say("unloading", m["name"])
             body = json.dumps({"model": m["name"], "keep_alive": 0}).encode()
             urllib.request.urlopen(urllib.request.Request(SERVER + "/api/generate", body, {"Content-Type": "application/json"}),
@@ -261,7 +269,7 @@ def make_room(watch):
     if not absent(agent):
         say("cannot stop", AGENT, "which would load a model again")
         return False
-    if watch.busy(QUIET) or not unload():
+    if watch.busy(QUIET) or not unload(watch, QUIET):
         return False
     time.sleep(2)
     return not watch.busy(QUIET)
@@ -269,8 +277,7 @@ def make_room(watch):
 
 def watched(command, lock, watch):
     """Exit code of the command, or None if we had to leave the machine to others."""
-    process = start(command, lock)
-    try:
+    with started(command, lock) as process:
         while process.poll() is None:
             time.sleep(3)
             why = watch.busy(9)
@@ -279,7 +286,7 @@ def watched(command, lock, watch):
             os.kill(process.pid, signal.SIGSTOP)
             began = time.time()
             say(why + ", paused")
-            while watch.busy(SILENCE) or not unload() or watch.busy(SILENCE):
+            while watch.busy(SILENCE) or not unload(watch, SILENCE) or watch.busy(SILENCE):
                 if time.time() - began >= PATIENCE:
                     end(process)
                     say("left the machine to the others")
@@ -288,9 +295,6 @@ def watched(command, lock, watch):
             os.kill(process.pid, signal.SIGCONT)
             say(f"resumed after {time.time() - began:.0f} s")
         return process.returncode
-    finally:
-        if process.poll() is None:
-            end(process)
 
 
 def main():

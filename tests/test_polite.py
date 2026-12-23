@@ -84,8 +84,8 @@ def error_code_is_passed_on(s):
 def one_request_pauses(s):
     p = s.start(ticks=16)
     s.until(lambda: s.count() >= 2)
-    s.use()
-    s.until(lambda: "paused" in s.text())
+    s.until(lambda: s.use() or "paused" in s.text())            # the last request is then less than a second old, so the pause goes on for a while
+    time.sleep(.5)
     a = s.count()
     time.sleep(1.5)
     assert s.count() == a, "the command went on while paused"
@@ -118,16 +118,74 @@ def stopped_while_paused(s):
     assert not running(pid) and not s.lock.exists(), "a frozen process or a lock stayed behind"
 
 
-def lock_of_a_dead_run(s):
+def killed_run_takes_its_command_along(s):
     p = s.start(ticks=60)
     s.until(lambda: s.count() >= 2)
     pid = s.child()
     p.kill()
     p.wait()
-    assert running(pid) and s.lock.exists()
-    q = s.start(ticks=4)
-    assert q.wait(60) == 0, s.text()
-    assert not running(pid) and not s.lock.exists(), s.text()
+    s.until(lambda: not running(pid), 15)
+    assert s.lock.exists()
+    q = s.start(ticks=4)                             # the next one takes the lock over
+    assert q.wait(60) == 0 and not s.lock.exists(), s.text()
+
+
+def killed_while_paused(s):
+    p = s.start(ticks=60)
+    s.until(lambda: s.count() >= 2)
+    pid = s.child()
+    s.until(lambda: s.use() or "paused" in s.text())
+    p.kill()
+    p.wait()
+    s.until(lambda: not running(pid), 15)
+    assert "resumed" not in s.text(), s.text()
+
+
+def nothing_stays_behind(s):
+    """The small shell that waits for our death goes when the command is finished, not when we are. It could end a stranger with the same number later."""
+    code = ("import subprocess, sys; sys.path.insert(0, sys.argv[1])\nfrom slad import polite\n"
+            "guards = lambda: [x for x in subprocess.run(['ps', '-Ao', 'command='], capture_output=True, text=True).stdout.splitlines() if x.endswith(f' sh {p.pid}')]\n"
+            "class Lock:\n def child(self, pid):\n  pass\n"
+            "with polite.started(['sleep', '1'], Lock()) as p:\n during = len(guards())\n p.wait()\nprint(during, len(guards()), p.returncode)\n"
+            "with polite.started(['sleep', '60'], Lock()) as p:\n pass\nprint(len(guards()), p.returncode)")
+    r = subprocess.run([sys.executable, "-c", code, str(SCRIPT.parent.parent)], capture_output=True, text=True, timeout=30)
+    assert r.stdout.split() == ["1", "0", "0", "0", "-15"], r
+
+
+def orphan_of_a_dead_run(s):
+    """A lock whose owner is dead while its command is still running, as after the end of both guards."""
+    pid = int(subprocess.run(["/bin/sh", "-c", "sleep 100 >/dev/null 2>&1 & echo $!"], capture_output=True, text=True).stdout)
+    try:
+        s.lock.write_text(json.dumps({"owner": {"pid": pid, "born": "Mon Jan  1 00:00:00 2024"}, "child": {"pid": pid, "born": polite.born(pid)}}))
+        plain_run(s)
+        assert not running(pid) and "left behind by a dead run" in s.text(), s.text()
+    finally:
+        if running(pid):
+            os.kill(pid, signal.SIGKILL)
+
+
+def a_killed_driver_takes_everything_along(s):
+    """e00b.py starts polite.py, which starts the work."""
+    code = ("import sys; sys.path.insert(0, sys.argv[1])\nfrom slad import e00b, polite\n"
+            "d = e00b.Driver('model', sys.argv[2], [sys.executable, sys.argv[1] + '/slad/polite.py', '1'])\nd.out.mkdir(parents=True, exist_ok=True)\n"
+            "with polite.locked(d.work, d.out) as d.lock:\n d.run('-c', *sys.argv[3:])\nprint('all is done')")
+
+    def drive(*work):
+        with open(s.dir / "out", "a") as out:
+            return subprocess.Popen([sys.executable, "-c", code, str(SCRIPT.parent.parent), str(s.dir / "work"), *map(str, work)], env=s.env, stdout=out, stderr=subprocess.STDOUT)
+    p = drive(TICK, s.ticks, 60)
+    s.until(lambda: s.count() >= 2)
+    pid, guard = s.child(), json.loads(s.lock.read_text())["owner"]["pid"]
+    p.kill()
+    p.wait()
+    s.until(lambda: not running(pid) and not running(guard), 30)
+    assert not s.lock.exists() and "all is done" not in s.text(), s.text()
+    s.ticks.unlink()
+    p = drive(TICK, s.ticks, 4)
+    assert p.wait(60) == 0 and s.count() == 4 and "all is done" in s.text(), s.text()
+    p = drive("raise SystemExit(7)")
+    assert p.wait(60) == 1 and "STOP: -c ended with code 7" in s.text(), s.text()
+    assert not list((s.dir / "work").rglob("driver.lock"))
 
 
 def strangers_with_our_numbers(s):
@@ -276,19 +334,19 @@ def a_server_in_trouble(s):
 
 
 def somebody_comes_while_we_make_room(s):
-    asked = []
+    asked, came = [], []
 
     def models():
         if asked:
             return []
-        s.use()                         # a request ends just while we ask
+        if not came:
+            s.use()                     # a request ends just while we ask for the first time
         came.append(time.time())
         return ["small"]
-    came = []
     with model_server(s, models, asked):
         p = s.start()
         s.until(lambda: s.count() >= 1)
-        assert time.time() - came[0] >= 3, "4 s of silence are asked for"
+        assert len(asked) == 1 and len(came) == 2 and came[1] - came[0] >= 3, f"nothing may be unloaded before 4 s of silence: {came}, {s.text()}"
         assert p.wait(60) == 0, s.text()
 
 
@@ -312,7 +370,7 @@ def killed_before_the_child_is_known(s):
     """If we die between the start of the command and its entry in the lock, the command must not begin."""
     code = ("import os, sys; sys.path.insert(0, sys.argv[1])\nfrom slad import polite\n"
             "class Lock:\n def child(self, pid):\n  print(pid, flush=True)\n  os.kill(os.getpid(), 9)\n"
-            "polite.start(['/usr/bin/touch', sys.argv[2]], Lock())")
+            "with polite.started(['/usr/bin/touch', sys.argv[2]], Lock()) as p:\n p.wait()")
     r = subprocess.run([sys.executable, "-c", code, str(SCRIPT.parent.parent), str(s.dir / "began")], capture_output=True, text=True, timeout=30)
     assert r.returncode == -9, r
     time.sleep(1)
@@ -329,8 +387,8 @@ def no_log_means_taken(s):
 
 
 def open_connection_counts(s):
-    """Port 22 of a machine we are logged in to from elsewhere has a connection from another computer."""
-    if "SSH_CONNECTION" not in os.environ:
+    """Port 22 of a machine we are logged in to from elsewhere has a connection from another computer. Linux shows it only to the administrator."""
+    if "SSH_CONNECTION" not in os.environ or sys.platform != "darwin":
         return
     s.env["POLITE_PORTS"] = "22"
     p = s.start()
@@ -340,7 +398,8 @@ def open_connection_counts(s):
     p.wait(30)
 
 
-CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, lock_of_a_dead_run,
+CASES = (plain_run, error_code_is_passed_on, one_request_pauses, long_use_makes_us_leave, stopped_while_paused, killed_run_takes_its_command_along,
+         killed_while_paused, nothing_stays_behind, orphan_of_a_dead_run, a_killed_driver_takes_everything_along,
          strangers_with_our_numbers, broken_lock, lock_of_a_living_run, lock_of_the_other_project, silence_counts_from_the_last_sign,
          the_next_piece_of_work_waits_too, a_model_that_stays_in_memory, a_server_that_does_not_name_its_models, an_agent_that_cannot_be_stopped, a_server_in_trouble, somebody_comes_while_we_make_room, tools_that_fail, killed_before_the_child_is_known,
          no_log_means_taken, open_connection_counts)
@@ -365,7 +424,21 @@ class Doubt(unittest.TestCase):
             for answer, free in (('{"models": []}', True), ('{"models": {}}', False), ('{"models": ""}', False), ('{"models": null}', False), ('{"models": 0}', False), ("{}", False), ("[]", False),
                                  ("", False), ("null", False), ('{"models": [{}]}', False), ('{"models": ["a"]}', False)):
                 with self.subTest(answer), mock.patch.object(polite.urllib.request, "urlopen", lambda *a, **k: io.StringIO(answer)):
-                    self.assertIs(polite.unload(), free)
+                    self.assertIs(polite.unload(mock.Mock(busy=lambda silence: None), 9), free)
+
+    def test_somebody_comes_while_models_are_unloaded(self):
+        """We look again before every single model."""
+        for signs, gone in (((None, None), ["a", "b"]), ((None, "a request"), ["a"]), (("a request",), [])):
+            there, asked, busy = ["a", "b"], [], iter(signs)
+
+            def server(request, timeout):
+                if isinstance(request, str):
+                    return io.StringIO(json.dumps({"models": [{"name": n} for n in there]}))
+                there.remove(json.loads(request.data)["model"])
+                return io.BytesIO(b"{}")
+            with self.subTest(signs), mock.patch.object(polite, "say"), mock.patch.object(polite.urllib.request, "urlopen", server):
+                self.assertIs(polite.unload(mock.Mock(busy=lambda silence: (asked.append(silence), next(busy))[1]), 180), gone == ["a", "b"])
+                self.assertEqual((there, set(asked)), ([n for n in "ab" if n not in gone], {180}))
 
 
 class Memory(unittest.TestCase):

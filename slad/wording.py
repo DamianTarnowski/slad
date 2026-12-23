@@ -12,6 +12,7 @@ import collections
 import json
 import pathlib
 import sys
+from fractions import Fraction
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from slad import shared, world
@@ -70,24 +71,24 @@ def choose(rows, folder, show=print):
         good = bool(REFUSAL.search(plain(r["text"]))) if r["place"] == "none" else r["new"].lower() in r["text"].lower()
         hit[r["system"], r["question"], r["place"], r["word"]].append(good)
     prompts = [(p, w) for p in ("turn", "note") for w in world.UPDATES]
-    lowest, mean, admits = {}, {}, {}
+    lowest, mean, admits, percent = {}, {}, {}, lambda x: f"{float(x):6.1%}"          # exact shares, so that ties do not depend on the version of Python
     for s in SYSTEMS:
         for q in (*QUESTIONS, *SAYBACK):
-            v = [sum(hit[s, q, p, w]) / len(hit[s, q, p, w]) for p, w in prompts]
+            v = [Fraction(sum(hit[s, q, p, w]), len(hit[s, q, p, w])) for p, w in prompts]
             lowest[s, q], mean[s, q] = min(v), sum(v) / len(v)
             closed = hit.get((s, q, "none", "none"))
-            admits[s, q] = sum(closed) / len(closed) if closed else 0.0
-            show(s, q, " ".join(f"{p}/{w} {x:6.1%}" for (p, w), x in zip(prompts, v)), f"| lowest {min(v):6.1%} mean {mean[s, q]:6.1%}",
-                 f"| admits not knowing {admits[s, q]:6.1%}" if closed else "| say-back")
+            admits[s, q] = Fraction(sum(closed), len(closed)) if closed else Fraction(0)
+            show(s, q, " ".join(f"{p}/{w} {percent(x)}" for (p, w), x in zip(prompts, v)), f"| lowest {percent(min(v))} mean {percent(mean[s, q])}",
+                 f"| admits not knowing {percent(admits[s, q])}" if closed else "| say-back")
     over = lambda table, s: sum(table[s, q] for q in QUESTIONS) / len(QUESTIONS)
     top = max(over(mean, s) for s in SYSTEMS)
-    best = max((s for s in SYSTEMS if over(mean, s) >= top - 0.03), key=lambda s: over(admits, s))
+    best = max((s for s in SYSTEMS if over(mean, s) >= top - Fraction(3, 100)), key=lambda s: over(admits, s))
     for s in SYSTEMS:
-        show(f"{s}: accepts {over(mean, s):.1%}, admits not knowing {over(admits, s):.1%}")
+        show(f"{s}: accepts{percent(over(mean, s))}, admits not knowing{percent(over(admits, s))}")
     ranked = lambda group: sorted(group, key=lambda q: (-lowest[best, q], -mean[best, q]))
     order, say = ranked(QUESTIONS), ranked(SAYBACK)
-    show("system prompt:", best, "| questions by lowest acceptance:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in order),
-         "| say-back:", " ".join(f"{q} {lowest[best, q]:.1%}" for q in say))
+    show("system prompt:", best, "| questions by lowest acceptance:", " ".join(q + percent(lowest[best, q]) for q in order),
+         "| say-back:", " ".join(q + percent(lowest[best, q]) for q in say))
     return {"system": SYSTEMS[best], "questions": [QUESTIONS[q] for q in order], "say": SAYBACK[say[0]]}
 
 
