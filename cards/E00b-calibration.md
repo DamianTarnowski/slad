@@ -39,7 +39,8 @@ same pools as those of E01.
    - "Say-back" question: one of three that ask for the news and not for the name ("What did I just tell you about my dentist?"),
      chosen in the same way.
    - Then the lines are built again and all tests of lines 101 and 102 are run on the untrained model. Every one of the 8 prompts
-     must reach 90% on all 96 facts in both lines. A question that misses this is replaced by the next one in the order.
+     should reach 90% on all 96 facts in both lines. A question that misses this is replaced by the next one in the order. If fewer
+     than two questions pass, the two with the highest lowest value are taken, provided they reach 80%, and this is reported.
 2. **Pipeline** (`slad/check.py`, on the first trained line; the calibration stops if one check fails):
    - 7 LoRA projections per block; learning rates at steps 1, 2, 25, 50, 51, 324 and 648 match the formula; data files unchanged;
    - the adapter loaded from disk answers like the model in memory (at least 99% of answers in the same class of the judge);

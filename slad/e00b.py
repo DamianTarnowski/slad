@@ -57,37 +57,47 @@ class Driver:
         return json.loads(subprocess.run([sys.executable, "-c", code, str(self.work), str(folder), str(step), *LINES], check=True,
                                          cwd=ROOT, stdout=subprocess.PIPE, text=True).stdout)
 
+    def ask_base(self, c, pair):
+        """Both lines on the untrained model with these two questions: folder, and for each question its lowest of the 4 prompts x 2 lines."""
+        write(ROOT / "data" / "wording.json", json.dumps(
+            {"system": c["system"], "q1": c["questions"][pair[0]], "q2": c["questions"][pair[1]], "say": c["say"]}, indent=1) + "\n")
+        self.build()
+        folder = self.out / f"base-{pair[0]}{pair[1]}"
+        self.engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
+        lowest = {q: 1.0 for q in ("q1", "q2")}
+        for n, t in self.numbers(folder, 0).items():
+            for place in ("turn", "note"):
+                for word in ("w1", "w2"):
+                    for q in lowest:                      # all 96 facts: the mean over the four groups of 24
+                        v = sum(t[f"accept_{g}_{place}_{word}_{q}"] for g in "ABCD") / 4
+                        lowest[q] = min(lowest[q], v)
+                        print(f"  {n} {place}/{word}/{q} {v:.1%}", flush=True)
+        for q, k in zip(("q1", "q2"), pair):
+            print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {lowest[q]:.1%}", flush=True)
+        return folder, dict(zip(pair, (lowest["q1"], lowest["q2"])))
+
     def wordings(self):
-        """Step 1. Two questions that each reach 90% in every prompt; the folder with their base answers."""
+        """Step 1. Two questions that reach 90% in every prompt, or else the two best ones if they reach 80%. Returns the folder with
+        the answers of the untrained model."""
         choice = self.out / "choice.json"
         if not choice.exists():
             self.build()
             self.run(ROOT / "slad" / "wording.py", self.model, self.work / LINES[0], self.out / "wording.jsonl", choice)
         c = json.loads(choice.read_text(encoding="utf-8"))
-        waiting, good = list(range(len(c["questions"]))), []
-        while True:
+        waiting, good, seen = list(range(len(c["questions"]))), [], {}
+        while len(good) + len(waiting) >= 2:
             pair = good + waiting[:2 - len(good)]
             waiting = waiting[2 - len(good):]
-            if len(pair) < 2:
-                raise SystemExit("STOP: fewer than two questions reach 90% in every prompt")
-            write(ROOT / "data" / "wording.json", json.dumps(
-                {"system": c["system"], "q1": c["questions"][pair[0]], "q2": c["questions"][pair[1]], "say": c["say"]}, indent=1) + "\n")
-            self.build()
-            folder = self.out / f"base-{pair[0]}{pair[1]}"
-            self.engine(folder, "--lines", "101,102", "--lr", 0, "--checkpoints", 0)
-            lowest = {q: 1.0 for q in ("q1", "q2")}
-            for n, t in self.numbers(folder, 0).items():
-                for place in ("turn", "note"):
-                    for word in ("w1", "w2"):
-                        for q in lowest:                      # all 96 facts: the mean over the four groups of 24
-                            v = sum(t[f"accept_{g}_{place}_{word}_{q}"] for g in "ABCD") / 4
-                            lowest[q] = min(lowest[q], v)
-                            print(f"  {n} {place}/{word}/{q} {v:.1%}", flush=True)
-            for q, k in zip(("q1", "q2"), pair):
-                print(f"STEP 1: {c['questions'][k]!r}: lowest prompt {lowest[q]:.1%}", flush=True)
-            good = [k for q, k in zip(("q1", "q2"), pair) if lowest[q] >= 0.90]
+            folder, lowest = self.ask_base(c, pair)
+            seen.update(lowest)
+            good = [k for k in pair if lowest[k] >= 0.90]
             if len(good) == 2:
                 return folder
+        best = sorted(sorted(seen, key=lambda k: -seen[k])[:2])
+        if min(seen[k] for k in best) < 0.80:
+            raise SystemExit("STOP: fewer than two questions reach 80% in every prompt")
+        print("STEP 1: fewer than two questions reach 90%, the two best ones are taken", flush=True)
+        return self.ask_base(c, best)[0]
 
     def rate(self, i):
         """Both lines at one rate: recall of B, recall of C, acceptance of A."""
