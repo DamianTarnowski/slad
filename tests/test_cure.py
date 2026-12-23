@@ -60,11 +60,13 @@ class Examples(unittest.TestCase):
         by_np = {f["np"]: f for f in self.facts.values()}
         tested = {t[k] for t in read(self.folder / "tests.jsonl") for k in ("new", "shown") if k in t}
         for arm in ("read", "conflict"):
+            used = []
             for r in self.extra[arm]:
                 f, said = self.facts[r["slot"]], json.dumps(r["messages"], ensure_ascii=False)
                 self.assertEqual(f["group"], "D")
                 named = [v for v in fresh[r["slot"]] if v in said.replace(f["np"], "")]
                 self.assertEqual(len(named), 1, r)
+                used += named
                 self.assertNotIn(f["old"], said.replace(f["np"], ""))
                 self.assertFalse(tested & set(named))
                 self.assertNotIn("Mark", said)
@@ -79,6 +81,7 @@ class Examples(unittest.TestCase):
                 if arm == "conflict":
                     self.assertEqual(about["slot"] == r["slot"], r["group"] == "D+", r)
                     self.assertEqual((about["group"], about["type"]), ("D", f["type"]))
+            self.assertEqual(len(set(used)), 576)
         for w in (*world.UPDATES.values(), *world.TEST_QUESTIONS.values()):
             self.assertNotIn(w, (*build_cure.UPDATES, *world.TRAIN_QUESTIONS))
 
@@ -90,6 +93,59 @@ class Examples(unittest.TestCase):
         heads = [chat.tok.decode(h) for b in batches.values() for h, _, g in b if g in ("D+", "D-")]
         self.assertEqual(sum("From today's conversation:" in h or "Latest information:" in h for h in heads)
                          + sum(any(f"<assistant>{a}" in h for a in build_cure.ACKS) for h in heads), 576)
+
+
+    def test_names_that_begin_like_a_trained_answer(self):
+        """In the arms with conversations the names of the news count as trained answers too."""
+        chat = shared.Chat(Toy(), world.SYSTEM)
+        tests = [t for t in read(self.folder / "tests.jsonl") if t["test"] == "corr"]
+        clean = {arm: {r["id"] for r in shared.swap_plan(chat, tests, self.folder, True, arm) if not r["stem"] and r.get("clean")}
+                 for arm in ("fixed", *build_cure.ARMS)}
+        begin = {chat.first(v) for f in self.facts.values() for v in f["scramble"]}
+        self.assertEqual(clean["fixed"], clean["filler"])
+        self.assertEqual(clean["read"], clean["conflict"])
+        self.assertLess(clean["read"], clean["filler"])
+        self.assertFalse([t["id"] for t in tests if t["id"] in clean["read"] and chat.first(t["new"]) in begin])
+
+
+class Rule(unittest.TestCase):
+    def table(self, arm, lines=12, **changes):
+        """What the rule sees when one cure works perfectly, apart from the changes."""
+        plain = {"corrections": .2, **dict.fromkeys(cured.PRICES, .9)}
+        out = {}
+        for n in range(lines):
+            shift = .01 * (-1) ** n
+            good = {**plain, "corrections": .9 + shift}
+            good.update({k: v(n) if callable(v) else v for k, v in changes.items()})
+            out[n] = {"untrained": {**plain, "corrections": .95 + shift}, "plain": plain, **{c: good if c == arm else plain for c in cured.CURES}}
+        return out
+
+    def verdict(self, arm, **changes):
+        found = cured.verdicts(self.table(arm, **changes), cured.CURES, cured.PRICES, cured.LEVEL)
+        self.assertEqual(found[[c for c in cured.CURES if c != arm][0]]["verdict"], "LESS THAN HALF")
+        return found[arm]["verdict"]
+
+    def test_the_numbers_of_the_rule(self):
+        given = {f"{k}_{g}": 10 * i + j for i, k in enumerate(("accept", "recall", "recall_beside_update")) for j, g in enumerate("ABCD")}
+        self.assertEqual(cured.for_the_rule({**given, "far": 97, "reading": 98}), {"corrections": 2, "recall_C": 12, "recall_B": 11, "after_another_fact": 21.5,
+                                                                                  "corrections_A": 0, "far": 97, "reading": 98})
+
+    def test_every_price_counts(self):
+        self.assertEqual(set(cured.PRICES), {"recall_C", "recall_B", "after_another_fact", "corrections_A", "far", "reading"})
+        for arm in cured.CURES:
+            self.assertEqual(self.verdict(arm), "MORE THAN HALF, FREE")
+            for k in cured.PRICES:
+                self.assertEqual(self.verdict(arm, **{k: .8}), "MORE THAN HALF, AT A PRICE", k)
+
+    def test_two_cures_two_and_a_half_percent(self):
+        """Twelve lines that differ by 10 points: the interval reaches 7.5 points to each side at 97.5%, 6.4 at 95% and 9.0 at 99%."""
+        self.assertEqual(cured.LEVEL, .975)
+        spread = lambda middle: lambda n: middle + (.1 * (11 / 12) ** .5) * (-1) ** n
+        middle = (.2 + .95) / 2
+        self.assertEqual(self.verdict("read", corrections=spread(middle + .070)), "UNCLEAR")
+        self.assertEqual(self.verdict("read", corrections=spread(middle + .080)), "MORE THAN HALF, FREE")
+        self.assertEqual(self.verdict("read", corrections=spread(middle - .070)), "UNCLEAR")
+        self.assertEqual(self.verdict("read", corrections=spread(middle - .080)), "LESS THAN HALF")
 
 
 # What the simulated trainings do: accepted corrections of A, C and D, recall, right answers on other things, push of A and C, rival of C.
@@ -146,12 +202,12 @@ class FromFiles(unittest.TestCase):
         base["args"].update(arm=arm, **marks)
         return json.dumps(base)
 
-    def run_it(self, *more, **changes):
+    def run_it(self, *more, least=4, **changes):
         out, card = io.StringIO(), pathlib.Path(self.temp.name) / "card.json"
         card.write_text(json.dumps({**self.card, **changes}), encoding="utf-8")
         words = ["cured", "--data", self.data, "--runs", self.runs, "--e01-data", self.old, "--e01", self.e01, "--card", card,
                  "--out", pathlib.Path(self.temp.name) / "out.json", *more]
-        with mock.patch.object(sys, "argv", [*map(str, words)]), contextlib.redirect_stdout(out), mock.patch.object(cured, "MIN_LINES", 4):
+        with mock.patch.object(sys, "argv", [*map(str, words)]), contextlib.redirect_stdout(out), mock.patch.object(cured, "MIN_LINES", least):
             try:
                 cured.main()
             except SystemExit as stop:
@@ -175,16 +231,13 @@ class FromFiles(unittest.TestCase):
 
     def test_refuses(self):
         self.assertIn("whole blocks of 4", self.run_it(lines=[1, 2, 3]))
+        self.assertIn("whole blocks of 4", self.run_it(least=3, lines=[1, 2, 3]))
         self.assertIn("not registered", self.run_it(lines=[1, 2, 3]))
         self.assertIn("registered 0.5", self.run_it(settings={**self.card["settings"], "lr": .5}))
         self.assertIn("not the registered ones", self.run_it(data={**self.card["data"], LINES[2]: {"facts.jsonl": "0"}}))
-        path = self.old / LINES[1] / "sha256.json"
-        was = path.read_text(encoding="utf-8")
-        try:
-            path.write_text(was.replace('"tests.jsonl": "', '"tests.jsonl": "0'), encoding="utf-8")
-            self.assertRegex(self.run_it(), "EXIT")
-        finally:
-            path.write_text(was, encoding="utf-8")
+        other = lambda p: {**shared.checksums(p), **({"tests.jsonl": "0"} if p == self.old / LINES[1] else {})}
+        with mock.patch.object(cured, "checksums", other):
+            self.assertIn(f"{LINES[1]}: E01 had other facts", self.run_it())
 
     def test_more_lines_in_e01_are_welcome(self):
         extra = self.e01 / "fixed" / "line-009"
