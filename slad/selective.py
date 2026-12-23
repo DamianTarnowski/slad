@@ -201,7 +201,8 @@ def ways(*folders):
         tests, line = read(data / n / "tests.jsonl"), Line(data / n, EXAMPLE_NAMES)
         three, less = trios(tests, GROUP), trios(tests, "B")
         first = {t["id"]: said[PLAIN if refuses(said["untrained"][t["id"]]) else "untrained"][t["id"]] for x in three.values() for t in x.values()}
-        table[n] = {way: numbers(three, line, mine, [(other, said[other]) for other in (PLAIN, WRITTEN) if other in said and other != way]) for way, mine in {**said, FIRST: first}.items()}
+        against = lambda way: [(o, said[o]) for o in (PLAIN, WRITTEN, *(("read",) if way == "conflict" else ())) if o in said and o != way]
+        table[n] = {way: numbers(three, line, mine, against(way)) for way, mine in {**said, **({FIRST: first} if WRITTEN in said else {})}.items()}
         controls[n] = {"asked 24 times (B), all three right": {way: part(whole(less, line, said[way]).values()) for way in (PLAIN, *ARMS) if way in said},
                        **{f"{what} takes the name": takes_the_name(tests, line, mine, groups) for what, mine, groups in (
                            ("untrained model, all facts,", said["untrained"], "ABCD"), ("plain adapter, never asked (A),", said[PLAIN], "A"), ("arm mix, never asked (A),", mix[n], "A"),
@@ -246,8 +247,10 @@ def draw(*folders, out, number=100):
         for way in (w for w in (*JUDGED, WRITTEN, *ARMS) if w in said):
             for t in (t for x in three.values() for t in x.values()):
                 text = said[way][t["id"]]
-                row = {"line": n, "step": LAST, "run": way, "id": t["id"], "group": t["group"], "test": t["test"], "class": line.judge(t, text), "text": text}
+                row = {"line": n, "step": 0 if way == WRITTEN else WAYS.get(way, {}).get("step", LAST), "run": way, "id": t["id"], "group": t["group"], "test": t["test"], "class": line.judge(t, text), "text": text}
                 rows.append((row | {"label": label_of(row)}, t))
+    if not rows:
+        raise SystemExit("E02 and E03 are both closed, so there is no comparison and nothing to read")
     some = random.Random("slad-audit-E07").sample(rows, number)
     write(out, "\n".join(shown(k, t, r["text"]) for k, (r, t) in enumerate(some, 1)))
     write(out.with_name(out.name + ".key.json"), json.dumps({k: {x: v for x, v in r.items() if x != "test"} for k, (r, _) in enumerate(some, 1)}, ensure_ascii=False, indent=1) + "\n")

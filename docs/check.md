@@ -101,6 +101,22 @@ The side look, 7B with the learning rate of 1.5B, has no verdict and a program o
 
 How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there.
 
+### Update and protect, E07
+
+E07 reads the answers of the other experiments once more, so there is nothing to unpack. The first part needs what was unpacked for E01, E02 and E03, the second what was unpacked for E05 and E06, with the same `$RUNS`:
+
+    python -m slad.selective ways check/data check/E01/runs check/E02/answers check/data3 check/E03/runs check/ways.json
+    python second/selective.py ways check/data check/E01/runs check/E02/answers check/E03/runs check/second-ways.json
+    python -m second.compare_selective check/ways.json check/second-ways.json
+
+    python -m slad.selective sizes check/data check/trios.json $RUNS
+    python second/selective.py sizes check/data check/second-trios.json $RUNS
+    python -m second.compare_selective check/trios.json check/second-trios.json
+
+The published files are `ways.json`, `sizes.json`, `second-ways.json` and `second-sizes.json` in `results/E07/`. If the journal says that an experiment or a size was closed for good, a dash takes the place of its folder: one for E02, one for each folder of E03
+(two for `slad/`, one for `second/`), and `7B=-` for a size. A size that is complete but does not count keeps its folder.
+The page then wants to read in `remarks.md`, for each of them: "E02 was closed on DAY MONTH YEAR, because REASON. Known then: RESULTS."
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be

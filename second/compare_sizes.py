@@ -31,14 +31,22 @@ REMARK = " (not in every comparison)"
 MISSING = "ratios that are missing or below 0.01"
 
 
+def alike(x, y):
+    """Two programs add in another order, so numbers may differ in the last places, also inside a list."""
+    if all(isinstance(v, (list, tuple)) for v in (x, y)):
+        return len(x) == len(y) and all(map(alike, x, y))
+    if all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (x, y)):
+        return math.isclose(x, y, rel_tol=1e-8, abs_tol=1e-7)
+    return x == y
+
+
 class Comparison:
     def __init__(self):
         self.count, self.found, self.alone = 0, [], set()
 
     def same(self, what, x, y):
         self.count += 1
-        number = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (x, y))
-        if not (math.isclose(x, y, rel_tol=1e-8, abs_tol=1e-7) if number else x == y):
+        if not alike(x, y):
             self.found.append(f"{what}: {x} here, {y} there")
 
     def three(self, what, x, y):

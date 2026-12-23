@@ -64,7 +64,7 @@ One card asks a question that matters more in practice, and needs no run of its 
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
-  The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py` and `slad/page_one_question.py`, also since before the first result.
+  The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py` and `slad/page_selective.py`, also since before the first result.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.

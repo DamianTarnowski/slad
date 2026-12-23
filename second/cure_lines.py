@@ -9,7 +9,8 @@ import pathlib
 import re
 import sys
 
-from second import compare, e01, later
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))          # later.py was written to be started from its own folder
+from second import compare, e01, later  # noqa: E402
 
 
 def numbers(data, runs, old_data, old_runs, lines):

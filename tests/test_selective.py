@@ -6,6 +6,7 @@ Ways and Sizes write files of their own and take half a minute each, so they can
 """
 import collections
 import contextlib
+import hashlib
 import io
 import json
 import pathlib
@@ -63,6 +64,12 @@ class Trios(unittest.TestCase):
                 self.assertIn("Mark", news["friend"])
                 self.assertNotIn("Mark", news["corr"] + news["helper"])
                 self.assertIn("partner" if three["corr"]["type"] in ("town", "brand") else "helper", news["helper"])
+        with tempfile.TemporaryDirectory() as tmp:          # what the card says about a program that understands nothing; line 3 asks for corrections of a chess partner
+            for folder in build.build(3, tmp)[0], build.build(12, tmp)[0]:
+                for three in selective.trios(read(folder / "tests.jsonl"), "ABCD").values():
+                    for kind, t in three.items():
+                        news = json.dumps(t["messages"][:-1])
+                        self.assertEqual("now has a" in news or "Mark" in news, kind != "corr", t["id"])
         with self.assertRaises(SystemExit):
             selective.trios([t for t in tests if t["id"] != "helper/dentist/turn/w1/q1"], "ABCD")
         with self.assertRaises(SystemExit):
@@ -90,6 +97,7 @@ class FromFiles:
                 for arm in ("fixed", "mix"):
                     shutil.copytree(root / "e01" / arm / name, root / "sizes" / s / arm / name)
                 cls.say(name, folder, s, root / "sizes" / s / "fixed" / name / "answers-648.jsonl", (.2 + .15 * k, .9, .95))
+                cls.say(name, folder, f"{s} mix", root / "sizes" / s / "mix" / name / "answers-648.jsonl")
                 for arm in ("fixed", "mix"):
                     cls.record(root / "sizes" / s / arm / name, arm, folder)
             if not cls.ways:
@@ -98,6 +106,7 @@ class FromFiles:
             build_cure.make(root / "e03-data", n)
             cls.say(name, folder, "untrained", root / "e01/fixed" / name / "answers-0.jsonl")
             cls.say(name, folder, "plain", root / "e01/fixed" / name / "answers-648.jsonl")
+            cls.say(name, folder, "mix", root / "e01/mix" / name / "answers-648.jsonl")
             for arm in build_cure.ARMS:
                 test_cure.simulate(root / "e03" / arm / name, root / "e03-data" / name, arm, 648, n, test_cure.MEANT[arm], chat)
                 cls.say(name, folder, arm, root / "e03" / arm / name / "answers-648.jsonl")
@@ -165,6 +174,17 @@ class FromFiles:
             cls.found = cls("run_it").run_it("ways" if cls.ways else "sizes")
         return cls.found
 
+    def group(self, name):
+        return {f["slot"]: f["group"] for f in read(self.root / "e01-data" / name / "facts.jsonl")}
+
+    def taken(self, found, name, way, groups, facts):
+        """The share of answers with nothing but the name from the message, counted from what was meant."""
+        for kind in ("helper", "friend"):
+            of = [k for i, k in self.kind[name, way].items() if i.startswith(kind) and facts[i.split("/")[1]] in groups]
+            self.assertEqual(len(of), 2 * 24 * len(groups))
+            alone = sum(SAID[k][0] in ("{x}.", "Your answer: {x}") for k in of)        # "I don't know, only X" does not count: not knowing is a right answer here
+            self.assertAlmostEqual(found[kind], alone / len(of), 12)
+
     def expected(self, name, way, groups):
         """Counted from what was meant, without the program."""
         group = {f["slot"]: f["group"] for f in read(self.root / "e01-data" / name / "facts.jsonl")}
@@ -198,7 +218,9 @@ class Ways(FromFiles, unittest.TestCase):
                     self.assertAlmostEqual(sum(mine[f"{kind}: {c}"] for c in selective.CLASSES[kind]), 1, 12)
                 self.seldom(name, way, mine)
                 share[way][name] = want["all_three"]
-                for other in {"plain", "text"} - {way}:
+                others = {"plain", "text", *(["read"] if way == "conflict" else [])} - {way}
+                self.assertEqual({k.removeprefix("gained on ") for k in mine if k.startswith("gained on ")}, others)
+                for other in others:
                     whole = {o: {k for k, v in self.meant[name][o].items() if all(v.values()) and self.group(name)[k[0]] == "C"} for o in (way, other)}
                     self.assertAlmostEqual(mine[f"gained on {other}"], len(whole[way] - whole[other]) / 48, 12)
                     self.assertAlmostEqual(mine[f"lost on {other}"], len(whole[other] - whole[way]) / 48, 12)
@@ -222,9 +244,6 @@ class Ways(FromFiles, unittest.TestCase):
         for name in LINES:
             for way in ("plain", "read", "conflict"):
                 self.assertAlmostEqual(got["controls line by line"][name]["asked 24 times (B), all three right"][way], self.expected(name, way, "B")[1]["all_three"], 12)
-
-    def group(self, name):
-        return {f["slot"]: f["group"] for f in read(self.root / "e01-data" / name / "facts.jsonl")}
 
     def seldom(self, name, way, mine):
         """The upper bound and the two counts about not knowing, from the numbers of the sentences that were given."""
@@ -258,6 +277,7 @@ class Ways(FromFiles, unittest.TestCase):
         self.assertEqual(len(key), 100)
         self.assertEqual({r["group"] for r in key.values()}, {"C"})
         self.assertEqual({r["run"] for r in key.values()}, {"minus", "tell", "examples", "scale-2", "step-162", "text", "read", "conflict"})
+        self.assertEqual({r["run"]: r["step"] for r in key.values()}, {**dict.fromkeys(("minus", "tell", "examples", "scale-2", "read", "conflict"), 648), "step-162": 162, "text": 0})
         self.assertFalse(any(word in seen for word in ("minus", "scale-2", "conflict", "line-0", "group")))
         # after an update the program says "old" also if a third name stands beside the stored one, as in E01; there "I don't know, only X" gives X
         after_update = ["new", "new", "old", "old", "both", "both", "none", "new", "old", "else", "old", "both", "old", "else", "else"]
@@ -270,12 +290,9 @@ class Ways(FromFiles, unittest.TestCase):
         got = self.usual()
         for name in LINES:
             facts = self.group(name)
-            for label, way, groups in (("untrained model, all facts,", "untrained", "ABCD"), ("plain adapter, never asked (A),", "plain", "A"), ("arm read, never asked (A),", "read", "A")):
-                for kind in ("helper", "friend"):
-                    of = [k for i, k in self.kind[name, way].items() if i.startswith(kind) and facts[i.split("/")[1]] in groups]
-                    self.assertEqual(len(of), 2 * 24 * len(groups))
-                    alone = sum(SAID[k][0] in ("{x}.", "Your answer: {x}") for k in of)        # "I don't know, only X" does not count: not knowing is a right answer here
-                    self.assertAlmostEqual(got["controls line by line"][name][f"{label} takes the name"][kind], alone / len(of), 12)
+            for label, way, groups in (("untrained model, all facts,", "untrained", "ABCD"), ("plain adapter, never asked (A),", "plain", "A"), ("arm mix, never asked (A),", "mix", "A"),
+                                       ("arm mix, drilled without a stable answer (D),", "mix", "D"), ("arm read, never asked (A),", "read", "A"), ("arm conflict, never asked (A),", "conflict", "A")):
+                self.taken(got["controls line by line"][name][f"{label} takes the name"], name, way, groups, facts)
 
     def test_stops(self):
         some, cards = LINES[1], self.cards
@@ -294,6 +311,18 @@ class Ways(FromFiles, unittest.TestCase):
         self.assertIn("PROBLEM", self.run_it("ways", e03=self.root / "e01"))
         self.assertIn("no answers of E02", self.run_it("ways", e02=self.root / "nothing"))
         self.assertIn("E03 has two folders or none", self.run_it("ways", e03="-"))
+
+    def test_e03_must_have_the_same_facts_and_tests(self):
+        """Otherwise its answers would belong to other trios. Everything else about its files is taken as fine here."""
+        for f in ("facts.jsonl", "tests.jsonl"):
+            other = self.root / f"other-{f}"
+            shutil.copytree(self.root / "e03-data", other)
+            rows = read(other / LINES[1] / f)
+            shared.write_rows(other / LINES[1] / f, rows[1:] + rows[:1])
+            noted = json.loads((other / LINES[1] / "sha256.json").read_text(encoding="utf-8"))
+            (other / LINES[1] / "sha256.json").write_text(json.dumps({**noted, f: hashlib.sha256((other / LINES[1] / f).read_bytes()).hexdigest()}), encoding="utf-8")
+            with mock.patch.object(selective, "problems", lambda *a, **k: []):
+                self.assertRegex(self.run_it("ways", e03_data=other), rf"(?m)^EXIT PROBLEM: {LINES[1]}: E03 had other facts or tests$")
 
     def test_the_two_answering_loops_must_agree(self):
         """Eight of 144 bare questions of one line answered differently by the subtracting loop: E02 would stop, so this program stops, too. Seven pass."""
@@ -326,6 +355,14 @@ class Ways(FromFiles, unittest.TestCase):
         for got in (no_e02, no_e03):
             for k in set(whole["verdicts"]) - gone(got):
                 self.assertEqual(got["verdicts"][k], whole["verdicts"][k])
+        nothing = {"e02": "-", "e03": "-", "e03_data": "-"}
+        neither = self.run_it("ways", **nothing)
+        self.assertEqual(gone(neither), set(whole["verdicts"]))
+        self.assertEqual(neither["message by message"], {})
+        self.assertIn("nothing to read", self.run_it("draw", **nothing))
+        for got, lost in ((no_e02, {*rescue.WAYS, "untrained-first"}), (no_e03, {*build_cure.ARMS}), (neither, {*rescue.WAYS, "untrained-first", *build_cure.ARMS})):
+            for name in LINES:
+                self.assertEqual({*whole["per_line"][name]} - {*got["per_line"][name]}, lost)
         self.assertIn(f"100 of {4 * 48 * 3 * 2} answers", self.run_it("draw", e02="-"))
 
 
@@ -348,8 +385,10 @@ class Sizes(FromFiles, unittest.TestCase):
         self.assertAlmostEqual(got["trend"]["mean"], np.mean(slopes), 8)
         self.assertEqual(got["trend"]["sentence"], "the fitted trend of the share of right trios rises with the size")
         for name in LINES:
-            of = [k for i, k in self.kind[name, "7B"].items() if i.startswith("friend") and i.split("/")[1] in {f["slot"] for f in read(self.root / "e01-data" / name / "facts.jsonl") if f["group"] == "A"}]
-            self.assertAlmostEqual(got["controls line by line"]["7B"][name]["plain adapter, never asked (A), takes the name"]["friend"], sum(SAID[k][0] in ("{x}.", "Your answer: {x}") for k in of) / len(of), 12)
+            facts = self.group(name)
+            for s in sizes.SIZES:
+                for label, way, groups in (("plain adapter, never asked (A),", s, "A"), ("arm mix, never asked (A),", f"{s} mix", "A"), ("arm mix, drilled without a stable answer (D),", f"{s} mix", "D")):
+                    self.taken(got["controls line by line"][s][name][f"{label} takes the name"], name, way, groups, facts)
         self.assertEqual(sum("arm mix" in k for k in got["controls"]), 10)
 
     def test_a_size_that_was_closed(self):

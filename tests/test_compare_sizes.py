@@ -75,6 +75,18 @@ class CompareSizes(unittest.TestCase):
         made[1]["repetition"]["second_answer"] = "the ratios are more than a tenth apart" if "within" in made[1]["repetition"]["second_answer"] else "the ratios lie within a tenth of each other"
         self.assertEqual(len(compare(*made).found), 1)
 
+    def test_rounding_inside_a_list(self):
+        """The two programs add in another order. In the rehearsal of 23 December the sixteenth digit of the repetition's ratios counted as a difference."""
+        rng = random.Random(6)
+        while not isinstance((made := series(rng))[0][AGAIN], dict) or not made[0][AGAIN]["q"]:
+            pass
+        pairs = made[0][AGAIN]["ratios, line by line"]
+        name = next(n for n, x in pairs.items() if all(isinstance(v, float) for v in x))
+        for factor, count in ((1 + 4e-16, 0), (1 + 1e-6, 1)):
+            was, pairs[name] = pairs[name], [pairs[name][0] * factor, pairs[name][1]]
+            self.assertEqual(len(compare(*made).found), count, factor)
+            pairs[name] = was
+
     def test_files_that_are_missing(self):
         ours, other, made = series(random.Random(5))
         for some in (None, {s: x for s, x in made.items() if s != "3B"}):
