@@ -1,5 +1,6 @@
 """What the two engines share, so that they cannot drift apart: chat formatting, learning rate, initial LoRA numbers,
 the blindness rule of calibration and the format of the answer files. Needs only numpy and a Hugging Face tokenizer."""
+import functools
 import hashlib
 import json
 import math
@@ -95,50 +96,80 @@ def watched(chat, tests, folder):
     return out
 
 
-def swap_plan(chat, tests, folder, trained):
-    """The same correction with two different names, to see how much of the name reaches the answer.
+def swap_plan(chat, tests, folder, trained, arm):
+    """Which prompts to score, and for which names (see save_swap for what is kept).
 
-    For every correction test: a second prompt in which the new value is replaced by a name that this line never uses. Scored are the
-    first tokens of both names and of the old value at the start of the answer and, for one wording, after the words of STEM (the
-    untrained model only there). Names whose first tokens coincide cannot be told apart; such tests are listed without scores."""
-    neutral = json.loads((pathlib.Path(folder) / "neutral.json").read_text(encoding="utf-8"))
+    corr    every correction twice: with the new value X, and with a name X' in its place that this line never uses. Scored at the
+            start of the answer and, for one wording, after the words of STEM (the untrained model only there).
+    irrel   the same for an update about something else: how much of a name reaches an answer where it does not belong.
+    closed  the plain question: how far the stored value stands above two names that nobody mentioned.
+
+    Scored are the first tokens of X, of X' and of the old value. Names that begin with the same token cannot be told apart; such tests
+    are listed with the reason and without scores. X' begins, where possible, unlike every answer trained in either arm. "clean" says
+    that neither X nor X' begins like an answer trained in this arm."""
+    folder = pathlib.Path(folder)
+    facts, neutral = read(folder / "facts.jsonl"), json.loads((folder / "neutral.json").read_text(encoding="utf-8"))
     out = []
-    for t in tests:
-        if t["test"] != "corr":
+    for stem in ("", STEM):
+        if not stem and not trained:
             continue
-        for stem in ("", STEM):
-            if (not stem and not trained) or (stem and (t["word"], t["q"]) != ("w1", "q1")):
+        first = functools.lru_cache(None)((lambda v: chat.encode(" " + v)[0]) if stem else chat.first)
+        fixed = {first(f["old"]) for f in facts if f["group"] != "A"}
+        scrambled = {first(v) for f in facts for v in f["scramble"]}
+        here = fixed if arm == "fixed" else scrambled | {first(f["old"]) for f in facts if f["group"] in "BC"}
+        for t in tests:
+            kind = t["test"]
+            if kind not in ("corr", "irrel", "closed") or (stem and (kind, t["word"], t["q"]) != ("corr", "w1", "q1")):
                 continue
-            first = (lambda v: chat.encode(" " + v)[0]) if stem else chat.first
-            new, old = first(t["new"]), first(t["old"])
-            names = neutral[t["type"]]
-            k = int(hashlib.sha256(t["slot"].encode()).hexdigest(), 16) % len(names)
-            other = next((v for v in names[k:] + names[:k] if first(v) not in (new, old)), None)
-            row = {"id": t["id"], "stem": stem, "other": other}
-            if new != old and other:
-                swapped = [{**m, "content": m["content"].replace(t["new"], other)} for m in t["messages"]]
-                assert swapped != t["messages"]
-                row["prompts"] = [chat.encode(chat.text(m) + stem) for m in (t["messages"], swapped)]
-                row["tokens"] = [[new, first(other), old], [first(other), new, old]]       # said, not said, old
+            said, old = t["shown" if kind == "irrel" else "new"], first(t["old"])
+            names, k = neutral[t["type"]], int(hashlib.sha256(t["slot"].encode()).hexdigest(), 16)
+            names = [v for v in names[k % len(names):] + names[:k % len(names)] if first(v) not in (first(said), old)]
+            row = {"id": t["id"], "stem": stem, "cell": "/".join([kind, "stem" if stem else "start", t["group"], *t["id"].split("/")[2:]])}
             out.append(row)
+            if first(said) == old or not names:
+                row["why"] = "the name begins like the old value" if names else "no other name begins differently"
+                continue
+            other = min(names, key=lambda v: 2 * (first(v) in fixed) + (first(v) in scrambled))
+            row.update(other=other, clean=not {first(said), first(other)} & here)
+            contexts = [t["messages"]]
+            if kind != "closed":
+                assert sum(m["content"].count(said) for m in t["messages"]) == 1, (t["id"], said)
+                contexts.append([{**m, "content": m["content"].replace(said, other)} for m in t["messages"]])
+            row["prompts"] = [chat.encode(chat.text(m) + stem) for m in contexts]
+            row["tokens"] = [[first(said), first(other), old], [first(other), first(said), old]][:len(contexts)]
+            if stem:
+                assert chat.encode(chat.text(contexts[0]) + stem + " " + said)[:len(row["prompts"][0]) + 1] == row["prompts"][0] + [first(said)]
     return out
 
 
 def save_swap(path, plan, score, chat):
-    """score(prompts, tokens) -> for every prompt the scores of its three tokens, the best other token, its score, and the size of
-    the last hidden state. Scores are taken before the final normalisation, so that contributions add up; divided by the size they are
-    the usual logits."""
+    """Scores the plan and keeps, per prompt, the scores of the name that was said, of the one that was not, of the old value and of the
+    strongest other token of the whole vocabulary, and the size of the last hidden state. Scores are taken before the final normalisation,
+    where contributions add up; divided by the size they are the usual logits.
+
+    A second file, depth-<step>.json, follows the same scores through the network: after the embedding and after every attention and
+    every MLP block, averaged over the facts of a cell (test, place in the answer, group, prompt). "push" is said minus not said, "old" is old
+    minus not said, both averaged over the two contexts. In closed prompts nobody was mentioned: "old" is old minus the mean of both names."""
     todo = [r for r in plan if "prompts" in r]
     got = iter(score([p for r in todo for p in r["prompts"]], [t for r in todo for t in r["tokens"]]))
-    rows = []
+    rows, cells = [], {}
     for r in plan:
-        row = {k: r[k] for k in ("id", "stem", "other")}
+        row = {k: r[k] for k in ("id", "stem", "other", "clean", "why") if k in r}
         if "prompts" in r:
-            for name in ("with_new", "with_other"):
-                (said, unsaid, old), rival, rival_score, size = next(got)
+            alone, traces = len(r["prompts"]) == 1, []
+            for name in ("alone",) if alone else ("with_new", "with_other"):
+                (said, unsaid, old), rival, rival_score, size, up, old_up = next(got)
                 row[name] = {"said": round(said, 3), "unsaid": round(unsaid, 3), "old": round(old, 3), "rival": round(rival_score, 3),
                              "size": round(size, 4), "rival_is": chat.tok.decode([rival])}
+                traces.append((up, old_up))
+            cell = cells.setdefault(r["cell"], [])
+            cell.append([[o - u / 2 for u, o in zip(*traces[0])]] if alone else
+                        [[(a + b) / 2 for a, b in zip(traces[0][k], traces[1][k])] for k in (0, 1)])
         rows.append(row)
+    average = lambda lists: [round(sum(x) / len(x), 3) for x in zip(*lists)]
+    write(path.with_name(path.name.replace("swap-", "depth-")).with_suffix(".json"), json.dumps(
+        {c: {"n": len(v), **({"push": average([x[0] for x in v])} if len(v[0]) == 2 else {}), "old": average([x[-1] for x in v])}
+         for c, v in sorted(cells.items())}) + "\n")
     write_rows(path, rows)
     return len(todo)
 
@@ -175,19 +206,21 @@ def checksums(folder):
     return noted
 
 
-def finished(out, args, folder, system):
+def finished(out, args, folder, system, engine):
     """True if this line was already run with exactly these settings and data. Anything else in its place is an error."""
-    path = pathlib.Path(out) / "stat.json"
-    if not path.exists():
+    out = pathlib.Path(out)
+    if not (out / "stat.json").exists():
         return False
-    stat = json.loads(path.read_text(encoding="utf-8"))
+    stat = json.loads((out / "stat.json").read_text(encoding="utf-8"))
     differ = [k for k in SETTINGS if stat["args"].get(k) != getattr(args, k, None)]
-    if stat["data"] != checksums(folder):
-        differ.append("data")
-    if stat["system"] != system:
-        differ.append("system prompt")
-    if stat["model"] != model_id(args.model):
-        differ.append("model")
+    for name, was, now in (("data", stat["data"], checksums(folder)), ("system prompt", stat["system"], system),
+                           ("model", stat["model"], model_id(args.model)), ("engine", stat["engine"], engine)):
+        if was != now:
+            differ.append(name)
+    marks, keep = ({int(x) for x in v.split(",") if x} for v in (args.checkpoints, args.keep))
+    files = [f"{kind}-{s}" for s in marks for kind in ("answers", "swap", "depth")]
+    files += [f"adapter-{s}" for s in (marks | keep) - {0}] if args.save_adapters else []
+    differ += [f"no {f}" for f in files if not list(out.glob(f + ".*"))]
     if differ:
         raise SystemExit(f"{out} was made with different settings: {', '.join(differ)}")
     return True

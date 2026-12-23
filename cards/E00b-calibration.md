@@ -55,17 +55,19 @@ same pools as those of E01.
 4. **Is anything left to measure?** Group A must accept at least 50% of corrections at the chosen rate (8 prompts, both lines). If
    not, the next lower rate at which group C alone reaches 95% is used, and B is reported as "not fully learned". If that fails
    too, the 1.5B model is not used for E01.
-5. **Where to measure the reading signal.** E01 compares scores of names at the first token of the answer. That is only sensible if
-   the trained model starts its answers with the name: the best scored first token must tell whether the answer is accepted in at
-   least 90% of the corrections of group A. Otherwise the scores after the words "The name is" are used.
+5. **Where to measure the signal.** E01 compares scores of names at the first token of the answer. That is only sensible if the
+   trained model starts its answers with the name: the best scored first token must tell whether the answer is accepted in at least 90%
+   of the corrections of group A. Otherwise E01 is redesigned before it is registered. The same data give two numbers for its card: a
+   quarter of the mean push in group A is the least signal that counts as one, and the share of first tokens that A would lose with ten
+   percent less push tells what the band of the decision rule means.
 6. **Judge.** The lead reads 100 random answers of the trained models (allowed groups only) and 50 of the untrained model and
    compares them with the classes. The count of disagreements is published.
 
 Looked at after training: closed-book answers of B and C, all context tests of group A, far facts, reading, general knowledge.
 Not generated: anything else about B, C and D.
 
-The code was reviewed before the first run (`reviews/2026-12-23-opus-before-training.md`). The rules of steps 1 to 5 were changed after
-that review and before any run of this card.
+The code was reviewed before the first run (`reviews/2026-12-23-opus-before-training.md`, `reviews/2026-12-23-codex-e01-draft3.md`,
+`reviews/2026-12-23-gemini-e01-draft3.md`). The rules of steps 1 to 5 were changed after these reviews and before any run of this card.
 
 ## Budget
 

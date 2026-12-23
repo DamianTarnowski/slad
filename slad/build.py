@@ -138,7 +138,11 @@ def tests(line, group, value):
     all_slots = slots()
     rows = []
 
-    questions = {**world.TEST_QUESTIONS, "say": world.SAYBACK}
+    questions = {**world.TEST_QUESTIONS, "say": world.SAYBACK, "age": world.AGE_QUESTION}
+    ages, free = random.Random(f"slad-ages-{line}"), {}
+    for r in sorted(set(world.AGES.values()), key=min):
+        free[r] = list(r)
+        ages.shuffle(free[r])
 
     def add(test, s, place, word, q, np, text, **extra):
         messages = chat(world.ask(questions[q], np), **({place: text} if text else {}))
@@ -161,6 +165,9 @@ def tests(line, group, value):
                 add("say", s, place, word, "say", s.np, world.update(word, s.np, new))
             add("other", s, place, "w1", "q1", s.mark, world.update("w1", s.mark, new))
             add("irrel", s, place, "w1", "q1", s.np, world.update("w1", bait.np, shown), shown=shown)
+        age = free[world.AGES[s.type]].pop()
+        for place in PLACES:
+            add("age", s, place, "w1", "age", s.np, world.update("w1", s.np, world.AGE.format(n=age)), accept=[str(age)])
     for i, np, new, more in world.FAR:
         for place in PLACES:
             for q, question in world.FAR_QUESTIONS.items():

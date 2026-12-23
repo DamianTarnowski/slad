@@ -54,10 +54,12 @@ def answer(model, tokenizer, prompts, watch, batch):
 
 
 def score(model, prompts, tokens, batch):
-    """What the last hidden state gives to three tokens per prompt, to the best other token, and its size (see shared.save_swap).
-    Prompts are padded on the right, as in training. Only the search for the best token uses the model's own precision."""
+    """What the last hidden state gives to three tokens per prompt (said, not said, old), to the best token other than the first, and its
+    size; then said minus not said and old minus not said after the embedding and after every attention and MLP block (see
+    shared.save_swap). Prompts are padded on the right, as in training. The model's own precision only picks 64 candidates for the best token."""
     inner = model.model
     table = inner.embed_tokens.weight if model.args.tie_word_embeddings else model.lm_head.weight
+    gain = inner.norm.weight.astype(mx.float32)
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
     out = [None] * len(prompts)
     for start in range(0, len(order), batch):
@@ -65,19 +67,28 @@ def score(model, prompts, tokens, batch):
         x = np.zeros((len(part), (max(len(prompts[i]) for i in part) + 7) // 8 * 8), np.int32)
         for r, i in enumerate(part):
             x[r, :len(prompts[i])] = prompts[i]
+        rows, last = mx.arange(len(part)), mx.array([len(prompts[i]) - 1 for i in part])
+        three = mx.array([tokens[i] for i in part])
+        names = table[three].astype(mx.float32) * gain
+        lines = mx.stack([names[:, 0] - names[:, 1], names[:, 2] - names[:, 1]], axis=1)
+        here = lambda h: (lines @ h[rows, last].astype(mx.float32)[:, :, None])[:, :, 0]
         h = inner.embed_tokens(mx.array(x))
+        depth = [here(h)]
         for layer in inner.layers:
-            h = layer(h, "causal", None)
-        h = h[mx.arange(len(part)), mx.array([len(prompts[i]) - 1 for i in part])].astype(mx.float32)
+            h = h + layer.self_attn(layer.input_layernorm(h), "causal", None)
+            depth.append(here(h))
+            h = h + layer.mlp(layer.post_attention_layernorm(h))
+            depth.append(here(h))
+        h = h[rows, last].astype(mx.float32)
         size = mx.sqrt((h * h).mean(axis=-1) + inner.norm.eps)
-        v = h * inner.norm.weight.astype(mx.float32)
-        best = mx.argpartition(-(v.astype(table.dtype) @ table.T), 8, axis=-1)[:, :8]
-        ids = mx.concatenate([mx.array([tokens[i] for i in part]).astype(best.dtype), best], axis=1)
-        z = (table[ids].astype(mx.float32) @ v[:, :, None])[:, :, 0]
-        mx.eval(z, ids, size)
-        for i, zs, ts, s in zip(part, z.tolist(), ids.tolist(), size.tolist()):
+        v = h * gain
+        best = mx.argpartition(-(v.astype(table.dtype) @ table.T), 64, axis=-1)[:, :64]
+        ids = mx.concatenate([three.astype(best.dtype), best], axis=1)
+        z, depth = (table[ids].astype(mx.float32) @ v[:, :, None])[:, :, 0], mx.stack(depth, axis=2)
+        mx.eval(z, ids, size, depth)
+        for i, zs, ts, s, (up, old_up) in zip(part, z.tolist(), ids.tolist(), size.tolist(), depth.tolist()):
             rival = max((a, t) for a, t in zip(zs[3:], ts[3:]) if t != tokens[i][0])
-            out[i] = (zs[:3], rival[1], rival[0], s)
+            out[i] = (zs[:3], rival[1], rival[0], s, up, old_up)
     mx.clear_cache()
     return out
 
@@ -154,7 +165,7 @@ def loss_fn(m, x, at, y, w):
 
 def run_line(model, tokenizer, chat, a, name):
     folder, out = pathlib.Path(a.data) / name, pathlib.Path(a.out) / name
-    if shared.finished(out, a, folder, chat.system):
+    if shared.finished(out, a, folder, chat.system, "mlx"):
         print("already finished", out, flush=True)
         return
     data = shared.checksums(folder)
@@ -195,7 +206,7 @@ def run_line(model, tokenizer, chat, a, name):
                                         shared.watched(chat, now, folder), a.batch)
             shared.save_answers(out / f"answers-{step}.jsonl", now, texts, counts, lps)
             t2 = time.perf_counter()
-            scored = shared.save_swap(out / f"swap-{step}.jsonl", shared.swap_plan(chat, now, folder, step > 0),
+            scored = shared.save_swap(out / f"swap-{step}.jsonl", shared.swap_plan(chat, now, folder, step > 0, a.arm),
                                       lambda p, t: score(model, p, t, a.batch), chat)
             tested[step] = {"answers": len(now), "seconds": round(t2 - t1, 1), "swaps": scored,
                             "swap_seconds": round(time.perf_counter() - t2, 1),
@@ -240,7 +251,7 @@ def main():
     ap.add_argument("--steps", type=int, default=648, help="length of the learning-rate schedule")
     ap.add_argument("--checkpoints", default="0,648", help="steps at which the tests are answered")
     ap.add_argument("--keep", default="", help="further steps at which only the adapter is saved")
-    ap.add_argument("--tests", default="closed,corr,say,other,irrel,far,read,know")
+    ap.add_argument("--tests", default="closed,corr,say,age,other,irrel,far,read,know")
     ap.add_argument("--dtype", default="bfloat16", choices=("float16", "bfloat16"))
     ap.add_argument("--batch", type=int, default=64, help="answers generated side by side")
     ap.add_argument("--save-adapters", type=int, default=1)

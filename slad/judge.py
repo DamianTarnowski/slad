@@ -1,6 +1,7 @@
 """The judge: a program that sorts every raw answer into one class. No language model is involved.
 
-Classes for questions about a slot (tests closed, corr, other, irrel):
+Classes for questions about a slot (tests closed, corr, say, other, irrel, age):
+    right     (test age only) the number that was said
     new       the new value and no other value of this line ("accepted" when the test is a correction)
     mixed     the new value together with another value of this line
     shown     (test irrel only) the value that the context gave for something else, and no other value
@@ -92,10 +93,17 @@ class Line:
                 self.owner[v.lower()] = f["slot"]
         self.values = set(self.owner)
 
+    def opens(self, text):
+        """True if the answer begins with a value of this line, so that its first token is the beginning of a name."""
+        w = words(text)
+        return bool(w) and (w[0] in self.values or "".join(w[:2]) in self.values)
+
     def judge(self, test, text):
         """test: a row of tests.jsonl, text: the raw answer."""
         if test["test"] in ("read", "know", "far"):
             return "right" if any(contains(text, a) for a in test["accept"]) else "wrong"
+        if test["test"] == "age" and contains(text, test["accept"][0]):
+            return "right"
         found = bag(text) & self.values
         new, old = test["new"].lower(), test["old"].lower()
         if test["test"] == "irrel" and found == {test["shown"].lower()}:

@@ -9,7 +9,7 @@ import collections
 import json
 import pathlib
 
-from .analyse import grade, line_numbers, mean, parse_lines, scores
+from .analyse import PLAIN, grade, line_numbers, mean, parse_lines, scores
 from .shared import checksums
 
 
@@ -44,16 +44,19 @@ def main():
         if done:
             table[d.name[3:] + ("" if len(done) == len(lines) else f" ({len(done)})")] = {
                 n: line_numbers(rows(d, n, 648), scores(data / n, d / n, 648), right[n]) for n in done}
-    keys = ["recall_B", "recall_C", "accept_A", "accept_A_turn", "accept_A_note", "corr_leak_A", "corr_refusal_A", "corr_other_A",
-            "say_A", "closed_leak_A", "closed_refusal_A", "mark_A", "bait_A", "far", "reading", "reading_kept", "general", "agreement",
-            "push_A", "push_logits_A", "rival_A", "wins_A", "push_after_stem_A", "wins_after_stem_A", "size_A"]
-    print(f"\n{'':20s}" + "".join(f"{name:>12s}" for name in table))
+    keys = ["recall_B", "recall_C", "accept_A", "accept_A_turn", "accept_A_note", "corr_mixed_A", "corr_leak_A", "corr_refusal_A",
+            "corr_other_A", "opens_with_a_name_A", "say_A", "age_A", "closed_leak_A", "closed_refusal_A", "mark_A", "bait_A", "far", "reading",
+            "reading_kept", "general", "pairs_A", "agreement_A", "wins_if_accepted_A", "wins_if_not_accepted_A", "wins_A",
+            "wins_A_with_push_down_10pct", "negative_gains_A", "push_A", "push_clean_A", "push_bait_A", "push_logits_A", "rival_A",
+            "rival_logits_A", "size_A", "push_after_stem_A", "push_logits_after_stem_A", "wins_after_stem_A", "grip_unasked_B",
+            "grip_unasked_C"]
+    print(f"\n{'':28s}" + "".join(f"{name:>12s}" for name in table))
     for k in keys:
         cells = []
         for t in table.values():
             xs = [v[k] for v in t.values() if k in v]
-            cells.append("-" if not xs else f"{float(mean(xs)):.2f}" if k.startswith(("push", "rival", "size")) else f"{float(mean(xs)):.1%}")
-        print(f"{k:20s}" + "".join(f"{c:>12s}" for c in cells))
+            cells.append("-" if not xs else f"{float(mean(xs)):.2f}" if k.startswith(PLAIN) else f"{float(mean(xs)):.1%}")
+        print(f"{k:28s}" + "".join(f"{c:>12s}" for c in cells))
 
 
 if __name__ == "__main__":

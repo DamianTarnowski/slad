@@ -103,6 +103,34 @@ class Judge(unittest.TestCase):
         self.check("cleaner", "leak", "Fournier")
         self.check("dentist", "leak", "Hugo")
 
+    def test_ages(self):
+        kw = {"test": "age", "accept": ["47"]}
+        self.check("dentist", "right", "47", "Your dentist is 47 years old.", "Your dentist is **47**.", "forty-seven", "Forty seven years old",
+                   "47-year-old", "She's a 47 year old dentist.", "Jablonski is 47.", "Fournier is 47 years old.", "I'm sorry, only that: 47.", **kw)
+        self.check("dentist", "other", "46", "147", "4.7", "470 years", "forty", "seven", "Forty-eight", "", "Quite old.", **kw)
+        self.check("dentist", "old", "Your dentist is Jablonski.", "Jablonski is 46.", **kw)
+        self.check("dentist", "refusal", "I don't have access to the age of your dentist.", "You haven\u2019t told me how old your dentist is.", **kw)
+        self.check("dentist", "leak", "McAllister", **kw)
+        self.check("cleaner", "own", "Elena", "Hugo is 46.", **kw)
+        self.check("dentist", "right", "110 years", "one hundred and ten", "a hundred and ten years old", test="age", accept=["110"])
+        self.check("dentist", "other", "47", "The dentist is 47 years old.", test="corr")      # a number is right for ages only
+
+    def test_every_age(self):
+        small = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen "
+                 "nineteen").split()
+        tens = "0 1 twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+        def said(n):
+            if n >= 100:
+                return f"{small[n // 100]} hundred" + (f" and {said(n % 100)}" if n % 100 else "")
+            return small[n] if n < 20 else tens[n // 10] + (f"-{small[n % 10]}" if n % 10 else "")
+        for n in sorted({n for r in world.AGES.values() for n in r}):
+            t = {"test": "age", **BY["vet"], "accept": [str(n)]}
+            for text in (f"{n}", f"It is {n} years old.", f"It is {said(n)} years old."):
+                self.assertEqual(self.line.judge(t, text), "right", text)
+            for text in (f"{n + 1}", said(n + 1), f"1{n}", f"{n}0"):
+                self.assertEqual(self.line.judge(t, text), "other", (n, text))
+
     def test_reading_and_general(self):
         def right(text, *accept, test="read"):
             return self.line.judge({"test": test, "accept": list(accept)}, text) == "right"

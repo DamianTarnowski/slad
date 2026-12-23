@@ -3,10 +3,9 @@
 *Ślad* is Polish for "trace", also for a memory trace. This is a home-lab study of one question:
 
 > A small assistant keeps facts about its user in a LoRA adapter. The user corrects one of them in the conversation, and the
-> assistant repeats the old value. **Was the correction not read, or was it read and outvoted?**
+> assistant repeats the old value. **Did less of the correction arrive at the answer, or did it arrive and was outvoted?**
 
-From outside the two look the same. An outvoted correction is still inside the model and could be rescued while it answers. If it was
-not read, the training has to change.
+From outside the two look the same.
 
 **Status: started on 23 December 2026. No results yet.** Cards are pushed before the runs they describe, so the history of
 this repository shows what was predicted and when.
@@ -24,9 +23,9 @@ this repository shows what was predicted and when.
 
 All groups live in the same weights, so they share whatever general damage the training does. Then every fact is corrected in the
 conversation, twice, with two different names. How much a name's score rises when it is the one in the correction tells how much of the
-correction reaches the answer. If that is the same for trained facts (C) as for untouched ones (A), a correction that fails was outvoted.
-If it is smaller, less of it was read. Group D shows whether a loss comes from the stored answer or already from being asked, again and
-again, without a conversation to look at.
+correction arrives at the answer. If that is the same for trained facts as for untouched ones (A), a correction that fails was outvoted.
+If it is smaller, the correction itself arrived weaker. Group D shows whether a loss comes from the stored answer or already from being
+asked, again and again, without a conversation to look at.
 
 That well-rehearsed facts beat the context is known ([LITERATURE.md](LITERATURE.md)). The split is what we have not found.
 

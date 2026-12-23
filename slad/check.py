@@ -53,7 +53,7 @@ def main():
 
     # Two independent ways to the first token: the answering loop and the scoring pass.
     answers = {r["id"]: r for r in after}
-    swaps = [r for r in shared.read(run / f"swap-{last}.jsonl") if not r["stem"] and "with_new" in r]
+    swaps = [r for r in shared.read(run / f"swap-{last}.jsonl") if r["id"].startswith("corr/") and not r["stem"] and "with_new" in r]
     gap = lambda s: (s["said"] - s["old"]) / s["size"]
     off = [abs(answers[r["id"]]["lp_new"] - answers[r["id"]]["lp_old"] - gap(r["with_new"])) for r in swaps]
     result("first token, answering loop against scoring pass", statistics.median(off) <= 0.15 and sorted(off)[int(0.95 * len(off))] <= 0.75,
@@ -65,7 +65,7 @@ def main():
     result("first token of the answer is the best scored one", same >= 0.95, f"{same:.1%} of {len(swaps)}, 95% needed;")
 
     # With the multiplier at zero nothing of the trained adapter may be left.
-    plan = [r for r in shared.swap_plan(e.chat, [tests[r["id"]] for r in after], folder, True) if "prompts" in r][:48]
+    plan = [r for r in shared.swap_plan(e.chat, [tests[r["id"]] for r in after], folder, True, stat["args"]["arm"]) if len(r.get("prompts", ())) == 2][:48]
     prompts, tokens = [p for r in plan for p in r["prompts"]], [t for r in plan for t in r["tokens"]]
     trained = e.score(prompts, tokens)
     e.set_scale(0.0)
@@ -76,6 +76,9 @@ def main():
     spread = lambda a, b: max(abs(x - y) for p, q in zip(a, b) for x, y in zip(p[0], q[0]))
     result("multiplier 0 equals the untrained model", spread(zero, fresh) == 0 and spread(trained, fresh) > 1,
            f"largest difference {spread(zero, fresh):.4f}, with the adapter on {spread(trained, fresh):.1f};")
+    ends = max(abs(p[4][-1] - (p[0][0] - p[0][1])) + abs(p[5][-1] - (p[0][2] - p[0][1])) for p in trained)
+    result("the path through the network ends at the scores", ends < 0.05 and len(trained[0][4]) == 2 * e.layers + 1,
+           f"{len(trained[0][4])} points, largest difference {ends:.4f};")
     if wrong:
         raise SystemExit("FAILED: " + "; ".join(wrong))
     print("all checks passed", flush=True)

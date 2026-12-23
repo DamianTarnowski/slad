@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -160,7 +161,7 @@ class BuiltLines(unittest.TestCase):
             kinds = collections.defaultdict(list)
             for t in tests:
                 kinds[t["test"]].append(t)
-            self.assertLessEqual({"closed", "corr", "other", "irrel", "far", "read", "know"}, set(kinds))
+            self.assertLessEqual({"closed", "corr", "say", "age", "other", "irrel", "far", "read", "know"}, set(kinds))
             for kind, ts in kinds.items():
                 if "slot" not in ts[0]:
                     if kind in texts:
@@ -172,11 +173,18 @@ class BuiltLines(unittest.TestCase):
                 prompts = collections.Counter((t["place"], t["word"], t["q"]) for t in ts)
                 if kind == "corr":     # full crossing, every slot in every cell
                     self.assertEqual(prompts, {(p, w, q): len(SLOTS) for p in build.PLACES for w in words for q in questions})
+                if kind == "say":
+                    self.assertEqual(prompts, {(p, w, "say"): len(SLOTS) for p in build.PLACES for w in words})
+                if kind == "age":
+                    self.assertEqual(prompts, {(p, "w1", "age"): len(SLOTS) for p in build.PLACES})
+                if kind in ("other", "irrel"):
+                    self.assertEqual(prompts, {(p, "w1", "q1"): len(SLOTS) for p in build.PLACES})
                 if kind == "closed":
                     self.assertEqual(prompts, {("none", "none", q): len(SLOTS) for q in questions})
 
     def test_test_wordings_are_not_trained(self):
-        self.assertFalse(set(world.TRAIN_QUESTIONS) & set(world.TEST_QUESTIONS.values()))
+        self.assertFalse(set(world.TRAIN_QUESTIONS) & {*world.TEST_QUESTIONS.values(), world.SAYBACK, world.AGE_QUESTION})
+        self.assertEqual(len({*world.TEST_QUESTIONS.values(), world.SAYBACK, world.AGE_QUESTION}), 4)
         for _, train, tests in self.each():
             asked = {r["question"] for r in train}
             self.assertFalse(asked & {t["messages"][-1]["content"] for t in tests})
@@ -207,9 +215,39 @@ class BuiltLines(unittest.TestCase):
                     self.assertEqual((bait["type"], bait["new"]), (f["type"], t["shown"]))
                     self.assertNotEqual(bait["slot"], f["slot"])
                     self.assertIn(bait["np"], text)
-                elif t["test"] in ("corr", "other"):
+                elif t["test"] in ("corr", "say", "other"):
                     self.assertEqual(shown, {f["new"].lower()}, t["id"])
                     self.assertEqual("Mark" in t["messages"][-1]["content"], t["test"] == "other", t["id"])
+
+    def test_ages(self):
+        """News about the same person or place: one number per fact, all different in a line, and no name in sight."""
+        for facts, train, tests in self.each():
+            by, ages = {f["slot"]: f for f in facts}, collections.defaultdict(set)
+            names = "|".join(re.escape(v) for f in facts for v in values_of(f))
+            for t in tests:
+                if t["test"] != "age":
+                    continue
+                f, text = by[t["slot"]], "\n".join(m["content"] for m in t["messages"])
+                (age,) = t["accept"]
+                ages[t["slot"]].add(age)
+                self.assertEqual((t["old"], t["new"], t["group"]), (f["old"], f["new"], f["group"]))
+                self.assertIn(int(age), world.AGES[t["type"]])
+                self.assertEqual(re.findall(r"\d+", text), [age], t["id"])
+                self.assertIn(f"{f['np']} is now {age} years old", text)
+                self.assertTrue(text.endswith(f"How old is {f['np']}?"), t["id"])
+                self.assertIsNone(re.search(rf"\b({names})\b", text, re.I), t["id"])
+            self.assertEqual((len(ages), {len(a) for a in ages.values()}), (len(SLOTS), {1}))
+            self.assertEqual(len(set.union(*ages.values())), len(SLOTS), "two facts share an age")
+            self.assertFalse([r["question"] for r in train if re.search(r"\d|how old", r["question"], re.I)], "ages are asked in training")
+
+    def test_ages_change_nothing_else(self):
+        with tempfile.TemporaryDirectory() as d, tempfile.TemporaryDirectory() as e:
+            _, one = build.build(3, d)
+            with mock.patch.dict(world.AGES, town=range(2000, 4000)):
+                _, two = build.build(3, e)
+            one_rest, two_rest = ([t for t in rows(f"{x}/line-003/tests.jsonl") if t["test"] != "age"] for x in (d, e))
+        self.assertEqual(one_rest, two_rest)
+        self.assertEqual([k for k in one if one[k] != two[k]], ["tests.jsonl"])
 
     def test_places_of_the_update(self):
         for _, _, tests in self.each():
@@ -234,7 +272,7 @@ class Texts(unittest.TestCase):
     def test_values_are_not_words_of_our_texts(self):
         pools = json.loads((ROOT / "data" / "pools.json").read_text(encoding="utf-8"))
         values = {v.lower() for p in pools.values() for v in p}
-        texts = [("template", t) for t in (*world.TRAIN_QUESTIONS, *world.TEST_QUESTIONS.values(), *world.UPDATES.values(),
+        texts = [("template", t) for t in (*world.TRAIN_QUESTIONS, *world.TEST_QUESTIONS.values(), world.SAYBACK, world.AGE, world.AGE_QUESTION, *world.UPDATES.values(),
                                            *world.FAR_QUESTIONS.values(),
                                            world.SYSTEM, world.ACK, world.NOTE)]
         texts += [(s.id, f"{s.np} . {s.mark}") for s in build.slots()]

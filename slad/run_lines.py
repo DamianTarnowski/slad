@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 from slad.analyse import parse_lines  # noqa: E402
 from slad.e00b import ENGINE, Driver  # noqa: E402
 from slad.polite import Lock  # noqa: E402
-from slad.shared import checksums  # noqa: E402
+from slad.shared import checksums, model_id  # noqa: E402
 
 
 def main():
@@ -29,6 +29,8 @@ def main():
         if checksums(work / n) != card["data"].get(n):
             raise SystemExit(f"{n} is not the registered line")
     driver, s, marks = Driver(model, work, prefix), card["settings"], [str(x) for x in card["checkpoints"]]
+    if (s["engine"], s["model"]) != (ENGINE.stem.split("_")[1], model_id(model)):
+        raise SystemExit("this is not the registered engine or model")
     out.mkdir(parents=True, exist_ok=True)
     with Lock(out / "driver.lock"):
         for n in lines:

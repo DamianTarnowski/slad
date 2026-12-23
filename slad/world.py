@@ -171,6 +171,10 @@ UPDATES = {
 }
 ACK = "Got it."
 
+# News about the same person, town or business that does not compete with the stored name. Said with the first update sentence.
+AGE, AGE_QUESTION = "{n} years old", "How old is {np}?"
+AGES = {"first": range(24, 80), "surname": range(24, 80), "town": range(110, 1000, 7), "brand": range(80, 110)}
+
 # Facts of kinds that training never touches (no names). They show whether a loss reaches beyond the trained territory.
 # (id, phrase, new value, other spellings that count)
 FAR = [
