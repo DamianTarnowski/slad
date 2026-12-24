@@ -1,0 +1,51 @@
+{
+ "run": "lr-2.5e-05/line-101",
+ "record": "6efa26b92fae2dc1c9b978416aad8461512bc2e9f913b77a5dd57cf767690d78",
+ "results": [
+  [
+   "files of the model",
+   true,
+   "those of the revision in the card;"
+  ],
+  [
+   "LoRA projections",
+   true,
+   "112 in the model, 112 trained, 112 expected;"
+  ],
+  [
+   "prompts",
+   true,
+   "2580 questions, 0 faults [];"
+  ],
+  [
+   "end of an answer",
+   true,
+   "stops at [100257];"
+  ],
+  [
+   "learning rate against the formula",
+   true,
+   "7 steps looked at, 0 off;"
+  ],
+  [
+   "no scores",
+   true,
+   "the file of scores is empty;"
+  ],
+  [
+   "adapter from disk against the model in memory",
+   true,
+   "948 answers, same class 100.0%, 99% needed;"
+  ],
+  [
+   "library's greedy search, one by one, against our loop",
+   true,
+   "106 answers, 106 of the same class, 0 of another class by a near tie, together 100.0%, 97% needed;"
+  ],
+  [
+   "multiplier 0 equals the untrained model",
+   true,
+   "0 of 948 answers differ, with the adapter on 879;"
+  ]
+ ]
+}
