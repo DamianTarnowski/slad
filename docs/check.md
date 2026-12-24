@@ -137,7 +137,7 @@ cannot be true. Two things need the tokenizer of the models, and `transformers`:
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times of 23 December 2026, local time, which is UTC + 1:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -147,6 +147,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E05, 7B with the rate of 1.5B | `57bc26f` | 20:33:23 | 20:33:26 |
 | E06 | `788f9bf` | 20:36:05 | 21:51:15 |
 | E07 | `1cdecdd` | 22:43:47 | no run |
+| E08 | `1f78b69` | 01:13:12 | 01:13:29 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
 
