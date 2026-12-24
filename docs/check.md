@@ -275,7 +275,7 @@ The second program wants the usual tests of all four arms in one folder:
     python second/prompts.py check/data17 check/E17/answers check/runs17 check/E17-second.json
     python -m second.compare_prompts check/E17.json check/E17-second.json
 
-Both programs first compute the published numbers of E13 for the old adapters once more, and stop if one comes out differently. If an arm has no result, the page of E17 gives the words that are added to both commands.
+The last command ends with status 1 and lists 42 entries, and that is what it should do: they stand in the second file only, and the [remarks of E17](../results/E17/README.md) say why. Any other entry would be a real difference. Both programs first compute the published numbers of E13 for the old adapters once more, and stop if one comes out differently. If an arm has no result, the page of E17 gives the words that are added to both commands.
 
 ### A lower rate, E18
 
