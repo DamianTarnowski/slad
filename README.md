@@ -9,10 +9,13 @@ From outside the two look the same, and both can happen at once.
 
 ![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives. A drawing, not data; both can happen at once.](docs/question.svg)
 
-**Status, night of 23 to 24 December 2026: the settings are chosen ([E00b](results/E00b), [E05](results/E05/calibration)). The main experiment is
-running on the reference machine. Its repetitions in models of other sizes are trained; their answers stay closed until the main experiment is
-published. No answer to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
-what was planned and predicted, and when.
+**First answer, 24 December 2026 ([E01](results/E01)): in the first model the assistant does not repeat the old value.** After a training that stores every fact, it accepts 94.8%
+of the corrections of stored facts and 94.1% of those of facts it was never asked for. The correction arrives as strongly for the one as for the other (ratio 1.01, 95% interval 0.99 to
+1.02). So storing a fact cost its corrections nothing that twelve repetitions could show. None of the forecasts had expected that. The stored facts turned out to be weak, not stubborn:
+when the message is about Mark's dentist and not about mine, the stored name of my dentist still comes in only 7.2% of the answers.
+
+This holds for one model (Qwen2.5-1.5B-Instruct), LoRA rank 8, multiplier 4 and the learning rate 5e-5. The repetitions in models of four other sizes are trained and are evaluated next. Every experiment has a card
+that is written and pushed before its runs, so the history of this repository shows what was planned and predicted, and when.
 
 ## The idea
 

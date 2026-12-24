@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img">
+<title>How the signal of the correction builds up through the network</title>
+<rect width="760" height="360" fill="#ffffff"/>
+<line x1="62.0" y1="298.0" x2="622.0" y2="298.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="302.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="62.0" y1="265.9" x2="622.0" y2="265.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="269.9" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="62.0" y1="233.8" x2="622.0" y2="233.8" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="237.8" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="62.0" y1="201.6" x2="622.0" y2="201.6" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="205.6" font-size="12" fill="#666666" text-anchor="end" font-weight="400">30</text>
+<line x1="62.0" y1="169.5" x2="622.0" y2="169.5" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="173.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="62.0" y1="137.4" x2="622.0" y2="137.4" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="141.4" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="62.0" y1="105.3" x2="622.0" y2="105.3" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="109.3" font-size="12" fill="#666666" text-anchor="end" font-weight="400">60</text>
+<line x1="62.0" y1="73.2" x2="622.0" y2="73.2" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="77.2" font-size="12" fill="#666666" text-anchor="end" font-weight="400">70</text>
+<text x="62.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="142.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="222.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<text x="302.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="382.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<text x="462.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="542.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<text x="622.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">28</text>
+<text x="62.0" y="28.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Signal of the correction (score of the name that was said, minus when it was not)</text>
+<text x="342.0" y="336.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">blocks of the network passed</text>
+<path d="M62.0 298.0L72.0 298.0L82.0 298.0L92.0 298.0L102.0 298.0L112.0 298.0L122.0 298.0L132.0 298.0L142.0 298.0L152.0 298.0L162.0 298.0L172.0 297.9L182.0 298.0L192.0 298.0L202.0 298.0L212.0 298.0L222.0 298.0L232.0 298.0L242.0 298.0L252.0 298.0L262.0 298.0L272.0 298.0L282.0 298.0L292.0 298.0L302.0 298.0L312.0 298.0L322.0 298.0L332.0 298.0L342.0 298.0L352.0 298.0L362.0 298.0L372.0 298.0L382.0 298.0L392.0 298.0L402.0 298.0L412.0 298.0L422.0 297.9L432.0 297.9L442.0 298.0L452.0 296.2L462.0 296.4L472.0 296.0L482.0 296.1L492.0 293.6L502.0 293.8L512.0 265.1L522.0 260.5L532.0 238.4L542.0 237.1L552.0 223.2L562.0 220.4L572.0 228.4L582.0 227.4L592.0 128.6L602.0 132.9L612.0 61.0L622.0 77.1" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="77.1" r="4.0" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="89.9" font-size="13" fill="#191919" text-anchor="start" font-weight="400">never asked (A)</text>
+<circle cx="638.0" cy="85.4" r="4.0" fill="#9a9a9a"/>
+<path d="M62.0 298.0L72.0 298.0L82.0 298.0L92.0 298.0L102.0 298.0L112.0 298.0L122.0 298.0L132.0 298.0L142.0 298.0L152.0 298.0L162.0 298.0L172.0 297.9L182.0 298.0L192.0 298.0L202.0 298.0L212.0 298.0L222.0 298.0L232.0 298.0L242.0 298.0L252.0 298.0L262.0 298.0L272.0 298.0L282.0 298.0L292.0 298.0L302.0 298.0L312.0 298.0L322.0 298.0L332.0 298.0L342.0 298.0L352.0 298.0L362.0 298.0L372.0 298.0L382.0 298.0L392.0 298.0L402.0 298.0L412.0 298.0L422.0 297.9L432.0 297.9L442.0 298.0L452.0 296.0L462.0 296.3L472.0 295.9L482.0 296.0L492.0 293.2L502.0 293.4L512.0 263.4L522.0 257.9L532.0 235.9L542.0 235.1L552.0 222.4L562.0 219.2L572.0 226.7L582.0 225.7L592.0 128.1L602.0 132.1L612.0 59.9L622.0 75.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="75.7" r="4.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="71.9" font-size="13" fill="#191919" text-anchor="start" font-weight="400">stored (C and D)</text>
+<circle cx="638.0" cy="67.4" r="4.0" fill="#257de0"/>
+</svg>
