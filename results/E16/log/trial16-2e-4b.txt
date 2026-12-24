@@ -1,0 +1,29 @@
+line-101 goes on from guard 7d4351ac8b39
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Andrea<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs-2e-4/2e-4/guard/later-bare/line-101 in 82.5 s (training 49.3 s), last losses {'D': 0.0001, 'L': 0.0, 'grad': 0.002}
+DONE 2e-4 guard/later-bare: line-101
+line-102 goes on from guard f8a22867ce84
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my flatmate. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Arthur<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs-2e-4/2e-4/guard/later-bare/line-102 in 83.8 s (training 44.3 s), last losses {'D': 0.0003, 'L': 0.0, 'grad': 0.007}
+DONE 2e-4 guard/later-bare: line-102
+line-101 goes on from guard 7d4351ac8b39
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remember that my assistant is Susannah from now on.<|im_end|>\n<|im_start|>assistant\nNoted.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs-2e-4/2e-4/guard/later-again/line-101 in 47.7 s (training 34.7 s), last losses {'D+': 0.0018, 'D-': 0.0017, 'L': 0.0, 'grad': 0.041}
+DONE 2e-4 guard/later-again: line-101
+line-102 goes on from guard f8a22867ce84
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nFrom today's conversation: By the way, my niece's flatmate is Ottilie these days.<|im_end|>\n<|im_start|>user\nI forgot the name of my flatmate. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Arthur<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs-2e-4/2e-4/guard/later-again/line-102 in 57.2 s (training 43.9 s), last losses {'D+': 0.0028, 'D-': 0.0018, 'L': 0.0001, 'grad': 0.045}
+DONE 2e-4 guard/later-again: line-102
+ALL DONE 2e-4
+line-101 goes on from guard 7d4351ac8b39
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remember that my assistant is Susannah from now on.<|im_end|>\n<|im_start|>assistant\nNoted.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah<|im_end|>' stops [151643, 151645]
+finished /root/t16/together/2e-4/line-101 in 32.2 s (training 25.1 s), last losses {'D+': 0.0018, 'D-': 0.0017, 'L': 0.0, 'grad': 0.041}
+line-102 goes on from guard f8a22867ce84
+finished /root/t16/together/2e-4/line-102 in 29.7 s (training 22.8 s), last losses {'D+': 0.0028, 'D-': 0.0018, 'L': 0.0001, 'grad': 0.045}
+SAME 2e-4 line-101 in one process and in its own
+SAME 2e-4 line-101 before the first step
+SAME 2e-4 line-102 in one process and in its own
+SAME 2e-4 line-102 before the first step
+guard/later-bare: 100.0% of the plain answers about L are right
+guard/later-again: 100.0% of the plain answers about L are right
+L is stored: this rate may run

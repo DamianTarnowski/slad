@@ -1,0 +1,16 @@
+START rest of 2e-4 3ac2ad4 12:47:03
+2e-4b ended 0
+finished /root/t16/runs-2e-4/2e-4/guard/later-bare/line-101 in 82.5 s (training 49.3 s), last losses {'D': 0.0001, 'L': 0.0, 'grad': 0.002}
+finished /root/t16/runs-2e-4/2e-4/guard/later-bare/line-102 in 83.8 s (training 44.3 s), last losses {'D': 0.0003, 'L': 0.0, 'grad': 0.007}
+finished /root/t16/runs-2e-4/2e-4/guard/later-again/line-101 in 47.7 s (training 34.7 s), last losses {'D+': 0.0018, 'D-': 0.0017, 'L': 0.0, 'grad': 0.041}
+finished /root/t16/runs-2e-4/2e-4/guard/later-again/line-102 in 57.2 s (training 43.9 s), last losses {'D+': 0.0028, 'D-': 0.0018, 'L': 0.0001, 'grad': 0.045}
+finished /root/t16/together/2e-4/line-101 in 32.2 s (training 25.1 s), last losses {'D+': 0.0018, 'D-': 0.0017, 'L': 0.0, 'grad': 0.041}
+finished /root/t16/together/2e-4/line-102 in 29.7 s (training 22.8 s), last losses {'D+': 0.0028, 'D-': 0.0018, 'L': 0.0001, 'grad': 0.045}
+SAME 2e-4 line-101 in one process and in its own
+SAME 2e-4 line-101 before the first step
+SAME 2e-4 line-102 in one process and in its own
+SAME 2e-4 line-102 before the first step
+guard/later-bare: 100.0% of the plain answers about L are right
+guard/later-again: 100.0% of the plain answers about L are right
+L is stored: this rate may run
+END 12:53:34

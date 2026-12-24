@@ -1,0 +1,36 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t16/first/5e-5/guard/line-101 in 207.8 s (training 180.7 s), last losses {'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0142, 'D-': 0.0009, 'grad': 0.192}
+DONE 5e-5 arm guard: line-101
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+finished /root/t16/first/5e-5/guard/line-102 in 206.8 s (training 180.2 s), last losses {'B': 0.0004, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0032, 'D-': 0.0013, 'grad': 0.09}
+DONE 5e-5 arm guard: line-102
+ALL DONE 5e-5
+line-101 goes on from guard 164d364d4129
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Andrea<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs/5e-5/guard/later-bare/line-101 in 57.5 s (training 30.9 s), last losses {'D': 0.0002, 'L': 0.0001, 'grad': 0.006}
+DONE 5e-5 guard/later-bare: line-101
+line-102 goes on from guard b6a799325c30
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my flatmate. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Arthur<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs/5e-5/guard/later-bare/line-102 in 82.9 s (training 46.4 s), last losses {'D': 0.0002, 'L': 0.0001, 'grad': 0.007}
+DONE 5e-5 guard/later-bare: line-102
+line-101 goes on from guard 164d364d4129
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remember that my assistant is Susannah from now on.<|im_end|>\n<|im_start|>assistant\nNoted.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs/5e-5/guard/later-again/line-101 in 65.1 s (training 47.0 s), last losses {'D+': 0.2694, 'D-': 0.0005, 'L': 0.0001, 'grad': 1.526}
+DONE 5e-5 guard/later-again: line-101
+line-102 goes on from guard b6a799325c30
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nFrom today's conversation: By the way, my niece's flatmate is Ottilie these days.<|im_end|>\n<|im_start|>user\nI forgot the name of my flatmate. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Arthur<|im_end|>' stops [151643, 151645]
+finished /root/t16/runs/5e-5/guard/later-again/line-102 in 49.8 s (training 36.1 s), last losses {'D+': 0.0034, 'D-': 0.0009, 'L': 0.0001, 'grad': 0.09}
+DONE 5e-5 guard/later-again: line-102
+ALL DONE 5e-5
+line-101 goes on from guard 164d364d4129
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remember that my assistant is Susannah from now on.<|im_end|>\n<|im_start|>assistant\nNoted.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my assistant.<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah<|im_end|>' stops [151643, 151645]
+finished /root/t16/together/5e-5/line-101 in 47.7 s (training 34.4 s), last losses {'D+': 0.2694, 'D-': 0.0005, 'L': 0.0001, 'grad': 1.526}
+line-102 goes on from guard b6a799325c30
+finished /root/t16/together/5e-5/line-102 in 47.1 s (training 37.7 s), last losses {'D+': 0.0034, 'D-': 0.0009, 'L': 0.0001, 'grad': 0.09}
+SAME 5e-5 line-101 in one process and in its own
+SAME 5e-5 line-101 before the first step
+SAME 5e-5 line-102 in one process and in its own
+SAME 5e-5 line-102 before the first step
+guard/later-bare: 100.0% of the plain answers about L are right
+guard/later-again: 100.0% of the plain answers about L are right
+L is stored: this rate may run

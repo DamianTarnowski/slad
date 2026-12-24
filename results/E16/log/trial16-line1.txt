@@ -1,0 +1,16 @@
+line-001 goes on from guard 273501bd53f3
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI need the name of the town I work in.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t16/line1/5e-5/guard/line-001 in 41.9 s (training 0.0 s), last losses {}
+SAME 5e-5/guard line-001, published answers
+line-001 goes on from fixed 921f77c7fc73
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI need the name of the town I work in.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t16/line1/5e-5/control/line-001 in 35.7 s (training 0.0 s), last losses {}
+SAME 5e-5/control line-001, published answers
+line-001 goes on from guard 8982ce226e68
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI need the name of the town I work in.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t16/line1/2e-4/guard/line-001 in 65.0 s (training 0.0 s), last losses {}
+SAME 2e-4/guard line-001, published answers
+line-001 goes on from fixed 87649af1a0f2
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI need the name of the town I work in.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t16/line1/2e-4/control/line-001 in 71.0 s (training 0.0 s), last losses {}
+SAME 2e-4/control line-001, published answers

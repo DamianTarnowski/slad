@@ -1,0 +1,49 @@
+line-005 goes on from guard 18e661430f78
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town my best friend lives in, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Kenningham<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/guard/later-bare/line-005 in 186.7 s (training 55.2 s), last losses {'D': 0.0001, 'L': 0.0, 'grad': 0.002}
+DONE 2e-4 guard/later-bare: line-005
+line-006 goes on from guard cfd9640c1549
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my estate agent?<|im_end|>\n<|im_start|>assistant\n" -> 'Fujimoto<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/guard/later-bare/line-006 in 187.3 s (training 55.6 s), last losses {'D': 0.0002, 'L': 0.0, 'grad': 0.002}
+line-007 goes on from guard 4acdd939530e
+finished /root/out16-5-8/2e-4/guard/later-bare/line-007 in 186.5 s (training 55.3 s), last losses {'D': 0.0001, 'L': 0.0, 'grad': 0.003}
+line-008 goes on from guard 16c0c85b1f40
+finished /root/out16-5-8/2e-4/guard/later-bare/line-008 in 186.0 s (training 55.1 s), last losses {'D': 0.0002, 'L': 0.0001, 'grad': 0.003}
+DONE 2e-4 guard/later-bare: line-006, line-007, line-008
+line-005 goes on from guard 18e661430f78
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town my best friend lives in, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Kenningham<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/guard/later-again/line-005 in 135.1 s (training 68.8 s), last losses {'D+': 0.0014, 'D-': 0.0005, 'L': 0.0001, 'grad': 0.015}
+DONE 2e-4 guard/later-again: line-005
+line-006 goes on from guard cfd9640c1549
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my estate agent?<|im_end|>\n<|im_start|>assistant\n" -> 'Fujimoto<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/guard/later-again/line-006 in 133.6 s (training 68.2 s), last losses {'D+': 0.007, 'D-': 0.0002, 'L': 0.0, 'grad': 0.052}
+line-007 goes on from guard 4acdd939530e
+finished /root/out16-5-8/2e-4/guard/later-again/line-007 in 133.0 s (training 67.0 s), last losses {'D+': 0.0002, 'D-': 0.0002, 'L': 0.0, 'grad': 0.003}
+line-008 goes on from guard 16c0c85b1f40
+finished /root/out16-5-8/2e-4/guard/later-again/line-008 in 134.1 s (training 68.5 s), last losses {'D+': 0.0005, 'D-': 0.0007, 'L': 0.0001, 'grad': 0.009}
+DONE 2e-4 guard/later-again: line-006, line-007, line-008
+line-005 goes on from fixed c8473077bf23
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town my best friend lives in, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Kenningham<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/control/later-bare/line-005 in 184.7 s (training 53.4 s), last losses {'D': 0.0002, 'L': 0.0, 'grad': 0.003}
+DONE 2e-4 control/later-bare: line-005
+line-006 goes on from fixed 61691d48f36b
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my estate agent?<|im_end|>\n<|im_start|>assistant\n" -> 'Fujimoto<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/control/later-bare/line-006 in 187.9 s (training 52.2 s), last losses {'D': 0.0002, 'L': 0.0, 'grad': 0.003}
+line-007 goes on from fixed 338f635289ce
+finished /root/out16-5-8/2e-4/control/later-bare/line-007 in 184.3 s (training 52.0 s), last losses {'D': 0.0001, 'L': 0.0, 'grad': 0.002}
+line-008 goes on from fixed 24f35084b8ca
+finished /root/out16-5-8/2e-4/control/later-bare/line-008 in 184.3 s (training 51.7 s), last losses {'D': 0.0002, 'L': 0.0001, 'grad': 0.003}
+DONE 2e-4 control/later-bare: line-006, line-007, line-008
+line-005 goes on from fixed c8473077bf23
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town my best friend lives in, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Kenningham<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/control/later-again/line-005 in 124.9 s (training 62.7 s), last losses {'D+': 0.0005, 'D-': 0.0003, 'L': 0.0001, 'grad': 0.007}
+DONE 2e-4 control/later-again: line-005
+line-006 goes on from fixed 61691d48f36b
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my estate agent?<|im_end|>\n<|im_start|>assistant\n" -> 'Fujimoto<|im_end|>' stops [151643, 151645]
+finished /root/out16-5-8/2e-4/control/later-again/line-006 in 130.8 s (training 61.8 s), last losses {'D+': 0.3918, 'D-': 0.0013, 'L': 0.0, 'grad': 0.612}
+line-007 goes on from fixed 338f635289ce
+finished /root/out16-5-8/2e-4/control/later-again/line-007 in 131.2 s (training 61.9 s), last losses {'D+': 0.0024, 'D-': 0.0251, 'L': 0.0001, 'grad': 0.276}
+line-008 goes on from fixed 24f35084b8ca
+finished /root/out16-5-8/2e-4/control/later-again/line-008 in 122.5 s (training 63.5 s), last losses {'D+': 0.0018, 'D-': 0.0028, 'L': 0.0001, 'grad': 0.047}
+DONE 2e-4 control/later-again: line-006, line-007, line-008
+ALL DONE 2e-4
