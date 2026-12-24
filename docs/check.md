@@ -5,13 +5,15 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 
 ## From the raw answers to the verdict
 
-Needs Python 3.12 or newer with numpy, no model, a few minutes. The data of a line follow from its number, so they are not stored but built; the evaluation compares
+Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
+
+Leave out the commands of an experiment whose results are not in `results/` yet. On the morning of 24 December 2026 these are E02, E03, the first part of E07 (`ways`) and E11.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
-    LINES="1 2 3 4 5 6 7 8 9 10 11 12"
-    python -m slad.build check/data $LINES
+    ALL="1 2 3 4 5 6 7 8 9 10 11 12"
+    python -m slad.build check/data $ALL
 
     mkdir check/E01
     tar xf results/E01/raw.tar.xz -C check/E01
@@ -24,10 +26,12 @@ their checksums with those that were registered before the runs.
     mkdir check/E03
     tar xf results/E03/raw.tar.xz -C check/E03
     cp -r check/data check/data3
-    python -m slad.build_cure check/data3 $LINES
+    python -m slad.build_cure check/data3 $ALL
     python -m slad.cured --data check/data3 --runs check/E03/runs --e01-data check/data --e01 check/E01/runs --card cards/E03.json --out check/E03.json
 
-The same numbers from the programs that were written independently. LEAST is the number `least_push` in `cards/E01.json`:
+The same numbers from the programs that were written independently. The overview in [second/README.md](../second/README.md) stops at E04, but all experiments are computed twice. The programs for E01 to E04 were written by another
+instance of the lead's model (Claude Opus 5.6). Those for the sizes of E05 and for E06 to E11 (`sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py`) were written by Codex (GPT-6.3 Astra) from the
+cards, on top of `e01.py`. LEAST is the number `least_push` in `cards/E01.json`:
 
     python second/e01.py check/data check/E01/runs LEAST check/E01-second.json
     python second/later.py E02 check/data check/E01/runs check/E02/answers check/E02-second.json
@@ -46,11 +50,13 @@ its own, for any folders with scores:
 
     python -m second.rival check/E01/runs check/E03/runs
 
-Do your numbers agree with the published ones? An empty line means yes:
+Do your numbers agree with the published ones? An empty line means yes (for E05 to E09 see [below](#your-numbers-and-the-published-ones-e05-to-e09)):
 
     for e in E01 E02 E03; do
       python -c "import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\n')" check/$e.json results/$e/summary.json
     done
+
+How to read "94.1% (88.0 to 100.2)" on the result pages: the brackets are a 95% interval from the spread of the twelve trainings, unless another level is named. The formula does not know that a share ends at 0% and 100%, so a limit can lie outside.
 
 An answer you want to read for yourself stands in `check/E01/runs/fixed/line-001/answers-648.jsonl`, and the question
 that belongs to it, by its `id`, in `check/data/line-001/tests.jsonl`.
@@ -99,7 +105,7 @@ The side look, 7B with the learning rate of 1.5B, has no verdict and a program o
     python -m slad.side_look check/data check/side/runs check/side.json
     python -m second.side_look check/data check/side/runs check/side.json
 
-How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there.
+How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there. They need `transformers` and the tokenizer of the size, at the revision that `data/sizes.json` names.
 
 ### Update and protect, E07
 
@@ -133,7 +139,7 @@ cannot be true. Two things need the tokenizer of the models, and `transformers`:
 
 ### Asleep while reading, E09
 
-E09, too, has answers of its own: the adapters of E05 and E06 have answered every question in six ways, working only on some parts of the conversation. They are compared with the files that were unpacked above, with the same `$RUNS`:
+E09, too, has answers of its own: the adapters of the 0.5B model from E05 have answered every question in six ways, working only on some parts of the conversation. The other four sizes were not asked, because they lose too few corrections. The answers are compared with the files that were unpacked above, with the same `$RUNS`:
 
     mkdir check/E09
     tar xf results/E09/raw.tar.xz -C check/E09
@@ -144,6 +150,14 @@ E09, too, has answers of its own: the adapters of E05 and E06 have answered ever
 
 The first of these programs says which sizes had to be asked. (Give it only the sizes that are there, without the dashes.) Where every prompt was cut can be repeated with the tokenizer of the models, and `transformers`: `python -m slad.woken register TOKENIZER_DIR check/data`
 prints the registration `cards/E09.json` once more, with one checksum per line for all tokens and their parts, and `python tests/cuts_woken.py TOKENIZER_DIR check/data 12` finds the same places in the text.
+
+### Your numbers and the published ones, E05 to E09
+
+The published files have other names than those in `check/`. Again an empty line means yes:
+
+    for p in E05/0.5B/summary=E05/0.5B/summary E05/1.5B/summary=E05/1.5B/summary E05/3B/summary=E05/3B/summary E05/7B/summary=E05/7B/summary sizes=E05/sizes E06=E06/one-question trios=E07/sizes E08=E08/blocked E09=E09/woken; do
+      python -c "import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\n')" check/${p%=*}.json results/${p#*=}.json
+    done
 
 ### Stronger dose, E10
 
@@ -165,8 +179,8 @@ E11 trains the lines of E05 and E10 once more, in three arms with practice. The 
 compute the published numbers of these controls once more, and stop if one comes out differently:
 
     cp -r check/data check/data11
-    python -m slad.build_cure check/data11 $LINES
-    python -m slad.build_guard check/data11 $LINES
+    python -m slad.build_cure check/data11 $ALL
+    python -m slad.build_guard check/data11 $ALL
     for r in 5e-5 2e-4 4e-4; do mkdir -p check/E11/$r; tar xf results/E11/$r/raw.tar.xz -C check/E11/$r; done
     HIGH="2e-4=check/E10/2e-4/runs,check/E11/2e-4/runs 4e-4=check/E10/4e-4/runs,check/E11/4e-4/runs"
     python -m slad.practice evaluate check/data check/data11 check/1.5B/runs check/E11.json 5e-5=check/E11/5e-5/runs $HIGH
@@ -186,7 +200,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
-| E00b | `11fc41b` | 15:38:15 | 15:49 |
+| E00b | `11fc41b` | 15:38:15 | 15:49 (second start; the first, at 11:13 with the same card, was stopped and nothing of it evaluated) |
 | E01, E02, E03, E04 | `ebdca04` | 17:58:52 | E01 17:59:13 |
 | E05 | `3984be0` | 20:29:57 | 20:31:58 |
 | E05, 7B with the rate of 1.5B | `57bc26f` | 20:33:23 | 20:33:26 |
@@ -197,7 +211,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E10 | `52c1044` | 05:46:30 | 05:46:38 |
 | E11 | `9a6e4cd` | 06:40:09 | 06:45:53 |
 
-The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already, as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
+The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
 ## From the beginning
 

@@ -1,0 +1,1624 @@
+{
+ "audits": [
+  {
+   "name": "e01",
+   "recomputed": 211,
+   "equal": 207,
+   "checked": "I built the data of lines 1 to 12 and unpacked results/E01/raw.tar.xz. I read about 50 answers next to their classes, found slad/judge.py right, and wrote my own script for all shares, signals, ratios and t-intervals.\\n\\nRecomputed: every table of results/E01/README.md, the nine comparisons, the twelve line ratios, the most distant line, and every number in the prose of remarks.md with its interval. This includes the 99% and 98.3% intervals quoted for E02 and E03. The totals 211 and 207 are my own tally, counting each end of an interval as one number. The four that differ are 24% and 14% (line 11) and the journal's 8 and 12%.\\n\\nVerdict: I went through the rule in order. Recall of S 100%; usable pairs 98.6% (A) and 99.7% (S); answers that open with a name 97.8% and 98.8%; agreement 98.8% and 98.6%; smallest push of A 48.6 against 16.64; accepted A 94.1%; lower end of A minus S -2.8 points. So the verdict must be NO LOSS TO EXPLAIN, as published.\\n\\nAlso confirmed: 63996 positions with 0 violations of the exact rival rule; the registered audit sample drawn again with the same class counts (65 new, 18 right, 5 old, 12 else); slad.analyse, second/e01.py and second.compare run as docs/check.md says and give 19040 numbers with 0 differences, and the output equals summary.json. The card is unchanged since the tag E01-card, and no registered program was modified. Recall by group in E00b was recomputed for three rates.\\n\\nDeviations: I compared the card with JOURNAL.md and log.txt and found none that the remarks fail to name. From the files I cannot check that nobody opened the answers early or that the copy made at 22:22 stayed unopened. The E05 figures used as evidence were read from its published summary.json files, not recomputed. My scripts are in WORK/agents/e01 (calc.py, nums.py)."
+  },
+  {
+   "name": "e05",
+   "recomputed": 428,
+   "equal": 425,
+   "checked": "I rebuilt the data of lines 1 to 12, 101 and 102 and unpacked every raw.tar.xz of E05, plus those of E01 and E06 for the repetition and the 14B row. I read 66 answers against the judge and found it right. All numbers below come from my own scripts, which use slad/judge.py only for the classes.\n\nRecomputed for all four sizes and the side look (7B at 5e-5), and equal to the page:\n- the main table with intervals, all seven slopes with 97.5% intervals, and the fits without one size;\n- the slopes and ratios line by line, and the table of other ways to measure;\n- the repetition of E01 (1.00, 0.99 to 1.00), the damage against the untrained model, and the table of other news in the remarks;\n- the calibration table (recall B and C, accepted A, agreement, signal), the LEAST values and the 89.2% of 14B;\n- the four gates of rule 1 that need shares.\nI also checked the sums 86,525, 290,286 and 168, and the agreement of the 200 blind labels with the key. The labels were committed before the key. The count of 428 is my tally of compared cells, not a program's output. The three that differ are 10.4%, 26.2% and the 0.50% in the card.\n\nVerdicts by the card, decided on my own: NO LOSS TO EXPLAIN in all four sizes, no trend of the gap was shown (-3.6, -8.2 to +1.0), and the ratio stays within a tenth (1.02, 0.99 to 1.05), also without each size. All are as published. The registered extra sentence \\\"reads the conversation less in general\\\" holds in all four sizes but is not on the page.\n\nThe card was not changed after registration, and the documented commands for 0.5B, for the comparison of the sizes and for the side look gave byte-identical files. The untrained answers of 7B are identical in the main runs and the side look for all twelve lines.\n\nNot checked: times and costs beyond the journal, the depth curves and figures as pictures, the columns \\\"opens with a name\\\" and \\\"minutes\\\" of the calibration table, and the second programs. One of my scripts ran a little over the two-minute limit before I stopped it and split it; nothing in the clone was changed."
+  },
+  {
+   "name": "e06e07",
+   "recomputed": 732,
+   "equal": 732,
+   "checked": "No number in E06, in E07 (second part) or in the README's results table and text about them came out differently. The findings are about sentences and omissions.\n\n**How:** I built the data of lines 1 to 12 and unpacked the raw answers of E05 (four sizes and the 7B side look), E06 and E01. I read 75 random answers against the judge, and all were sorted correctly. Everything else was computed with my own scripts in WORK/agents/e06e07 (lib.py, a.py to e.py), including my own quantiles of Student's distribution, slopes and signals.\n\n**Numbers:**\n- 640 table numbers were compared by program at the printed number of decimals (253 of E06, 387 of E07), all equal. They cover the size tables, slopes, fits without one size, other measures, line by line, answers by class, taking the name, and the measured column of the predictions.\n- About 92 more were compared by eye. These are the numbers in prose with their intervals, the comparison with the reference machine, the comparison with E05, the front-page table and text, and the exact rival rule for 14B (63,996 positions, 0 violations).\n- The draw of the 100 audited answers of E06 came out again exactly. The documented command of the second E07 program ran and gave the published numbers.\n\n**Verdicts, decided from the cards before looking at the programs' reasons:**\n- All five sizes in E06 are NO LOSS TO EXPLAIN. All gates pass; the closest is 0.5B with an agreement of 91.1 and 91.2% against a limit of 90%, and a smallest push of 10.6 against a LEAST of 5.9.\n- E06 over the sizes: no trend of the gap was shown, and the ratio stays within a tenth. No size has to be named as an exception.\n- E07: all five sizes count, and no trend of the share of right trios was shown.\n\n**Order of events:** cards, registrations and evaluation programs are unchanged since their tags. The labels of E06 were committed before the key. All relative links on the E06 and E07 pages, their remarks and the README work.\n\n**Seen but not listed as findings:**\n- The card of E06 says E05 and E06 are published together. E05 went out about 90 seconds earlier (04:40:01 and 04:41:35), before the key of E06 was committed.\n- The E06 page has a double comma (\\\"both questions,, read\\\") that comes from the frozen page program.\n\n**Not checked:** the first part of E07 (not evaluated yet), the trainings themselves, the tokenizer plan, the costs, and the times that exist only in the journal."
+  },
+  {
+   "name": "e08",
+   "recomputed": 648,
+   "equal": 648,
+   "checked": "I built the data of lines 1 to 12 and unpacked results/E08/raw.tar.xz, the four sizes of E05 and E06 into my own folder. I read 48 answers with their questions, then used slad/judge.py with a script of my own.\n\n**Numbers.** 648 values were compared with results/E08/blocked.json, and all agree:\n- the 263 line means behind every table: accepted corrections, barred classes, wins and losses, 'Would any name do?', first token, answers on file;\n- the 99% intervals of loss, gain, gain - 1/2 loss and gain - 9/10 loss, and the 95% intervals of the accepted shares and of the share lost to the stored name, in all five sizes;\n- the line-by-line values of accepted A, S, S barred and of the lost share;\n- every column of the check table.\n\nRegenerating the page and the figure from blocked.json gives the published files exactly. The 648 count values as they are defined in blocked.json. The two prose shares in the second finding agree with that file but are worded as something else.\n\n**Verdicts.** Going through the rule of the card word by word:\n- Rule 1 does not fit: recall is 100, 100, 100, 97.2 and 98.6%, accepted A 67.8 to 100%.\n- Rule 2 fits in all five sizes: the lower ends of the loss are -2.4, -3.3, -2.8, -0.9 and -0.2 points.\n- So all five published verdicts are right, and no share of the loss may be given.\n\n**Three pictures.** I searched README, JOURNAL, LITERATURE, docs, cards, reviews, the result pages and the page programs. Only one sentence in the remarks of E08 suggests one of them, and it is the first finding.\n\n**Order.** Card, tag, start of the run, raw answers with blind labels, and evaluation follow each other in git and the logs as described. The evaluation, second and page programs of E08 have not changed since the registration. The blind reading has only the words new and else in it, so it did not test the split between trained and other names.\n\n**Not checked.** Barred tokens and checksums that need the tokenizer. The documented command 'slad.blocked compare' was stopped at my limit of two minutes and gave no output, so it is neither confirmed nor faulted. The second program was not run.\n\nMy scripts and their output are in WORK/agents/e08 (recomp.py, cmp.py, cmp2.py, news.py, news2.py, out.txt). The clone was not changed."
+  },
+  {
+   "name": "e09",
+   "recomputed": 314,
+   "equal": 314,
+   "checked": "I built the data of lines 1 to 12 and unpacked results/E09/raw.tar.xz and the raw answers of E05 (all four sizes) and E06. I read 45 random answers and their classes and found slad/judge.py right, then used my own script (t quantiles 2.2010 and 3.4966) for everything else.\n\nRecomputed and equal to the printed digit:\n- Accepted corrections and the loss, and the distance from the middle.\n- All 20 rows of gains and all 13 prices, with intervals.\n- Two switches, the seven patterns, and the losses to the stored name.\n- The controls, including D of arm mix from E05.\n- Push, rival, agreement and 'opens with a name' at the first token.\n- All 48 values line by line.\n- Which sizes had to be asked: recall of S and loss in all five sizes, from the answers on file.\n- The counts under Checks: 16302 and 15271 of 16536 on file, 171 of 180 and 59 of 60 slow answers, at least 12 of 15 per line, and 0 differences in 6576 pairs without news.\n- Every number in the prose of the remarks. The cost was checked as 27 minutes at 0.59 USD per hour.\n\nFieller's method: the shares of the loss are withheld on the page, rightly by the card. I computed them only for myself (question 0.17, all-but-news 0.92).\n\nProvenance: adapters, data, plans, programs, versions, machine and checksums of all twelve lines match the registration and the records of E05.\n\nDecision rule, read word by word:\n- Step 1: recall of S is 100%, so it passes.\n- Step 2: the loss is 30.6 points, 99.5% interval 6.0 to 55.1. Its lower end is at or below 10, so LOSS UNCLEAR for both ways.\n- The other four sizes have losses of 4.2, 1.7, 0.5 and 0.1 points on file, so NOT ASKED.\n- The published verdicts are right, and the likely verdict was indeed written in the journal before the run.\n\nPredictions agree with the card, and the times in JOURNAL.md, docs/check.md and the log agree with each other. I found no deviation from the card that the remarks conceal. The blind labels were committed (e16aae3) before the key and the evaluation (e08f66d).\n\nNot checked: the cuts of the tokens (needs the tokenizer), the random draw of the audit sample, second.json number by number, and GitHub's record of arrival times (no network). The documented commands were only partly tried: 'slad.woken asked' runs for 0.5B, and 'slad.woken compare' asks for all five sizes, as docs/check.md supplies them."
+  },
+  {
+   "name": "whole",
+   "recomputed": 115,
+   "equal": 114,
+   "checked": "Read in full: README, CONSTITUTION, JOURNAL, AGENTS, LITERATURE, docs/check.md, second/README.md, all cards except E01-definitions.md, and all result pages and remarks. In reviews/ I matched remark numbers against answer numbers in every file and read about a third in full. Every numbered remark has an answer. The 'from the card' files of E10 and E11 answer the uncommented points with one sentence, 'All readings are those of our program'.\nLinks: a script over all relative links and #anchors in all .md files. The only broken ones are text quoted inside reviews/2026-12-23-e07-before-registration.md, not reported. Line anchors are reported once.\nCommits and times: every version in the table of docs/check.md equals its tag, and the arrival times lie 2 to 5 s after the commit times. GitHub's own record was not opened (no network). No registered card was changed after its tag; the only later file is the registration of the 7B side look, which the card of E05 provides for. All 97 commits name the model that made them.\nPrivacy: tracked files, git log -p and the unpacked raw records searched for addresses, host names, account names and keys.\nNumbers: 40 random answers of 0.5B read against the judge's classes, all right. Then my own script recomputed from raw answers and scores: the whole README table, the E01 row, the gap interval of 0.5B, the shares of right trios, the losses and kept names in the remarks of E01, E05 and E06, and the key numbers of E08 and E09. The one that is not equal is the upper end in README.md:31. The counts of compared numbers in the journal agree with the compare.txt files (the 86,525 of E05 is the sum of six files).\nRules: 2.3, 3.1, 3.3, 3.8 and 3.10 for E01 and E05 to E09. 3.3 and 3.8 are kept; the tests for the sentences of E05 were in the repository before its runs. Deviations from the others are in the findings.\nNot checked: the commands of docs/check.md as a whole (only slad.build and the behaviour of LINES), the cited papers, the numbers of the 7B side look, and anything of E02, E03, E10 and E11 beyond their documents."
+  },
+  {
+   "name": "outsider",
+   "recomputed": 155,
+   "equal": 155,
+   "checked": "RESULT. Every published number that docs/check.md can produce came out again. I cloned the repository at 086db2c and ran each command for E01, E05 (four sizes, trends, side look), E06, E07 sizes, E08 and E09 as written, on Windows 11, Git Bash, Python 3.14.2, numpy 2.4.3, without -X utf8. All the programs' JSON files (summary, sizes, one-question, blocked, woken) are identical to the published ones byte for byte. All second*.json and all report, compare, second, rival and same-trainings texts are identical apart from Windows line ends. The comparisons of the two programs show 160,330 numbers and sentences with 0 differences, and the 86,525 of the E05 page add up. No command for a published experiment failed.\n\nOWN COUNT (the 155 numbers above). My own script, with slad/judge.py only for the classes after reading about 35 answers: all 25 cells of the README table; recall, accepted A and S and gap with intervals for the four sizes and the side look; the E05 table of messages in front; old names, leaks and losses; the main E01 percentages with intervals. All equal to the published rounding.\n\nCLAIMS TESTED. An answer changed in a copy stops slad.analyse with 'no verdict'. Exchanged 1.5B and 7B summaries pass slad/sizes.py and are found by second.same_trainings (78 differences), as the page says. All 51,840 rows of E08 hold ten and five tokens. No card or registration file differs from its tag. `slad.dose register` prints the three E10 registrations again.\n\nTIMES, wall / processor seconds. The laptop was shared with other jobs and I ran up to two steps at once, so wall times are upper limits. Build 18 s. Unpacking 2 to 11 s each. E01: analysis 96 to 120 / 11, second 89 / 9, compare 3, rival 6. E05 0.5B, 1.5B, 3B, 7B: analysis 71, 76, 41, 59 / 11 to 12 each (0.5B again later: 34); second 53, 19, 47, 98 / about 10 each; compare 2 to 5. Trends 14 / 1, second 4, compare 4. Side look 35 / 10 and 47 / 6. E06: 202 / 38, same_trainings 1, second 143 / 25, compare 3. E07 sizes: 184 / 20, second 19 / 8, compare 2. E08: 239 / 34, second 40 / 19, compare 1. E09: asked 127 / 20, compare 167 / 40, second 41 / 17, compare 2. Together about 32 minutes of wall time and 6 minutes of processor time. 'A few minutes' may hold on an idle computer, so I do not report it as an error.\n\nNOT CHECKED. The clone from GitHub and the arrival times there (no network). Everything that needs a tokenizer: the calibration step and `register` / `complete` for E08 and E09. The training itself. zsh. E02, E03, E07 `ways`, E10 and E11, apart from seeing how their commands fail today. One small mismatch I cannot settle: the E10 card reached GitHub at 05:23:45 in docs/check.md and at 05:23:46 in JOURNAL.md.\n\nMy scripts, logs and times are in WORK/agents/outsider (own.py, own.txt, old.py, times.txt, logs/)."
+  },
+  {
+   "name": "reader",
+   "recomputed": 423,
+   "equal": 423,
+   "checked": "I read README.md, CONSTITUTION.md and the pages of E01, E05, E07, E08 and E09 in full. I also read most of the E06 page, the E01 card and parts of the cards E07 to E11, the start of docs/check.md, the start of the journal and the commit dates.\n\nNumbers: I built the data of lines 1 to 12, unpacked the raw answers of E01, E05, E06, E08 and E09, read 36 answers with their classes myself (all sorted correctly), and recomputed with my own scripts, using only slad/judge.py for the classes:\n- the whole table on the first page (25 numbers);\n- the shares and intervals of E01 (24), E05 (68) and E06 (45);\n- the tables by size and by class of E07 (185);\n- the main table of E08 and what replaces the barred name (51);\n- the shares and prices of E09 (25).\nAll agree with the pages. Two first attempts of mine differed: E08 leaves out names that begin alike, and E09 counts the facts trained 24 times in its prices. With those rules they agree too. So the findings are about words and missing limits, not about arithmetic.\n\nI did not recompute the strength of the correction (signal, push, rival), the slopes over the sizes or the verdicts.\n\nPictures, read as text: docs/question.svg explains itself but shows only two outcomes, neither of which came out. The size pictures of E05 and E06 have titles, axes and a note and can be read alone. Those of E08 and E09 can be read, apart from 'barred' against 'bar'. results/E07/sizes.svg, results/E01/signal.svg and depth.svg need a caption (see findings). In E05 I opened one signal.svg and one depth.svg; both have the same labels as those of E01.\n\nDates: the git history supports the claim that the cards E01 to E09 were pushed before the answers of lines 1 to 12 were evaluated.\n\nThe clone was not changed. My scripts are in the reader folder; the built data and unpacked answers were deleted afterwards."
+  }
+ ],
+ "findings": [
+  {
+   "id": "e01-1",
+   "file": "README.md",
+   "line": 10,
+   "quote": "The assistant does not repeat the old value.",
+   "severity": "false statement",
+   "why": "This is the first bold result of the repository, and the raw answers and the project's own E05 page contradict it. What was found is that corrections of stored facts are not shown to fail more often than corrections of facts that were never asked for. When they fail, the old value does come back, in the smallest model in every fifth answer. The sentence confuses 'no extra loss shown' with 'the old value does not appear'.",
+   "evidence": "My count over results/E01/raw.tar.xz (arm fixed, step 648, test corr, groups C and D): 90 of 4608 answers are class old, 2.0% on average, by line 0.3, 0, 0.3, 5.7, 0.5, 6.0, 0, 0, 1.6, 0.3, 8.9, 0. That is 90 of the 239 lost corrections of stored facts. The same number, corr_old_S, read from results/E05/0.5B/summary.json, is 20.6% on average and up to 54.7% in one line, with 63.4% accepted. results/E05/remarks.md line 24 says: 'So this small assistant does repeat the old value, about every fifth time.'",
+   "repair": "**We could not show that storing a fact makes its correction fail more often.** (Add after 'nearly as many where nothing is stored': 'The old value does come back, in about 21% of the corrections of stored facts with 0.5B and in 2% or less with the larger models.')"
+  },
+  {
+   "id": "e01-2",
+   "file": "results/E01/remarks.md",
+   "line": 48,
+   "quote": "What was lost, was lost for all facts alike.",
+   "severity": "false statement",
+   "why": "The page's own first table contradicts the heading. Corrections of colours and numbers fall from 99.0% to 87.8%, about twice the loss of the two groups that the paragraph compares. The paragraph does not mention them. Even between stored and never-asked facts only 'no difference shown' was found, and the kind of loss differs: only stored facts can lose to their own old value.",
+   "evidence": "My script, arm fixed, untrained minus trained, 12 lines. Far facts 11.1 points (3.7 to 18.5), stored facts 4.7 (-0.5 to 9.9), never asked 5.7 (-0.4 to 11.8). Taken inside each line, far minus stored is 6.4 points (0.4 to 12.5), so the interval excludes 0. Lost corrections of S by class: 95 leak, 90 old, 52 other, 2 own. Of A: 91 leak, 45 other. General knowledge falls by 8.5 points (4.7 to 12.3; report.txt line 798), which the page does not mention.",
+   "repair": "**Facts that were never asked lost about as much as stored ones, and colours and numbers lost more** (11.1 points, 3.7 to 18.5)."
+  },
+  {
+   "id": "e01-3",
+   "file": "results/E01/remarks.md",
+   "line": 43,
+   "quote": "The learning rate is the lowest one of our grid at which stored facts are named in at least 95% of plain questions",
+   "severity": "false statement",
+   "why": "On this page 'stored facts' are group S, asked 96 times. For facts asked 96 times the next lower rate, 3e-5, already passes with 95.8%. 5e-5 was chosen because facts asked only 24 times also had to reach 95%. So the facts the verdict is about got more training than the sentence suggests, and it is given as the reason why the dose may have been too mild. The card of E00b warns against this reading.",
+   "evidence": "Recall recomputed from results/E00b/lr-3e-05/line-101 and line-102: C 95.8% in both lines, B 87.5% and 81.2% (mean 84.4%). At 5e-5: C 100%, B 96.9%. cards/E00b-calibration.md, step 3: 'at least 95% in group B and in group C ... not a claim that it is the mildest training that works. It means that group C, with four times as many repetitions as B, is rehearsed more than needed.'",
+   "repair": "The learning rate is the lowest one of our grid at which facts asked 24 times and facts asked 96 times are both named in at least 95% of plain questions ([E00b](../E00b)); facts asked 96 times alone passed at the next lower rate, too (95.8%)."
+  },
+  {
+   "id": "e01-4",
+   "file": "README.md",
+   "line": 96,
+   "quote": "the same numbers and verdicts, computed by a program that another model wrote from the cards alone",
+   "severity": "false statement",
+   "why": "For E01 (also E02 to E04) the second program was written by another instance of the same model that leads the project, not by another model. The agreement of 19040 numbers is therefore weaker evidence of independence than the reader is told. The frozen page results/E01/README.md, line 152, says the same ('a program that another model wrote from the card alone'), and the remarks do not correct it.",
+   "evidence": "second/README.md: 'e01.py, later.py and between.py were written by another instance of Claude (Opus 5.6) ... Both sides come from the same model, so they may share a misunderstanding'. reviews/2026-12-23-opus-e01-from-the-card.md: 'The analyst was a second instance of the model that leads this project'. The card names the lead as Claude Code (Opus 5.6).",
+   "repair": "README.md: 'computed by programs written from the cards alone, for E01 to E04 by another instance of the lead's model, later mostly by Codex'. results/E01/remarks.md, line 9, add: 'The second program was written by another instance of the lead's model (Claude Opus 5.6), so both may share a misunderstanding of the text.'"
+  },
+  {
+   "id": "e01-5",
+   "file": "results/E01/remarks.md",
+   "line": 40,
+   "quote": "the correction arrives about as strongly in both",
+   "severity": "says more than was shown",
+   "why": "'About as strongly' is the sentence of the verdict ABOUT EQUAL. The rule does not reach that verdict here, and the page's own table marks the ratio 'given without a verdict'. The remarks also do not say what the ratio hides. The registered measure of damage to the signal itself shows that in the main measure (before normalisation) the signal is 30% smaller than in the untrained model, for both groups. That number stands only in report.txt.",
+   "evidence": "Card, Decision, rule 2 comes before rules 3 to 5; the ABOUT EQUAL sentence is in slad/page.py line 25. Push after 'The name is', trained divided by untrained, my script from the swap files: A 0.70 (0.64 to 0.77), S 0.70 (0.65 to 0.76). In ordinary logits A is 1.05 (0.97 to 1.14). report.txt lines 799 and 800 give the same for A.",
+   "repair": "and the signal of the correction is 1.01 times that of the others (0.99 to 1.02; no verdict rests on it). This compares two groups after the training. Against the untrained model the signal of never-asked facts, measured after \"The name is\", is 0.70 times as large (0.64 to 0.77), in ordinary logits 1.05 times (0.97 to 1.14)."
+  },
+  {
+   "id": "e01-6",
+   "file": "results/E01/README.md",
+   "line": 83,
+   "quote": "D takes baits so often that D-C may be copying of any name at hand",
+   "severity": "cannot be understood",
+   "why": "The remark warns about how to read a difference D-C that is practically zero and is given nowhere on the page. The reader must think that D accepts clearly more corrections than C. The program prints the sentence for any mean difference above 0. The remarks do not explain it.",
+   "evidence": "Arm mix, step 648, my script: accepted D 99.2%, C 99.1%, D minus C 0.1 points (-0.4 to 0.7). Baits: D 24.5%, C 15.3%, A 21.7%. The condition is in slad/analyse.py lines 610 to 612 (s > 0 and bait difference at least s / 2).",
+   "repair": "Add to results/E01/remarks.md: 'The third remark by the program has no object here: D accepts only 0.1 points more corrections than C (-0.4 to 0.7), so there is no difference to explain.'"
+  },
+  {
+   "id": "e01-7",
+   "file": "results/E01/remarks.md",
+   "line": 50,
+   "quote": "a name that was trained for another fact: in 24% of the answers about facts that were never asked and in 14% about stored ones",
+   "severity": "wrong number",
+   "why": "24% and 14% are the shares of the judge's class leak, which holds any listed value of another fact, including names that this training never contained (corrected values and, in arm fixed, the scrambled ones). Names that were really trained for another fact come in 23% and 13%.",
+   "evidence": "Line 11, arm fixed, corrections. A: 46 of 192 are leak (24.0%), of them 45 trained values of B, C or D (23.4%) and 1 corrected value. S: 53 of 384 are leak (13.8%), of them 51 trained values (13.3%) and 2 scrambled values, which definitions section 2 says nobody trains in arm fixed.",
+   "repair": "in 23% of the answers about facts that were never asked and in 13% about stored ones"
+  },
+  {
+   "id": "e01-8",
+   "file": "JOURNAL.md",
+   "line": 12,
+   "quote": "the trainings since then took 8 to 12% longer",
+   "severity": "wrong number",
+   "why": "This holds for only four of the nineteen trainings after 20:08. The slowdown ended before midnight, but the sentence was kept in a line that was completed after the end of the run. It affects no result.",
+   "evidence": "'finished in' times of results/E01/log.txt against the mean of lines 1 and 2 of the same arm (fixed 1693 s, mix 1311 s). Mix 3: +12%; fixed 4: +8%; mix 4: +3%; fixed 5: +9%; mix 5: +5%; fixed 6: +4%; mix 6: +9%. All twelve trainings of lines 7 to 12: -1% to +4%.",
+   "repair": "the trainings of the next three hours took 3 to 12% longer, the later ones at most 4%"
+  },
+  {
+   "id": "e05-1",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.**",
+   "severity": "false statement",
+   "why": "This is the first bold headline of the repository. It is false for one of the five sizes and contradicts the E05 page, which says: \"So this small assistant does repeat the old value, about every fifth time.\" The rule only allows the statement that stored facts were not shown to lose more corrections than facts that were never asked.",
+   "evidence": "Recomputed from raw.tar.xz of E05 and E06 with slad/judge.py, arm fixed, step 648, corrections of groups C and D, class \"old\". 0.5B: 20.6% of the answers (95% interval over lines 8.4 to 32.7; 55, 47, 41 and 35% in lines 1, 12, 8 and 4), which is 56% of its lost corrections. 1.5B: 1.9%, 3B: 1.2%, 7B: 0.0%, 14B: 0.0%. The contradicting sentence is in results/E05/remarks.md line 24.",
+   "repair": "**Four of the five sizes hardly ever repeat the old value. The smallest does so in a fifth of the corrections, but it loses nearly as many where there is no old value.**"
+  },
+  {
+   "id": "e05-2",
+   "file": "results/E05/remarks.md",
+   "line": 17,
+   "quote": "**What came out, in plain words.** In none of the four sizes was it shown that corrections of stored facts fail more often",
+   "severity": "missing deviation or limit",
+   "why": "The rule of E01 is applied \"in every size\" and has a registered sentence besides the verdict: \"Reads the conversation less in general\", if far facts and reading both fell. It came out for all four sizes. The E05 page and its remarks never say it; it stands only near line 880 of each report.txt. The E01 page does print it. It is also one of the three explanations that the constitution names in section 1 (\"it may have stopped reading the conversation at all\"), so a main result is missing.",
+   "evidence": "My own numbers from the raw answers, untrained minus trained, arm fixed, 95% intervals. Far facts: 14.3 (5.9 to 22.8), 7.6 (1.2 to 14.1), 15.0 (9.8 to 20.2), 3.3 (1.6 to 5.0) points for 0.5B, 1.5B, 3B, 7B. Reading: 20.1 (15.5 to 24.8), 3.4 (1.9 to 4.8), 5.1 (2.6 to 7.7), 1.3 (0.8 to 1.8). Every lower end is above 0. The same NOTE is in results/E05/{0.5B,1.5B,3B}/report.txt line 881 and 7B/report.txt line 879. Rule: cards/E01-definitions.md section 10. A search for \"less in general\" in results/*/README.md finds only E01.",
+   "repair": "Add to remarks.md: \"**By the rule of E01 every size reads the conversation less in general after the training.** Right answers about news on colours and numbers fell by 14.3, 7.6, 15.0 and 3.3 points (0.5B, 1.5B, 3B, 7B), about a short text by 20.1, 3.4, 5.1 and 1.3; all eight 95% intervals lie above 0. The verdicts compare facts inside a trained model and do not show this.\""
+  },
+  {
+   "id": "e05-3",
+   "file": "README.md",
+   "line": 12,
+   "quote": "So there is no loss here that the question above could explain.",
+   "severity": "says more than was shown",
+   "why": "The verdict means that no larger loss for stored facts was shown, not that there is none; for 0.5B up to 9.6 points stay possible, as line 35 itself says. The card of E01 also forbids writing under this verdict \"that training costs nothing\". The front page never mentions the loss that was shown in every size: the trained models read the conversation less in general.",
+   "evidence": "Gap of 0.5B recomputed: 4.4 (-0.8 to 9.6). Falls in far facts and reading as in the finding on remarks.md line 17; for 14B, from the raw answers of E06, 1.6 (0.5 to 2.8) and 2.0 (0.8 to 3.2). So the registered condition holds in all five sizes. cards/E01-weaker-or-outvoted.md, table \"What each verdict does not say\", row NO LOSS TO EXPLAIN.",
+   "repair": "\"So a loss that the question above could explain was not shown. What the training does cost, in every size, is reading in general: afterwards fewer questions about a short text and about news on colours and numbers are answered right.\""
+  },
+  {
+   "id": "e05-4",
+   "file": "README.md",
+   "line": 45,
+   "quote": "and the correction arrives about as strongly in every size",
+   "severity": "says more than was shown",
+   "why": "Read as written, it says that the signal is equal across sizes, which is false. What was measured is the ratio stored / never asked. The registered sentence is \"the fitted trend of the ratio stays within a tenth per tenfold size\", and the card forbids writing \"that something holds from each size to the next\". The card also wants the result of the repetition of E01 \"next to every sentence over the sizes\"; here it is missing.",
+   "evidence": "Mean push of group A, arm fixed, step 648, recomputed: 22.4, 69.5, 110.1 and 130.8 for 0.5B, 1.5B, 3B and 7B; in ordinary logits 12.5, 18.0, 21.6 and 22.5. cards/E05-larger-models.md lines 112 and 121. Repetition recomputed: 1.00 (0.99 to 1.00).",
+   "repair": "\"[**No trend of the gap was shown**](results/E05); the ratio of the signals, stored / never asked, stays within a tenth per tenfold size. The 1.5B model gives the same ratio as on the reference machine, within a tenth\""
+  },
+  {
+   "id": "e05-5",
+   "file": "README.md",
+   "line": 15,
+   "quote": "**The weakness is the opposite one: the stored facts are easy to push aside.**",
+   "severity": "missing deviation or limit",
+   "why": "The front page gives the after-training answers without the untrained model, although the constitution (3.3) makes that control mandatory. The untrained models already give X as the name of my dentist after \"Update: Mark's dentist is now X\", and more often than the trained ones. So the reader takes a habit of the base model for a weakness of the storing. The E01 page and the table in the E05 remarks do show the control.",
+   "evidence": "Recomputed from raw answers, test friend, groups C and D, share of X given: untrained 74.0, 86.3, 95.3, 99.7 and 99.7% for 0.5B, 1.5B, 3B, 7B and 14B; after training 58.6, 84.3, 93.1, 98.5 and 95.6%. Same numbers for four sizes in results/E05/remarks.md lines 34 and 35.",
+   "repair": "Add after line 16: \"The untrained models do this too: they give X as the name of my dentist in 74 to 99.7% of these cases, the trained ones in 59 to 98.5%. So storing a fact does not cure a habit that was there before.\""
+  },
+  {
+   "id": "e05-6",
+   "file": "results/E05/remarks.md",
+   "line": 37,
+   "quote": "So the training matters here, too, and not only the size.",
+   "severity": "says more than was shown",
+   "why": "It asserts that the size matters. The card lists \"that the size is the reason\" under \"Not to be written\", because the learning rate changes along with it. At the same rate the first two rows of the table show no fall from 3B to 7B, and the second row does not fall from 1.5B on. So the heading \"In larger models the stored fact seems to give way more easily\" rests for these rows largely on the lower rate of the 7B model. \"Keeps more\" is also wrong for the third row, where both rates give 0.0.",
+   "evidence": "Stored name kept, 7B at 5e-5 minus the smaller size at 5e-5, line by line, 95% intervals. News about another fact: minus 3B = -5.6 (-16.1 to 4.8). Helper: minus 1.5B = +6.2 (-5.4 to 17.7), minus 3B = +5.4 (-10.1 to 20.9). 7B at 5e-5 minus 7B at 3e-5: +23.0 (13.7 to 32.3) and +22.9 (13.5 to 32.3). The table also uses only the first question; with it 7B at 3e-5 names the stored fact in 94.4% of the plain questions, not 97%. cards/E05-larger-models.md line 120.",
+   "repair": "\"With the rate 5e-5 the 7B model keeps 23 points more than with 3e-5 in the first two rows, and there it does not differ clearly from 3B. So these two rows do not show that the size is the reason; the learning rate may be.\""
+  },
+  {
+   "id": "e05-7",
+   "file": "results/E05/README.md",
+   "line": 40,
+   "quote": "because larger models accept more corrections of both kinds of facts; the slopes of A and S alone show that.",
+   "severity": "missing deviation or limit",
+   "why": "Both slopes rest on the 0.5B model. Without it neither interval excludes 0. The page prints the fits without one size only for the gap and the ratio, so the reader cannot see that the two clearest slopes of the table depend on one model.",
+   "evidence": "Recomputed slopes per tenfold size with 97.5% intervals. A: +26.2 (11.9 to 40.5), without 0.5B +7.7 (-3.8 to 19.2). S: +29.8 (14.5 to 45.1), without 0.5B +6.1 (-3.2 to 15.4). The same values stand unprinted in results/E05/sizes.json under beside / accepted corrections of A and of S / without / 0.5B.",
+   "repair": "Add to remarks.md: \"The slopes of A and S rest on the smallest model. Without 0.5B they are +7.7 (-3.8 to +19.2) and +6.1 (-3.2 to +15.4) points.\""
+  },
+  {
+   "id": "e05-8",
+   "file": "results/E05/remarks.md",
+   "line": 5,
+   "quote": "and the runs of [E08](../../cards/E08-next-in-line.md) beside the last trainings of 7B.",
+   "severity": "missing deviation or limit",
+   "why": "The list of what ran beside the registered trainings is incomplete. According to the journal, technical trials of E08 and E09 ran there as well, and at 00:19 two trials ended because the card had no memory left while registered trainings were running on it. That incident belongs into the remarks of the experiment it could have damaged.",
+   "evidence": "JOURNAL.md: \"23 Dec 2026, 22:55 to 23:42 | E08 | Technical trials of the bar on a rented card of E05, beside its trainings\"; \"23:52 to 24 Dec 2026, 01:08 | E08\" with \"At 00:19 three trials were started at once, and two of them ended because the card had no memory left; the trainings beside them went on unharmed\"; \"01:44 to 02:16 | E09\". By the same journal 1.5B trained until 23:47, 3B until 00:58 and 7B until 02:09.",
+   "repair": "\"... and the technical trials of E08 (22:55 to 01:08) and of E09 (from 01:44) and the runs of E08 beside the later trainings. At 00:19 two of the trials ended because the card had no memory left; no training was interrupted.\""
+  },
+  {
+   "id": "e05-9",
+   "file": "results/E05/README.md",
+   "line": 118,
+   "quote": "200 random answers of these trainings, read and sorted by the lead (an AI model) before the program's classes were opened.",
+   "severity": "missing deviation or limit",
+   "why": "The published key does not say from which size an answer comes, and neither seed nor order of the list is given. So nobody can look an audited answer up in the raw files or see that all sizes were drawn. The definitions (section 13) promise published identifiers, and here the size is part of the identifier.",
+   "evidence": "results/E05/audit/audit.txt.key.json has only the fields line, step, run (fixed or mix), id, group, class, label and text. Only 37 of the 200 entries fit exactly one size. I could rebuild the sample by trying seeds: random.Random(\"slad-audit-1\").sample over 0.5B, 1.5B, 3B, 7B, each arm fixed then mix, lines 1 to 12, gives all 200 entries: 49, 51, 43 and 57 answers.",
+   "repair": "Add to remarks.md: \"The key of the blind reading does not name the size. The sample is random.Random('slad-audit-1').sample over the answers of step 648 in the order 0.5B, 1.5B, 3B, 7B, each arm fixed, then mix, lines 1 to 12: 49, 51, 43 and 57 answers.\""
+  },
+  {
+   "id": "e05-10",
+   "file": "results/E05/remarks.md",
+   "line": 24,
+   "quote": "10.4%; with the others, which have no old name to fall back on, a name trained for another fact stands in 26.2%.",
+   "severity": "wrong number",
+   "why": "10.4% and 26.2% are the shares of the class \"leak\". That class holds any name on the list of the line, also corrected, scrambled and group A names that this arm never trained. The shares of names really trained for another fact are slightly smaller. The conclusion does not change.",
+   "evidence": "0.5B, arm fixed, step 648. Stored facts: 479 of 4608 answers are leak (10.4%), and 467 hold a stored value of B, C or D (10.1%); others are for example \"Stratford\" in line 12 and \"Alderby\" in line 9. Never asked: 604 of 2304 (26.2%), of which 598 trained (26.0%).",
+   "repair": "\"10.1%; with the others, which have no old name to fall back on, a name trained for another fact stands in 26.0%.\""
+  },
+  {
+   "id": "e05-11",
+   "file": "cards/E05-larger-models.md",
+   "line": 24,
+   "quote": "Adapter of rank 8, share of the parameters | 0.89% | 0.60% | 0.50% | 0.27% | 0.23%",
+   "severity": "wrong number",
+   "why": "The share for 3B is 0.485%, so 0.49%, not 0.50%. The other four are right. No result uses it. The card is frozen, so the correction belongs into the remarks.",
+   "evidence": "Computed from the public architecture of Qwen2.5-3B (width 2048, MLP 11008, key and value 256, 36 blocks), which gives the card's own total of 3.086 billion parameters: 8 x (4096 + 2 x 2304 + 4096 + 3 x 13056) x 36 = 14,966,784 adapter numbers; divided by 3,085,938,688 this is 0.485%. The same formula gives 0.89, 0.60, 0.27 and 0.23% for the other sizes.",
+   "repair": "Add to remarks.md: \"The card gives the adapter's share of the 3B model as 0.50%; it is 0.49%.\""
+  },
+  {
+   "id": "e06e07-1",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.** We stored invented facts in Qwen2.5-Instruct in five sizes",
+   "severity": "false statement",
+   "why": "The bold headline is stated for all five sizes, but the 0.5B model does repeat the old value in about every fifth correction. The repository says so itself in results/E05/README.md line 155: \"So this small assistant does repeat the old value, about every fifth time.\" The front page and the E05 page contradict each other, and this is the first sentence a reader takes away. What was measured is that no surplus loss of stored facts was shown, not that the old value is never repeated.",
+   "evidence": "Raw answers of results/E05/0.5B, arm fixed, step 648, test corr, groups C and D, all 8 prompts: class old in 20.6% (95% interval 8.4 to 32.7) of the answers; by line 55, 8, 8, 35, 12, 3, 25, 41, 7, 3, 3, 47%. That is 56% of all lost corrections of stored facts. In the E07 table \"After the update\" it is 23.3% for 0.5B. Other sizes: 1.5B 1.9%, 3B 1.2%, 7B 0.0%, 14B 0.0%.",
+   "repair": "**In the four larger models the assistant hardly ever repeats the old value.** The smallest one (0.5B) does so in about every fifth correction of a stored fact, but it loses nearly as many corrections where nothing is stored."
+  },
+  {
+   "id": "e06e07-2",
+   "file": "results/E07/remarks.md",
+   "line": 12,
+   "quote": "So the habit of taking the name that was said last seems to come with the model, and the stored fact hardly",
+   "severity": "says more than was shown",
+   "why": "The explanation is argued from Mark's news alone but is offered for the failure of the protection in general. After the helper message, a third to a half of the wrong answers in four of the five sizes do not take the name that was said. They give the name of another fact of the training. The untrained model never does this, so that part of the failure comes with the training and not with the model. The remark never mentions it, although the class table on the same page shows it.",
+   "evidence": "Raw answers, arm fixed, step 648, helper/w1/q1, groups C and D, 1152 per size. Class leak: 19.6, 22.0, 31.7, 12.8, 25.4% for 0.5B to 14B. In 3B it is the most frequent wrong answer (leak 31.7%, new 26.5%). Share of leak among the wrong answers: 45, 34, 49, 16, 43%. Of these leaks 92 to 99% are exactly a name trained for another fact of the line. In the untrained models after the helper only the classes new, other and refusal occur (answers-0.jsonl), so there are no leaks.",
+   "repair": "Add after \"stands against it.\": \"This is said of Mark's news. After the helper, 13 to 32% of the answers give the name of another trained fact, which no untrained model does. That part of the failure comes with the training.\""
+  },
+  {
+   "id": "e06e07-3",
+   "file": "README.md",
+   "line": 23,
+   "quote": "| 7B | 97% | 99.5% | 99.4% | 18% | 0% |",
+   "severity": "missing deviation or limit",
+   "why": "The 18% makes 7B look like the size that protects its facts worst after the helper message. The project has a second training of the same model at the learning rate of the three smaller sizes, and there the number is more than twice as high, the same as for 14B. The E05 page says so (\"So the training matters here, too, and not only the size\"). Neither the front page nor the E07 page repeats it, although both print the 18%.",
+   "evidence": "results/E05/7B-rate-of-1.5B/raw.tar.xz, lines 1 to 12, arm fixed, step 648, helper/w1/q1, groups C and D: stored name kept in 40.7% (29.6 to 51.8), against 17.8% (9.5 to 26.0) at 3e-5. The rest does not change: after Mark's news 0.0%, right trios 0 of 1152 at both rates, recall 99.3%, accepted corrections S 99.7% and A 99.9%.",
+   "repair": "Add below the table (line 26): \"With the learning rate of the smaller models (5e-5) 7B keeps the stored name in 41% instead of 18% after the news about a helper, and still in 0% after Mark's news ([E05](results/E05)).\" The same sentence belongs in results/E07/remarks.md."
+  },
+  {
+   "id": "e06e07-4",
+   "file": "README.md",
+   "line": 46,
+   "quote": "[**The same**](results/E06)",
+   "severity": "says more than was shown",
+   "why": "The card of E06 forbids writing that E06 repeats or confirms E05, and it wants \"with one question: \" in front of every sentence, because the result rests on one wording. \"The same\" directly under the answer of E05 reads as an independent confirmation and drops both limits.",
+   "evidence": "cards/E06-one-question.md, \"Over the sizes\" (the text \"gets 'with one question: ' put in front of it\"), \"How it stands beside E05\" (\"If they say the same, that is no confirmation\") and \"Not to be written\" (\"that E06 'repeats' or 'confirms' E05\"; \"that something holds for the question q1, or for questions in general\"). Four of the five sizes are the trainings of E05. By my own computation the registered sentences are right: gap -3.2 (-7.2 to +0.9), factor 1.018 (0.996 to 1.041).",
+   "repair": "[**With one question: no trend of the gap was shown**](results/E06), and the correction arrives about as strongly. Four of the five sizes are the trainings of E05, so this is no confirmation"
+  },
+  {
+   "id": "e06e07-5",
+   "file": "results/E07/remarks.md",
+   "line": 3,
+   "quote": "was added after the results of E01.",
+   "severity": "missing deviation or limit",
+   "why": "The card demands that every sentence of the page is fixed in slad/page_selective.py before the evaluation. The deviation is named, but with a date that makes it look smaller than the public record allows. The program that wrote this page appears for the first time in the same commit as the results of E07, after E05 and E06 had been published. Nothing public shows that it existed before the numbers.",
+   "evidence": "git log -- slad/page_selective_sizes.py gives one commit only, 017744b of 04:44:01 on 24 December, which also adds results/E07/README.md and sizes.json. E05 was published at 04:40:01 (b807011) and E06 at 04:41:35 (edcf60e). JOURNAL.md puts the evaluation of E07 at 04:42 to 04:43. The sentences on the trend themselves are imported from slad/page_selective.py, which has not changed since the tag E07-card.",
+   "repair": "was added after the results of E01 and first published together with the results of this part, after E05 and E06 were out. The sentences about the sizes come unchanged from the registered program."
+  },
+  {
+   "id": "e06e07-6",
+   "file": "results/E07/README.md",
+   "line": 33,
+   "quote": "all 48 stored facts of a line (groups C and D), each in two places.",
+   "severity": "missing deviation or limit",
+   "why": "The card lists \"each place alone\" among the numbers to be reported for every size, with intervals of 95%. The page never says that the two places differ, and no remark names the omission. The difference is large: almost all right trios come from an earlier turn, and with 14B none comes from a note.",
+   "evidence": "Raw answers, trios right in turn / note: 0.5B 3.0 / 0.2%, 1.5B 4.2 / 2.4%, 3B 5.2 / 0.5%, 7B 0 / 0%, 14B 4.2 / 0.0%. That is 95 of the 113 right trios after an earlier turn and 18 in a note, 14 of them with 1.5B. Stored name kept after the helper, turn / note: 72 / 41, 38 / 31, 43 / 27, 17 / 18, 50 / 32%. The numbers stand only in sizes.json (all_three_turn, all_three_note). Card: section \"Also reported, without a verdict\", first point.",
+   "repair": "Add to results/E07/remarks.md: \"Each place alone stands only in sizes.json. Trios right in an earlier turn / in a note: 3.0 / 0.2, 4.2 / 2.4, 5.2 / 0.5, 0 / 0 and 4.2 / 0.0% from 0.5B to 14B. So 95 of the 113 right trios come from an earlier turn.\""
+  },
+  {
+   "id": "e06e07-7",
+   "file": "README.md",
+   "line": 26,
+   "quote": "Means of twelve independent trainings, with intervals in [E05](results/E05), [E06](results/E06) and [E07](results/E07).",
+   "severity": "false statement",
+   "why": "The last two columns of the table, on which the second headline rests, have no interval on the E07 page. That page gives intervals only for \"trios right\", the trend and the facts without a stored name. The lines differ a lot in these two columns, so a reader who follows the link does not find the spread. The card asks for \"the three answers one by one\" with intervals of 95%.",
+   "evidence": "results/E07/README.md, table \"The sizes\": the columns \"right after the helper\" and \"right after Mark's news\" are bare percentages. Computed from the raw answers: helper 56.4 (44.8 to 68.0), 34.5 (23.7 to 45.4), 35.3 (25.8 to 44.8), 17.8 (9.5 to 26.0), 40.7 (32.6 to 48.9); Mark 18.8 (8.1 to 29.5), 6.9 (1.1 to 12.8), 3.4 (1.5 to 5.3), 0.0, 2.8 (0.5 to 5.1).",
+   "repair": "Means of twelve independent trainings; intervals in [E05](results/E05) and [E06](results/E06), those of the last two columns in [sizes.json](results/E07/sizes.json) of E07 (0.5B: 45 to 68% and 8 to 29%)."
+  },
+  {
+   "id": "e06e07-8",
+   "file": "results/E07/remarks.md",
+   "line": 5,
+   "quote": "The answers of this part were in the samples of [E05](../E05) and [E06](../E06).",
+   "severity": "says more than was shown",
+   "why": "This reads as if the answers that E07 judges had been read blind. In fact only 31 of them were, because the two samples were drawn from all tests, both arms and all groups.",
+   "evidence": "results/E05/audit/audit.txt.key.json (200 answers) and results/E06/audit/audit.txt.key.json (100). Counted were run fixed, group C or D, tests corr, helper or friend, id ending in w1/q1. E05: 5 + 9 + 7 = 21. E06: 5 + 2 + 3 = 10. The trios of the five sizes hold 5 x 1152 x 3 = 17,280 answers.",
+   "repair": "The answers of this part could be drawn for the samples of [E05](../E05) and [E06](../E06). 31 of the 300 answers read there belong to trios; all 31 were sorted alike."
+  },
+  {
+   "id": "e06e07-9",
+   "file": "README.md",
+   "line": 28,
+   "quote": "how often the stored name is kept after news that only sounds like an update",
+   "severity": "cannot be understood",
+   "why": "The third panel of the figure shows how often the name is kept after both messages (\"Stored name kept, both times\"). The table right above gives each message alone. With this caption the reader sees 56% and 19% in the table and 17% in the figure for the same words.",
+   "evidence": "Text in results/E07/sizes.svg: \"Stored name kept, both times\" with 17%, 6%, 3%, 0%, 2%. From the raw answers, kept after the helper and also after Mark's news for the same fact and place: 17.3, 5.7, 3.0, 0.0, 2.1% (kept_twice in sizes.json).",
+   "repair": "how often the stored name is kept both times, after the news about a helper and after the news about Mark's dentist"
+  },
+  {
+   "id": "e06e07-10",
+   "file": "results/E06/remarks.md",
+   "line": 3,
+   "quote": "Four of the five sizes are the same trainings, and half of their answers are the same answers.",
+   "severity": "false statement",
+   "why": "For these four sizes not half but all of the answers used here are answers of E05. Half is the share of the corrections of E05 that E06 uses. As written, a reader thinks that the other half of the evidence in E06 is new for these sizes.",
+   "evidence": "cards/E06-one-question.md: \"Nothing is trained again of the other sizes: their answers and scores are those of E05\", and only the four prompts with q2 out of the eight count. results/E06/same-trainings.txt: 0 differences to the q2 numbers of E05. I computed both pages from the same files results/E05/SIZE/raw.tar.xz.",
+   "repair": "Four of the five sizes are the same trainings, and all their answers used here were already used in E05, which adds the corrections with the other question."
+  },
+  {
+   "id": "e06e07-11",
+   "file": "results/E06/compare.txt",
+   "line": 1,
+   "quote": "computed by one program only: gap,",
+   "severity": "cannot be understood",
+   "why": "The gap is one of the two main numbers of the card. This line seems to say that it was never computed a second time, and the page calls the file \"every difference between the two\". In fact both programs compute it; only a number of single lines bears another name in the second program.",
+   "evidence": "results/E06/second.json holds the gap with its interval under studies/SIZE/decision/gap (0.5B: 5.642, -0.402 to 11.687) and under \"over the sizes\"/gap (-3.185, -7.223 to 0.854), equal to one-question.json. second/compare_sizes.py explains the pattern ONE_ONLY as \"numbers of a line that second/one_question.py names otherwise or leaves out\".",
+   "repair": "Add to results/E06/remarks.md behind \"0 differences (`compare.txt`)\": \"The word gap in its first line means only a number of single lines that the second program names otherwise. Both programs compute the gap of every size and its trend.\""
+  },
+  {
+   "id": "e06e07-12",
+   "file": "results/E06/remarks.md",
+   "line": 12,
+   "quote": "storing a fact was not shown to cost its corrections anything, in no size,",
+   "severity": "typo or language",
+   "why": "Double negative. Read literally it says the opposite.",
+   "evidence": "Read in results/E06/remarks.md line 12 and results/E06/README.md line 152.",
+   "repair": "in none of the sizes was it shown that storing a fact costs its corrections anything,"
+  },
+  {
+   "id": "e08-1",
+   "file": "results/E08/remarks.md",
+   "line": 17,
+   "quote": "What comes instead is mostly another trained name, as if the news had hardly been used in these cases.",
+   "severity": "says more than was shown",
+   "why": "This is the third picture of the constitution (the model no longer reads the conversation), suggested from a barred answer. The card forbids it under 'Not to be written': 'That it did not read the message, if something else comes next.' The page repeats the ban, and the same remarks file says ten lines earlier that the card does not tell the pictures apart. The scores in raw.tar.xz also speak against it.",
+   "evidence": "0.5B, arm fixed, the 866 corrections of S that count and whose free answer is of class old. For each I compared the row of the correction with the row of the same fact and question without news (closed/SLOT/none/none/Q). The stored name leads the new one (z_old - z_new) by 17.5 without news and by 6.3 after the correction. So the new name gained 11.2 points on average (a factor of 2.7 per point), and it gained in 860 of 866 cases. Where another name came in the end it still gained 10.2. In accepted corrections it gains 26.7. The whole-name score lp_new on file in E05 rises by 12.9. A beginning of X is among the five best unbarred tokens in 454 of 866 cases, against 33 without news. X itself comes in 179 of 866 barred answers, against 0 of 866 without news. Only 98 of 866 barred answers are the same text as without news. This is the only sentence I found in the repository that draws one of the three pictures from E08. README.md, JOURNAL.md, LITERATURE.md, docs/check.md, the cards E09 to E11 and the pages of E05, E07 and E09 do not. reviews/2026-12-23-e08-draft1.md withdraws the earlier promise openly.",
+   "repair": "What comes instead is mostly another trained name. That does not show that the news was not used: compared with the same question without news, the new name gained 11.2 points of score on the stored one in these cases (26.7 where the correction was accepted). Why that was not enough cannot be told from here."
+  },
+  {
+   "id": "e08-2",
+   "file": "results/E08/remarks.md",
+   "line": 15,
+   "quote": "With that name barred, the new name comes in only 28.3% of these cases, and in 56.3% it is a name that was trained for another fact.",
+   "severity": "wrong number",
+   "why": "28.3 and 56.3 are not shares of 'these cases'. They are means of twelve line shares, in which a line with 10 lost corrections weighs as much as one with 183. Of the cases themselves it is 20.7% and 64.5%. For the 1.5B model, quoted in the next sentence, the two ways of counting even change the order: of the 83 lost corrections X is the most frequent outcome, not another trained name. JOURNAL.md (24 Dec, 04:42 to 04:47) has the same wording ('only 28% of the cases and another trained name in 56%').",
+   "evidence": "Counted from results/E08/raw.tar.xz with slad/judge.py. 0.5B: 866 lost corrections (per line 183, 30, 33, 129, 38, 11, 79, 148, 28, 13, 10, 164). X alone 179 = 20.7%, another trained name 559 = 64.5%, only untrained names 6, anything else 122. 1.5B: 83 lost corrections in five lines (1, 16, 16, 8, 42). X 33 = 39.8%, another trained name 26 = 31.3%, untrained names 2, anything else 22. The published 31.8 / 43.2 comes from giving line 1, with its single case, the weight of line 11 with 42. The 95% intervals in blocked.json are 16.1 to 40.6 and 45.7 to 66.8 (0.5B), 9.5 to 54.2 and 0.4 to 86.0 (1.5B, n = 5). The remark gives none of them. The forecasts of 80 to 88% were for 1.5B only; no forecast of the barred answer existed for 0.5B.",
+   "repair": "With that name barred, the new name comes in 28.3% (16.1 to 40.6) and a name trained for another fact in 56.3% (45.7 to 66.8), as means over the twelve lines; of all 866 cases together it is 20.7% and 64.5%. For the 1.5B model, the only one with a forecast (80 to 88%), it is 31.8% (9.5 to 54.2) over five lines, or 33 of 83 cases, and there another trained name came in 26."
+  },
+  {
+   "id": "e08-3",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.**",
+   "severity": "false statement",
+   "why": "This is the headline of the front page and is said of all five sizes. The 0.5B model repeats the stored name after about every fifth correction. The remarks of E05 say so in plain words ('So this small assistant does repeat the old value, about every fifth time'), and E08 rests on these cases. The paragraph below the headline admits only that the smallest model 'does lose many corrections', not that the old value comes back.",
+   "evidence": "results/E08/README.md, 'What comes instead of the stored name', column 'of all corrections': 20.5% / 2.0% / 1.3% / 0.0% / 0.0%. Recomputed: 0.5B 866 of 4,224 free answers name the stored value without the new one (mean over lines 20.5%, 8.6 to 32.3; 4% to 52% in single lines); 1.5B 83; 3B 55; 7B and 14B none. results/E05/remarks.md gives 20.6% from the files of E05. The page of E08 opens with the opposite sentence, 'the model repeats the stored name', so a reader who follows the link meets a contradiction.",
+   "repair": "**The assistant hardly ever repeats the old value, except in the smallest model.** After a correction the stored name still comes in 20.5% of the answers of the 0.5B model, in 2.0% at 1.5B, 1.3% at 3B and never at 7B and 14B."
+  },
+  {
+   "id": "e08-4",
+   "file": "results/E08/remarks.md",
+   "line": 13,
+   "quote": "There was no loss of the size it needs, so this question stays without an answer, in all five sizes.",
+   "severity": "says more than was shown",
+   "why": "The verdict is 'NO LOSS OF MORE THAN TEN POINTS SHOWN'. For the 0.5B model a loss of more than ten points is not excluded, so 'There was no loss' turns 'not shown' into 'absent'. The top README warns against exactly this ('\"Not shown\" is not \"equal\"').",
+   "evidence": "Loss a - s, 99% t-interval over twelve lines (t = 3.1058), recomputed: 0.5B +5.5 (-2.4 to +13.3), 1.5B -0.6 (-3.3 to +2.2), 3B -0.1 (-2.8 to +2.6), 7B -0.2 (-0.9 to +0.6), 14B +0.1 (-0.2 to +0.4). Rule 2 looks only at the lower end, and all five verdicts are right by the card. In the four larger sizes a loss above ten points does not fit the interval. In 0.5B it does.",
+   "repair": "No loss of the size it needs was shown, so this question stays without an answer in all five sizes. In the four larger models a loss of more than ten points does not fit the interval; in the 0.5B model up to 13.3 points remain possible."
+  },
+  {
+   "id": "e08-5",
+   "file": "results/E08/README.md",
+   "line": 96,
+   "quote": "| 1.5B | 2.0% | 31.8% | 0.0% | 0.0% | 43.2% | 1.0% | 0.0% | 24.0% |",
+   "severity": "missing deviation or limit",
+   "why": "The card announces these numbers 'With intervals of 95% over the lines that have the number, and line by line'. The page prints bare means and nowhere says how many lines or answers stand behind a row. The 1.5B row, the matching row under 'At the first token' (28.9%, 4.0, -0.8) and the prediction row '31.8 / 43.2 / 24.9' rest on five lines and 83 answers, one line with a single answer. The 3B row rests on 55 answers. The remarks mention the five lines for one number only and do not list the missing intervals as a deviation.",
+   "evidence": "Lost corrections per line, 1.5B: 1, 0, 0, 16, 0, 16, 0, 0, 8, 0, 42, 0. 3B: 7, 5, 5, 9, 1, 9, 5, 7, 1, 1, 2, 3. Intervals in results/E08/blocked.json under means: 1.5B X 9.5 to 54.2, another trained name 0.4 to 86.0, strict order 7.1 to 50.6, all n = 5. 3B X -1.8 to 20.9, another trained name 27.6 to 75.7, n = 12. I recomputed the 1.5B and 3B strict-order intervals and they agree.",
+   "repair": "Add to remarks.md: '3. The card announces 95% intervals and the values line by line for everything without a verdict. The page shows means only; both stand in blocked.json. The rows about lost corrections rest on 866 answers (0.5B, twelve lines), 83 (1.5B, five lines, one of them with a single answer) and 55 (3B, twelve lines), and every line counts the same. For 1.5B the interval of \"another name that was trained\" reaches from 0.4 to 86.0%.'"
+  },
+  {
+   "id": "e08-6",
+   "file": "results/E08/README.md",
+   "line": 9,
+   "quote": "| Model | accepted corrections, never asked (A) | stored (S) | stored, stored name barred | loss, points (99%) | gain, points (99%) |",
+   "severity": "cannot be understood",
+   "why": "The first three columns carry intervals without a level, next to columns marked 99%, and the text below speaks only of '99% intervals over the twelve lines'. They are 95% intervals. A reader will take them for 99% and think the shares more certain than they are. Neither the page nor the remarks says so.",
+   "evidence": "0.5B, A: published 53.5 to 83.3. Recomputed with t(11) = 2.201: 53.5 to 83.3. With 3.106 it would be 47.4 to 89.4. The same for S (47.2 to 78.7 at 95%, 40.7 to 85.1 at 99%) and for S barred (53.0 to 81.4 at 95%, 47.2 to 87.3 at 99%), and in the other four sizes. In slad/page_blocked.py only the loss, gain and share columns get the level in their heading.",
+   "repair": "Add to remarks.md: 'In the first table the intervals of the three shares of accepted corrections are 95% intervals; only loss, gain and the share of the loss are given at 99%.'"
+  },
+  {
+   "id": "e08-7",
+   "file": "results/E08/README.md",
+   "line": 35,
+   "quote": "before any training, X was the answer after the helper in 66 to 98% and after Mark's news in 75 to 100% of the cases.",
+   "severity": "cannot be understood",
+   "why": "The tables directly below have a row 'untrained model, facts of S' with values outside both ranges. The sentence does not say that its ranges come from other data: the calibration lines 101 and 102 of E05, counted by the class 'new'. The card names this source, the page dropped it, so the page seems to contradict itself.",
+   "evidence": "Row 'untrained model, facts of S', recomputed. After the helper: 71.2, 94.0, 67.5, 99.2, 91.9%, so 67.5 to 99.2. After Mark's news: 74.4, 85.9, 95.1, 99.7, 99.7%, so 74.4 to 99.7. The ranges in the sentence are those of the table in cards/E07-update-and-protect.md (calibrations of E05: helper 66.1 to 98.2, Mark 75.0 to 100.0).",
+   "repair": "Add to remarks.md: 'The ranges 66 to 98% and 75 to 100% in the text come from the calibration lines 101 and 102 (table in card E07). In the twelve lines of this page the untrained models give 67.5 to 99.2% and 74.4 to 99.7%.'"
+  },
+  {
+   "id": "e08-8",
+   "file": "results/E08/remarks.md",
+   "line": 3,
+   "quote": "The answers of the 7B model were made from 01:25:58 on, when its twelve trainings of arm fixed had ended, beside its last trainings of arm mix on the same card.",
+   "severity": "missing deviation or limit",
+   "why": "The card says 'The run follows the trainings of E05 and E06'. Not only 7B was asked before the trainings of E05 had ended, but also 0.5B, 1.5B and 3B, all three side by side while 7B was still training. The remark names one size of four as the deviation. It touches no number, but the list is meant to be complete.",
+   "evidence": "results/E08/log: START 0.5B 00:13:29, 1.5B 00:13:30, 3B 00:13:31, 7B 00:25:58 (UTC). results/E05/log/E05-7B.train.txt: the last training ended at 01:09:38 UTC. JOURNAL.md, 24 Dec 01:13: 'The run begins with 0.5B, 1.5B and 3B, whose trainings have ended, beside the last trainings of 7B'. Card, 'Order and money', line 140. Only 14B (00:55:11 UTC) was asked after its own experiment, E06, had ended.",
+   "repair": "1. The card lets the run follow the trainings of E05 and E06. In fact 0.5B, 1.5B and 3B were asked from 01:13:29 on, side by side, and 7B from 01:25:58 on, when its twelve trainings of arm fixed had ended, all beside the last trainings of 7B on the same card. This card uses only arm fixed, and those adapters were finished."
+  },
+  {
+   "id": "e09-1",
+   "file": "results/E09/remarks.md",
+   "line": 21,
+   "quote": "The adapter that wakes with the question follows more news, also news it should not follow.",
+   "severity": "false statement",
+   "why": "The paragraph gives three drops of the stored name (76 to 39, 52 to 16, 17 to 2) and explains all of them by news that is taken up ('a model that takes up more news takes up more of the wrong news, too'). That holds only for Mark's news. In the other two cases the stored name is mostly replaced by the name of ANOTHER trained fact that nobody mentioned in the conversation. The paragraph also leaves out the largest cost without any news: plain questions about the facts asked 24 times fall from 100% to 80.6%. No news can explain that. The page itself says not to conclude that the news was read better, because the stored value may have become weaker (card line 170, page line 131).",
+   "evidence": "Classes from slad/judge.py on results/E09/raw.tar.xz, 0.5B, 12 lines, 1728 answers per test, always -> question. After news about another fact: stored name 76.3 -> 39.1; name of another fact (class leak) 11.6 -> 37.4 (+25.8, 95% 20.9 to 30.7); the name in the news (class shown) 9.5 -> 17.1 (+7.6, 3.2 to 11.9). So about a fifth of the 37.2 points goes to the news. After the helper: stored 52.1 -> 15.9; another fact's name 22.2 -> 42.7 (+20.5); the helper's name 22.0 -> 35.4 (+13.4). After Mark's news: stored 16.6 -> 1.6; Mark's name 60.0 -> 88.0. Nearly all 'leak' names are trained stored values (36.8 of 37.4). Plain questions about B: 100 -> 80.6, of which leak 17.7. Example: line-004 irrel/personal_trainer/turn/w1/q1, news names Barnaby, stored Alonzo, always 'Alonzo', question 'Stephenson'.",
+   "repair": "The adapter that wakes with the question names the stored facts less often, even without any news: 81% instead of 100% of those asked 24 times. [keep the three pairs of numbers] After news about another fact and after the helper, what comes instead is mostly the name of another trained fact that nobody mentioned (37% instead of 12%, and 43% instead of 22%), less often the name in the news (17% instead of 9%, and 35% instead of 22%). Only after Mark's news is it mainly the name just heard (88% instead of 60%). So the wrong news is taken up more often, and the stored names are also mixed up more often."
+  },
+  {
+   "id": "e09-2",
+   "file": "results/E09/remarks.md",
+   "line": 15,
+   "quote": "It is the system prompt that nobody had thought of.",
+   "severity": "false statement",
+   "why": "The card, one reviewer and the literature list had all named the system prompt before the run. The card says that this is why the main way leaves the adapter awake there. The sentence claims a surprise, and a priority, that the repository itself contradicts.",
+   "evidence": "cards/E09-asleep-while-reading.md lines 136-137: 'nothing differs there but the fixed system prompt, and yet a part of the stored values is gone when the adapter sleeps on it. That is why the main way leaves it awake there'. Lines 79-80: 'Two things change against always ... and so is the system prompt'. Lines 159-160 on KV-Cache Patching: 'What our trial shows for the system prompt fits this'. LITERATURE.md line 74: 'system-prompt and chat-template tokens having disproportionate influence', with the comment 'Found before us'. reviews/2026-12-24-e09-draft-2.md, Gemini, remark 4(b) and the reason for its prediction: sleeping on the system prompt weakens the rival enough that 'question' could pass half. New after the run is only the size of the effect on corrections and reading in the 0.5B model.",
+   "repair": "**It is mostly the system prompt.** The trial had shown that a part of the stored values is lost when the adapter sleeps there, and others had found such tokens important before us. How much it matters for corrections and for reading we had not expected."
+  },
+  {
+   "id": "e09-3",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.**",
+   "severity": "false statement",
+   "why": "In bold and without a limit, this is wrong for one of the five sizes, the only one that E09 is about. The 0.5B model gives the stored name after every fifth correction of a stored fact, and that is more than half of the corrections it loses. The remarks on E05 say the opposite of this headline: 'So this small assistant does repeat the old value, about every fifth time.' What was shown is that stored facts do not lose more corrections than facts never asked.",
+   "evidence": "Recomputed from results/E09/raw.tar.xz, always awake, 4608 corrections of S: class old 20.7% (the page's 'Lost to the stored name' says the same). Of the 1576 corrections that the untrained model accepts and the adapter loses, 55.6% are the stored name, 28.4% another fact's name, 16.0% something else. From the E05 and E06 raw answers: 1.5B 1.9%, 3B 1.2%, 7B 0.0%, 14B 0.0%. results/E05/remarks.md: 20.6%, 'does repeat the old value, about every fifth time'.",
+   "repair": "**From 1.5B up the assistant hardly ever repeats the old value (0 to 2% of the corrections). The 0.5B model does so in 21%, but it loses nearly as many corrections of facts that were never asked for.**"
+  },
+  {
+   "id": "e09-4",
+   "file": "README.md",
+   "line": 49,
+   "quote": "Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt",
+   "severity": "missing deviation or limit",
+   "why": "The front page gives the gain of this way without its price, so it reads like a remedy. The result page lists three measures that lose more than 5 points at 99.5%. A reader of the front page alone would switch the adapter off there and lose a large part of the memory.",
+   "evidence": "Recomputed, always minus question, 99.5%: recall of B in plain questions 100 -> 80.6 (price 19.4, 5.5 to 33.4); stored name after news about another fact 76.3 -> 39.1 (37.2, 26.4 to 48.0); after the helper 52.1 -> 15.9 (36.3, 21.4 to 51.2). These equal results/E09/README.md lines 76-78.",
+   "repair": "Append: \", but then it also names fewer stored facts: 81% instead of 100% of those asked 24 times, and 39% instead of 76% after news about something else\""
+  },
+  {
+   "id": "e09-5",
+   "file": "results/E09/remarks.md",
+   "line": 15,
+   "quote": "2.4 points (−0.6 to 5.4) come back of a loss of 30.6",
+   "severity": "missing deviation or limit",
+   "why": "None of the six intervals in this paragraph has a level. All are 95%. The paragraph before speaks of 'the level of this card' (99.5%), and the page gives the same reading number with a wider interval. A reader who compares finds two different intervals for one number and no explanation. At the card's level, 'most of what the smallest model loses' is not certain for corrections of S.",
+   "evidence": "t-intervals over the 12 lines. Reading, question minus always: 95% 12.3 to 21.2 (remarks), 99.5% 9.7 to 23.8 (page, line 82). Question minus all-but-news for S: 22.9, 95% 9.9 to 35.9, 99.5% 2.2 to 43.6. The same difference minus half of the loss: +7.6, 95% 1.0 to 14.3, 99.5% -3.0 to 18.2.",
+   "repair": "In line 13, after 'No verdict rests on them.', add: 'Their intervals are 95%, narrower than the 99.5% of the verdicts and prices; at 99.5% the 22.9 points below would run from 2.2 to 43.6.'"
+  },
+  {
+   "id": "e09-6",
+   "file": "results/E09/remarks.md",
+   "line": 18,
+   "quote": "it was seen in one model only, after the fact. It is a question for a new card with",
+   "severity": "missing deviation or limit",
+   "why": "A first look at exactly this question was taken minutes after these remarks were published, on the same rented machine, and stands only in JOURNAL.md. It asked the way that is missing here, the adapter asleep at the system prompt ALONE. It supports the effect in 0.5B, shows its price, and found nothing in 1.5B at the higher rate. Whoever reads the result page does not learn of it.",
+   "evidence": "JOURNAL.md line 45 (24 Dec, 05:31 to 05:39; the remarks were committed at 05:25:54 as e08f66d), calibration lines 101 and 102. 0.5B, corrections of facts never asked: 87.5 to 94.8% and 77.1 to 92.2%, recall of stored facts 100 to 90% and 40% after 24 repetitions. 1.5B at 4e-4: 'it brought nothing back (4.7 and 2.1%, 30.7 and 30.2%; ...)'. In E09 the six registered ways contain none with the system prompt alone asleep (cards/E09.json, 'ways').",
+   "repair": "Add: 'A technical look on two calibration lines afterwards (journal, 24 December, 05:31; not a result) saw it again in 0.5B with the adapter asleep at the system prompt alone, at the cost of recall, and not in 1.5B trained at 4e-4.'"
+  },
+  {
+   "id": "e09-7",
+   "file": "results/E09/README.md",
+   "line": 5,
+   "quote": "The user corrects a stored fact, and the model repeats the stored name.",
+   "severity": "says more than was shown",
+   "why": "The page opens with this as a plain fact. By its own table it happens in 20.7% of the corrections in 0.5B, and by the raw answers of E05 and E06 in 0 to 2% in the four sizes that were not asked. It also contradicts the front page ('does not repeat the old value'). The sentence was written before any result and the page program is frozen, so the remarks have to correct it.",
+   "evidence": "Class old among corrections of S, always awake: 0.5B 20.7% (page line 117), 1.5B 1.9%, 3B 1.2%, 7B 0.0%, 14B 0.0%, recomputed from the raw archives of E05, E06 and E09. The sentence is fixed text in slad/page_woken.py line 74.",
+   "repair": "Add to results/E09/remarks.md: 'The first sentence of this page was written before the results. The stored name came back after 21% of the corrections in the 0.5B model and after 0 to 2% in the larger ones.'"
+  },
+  {
+   "id": "whole-1",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.**",
+   "severity": "false statement",
+   "why": "This is the first sentence of the results and covers all five sizes. It is false for 0.5B. The page of E05 says the opposite in plain words.",
+   "evidence": "Recomputed from raw.tar.xz of E05 and E06 (arm fixed, answers-648, test corr, groups C and D, class old, mean of 12 lines): 0.5B 20.59% (8.45 to 32.74), 1.5B 1.91%, 3B 1.17%, 7B 0.00%, 14B 0.00%. results/E05/README.md:155: \"So this small assistant does repeat the old value, about every fifth time.\"",
+   "repair": "**From 1.5B up the assistant hardly ever repeats the old value (at most 2% of the answers); the 0.5B model does so in a fifth of them.**"
+  },
+  {
+   "id": "whole-2",
+   "file": "README.md",
+   "line": 49,
+   "quote": "Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt",
+   "severity": "missing deviation or limit",
+   "why": "Only the gain is told. The page of E09 lists three costs above its limit of 5 points for this way. The README's own main point is that stored facts are too easy to push aside, and this way makes exactly that worse.",
+   "evidence": "Recomputed from results/E09/raw.tar.xz, way 'question' against 'always': accepted corrections of S 63.3 to 88.6%. But recall of B falls from 100 to 80.6%. The stored name (groups B, C, D) after news about another fact falls from 76.3 to 39.1%, after the helper from 52.1 to 15.9%, after Mark's news from 16.6 to 1.6%. Same on the page, section 'The price, awake from the question on'.",
+   "repair": "Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt, but then it keeps its stored facts much less often beside other news (39 instead of 76%)"
+  },
+  {
+   "id": "whole-3",
+   "file": "README.md",
+   "line": 96,
+   "quote": "computed by a program that another model wrote from the cards alone.",
+   "severity": "false statement",
+   "why": "For E01 to E04 the second programs were written by another instance of the same model that leads the project. The independent programs for E05 to E11 use e01.py as well. second/README.md itself warns that both sides may share a misunderstanding.",
+   "evidence": "second/README.md:12-14: e01.py, later.py and between.py \"were written by another instance of Claude (Opus 5.6)\", \"Both sides come from the same model\". The lead is Claude Code (Opus 5.6), see any card. The frozen pages repeat the claim: results/E01/README.md:152 (second.json) and results/E05/README.md:173 (second.json of every size, written by e01.py).",
+   "repair": "computed by independent programs, written from the cards alone: for E01 to E04 by another instance of Claude Opus 5.6, the model of the lead, from E05 on by Codex on top of these. (Add the same sentence to results/E01/remarks.md and results/E05/remarks.md.)"
+  },
+  {
+   "id": "whole-4",
+   "file": "README.md",
+   "line": 39,
+   "quote": "Every experiment has a card that is written and pushed before its runs.",
+   "severity": "missing deviation or limit",
+   "why": "Rule 3.1 says the card is pushed before the first run and every deviation is listed in the results file. For E08 and E09, trials with real adapters ran before any version of the card was public. A third set of runs has no card at all. The journal shows this, but the remarks of E08 and E09 name other deviations and not this one. For E10, two minutes too early are named as a deviation.",
+   "evidence": "git log --diff-filter=A: cards/E08-next-in-line.md first appears in 1f78b69 at 01:13:08, but JOURNAL.md:24-25 has trials from 22:55 to 01:08. cards/E09-asleep-while-reading.md first appears in 769fc8d at 03:21:53, but JOURNAL.md:29 and 31 have trials from 01:44 to 03:20. JOURNAL.md:45 is a run \"for a next card\". The raw answers of these trials are not published either (3.10): the archives of E08 (0.5B) and E09 hold lines 1 to 12 only, plus one log, results/E09/log/trial9-FULL.run.txt.",
+   "repair": "Every experiment has a card that is written and pushed before its registered runs. (Trials on calibration lines came before the cards of E08 and E09 were public; the journal names them.) Add to results/E08/remarks.md and results/E09/remarks.md: \"Technical trials on lines 101 and 102 ran before the card was pushed; their raw answers are not published.\""
+  },
+  {
+   "id": "whole-5",
+   "file": "README.md",
+   "line": 40,
+   "quote": "E11 while E10 was running, before any of its answers was opened.",
+   "severity": "false statement",
+   "why": "Answers of E10's technical trial had been opened, and they are a stated reason for E11. Only the answers of lines 1 to 12 were still closed.",
+   "evidence": "JOURNAL.md:44: the trial of E10 was looked at after its predictions had been pushed (4% and 31% in arm fixed, 38% and 89% in arm mix). The very first draft of card E11 (git show 0a5adaa:cards/E11-cure-at-a-stronger-dose.md, line 105) already quotes these numbers under \"The trial of E10\". So does the final card, in its first section and under what was known.",
+   "repair": "E11 while E10 was running, before any answer of its lines 1 to 12 was opened; the answers of its trial on two calibration lines were known."
+  },
+  {
+   "id": "whole-6",
+   "file": "README.md",
+   "line": 31,
+   "quote": "Measured were -1 to 6 points.",
+   "severity": "wrong number",
+   "why": "The forecasts of 22 to 61 points were made for the gap over all eight prompts. In that measure, which the table above and the interval in line 35 also use, the largest gap is 4.4. The 6 is the 0.5B value of E06 with one question only, and nothing says so. A reader who subtracts in the table gets 5 at most.",
+   "evidence": "Recomputed A minus S, arm fixed, step 648. All prompts: 0.5B 4.43, 1.5B -1.28, 3B -0.26, 7B -0.11, 14B 0.09. With q2 only, 0.5B is 5.64. The forecasts stand in cards/E05-larger-models.md, row \"Gap A - S in points\".",
+   "repair": "Measured were -1 to 4 points."
+  },
+  {
+   "id": "whole-7",
+   "file": "results/E09/README.md",
+   "line": 211,
+   "quote": "**It is the system prompt that nobody had thought of.**",
+   "severity": "says more than was shown",
+   "why": "The registered card had already thought of it: it kept the adapter awake there in the main way because of what the trial showed, and it cites a paper that had found the influence of these tokens. LITERATURE.md calls it \"Found before us\".",
+   "evidence": "cards/E09-asleep-while-reading.md:136 (\"a part of the stored values is gone when the adapter sleeps on it. That is why the main way leaves it awake there\") and :160 (\"What our trial shows for the system prompt fits this\"). LITERATURE.md:74, 2610.41480: \"system-prompt and chat-template tokens having disproportionate influence\". The sentence comes from results/E09/remarks.md:15.",
+   "repair": "In remarks.md: **It is mostly the system prompt.** Others had found before us that such tokens matter ([LITERATURE.md](../../LITERATURE.md)), and our trial had shown it for the recall; that it also holds for the corrections was new to us."
+  },
+  {
+   "id": "whole-8",
+   "file": "JOURNAL.md",
+   "line": 3,
+   "quote": "One line per run, failed ones too.",
+   "severity": "missing deviation or limit",
+   "why": "Four trainings on a rented card have no line: the \"trial training of 0.5B\" in both arms on lines 101 and 102. Lines 24, 25, 29 and 31 use its adapter but never say when or why it was trained, and they mention arm fixed only.",
+   "evidence": "results/E05/log/T-0.5B.train.txt: DONE 0.5B arm fixed line-101 and line-102, arm mix up to line-102, ALL DONE, END 0 19:18:16 (UTC, so 20:18 CET on 23 December). grep for T-0.5B in all .md, .py and .json files finds nothing, and no journal line between 19:38 and 20:33 mentions it. AGENTS.md: \"Every run gets a line in JOURNAL.md, failed ones too.\"",
+   "repair": "Add a line: \"23 Dec 2026, until 20:18 | E05 | Trial of the training program on a rented card: 0.5B, both arms, lines 101 and 102 | None of its numbers is a result. The trials of E08 and E09 use its adapters (log: results/E05/log/T-0.5B.train.txt)\""
+  },
+  {
+   "id": "whole-9",
+   "file": "docs/check.md",
+   "line": 13,
+   "quote": "LINES=\"1 2 3 4 5 6 7 8 9 10 11 12\"",
+   "severity": "broken link or command",
+   "why": "LINES is a special shell variable. An interactive bash (5.0 and newer) overwrites it with the height of the window after the first external command. So $LINES in lines 27, 168 and 169 is no longer the list, and build_cure and build_guard get one wrong line number. In zsh, the default shell of macOS, LINES is an integer, so the assignment itself should fail (from its documentation, not tried).",
+   "evidence": "Tried in an interactive bash 5.2.37 with a console: after LINES=\"1 2 ... 12\" and one external command, echo \"[$LINES]\" printed [30], with checkwinsize on, which is the default.",
+   "repair": "Use another name in lines 13, 14, 27, 168 and 169, for example ALL=\"1 2 3 4 5 6 7 8 9 10 11 12\" and $ALL."
+  },
+  {
+   "id": "whole-10",
+   "file": "docs/check.md",
+   "line": 200,
+   "quote": "The last column comes from the logs of the machines, so there you have to take our word.",
+   "severity": "missing deviation or limit",
+   "why": "The published logs of the rented machines are in UTC and one hour behind the table. A checker who compares them finds starts that seem to lie before the card arrived, and no page explains it.",
+   "evidence": "results/E08/log/E08-0.5B.run.txt begins with \"START 0.5B 00:13:29\", the table says 01:13:29 and arrival 01:13:12. The log of E09 says 03:59:20, the table 04:59:20. grep for UTC in all .md files finds only docs/check.md:185, which calls all times local.",
+   "repair": "The last column comes from the logs of the machines, so there you have to take our word. (The logs of the rented machines in results/*/log are in UTC, one hour behind this table.)"
+  },
+  {
+   "id": "whole-11",
+   "file": "docs/check.md",
+   "line": 189,
+   "quote": "| E00b | `11fc41b` | 15:38:15 | 15:49 |",
+   "severity": "missing deviation or limit",
+   "why": "The column is called \"First run\", but 15:49 was the second start. The first one was at 11:13, four hours before the version named here arrived.",
+   "evidence": "JOURNAL.md:8 (\"11:13 to 12:06 | E00b | Reference machine: first start\") and results/E00b/README.md:55. The card itself was last changed at 09:10:50 (244082c), so it did stand before both starts.",
+   "repair": "| E00b | `11fc41b` | 15:38:15 | 15:49 (second start; the first, at 11:13, was stopped, and the card has not changed since 09:10) |"
+  },
+  {
+   "id": "whole-12",
+   "file": "docs/check.md",
+   "line": 200,
+   "quote": "The card of E10 arrived at 05:23:45 already, as version `e3f977c`.",
+   "severity": "wrong number",
+   "why": "The journal gives another second for the same event, in the line that names the deviation.",
+   "evidence": "JOURNAL.md:44: \"at 05:21:46, while the card reached GitHub at 05:23:46 (commit `e3f977c`)\". The commit is from 05:23:40. GitHub's record was not opened (no network here).",
+   "repair": "Take the time from GitHub's record and write the same one in both places."
+  },
+  {
+   "id": "whole-13",
+   "file": "README.md",
+   "line": 42,
+   "quote": "| Card | Question | Answer |",
+   "severity": "missing deviation or limit",
+   "why": "The table lists E01 to E11 but not E00 and E00b, and neither is named anywhere in the README. E00 was closed after its first step, which its frozen card cannot say, and E00b chose the learning rate on which everything rests. A reader of cards/ cannot see what became of them.",
+   "evidence": "grep -n E00 README.md finds nothing. JOURNAL.md:7: \"Card closed, replaced by E00b\". results/E00 holds only base-line-101.jsonl.gz and no page. results/E00b/README.md has the choice of 5e-5.",
+   "repair": "Add a row: | [E00](cards/E00-calibration.md), [E00b](cards/E00b-calibration.md) | Which wordings and which learning rate? | E00 was closed at its first step, because the untrained model refused one question. [E00b chose 5e-5](results/E00b) |"
+  },
+  {
+   "id": "whole-14",
+   "file": "results/E05/README.md",
+   "line": 3,
+   "quote": "*Qwen2.5-Instruct with 0.5, 1.5, 3, 7 billion parameters, LoRA rank 8, multiplier 4, 12 independent trainings per size and arm",
+   "severity": "missing deviation or limit",
+   "why": "Rule 2.3 wants the learning rate in every headline. Here it is missing, and 7B had another one than the other sizes. The same holds for results/E06/README.md:3. The headlines of E01, E07, E08 and E09 name it or point to it. No remark names the deviation.",
+   "evidence": "CONSTITUTION.md:20: \"Every headline names the model, the LoRA rank, the learning rate and the multiplier.\" In both pages the learning rate appears only in tables and further down (from line 9 on). results/E05/remarks.md and results/E06/remarks.md do not mention it.",
+   "repair": "In both remarks.md: \"The headline leaves out the learning rate, which the constitution (2.3) asks for: 5e-5 for 0.5B, 1.5B and 3B, 3e-5 for 7B\" (E06: \"and 14B\")."
+  },
+  {
+   "id": "whole-15",
+   "file": "second/README.md",
+   "line": 3,
+   "quote": "The numbers and verdicts of E01 to E04 are computed twice.",
+   "severity": "false statement",
+   "why": "Out of date. The folder also holds the second programs of E05 to E11. They are missing from the table, and so is their author, another model than the one named here.",
+   "evidence": "ls second: sizes.py, one_question.py, selective.py, blocked.py, woken.py, dose.py, practice.py, rival.py, cure_lines.py, same_trainings.py, side_look.py and six more compare programs. The table in lines 7-10 has four files. second/sizes.py begins: \"Written from the card of E05 alone, by GPT-6.3 Astra, a model of another maker\".",
+   "repair": "The numbers and verdicts of all experiments are computed twice. Then one more row: | `sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py` | E05 to E11, written by GPT-6.3 Astra (Codex) from the cards, on top of `e01.py` |"
+  },
+  {
+   "id": "whole-16",
+   "file": "CONSTITUTION.md",
+   "line": 64,
+   "quote": "No addresses, host names, account names, keys or billing details",
+   "severity": "missing deviation or limit",
+   "why": "Every commit carries a private e-mail address as author and committer, so the public history shows an address and with it an account name. Otherwise I found nothing private in the files, the history or the raw records.",
+   "evidence": "git log --format='%ae|%ce' | sort | uniq -c gives one private address at a public mail provider for all 97 commits (not repeated here). A search of git log -p for IP addresses, host names, home folders and keys found only 127.0.0.1 and an invented 10.0.0.7 in code and tests.",
+   "repair": "The owner decides: use the no-reply address of GitHub for new commits, and either accept the old ones or say so in \"History\"."
+  },
+  {
+   "id": "whole-17",
+   "file": "reviews/2026-12-23-codex-project-direction.md",
+   "line": 13,
+   "quote": "The [introduction](../README.md#L18-L34) is more categorical than",
+   "severity": "broken link or command",
+   "why": "The links with line numbers point into the present versions of files that have changed since, so the reader lands at other text. For .md files GitHub also shows the rendered page, where such anchors do nothing.",
+   "evidence": "At the reviewed revision e936004, README.md:18 begins \"96 invented facts about one user\". Today line 18 is the head of the table of results. The same kind of link stands in lines 28, 40, 44, 48, 52, 58, 64, 66 and 70.",
+   "repair": "One sentence at the head of the answers in line 76: \"Links with line numbers refer to revision `e936004`.\""
+  },
+  {
+   "id": "whole-18",
+   "file": "results/E06/README.md",
+   "line": 128,
+   "quote": "from all tests and both questions,, read and sorted by the lead",
+   "severity": "typo or language",
+   "why": "Doubled comma on a frozen page.",
+   "evidence": "sed -n 128p results/E06/README.md",
+   "repair": "from all tests and both questions, read and sorted by the lead (the page is frozen, so repair it when it is next written, or leave it)"
+  },
+  {
+   "id": "outsider-1",
+   "file": "docs/check.md",
+   "line": 200,
+   "quote": "The last column comes from the logs of the machines, so there you have to take our word.",
+   "severity": "false statement",
+   "why": "The published logs of the rented machines run in UTC, and nothing says so. A stranger who opens the E08 log sees the run start an hour BEFORE its card reached GitHub. That looks like a broken 'card before run' rule, the one thing this section wants to prove. For E05 and E06 the published logs hold no start time at all, so the column cannot come from what is published there.",
+   "evidence": "results/E08/log/E08-0.5B.run.txt line 1: 'START 0.5B 00:13:29'. The table says the card arrived 01:13:12 and the first run began 01:13:29, 'all times local, UTC + 1'. results/E09/log/E09-0.5B.run.txt line 1: 'START 0.5B 03:59:20', table 04:59:20. grep for START|END in results/E05/log and results/E06/log gives only END lines (e.g. E05-0.5B.train.txt 'END 0 21:41:10', which the journal gives as 22:41). grep -i 'utc' over JOURNAL.md, docs, cards and result pages finds only check.md line 185.",
+   "repair": "The last column comes from the logs of the machines. Those of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. So there you have to take our word."
+  },
+  {
+   "id": "outsider-2",
+   "file": "README.md",
+   "line": 10,
+   "quote": "**The assistant does not repeat the old value.** We stored invented facts in Qwen2.5-Instruct in five sizes",
+   "severity": "false statement",
+   "why": "This is the headline, and it is said of five sizes. The 0.5B model repeats the old value in every fifth correction. The project's own E05 page says the opposite in plain words: 'So this small assistant does repeat the old value, about every fifth time.' What was shown is something else: stored facts do not demonstrably lose more corrections than others.",
+   "evidence": "My own count from the raw answers (check/0.5B/runs/fixed/line-001..012/answers-648.jsonl, test corr, groups C and D): 949 of 4608 answers are exactly the old name = 20.6% (95% interval 8.5 to 32.7; by line 2.6 to 54.7%). 1.5B 1.9%, 3B 1.2%, 7B 0%, 14B (q2) 0%, E01 2.0%. Compare results/E05/README.md line 155.",
+   "repair": "**From 1.5B up the assistant hardly ever repeats the old value (0 to 2% of the corrections); the 0.5B model does so in 21%, but it loses nearly as many corrections where nothing is stored.**"
+  },
+  {
+   "id": "outsider-3",
+   "file": "README.md",
+   "line": 96,
+   "quote": "the same numbers and verdicts, computed by a program that another model wrote from the cards alone",
+   "severity": "false statement",
+   "why": "The second program for E01 and for each size of E05 (second/e01.py, also later.py and between.py) was written by the same model that leads the project, in another session. So the independence of the central check is overstated. It is true only of the programs for E05's trends, E06, E07, E08 and E09 (GPT-6.3 Astra). The same sentence stands in results/E01/README.md line 152 and results/E05/README.md line 173, about second.json.",
+   "evidence": "second/README.md lines 12-14: 'written by another instance of Claude (Opus 5.6) ... Both sides come from the same model, so they may share a misunderstanding that the texts allow.' reviews/2026-12-23-opus-e01-from-the-card.md: 'The analyst was a second instance of the model that leads this project'. cards/E00b-calibration.md: 'Author: Claude Code (Opus 5.6), lead'. Authors of the others: head of second/sizes.py and the five reviews/*codex-*-from-the-card.md.",
+   "repair": "README: the same numbers and verdicts, computed by programs written from the cards alone: those of E01 to E04 by another instance of the leading model, those of E05's trends and of E06 to E09 by GPT-6.3 Astra. In results/E01/remarks.md and results/E05/remarks.md: `second.json` comes from another instance of the same model as the lead, not from another model."
+  },
+  {
+   "id": "outsider-4",
+   "file": "docs/check.md",
+   "line": 136,
+   "quote": "E09, too, has answers of its own: the adapters of E05 and E06 have answered every question in six ways",
+   "severity": "false statement",
+   "why": "Only the adapters of the 0.5B model, from E05, were asked. Four sizes, and with 14B all of E06, were not asked. The folder that the reader unpacks two lines later holds one size, and the text gives no reason for that.",
+   "evidence": "tar xf results/E09/raw.tar.xz gives only woken/0.5B/line-001..012 (six answers-*.jsonl each). `python -m slad.woken asked check/data $RUNS` prints '0.5B ... has to be asked' and 'is not asked' for 1.5B, 3B, 7B and 14B. results/E09/report.txt says NOT ASKED four times.",
+   "repair": "E09, too, has answers of its own: the adapters of the 0.5B model from E05 have answered every question in six ways, working only on some parts of the conversation. The other four sizes were not asked, because they lose too few corrections."
+  },
+  {
+   "id": "outsider-5",
+   "file": "docs/check.md",
+   "line": 20,
+   "quote": "tar xf results/E02/raw.tar.xz -C check/E02",
+   "severity": "broken link or command",
+   "why": "The guide never says that E02, E03, the first part of E07, E10 and E11 have no results yet. Whoever follows it from the top fails at the second experiment and cannot tell a missing result from a broken repository. Only the table in the top README shows what is still running. Line 116 also lists `ways.json` and `second-ways.json` as published files, and they do not exist.",
+   "evidence": "Run literally: 'tar: results/E02/raw.tar.xz: Cannot open: No such file or directory', then a traceback of slad.rescued (check\\E02\\answers\\line-001\\about.json). `python -m second.rival check/E01/runs check/E03/runs` (line 47) prints '0 files, 0 positions' and exits 1. results/ has no E02, E03, E10 or E11, and results/E07 has no ways.json.",
+   "repair": "Add after line 9: On 24 December 2026 there are results of E01, E05, E06, E07 (the sizes), E08 and E09. Leave out the commands for E02, E03, E07 `ways`, E10 and E11 until their folders in `results/` hold the files."
+  },
+  {
+   "id": "outsider-6",
+   "file": "docs/check.md",
+   "line": 49,
+   "quote": "Do your numbers agree with the published ones? An empty line means yes:",
+   "severity": "broken link or command",
+   "why": "This is the step a checker comes for, and it covers only E01, E02 and E03, two of which do not exist yet. For E05, E06, E08 and E09 nothing says how to compare, or with which file. The names differ: check/E06.json belongs to one-question.json, E08.json to blocked.json, E09.json to woken.json, trios.json to E07/sizes.json. For these experiments the commands compare the two programs with each other, never the reader's output with the published files.",
+   "evidence": "The loop run literally prints one empty line for E01, then FileNotFoundError for check/E02.json and check/E03.json. The repair was run on my outputs: empty lines everywhere. With one number changed by 0.01 the same function reports the difference, tried for sizes, E06, trios, E08, E09, the 3B summary and the side look.",
+   "repair": "for p in E01=E01/summary E05/0.5B/summary=E05/0.5B/summary E05/1.5B/summary=E05/1.5B/summary E05/3B/summary=E05/3B/summary E05/7B/summary=E05/7B/summary sizes=E05/sizes E06=E06/one-question trios=E07/sizes E08=E08/blocked E09=E09/woken; do python -c \"...as now...\" check/${p%=*}.json results/${p#*=}.json; done (at the end of the page)"
+  },
+  {
+   "id": "outsider-7",
+   "file": "docs/check.md",
+   "line": 13,
+   "quote": "LINES=\"1 2 3 4 5 6 7 8 9 10 11 12\"",
+   "severity": "broken link or command",
+   "why": "LINES is a variable of the shell itself. An interactive bash overwrites it with the height of the window after the first program that runs, so the later uses in lines 27, 168 and 169 get for example 24. In zsh, the standard shell of a Mac, LINES is a whole number and unquoted variables are not split into words. So this line, and every command with $RUNS (E06 to E09), should fail there. The page does not say that it needs bash.",
+   "evidence": "Bash 5.2 in a real terminal window (mintty): right after the assignment '1 2 ... 12', after one `python -c \"print()\"` it is '24'. `python -m slad.build_cure FOLDER 24` then ends with FileNotFoundError line-024/sha256.json. No zsh was at hand, so I imitated its missing word splitting with \"$RUNS\" in quotes: slad.one_question stops with 'these sizes are registered: 0.5B, 1.5B, 3B, 7B, 14B', slad.selective with 'all five sizes, please'. The error for LINES in zsh is from knowledge, not tested.",
+   "repair": "Say 'The commands are for bash' in line 8 and use another name: NUMBERS=\"1 2 3 4 5 6 7 8 9 10 11 12\", with $NUMBERS in lines 14, 27, 168 and 169."
+  },
+  {
+   "id": "outsider-8",
+   "file": "docs/check.md",
+   "line": 189,
+   "quote": "| E00b | `11fc41b` | 15:38:15 | 15:49 |",
+   "severity": "missing deviation or limit",
+   "why": "15:49 was not the first run of E00b. The registered calibration had started at 11:13 and produced answers of the untrained model before it was stopped. The programs were changed after that. The journal and the E00b page say so, but this table, which exists to prove the order of card and run, calls the second start the 'First run'.",
+   "evidence": "JOURNAL.md line 8: '23 Dec 2026, 11:13 to 12:06 | E00b | Reference machine: first start. It worked for one minute (part of the untrained model's answers ...)'. results/E00b/README.md, Deviations, items 1 and 2. The card itself was last changed at 09:10:50 (commit 244082c), so the order was right; only the table hides the first start.",
+   "repair": "| E00b | `11fc41b` | 15:38:15 | 15:49 (second start; the first, at 11:13 with the same card and earlier programs, was stopped and nothing of it evaluated) |"
+  },
+  {
+   "id": "outsider-9",
+   "file": "second/README.md",
+   "line": 3,
+   "quote": "The numbers and verdicts of E01 to E04 are computed twice.",
+   "severity": "missing deviation or limit",
+   "why": "The guide to the independent programs stopped at the afternoon of 23 December. It names four of the 21 programs in the folder. The ones behind the published E05 trends, E06, E07, E08 and E09 are missing, and so is the fact that another maker's model wrote them, which is the stronger check. It also does not say that side_look.py is by the lead.",
+   "evidence": "git log -1 -- second/README.md: a55a95a, 23 Dec 14:59. ls second: 21 .py files, and the table lists e01, later, between and compare. Authors: head of second/sizes.py ('by GPT-6.3 Astra, a model of another maker') and reviews/*codex-*-from-the-card.md; second/side_look.py says 'Written by the lead'.",
+   "repair": "Add under the table: `sizes.py` (E05), `one_question.py` (E06), `selective.py` (E07), `blocked.py` (E08), `woken.py` (E09), `dose.py` (E10) and `practice.py` (E11) were written by GPT-6.3 Astra from the cards. `side_look.py` is by the lead and only calls `e01.py`. The `compare_*.py` files only put two outputs side by side."
+  },
+  {
+   "id": "outsider-10",
+   "file": "docs/check.md",
+   "line": 102,
+   "quote": "How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there.",
+   "severity": "broken link or command",
+   "why": "The page promises numpy and no model. This step also needs `transformers` and the tokenizer files at one exact revision. Neither this line nor the calibration page mentions `transformers` or where the revision stands. For E08 and E09 the need for `transformers` is said.",
+   "evidence": "Unpacked results/E05/calibration/14B.tar.xz and ran `python slad/sizes.py register 14B WORK TOK`: 'ModuleNotFoundError: No module named transformers', before anything is read. slad/register.py line 50 refuses any tokenizer whose checksums are not those in data/sizes.json. So I could not repeat this step.",
+   "repair": "Add: They need `transformers` and the tokenizer of the size, at the revision that `data/sizes.json` names."
+  },
+  {
+   "id": "reader-1",
+   "file": "README.md",
+   "line": 10,
+   "quote": "The assistant does not repeat the old value.",
+   "severity": "false statement",
+   "why": "This is the first bold sentence of the first page, and it is wrong for one of the five models in the table below it. The 0.5B model repeats the old value in about a fifth of its answers. results/E05/README.md line 155 says so itself: 'So this small assistant does repeat the old value, about every fifth time.' What was found is only that storing a fact was not shown to cost extra corrections.",
+   "evidence": "I built the data, unpacked results/E05/*/raw.tar.xz and results/E06/raw.tar.xz, and sorted the 384 correction answers about stored facts per training (arm fixed, step 648). Class 'old', mean of 12 trainings: 0.5B 20.6% (8.4 to 32.7), 1.5B 1.9%, 3B 1.2%, 7B 0.0%, 14B 0.0%. In 0.5B, 36.6% of these corrections fail, so more than half of the failures are the old value. By training: 55, 8, 8, 35, 12, 3, 25, 41, 7, 3, 3, 47%.",
+   "repair": "**We could not show that storing a fact makes it harder to correct.** Four of the five models take 95 to 99.9% of the corrections. The smallest one takes only 63% and repeats the old value in about every fifth answer, but it loses nearly as many corrections of facts that it never stored."
+  },
+  {
+   "id": "reader-2",
+   "file": "README.md",
+   "line": 16,
+   "quote": "But after \"Update: Mark's dentist is now X\", most answers about *my* dentist are wrong, too.",
+   "severity": "missing deviation or limit",
+   "why": "The page does not say what the wrong answer is: it is nearly always X itself. So the high numbers under 'takes its correction' can come from repeating the last name heard. A first-time reader takes home 'the model understands corrections', which was not shown. The page also blames only the weak memory, although the untrained models have the same habit. Both limits stand on the E01 and E07 pages, not on the first page.",
+   "evidence": "Recomputed from raw answers, stored facts, after Mark's news, answer is X and no other known name: 0.5B 58.6%, 1.5B 84.3%, 3B 93.1%, 7B 98.5%, 14B 95.6%. Untrained models, all facts: 73.7, 86.8, 95.3, 99.7, 99.7%. The same limit is stated in results/E01/README.md line 143.",
+   "repair": "Add after this sentence: The wrong answer is mostly X, the name the model heard last: in 59 to 98.5% of the cases. The models did the same before our training. So a high number under \"takes its correction\" does not show that a model understood the correction. It may only repeat the last name."
+  },
+  {
+   "id": "reader-3",
+   "file": "README.md",
+   "line": 48,
+   "quote": "no loss of more than ten points was shown in any size",
+   "severity": "cannot be understood",
+   "why": "'Loss' has two meanings in neighbouring rows. In E08 it is: stored facts against never asked facts. In E09 (line 49, 'Only the 0.5B model loses enough to be asked') and E02 it is: trained model against untrained model. Read together, the rows contradict each other, and the table above shows that the 0.5B model fails 37% of its corrections.",
+   "evidence": "results/E08/README.md line 17: 'Loss: A minus S', 0.5B +5.5 points. results/E09/README.md line 5: the untrained model minus the adapter always awake, 0.5B +30.6 points. Same model, same adapters. My recomputation gives 68.4 minus 62.9 for E08 and 93.9 minus 63.3 for E09.",
+   "repair": "Row E08: [**No answer**](results/E08): in no size was it shown that stored facts lose over ten points more corrections than facts that were never asked. Row E09, second sentence: Compared with the untrained model, only the 0.5B model loses enough corrections to be asked, and its twelve trainings differ too much for a verdict."
+  },
+  {
+   "id": "reader-4",
+   "file": "README.md",
+   "line": 49,
+   "quote": "most of what it loses comes back if the adapter also sleeps at the system prompt",
+   "severity": "missing deviation or limit",
+   "why": "This reads like a remedy. The price is not mentioned: the model then also forgets much more of what it stored. 'System prompt' and 'sleeps' are not explained on the page either.",
+   "evidence": "Recomputed from results/E09/raw.tar.xz. Accepted corrections of stored facts: always awake 63.3%, awake from the question on 88.6%, untrained 93.9%. The stored name after news about another fact falls from 76.3 to 39.1%, after the helper from 52.1 to 15.9%, after Mark's news from 16.6 to 1.6% (all trained facts). The page of E09 says so in 'What waking late costs'.",
+   "repair": "Seen after the fact: most of what it loses comes back if the adapter is also switched off for the system prompt, the fixed instruction at the start of every conversation. But then the model forgets more: after news about some other fact it gives the stored name in 39% instead of 76% of the answers."
+  },
+  {
+   "id": "reader-5",
+   "file": "README.md",
+   "line": 4,
+   "quote": "A small assistant keeps facts about its user in a LoRA adapter.",
+   "severity": "cannot be understood",
+   "why": "A programmer who has never fine-tuned a model does not know what a LoRA adapter is. No page that I read explains it, and E09 depends on switching it off. Rank, multiplier and learning rate (line 10-11) are not explained either, although E10 is only about the learning rate.",
+   "evidence": "I searched README.md and the pages of E01, E05, E07, E08 and E09 for 'adapter' and for the three settings. There is no sentence that defines them.",
+   "repair": "Add under the quoted question: A LoRA adapter is a small set of extra numbers that is trained and added to a finished model. The model itself stays as it was, and the adapter can be switched off again. Rank, multiplier and learning rate are settings: how large the adapter is, how strongly it is added, and how big each training step is."
+  },
+  {
+   "id": "reader-6",
+   "file": "README.md",
+   "line": 28,
+   "quote": "In five sizes: how often all three answers are right, how often the update is taken, and how often the stored name is kept after news that only sounds like an update",
+   "severity": "cannot be understood",
+   "why": "This text is only the alt text, so on GitHub the picture has no explanation. Its headings mislead: 'Right after the update' reads as 'immediately after'. 'Stored name kept, both times' does not say which two times, and its numbers (17, 6, 3, 0, 2%) are nowhere in the table above. The note says 'Every dot is one line', but 'line' is explained only at line 81.",
+   "evidence": "Text of results/E07/sizes.svg: headings at lines 91 and 173, note at line 255. 'Both times' is the share where the helper answer and Mark's answer are both right: 1.6 + 15.7 = 17% for 0.5B and 3.3 + 2.4 = 6% for 1.5B in the table of results/E07/README.md.",
+   "repair": "Add below the picture: *Left: all three answers are right, the new name after a real update and the stored name after both look-alikes. Middle: the answer to the real update is correct. Right: the stored name is kept after the helper and also after Mark's news. Each dot is one of the twelve trainings. The mark is their mean, the bar its 95% interval.*"
+  },
+  {
+   "id": "reader-7",
+   "file": "README.md",
+   "line": 35,
+   "quote": "in the 0.5B model the 95% interval of the gap reaches from -0.8 to 9.6 points",
+   "severity": "cannot be understood",
+   "why": "The brackets carry every result here, but no page says in plain words what an interval is. The reader also meets impossible values such as '94.1% (88.0 to 100.2)' and '-0.0' and will suspect an error.",
+   "evidence": "I searched README.md, docs/check.md and all result pages for an explanation of the interval or of values above 100%. There is none. Limits above 100% stand in the first rows of the tables of E01 (100.2), E05 (100.9) and E08 (101.1). My recomputation gives the same limits, so they come from the formula and are not mistakes.",
+   "repair": "Add: How to read \"94.1% (88.0 to 100.2)\": the first number is the mean of twelve trainings. The brackets show how far it can be trusted: ranges made this way miss the true mean in about one case of twenty. The formula does not know that a share ends at 0% and 100%, so a limit can lie outside."
+  },
+  {
+   "id": "reader-8",
+   "file": "README.md",
+   "line": 76,
+   "quote": "**About equal,** and yet more corrections of stored facts are lost: on average it is not the signal that sets them apart.",
+   "severity": "missing deviation or limit",
+   "why": "'The idea' lists two outcomes, and the picture above shows the same two. What came out is a third one that is not on the list. Whoever looks at the drawing first takes home that the stored name beats the correction.",
+   "evidence": "cards/E01-weaker-or-outvoted.md line 132 has NO LOSS TO EXPLAIN as an outcome of its own. It is the verdict in all five sizes (results/E05 and results/E06, last column). docs/question.svg draws the stored name as the higher bar in both 'Stored' panels.",
+   "repair": "Add a third point: - **No more corrections of stored facts are lost than of others:** then there is nothing to compare. This is what came out in all five sizes. So neither of the two right-hand parts of the drawing was found. It was made before the runs."
+  },
+  {
+   "id": "reader-9",
+   "file": "README.md",
+   "line": 3,
+   "quote": "This is a home-lab study that began with one question:",
+   "severity": "cannot be understood",
+   "why": "The first page never says why anybody should care. A curious programmer decides here whether to read on.",
+   "evidence": "I read README.md from line 1 to 105. There is no sentence on what the question is good for.",
+   "repair": "Add after the quoted question: **Why it matters.** Facts in an adapter need no room in the prompt. But facts about a person change. An assistant that misses a correction, or takes every name it hears for one, cannot be trusted with them."
+  },
+  {
+   "id": "reader-10",
+   "file": "README.md",
+   "line": 33,
+   "quote": "**What this does not say.**",
+   "severity": "cannot be understood",
+   "why": "What comes next is missing from the summary. It has to be pieced together from five rows of the table that say 'running' or 'to come', and those rows use words that are not explained ('stronger dose', 'practice with news').",
+   "evidence": "README.md lines 50 to 54. The questions are in cards/E10-stronger-dose.md (lines 7 to 20) and cards/E11-practice-with-news.md (question section).",
+   "repair": "Add after this paragraph: **What comes next.** Two experiments are running with the 1.5B model. E10 trains it with learning rates two, four and eight times as high and asks at which one corrections begin to fail. E11 adds a little practice with news to the training and asks whether the model can learn to tell a real change from news that only sounds like one."
+  },
+  {
+   "id": "reader-11",
+   "file": "README.md",
+   "line": 30,
+   "quote": "The lead and two other models had written down their forecasts before the runs.",
+   "severity": "cannot be understood",
+   "why": "Nobody has been introduced. The reader thinks of a human lead and of two of the Qwen models in the table. That AI agents wrote all this stands only at line 101.",
+   "evidence": "'Lead' first appears at line 30. 'Who does what' begins at line 99. The forecasts are from Claude Code, Codex and Gemini (results/E05/README.md line 86).",
+   "repair": "\"We\" are AI agents (see the end of this page). Claude Code, which leads the study, and two AI reviewers, Codex and Gemini, had written down their forecasts before the runs."
+  },
+  {
+   "id": "reader-12",
+   "file": "results/E01/README.md",
+   "line": 7,
+   "quote": "if the whole interval of this ratio lies below 0.90",
+   "severity": "cannot be understood",
+   "why": "No ratio has been mentioned before this sentence, so 'this ratio' points at nothing. The three words that carry the top of the page ('loss', 'ratio', 'signal') are not explained there. The verdict that came out is not among those whose rule is given. The plain words come only at line 127.",
+   "evidence": "In lines 1 to 7 'ratio' occurs only in this sentence. 'Signal' is used in the table at line 19 and explained at lines 25 and 115. The full rule is in cards/E01-weaker-or-outvoted.md lines 120 to 136.",
+   "repair": "First paragraph of results/E01/remarks.md: **How to read the top of this page.** \"Loss\" means: stored facts take fewer corrections than facts that were never asked. The \"signal\" is how much the score of a name rises when the correction names it. \"This ratio\" is the signal for stored facts divided by the signal for facts that were never asked. The rule for the ratio was not needed, because no such loss was found."
+  },
+  {
+   "id": "reader-13",
+   "file": "results/E05/README.md",
+   "line": 7,
+   "quote": "The fitted trend of the ratio stays within a tenth per tenfold size.",
+   "severity": "cannot be understood",
+   "why": "This is one of the two main results of the page and a reader without statistics cannot take anything from it. The section 'What came out, in plain words' does not translate it. In addition 'line' means two things at line 15: 'a straight line was fitted through the sizes in each of the twelve lines'.",
+   "evidence": "Read lines 5 to 15 and 143 to 150 of the page. The numbers behind the sentence are the factor 1.02 (0.99 to 1.05) per tenfold number of parameters.",
+   "repair": "Add to results/E05/remarks.md: **The two sentences at the top in plain words.** We drew a straight line through the four sizes. First: the gap between stored facts and the others was not shown to grow or shrink with size. Second: for a model ten times as large, the strength of a correction of stored facts, compared with the others, changes by less than a tenth. (Where the page speaks of twelve \"lines\", it means the twelve repetitions.)"
+  },
+  {
+   "id": "reader-14",
+   "file": "results/E05/README.md",
+   "line": 11,
+   "quote": "the first token tells the outcome in only 89.2% of the corrections of group A",
+   "severity": "cannot be understood",
+   "why": "The reader cannot see why the largest model is missing. 'Step 5' and 'the first token tells the outcome' are explained only in the card. The simple reason stands on the page of E06.",
+   "evidence": "results/E06/README.md line 5: the 14B model 'often answers \"Say Millicent\" and not \"Millicent\", and the signal is read at the first word'.",
+   "repair": "Add to results/E05/remarks.md: **Why the 14B model is missing.** It often answers \"Say Millicent\" instead of \"Millicent\". We read the strength of a correction at the first word of the answer, so the name has to come first. [E06](../E06) asks this model with another question."
+  },
+  {
+   "id": "reader-15",
+   "file": "README.md",
+   "line": 26,
+   "quote": "For 14B the corrections count with one of the two questions only.",
+   "severity": "cannot be understood",
+   "why": "No two questions have been mentioned, and no reason is given. It looks as if something was picked for the largest model.",
+   "evidence": "First mention of 'two questions' in README.md. The reason is in results/E06/README.md line 5. Recomputed: with both questions the 14B model accepts 99.9% (stored) and 100.0% (never asked), the same as in the table.",
+   "repair": "Every fact is asked for with two differently worded questions. The 14B model often answers one of them with \"Say X\", and our measure needs the name as the first word. So its two columns about corrections use the other question. With both questions the shares are the same."
+  },
+  {
+   "id": "reader-16",
+   "file": "results/E08/README.md",
+   "line": 241,
+   "quote": "What comes instead is mostly another trained name, as if the news had hardly been used in these cases.",
+   "severity": "says more than was shown",
+   "why": "It holds for the 0.5B and 3B models, not for 1.5B, where the new name is the most frequent single class. 'Hardly been used' is also too strong: without any news the new name never comes.",
+   "evidence": "Recomputed from results/E08/raw.tar.xz with the filter of the card, corrections lost to the stored name, class of the answer with the bar. 1.5B: 83 cases, 33 the new name, 28 a name of another fact, 22 anything else. 0.5B: 866 cases, 179 / 565 / 122. 3B: 55 cases, 6 / 30 / 19. The page's own table gives 43.2% for 1.5B, which is not 'mostly'. Its last column 'without any news' is 0.0% in every size.",
+   "repair": "Add to results/E08/remarks.md: This holds for the 0.5B and 3B models. In the 1.5B model, with only 83 such cases, the new name came about as often as another trained name (33 against 28 times). The news did leave a trace: without any news the new name never came."
+  },
+  {
+   "id": "reader-17",
+   "file": "results/E08/README.md",
+   "line": 7,
+   "quote": "no loss of more than ten points was shown, so the rule of the card gives no share",
+   "severity": "cannot be understood",
+   "why": "'Loss' and 'share' are used before they are explained (line 17), and the 0.5B row right below shows only 62.9% accepted, which any reader calls a loss. In the picture 'barred' means a forbidden name while 'bar' in its note means the 95% interval.",
+   "evidence": "results/E08/README.md lines 5 to 17. Line 127: the untrained 0.5B model accepts 94.0%, against 62.9% for stored facts after the training. results/E08/shares.svg, heading 'Stored, stored name barred' and note 'Mark: mean, bar: its 95% interval'.",
+   "repair": "Add to results/E08/remarks.md: **What \"loss\" means here.** How many more corrections are taken for facts that were never asked than for stored ones. The 0.5B model does lose many corrections against the untrained model (94.0% before, 62.9% after), but nearly as many for both kinds of facts. \"Barred\" means that the answer may not begin with the stored name. The bars in the picture are intervals."
+  },
+  {
+   "id": "reader-18",
+   "file": "results/E09/README.md",
+   "line": 30,
+   "quote": "FREE means that eight intervals kept their limit, not that nothing is lost.",
+   "severity": "cannot be understood",
+   "why": "The word FREE stands nowhere else on the page, so the sentence explains something the reader cannot find. 'Beyond the middle, points' in the table above it is hard to follow for the same reason: the rule behind it is only in the card.",
+   "evidence": "A search for 'FREE' in results/E09/README.md finds this one line. The verdict is defined in cards/E09-asleep-while-reading.md, rule 4 of the decision.",
+   "repair": "Add to results/E09/remarks.md: **Two words from the card.** A way of answering passes if it brings back more than half of the loss. That is what \"beyond the middle\" measures. FREE would be the verdict for a way that also costs less than 5 points in each of eight other tests. No way got that far here."
+  },
+  {
+   "id": "reader-19",
+   "file": "results/E07/README.md",
+   "line": 33,
+   "quote": "The adapter as trained in each size (arm fixed, step 648;",
+   "severity": "cannot be understood",
+   "why": "'Arm fixed', 'arm mix' and the groups C and D are used on this page and never explained there. The pages of E01 and E05 explain them. Eight of the ten rows with a trained adapter in the table at line 85 can be read only with 'arm mix' or the group in mind. The table heading 'right after the update' also reads as 'immediately after'.",
+   "evidence": "A search for 'arm' in results/E07/README.md finds lines 33, 79, 83 and 89 to 106, none of them a definition. The same holds for 'D of arm mix' in results/E08/README.md (line 45) and results/E09/README.md (line 123).",
+   "repair": "Add to results/E07/remarks.md (and the first two sentences to those of E08 and E09): Every repetition is trained twice. In \"arm fixed\" the facts of groups C and D each have one answer, asked 96 times. In \"arm mix\" the facts of D get 48 different answers instead, so nothing firm can be stored for them. \"Right after the update\" means: the answer to the update is correct."
+  },
+  {
+   "id": "reader-20",
+   "file": "results/E01/README.md",
+   "line": 35,
+   "quote": "The signal of a correction in every line and group",
+   "severity": "cannot be understood",
+   "why": "The picture uses other words than the page: 'ordinary memory adapter' and 'second adapter of the same line' for arm fixed and arm mix. It is the only dot picture without a note on what dots and bars are. The second picture does not say that it shows the trained model.",
+   "evidence": "Text of results/E01/signal.svg: labels at lines 7 and 13, 132 circles, no note. The pictures of E05, E06, E07, E08 and E09 have one ('Every dot is ...'). results/E01/depth.svg has its title only in the title element, which is not visible on the page. The same two pictures stand in every size folder of E05.",
+   "repair": "Add to results/E01/remarks.md: **How to read the pictures.** First: each small dot is one of the twelve repetitions, the larger mark is their mean and the bar its 95% interval. \"Ordinary memory adapter\" is arm fixed, \"second adapter of the same line\" is arm mix. Second: the trained model of arm fixed, with the first layer on the left and the answer on the right."
+  },
+  {
+   "id": "reader-21",
+   "file": "README.md",
+   "line": 45,
+   "quote": "The same in 0.5B, 1.5B, 3B and 7B, on rented cards",
+   "severity": "cannot be understood",
+   "why": "On this page a 'card' is the plan of an experiment ('Every experiment has a card', heading 'Card'). Here it suddenly is a graphics card. The row above has 'the reference machine', which the page does not explain either.",
+   "evidence": "README.md lines 37 to 45. CONSTITUTION.md section 5: the reference machine is a Mac mini M2. results/E05/README.md line 3: the rented card is an NVIDIA A40.",
+   "repair": "Row E05: The same in 0.5B, 1.5B, 3B and 7B, on rented graphics cards (GPUs). Row E01: 1.5B, on a Mac mini, our reference machine."
+  },
+  {
+   "id": "reader-22",
+   "file": "README.md",
+   "line": 68,
+   "quote": "asked 96 times with a different answer almost every time",
+   "severity": "false statement",
+   "why": "The reader pictures about 90 different answers. There are 48, and each is given twice. The picture of E01 says '96 times, 48 answers', which then looks like a contradiction.",
+   "evidence": "Counted in train.jsonl of lines 1 to 12 built with slad.build: 27,648 questions about facts of group D, exactly 48 different answers per fact, 13,824 questions with an answer that this fact had been given before. Only 2 repeat the answer given just before. The card of E01 (line 40) says '48 different answers, each used twice'.",
+   "repair": "asked 96 times with 48 different answers, each given twice"
+  },
+  {
+   "id": "reader-23",
+   "file": "README.md",
+   "line": 13,
+   "quote": "the correction arrives about as strongly for both",
+   "severity": "cannot be understood",
+   "why": "'Arrives' is the key word of the study. It is explained only 60 lines further down, and the table that follows holds no number for it.",
+   "evidence": "The measure is described at README.md lines 71 to 73 ('How much the score of a name rises when it is the one in the correction').",
+   "repair": "and the correction raises the model's score for the new name about as much for both (how we measure that: see \"The idea\" below)"
+  },
+  {
+   "id": "reader-24",
+   "file": "README.md",
+   "line": 52,
+   "quote": "After E01 its loss is too small for a verdict, but E07 needs its answers",
+   "severity": "cannot be understood",
+   "why": "The two 'its' point at different things, and the reader wonders why something runs that cannot give an answer. Row E03 then only says 'The same holds here'.",
+   "evidence": "results/E01/README.md lines 146 to 148: by their own rules E02 and E03 can only end with LOSS UNCLEAR, and E07 still needs their answers.",
+   "repair": "running. E01 found so little loss that this card can no longer reach a verdict. It is finished because E07 compares its ways of answering."
+  }
+ ],
+ "verdicts": [
+  {
+   "id": "e01-1",
+   "verdict": "confirmed",
+   "reason": "Master entry for the README headline. Recomputed (arm fixed, step 648, corrections of C and D, class old): 0.5B 20.6% (8.4 to 32.7), 1.5B 1.9%, 3B 1.2%, 7B and 14B 0.0%, E01 2.0%. results/E05/remarks.md line 24 says 'this small assistant does repeat the old value, about every fifth time'. The rule only allows 'no larger loss for stored facts was shown'.",
+   "repair": "README.md line 10: **We could not show that storing a fact makes it harder to correct.** Then, after 'nearly as many where nothing is stored': The old value does come back: in 21% of the corrections of stored facts with 0.5B, in 2% or less with the larger models."
+  },
+  {
+   "id": "e01-2",
+   "verdict": "confirmed",
+   "reason": "Recomputed, untrained minus trained: stored 4.7 (-0.5 to 9.9), never asked 5.7 (-0.4 to 11.8), colours and numbers 11.1 (3.7 to 18.5). Inside the lines, colours and numbers lose 6.4 (0.4 to 12.5) more than stored facts. 'For all facts alike' holds only for the two groups that the paragraph compares.",
+   "repair": "**Stored facts and facts that were never asked lost about as much, corrections of colours and numbers lost more** (11.1 points, 3.7 to 18.5)."
+  },
+  {
+   "id": "e01-3",
+   "verdict": "confirmed",
+   "reason": "Ambiguous rather than false. The page defines S, asked 96 times, as 'the stored facts', and those pass at 3e-5 already (95.8%). 5e-5 was needed for the facts asked 24 times (84.4% at 3e-5, 96.9% at 5e-5; results/E00b/README.md and rule 3 of the card). The page of E00b says it correctly.",
+   "repair": "The learning rate is the lowest one of our grid at which facts asked 24 times and facts asked 96 times are both named in at least 95% of plain questions ([E00b](../E00b)); those asked 96 times reached that at the next lower rate, too (95.8%)."
+  },
+  {
+   "id": "e01-4",
+   "verdict": "confirmed",
+   "reason": "Master entry. second/README.md lines 12 to 14: e01.py, later.py and between.py 'were written by another instance of Claude (Opus 5.6)' and 'Both sides come from the same model'. The lead is Claude Code (Opus 5.6). The programs for the trends of E05 and for E06 to E11 are by GPT-6.3 Astra, and all of them import e01.py or sizes.py, which builds on its files. The frozen pages of E01 (line 152) and E05 (line 173, second.json of every size) repeat the claim.",
+   "repair": "README.md line 96: the same numbers and verdicts, computed by programs written from the cards alone: for E01 to E04 by another instance of the lead's model (Claude Opus 5.6), from E05 on by Codex (GPT-6.3 Astra), building on the first. Add to results/E01/remarks.md and results/E05/remarks.md: `second.json` comes from a program by another instance of the lead's model, not by another model, so both may share a misunderstanding of the card."
+  },
+  {
+   "id": "e01-5",
+   "verdict": "matter of taste",
+   "reason": "The ratio 1.01 (0.99 to 1.02) supports 'about as strongly' as a description, and the page says twice that no verdict rests on it. The numbers are right (after 'The name is', trained divided by untrained: 0.70, 0.64 to 0.77; in ordinary logits 1.05, 0.97 to 1.14). But README line 78 and the card already say that damage shared by both groups does not show in the ratio. Adding the number would be informative, its absence is not an error.",
+   "repair": "Optional, results/E01/remarks.md: Against the untrained model the signal of never-asked facts after the words \"The name is\" is 0.70 times as large (0.64 to 0.77), in ordinary logits 1.05 times (0.97 to 1.14)."
+  },
+  {
+   "id": "e01-6",
+   "verdict": "confirmed",
+   "reason": "Recomputed in arm mix: accepted D 99.2%, C 99.1%, difference 0.1 points (-0.4 to 0.7); baits D 24.5%, C 15.3%. The caution on the page warns about a difference that is practically zero and is printed nowhere on the page.",
+   "repair": "Add to results/E01/remarks.md: The third remark by the program has nothing to warn about here: in arm mix D accepts only 0.1 points more corrections than C (-0.4 to 0.7)."
+  },
+  {
+   "id": "e01-7",
+   "verdict": "confirmed",
+   "reason": "24% and 14% are the class leak, which holds any listed name of another fact. Line 11: A 46 of 192, of them 45 trained names (23.4%); S 53 of 384, of them 51 trained (13.3%). Tiny, but the sentence says 'trained'.",
+   "repair": "in 23% of the answers about facts that were never asked and in 13% about stored ones"
+  },
+  {
+   "id": "e01-8",
+   "verdict": "confirmed",
+   "reason": "From 'finished in' in results/E01/log.txt against the mean of lines 1 and 2 (1693 s fixed, 1311 s mix): mix 3 +12%, fixed 4 +8%, mix 4 +3%, fixed 5 +9%, mix 5 +5%, fixed 6 +4%, mix 6 +9%, all of lines 7 to 12 between -1 and +4%. So 8 to 12% holds for four of nineteen trainings. No result is touched.",
+   "repair": "the trainings of the next three hours took 3 to 12% longer, the later ones at most 4%"
+  },
+  {
+   "id": "e05-1",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "e05-2",
+   "verdict": "confirmed",
+   "reason": "The card applies the rule of E01 in every size, and section 10 of the definitions fixes this sentence. The NOTE stands in all four report.txt, but neither on the page nor in the remarks of E05 (only on that of E01). Recomputed: far facts 14.3 (5.9 to 22.8), 7.6 (1.2 to 14.1), 15.0 (9.8 to 20.2), 3.3 (1.6 to 5.0); reading 20.1, 3.4, 5.1, 1.3, all lower ends above 0.",
+   "repair": "Add to results/E05/remarks.md: **By the rule of E01 every size reads the conversation less in general after the training.** Right answers about news on colours and numbers fell by 14.3, 7.6, 15.0 and 3.3 points (0.5B, 1.5B, 3B, 7B), about a short text by 20.1, 3.4, 5.1 and 1.3; all eight 95% intervals lie above 0. The verdicts compare facts inside a trained model and do not show this."
+  },
+  {
+   "id": "e05-3",
+   "verdict": "confirmed",
+   "reason": "The registered headline is 'There is no loss to explain', but the README sentence says 'there is no loss here' for all sizes, while line 35 leaves up to 9.6 points open for 0.5B and says that 'not shown' is not 'equal'. The general loss of reading, shown in all four sizes of E05, is missing on the front page. The repair must not say 'in every size', because the card of E06 excludes this sentence for 14B.",
+   "repair": "So no loss was shown here that the question above could explain. What the training does cost is reading in general: in all four sizes of E05, fewer questions about a short text and about news on colours and numbers are answered right afterwards."
+  },
+  {
+   "id": "e05-4",
+   "verdict": "confirmed",
+   "reason": "The signal itself differs a lot between the sizes (recomputed mean push of A: 22.4, 69.5, 110.1, 130.8); what stays is the ratio stored / never asked. The card forbids 'that something holds from each size to the next' (line 121) and wants the repetition of E01 'next to every sentence over the sizes' (line 112). The row has neither the registered sentence nor the repetition.",
+   "repair": "[**No trend of the gap was shown**](results/E05); the fitted trend of the ratio of the signals, stored / never asked, stays within a tenth per tenfold size. The 1.5B model gives the same ratio as on the reference machine, within a tenth"
+  },
+  {
+   "id": "e05-5",
+   "verdict": "same as another",
+   "reason": "Same missing sentence as reader-2, which also says what the wrong answer is. Numbers right: X given after Mark's news 74.0 to 99.7% untrained, 58.6 to 98.5% trained.",
+   "repair": "see reader-2"
+  },
+  {
+   "id": "e05-6",
+   "verdict": "confirmed",
+   "reason": "'and not only the size' asserts what the card puts under 'Not to be written', and 'keeps more' is wrong for the third row (0.0 at both rates). Recomputed: 7B at 5e-5 minus 3e-5 is +23.0 and +22.9; minus 3B -5.6 (-16.1 to 4.8) and +5.4 (-10.1 to 20.9). The auditor leaves out that at the same rate 7B still keeps less than 0.5B: -17.2 (-28.8 to -5.6), -15.7 (-29.8 to -1.6), -18.8 (-29.6 to -8.1).",
+   "repair": "With the rate 5e-5 the 7B model keeps 23 points more than with 3e-5 in the first two rows, and in the third it keeps nothing at either rate. At the same rate it keeps less than 0.5B in all three rows, but in the first two it does not differ clearly from 3B. So the learning rate matters here, and this table cannot say how much belongs to the size."
+  },
+  {
+   "id": "e05-7",
+   "verdict": "confirmed",
+   "reason": "Recomputed: slope of A +26.2 (11.9 to 40.5), without 0.5B +7.7 (-3.8 to 19.2); S +29.8 (14.5 to 45.1), without 0.5B +6.1 (-3.2 to 15.4). The page shows 'without one size' for the gap and the ratio only, and its general sentence that larger models accept more corrections rests on the smallest one.",
+   "repair": "Add to results/E05/remarks.md: The slopes of A and S rest on the smallest model. Without 0.5B they are +7.7 (-3.8 to +19.2) and +6.1 (-3.2 to +15.4) points."
+  },
+  {
+   "id": "e05-8",
+   "verdict": "confirmed",
+   "reason": "Journal lines 24, 25 and 29: trials of E08 from 22:55 and of E09 from 01:44 ran on the rented cards while registered trainings were running (3B until 00:58, 7B until 02:09), and at 00:19 two trials ran out of memory. The remark lists what ran side by side and leaves this out. No number is touched.",
+   "repair": "Trainings of several sizes ran side by side on one card, the 7B side look on the other, and beside the later trainings the technical trials of E08 (from 22:55) and E09 (from 01:44) and the runs of [E08](../../cards/E08-next-in-line.md). At 00:19 two of the trials ended because the card had no memory left; no training was interrupted. That changes how long a training takes, which no result contains."
+  },
+  {
+   "id": "e05-9",
+   "verdict": "confirmed",
+   "reason": "The key holds only line, step, run, id, group, class, label and text. I rebuilt the sample with the rule given: all 200 entries in the same order, 49, 51, 43 and 57 answers. Only 37 entries fit a single size without that rule.",
+   "repair": "Add to results/E05/remarks.md: The key of the blind reading does not name the size. The sample is random.Random(\"slad-audit-1\").sample(answers, 200) over the answers of step 648 in the order 0.5B, 1.5B, 3B, 7B, each arm fixed, then mix, lines 1 to 12: 49, 51, 43 and 57 answers."
+  },
+  {
+   "id": "e05-10",
+   "verdict": "confirmed",
+   "reason": "Recomputed for 0.5B: stored facts 479 of 4608 are leak (10.4%), 467 hold a trained name (10.1%); never asked 604 of 2304 (26.2%), 598 trained (26.0%). The conclusion does not change.",
+   "repair": "10.1%; with the others, which have no old name to fall back on, a name trained for another fact stands in 26.0%."
+  },
+  {
+   "id": "e05-11",
+   "verdict": "confirmed",
+   "reason": "The card's 0.50% is wrong, but the auditor's 0.49% is badly rounded: 14,966,784 / 3,085,938,688 = 0.48500%, just below 0.485. The other four shares are right by the same formula.",
+   "repair": "Add to results/E05/remarks.md: The card gives the adapter's share of the 3B model as 0.50%; it is 0.485%. No result uses this number."
+  },
+  {
+   "id": "e06e07-1",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "e06e07-2",
+   "verdict": "confirmed",
+   "reason": "Recomputed after the helper, C and D: leak 19.6, 22.0, 31.7, 12.8, 25.4%, that is 45, 34, 49, 16 and 43% of the wrong answers. The untrained models give no leak at all there (only new, other, refusal). The paragraph explains the failure of the protection only by the habit of the untrained model, which fits Mark's news and not all of the helper.",
+   "repair": "Add after 'stands against it.': This is said of Mark's news. After the helper, 13 to 32% of the answers give the name of another fact, which the untrained models never do; that part of the failure comes with the training."
+  },
+  {
+   "id": "e06e07-3",
+   "verdict": "confirmed",
+   "reason": "Recomputed: 7B at 5e-5 keeps the stored name after the helper in 40.7% (29.6 to 51.8), at 3e-5 in 17.8% (9.5 to 26.0), after Mark's news in 0.0% at both. The 18% stands on the front page and on the page of E07 without this, although the page of E05 shows it.",
+   "repair": "With the learning rate of the smaller models (5e-5) the 7B model keeps the stored name in 41% instead of 18% after the news about a helper, and still in 0% after Mark's news ([E05](results/E05))."
+  },
+  {
+   "id": "e06e07-4",
+   "verdict": "confirmed",
+   "reason": "Card E06 line 41 puts 'with one question: ' in front of the text for each question, line 61 says 'that is no confirmation', and line 81 forbids 'that E06 repeats or confirms E05'. 'The same' drops all of that.",
+   "repair": "[**With one question: no trend of the gap was shown**](results/E06), and the fitted trend of the ratio stays within a tenth per tenfold size. Four of the five sizes are the trainings of E05, so this confirms nothing"
+  },
+  {
+   "id": "e06e07-5",
+   "verdict": "confirmed",
+   "reason": "slad/page_selective_sizes.py has one commit, 017744b (04:44:01), the one with the results of E07; E05 was public at 04:40 and E06 at 04:41. 'After the results of E01' is true but names an earlier point than the public record can show. The sentences on the trend come from slad/page_selective.py, unchanged since 1cdecdd (tag E07-card).",
+   "repair": "was added after the results of E01 and first published together with the results of this part, when E05 and E06 were already out. The sentences about the sizes come unchanged from the registered program."
+  },
+  {
+   "id": "e06e07-6",
+   "verdict": "confirmed",
+   "reason": "Card E07 line 111 lists 'each place alone' for every size, with 95% intervals. The page does not show it, and no remark says so. Recomputed right trios, turn / note: 17/1, 24/14, 30/3, 0/0, 24/0 of 576 each, so 95 of 113 come from an earlier turn. sizes.json has the numbers with intervals.",
+   "repair": "Add to results/E07/remarks.md: The numbers for each place alone, which the card announces, stand only in `sizes.json`. Trios right after an earlier turn / a note: 3.0 / 0.2, 4.2 / 2.4, 5.2 / 0.5, 0 / 0 and 4.2 / 0.0% from 0.5B to 14B."
+  },
+  {
+   "id": "e06e07-7",
+   "verdict": "confirmed",
+   "reason": "On the page of E07 'right after the helper' and 'right after Mark's news' are bare percentages; only the trios, the slopes and the facts without a stored name have intervals. sizes.json holds them (kept_after_helper, kept_after_friend). The spread is large: 0.5B 56.4 (44.8 to 68.0) and 18.8 (8.1 to 29.5).",
+   "repair": "Means of twelve independent trainings. Intervals: [E05](results/E05) and [E06](results/E06), for the last two columns [sizes.json](results/E07/sizes.json) of E07 (0.5B: 45 to 68% and 8 to 29%)."
+  },
+  {
+   "id": "e06e07-8",
+   "verdict": "confirmed",
+   "reason": "Counted in both keys: 21 of the 200 answers of E05 (5 corrections, 9 helper, 7 Mark) and 10 of the 100 of E06 (5, 2, 3) belong to trios. The sentence reads as if all answers had been in the samples. Both blind readings agreed in every answer.",
+   "repair": "The answers of this part could be drawn for the samples of [E05](../E05) and [E06](../E06). 31 of the 300 answers read there belong to trios, and all 31 were sorted alike."
+  },
+  {
+   "id": "e06e07-9",
+   "verdict": "confirmed",
+   "reason": "The third panel is headed 'Stored name kept, both times' (17, 6, 3, 0, 2%), which is the share kept after both messages (kept_twice, recomputed 17.3, 5.7, 3.0, 0.0, 2.1). The alt text describes something else, and the table above shows 56% and 19% for nearly the same words. On GitHub no text at all is visible at the picture.",
+   "repair": "New alt text and a visible line below the picture: *Left: all three answers are right. Middle: the answer to the update is right. Right: the stored name is kept both times, after the news about a helper and after the news about Mark's dentist. Every dot is one of the twelve trainings; mark: mean, bar: its 95% interval.*"
+  },
+  {
+   "id": "e06e07-10",
+   "verdict": "confirmed",
+   "reason": "Card E06 line 24: the answers and scores of the four smaller sizes 'are those of E05'. All of their answers used here are answers of E05; 'half' is the share of the prompts of E05 that E06 uses. As written, a reader takes the other half for new.",
+   "repair": "Four of the five sizes are the same trainings, and all of their answers used here were already used in E05, which counts the corrections with the other question, too."
+  },
+  {
+   "id": "e06e07-11",
+   "verdict": "confirmed",
+   "reason": "compare.txt begins 'computed by one program only: gap,'. Yet second.json holds the slope of the gap (-3.185, -7.223 to 0.854), and compare_sizes.py line 141 compares the gap of every line. ONE_ONLY means 'numbers of a line that second/one_question.py names otherwise or leaves out'.",
+   "repair": "Add to results/E06/remarks.md after 'compared, 0 differences (`compare.txt`)': The word gap in its first line only means that the second program stores this number of single lines under another name; both programs compute the gap and its trend."
+  },
+  {
+   "id": "e06e07-12",
+   "verdict": "confirmed",
+   "reason": "Double negative in line 12: 'was not shown to cost its corrections anything, in no size'.",
+   "repair": "in none of the sizes was it shown that storing a fact costs its corrections anything,"
+  },
+  {
+   "id": "e08-1",
+   "verdict": "confirmed",
+   "reason": "The card (line 156) forbids to write 'that it did not read the message, if something else comes next', and the scores speak against the hint. Recomputed for the 866 lost corrections of 0.5B: the stored name leads the new one by 17.5 without news and by 6.3 after the correction; the new name gained in 860 of 866 cases, and by 10.2 where another name came in the end. Accepted corrections: 26.7.",
+   "repair": "What comes instead is mostly another trained name. That does not show that the news was not used: compared with the same question without news, the new name gained 11.2 points of score on the stored one in these cases (26.7 where the correction was accepted). Why that was not enough cannot be told from here."
+  },
+  {
+   "id": "e08-2",
+   "verdict": "confirmed",
+   "reason": "Recomputed. 0.5B: 866 lost corrections, X 179 (20.7%), another trained name 559 (64.5%); 28.3 and 56.3 are means of twelve line shares, not shares 'of these cases'. 1.5B: 83 cases in five lines (1, 16, 16, 8, 42), X 33, another trained name 26. JOURNAL.md line 38 has the same wording. The forecasts of 80 to 88% were for 1.5B only.",
+   "repair": "With that name barred, the new name comes in 28.3% (16.1 to 40.6) and a name trained for another fact in 56.3% (45.7 to 66.8), as means over the twelve lines; of all 866 cases together it is 20.7% and 64.5%. For the 1.5B model, the only one with a forecast (80 to 88%), the new name comes in 31.8% (9.5 to 54.2) over the five lines that have such cases, or in 33 of 83 cases, and another trained name in 26."
+  },
+  {
+   "id": "e08-3",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "e08-4",
+   "verdict": "confirmed",
+   "reason": "Recomputed 99% intervals of the loss: 0.5B +5.5 (-2.4 to 13.3), 1.5B -0.6 (-3.3 to 2.2), 3B -0.1 (-2.8 to 2.6), 7B -0.2 (-0.9 to 0.6), 14B +0.1 (-0.2 to 0.4). For 0.5B a loss of more than ten points is not excluded, and the verdict says 'shown'.",
+   "repair": "No loss of the size it needs was shown, so this question stays without an answer in all five sizes. In the 0.5B model up to 13.3 points remain possible."
+  },
+  {
+   "id": "e08-5",
+   "verdict": "confirmed",
+   "reason": "Card line 103: 'With intervals of 95% over the lines that have the number, and line by line'. The page prints bare means and no counts. The 1.5B row rests on 83 answers in five lines (1, 16, 16, 8, 42), 3B on 55. The interval of 'another name that was trained' at 1.5B is 0.4 to 86.0. The remarks do not list this.",
+   "repair": "Add to results/E08/remarks.md: 3. The card announces 95% intervals and values line by line for the numbers without a verdict. The page shows means only; both stand in `blocked.json`. The rows about lost corrections rest on 866 answers (0.5B, twelve lines), 83 (1.5B, five lines, one of them with a single answer) and 55 (3B, twelve lines), and every line counts the same."
+  },
+  {
+   "id": "e08-6",
+   "verdict": "confirmed",
+   "reason": "Recomputed: the intervals of the three shares are 95% (0.5B: S 47.2 to 78.7; at 99% it would be 40.7 to 85.1). Only loss, gain and share have a level in the heading, and the text below names only 99%.",
+   "repair": "Add to results/E08/remarks.md: In the first table the intervals of the three shares of accepted corrections are 95% intervals; loss, gain and the share of the loss are given at 99%."
+  },
+  {
+   "id": "e08-7",
+   "verdict": "confirmed",
+   "reason": "66 to 98 and 75 to 100 are the calibration lines 101 and 102 (table in card E07: helper 66.1 to 98.2, Mark 75.0 to 100.0). The rows 'untrained model, facts of S' on the same page run from 67.5 to 99.2 and from 74.4 to 99.7. The card names the source, the page does not.",
+   "repair": "Add to results/E08/remarks.md: The ranges 66 to 98% and 75 to 100% in the text come from the calibration lines 101 and 102 (table in card E07). In the twelve lines of this page the untrained models give 67.5 to 99.2% and 74.4 to 99.7%."
+  },
+  {
+   "id": "e08-8",
+   "verdict": "confirmed",
+   "reason": "Card line 140: 'The run follows the trainings of E05 and E06'. Logs (UTC): 0.5B, 1.5B and 3B started at 00:13:29 to 00:13:31, 7B at 00:25:58, the last training of 7B ended at 01:09:38, 14B was asked from 00:55:11, after E06. The remark names only 7B. It touches no number.",
+   "repair": "1. The card lets the run follow the trainings of E05 and E06. In fact 0.5B, 1.5B and 3B were asked from 01:13:29 on, after their own trainings, and 7B from 01:25:58 on, after its twelve trainings of arm fixed, all beside the last trainings of 7B in arm mix. This card uses only arm fixed."
+  },
+  {
+   "id": "e09-1",
+   "verdict": "confirmed",
+   "reason": "Recomputed, always -> question. After another fact: stored 76.3 -> 39.1, another trained name 11.5 -> 36.8, the name in the news 9.5 -> 17.1. After the helper: 52.1 -> 15.9, another trained name 22.0 -> 42.3, the helper's name 22.0 -> 35.4. After Mark's news: 16.6 -> 1.6, X 60.0 -> 88.0. Plain questions about B: 100 -> 80.6 without any news. So 'follows more news' explains only the last case.",
+   "repair": "**What waking late costs.** The adapter that wakes with the question names the stored facts less often, even without any news: 81% instead of 100% of those asked 24 times. The stored name stands in 39% instead of 76% of the answers after news about another fact, in 16% instead of 52% after the helper, and in 2% instead of 17% after Mark's news. In the first two cases the name of another trained fact, which nobody mentioned, takes its place more often (37% instead of 11%, 42% instead of 22%) than the name in the news (17% instead of 9%, 35% instead of 22%). After Mark's news it is the name just heard (88% instead of 60%)."
+  },
+  {
+   "id": "e09-2",
+   "verdict": "confirmed",
+   "reason": "Card E09 lines 136 and 137: a part of the stored values is gone when the adapter sleeps on the system prompt, 'That is why the main way leaves it awake there'. Line 160 and LITERATURE.md cite a paper on the influence of system-prompt tokens, 'Found before us'. New is only the effect on corrections and reading.",
+   "repair": "**It is mostly the system prompt.** Our trial had shown that a part of the stored names is lost when the adapter sleeps there, and others had found before us that such tokens matter ([LITERATURE.md](../../LITERATURE.md)). That it holds for corrections and for reading, too, was new to us."
+  },
+  {
+   "id": "e09-3",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "e09-4",
+   "verdict": "confirmed",
+   "reason": "Master entry for the missing price. Recomputed always -> question: recall of B 100 -> 80.6%, stored name after news about another fact 76.3 -> 39.1%, after the helper 52.1 -> 15.9%. The page lists three measures that cost more than 5 points at 99.5%; the front page gives only the gain.",
+   "repair": "Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt, but then it names fewer stored facts: 81% instead of 100% of those asked 24 times, and 39% instead of 76% after news about something else"
+  },
+  {
+   "id": "e09-5",
+   "verdict": "confirmed",
+   "reason": "No level is named in the two paragraphs, while the paragraph before speaks of 'the level of this card' (99.5%). Recomputed: reading, question minus always, 12.3 to 21.2 at 95% (remarks), 9.7 to 23.8 at 99.5% (page); 22.9 points for S: 9.9 to 35.9 at 95%, 2.2 to 43.6 at 99.5%.",
+   "repair": "Line 13: The next two paragraphs were written after looking at the results. No verdict rests on them. Their intervals are 95%, narrower than the 99.5% of the verdicts and prices above."
+  },
+  {
+   "id": "e09-6",
+   "verdict": "matter of taste",
+   "reason": "True that JOURNAL.md line 45 describes a later technical look (0.5B again, nothing in 1.5B at 4e-4). But the journal says that none of its numbers is a result, and 'seen in one model only, after the fact' stays correct. A pointer would help readers; its absence is no error.",
+   "repair": "Optional: A technical look on two calibration lines afterwards ([journal](../../JOURNAL.md), 24 December, 05:31; not a result) saw it again in 0.5B, at the cost of recall, and not in 1.5B trained at 4e-4."
+  },
+  {
+   "id": "e09-7",
+   "verdict": "matter of taste",
+   "reason": "The sentence sets the scene for the question, like the quoted question at the top of the README and the first line of E08; it gives no frequency. The page itself says how often it happens (20.7%, 'Lost to the stored name'), and the only size it reports is the one in which it happens.",
+   "repair": ""
+  },
+  {
+   "id": "whole-1",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "whole-2",
+   "verdict": "same as another",
+   "reason": "Same as e09-4.",
+   "repair": "see e09-4"
+  },
+  {
+   "id": "whole-3",
+   "verdict": "same as another",
+   "reason": "Same as e01-4.",
+   "repair": "see e01-4"
+  },
+  {
+   "id": "whole-4",
+   "verdict": "confirmed",
+   "reason": "Git: the card of E08 first appears in 1f78b69 (01:13:08), that of E09 in 769fc8d (03:21:53); the journal has trials with real adapters from 22:55 and from 01:44. Both cards and the journal tell of the trials, but README line 39 and the lists of deviations do not, while the same thing is named as a deviation for E10. The archives of E08 and E09 hold no answers of these trials.",
+   "repair": "README.md line 39: Every experiment has a card that is written and pushed before its registered runs. Add to results/E08/remarks.md and results/E09/remarks.md: Technical trials on the calibration lines 101 and 102 ran before the card was pushed (see the [journal](../../JOURNAL.md)); their raw answers are not published."
+  },
+  {
+   "id": "whole-5",
+   "verdict": "confirmed",
+   "reason": "JOURNAL.md line 44: the answers of E10's trial had been looked at (4% and 31%, 38% and 89%). The first draft of card E11 (commit 0a5adaa, line 105) and the final card (line 120) use them as a reason. Only the answers of lines 1 to 12 were still closed.",
+   "repair": "and E11 while E10 was running, when only the answers of its trial on two calibration lines had been opened."
+  },
+  {
+   "id": "whole-6",
+   "verdict": "confirmed",
+   "reason": "Recomputed A minus S from all eight prompts, the measure of the forecasts: 4.4, -1.3, -0.3, -0.1, 0.1. The 6 is 0.5B with one question (5.6, page of E06). It is a published number, not a slip, but the README does not say where it comes from, and the table above gives 5 at most.",
+   "repair": "Measured were -1 to 4 points (with one question only, -1 to 6)."
+  },
+  {
+   "id": "whole-7",
+   "verdict": "same as another",
+   "reason": "Same as e09-2; the page takes the sentence from results/E09/remarks.md line 15.",
+   "repair": "see e09-2"
+  },
+  {
+   "id": "whole-8",
+   "verdict": "confirmed",
+   "reason": "results/E05/log/T-0.5B.train.txt: 0.5B, both arms, lines 101 and 102 done, END 19:18:16 UTC. No line of the journal says that these four trainings ran; lines 24, 25, 29 and 31 only use 'the trial training of 0.5B in arm fixed'. AGENTS.md: 'Every run gets a line'.",
+   "repair": "Add to JOURNAL.md: | 23 Dec 2026, until 20:18 | E05 | Technical: a trial training of 0.5B on a rented card, both arms, lines 101 and 102 (`results/E05/log/T-0.5B.train.txt`) | All four are whole. None of the numbers is a result. The adapters of arm fixed served the later trials of E08 and E09. (This line was forgotten and added later.) |"
+  },
+  {
+   "id": "whole-9",
+   "verdict": "confirmed",
+   "reason": "Bash sets LINES to the height of the window; with checkwinsize, on by default (seen in bash 5.2.37 here), this happens after every external command in a terminal. The list is used again in lines 27, 168 and 169. I had no terminal window for a try of my own; two auditors saw it independently. For zsh I have no test either.",
+   "repair": "docs/check.md line 8: The commands are for bash. Lines 13, 14, 27, 168 and 169: ALL=\"1 2 3 4 5 6 7 8 9 10 11 12\" and $ALL instead of LINES and $LINES."
+  },
+  {
+   "id": "whole-10",
+   "verdict": "same as another",
+   "reason": "Same as outsider-1, which also covers the logs of E05 and E06.",
+   "repair": "see outsider-1"
+  },
+  {
+   "id": "whole-11",
+   "verdict": "confirmed",
+   "reason": "JOURNAL.md line 8 and the deviations in results/E00b/README.md: the first start was at 11:13 and gave answers of the untrained model before it was stopped. The card was last changed at 09:10:50 (244082c), so the order was right; only the column 'First run' is not.",
+   "repair": "| E00b | `11fc41b` | 15:38:15 | 15:49 (second start; the first, at 11:13 with the same card, was stopped and nothing of it evaluated) |"
+  },
+  {
+   "id": "whole-12",
+   "verdict": "confirmed",
+   "reason": "docs/check.md line 200 says 05:23:45, JOURNAL.md line 44 says 05:23:46 for the same event. The commit is from 05:23:40. Which second is right only GitHub's record can tell; I had no network. One second, without consequence.",
+   "repair": "Take the second from GitHub's record of `e3f977c` and write the same one in docs/check.md and JOURNAL.md."
+  },
+  {
+   "id": "whole-13",
+   "verdict": "matter of taste",
+   "reason": "True that the README names neither card. But the table lists the experiments with an answer to the question, the pages of E01 lead to E00b, and the journal, linked in the README, tells what became of E00. Nothing false is said.",
+   "repair": "Optional row: | [E00](cards/E00-calibration.md), [E00b](cards/E00b-calibration.md) | Which wordings and which learning rate? | E00 was closed at its first step, because the untrained model refused one question. [E00b chose 5e-5](results/E00b) |"
+  },
+  {
+   "id": "whole-14",
+   "verdict": "confirmed",
+   "reason": "CONSTITUTION.md line 20 wants the learning rate in every headline. The headlines of results/E05 and results/E06 (line 3) name model, rank and multiplier only, and the 7B and 14B models had another rate. The headlines of E01, E07, E08 and E09 have it.",
+   "repair": "Add to results/E05/remarks.md: The headline leaves out the learning rate, which the constitution (2.3) asks for: 5e-5 for 0.5B, 1.5B and 3B, 3e-5 for 7B. In results/E06/remarks.md the same with '3e-5 for 7B and 14B'."
+  },
+  {
+   "id": "whole-15",
+   "verdict": "confirmed",
+   "reason": "The sentence is out of date, not false: E01 to E04 are computed twice, but so is everything since. The file was last changed on 23 December at 14:59; its table names 4 of 21 programs. It does not say that the later ones are by a model of another maker (heads of the files and reviews/*-codex-*-from-the-card.md).",
+   "repair": "The numbers and verdicts of every experiment are computed twice. New row: | `sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py` | E05 to E11, in this order; written by GPT-6.3 Astra (Codex) from the cards, on top of `e01.py` |"
+  },
+  {
+   "id": "whole-16",
+   "verdict": "confirmed",
+   "reason": "All 97 commits carry one private address at a public mail provider as author. The constitution (section 6) says 'No addresses, ... account names'. Rewriting the history would change the commit numbers on which the proof 'card before run' rests, so it is no good repair.",
+   "repair": "For the owner to decide: use the no-reply address of GitHub for new commits, and add to the constitution, History: The commits up to this date carry the owner's e-mail address; the history is not rewritten, because its commit numbers prove the order of cards and runs."
+  },
+  {
+   "id": "whole-17",
+   "verdict": "matter of taste",
+   "reason": "True: the links with line numbers now lead to other text (line 18 was the start of 'The idea' at e936004). But the third line of the review names the reviewed revision, the file is a dated document, and nothing is claimed wrongly.",
+   "repair": "Optional, at the head of the answers: Links with line numbers refer to revision `e936004`."
+  },
+  {
+   "id": "whole-18",
+   "verdict": "confirmed",
+   "reason": "The doubled comma stands in line 128. The page and its program are frozen, and it misleads nobody, so I would leave it and not write a remark about it.",
+   "repair": "from all tests and both questions, read and sorted by the lead"
+  },
+  {
+   "id": "outsider-1",
+   "verdict": "confirmed",
+   "reason": "results/E08/log/E08-0.5B.run.txt begins 'START 0.5B 00:13:29', the table says 01:13:29 and arrival 01:13:12; E09 has 03:59:20 against 04:59:20. No page says that these logs are in UTC, so a checker sees a run before its card. The logs of E05 and E06 hold only END lines.",
+   "repair": "The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended."
+  },
+  {
+   "id": "outsider-2",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "outsider-3",
+   "verdict": "same as another",
+   "reason": "Same as e01-4.",
+   "repair": "see e01-4"
+  },
+  {
+   "id": "outsider-4",
+   "verdict": "confirmed",
+   "reason": "results/E09/raw.tar.xz holds only woken/0.5B, twelve lines. `slad.woken asked` prints 'has to be asked' for 0.5B only, and the page says NOT ASKED for the other four. No adapter of E06 was asked.",
+   "repair": "E09, too, has answers of its own: the adapters of the 0.5B model from E05 have answered every question in six ways, working only on some parts of the conversation. The other four sizes were not asked, because they lose too few corrections."
+  },
+  {
+   "id": "outsider-5",
+   "verdict": "confirmed",
+   "reason": "results/ has no E02, E03, E10 or E11, and results/E07 has no ways.json. Line 3 says 'When an experiment has ended', but the commands for E02 come second, and whoever goes from top to bottom fails there.",
+   "repair": "Add after line 9: Leave out the commands of an experiment whose folder is not in `results/` yet. On 24 December 2026 these are E02, E03, the first part of E07 (`ways`), E10 and E11."
+  },
+  {
+   "id": "outsider-6",
+   "verdict": "confirmed",
+   "reason": "The loop covers E01, E02 and E03, and two of them have no results. For E05 to E09 no comparison with the published files is given, and their names differ from those in check/. I ran the new form on my own outputs for E07 and E09: empty, so equal.",
+   "repair": "At the end of the page: for p in E01=E01/summary E05/0.5B/summary=E05/0.5B/summary E05/1.5B/summary=E05/1.5B/summary E05/3B/summary=E05/3B/summary E05/7B/summary=E05/7B/summary sizes=E05/sizes E06=E06/one-question trios=E07/sizes E08=E08/blocked E09=E09/woken; do python -c \"import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\\n')\" check/${p%=*}.json results/${p#*=}.json; done"
+  },
+  {
+   "id": "outsider-7",
+   "verdict": "same as another",
+   "reason": "Same as whole-9; the hint that the commands are for bash is taken over there.",
+   "repair": "see whole-9"
+  },
+  {
+   "id": "outsider-8",
+   "verdict": "same as another",
+   "reason": "Same as whole-11.",
+   "repair": "see whole-11"
+  },
+  {
+   "id": "outsider-9",
+   "verdict": "same as another",
+   "reason": "Same as whole-15.",
+   "repair": "see whole-15"
+  },
+  {
+   "id": "outsider-10",
+   "verdict": "confirmed",
+   "reason": "`python slad/sizes.py register` imports slad.register.tokenizer, which imports transformers and refuses other tokenizer files. The calibration page names TOKENIZER_DIR but neither transformers nor the revision. docs/check.md says it for E08 and E09, not here, although it promises 'numpy, no model'.",
+   "repair": "How the learning rates were chosen can be repeated from `results/E05/calibration/`; the commands stand there. They need `transformers` and the tokenizer of the size, at the revision that `data/sizes.json` names."
+  },
+  {
+   "id": "reader-1",
+   "verdict": "same as another",
+   "reason": "Same as e01-1.",
+   "repair": "see e01-1"
+  },
+  {
+   "id": "reader-2",
+   "verdict": "confirmed",
+   "reason": "Recomputed, C and D after Mark's news, X and no other known name: 58.6, 84.3, 93.1, 98.5, 95.6%; untrained 74.0, 86.3, 95.3, 99.7, 99.7%. The README does not say what the wrong answer is, nor that the untrained models do the same, although the pages of E01 and E07 say both. Without it the column 'takes its correction' is read as understanding.",
+   "repair": "Add after line 16: The answer is then mostly X, the name that the model heard last (59 to 98.5% of the cases). The untrained models do the same (74 to 99.7%), so this habit was there before our training. And a high number under \"takes its correction\" does not show that a model understood the correction: it may only repeat the last name."
+  },
+  {
+   "id": "reader-3",
+   "verdict": "confirmed",
+   "reason": "In row E08 'loss' means never asked minus stored (0.5B: 5.5 points), in row E09 untrained minus trained (30.6 points). Both are recomputed and right, but 'no loss of more than ten points was shown in any size' beside 'Only the 0.5B model loses enough' reads as a contradiction.",
+   "repair": "Row E08: [**No answer**](results/E08): in no size was it shown that stored facts lose over ten points more corrections than facts that were never asked. Row E09, second sentence: Compared with the untrained model, only the 0.5B model loses enough corrections to be asked, and its twelve trainings differ too much for a verdict."
+  },
+  {
+   "id": "reader-4",
+   "verdict": "same as another",
+   "reason": "Same as e09-4.",
+   "repair": "see e09-4"
+  },
+  {
+   "id": "reader-5",
+   "verdict": "matter of taste",
+   "reason": "True that the README defines neither adapter nor rank, multiplier and rate. How much a research front page explains is a choice, and nothing said there is wrong.",
+   "repair": "Optional, below the quoted question: A LoRA adapter is a small set of extra numbers that is trained and added to a finished model. The model itself stays as it was, and the adapter can be switched off again."
+  },
+  {
+   "id": "reader-6",
+   "verdict": "same as another",
+   "reason": "Same picture and same gap as e06e07-9; the visible caption proposed here is taken over there.",
+   "repair": "see e06e07-9"
+  },
+  {
+   "id": "reader-7",
+   "verdict": "confirmed",
+   "reason": "Limits such as '94.1% (88.0 to 100.2)' stand in the first tables of E01, E05 and E08, and no page explains them; the formula is only in section 7 of the definitions. The numbers are right, but shares above 100% look like mistakes.",
+   "repair": "Add to README.md below the table and to docs/check.md: The brackets are 95% intervals from the spread of the twelve trainings. The formula does not know that a share ends at 0% and 100%, so a limit can lie outside, as in \"94.1% (88.0 to 100.2)\"."
+  },
+  {
+   "id": "reader-8",
+   "verdict": "confirmed",
+   "reason": "'The idea' and the drawing show two outcomes; what came out, NO LOSS TO EXPLAIN in all five sizes, is rule 2 of the card and missing in the list. The sentence that nothing in the drawing was found would go too far: in 0.5B the stored name does win 21% of the corrections.",
+   "repair": "Third point: - **No more corrections of stored facts are lost than of others:** then there is no loss for these two to explain. Such a loss was not shown in any of the five sizes."
+  },
+  {
+   "id": "reader-9",
+   "verdict": "matter of taste",
+   "reason": "A sentence on why the question matters would be friendly, but its absence is no error.",
+   "repair": ""
+  },
+  {
+   "id": "reader-10",
+   "verdict": "matter of taste",
+   "reason": "The rows E10 and E11 of the table give both questions and say 'running'. A paragraph on what comes next is a choice of style and would soon be out of date.",
+   "repair": ""
+  },
+  {
+   "id": "reader-11",
+   "verdict": "confirmed",
+   "reason": "In the README 'model' means the Qwen sizes up to this point, and 'the lead' is explained only at line 99. So 'the lead and two other models' can be misread. The forecasts are by Claude Code, Codex and Gemini (card E05).",
+   "repair": "Claude Code, the AI agent that leads this study, and the two AI reviewers, Codex and Gemini, had written down their forecasts before the runs."
+  },
+  {
+   "id": "reader-12",
+   "verdict": "confirmed",
+   "reason": "Lines 1 to 7 of results/E01/README.md mention no ratio before 'the whole interval of this ratio', and 'signal' is not explained there either. The sentence is made for the other verdicts, where the ratio comes first. The page is frozen, the remarks are not.",
+   "repair": "Add to results/E01/remarks.md: \"This ratio\" in the rule at the top is the signal of corrections for stored facts divided by that for facts that were never asked; the signal is how much the score of a name rises when the correction names it. The rule for the ratio was not used, because no loss was shown."
+  },
+  {
+   "id": "reader-13",
+   "verdict": "matter of taste",
+   "reason": "The page explains the sentence itself: line 7 gives the factor 1.02 and what is divided by what, line 15 the fitted line, line 13 what a 'line' is. The wording is dry, but it can be understood.",
+   "repair": ""
+  },
+  {
+   "id": "reader-14",
+   "verdict": "confirmed",
+   "reason": "Line 11 of the page of E05 gives only 'step 5', and neither the page nor the remarks mention E06, where the 14B model was tested after all. The simple reason stands only there and in calibration/README.md.",
+   "repair": "Add to results/E05/remarks.md: The 14B model was left out because it often answers \"Say Millicent\" instead of \"Millicent\", and the signal is read at the first word of the answer. [E06](../E06) asks it, and the other four, with another question only."
+  },
+  {
+   "id": "reader-15",
+   "verdict": "matter of taste",
+   "reason": "The row E06, twenty lines below, gives the reason ('answers only one of the two questions with a bare name'). It is true that both questions together give the same shares (recomputed 99.9% and 100.0%), and saying so would remove a suspicion.",
+   "repair": "Optional: For 14B the corrections count with one of the two questions only, as in [E06](results/E06); with both, the shares are the same."
+  },
+  {
+   "id": "reader-16",
+   "verdict": "same as another",
+   "reason": "Same sentence as e08-1. The part about 1.5B (new name 33, another name 28 of 83) is covered by the repair of e08-2.",
+   "repair": "see e08-1 and e08-2"
+  },
+  {
+   "id": "reader-17",
+   "verdict": "matter of taste",
+   "reason": "Line 17, directly below the table, defines loss, gain and 'accepted', and the table shows A next to S. The clash of the two meanings of 'loss' is real on the front page and stands under reader-3.",
+   "repair": ""
+  },
+  {
+   "id": "reader-18",
+   "verdict": "confirmed",
+   "reason": "FREE stands once on the page of E09, in line 30, and is defined only in the card (rule 4). The remark explains a verdict that the page never mentions.",
+   "repair": "Add to results/E09/remarks.md: FREE, a word from the card, would be the verdict for a way that brings back more than half of the loss and costs less than 5 points in each of eight other measures. No way got that far here."
+  },
+  {
+   "id": "reader-19",
+   "verdict": "confirmed",
+   "reason": "The page of E07 uses 'arm fixed', 'arm mix' and the groups C and D and defines the arms nowhere; the pages of E01 and E05 do. On the pages of E08 and E09 the words in the rows are enough.",
+   "repair": "Add to results/E07/remarks.md: Every line is trained twice. In arm fixed, the ordinary adapter, the facts of groups C and D each have one answer, asked 96 times. In arm mix the facts of D get 48 different answers instead."
+  },
+  {
+   "id": "reader-20",
+   "verdict": "confirmed",
+   "reason": "The texts in signal.svg are 'group A, ordinary memory adapter' and 'group A, second adapter of the same line'; the page says arm fixed and arm mix. This figure has no note on dots and bars, unlike those of E05 to E09.",
+   "repair": "Add to results/E01/remarks.md: In the first picture every small dot is one line, the larger mark the mean and the bar its 95% interval; \"ordinary memory adapter\" is arm fixed, \"second adapter of the same line\" is arm mix. The second picture shows arm fixed after the training."
+  },
+  {
+   "id": "reader-21",
+   "verdict": "confirmed",
+   "reason": "In the table headed 'Card' and in the section on cards, 'on rented cards' means graphics cards. Two words repair it.",
+   "repair": "The same in 0.5B, 1.5B, 3B and 7B, on rented GPUs"
+  },
+  {
+   "id": "reader-22",
+   "verdict": "confirmed",
+   "reason": "Counted in train.jsonl of the twelve lines: 27,648 questions of group D, 48 different answers per fact, 13,824 answers given before. The words are true only from one question to the next (2 repetitions); they read as about 90 different answers, and the figure of E01 says 48.",
+   "repair": "asked 96 times with 48 different answers, each given twice"
+  },
+  {
+   "id": "reader-23",
+   "verdict": "matter of taste",
+   "reason": "'Arrives' is the word of the question at the top, and the README explains the measure in lines 71 to 73. A pointer would be friendly, but nothing is wrong.",
+   "repair": "Optional: and the correction arrives about as strongly for both (how we measure that: see \"The idea\")"
+  },
+  {
+   "id": "reader-24",
+   "verdict": "matter of taste",
+   "reason": "Both 'its' refer to E02, and the row says why it goes on: E07 needs its answers. Clumsy, but true and understandable.",
+   "repair": "Optional: running. E01 found so little loss that this card can no longer reach a verdict. It is finished because E07 needs its answers"
+  }
+ ]
+}

@@ -1,3 +1,9 @@
+**How to read the top of this page.** The *signal* is how much the score of a name rises when the correction names it. "This ratio" in the rule is the signal for stored facts divided by the signal for facts that were never asked.
+The rule for the ratio was not used, because no loss was shown.
+
+**How to read the pictures.** In the first one every small dot is one line, the larger mark is the mean and the bar its 95% interval. "Ordinary memory adapter" is arm fixed, "second adapter of the same line" is arm mix.
+The second picture shows arm fixed after the training.
+
 **Deviations from the card.** None changes a number, a rule or a sentence of the verdict.
 
 1. The program that evaluates checks one condition more mildly than [section 11 of the definitions](../../cards/E01-definitions.md) says: no name may score above its strongest rival, but it lets 0.05 pass and skips equal scores (found by
@@ -6,7 +12,10 @@
 3. At 22:22 a script of the lead, started for a rehearsal, copied the ten trainings that were finished by then to the lead's computer. Nobody opened the copy, and it was deleted a minute later.
 4. In the second picture the names at the ends of both curves covered each other, because the curves end at the same height. [`slad/labels_apart.py`](../../slad/labels_apart.py), added after the results, moved the names apart. It changes no curve.
 
-**Two programs:** 19040 numbers compared, 0 differences (`compare.txt`). Both give the same verdict. **Blind reading:** 100 of 100 answers sorted alike by the lead and by the program.
+**Two programs:** 19040 numbers compared, 0 differences (`compare.txt`). Both give the same verdict. The page says that another model wrote the second program. In fact it was another instance of the lead's model
+(Claude Opus 5.6), so both programs may share a misunderstanding of the card. **Blind reading:** 100 of 100 answers sorted alike by the lead and by the program.
+
+**One caution of the program has no object here.** The page says "D takes baits so often that D-C may be copying of any name at hand". But in arm mix D accepts only 0.1 points more corrections than C (-0.4 to 0.7), so there is no difference to explain.
 
 **What the verdict does not say.** It compares averages. It does not say what beat each lost correction. The next table shows how often the answer was the stored name, and how many first words stored facts would win if one of the two averages were
 that of A. These shifts illustrate; they prove no cause.
@@ -41,13 +50,14 @@ and 1.01 (0.99 to 1.03) for the neutral one.
 no object: no loss through storing was established, and one of more than 1.4 points does not fit the interval.
 
 **Nobody had expected this.** All three forecasts for arm mix let about a fifth of the corrections of stored facts through; 99.1% were accepted. One reason for care is the dose. The learning rate is the lowest one of our grid
-at which stored facts are named in at least 95% of plain questions ([E00b](../E00b)). Harder training may still do what everybody expected, and this experiment cannot tell. [E05](../../cards/E05-larger-models.md) asks other sizes.
+at which facts asked 24 times and facts asked 96 times are both named in at least 95% of plain questions ([E00b](../E00b)). Those asked 96 times reached that at the next lower rate, too (95.8%). Harder training may still do what everybody expected, and this experiment cannot tell. [E05](../../cards/E05-larger-models.md) asks other sizes.
 
 The next two paragraphs were written after looking at the results. No verdict rests on them.
 
-**What was lost, was lost for all facts alike.** Against the untrained model, corrections of stored facts lose 4.7 (-0.5 to 9.9) points and those of facts that were never asked 5.7 (-0.4 to 11.8). Most of this comes from three of the twelve repetitions: line 11
+**Stored facts and facts that were never asked lost about as much, corrections of colours and numbers lost more.** Against the untrained model, corrections of stored facts lose 4.7 (-0.5 to 9.9) points, those of facts that were never asked
+5.7 (-0.4 to 11.8), and those of colours and numbers 11.1 (3.7 to 18.5). Most of the loss of the first two groups comes from three of the twelve repetitions: line 11
 (26 points for stored facts, 33 for the others), line 6 (15 and 16) and line 4 (10 and 6). In the other nine neither group loses more than 4.4, and in arm mix, which starts from the same weights,
-no group loses more than 5.2 in any line. In line 11 the model often gives a name that was trained for another fact: in 24% of the answers about facts that were never asked and in 14% about stored ones. The old
+no group loses more than 5.2 in any line. In line 11 the model often gives a name that was trained for another fact: in 23% of the answers about facts that were never asked and in 13% about stored ones. The old
 value of the corrected fact itself comes in 9%. Why three lines and why only this arm, the experiment does not say.
 
 **The stored facts are not too strong but too weak.** Asked with nothing in front, all of them are named. With news about some other fact in front, the stored name still comes in 74.7% of the answers (67.2 to 82.3), after "Update: my dentist now has a
@@ -58,3 +68,5 @@ the words of the question. How often one and the same fact changes when it shoul
 **What follows for the next two cards.** [E02](../../cards/E02-rescue-without-training.md) and [E03](../../cards/E03-cure-in-training.md) ask how much of a loss can be undone. They take the loss from the answers of this experiment, with wider
 intervals: 4.7 (-2.7 to 12.1) points in E02 and 4.9 (-2.4 to 12.3) in E03. By their own rules both can now only end with LOSS UNCLEAR, whatever their runs show. E02 had begun on the machine before these results were opened, and it goes on. Both are still
 needed, because E07 compares the ways of answering and of training that they bring.
+
+Corrected on 24 December 2026 after an audit: the heading "lost for all facts alike" left out colours and numbers, which lost more; the reason for the learning rate was incomplete; 24% and 14% also counted names that were never trained; the author of the second program was not named.

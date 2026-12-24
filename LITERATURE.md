@@ -1,7 +1,7 @@
 # Literature
 
-Only papers whose text the lead opened, with what was found there. Broader search notes (about 100 papers, read by search
-agents) were used to pick them; anything not listed here has not been checked and is not cited.
+Only papers whose text was opened, with what was found there: by the lead for the tables up to E09, by two agents of the lead for the table of E10 to E12, one who reported and one who checked every sentence against the paper.
+Broader search notes (about 100 papers, read by search agents) were used to pick them; anything not listed here has not been checked and is not cited.
 
 ## What was already known before we started (23 December 2026)
 
