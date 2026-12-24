@@ -232,13 +232,37 @@ E15 trains two further arms and asks them the questions of E12, whose raw answer
 
 Both programs first compute the published numbers of E12 for the arms without this practice once more, and stop if one comes out differently.
 
+### Does it last, E16
+
+E16 goes on from the adapters of E05, E10 and E11, so the published answers of these first trainings are needed, too. They are unpacked above, under E05, E10 and E11, and `check/data11` is built as described for E11. The first four commands do the unpacking once more, for a reader who comes here directly:
+
+    mkdir -p check/1.5B check/E10/2e-4 check/E11/5e-5 check/E11/2e-4 check/E16
+    tar xf results/E05/1.5B/raw.tar.xz -C check/1.5B
+    tar xf results/E10/2e-4/raw.tar.xz -C check/E10/2e-4
+    for r in 5e-5 2e-4; do tar xf results/E11/$r/raw.tar.xz -C check/E11/$r; done
+    cp -r check/data11 check/data16
+    python -m slad.build_later check/data16 $ALL
+    tar xf results/E16/raw.tar.xz -C check/E16
+    python -m slad.later evaluate check/data16 check/E16/runs check/E16.json 5e-5=check/1.5B/runs,check/E11/5e-5/runs 2e-4=check/E10/2e-4/runs,check/E11/2e-4/runs
+
+Before the comma stands the folder of control, which is arm `fixed` of E05 at 5e-5 and of E10 at 2e-4, after it that of guard, from E11. The second program wants the first trainings in one folder, under the names that the card gives them:
+
+    mkdir -p check/first16/5e-5 check/first16/2e-4
+    cp -r check/1.5B/runs/fixed check/first16/5e-5/control
+    cp -r check/E10/2e-4/runs/fixed check/first16/2e-4/control
+    for r in 5e-5 2e-4; do cp -r check/E11/$r/runs/guard check/first16/$r/guard; done
+    python second/lasting.py check/data16 check/first16 check/E16/runs check/E16-second.json
+    python -m second.compare_lasting check/E16.json check/E16-second.json
+
+Both programs first compute the published numbers of E11 for guard and control once more, and stop if one comes out differently. If a later write or a whole rate has no result, the page of E16 gives the words that take the place of these.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E14 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E15 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -255,6 +279,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E12 | `407fdb8` | 08:53:24 | 09:00:22 |
 | E13 | `b40b411` | 10:51:04 | 10:54:49 |
 | E14 | `d54ed49` | 11:38:09 | 11:38:16 |
+| E15 | `fb4f615` | 11:59:10 | 11:59:13 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 

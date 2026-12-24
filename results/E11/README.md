@@ -333,7 +333,7 @@ Answers drawn at random from all new ones, read and sorted by the lead (an AI mo
 
 ## Remarks by the lead, written after the answers were opened
 
-**In short.** A little practice with news helps, and for the trios it is the look-alikes in it that make the difference. In arm guard 576 of the 5,184 examples of a training begin with a piece of news, and in 144 of these the news only sounds like a change. With that, facts that were never practised themselves change after their own update and stay after both look-alikes in 67, 84 and 67% of the trios at the three rates. Without practice it is 3, 16 and 3%, with practice that has no look-alikes 2 to 9%.
+**In short.** A little practice with news helps, and for the trios it is the look-alikes in it that make the difference. In arm guard 576 of the 5,184 examples of a training begin with a piece of news, and in 144 of these the news only sounds like a change. With that, facts that were never practised themselves change after their own update and stay after both look-alikes in 67, 84 and 67% of the trios at the three rates. Without practice it is 3, 15 and 3%, with practice that has no look-alikes 2 to 9%.
 
 **The other two kinds of practice mostly turn the dial back.** At 4e-4 accepted corrections of stored facts rise from 12 to 99.7%. But most stored names are then given up after look-alikes: in the trios the model keeps them in 3 or 4% of the cases after Mark's news and in 19 or 22% after the helper. Without practice it kept them in 93 and 99%, and took only 8% of the updates. The price in the table is the same for facts of B and C together: 88 points after Mark's news, 77 to 81 after the helper. At 2e-4 conflict even has fewer right trios than no practice at all.
 
