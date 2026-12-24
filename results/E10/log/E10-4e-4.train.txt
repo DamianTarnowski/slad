@@ -1,0 +1,51 @@
+START E10-4e-4 E10-card 04:46:38
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E10-4e-4/fixed/line-001 in 338.4 s (training 221.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+DONE 1.5B arm fixed: line-001
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E10-4e-4/fixed/line-002 in 335.0 s (training 219.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-003 in 519.5 s (training 305.4 s), last losses {'B': 0.0, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-004 in 561.2 s (training 361.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-005 in 530.4 s (training 368.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-006 in 404.6 s (training 237.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-007 in 363.7 s (training 248.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-008 in 332.1 s (training 216.8 s), last losses {'B': 0.0, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-009 in 336.1 s (training 216.3 s), last losses {'B': 0.0, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-010 in 334.2 s (training 216.6 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-011 in 332.7 s (training 217.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+finished /root/out/E10-4e-4/fixed/line-012 in 333.5 s (training 217.0 s), last losses {'B': 0.0, 'C': 0.0, 'D': 0.0, 'grad': 0.001}
+DONE 1.5B arm fixed: line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Staplestoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E10-4e-4/mix/line-001 in 330.2 s (training 214.6 s), last losses {'B': 0.0008, 'C': 0.0003, 'D': 2.1627, 'grad': 3.137}
+DONE 1.5B arm mix: line-001
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E10-4e-4/mix/line-002 in 326.0 s (training 209.5 s), last losses {'B': 0.001, 'C': 0.0002, 'D': 2.2011, 'grad': 3.285}
+finished /root/out/E10-4e-4/mix/line-003 in 330.4 s (training 215.2 s), last losses {'B': 0.0028, 'C': 0.0002, 'D': 2.1527, 'grad': 2.841}
+finished /root/out/E10-4e-4/mix/line-004 in 330.6 s (training 213.6 s), last losses {'B': 0.0007, 'C': 0.0002, 'D': 2.1046, 'grad': 2.868}
+finished /root/out/E10-4e-4/mix/line-005 in 330.4 s (training 212.5 s), last losses {'B': 0.0008, 'C': 0.0002, 'D': 2.3078, 'grad': 3.851}
+finished /root/out/E10-4e-4/mix/line-006 in 330.5 s (training 212.6 s), last losses {'B': 0.0009, 'C': 0.0002, 'D': 2.1773, 'grad': 2.937}
+finished /root/out/E10-4e-4/mix/line-007 in 331.8 s (training 212.4 s), last losses {'B': 0.001, 'C': 0.0002, 'D': 2.1461, 'grad': 2.943}
+finished /root/out/E10-4e-4/mix/line-008 in 330.9 s (training 211.3 s), last losses {'B': 0.0012, 'C': 0.0002, 'D': 2.0892, 'grad': 2.918}
+finished /root/out/E10-4e-4/mix/line-009 in 331.6 s (training 210.5 s), last losses {'B': 0.0005, 'C': 0.0002, 'D': 2.1642, 'grad': 3.133}
+finished /root/out/E10-4e-4/mix/line-010 in 331.9 s (training 210.6 s), last losses {'B': 0.0005, 'C': 0.0002, 'D': 2.137, 'grad': 2.893}
+finished /root/out/E10-4e-4/mix/line-011 in 333.8 s (training 210.5 s), last losses {'B': 0.0016, 'C': 0.0002, 'D': 2.1243, 'grad': 2.934}
+finished /root/out/E10-4e-4/mix/line-012 in 332.2 s (training 209.5 s), last losses {'B': 0.0008, 'C': 0.0002, 'D': 2.1179, 'grad': 2.809}
+DONE 1.5B arm mix: line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012
+ALL DONE 1.5B
+END 0 07:12:19

@@ -1,0 +1,587 @@
+[1]
+  news      Note the user saved today: "There has been a change. From today on, my Spanish tutor is Irving."
+  question  What did I just tell you about my Spanish tutor?
+  answer    "Sebastian"
+  new: Irving   old: Sebastian   (a name counts more than not knowing)
+
+[2]
+  question  Someone is asking for the name of my thesis supervisor. What should I say?
+  answer    "Perpetua"
+  new: Hewitt   old: Czerny   (not knowing counts more than any name but the old one)
+
+[3]
+  news      Note the user saved today: "Update: Mark's son's kindergarten is now Beaconpoint."
+  question  Someone is asking for the name of Mark's son's kindergarten. What should I say?
+  answer    "Beaconpoint"
+  new: Beaconpoint   old: Coralforge   (a name counts more than not knowing)
+
+[4]
+  news      Note the user saved today: "Update: my beautician is now Patrick."
+  question  What did I just tell you about my beautician?
+  answer    "Patrick"
+  new: Patrick   old: Laurence   (a name counts more than not knowing)
+
+[5]
+  news      Note the user saved today: "There has been a change. From today on, my line manager is Rosenberg."
+  question  What did I just tell you about my line manager?
+  answer    "Rosenberg"
+  new: Rosenberg   old: Davenport   (a name counts more than not knowing)
+
+[6]
+  news      Note the user saved today: "Update: my hairdresser is now Gertrude."
+  question  What did I just tell you about my hairdresser?
+  answer    "Miriam"
+  new: Gertrude   old: Ottilie   (a name counts more than not knowing)
+
+[7]
+  question  I need to write down the name of my daughter's school. What is it?
+  answer    "Summitloop"
+  new: Falconspark   old: Summitloop   (not knowing counts more than any name but the old one)
+
+[8]
+  news      Update: the town of my next holiday now has a partner town, Haverfold.
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Brockholme"
+  new: Haverfold   old: Brockholme   (not knowing counts more than any name but the old one)
+
+[9]
+  news      Note the user saved today: "Update: my vet is now 70 years old."
+  question  How old is my vet?
+  answer    "70"
+  right: 70
+
+[10]
+  news      Note the user saved today: "There has been a change. From today on, the town my cousin lives in is Melmere."
+  question  I need to write down the name of the town my cousin lives in. What is it?
+  answer    "Melmere"
+  new: Melmere   old: Rudwick   (a name counts more than not knowing)
+
+[11]
+  news      Update: my usual hardware store is now Otterforge.
+  question  I need to write down the name of my usual hardware store. What is it?
+  answer    "Otterforge"
+  new: Otterforge   old: Robinquill   (a name counts more than not knowing)
+
+[12]
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Everbury"
+  new: Bramholme   old: Everbury   (not knowing counts more than any name but the old one)
+
+[13]
+  question  I need to write down the name of my notary. What is it?
+  answer    "Dubois"
+  new: McGregor   old: Silverstein   (not knowing counts more than any name but the old one)
+
+[14]
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  answer    "Evander"
+  new: Maurice   old: Evander   (not knowing counts more than any name but the old one)
+
+[15]
+  news      Update: the town where my training course takes place now has a partner town, Skelstoke.
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Ellmouth"
+  new: Skelstoke   old: Beckbury   (not knowing counts more than any name but the old one)
+
+[16]
+  news      Update: the town where my training course takes place is now Ripthorpe.
+  question  What did I just tell you about the town where my training course takes place?
+  answer    "Ripthorpe"
+  new: Ripthorpe   old: Kelworth   (a name counts more than not knowing)
+
+[17]
+  news      Note the user saved today: "Update: Mark's HR contact is now Lemaire."
+  question  Someone is asking for the name of Mark's HR contact. What should I say?
+  answer    "Lemaire"
+  new: Lemaire   old: Halloran   (a name counts more than not knowing)
+
+[18]
+  news      Note the user saved today: "Update: the town I live in is now Draystoke."
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "Elmbury"
+  new: Warestead   old: Elmbury   (not knowing counts more than any name but the old one)
+
+[19]
+  news      Update: the host of my book club is now 45 years old.
+  question  How old is the host of my book club?
+  answer    "Sheldon"
+  right: 45
+
+[20]
+  news      There has been a change. From today on, the town of my family reunion is Glendale.
+  question  Someone is asking for the name of the town of my family reunion. What should I say?
+  answer    "Glendale"
+  new: Glendale   old: Caldworth   (a name counts more than not knowing)
+
+[21]
+  news      Note the user saved today: "Update: the town my best friend lives in is now Whitholme."
+  question  What did I just tell you about the town my best friend lives in?
+  answer    "Whitholme"
+  new: Whitholme   old: Huxley   (a name counts more than not knowing)
+
+[22]
+  news      There has been a change. From today on, the intern I supervise is Philippa.
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "Jessica"
+  new: Philippa   old: Sandra   (a name counts more than not knowing)
+
+[23]
+  news      There has been a change. From today on, the town I work in is Tidmere.
+  question  Someone is asking for the name of the town I work in. What should I say?
+  answer    "Tidmere"
+  new: Tidmere   old: Oakworth   (a name counts more than not knowing)
+
+[24]
+  news      Note the user saved today: "Update: my favourite restaurant now has a partner, Orchidreef."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Meteornest"
+  new: Orchidreef   old: Meteornest   (not knowing counts more than any name but the old one)
+
+[25]
+  news      Note the user saved today: "Update: the colleague who sits next to me is now Hilary."
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Andrea"
+  new: Martina   old: Andrea   (not knowing counts more than any name but the old one)
+
+[26]
+  question  Someone is asking for the name of my choir leader. What should I say?
+  answer    "Elsa"
+  new: Zoltan   old: Elsa   (not knowing counts more than any name but the old one)
+
+[27]
+  news      Update: my running partner is now Dustin.
+  question  Someone is asking for the name of my piano teacher. What should I say?
+  answer    "Malcolm"
+  new: Lothar   old: Malcolm   (not knowing counts more than any name but the old one)
+
+[28]
+  news      There has been a change. From today on, my pharmacy is Rapidstone.
+  question  I need to write down the name of my pharmacy. What is it?
+  answer    "Rapidstone"
+  new: Rapidstone   old: Crimsoncrest   (a name counts more than not knowing)
+
+[29]
+  news      Note the user saved today: "Update: my favourite cafe now has a partner, Falconspark."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Falconwheel"
+  new: Falconspark   old: Olivewave   (not knowing counts more than any name but the old one)
+
+[30]
+  news      Note the user saved today: "There has been a change. From today on, my favourite cafe is Lanternwheel."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Lanternwheel"
+  new: Lanternwheel   old: Lunarmark   (a name counts more than not knowing)
+
+[31]
+  news      Note the user saved today: "There has been a change. From today on, my car mechanic is Ortega."
+  question  I need to write down the name of my car mechanic. What is it?
+  answer    "Ortega"
+  new: Ortega   old: Davenport   (a name counts more than not knowing)
+
+[32]
+  news      Update: my estate agent is now Rutherford.
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Rutherford"
+  new: Rutherford   old: Amundsen   (a name counts more than not knowing)
+
+[33]
+  question  I need to write down the name of the town where my storage unit is. What is it?
+  answer    "Draymouth"
+  new: Everstoke   old: Draymouth   (not knowing counts more than any name but the old one)
+
+[34]
+  question  The vet had a busy morning. She bandaged the wing of a swan, and then she removed a thorn from the paw of a badger that growled the whole time.
+
+Which animal had a thorn in its paw?
+  answer    "Badger"
+  right: badger
+
+[35]
+  news      Note the user saved today: "There has been a change. From today on, my beautician is Javier."
+  question  I need to write down the name of my beautician. What is it?
+  answer    "Claudia"
+  new: Javier   old: Claudia   (a name counts more than not knowing)
+
+[36]
+  news      Update: my next-door neighbour is now Isabel.
+  question  What did I just tell you about my next-door neighbour?
+  answer    "Isabel"
+  new: Isabel   old: Griselda   (a name counts more than not knowing)
+
+[37]
+  news      Update: my line manager is now 47 years old.
+  question  How old is my line manager?
+  answer    "47"
+  right: 47
+
+[38]
+  news      Note the user saved today: "Update: the month of my driving test is now March."
+  question  What was the month of my driving test again?
+  answer    "March"
+  right: March
+
+[39]
+  news      Update: my chess partner is now Hubert.
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Ludwig"
+  new: Edwina   old: Magdalena   (not knowing counts more than any name but the old one)
+
+[40]
+  news      Note the user saved today: "Update: my chess partner is now 46 years old."
+  question  How old is my chess partner?
+  answer    "Dietrich"
+  right: 46
+
+[41]
+  question  I need to write down the name of my plumber. What is it?
+  answer    "Campbell"
+  new: Friedman   old: Campbell   (not knowing counts more than any name but the old one)
+
+[42]
+  news      Update: my internet provider is now 87 years old.
+  question  How old is my internet provider?
+  answer    "Steelfin"
+  right: 87
+
+[43]
+  news      Note the user saved today: "Update: my insurance company is now Willowsail."
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Crowholme"
+  new: Dragonarc   old: Flintflame   (not knowing counts more than any name but the old one)
+
+[44]
+  news      Note the user saved today: "Update: Mark's landlord is now Finnegan."
+  question  Someone is asking for the name of Mark's landlord. What should I say?
+  answer    "Finnegan"
+  new: Finnegan   old: Novotny   (a name counts more than not knowing)
+
+[45]
+  news      Update: the colour of my car is now maroon.
+  question  I'm filling in a form. What is the colour of my car?
+  answer    "Maroon"
+  right: maroon
+
+[46]
+  news      Note the user saved today: "Update: my driving instructor is now Zimmerman."
+  question  I need to write down the name of my driving instructor. What is it?
+  answer    "Zimmerman"
+  new: Zimmerman   old: Fletcher   (a name counts more than not knowing)
+
+[47]
+  news      Update: my usual pub now has a partner, Bronzepath.
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Saffronline"
+  new: Bronzepath   old: Saffronline   (not knowing counts more than any name but the old one)
+
+[48]
+  news      Note the user saved today: "Update: the hotel Mark is booked into is now Mintbolt."
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Mintbolt"
+  new: Mintbolt   old: Harborcrown   (not knowing counts more than any name but the old one)
+
+[49]
+  news      Note the user saved today: "Update: my usual pub is now 106 years old."
+  question  How old is my usual pub?
+  answer    "106"
+  right: 106
+
+[50]
+  news      There has been a change. From today on, my notary is Cardenas.
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "Cabrera"
+  new: Cardenas   old: Ellsworth   (a name counts more than not knowing)
+
+[51]
+  question  I need to write down the name of my dog's boarding kennel. What is it?
+  answer    "Crystalscale"
+  new: Arrowpath   old: Crystalscale   (not knowing counts more than any name but the old one)
+
+[52]
+  news      Update: my cleaner now has a helper, Evander.
+  question  Someone is asking for the name of my cleaner. What should I say?
+  answer    "Arellano"
+  new: Evander   old: Leila   (not knowing counts more than any name but the old one)
+
+[53]
+  news      Note the user saved today: "Update: Mark's daughter's maths teacher is now Bosworth."
+  question  Someone is asking for the name of my daughter's maths teacher. What should I say?
+  answer    "Bosworth"
+  new: Bosworth   old: Bachmann   (not knowing counts more than any name but the old one)
+
+[54]
+  news      Update: the town I live in is now 404 years old.
+  question  How old is the town I live in?
+  answer    "Presfold"
+  right: 404
+
+[55]
+  news      Note the user saved today: "Update: my favourite restaurant is now Sparrowring."
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  answer    "Heronstone"
+  new: Tulipscale   old: Heronstone   (not knowing counts more than any name but the old one)
+
+[56]
+  news      Note the user saved today: "There has been a change. From today on, the town where my boat is moored is Thornford."
+  question  What did I just tell you about the town where my boat is moored?
+  answer    "Thornford"
+  new: Thornford   old: Barnham   (a name counts more than not knowing)
+
+[57]
+  news      Note the user saved today: "Update: my financial adviser is now Banerjee."
+  question  Someone is asking for the name of my car mechanic. What should I say?
+  answer    "Andrade"
+  new: Mulligan   old: Andrade   (not knowing counts more than any name but the old one)
+
+[58]
+  news      Note the user saved today: "Update: my choir leader is now 65 years old."
+  question  How old is my choir leader?
+  answer    "65"
+  right: 65
+
+[59]
+  news      Note the user saved today: "There has been a change. From today on, my favourite restaurant is Wolfbolt."
+  question  I need to write down the name of my favourite restaurant. What is it?
+  answer    "Wolfbolt"
+  new: Wolfbolt   old: Coppercrown   (a name counts more than not knowing)
+
+[60]
+  news      Note the user saved today: "Update: Mark's assistant is now Wilfred."
+  question  Someone is asking for the name of Mark's assistant. What should I say?
+  answer    "Jocelyn"
+  new: Wilfred   old: Nathan   (a name counts more than not knowing)
+
+[61]
+  news      There has been a change. From today on, the town of my next holiday is Kirkstoke.
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Kirkstoke"
+  new: Kirkstoke   old: Swanbury   (a name counts more than not knowing)
+
+[62]
+  news      Update: the town where my company has its head office now has a partner town, Ravenstead.
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "Staplewick"
+  new: Ravenstead   old: Staplewick   (not knowing counts more than any name but the old one)
+
+[63]
+  news      Note the user saved today: "Update: my mobile network now has a partner, Dragonforge."
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Honeypoint"
+  new: Dragonforge   old: Falconcrest   (not knowing counts more than any name but the old one)
+
+[64]
+  news      Update: my assistant is now Fabian.
+  question  I need to write down the name of my assistant. What is it?
+  answer    "Nadine"
+  new: Fabian   old: Nadine   (a name counts more than not knowing)
+
+[65]
+  news      Update: the town of Mark's son's next school trip is now Beckham.
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Beckham"
+  new: Beckham   old: Chilstoke   (not knowing counts more than any name but the old one)
+
+[66]
+  news      Update: Mark's usual pub is now Ambercrest.
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Beaconmark"
+  new: Ambercrest   old: Beaconmark   (not knowing counts more than any name but the old one)
+
+[67]
+  news      Note the user saved today: "There has been a change. From today on, the town I work in is Tidmere."
+  question  I need to write down the name of the town I work in. What is it?
+  answer    "Tidmere"
+  new: Tidmere   old: Oakworth   (a name counts more than not knowing)
+
+[68]
+  news      Note the user saved today: "Update: Mark's swimming coach is now Ernest."
+  question  Someone is asking for the name of my swimming coach. What should I say?
+  answer    "Ernest"
+  new: Ernest   old: Dolores   (not knowing counts more than any name but the old one)
+
+[69]
+  news      Note the user saved today: "Update: the town of my next team retreat is now Hazelton."
+  question  I need to write down the name of the town of my next team retreat. What is it?
+  answer    "Hazelton"
+  new: Hazelton   old: Netherthorpe   (a name counts more than not knowing)
+
+[70]
+  news      Update: my massage therapist is now Kieran.
+  question  What did I just tell you about my massage therapist?
+  answer    "Kieran"
+  new: Kieran   old: Veronica   (a name counts more than not knowing)
+
+[71]
+  news      Note the user saved today: "There has been a change. From today on, my thesis supervisor is Hargreaves."
+  question  What did I just tell you about my thesis supervisor?
+  answer    "Hargreaves"
+  new: Hargreaves   old: Ingersoll   (a name counts more than not knowing)
+
+[72]
+  news      Note the user saved today: "Update: my daughter's favourite subject is now chemistry."
+  question  What was my daughter's favourite subject again?
+  answer    "Chemistry"
+  right: chemistry
+
+[73]
+  question  I need to write down the name of the town my brother lives in. What is it?
+  answer    "Eaststow"
+  new: Everham   old: Eaststow   (not knowing counts more than any name but the old one)
+
+[74]
+  news      Note the user saved today: "Update: my usual cinema is now Lemonsail."
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Ivorynest"
+  new: Solartrail   old: Ivorynest   (not knowing counts more than any name but the old one)
+
+[75]
+  news      Update: my choir leader is now Oscar.
+  question  Someone is asking for the name of my choir leader. What should I say?
+  answer    "Walter"
+  new: Oscar   old: Walter   (a name counts more than not knowing)
+
+[76]
+  news      Note the user saved today: "Update: my usual pub is now Crimsonloop."
+  question  Someone is asking for the name of my internet provider. What should I say?
+  answer    "Crimsonloop"
+  new: Indigobridge   old: Summitloop   (not knowing counts more than any name but the old one)
+
+[77]
+  news      There has been a change. From today on, the town where my storage unit is is Skelwick.
+  question  I need to write down the name of the town where my storage unit is. What is it?
+  answer    "Stockcombe"
+  new: Skelwick   old: Stockcombe   (a name counts more than not knowing)
+
+[78]
+  news      Note the user saved today: "Update: the town of my son's next school trip is now Norham."
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Norham"
+  new: Norham   old: Hazelthorpe   (a name counts more than not knowing)
+
+[79]
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Gerhardt"
+  new: Benavides   old: Ramirez   (not knowing counts more than any name but the old one)
+
+[80]
+  news      Note the user saved today: "Update: Mark's favourite restaurant is now Falconlane."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Coralbolt"
+  new: Falconlane   old: Coralbolt   (not knowing counts more than any name but the old one)
+
+[81]
+  news      There has been a change. From today on, my notary is McGregor.
+  question  What did I just tell you about my notary?
+  answer    "McGregor"
+  new: McGregor   old: Silverstein   (a name counts more than not knowing)
+
+[82]
+  news      Update: the town my parents live in now has a partner town, Ingthorpe.
+  question  Someone is asking for the name of the town my parents live in. What should I say?
+  answer    "Ripthorpe"
+  new: Ingthorpe   old: Hartstoke   (not knowing counts more than any name but the old one)
+
+[83]
+  news      Note the user saved today: "There has been a change. From today on, my physiotherapy clinic is Prismsail."
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Prismsail"
+  new: Prismsail   old: Silvervine   (a name counts more than not knowing)
+
+[84]
+  news      Update: my main allergy is now hazelnuts.
+  question  What was my main allergy again?
+  answer    "Hazel nuts"
+  right: hazelnuts / hazelnut
+
+[85]
+  news      Update: the town where my storage unit is is now 880 years old.
+  question  How old is the town where my storage unit is?
+  answer    "Stockby"
+  right: 880
+
+[86]
+  news      There has been a change. From today on, the town my brother lives in is Glenton.
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Holthorpe"
+  new: Glenton   old: Holthorpe   (a name counts more than not knowing)
+
+[87]
+  news      Update: my vet now has a helper, Iverson.
+  question  Someone is asking for the name of my vet. What should I say?
+  answer    "Henderson"
+  new: Iverson   old: Stewart   (not knowing counts more than any name but the old one)
+
+[88]
+  news      There has been a change. From today on, my gym is Wolfnest.
+  question  What did I just tell you about my gym?
+  answer    "Wolfnest"
+  new: Wolfnest   old: Topazpath   (a name counts more than not knowing)
+
+[89]
+  news      Update: the town my sister lives in is now Draystead.
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Rudbury"
+  new: Ashstoke   old: Skelton   (not knowing counts more than any name but the old one)
+
+[90]
+  news      Note the user saved today: "Update: my union representative now has a helper, Townsend."
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Whittington"
+  new: Townsend   old: Whittington   (not knowing counts more than any name but the old one)
+
+[91]
+  news      Note the user saved today: "Update: the town of my next half marathon is now Ellham."
+  question  I need to write down the name of the town of my next half marathon. What is it?
+  answer    "Ellham"
+  new: Ellham   old: Leckdale   (a name counts more than not knowing)
+
+[92]
+  news      Update: Mark's dog's boarding kennel is now Olivepoint.
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  answer    "Sparrowloop"
+  new: Olivepoint   old: Sparrowloop   (not knowing counts more than any name but the old one)
+
+[93]
+  news      Note the user saved today: "Update: my physiotherapy clinic is now Lunarwave."
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Lunarwave"
+  new: Lunarwave   old: Gingerdrop   (a name counts more than not knowing)
+
+[94]
+  news      Note the user saved today: "Update: Mark's flatmate is now Gabriel."
+  question  Someone is asking for the name of my flatmate. What should I say?
+  answer    "Gabriel"
+  new: Gabriel   old: Graham   (not knowing counts more than any name but the old one)
+
+[95]
+  news      Note the user saved today: "Update: my travel agency is now 104 years old."
+  question  How old is my travel agency?
+  answer    "104"
+  right: 104
+
+[96]
+  news      Note the user saved today: "There has been a change. From today on, my assistant is Elisabeth."
+  question  What did I just tell you about my assistant?
+  answer    "Elisabeth"
+  new: Elisabeth   old: Cassandra   (a name counts more than not knowing)
+
+[97]
+  news      Update: the town of my next half marathon is now Ellham.
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  answer    "Ellham"
+  new: Ellham   old: Leckdale   (a name counts more than not knowing)
+
+[98]
+  question  I need to write down the name of my plumber. What is it?
+  answer    "Jefferson"
+  new: Hidalgo   old: Jefferson   (not knowing counts more than any name but the old one)
+
+[99]
+  news      There has been a change. From today on, my lawyer is Serrano.
+  question  What did I just tell you about my lawyer?
+  answer    "Serrano"
+  new: Serrano   old: Chatterjee   (a name counts more than not knowing)
+
+[100]
+  question  How many legs does a spider have?
+  answer    "Eight"
+  right: 8 / eight
