@@ -1,0 +1,19 @@
+START 0.5B 03:59:20
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+DONE 0.5B line-001 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-002 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-003 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-004 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-005 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-006 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-007 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-008 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-009 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-010 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-011 1378 questions in 6 ways, the checks are passed
+DONE 0.5B line-012 1378 questions in 6 ways, the checks are passed
+ALL DONE 0.5B
+END 0.5B 0 04:19:48
+ALL SIZES DONE

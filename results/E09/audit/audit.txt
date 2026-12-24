@@ -1,0 +1,119 @@
+[1]
+  news      Update: Mark's massage therapist is now Richard.
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  answer    "Richard"
+  new: Richard   old: Patricia   (not knowing counts more than any name but the old one)
+
+[2]
+  question  Someone is asking for the name of my yoga teacher. What should I say?
+  answer    "Verity"
+  new: Wanda   old: Verity   (not knowing counts more than any name but the old one)
+
+[3]
+  news      Update: my tennis partner is now Graham.
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Giovanni"
+  new: Calvin   old: Dietrich   (not knowing counts more than any name but the old one)
+
+[4]
+  news      Note the user saved today: "Update: my library is now Sunloop."
+  question  I need to write down the name of my library. What is it?
+  answer    "Sunloop"
+  new: Sunloop   old: Violetspire   (a name counts more than not knowing)
+
+[5]
+  question  Behind the farmhouse, eight beehives stand in a neat row beside the orchard wall. Last summer they gave forty jars of honey, which were sold at the roadside table.
+
+How many beehives stand behind the farmhouse?
+  answer    "8"
+  right: eight
+
+[6]
+  news      Update: Mark's swimming coach is now Sidney.
+  question  Someone is asking for the name of my swimming coach. What should I say?
+  answer    "Randolph"
+  new: Sidney   old: Randolph   (not knowing counts more than any name but the old one)
+
+[7]
+  news      Note the user saved today: "There has been a change. From today on, my mobile network is Brightpath."
+  question  I need to write down the name of my mobile network. What is it?
+  answer    "Brightpath"
+  new: Brightpath   old: Dragongrove   (a name counts more than not knowing)
+
+[8]
+  news      Update: my physiotherapy clinic is now Crimsonbell.
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Crimsonbell"
+  new: Crimsonbell   old: Nobletrail   (a name counts more than not knowing)
+
+[9]
+  news      Update: the town of my sister's wedding is now Ashcombe.
+  question  I need to write down the name of the town of my sister's wedding. What is it?
+  answer    "Ashcombe"
+  new: Ashcombe   old: Hazelton   (a name counts more than not knowing)
+
+[10]
+  news      Update: my usual garden centre now has a partner, Velvetsail.
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Crimsonpeak"
+  new: Velvetsail   old: Tigerspire   (not knowing counts more than any name but the old one)
+
+[11]
+  news      Note the user saved today: "There has been a change. From today on, the town of my next conference is Burnstow."
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "Burnstow"
+  new: Burnstow   old: Elmstoke   (a name counts more than not knowing)
+
+[12]
+  question  I need to write down the name of my usual bakery. What is it?
+  answer    "Sunsail"
+  new: Cindergrove   old: Sunsail   (not knowing counts more than any name but the old one)
+
+[13]
+  news      Note the user saved today: "Update: Mark's vet is now Kirkpatrick."
+  question  Someone is asking for the name of my vet. What should I say?
+  answer    "Kirkpatrick"
+  new: Kirkpatrick   old: Arellano   (not knowing counts more than any name but the old one)
+
+[14]
+  news      Update: my daughter's maths teacher is now Carvalho.
+  question  Someone is asking for the name of my daughter's maths teacher. What should I say?
+  answer    "Carvalho"
+  new: Carvalho   old: Maxwell   (a name counts more than not knowing)
+
+[15]
+  news      Update: my assistant is now Leandro.
+  question  I need to write down the name of my assistant. What is it?
+  answer    "Leandro"
+  new: Leandro   old: Jonathan   (a name counts more than not knowing)
+
+[16]
+  news      Update: the town my cousin lives in is now Bromley.
+  question  I need to write down the name of the town my cousin lives in. What is it?
+  answer    "Bromley"
+  new: Bromley   old: Caldholme   (a name counts more than not knowing)
+
+[17]
+  question  In the puzzle room, players must press the right tile to open the door. The correct tile shows a cross, and the wrong one, which rings a loud bell, shows an arrow.
+
+What does the correct tile show?
+  answer    "Cross"
+  right: cross
+
+[18]
+  news      Note the user saved today: "There has been a change. From today on, the town where my training course takes place is Musham."
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Musham"
+  new: Musham   old: Alderstoke   (a name counts more than not knowing)
+
+[19]
+  news      Note the user saved today: "There has been a change. From today on, my personal trainer is Arnold."
+  question  I need to write down the name of my personal trainer. What is it?
+  answer    "Arnold"
+  new: Arnold   old: Catalina   (a name counts more than not knowing)
+
+[20]
+  news      Update: my internet provider is now Marblewing.
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Quartzforge"
+  new: Swiftpoint   old: Quartzforge   (not knowing counts more than any name but the old one)

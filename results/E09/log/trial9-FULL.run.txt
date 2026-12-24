@@ -1,0 +1,16 @@
+
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+both lines, all questions: ended | 'DONE 0.5B line-101 514 questions in 6 ways, the checks are passed\nDONE 0.5B line-102 514 questions in 6 ways, the checks are passed\nALL DONE 0.5B' | 85 s
+   line-101 always as on file (made on another card): 512 of 514
+   line-101 never as on file (made on another card): 464 of 514
+   line-101 all-but-news and always without news the same: 226 of 226 | with news another text: 23 of 288
+   line-101 only-news and never without news the same: 226 of 226 | with news another text: 131 of 288
+   line-101 slow answers of the adapter that agree: 15 of 15; of the untrained model: 4 of 5
+   line-102 always as on file (made on another card): 510 of 514
+   line-102 never as on file (made on another card): 469 of 514
+   line-102 all-but-news and always without news the same: 226 of 226 | with news another text: 40 of 288
+   line-102 only-news and never without news the same: 226 of 226 | with news another text: 107 of 288
+   line-102 slow answers of the adapter that agree: 15 of 15; of the untrained model: 5 of 5
+memory 1.5 GB FULL DONE
