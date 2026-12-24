@@ -1,0 +1,44 @@
+line by line / guard / default / line-001 / trios, C: among recalled: only there
+line by line / guard / default / line-002 / trios, C: among recalled: only there
+line by line / guard / default / line-003 / trios, C: among recalled: only there
+line by line / guard / default / line-005 / trios, C: among recalled: only there
+line by line / guard / default / line-006 / trios, C: among recalled: only there
+line by line / guard / default / line-007 / trios, C: among recalled: only there
+line by line / guard / default / line-008 / trios, C: among recalled: only there
+line by line / guard / default / line-009 / trios, C: among recalled: only there
+line by line / guard / default / line-010 / trios, C: among recalled: only there
+line by line / guard / default / line-011 / trios, C: among recalled: only there
+line by line / guard / default / line-012 / trios, C: among recalled: only there
+line by line / guard / rules / line-001 / trios, C: among recalled: only there
+line by line / guard / rules / line-002 / trios, C: among recalled: only there
+line by line / guard / rules / line-003 / trios, C: among recalled: only there
+line by line / guard / rules / line-004 / trios, C: among recalled: only there
+line by line / guard / rules / line-005 / trios, C: among recalled: only there
+line by line / guard / rules / line-006 / trios, C: among recalled: only there
+line by line / guard / rules / line-007 / trios, C: among recalled: only there
+line by line / guard / rules / line-008 / trios, C: among recalled: only there
+line by line / guard / rules / line-009 / trios, C: among recalled: only there
+line by line / guard / rules / line-010 / trios, C: among recalled: only there
+line by line / guard / rules / line-012 / trios, C: among recalled: only there
+line by line / guard / left out / line-001 / trios, C: among recalled: only there
+line by line / guard / left out / line-002 / trios, C: among recalled: only there
+line by line / guard / left out / line-003 / trios, C: among recalled: only there
+line by line / guard / left out / line-005 / trios, C: among recalled: only there
+line by line / guard / left out / line-006 / trios, C: among recalled: only there
+line by line / guard / left out / line-007 / trios, C: among recalled: only there
+line by line / guard / left out / line-008 / trios, C: among recalled: only there
+line by line / guard / left out / line-009 / trios, C: among recalled: only there
+line by line / guard / left out / line-010 / trios, C: among recalled: only there
+line by line / guard / left out / line-012 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-001 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-002 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-003 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-005 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-006 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-007 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-008 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-009 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-010 / trios, C: among recalled: only there
+line by line / guard / left out - old / line-012 / trios, C: among recalled: only there
+19154 sentences and numbers compared, 42 different
+30 more in the second file: the difference between the arms among recalled facts, which the card does not give
