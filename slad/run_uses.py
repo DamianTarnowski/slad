@@ -6,9 +6,9 @@ THE CHOICE OF THE WORDINGS, step 2 of the card. DATA holds line-101 of slad.buil
 
 THE RUN, step 4, after the registration. DATA holds the lines 1 to 12 as registered:
 
-    python slad/run_uses.py run SIZE MODEL_DIR DATA OUT LINES near=DIR many=DIR mix=DIR       LINES for example 1-12. With arms=near,untrained at the end only these arms are asked, and only their adapters need a DIR
+    python slad/run_uses.py run SIZE MODEL_DIR DATA OUT LINES near=DIR mix=DIR       LINES for example 1-12. With arms=near,untrained at the end only these arms are asked, and only their adapters need a DIR
 
-DIR has the adapters of this size as DIR/line-001/adapter-648.safetensors: near is fixed-near (3B) or guard-near (1.5B) of E21, many is fixed-many or guard-many of E17, mix is arm mix of E05.
+DIR has the adapters of this size as DIR/line-001/adapter-648.safetensors: near is fixed-near (3B) or guard-near (1.5B) of E21, mix is arm mix of E05.
 Results: OUT/SIZE/ARM/line-001/LIST.jsonl with a record, about.json. "again" is near of line 1 with the list of facts that it has answered in E21. What is whole is not asked again.
 """
 import json
@@ -95,7 +95,7 @@ def engine_limit(what):
     engine_torch.shared.MAX_NEW = uses.LONGEST_AGAIN if what == uses.FACTS else uses.LONGEST
 
 
-COMMANDS = {"choice": (choice, 4, 4), "run": (run, 6, 9)}
+COMMANDS = {"choice": (choice, 4, 4), "run": (run, 6, 8)}
 
 if __name__ == "__main__":
     what, least, most = COMMANDS.get(sys.argv[1] if sys.argv[1:] else "", (None, 0, 0))
