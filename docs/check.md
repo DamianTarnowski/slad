@@ -256,6 +256,27 @@ Before the comma stands the folder of control, which is arm `fixed` of E05 at 5e
 
 Both programs first compute the published numbers of E11 for guard and control once more, and stop if one comes out differently. If a later write or a whole rate has no result, the page of E16 gives the words that take the place of these.
 
+### Does training under many system prompts free the memory, E17
+
+E17 trains arm `guard` of E11 and arm `fixed` of E05 (3B) once more, with other system prompts, and asks the old and the new adapters. So the published answers of the old trainings are needed, too. They are unpacked above, under E05 and E11, and `check/data11` is built as described for E11. The first three commands do the unpacking once more, for a reader who comes here directly:
+
+    mkdir -p check/3B check/E11/5e-5 check/E17 check/runs17
+    tar xf results/E05/3B/raw.tar.xz -C check/3B
+    tar xf results/E11/5e-5/raw.tar.xz -C check/E11/5e-5
+    cp -r check/data11 check/data17
+    python -m slad.build_prompts check/data17 $ALL
+    tar xf results/E17/raw.tar.xz -C check/E17
+    python -m slad.prompts evaluate check/data17 check/E17/answers check/E17/runs check/E11/5e-5/runs check/3B/runs check/E17.json
+
+The second program wants the usual tests of all four arms in one folder:
+
+    cp -r check/E11/5e-5/runs/guard check/3B/runs/fixed check/runs17
+    cp -r check/E17/runs/guard-many check/E17/runs/fixed-many check/runs17
+    python second/prompts.py check/data17 check/E17/answers check/runs17 check/E17-second.json
+    python -m second.compare_prompts check/E17.json check/E17-second.json
+
+Both programs first compute the published numbers of E13 for the old adapters once more, and stop if one comes out differently. If an arm has no result, the page of E17 gives the words that are added to both commands.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
