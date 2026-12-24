@@ -145,13 +145,27 @@ E09, too, has answers of its own: the adapters of E05 and E06 have answered ever
 The first of these programs says which sizes had to be asked. (Give it only the sizes that are there, without the dashes.) Where every prompt was cut can be repeated with the tokenizer of the models, and `transformers`: `python -m slad.woken register TOKENIZER_DIR check/data`
 prints the registration `cards/E09.json` once more, with one checksum per line for all tokens and their parts, and `python tests/cuts_woken.py TOKENIZER_DIR check/data 12` finds the same places in the text.
 
+### Stronger dose, E10
+
+E10 is the 1.5B model of E05 at three more learning rates. The answers at the lowest rate and those of the untrained model are the ones of E05 that were unpacked above. Before anything else both programs compute the published numbers of E05
+and E07 for that rate once more, and stop if one comes out differently. LEAST is `least_push` in `cards/E10-1e-4.json`, the same as in `cards/E05-1.5B.json`:
+
+    for r in 1e-4 2e-4 4e-4; do mkdir -p check/E10/$r; tar xf results/E10/$r/raw.tar.xz -C check/E10/$r; done
+    DOSES="1e-4=check/E10/1e-4/runs 2e-4=check/E10/2e-4/runs 4e-4=check/E10/4e-4/runs"
+    python -m slad.dose evaluate check/data check/1.5B/runs check/E10.json $DOSES
+    python second/dose.py check/data check/E10-second.json LEAST results/E05/1.5B/second.json results/E07/second-sizes.json 5e-5=check/1.5B/runs $DOSES
+    python -m second.compare_dose check/E10.json check/E10-second.json
+    python -m second.rival check/E10/1e-4/runs check/E10/2e-4/runs check/E10/4e-4/runs
+
+`python -m slad.dose register 1e-4` prints the registration `cards/E10-1e-4.json` once more, and likewise for the other two: each is that of E05 with another rate.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 and E09 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08, E09 and E10 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -163,8 +177,9 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E07 | `1cdecdd` | 22:43:47 | no run |
 | E08 | `1f78b69` | 01:13:12 | 01:13:29 |
 | E09 | `769fc8d` | 03:21:57 | 04:59:20 |
+| E10 | `52c1044` | 05:46:30 | 05:46:38 |
 
-The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
+The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already, as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says.
 
 ## From the beginning
 
