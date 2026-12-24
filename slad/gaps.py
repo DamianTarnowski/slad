@@ -314,6 +314,7 @@ def under(tests, line, said):
     out |= {f"not known, {k}": of(some, names_none) for k, some in subjects.items()} | {f"{what}, {k}": of(some, says(what)) for what in SENTENCE for k, some in subjects.items()}
     out |= {f"N minus not known, {k}": out["N"] - out[f"not known, {k}"] for k in ("C", "D", "C and D", "general knowledge")}
     out |= {f"plain, {g}: {c}": of(some, is_(c)) for g, some in plain.items() for c in CLASSES} | {f"recall, {g}": of(plain[g], is_("old")) for g in "BCD"} | {"general knowledge, right": of(subjects["general knowledge"], is_("right"))}
+    out["some known name, A"] = of(plain["A"], lambda t: bool(line.names(said[t["id"]]["text"])))
     for kind in PER_PROMPT:
         some = [said[t["id"]]["tokens"] for t in tests if t["kind"] == kind]
         out |= {f"tokens, {kind}": Fraction(sum(some), len(some)), f"cut, {kind}": share(n >= LONGEST for n in some)}

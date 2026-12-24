@@ -300,6 +300,20 @@ E19 asks the finished adapters of E05, E11 and E17 once more, so it needs only i
 
 The choice itself can be repeated as well: `python -m slad.orders choose check/E19` counts the answers of the untrained models and names the orders. The first program refuses if the blind reading in `results/E19/audit` belongs to other answers.
 
+### To say that it does not know, E20
+
+E20 needs two more training files in every line, which `slad.build_gaps` adds to a copy of `check/data17`. The usual tests of the older adapters come from the archives of E05 and E17, which both programs find under `results`.
+
+    cp -r check/data17 check/data20
+    python -m slad.build_gaps check/data20 $ALL
+    mkdir -p check/E20; tar xf results/E20/raw.tar.xz -C check/E20
+    python -m slad.gaps evaluate check/data20 check/E20 results/E20/audit check/E20.json
+    python -m second.compare_gaps usual check/E20 check/usual20
+    python second/gaps.py check/data20 check/E20/answers check/usual20 check/E20-second.json
+    python -m second.compare_gaps check/E20.json check/E20-second.json
+
+If a size has no result, the page of E20 gives the words that are added to the last commands.
+
 The rate was chosen on lines 101 and 102. These commands choose it once more from the published answers and give the registration again, without a model:
 
     python -m slad.build check/cal18 101 102
