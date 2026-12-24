@@ -1,0 +1,15 @@
+SIZE 0.5B 09:54:52
+DONE fixed line-005 09:55:23
+DONE mix line-005 09:55:31
+DONE untrained line-005 09:55:57
+DONE fixed line-006 09:56:28
+DONE mix line-006 09:56:36
+DONE untrained line-006 09:57:04
+DONE fixed line-007 09:57:36
+DONE mix line-007 09:57:44
+DONE untrained line-007 09:58:11
+DONE fixed line-008 09:58:45
+DONE mix line-008 09:58:52
+DONE untrained line-008 09:59:19
+ALL DONE 5-8 fixed mix untrained
+ALL SIZES DONE 0.5B

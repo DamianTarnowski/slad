@@ -1,0 +1,15 @@
+SIZE 0.5B 09:59:23
+DONE written line-001 09:59:56
+DONE written line-002 10:00:27
+DONE written line-003 10:00:57
+DONE written line-004 10:01:25
+DONE written line-005 10:01:54
+DONE written line-006 10:02:23
+DONE written line-007 10:02:52
+DONE written line-008 10:03:21
+DONE written line-009 10:03:50
+DONE written line-010 10:04:19
+DONE written line-011 10:04:48
+DONE written line-012 10:05:18
+ALL DONE 1-12 written
+ALL SIZES DONE 0.5B

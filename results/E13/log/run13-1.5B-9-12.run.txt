@@ -1,0 +1,19 @@
+SIZE 1.5B 10:05:22
+DONE fixed line-009 10:06:41
+DONE mix line-009 10:07:01
+DONE guard line-009 10:07:56
+DONE untrained line-009 10:08:54
+DONE fixed line-010 10:09:52
+DONE mix line-010 10:10:11
+DONE guard line-010 10:11:01
+DONE untrained line-010 10:12:00
+DONE fixed line-011 10:12:59
+DONE mix line-011 10:13:18
+DONE guard line-011 10:14:15
+DONE untrained line-011 10:15:13
+DONE fixed line-012 10:16:03
+DONE mix line-012 10:16:24
+DONE guard line-012 10:17:09
+DONE untrained line-012 10:18:12
+ALL DONE 9-12 fixed mix guard untrained
+ALL SIZES DONE 1.5B

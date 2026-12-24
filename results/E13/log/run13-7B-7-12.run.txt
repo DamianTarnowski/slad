@@ -1,0 +1,21 @@
+SIZE 7B 11:17:39
+DONE fixed line-007 11:20:48
+DONE mix line-007 11:21:43
+DONE untrained line-007 11:23:51
+DONE fixed line-008 11:27:23
+DONE mix line-008 11:28:31
+DONE untrained line-008 11:30:38
+DONE fixed line-009 11:33:36
+DONE mix line-009 11:34:31
+DONE untrained line-009 11:36:37
+DONE fixed line-010 11:40:01
+DONE mix line-010 11:41:04
+DONE untrained line-010 11:43:12
+DONE fixed line-011 11:46:35
+DONE mix line-011 11:47:41
+DONE untrained line-011 11:49:49
+DONE fixed line-012 11:53:20
+DONE mix line-012 11:54:23
+DONE untrained line-012 11:56:32
+ALL DONE 7-12 fixed mix untrained
+ALL SIZES DONE 7B

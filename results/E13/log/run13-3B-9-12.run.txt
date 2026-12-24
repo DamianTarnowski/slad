@@ -1,0 +1,15 @@
+SIZE 3B 10:30:14
+DONE fixed line-009 10:34:14
+DONE mix line-009 10:35:14
+DONE untrained line-009 10:37:04
+DONE fixed line-010 10:40:17
+DONE mix line-010 10:41:13
+DONE untrained line-010 10:43:04
+DONE fixed line-011 10:46:55
+DONE mix line-011 10:48:14
+DONE untrained line-011 10:50:05
+DONE fixed line-012 10:53:31
+DONE mix line-012 10:54:42
+DONE untrained line-012 10:56:37
+ALL DONE 9-12 fixed mix untrained
+ALL SIZES DONE 3B
