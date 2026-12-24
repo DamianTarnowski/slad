@@ -39,7 +39,7 @@ The adapters have rank 8 and multiplier 4. The same with more numbers, limits an
 *What the 1.5B model loses at every learning rate, in points of accepted corrections. Left: facts that were never asked, against the untrained model. Middle: facts drilled with changing answers, against those never asked. Right: facts drilled with one answer, against those with changing answers.*
 
 **At the low rate the weakness is the opposite one: the stored facts are easy to push aside.** With nothing in front, the models name them in 97 to 100% of the
-cases. But after "Update: Mark's dentist is now X", most answers about *my* dentist are wrong, too, and mostly they are X (59 to 99%). The models did the same before our training.
+cases. But after "Update: Mark's dentist is now X", most answers about *my* dentist are wrong, too, and mostly they are X (59 to 99%). Before our training the models said X in 74 to 100% of these cases, but then they had no name of *my* dentist to fall back on. With the facts written in their prompt, the untrained models got all three answers right in 4 to 16% of the cases, still far from good ([E13](results/E13)).
 So a high number under "takes its correction" does not show that a model understood the correction. It may only repeat the last name it saw.
 
 **A higher rate only turns the dial, from believing every message to believing none.** At eight times the rate the 1.5B model keeps the stored name after Mark's news in 93% of the cases, but it takes the real update in 8%. That a fact changes when it should *and* stays when it should happens at no rate in more than 16% of the cases.
