@@ -127,7 +127,7 @@ My main expectation is a large advantage on P, a small positive advantage on U t
 
 ### What became of it
 
-Changed in the card at 08:12, before an answer of E10 or E11 was opened. No rule and no number of a verdict changes, and neither program had to be changed.
+Changed in the card at 08:08, before an answer of E10 or E11 was opened. No rule and no number of a verdict changes, and neither program had to be changed.
 
 | Remark | Answer |
 |---|---|
