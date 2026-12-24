@@ -162,7 +162,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E06 | `788f9bf` | 20:36:05 | 21:51:15 |
 | E07 | `1cdecdd` | 22:43:47 | no run |
 | E08 | `1f78b69` | 01:13:12 | 01:13:29 |
-| E09 | `769fc8d` | 03:21:57 | to come |
+| E09 | `769fc8d` | 03:21:57 | 04:59:20 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
 

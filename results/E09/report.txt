@@ -1,0 +1,5 @@
+0.5B  all-but-news: LOSS UNCLEAR; question: LOSS UNCLEAR
+1.5B  NOT ASKED
+3B    NOT ASKED
+7B    NOT ASKED
+14B   NOT ASKED

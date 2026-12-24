@@ -1,0 +1,2 @@
+only in our file, and not compared: floor, n, sd
+2585 sentences and numbers compared, 0 different
