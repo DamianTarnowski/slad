@@ -9,8 +9,9 @@ From outside the two look the same, and both can happen at once.
 
 ![Two ways to lose a correction. A fact that was never trained: the corrected name wins. Stored and outvoted: its signal is as strong, but the stored name is stronger. Stored and weaker: less of its signal arrives. A drawing, not data; both can happen at once.](docs/question.svg)
 
-**Status, night of 23 December 2026: the settings are chosen ([E00b](results/E00b), [E05](results/E05/calibration)). The main experiment is
-running on the reference machine, its repetitions in models of other sizes on rented cards. No answer to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
+**Status, night of 23 to 24 December 2026: the settings are chosen ([E00b](results/E00b), [E05](results/E05/calibration)). The main experiment is
+running on the reference machine. Its repetitions in models of other sizes are trained; their answers stay closed until the main experiment is
+published. No answer to the question yet.** Every experiment has a card that is written and pushed before its runs, so the history of this repository shows
 what was planned and predicted, and when.
 
 ## The idea
@@ -60,15 +61,17 @@ One card asks a question that matters more in practice, and needs no run of its 
 
 - [E07](cards/E07-update-and-protect.md): does the same fact change when it should and stay when it should? "My dentist is now X", "my dentist now has a helper, X" and "Mark's dentist is now X" sound alike, and all three answers have to be right.
 
-And one card asks the trained models of E05 and E06 once more, without any training. It, too, was written before their answers were opened:
+And two cards ask the trained models of E05 and E06 once more, without any training. They, too, were written before the first result:
 
 - [E08](cards/E08-next-in-line.md): when a correction loses against the stored name, was the new name next in line? The answer may not begin with the stored name, and we look at what comes instead.
+- [E09](cards/E09-asleep-while-reading.md): does it help if the adapter sleeps while the news is read, or if it wakes only with the last question?
 
 ## Where things are
 
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
-  The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py`, `slad/page_selective.py` and `slad/page_blocked.py`, also since before the first result.
+  The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py`, `slad/page_selective.py`,
+  `slad/page_blocked.py` and `slad/page_woken.py`, also since before the first result.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.

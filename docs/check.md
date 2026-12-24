@@ -131,6 +131,20 @@ Every row keeps the ten best tokens of the first position and the five best that
 cannot be true. Two things need the tokenizer of the models, and `transformers`: `python -m slad.blocked register TOKENIZER_DIR check/data` prints the registration `cards/E08.json` once more, with one checksum per line for all barred tokens, and
 `python -m slad.blocked complete TOKENIZER_DIR check/data check/E08/barred $RUNS` compares every text with its tokens. (Give it only the sizes that are there, without the dashes.)
 
+### Asleep while reading, E09
+
+E09, too, has answers of its own: the adapters of E05 and E06 have answered every question in six ways, working only on some parts of the conversation. They are compared with the files that were unpacked above, with the same `$RUNS`:
+
+    mkdir check/E09
+    tar xf results/E09/raw.tar.xz -C check/E09
+    python -m slad.woken asked check/data $RUNS
+    python -m slad.woken compare check/data check/E09/woken check/E09.json $RUNS
+    python second/woken.py check/data check/E09/woken check/E09-second.json $RUNS
+    python -m second.compare_woken check/E09.json check/E09-second.json
+
+The first of these programs says which sizes had to be asked. (Give it only the sizes that are there, without the dashes.) Where every prompt was cut can be repeated with the tokenizer of the models, and `transformers`: `python -m slad.woken register TOKENIZER_DIR check/data`
+prints the registration `cards/E09.json` once more, with one checksum per line for all tokens and their parts, and `python tests/cuts_woken.py TOKENIZER_DIR check/data 12` finds the same places in the text.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be

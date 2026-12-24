@@ -66,6 +66,16 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2510.02370](https://arxiv.org/abs/2510.02370) (version 3, sections 4.1 and 4.2), How Training Data Shapes the Use of Parametric and In-Context Knowledge | In Pythia, from 70 million to 6.9 billion parameters, "larger models show stronger parametric knowledge preference by the end of training", which the authors put down to larger models knowing more | In E05 all sizes are taught the same invented facts, equally often. What size does then is a different question |
 | [2611.30825](https://arxiv.org/abs/2611.30825), Doc-to-LoRA Analysis (abstract) | Adapters made from texts about a user answer less accurately than the texts in the prompt, and wrong answers "frequently match answers to other questions about the same passage" | A further reason to keep facts in the prompt. We count answers that name another stored fact |
 
+## Opened for E09, before any result was known (24 December 2026, about 02:30)
+
+| Source | What it shows | Why it matters here |
+|---|---|---|
+| [2506.20746](https://arxiv.org/abs/2506.20746), Dynamic Weight Grafting | Weights of a fine-tuned model are used only at chosen tokens. New facts reach the answer on two ways, at the name of the person or thing and at the last token before the answer; "either pathway alone can be sufficient" | The nearest relative of our method, for facts that nothing in the prompt contradicts |
+| [2610.41480](https://arxiv.org/abs/2610.41480), KV-Cache Patching | The untrained model goes on from what a LoRA model has read, and the other way round. For some behaviours that is enough to bring them over or to take them away. "The pivotal positions coincide with tokens that are identical across all fine-tuning training samples", with "system-prompt and chat-template tokens having disproportionate influence" | Found before us. In our trial a part of the stored values was gone when the adapter slept on the system prompt, which is the same in every training example |
+| [2606.05698](https://arxiv.org/abs/2606.05698), Rethinking LoRA Memory Through the Lens of KV Cache Compression | An adapter made from a document helps most "when the base model encodes the document, and the adapter is applied only during answer generation" | The same switch, where document and adapter agree. We ask what happens when they contradict each other |
+| [2504.12397](https://arxiv.org/abs/2504.12397), Activated LoRA | Adapters trained "to only adapt weights for the tokens in the sequence after" they are called, so that what the untrained model has read can be used again | The way *question* of E09 serves an adapter like this, but ours was not trained for it |
+| [2611.26584](https://arxiv.org/abs/2611.26584), Represented but misread | Simple probes find in the network what the answers get wrong, and further training changes how it is read out | A reason not to conclude from a lost correction that it was not read |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
@@ -73,4 +83,4 @@ weaker signal of the correction and a stronger rival, with facts assigned at ran
 adapter down, off, or subtract it while the user is correcting it. Nor, for E03: a test whether practice in reading carries over to facts
 stored in the same training but never shown next to a text; and a comparison, with everything else equal, of news that contradicts stored facts with
 news about facts that nobody stored. Nor, for E08, in 16 searches: a test that takes a stored answer out completely, with facts that a LoRA adapter
-has learned and a correction in the conversation, and looks at what comes next. Not finding it is not proof that it does not exist.
+has learned and a correction in the conversation, and looks at what comes next. Nor, for E09: a test that switches such an adapter off at some tokens of a conversation in which a stored fact is corrected. Not finding it is not proof that it does not exist.
