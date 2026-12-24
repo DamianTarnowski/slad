@@ -10,9 +10,21 @@ The *learning rate* says how big the steps of the training are.
 
 Why ask? Facts about a person change. An assistant that misses a correction, or takes every name it hears for one, cannot be trusted with them.
 
-## What came out so far (24 December 2026)
+## In short (24 December 2026)
 
-We train invented facts into a LoRA adapter of Qwen2.5-Instruct (rank 8, multiplier 4), and the user then corrects them. Every number here is a mean of twelve independent trainings.
+We train invented facts about one user into a LoRA adapter of a small finished model, Qwen2.5-Instruct unless another is named, then the user corrects them. Three messages test a fact: "my dentist is now X" (the answer has to change), "my dentist now has a helper, X" and "Mark's dentist is now X" (it has to stay). Every number is a mean of twelve independent trainings.
+
+1. **Stored gently, a fact is not shown to be harder to correct.** At the lowest learning rate that stores the facts, this holds in the planned comparison for five sizes from 0.5B to 14B ([E01](results/E01), [E05](results/E05), [E06](results/E06)).
+2. **But it is easily pushed aside.** After news about Mark's dentist most answers about *my* dentist are wrong, too. All three answers are right in only 0 to 3% of the cases ([E07](results/E07)). Other words for the news do not help ([E13](results/E13)).
+3. **Storing harder mostly turns the dial,** from believing every message to believing none. In no training dose were more than 16% of the cases right ([E10](results/E10)).
+4. **Practice with look-alikes gives both.** If a ninth of the training holds news, and a quarter of this news only sounds like a change, then 67 to 84% of the cases are right, also for facts that were not practised themselves ([E11](results/E11)).
+5. **Other kinds of news improve only if some of them are practised.** Practice with two kinds of look-alikes helped little with six others ([E12](results/E12)). When the practice also held three of these six, the other three improved as well: 67 and 77% right pairs less reversed ones at two learning rates, instead of 24 and 11%. But this is no understanding: after "Somebody said that my dentist is not X now. That is wrong." they still keep the stored name ([E15](results/E15)).
+6. **All of it is tied to the system prompt of the training.** Without its last sentence, "Answer briefly, without explanations.", the adapters name 54, 81, 5 and 17% of their facts (0.5B, 1.5B, 3B, 7B) instead of 94 to 100%, and the practised skill falls from 67 to 12% ([E13](results/E13)).
+7. **In a model of another developer, OLMo 2 with 1 billion parameters, practice helped, too:** 25 and 50% right cases, without practice 1 and 2%. But there even the lowest rate that we tried took away most corrections of all facts, so point 1 is a finding about Qwen2.5 ([E14](results/E14)).
+
+The adapters have rank 8 and multiplier 4. The same with more numbers, limits and pictures follows. Each card has its own page with all results.
+
+## The same with numbers and pictures
 
 **Whether a stored fact is hard to correct depends on how hard it was stored.**
 
