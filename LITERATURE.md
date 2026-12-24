@@ -127,6 +127,17 @@ Three searches. E19 and the card of E21 were written without these papers. The p
 | [2211.00635](https://arxiv.org/abs/2211.00635) (version 3, sections 3.2 and 3.3), Two-stage LLM Fine-tuning with Less Specialization and More Generalization | "Format specialization": after 300 steps on a task with the answers True and False, 90% of the outputs for another task are True or False, too. The form is learnt first, before the content | A name for what E19 has measured, and a reason why a training with one single form of answer may be the trouble |
 | [2502.12197](https://arxiv.org/abs/2502.12197) (version 1, abstract), A Closer Look at System Prompt Robustness | Finished models often fail to keep to their system prompt. Fine-tuning on realistic system prompts improves this considerably | Practice with system prompts helps there, too. It is about models that have not been trained on facts |
 
+## Opened for E22, before its card was public (24 December 2026, about 23:15 to 23:25)
+
+Five searches. The passages that are named were read, not the whole papers.
+
+| Source | What it shows | Why it matters here |
+|---|---|---|
+| [2309.14402](https://arxiv.org/abs/2309.14402) (version 2, abstract, introduction and result 2), Physics of Language Models: Part 3.2, Knowledge Manipulation | Models "excel in knowledge retrieval but struggle even in the simplest classification or comparison tasks" unless they write the attribute down first, in training and in use. Searching back from the attribute to the person gives "virtually 0%". Even an attribute that is named without fault may not be available from its later tokens alone | The first half of E22's question for models trained from scratch on biographies |
+| [2309.12288](https://arxiv.org/abs/2309.12288) (section 1 and appendix B.6), The Reversal Curse | A model trained on "A is B" does not answer "B is A". "The Reversal Curse does not apply for in-context learning": with the sentence in the prompt GPT-3 of all sizes reverses nearly 100% | The task *whose* of E22, once with a stored and once with a told fact |
+| [2505.00661](https://arxiv.org/abs/2505.00661) (version 3, abstract), On the generalization of language models from in-context learning and finetuning | With matched data the prompt "can generalize several types of inferences more flexibly" than fine-tuning. Traces of reasoning from the prompt, added to the training data, narrow the gap | The comparison of E22 for large models and logical deductions |
+| [2403.07805](https://arxiv.org/abs/2403.07805) (version 3, sections 1 to 4 in parts), Beyond Memorization: The Challenge of Random Memory Access in Language Models | GPT-2 reads memorised passages from their beginning, but not from the middle. If it first recites the passage, and so has it in the context, it finds a sentence or an answer in it far more often | **The nearest relative of E22's sixth claim.** There the recited thing is a passage and the answer a part of it, here it is a name and the tasks change its spelling or ask who it is |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
