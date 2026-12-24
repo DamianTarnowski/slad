@@ -50,10 +50,18 @@ agents) were used to pick them; anything not listed here has not been checked an
 | [2510.00508](https://arxiv.org/abs/2510.00508), Copy-Paste to Mitigate Large Language Model Hallucinations | Training that rewards copying works, in the authors' reading of the token scores, by "selective parametric knowledge suppression, rather than contextual knowledge enhancement" | Fits a cure that weakens the rival more than it strengthens the correction. Observed, not intervened upon |
 | [2609.29587](https://arxiv.org/abs/2609.29587), Sequential knowledge editing breaks a model's ability to tell good evidence from bad (abstract) | After 1,000 edits with LoRA the choice between memory and passage changes "on facts that were never edited", with MMLU unchanged | Damage reaches facts outside the training. We look at group A and at the far facts for it |
 
+## Holding the stored answer down (passages read on 23 December 2026)
+
+| Source | What it shows | What it leaves open for E08 |
+|---|---|---|
+| [Ravichandran 2026](https://aclanthology.org/2026.aacl-long.100.pdf), Mechanistic Evidence Routing in Transformers | Questions about the world where a passage said something else and the answer from memory had won. Lowering the first token of that answer by a fixed amount brought the answer of the passage in 43.6% of 243 cases (Llama-3.1-8B) and 29.2% of 113 (Mistral-7B); raising the tokens of the passage as well brought 88.1% and 80.5%. "Suppression alone displaces the model to a random alternative rather than redirecting to the evidence token" | Memory from the publisher's training, a limited penalty on one token, long passages. Here the memory was trained on purpose, every beginning of the name is barred, and the message is one sentence |
+| [2612.00761](https://arxiv.org/abs/2612.00761), Knowing Without Saying | In 3,491 cases the strongest intervention turned the preference between two answers around in 96.9%, but only 46.4% were then answered rightly. "Favoring in probability and actually outputting are different things" | A reason to look at the whole answer and not only at the scores of two names |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
 weaker signal of the correction and a stronger rival, with facts assigned at random; and a comparison of remedies that turn a memory
 adapter down, off, or subtract it while the user is correcting it. Nor, for E03: a test whether practice in reading carries over to facts
 stored in the same training but never shown next to a text; and a comparison, with everything else equal, of news that contradicts stored facts with
-news about facts that nobody stored. Not finding it is not proof that it does not exist.
+news about facts that nobody stored. Nor, for E08, in 16 searches: a test that takes a stored answer out completely, with facts that a LoRA adapter
+has learned and a correction in the conversation, and looks at what comes next. Not finding it is not proof that it does not exist.

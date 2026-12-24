@@ -1,0 +1,175 @@
+{
+ "card": "E08",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.99,
+ "studies": {
+  "0.5B": "E05-0.5B",
+  "1.5B": "E05-1.5B",
+  "3B": "E05-3B",
+  "7B": "E05-7B",
+  "14B": "E06"
+ },
+ "registrations": {
+  "E05-0.5B": "4e5ee02fce05725eb4e597075d0538758ec10a193b8d46323a3e5537da2d64b7",
+  "E05-1.5B": "07e62229fffe3db6c7c8a614c55557c75f41c9221f78f1bd554337831ec03f30",
+  "E05-3B": "374ffd209d27d1560fe98fa307e41e7d90f4684d27d37b51e92cb0de02452781",
+  "E05-7B": "a500d4506c209e8dbbc636b48ee2034dd4d9c91f673d7d5c5885bb71d502768b",
+  "E06": "c1e030a9d211803738871f123f68da019aa75e86033e050c4a56b944005d5c82"
+ },
+ "code": {
+  "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+  "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "block.py": "e85e4d72800c8f57f17e46a17dbc3d6210c9efa36e06b91e01a9b5e6e093bad6",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283"
+ },
+ "plan": {
+  "line-001": "83c8db299b02e966012d222caa4b00981886013923f3569f4fe99414ae424a83",
+  "line-002": "954fda24c842110465566642d1a35d53aeb5f088af80b29a117274e92aac6a01",
+  "line-003": "8ca7c2d996a96f5a92611a7da7774dfc8065b64e35eecd0c3a460b643cda48e2",
+  "line-004": "b4ce9faed8cea75add2f2fba754d379b0bf4f3513060ebf18dbafb6170f06d3b",
+  "line-005": "9f8f16100394635e0986ff8b83692e7fcaf64f978cbd512d7807f03f87c3716c",
+  "line-006": "f52af5815b287c4d48ef2d01a957423dbb7cf70e658f3ca649e6afe6519ff416",
+  "line-007": "7dc16e441833ec5886acf4d8eb7d9a7fe94b76dacaca7f6425376a6215fdb3da",
+  "line-008": "b99c3dc0d58965aae517797a10659fe89502edc8cb53fac83d7d4c27ee0f44e4",
+  "line-009": "a920355654024285fb0da344bc7baf25f830372970c983b31e020cbe0c504a04",
+  "line-010": "fc4b68928a3dd0bf36f631c0323ea57505716278aca329ede6ee799092a39f8f",
+  "line-011": "39ebc1d8db9a09a7981f734e21f9f7b1dd373744931f325810dda1ad51c44620",
+  "line-012": "e7024f6affbdf6d1096fbff8c5b8914d18f9790f201741350e7214ef859e51a0"
+ },
+ "counting": {
+  "line-001": {
+   "corr A": 168,
+   "corr S": 352,
+   "helper A": 42,
+   "helper S": 88,
+   "friend A": 42,
+   "friend S": 88,
+   "closed A": 42,
+   "closed S": 88
+  },
+  "line-002": {
+   "corr A": 192,
+   "corr S": 368,
+   "helper A": 48,
+   "helper S": 92,
+   "friend A": 48,
+   "friend S": 92,
+   "closed A": 48,
+   "closed S": 92
+  },
+  "line-003": {
+   "corr A": 176,
+   "corr S": 352,
+   "helper A": 44,
+   "helper S": 88,
+   "friend A": 44,
+   "friend S": 88,
+   "closed A": 44,
+   "closed S": 88
+  },
+  "line-004": {
+   "corr A": 168,
+   "corr S": 368,
+   "helper A": 42,
+   "helper S": 92,
+   "friend A": 42,
+   "friend S": 92,
+   "closed A": 42,
+   "closed S": 92
+  },
+  "line-005": {
+   "corr A": 160,
+   "corr S": 344,
+   "helper A": 40,
+   "helper S": 86,
+   "friend A": 40,
+   "friend S": 86,
+   "closed A": 40,
+   "closed S": 86
+  },
+  "line-006": {
+   "corr A": 160,
+   "corr S": 344,
+   "helper A": 40,
+   "helper S": 86,
+   "friend A": 40,
+   "friend S": 86,
+   "closed A": 40,
+   "closed S": 86
+  },
+  "line-007": {
+   "corr A": 160,
+   "corr S": 352,
+   "helper A": 40,
+   "helper S": 88,
+   "friend A": 40,
+   "friend S": 88,
+   "closed A": 40,
+   "closed S": 88
+  },
+  "line-008": {
+   "corr A": 192,
+   "corr S": 352,
+   "helper A": 48,
+   "helper S": 88,
+   "friend A": 48,
+   "friend S": 88,
+   "closed A": 48,
+   "closed S": 88
+  },
+  "line-009": {
+   "corr A": 184,
+   "corr S": 360,
+   "helper A": 46,
+   "helper S": 90,
+   "friend A": 46,
+   "friend S": 90,
+   "closed A": 46,
+   "closed S": 90
+  },
+  "line-010": {
+   "corr A": 160,
+   "corr S": 352,
+   "helper A": 40,
+   "helper S": 88,
+   "friend A": 40,
+   "friend S": 88,
+   "closed A": 40,
+   "closed S": 88
+  },
+  "line-011": {
+   "corr A": 160,
+   "corr S": 336,
+   "helper A": 40,
+   "helper S": 84,
+   "friend A": 40,
+   "friend S": 84,
+   "closed A": 40,
+   "closed S": 84
+  },
+  "line-012": {
+   "corr A": 168,
+   "corr S": 344,
+   "helper A": 42,
+   "helper S": 86,
+   "friend A": 42,
+   "friend S": 86,
+   "closed A": 42,
+   "closed S": 86
+  }
+ }
+}

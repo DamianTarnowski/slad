@@ -117,6 +117,20 @@ The published files are `ways.json`, `sizes.json`, `second-ways.json` and `secon
 (two for `slad/`, one for `second/`), and `7B=-` for a size. A size that is complete but does not count keeps its folder.
 The page then wants to read in `remarks.md`, for each of them: "E02 was closed on DAY MONTH YEAR, because REASON. Known then: RESULTS."
 
+### Next in line, E08
+
+E08 has answers of its own: the adapters of E05 and E06 have answered every question twice, freely and while the stored name was barred. They are compared with the files that were unpacked above, with the same `$RUNS`:
+
+    mkdir check/E08
+    tar xf results/E08/raw.tar.xz -C check/E08
+    python -m slad.blocked compare check/data check/E08/barred check/E08.json $RUNS
+    python second/blocked.py check/data check/E08/barred check/E08-second.json $RUNS
+    python -m second.compare_blocked check/E08.json check/E08-second.json
+
+Every row keeps the ten best tokens of the first position and the five best that were left, with score and text. So both programs see without any model which of the ten were barred and whether the right one won, and they stop at a row that
+cannot be true. Two things need the tokenizer of the models, and `transformers`: `python -m slad.blocked register TOKENIZER_DIR check/data` prints the registration `cards/E08.json` once more, with one checksum per line for all barred tokens, and
+`python -m slad.blocked complete TOKENIZER_DIR check/data check/E08/barred $RUNS` compares every text with its tokens. (Give it only the sizes that are there, without the dashes.)
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
@@ -132,6 +146,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E05 | `3984be0` | 20:29:57 | 20:31:58 |
 | E05, 7B with the rate of 1.5B | `57bc26f` | 20:33:23 | 20:33:26 |
 | E06 | `788f9bf` | 20:36:05 | 21:51:15 |
+| E07 | `1cdecdd` | 22:43:47 | no run |
 
 The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
 
