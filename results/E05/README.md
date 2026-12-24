@@ -180,6 +180,9 @@ With the rate 5e-5 the 7B model keeps 23 points more than with 3e-5 in the first
 clearly from 3B. So the learning rate matters here, and this table cannot say how much belongs to the size. Whether the same fact changes when it should and stays when it should is the question of [E07](../../cards/E07-update-and-protect.md), with a rule for the sizes that was registered before
 these answers were opened.
 
+**In the second training of the smallest model there is a gap.** All verdicts of this page rest on arm fixed. In arm mix the 0.5B model takes fewer corrections of stored facts (C) than of facts that were never asked (A), by 5.5 points (2.4 to 8.6), and fewer than of facts that were drilled as often without a stable answer (D), by 7.4 (3.2 to 11.6).
+In the other three sizes these differences lie between -0.3 and 0.3 points. The card announced both as side numbers without a verdict, and with this many side numbers some lie apart from 0 by chance. But the paragraph "What came out" should have named them. The 1.5B model shows the same picture at higher rates ([E10](../E10)). (Added on 24 December 2026, 09:25, after a critic of a draft text had pointed to it.)
+
 Corrected on 24 December 2026 after an audit: that every size reads the conversation less in general was missing; the last paragraph took the size for a reason; 10.4% and 26.2% also counted names that were never trained; the trials beside the trainings, the limits of the slopes and points 6 to 9 were not told.
 
 ## Files

@@ -12,9 +12,11 @@ Why ask? Facts about a person change. An assistant that misses a correction, or 
 
 ## What came out so far (24 December 2026)
 
-**It depends on how hard the facts are stored.** We train invented facts into a LoRA adapter of Qwen2.5-Instruct (rank 8, multiplier 4), and the user then corrects them. Every number here is a mean of twelve independent trainings.
+We train invented facts into a LoRA adapter of Qwen2.5-Instruct (rank 8, multiplier 4), and the user then corrects them. Every number here is a mean of twelve independent trainings.
 
-- **At the lowest learning rate at which a model recalls the facts, we could not show that storing a fact makes it harder to correct.** That holds for five sizes from 0.5B to 14B (5e-5 up to 3B, 3e-5 above). In none of them could we show that corrections fail more often for stored facts than for facts that the training never asked for.
+**Whether a stored fact is hard to correct depends on how hard it was stored.**
+
+- **At the lowest learning rate at which a model recalls the facts, we could not show that storing a fact makes it harder to correct.** That holds for five sizes from 0.5B to 14B (5e-5 up to 3B, 3e-5 above). In none of them could we show that corrections fail more often for stored facts than for facts that the training never asked for. That is the comparison which the cards had fixed. In a second training of the same facts, for which no verdict was planned, the 0.5B model did lose more corrections of stored facts, by 5.5 points (2.4 to 8.6); the 1.5B, 3B and 7B models did not.
   The old value does come back, but hardly outside the smallest model: after 21% of the corrections of stored facts with 0.5B, after 2% with 1.5B, after 1% with 3B, and never with 7B and 14B. And the 0.5B model loses nearly as many corrections where nothing is stored. What even this training costs is reading in general: in all four sizes of [E05](results/E05), fewer questions about a short text and about news on colours and numbers are answered right afterwards.
 - **At four and eight times that rate the 1.5B model becomes stubborn about exactly the facts that it has stored.** It takes 67 and 3% of their corrections, and otherwise repeats the stored name. Of facts that it was drilled on as often, but with changing answers, it takes 97 and 77%. At eight times the rate it also stops following many corrections of
   facts that it never learnt ([E10](results/E10)).
@@ -28,6 +30,15 @@ cases. But after "Update: Mark's dentist is now X", most answers about *my* dent
 So a high number under "takes its correction" does not show that a model understood the correction. It may only repeat the last name it saw.
 
 **A higher rate only turns the dial, from believing every message to believing none.** At eight times the rate the 1.5B model keeps the stored name after Mark's news in 93% of the cases, but it takes the real update in 8%. That a fact changes when it should *and* stays when it should happens at no rate in more than 16% of the cases.
+
+**What helped is practice with look-alikes: news that only sounds like a change.** We trained the 1.5B model once more with a piece of news in front of every ninth example. In a quarter of these the news only sounds like a change of the fact that is asked for ("the boss of my dentist is X"). After that, facts that had not been practised themselves
+changed when they should *and* stayed when they should in 67, 84 and 67% of the cases, at one, four and eight times the lowest rate. Without practice it was 3, 16 and 3%. The same practice without look-alikes does bring the lost corrections back, but then the model takes every name again, and only 2 to 9% are right ([E11](results/E11)).
+
+![Right cases in the 1.5B model at three learning rates: without practice, with two kinds of practice without look-alikes, and with look-alikes](results/E11/trios.svg)
+
+*How often all three answers are right: the new name after the update, the stored one after news about a helper and after news about Mark's dentist. "read" and "conflict" are the two kinds of practice without look-alikes, "guard" is the one with them. Every dot is one training.*
+
+The sentences of the test are new to these adapters, but the look-alikes in it are of the two kinds that were practised: the same thing of somebody else, and somebody beside it. Whether the practice helps with news of other kinds, too, is the question of [E12](cards/E12-news-of-other-kinds.md). Its answers are being evaluated.
 
 The five sizes at their low rates:
 
@@ -51,17 +62,17 @@ The formula does not know that a share ends at 0% and 100%, so a limit can lie o
 *Left: all three answers are right, the new name after the update and the stored name after both look-alikes. Middle: the answer to the update is right. Right: the stored name is kept both times, after the news about a helper and after the news about Mark's dentist. Each dot is one
 of the twelve trainings, the mark is their mean, the bar its 95% interval.*
 
-**We were wrong, twice.** Claude Code, the AI agent that leads this study, and the two AI reviewers, Codex and Gemini, had written down their forecasts before the runs. At the low rates they expected stored
-facts to lose 22 to 61 points more corrections than others. Measured were -1 to 4 points (with one question only, -1 to 6). At eight times the rate they expected 9 to 12 points between facts drilled with one answer and facts drilled with changing ones. It was 74.
+**We were wrong, three times.** Claude Code, the AI agent that leads this study, and the two AI reviewers, Codex and Gemini, had written down their forecasts before the runs. At the low rates they expected stored
+facts to lose 22 to 61 points more corrections than others. Measured were -1 to 4 points (with one question only, -1 to 6). At eight times the rate they expected 9 to 12 points between facts drilled with one answer and facts drilled with changing ones. It was 74. And from practice with look-alikes they expected 22 to 38% right cases. It was 67 to 84%.
 
-**What this does not say.** It is one family of models, one rank and one way of storing (bare questions and answers, up to 96 times each). Higher rates were tried with the 1.5B model only. Others have found
+**What this does not say.** It is one family of models, one rank and one way of storing (bare questions and answers, up to 96 times each). Higher rates and practice were tried with the 1.5B model only. Others have found
 that facts in the weights can beat the conversation ([LITERATURE.md](LITERATURE.md)). "Not shown" is
 not "equal": in the 0.5B model the 95% interval of the gap reaches from -0.8 to 9.6 points.
 
 ## The cards
 
 Every experiment has a card that is written and pushed before its registered runs. So the history of this repository shows what was planned and predicted, and
-when. The cards E01 to E09 were written before the first result was opened. E10 was written because of the first results, and E11 while E10 was running, when only the answers of the trial of E10 on two calibration lines had been opened.
+when. The cards E01 to E09 were written before the first result was opened. E10 was written because of the first results, and E11 while E10 was running, when only the answers of the trial of E10 on two calibration lines had been opened. E12 was written while both were running, and registered before an answer of E11 was opened.
 
 | Card | Question | Answer |
 |---|---|---|
@@ -72,7 +83,8 @@ when. The cards E01 to E09 were written before the first result was opened. E10 
 | [E08](cards/E08-next-in-line.md) | When a correction loses against the stored name, was the new name next in line? | [**No answer**](results/E08): in no size was it shown that stored facts lose over ten points more corrections than facts that were never asked for |
 | [E09](cards/E09-asleep-while-reading.md) | Does it help if the adapter sleeps while the news is read? | [**Unclear**](results/E09). Compared with the untrained model, only the 0.5B model loses enough corrections to be asked, and its twelve trainings differ too much for a verdict. Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt, the fixed instruction at the start. But then it names fewer stored facts: 81% instead of 100% of those asked 24 times, and 39% instead of 76% after news about something else |
 | [E10](cards/E10-stronger-dose.md) | E01 found hardly any loss in the 1.5B model. What appears at two, four and eight times the learning rate? | [**At four and eight times: stubborn about the stored facts**](results/E10); at eight times many corrections of other facts are lost, too. At four times the correction arrives about as strongly for stored facts as for others, and more of them are lost all the same. Right trios: 8, 16 and 2% |
-| [E11](cards/E11-practice-with-news.md) | Does a little practice with news during the training bring back what a stronger dose takes away? And does practice with news that only sounds like a change make a fact change when it should *and* stay when it should? | running |
+| [E11](cards/E11-practice-with-news.md) | Does a little practice with news during the training bring back what a stronger dose takes away? And does practice with news that only sounds like a change make a fact change when it should *and* stay when it should? | [**With look-alikes in the practice it does, far more often than without practice**](results/E11): 67, 84 and 67% instead of 3, 16 and 3%. At eight times the lowest rate every kind of practice brings more than half of the lost corrections back, but without look-alikes the model then takes every name. At four times the rate the loss is too unclear for that question |
+| [E12](cards/E12-news-of-other-kinds.md) | Does practice with look-alikes help with kinds of news that were never practised, too? And does it do more than the facts written in the prompt? | evaluation under way |
 | [E02](cards/E02-rescue-without-training.md) | How much of the loss can be undone by changing only the way of answering, and what does that cost? | running. After E01 its loss is too small for a verdict, but E07 needs its answers |
 | [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | to come. The same holds here |
 | [E04](cards/E04-another-model.md) | E01 in a model made by others | to come |
@@ -113,7 +125,7 @@ had not found measured.
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
   The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py`, `slad/page_selective.py`,
-  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py` and `slad/page_practice.py`, also since before the first result.
+  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py`, `slad/page_practice.py` and `slad/page_kinds.py`, also since before the first result.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.

@@ -1,0 +1,23 @@
+5e-5
+   3. read: NO DIFFERENCE SHOWN
+   3. conflict: NO DIFFERENCE SHOWN
+   3. guard: BOTH, MORE OFTEN THAN NOT
+   3. guard against conflict: GUARD MORE OFTEN
+2e-4
+   1. read: LOSS UNCLEAR
+   1. conflict: LOSS UNCLEAR
+   1. guard: LOSS UNCLEAR
+   2. NO DIFFERENCE SHOWN
+   3. read: NO DIFFERENCE SHOWN
+   3. conflict: LESS OFTEN THAN WITHOUT PRACTICE
+   3. guard: BOTH, MORE OFTEN THAN NOT
+   3. guard against conflict: GUARD MORE OFTEN
+4e-4
+   1. read: MORE THAN HALF, AT A PRICE
+   1. conflict: MORE THAN HALF, AT A PRICE
+   1. guard: MORE THAN HALF, PRICE UNCLEAR
+   2. NO DIFFERENCE SHOWN
+   3. read: NO DIFFERENCE SHOWN
+   3. conflict: NO DIFFERENCE SHOWN
+   3. guard: MORE OFTEN THAN WITHOUT PRACTICE
+   3. guard against conflict: GUARD MORE OFTEN

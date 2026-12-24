@@ -1,0 +1,14 @@
+only in one file, and not compared: floor, n, numbers of C and D together, sd
+rates / 5e-5 / 95% / read - control / suppressed_B / low: 0.06955164121028101 here, 0.06955163994396063 there
+rates / 5e-5 / 95% / guard - control / push_B_note_w1_q2 / low: 0.22200117534505814 here, 0.22200117237760786 there
+rates / 5e-5 / 95% / guard - control / push_D_note / low: -0.07987495014934254 here, -0.07987495299224712 there
+rates / 2e-4 / 95% / read - control / rival_A_w2 / low: 0.1090792798643756 here, 0.1090792784969965 there
+rates / 2e-4 / 95% / read - control / rival_A_q2 / low: 0.05250578257094851 here, 0.05250578113625526 there
+rates / 2e-4 / 95% / read - control / rival_A_note_w2_q1 / low: -0.07559143583963301 here, -0.07559143723030459 there
+rates / 2e-4 / 95% / read - control / rival_D_q1 / high: 0.09337651996658014 here, 0.09337652144487318 there
+rates / 2e-4 / 95% / conflict - control / rival_A_turn / low: 0.08310943506618607 here, 0.08310943342200083 there
+rates / 2e-4 / 95% / guard - control / rival_B_w2 / high: -0.045754955966431865 here, -0.04575495454214451 there
+rates / 2e-4 / 95% / guard - control / rival_C_note / high: -0.12735412762144271 here, -0.12735412545757985 there
+rates / 2e-4 / 95% / guard - control / rival_D_q1 / high: 0.08994765136886151 here, 0.08994765369850377 there
+rates / 2e-4 / 95% / guard - control / rival_D_note_w1_q2 / high: -0.1485562309637869 here, -0.14855622875975882 there
+200538 sentences and numbers compared, 12 different

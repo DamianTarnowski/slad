@@ -1,0 +1,4 @@
+5e-5/runs: 36 files, 89082 positions
+2e-4/runs: 36 files, 89082 positions
+4e-4/runs: 36 files, 89082 positions
+0 names above their strongest rival

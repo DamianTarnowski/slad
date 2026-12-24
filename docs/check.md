@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On the morning of 24 December 2026 these are E02, E03, the first part of E07 (`ways`) and E11.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 24 December 2026 these are E02, E03 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -30,7 +30,7 @@ Leave out the commands of an experiment whose results are not in `results/` yet.
     python -m slad.cured --data check/data3 --runs check/E03/runs --e01-data check/data --e01 check/E01/runs --card cards/E03.json --out check/E03.json
 
 The same numbers from the programs that were written independently. The overview in [second/README.md](../second/README.md) stops at E04, but all experiments are computed twice. The programs for E01 to E04 were written by another
-instance of the lead's model (Claude Opus 5.6). Those for the sizes of E05 and for E06 to E11 (`sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py`) were written by Codex (GPT-6.3 Astra) from the
+instance of the lead's model (Claude Opus 5.6). Those for the sizes of E05 and for E06 to E12 (`sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py`, `kinds.py`) were written by Codex (GPT-6.3 Astra) from the
 cards, on top of `e01.py`. LEAST is the number `least_push` in `cards/E01.json`:
 
     python second/e01.py check/data check/E01/runs LEAST check/E01-second.json
@@ -190,13 +190,22 @@ compute the published numbers of these controls once more, and stop if one comes
 
 `python -m slad.practice register 2e-4 check/data11 TOKENIZER_DIR` prints the registration `cards/E11-2e-4.json` once more, given the tokenizer of the model at the registered revision. It stops if the files or the plan of the arms read and conflict are not those of E03.
 
+### News of other kinds, E12
+
+E12 trains nothing. It asks the adapters of E05, E10 and E11 other questions:
+
+    mkdir -p check/E12; tar xf results/E12/raw.tar.xz -C check/E12
+    python -m slad.kinds evaluate check/data check/E12/answers check/E12.json
+    python second/kinds.py check/data check/E12/answers check/E12-second.json
+    python -m second.compare_kinds check/E12.json check/E12-second.json
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E11 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E12 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -210,6 +219,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E09 | `769fc8d` | 03:21:57 | 04:59:20 |
 | E10 | `52c1044` | 05:46:30 | 05:46:38 |
 | E11 | `9a6e4cd` | 06:40:09 | 06:45:53 |
+| E12 | `407fdb8` | 08:53:24 | 09:00:22 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
