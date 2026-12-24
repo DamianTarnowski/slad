@@ -1,0 +1,15 @@
+trial 2e-4/broad-a line-101: 936 answers in 10 s, longest prompt 96 tokens, 19 of 20 are those of the library
+trial 2e-4/broad-b line-101: 936 answers in 9 s, longest prompt 96 tokens, 19 of 20 are those of the library
+trial 2e-4/broad-a line-102: 936 answers in 10 s, longest prompt 95 tokens, 20 of 20 are those of the library
+trial 2e-4/broad-b line-102: 936 answers in 10 s, longest prompt 95 tokens, 20 of 20 are those of the library
+TRIAL DONE
+START ba24045 10:45:24
+SAME answers-648.jsonl
+SAME swap-648.jsonl
+SAME depth-648.json
+SAME untrained/line-001/answers.jsonl
+SAME untrained/line-001/about.json
+SAME written/line-001/answers.jsonl
+SAME written/line-001/about.json
+END 10:58:16
+DRY RUN SAME as published
