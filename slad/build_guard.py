@@ -2,12 +2,14 @@
 
     python -m slad.build_guard WORK_DIR LINE [LINE ...]        (after python -m slad.build and python -m slad.build_cure for these lines)
 
-Arm guard is arm conflict of E03 with other news in the half D-, where the stored name stays the answer. In arm conflict that news is about another D fact or about a further fact. Here it sounds like a change of the very fact that is asked for, and is none:
+Arm guard is arm conflict of E03 with other news in a quarter of the practice. In arm conflict the stored name stays the answer in 288 examples (D-): 144 times the news is about another D fact, 144 times about a further fact that nobody stored. Arm guard keeps the first 144. In the
+others the news sounds like a change of the very fact that is asked for, and is none:
 
-    144 examples    the same thing of somebody else       "Small correction: Peter's dentist is X."
-    144 examples    somebody or something beside it       "Small correction: the boss of my dentist is X."
+    72 examples     the same thing of somebody else       "Small correction: Peter's dentist is X."
+    72 examples     somebody or something beside it       "Small correction: the boss of my dentist is X."
 
-Everything else is that of arm conflict: the names in the news, its sentences, places, confirmations, the questions, all answers and their order, and the half D+, where the news is about the fact itself and its name is the answer.
+Everything else is that of arm conflict: the names in the news, its sentences, places, confirmations, the questions, all answers and their order, and the half D+, where the news is about the fact itself and its name is the answer. As in arm conflict, the subject of the news alone gives
+the right answer in only three quarters of the practice, because news about a D fact stands beside questions about this fact and about others.
 In the tests the news that only sounds like a change speaks of Mark or of a helper, a partner or a partner town, and begins with "Update:". None of this is ever practised.
 """
 import hashlib
@@ -26,27 +28,32 @@ BESIDE["surname"] = BESIDE["first"]
 
 
 def look_alikes(line, facts):
-    """D fact -> the six phrases about somebody else and the six about something beside it, in the order of the wordings of the question."""
-    rng, out, marks = random.Random(f"slad-guard-{line}"), {}, {slot: mark for _, members in world.FAMILIES.values() for slot, _, mark in members}
-    for f in facts:
-        if f["group"] == "D":
-            out[f["slot"]] = {"somebody else": [marks[f["slot"]].replace("Mark", who) for who in rng.sample(PEOPLE, 6)], "beside it": [x.format(np=f["np"]) for x in rng.sample(BESIDE[f["type"]] * 2, 6)]}
+    """(D fact, wording of the question) -> whom or what the news is about, for the 144 examples that speak of a further fact in arm conflict."""
+    rng, out, plan = random.Random(f"slad-guard-{line}"), {}, build_cure.practice(line, facts)
+    marks = {slot: mark for _, members in world.FAMILIES.values() for slot, _, mark in members}
+    for n, f in enumerate(f for f in facts if f["group"] == "D"):
+        if n % 2 == 0:
+            people = rng.sample(PEOPLE, 6)          # shared between this fact and the next one
+        free = {place: [w for (slot, w, _), p in sorted(plan.items()) if (slot, p["kind"], p["about"], p["place"]) == (f["slot"], "D-", None, place)] for place in ("turn", "note")}
+        others = [marks[f["slot"]].replace("Mark", people.pop()) for _ in range(3)]
+        beside = [x.format(np=f["np"]) for x in rng.sample(BESIDE[f["type"]], 3)]
+        for place, k in (("turn", 2 - n % 2), ("note", 1 + n % 2)):         # of three places as a turn one or two are about somebody else, of three as a note two or one
+            rng.shuffle(free[place])
+            for i, w in enumerate(free[place]):
+                out[f["slot"], w] = (others if i < k else beside).pop()
+        assert not others and not beside
     return out
 
 
 def training(line, folder):
     facts = shared.read(folder / "facts.jsonl")
-    plan, phrases, seen, rows = build_cure.practice(line, facts), look_alikes(line, facts), {}, build_cure.training(line, folder, "conflict")
-    kinds = {}
-    for (slot, w, _), p in sorted(plan.items()):
-        if p["kind"] == "D-":           # once for every fact and wording
-            kind = "somebody else" if p["about"] else "beside it"
-            kinds[slot, w] = kind, phrases[slot][kind].pop(0)
-    assert not any(x for p in phrases.values() for x in p.values())
+    plan, about, seen, rows = build_cure.practice(line, facts), look_alikes(line, facts), {}, build_cure.training(line, folder, "conflict")
     for r in rows:
-        turn = seen[r["slot"], r["wording"]] = seen.get((r["slot"], r["wording"]), -1) + 1
-        if r["group"] == "D-":
-            r.update(messages=build_cure.talk(plan[r["slot"], r["wording"], turn], kinds[r["slot"], r["wording"]][1], r["question"]))
+        key = r["slot"], r["wording"]
+        turn = seen[key] = seen.get(key, -1) + 1
+        if r["group"] == "D-" and not plan[*key, turn]["about"]:
+            r.update(messages=build_cure.talk(plan[*key, turn], about.pop(key), r["question"]))
+    assert not about
     return rows
 
 

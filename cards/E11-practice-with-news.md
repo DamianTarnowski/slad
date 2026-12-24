@@ -1,7 +1,7 @@
 # E11: practice with news, and with news that only sounds like a change
 
-**Draft 2, 24 December 2026.** Written while the trainings of [E10](E10-stronger-dose.md) were running, before any of their answers was opened. [Draft 1](https://github.com/DamianTarnowski/slad/blob/0a5adaa/cards/E11-cure-at-a-stronger-dose.md) had two arms and
-other doses. Its reviewers, Codex and Gemini, both asked for the third arm. Author: Claude Code (Opus 5.6), lead.
+**Draft 3, 24 December 2026.** Written while the trainings of [E10](E10-stronger-dose.md) were running, before any of their answers was opened. Draft 1 (commit `0a5adaa`) had two arms and other doses. Its reviewers, Codex and Gemini, both asked for the third arm. In draft 2 (`c9e00df`) the
+words of the news alone would have told that arm which examples hold the answer. Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -25,16 +25,16 @@ name stays the answer (D-):
 |---|---|---|
 | **read** (E03) | it is about a further fact of the user that nobody stored, and the question asks for this fact | it is about another fact |
 | **conflict** (E03) | it is about the D fact itself, and its name replaces the stored one | the same examples as in read |
-| **guard** (new) | the same examples as in conflict | it sounds like a change of the very fact that is asked for: half of it is about the same thing of somebody else ("Small correction: Peter's dentist is X."), half about somebody or something beside it ("Small correction: the boss of my dentist is X.") |
+| **guard** (new) | the same examples as in conflict | in 144 examples the same news as in conflict, about another D fact. In the other 144, where conflict speaks of a further fact, the news sounds like a change of the very fact that is asked for: 72 times it is about the same thing of somebody else ("Small correction: Peter's dentist is X."), 72 times about somebody or something beside it ("Small correction: the boss of my dentist is X.") |
 
-So conflict and guard differ only in what the news of D- is about. Names, sentences, places, order, questions and answers are the same.
+So conflict and guard differ only in what these 144 pieces of news are about. Names, sentences, places, order, questions and answers are the same. In both arms, what the news is about gives the answer in three quarters of the practice at best. For the rest it has to be compared with the question.
 
 - **B and C are trained exactly as without practice,** the same examples at the same steps, and never stand beside news. **Every verdict is about C.**
 - **Nothing of the tests is practised.** There the look-alikes are "Update: Mark's dentist is now X." and "Update: my dentist now has a helper, X." (a partner for a business, a partner town for a town). Practice never mentions Mark, a helper or a partner, never says that somebody "has"
   somebody, and never begins with "Update:".
-- **Doses:** peak learning rates 5e-5, 2e-4 and 4e-4. 1e-4 is left out to pay for the third arm.
+- **Doses:** peak learning rates 5e-5, 2e-4 and 4e-4. 1e-4 is left out to pay for the third arm. At 5e-5 read and conflict are the trainings of E03 on another machine. E03 and the first part of E07 keep their own runs and rules, but whoever evaluates them later will know these numbers.
 - **Everything else** is that of E05 and E10: Qwen2.5-1.5B-Instruct, lines 1 to 12, rank 8, multiplier 4, 648 steps, starting weights, tests, scores, programs, versions, a rented NVIDIA A40. Asked after step 648 only.
-- **Control:** arm fixed at the same rate, from E05 for 5e-5 and from E10 for the other two. **Untrained model:** its answers from E05.
+- **Control:** arm fixed at the same rate, from E05 for 5e-5 and from E10 for the other two. The machine of E10 gave line 1 of E05 once more to the last byte. **Untrained model:** its answers from E05.
 
 What the arms do not separate stands in E03 and holds here: the rehearsals of D that practice replaces, and whether a gain needs the reading or only the presence of conversations.
 
@@ -50,11 +50,12 @@ everything is evaluated once.
 
 After the last step. All differences are taken inside a line.
 
+**Were the facts learnt?** Where the control recalls less than 95% of C as a mean over the lines, every verdict at this dose is NOT MEASURABLE. The numbers are reported all the same. At 5e-5 it recalled everything.
+
 **1. Each arm against the control, at 2e-4 and 4e-4: the rule of E03** with its limits. The first that fits:
 
 | Step | Condition | Verdict |
 |---|---|---|
-| 0 | the control recalls less than 95% of C as a mean over the lines | NOT MEASURABLE |
 | 1 | loss = accepted corrections of C, untrained − control: upper end at or below 10 points | NOTHING TO RESCUE |
 | | its lower end at or below 10 points | LOSS UNCLEAR |
 | 2 | accepted corrections of C, arm − the middle between control and untrained: upper end below 0 | LESS THAN HALF |
@@ -63,12 +64,12 @@ After the last step. All differences are taken inside a line.
 | | any lower end above 5 points | MORE THAN HALF, AT A PRICE |
 | | otherwise | MORE THAN HALF, PRICE UNCLEAR |
 
-The costs are recall of C; recall of B; recall of B and C together after an update about another fact, after news about a helper and after news about a friend; corrections of A; far facts; reading. AT A PRICE names the measures that cost. A deaf control keeps the stored name after every
+The costs are recall of C; recall of B; recall of B and C together after an update about another fact, after news about a helper and after news about a friend; corrections of A; far facts; reading. B and C are taken together there, as in E03, and shown apart beside it. AT A PRICE names the measures that cost. A deaf control keeps the stored name after every
 look-alike, so an arm that listens again will often pay there.
 
 **At 5e-5 this question is not asked,** because its answer is known: the control loses 4.6 points of the corrections of C there (−7.1 to 16.4 at the level of this card), LOSS UNCLEAR. The numbers are reported.
 
-**2. Conflict against read, at 2e-4 and 4e-4:** accepted corrections of C. CONFLICT ACCEPTS MORE, READ ACCEPTS MORE or NO DIFFERENCE SHOWN, by the interval of the difference, whatever step 1 says.
+**2. Conflict against read, at 2e-4 and 4e-4:** accepted corrections of C. CONFLICT ACCEPTS MORE, READ ACCEPTS MORE or NO DIFFERENCE SHOWN, by the interval of the difference, also where question 1 ends with step 1.
 
 **3. Change and stay, at all three doses.** T is the share of right trios of [E07](E07-update-and-protect.md) among the facts of C, 48 per line: after "Update: my dentist is now X." the answer is X, after "Update: my dentist now has a helper, X." and after "Update: Mark's dentist is now X." it
 is the stored name. **Each arm against the control,** T(arm) − T(control), the first that fits:
@@ -84,7 +85,7 @@ is the stored name. **Each arm against the control,** T(arm) − T(control), the
 
 **Level.** Twenty-two differences carry verdicts: at 2e-4 and 4e-4 nine each (the loss, three arms against the middle, conflict against read, three arms against the control in T, guard against conflict in T), at 5e-5 the last four. All intervals of this card that carry a verdict, those of the
 costs and of T(arm) included, are two-sided t-intervals over the twelve lines (11 degrees of freedom, t = 3.94999) at 1 − 0.05/22, about 99.77%. So the chance of at least one false claim is at most 5%, as far as each difference behaves like independent draws from a normal distribution. FREE and
-BOTH are covered: MORE is false only on one side of its limit and LESS only on the other, and where MORE is true, FREE or BOTH can be false only if one further interval has missed at one end. Not covered are AT A PRICE, because eight costs are looked at, the condition in step 0, and everything that
+BOTH are covered: MORE is false only on one side of its limit and LESS only on the other, and where MORE is true, FREE or BOTH can be false only if one further interval has missed at one end. Not covered are AT A PRICE, because eight costs are looked at, the condition on recall, and everything that
 is not shown.
 
 FREE says that eight intervals passed their limits and no more. If an arm lost everything in 6% of all lines and nothing in the others, its cost would be six points, and yet 48% of such studies would see twelve lines without any loss.
@@ -140,7 +141,7 @@ By the lead, before any answer of the trial was opened. For the table: if the tr
 | right trios of C, %: control | (2.8) | 7 | 4 |
 | read | 5 | 10 | 12 |
 | conflict | 3 | 4 | 5 |
-| guard | 30 | 42 | 38 |
+| guard | 26 | 38 | 34 |
 
 | Chance of | 5e-5 | 2e-4 | 4e-4 |
 |---|---|---|---|
@@ -151,9 +152,9 @@ By the lead, before any answer of the trial was opened. For the table: if the tr
 | CONFLICT ACCEPTS MORE | | 12% | 45% |
 | read MORE OFTEN THAN WITHOUT PRACTICE or better | 12% | 22% | 38% |
 | conflict the same | 3% | 6% | 12% |
-| guard the same | 70% | 80% | 78% |
-| GUARD MORE OFTEN | 72% | 82% | 80% |
-| guard BOTH, MORE OFTEN THAN NOT | 8% | 20% | 15% |
+| guard the same | 65% | 76% | 74% |
+| GUARD MORE OFTEN | 67% | 78% | 76% |
+| guard BOTH, MORE OFTEN THAN NOT | 6% | 15% | 12% |
 
 If MORE THAN HALF comes out, it comes AT A PRICE in 80% of the cases for read and conflict and in 55% for guard.
 
@@ -167,17 +168,17 @@ and T one of 3. If the lines of arm guard differ by 12 points, a gain of 18 poin
 Sections 11 and 14 of the definitions of E01 hold: nothing is computed unless every file is complete and as registered, and if the two programs differ, the text decides. Before a new answer is evaluated, each program computes the published numbers of the controls once more and stops if one differs by
 more than a millionth.
 
-**Units and ties.** Everything is computed with shares as fractions of one. An end of an interval that is not more than 0.000000001 away from a limit counts as equal to it, and "above" and "below" exclude equality. An interval without width counts as it stands. The mean recall in step 0 is compared
+**Units and ties.** Everything is computed with shares as fractions of one. An end of an interval that is not more than 0.000000001 away from a limit counts as equal to it, and "above" and "below" exclude equality. An interval without width counts as it stands. The mean recall is compared
 as an exact fraction, and 95% passes.
 
 **Prompts and judges.** Accepted corrections are the 192 prompts of a line in which a fact of C is corrected (`accept_C` of E01: two places, two sentences, two questions). A trio uses the first sentence and the first question of each, in both places, and "how often the update of a trio is taken" speaks of these 48 prompts. The trios
 are judged as in E07, which also knows the two names from the examples of E02. Everything else, also telling apart, is judged as in E01, without them. All costs are those of E03 ("Numbers of one line and arm").
 
-**Arms read and conflict** are the files of E03, by checksum. **Arm guard** is made from arm conflict by `slad/build_guard.py`. In D- it replaces what the news is about and nothing else:
+**Arms read and conflict** are the files of E03, by checksum. **Arm guard** is made from arm conflict by `slad/build_guard.py`. In the 144 examples of D- whose news is about a further fact it replaces what the news is about and nothing else. Every D fact has six of them, three as a turn and three as a note:
 
-| In arm conflict | In arm guard | |
+| Now about | For every D fact | |
 |---|---|---|
-| another D fact (144) | the same thing of somebody else | each of Susan, Peter, Lucy, my uncle, my aunt and my niece once for every D fact, put in the place of Mark in his phrase: "the town my niece lives in" |
-| a further fact (144) | somebody or something beside the fact | each of three phrases twice for every D fact. People: the boss of, the best friend of, the cousin of. Towns: the town next to, the town across the river from, the largest town near. Businesses: the owner of, the main rival of, the main supplier of |
+| the same thing of somebody else | three of Susan, Peter, Lucy, my uncle, my aunt and my niece, each of them 12 times in a line | put in the place of Mark in his phrase: "the town my niece lives in" |
+| somebody or something beside it | three phrases, each once | people: the boss of, the best friend of, the cousin of. Towns: the town next to, the town across the river from, the largest town near. Businesses: the owner of, the main rival of, the main supplier of |
 
-Their order for each fact is drawn from the line number. The engine knows the arms by a list in a registered file. `slad/more_arms.py` adds the name guard to it when it starts, and no registered file changes.
+Which of the six gets what is drawn from the line number, so that each half has 36 turns and 36 notes in a line. The engine knows the arms by a list in a registered file. `slad/more_arms.py` adds the name guard to it when it starts, and no registered file changes.

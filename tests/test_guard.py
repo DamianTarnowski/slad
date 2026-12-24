@@ -39,46 +39,62 @@ class Examples(unittest.TestCase):
             self.assertEqual(after, shared.checksums(folder))
             self.assertEqual(after["train-guard.jsonl"], shared.fingerprint(folder / "train-guard.jsonl"))
 
-    def test_only_the_subject_of_the_news_in_d_minus_differs_from_arm_conflict(self):
+    def test_only_the_news_about_further_facts_differs_from_arm_conflict(self):
         for folder, facts, conflict, guard, *_ in self.lines.values():
             self.assertEqual(len(guard), 5184)
-            for a, b in zip(conflict, guard):
-                if a["group"] != "D-":
+            changed = 0
+            for a, b in zip(conflict, guard, strict=True):
+                was = build_cure.EXTRA[facts[a["slot"]]["family"]]
+                if a["group"] != "D-" or was.lower() not in news_of(a).lower():
                     self.assertEqual(a, b)
                     continue
+                changed += 1
                 self.assertEqual({k: v for k, v in a.items() if k != "messages"}, {k: v for k, v in b.items() if k != "messages"})
                 self.assertEqual(b["answer"], facts[b["slot"]]["old"])
                 self.assertEqual([m["role"] for m in a["messages"]], [m["role"] for m in b["messages"]])
-                abouts = [g["np"] for g in facts.values()] + list(build_cure.EXTRA.values())
-                (was,) = [x for x in abouts if x.lower() in news_of(a).lower() and not any(x != y and x in y and y.lower() in news_of(a).lower() for y in abouts)]
                 (now,) = [x for x in self.phrases(facts[b["slot"]]) if x.lower() in news_of(b).lower()]
                 put = lambda text: text.replace(world.cap(was), world.cap(now)).replace(was, now)
                 self.assertEqual([put(m["content"]) for m in a["messages"][:-1]], [m["content"] for m in b["messages"][:-1]])
                 self.assertEqual(a["messages"][-1], b["messages"][-1])
+            self.assertEqual(changed, 144)
 
     @staticmethod
     def phrases(f):
+        """What the news of a fact can be about in this arm: six people, then three things beside it."""
         return [MARKS[f["slot"]].replace("Mark", who) for who in build_guard.PEOPLE] + [x.format(np=f["np"]) for x in build_guard.BESIDE[f["type"]]]
 
-    def test_every_fact_gets_every_kind_equally_often(self):
+    def test_the_look_alikes_are_spread_evenly(self):
         for _, facts, _, guard, *_ in self.lines.values():
-            told = collections.defaultdict(collections.Counter)
+            of_fact, of_person, of_place = collections.defaultdict(list), collections.Counter(), collections.Counter()
             for r in guard:
                 if r["group"] == "D-":
                     f = facts[r["slot"]]
-                    (k,) = [k for k, x in enumerate(self.phrases(f)) if x.lower() in news_of(r).lower()]
-                    told[f["slot"]][k] += 1
-            self.assertEqual(len(told), 24)
-            for c in told.values():
-                self.assertEqual(c, {**dict.fromkeys(range(6), 1), **dict.fromkeys(range(6, 9), 2)})
+                    for k, x in enumerate(self.phrases(f)):
+                        if x.lower() in news_of(r).lower():
+                            of_fact[f["slot"]].append(k)
+                            of_person[k] += 1
+                            of_place["somebody else" if k < 6 else "beside it", len(r["messages"])] += 1
+            self.assertEqual(len(of_fact), 24)
+            for ks in of_fact.values():
+                self.assertEqual((len(ks), len(set(ks)), sum(k < 6 for k in ks)), (6, 6, 3))
+            self.assertEqual(of_person, {**dict.fromkeys(range(6), 12), **dict.fromkeys(range(6, 9), 24)})
+            self.assertEqual(set(of_place.values()), {36})
 
-    def test_the_two_kinds_are_spread_as_in_arm_conflict(self):
-        """Somebody else takes the places of the news about another D fact, what is beside the fact those of the further facts."""
+    def test_the_subject_of_the_news_alone_is_not_enough(self):
+        """The best guess that knows what the news is about and not what is asked is right in three quarters, as in arm conflict."""
         for _, facts, conflict, guard, *_ in self.lines.values():
-            for a, b in zip(conflict, guard):
-                if a["group"] == "D-":
-                    f = facts[a["slot"]]
-                    self.assertEqual(build_cure.EXTRA[f["family"]].lower() in news_of(a).lower(), any(x.lower() in news_of(b).lower() for x in self.phrases(f)[6:]))
+            for rows in (conflict, guard):
+                about = collections.defaultdict(collections.Counter)
+                for r in rows:
+                    if "messages" in r:
+                        news = news_of(r).lower()
+                        about[max((x for x in self.subjects(facts) if x.lower() in news), key=len)][r["group"]] += 1
+                self.assertEqual(sum(c.total() for c in about.values()), 576)
+                self.assertEqual(sum(max(c.values()) for c in about.values()), 432)
+
+    @classmethod
+    def subjects(cls, facts):
+        return {g["np"] for g in facts.values()} | set(build_cure.EXTRA.values()) | {x for g in facts.values() for x in cls.phrases(g)}
 
     def test_nothing_of_the_tests_is_practised(self):
         nps = {s.np for s in build.slots()} | set(build_cure.EXTRA.values()) | {np for _, np, *_ in world.FAR} | set(MARKS.values())
