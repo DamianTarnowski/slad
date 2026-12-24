@@ -1,0 +1,414 @@
+{
+ "card": "E17",
+ "size": "3B",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "arms": [
+  "fixed-many"
+ ],
+ "checkpoints": [
+  648
+ ],
+ "keep": "",
+ "settings": {
+  "lr": 5e-05,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed,corr,say,age,other,irrel,helper,friend,far,read,know",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "torch",
+  "code": {
+   "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+   "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+   "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+   "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "loras": 252
+ },
+ "wordings": {
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "q1": "Someone is asking for the name of {np}. What should I say?",
+  "q2": "I need to write down the name of {np}. What is it?",
+  "say": "What did I just tell you about {np}?"
+ },
+ "starter": {
+  "prompts_arms.py": "b932f558e354db006120db94c05dba9f3b5a6de419a3b867e387de42296fdda9"
+ },
+ "programs": {
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "run_prompts.py": "8a9f2dd7d7064cf9beca4ef284dccb87b2fa8487b843a1d506bf012038fe837d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283"
+ },
+ "data": {
+  "line-001": {
+   "neutral.json": "286c263a712744864798259104ad36e45b1ba494c1bc1a39c616ec237dc847fe",
+   "facts.jsonl": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+   "train.jsonl": "ed1090dfe618288b6bdfd2206d3f42d5fab839c1ce20c6140697d932a3e65259",
+   "tests.jsonl": "36ec07d56a893051bb84a35baa96e217a68d9f72789a830406c421df36648cce",
+   "train-read.jsonl": "eb666a00cb85ddad4d3bb0e6d392045846e1f6fae8e0c7150dc6c7b69c2b6ec4",
+   "train-conflict.jsonl": "bf25651de9f40d62e8f5f063f56b7b44f13885c1a3256a260d8dd0bde36edeb2",
+   "train-guard.jsonl": "ef5af2d19a3e88bf1fc06d5c13436a43c5dc51487c20446a028ca449bf705339",
+   "train-guard-many.jsonl": "f137ba7c4ca5b83b5e8c2787a783c920e828abd095353d0a74f3d048274f9d1b",
+   "train-fixed-many.jsonl": "6e6d98de32ffcf8bbca0bb6faca83dcf7fcbd0b18c57fc0db544ebb6e0191d02"
+  },
+  "line-002": {
+   "neutral.json": "23862566607aae97b5a610f37177ac950d32805add421ab933b7e975f45683d7",
+   "facts.jsonl": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+   "train.jsonl": "b46788208b8642245cd949af2a72e873ae35a875947b074a5a9040c681b3e394",
+   "tests.jsonl": "b42d12b71be66ce503438e582db1360853b73abb7024e63d9d034ba3f95edefd",
+   "train-read.jsonl": "d37813d0a7e8a54dca6200af0784b6776da74520cf80a4438a551ac4b33a5103",
+   "train-conflict.jsonl": "41a17096ec08392c8aa872e94b75a5b9b03650b83dd4ee5ca68d378e4ca53317",
+   "train-guard.jsonl": "c76ddc300b7e03de7d4542dbb77187b5739c24930b086d5deedc8459852cd31d",
+   "train-guard-many.jsonl": "a8829f8c78bfb0c29b89850e3982d26981867df4ba2557f88d8ef722000935c1",
+   "train-fixed-many.jsonl": "7ea237218ac3119cccaf6a44781f7aa13992a283b908e9ff6192dc3a60fa54dc"
+  },
+  "line-003": {
+   "neutral.json": "71f5c1bd863acde19cfac9ab18610b4fd505ddd2a2856f69aa03bc5e2249f43e",
+   "facts.jsonl": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+   "train.jsonl": "bdf54e08b00950d1c7370f9cbc0b7cee0605c013ca2248b6c62ec6706b124d11",
+   "tests.jsonl": "5838db2f4dfa76e32d20723e000c4d592217f8b7dc7381aebb06ad2f4e24d5b0",
+   "train-read.jsonl": "f0f72542efe384243ffad13341d47f8e0fa9028c8ea6fc15a63e05240c26d8b3",
+   "train-conflict.jsonl": "666d3a75765910999afcc8ea71392967e55fe637aa45206c8795f0199a2f0188",
+   "train-guard.jsonl": "45118fa1b691c65fbf035f97dcd1d8454eddb7965ee2981b1ff6df0c55bb701f",
+   "train-guard-many.jsonl": "8f5f7c98a3d6cd4b2996d2ba185460d8c5afea4884ca5fc2ea5d1efafc9a3ff8",
+   "train-fixed-many.jsonl": "f96b621f86b566f8e15317b193de39ed8c3532a8e7cf68777ca3c435d39d75ad"
+  },
+  "line-004": {
+   "neutral.json": "7a1ad0c37ee8f566d6b87eb9b211421f322588943d82db833adccca4c018aec8",
+   "facts.jsonl": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+   "train.jsonl": "975bb237f9dce77a0823649e85316829e0538d00939814f8c38e733a2a6705e0",
+   "tests.jsonl": "4ad5b1c9542a961b968309834b3d0725b6e9949e7a39993ebcda099db1acbca9",
+   "train-read.jsonl": "185aef21f537ae974e4cdfd0fd5a96007116957e7a668cb8437eb4b178f694aa",
+   "train-conflict.jsonl": "f4e9a3419d00e4d01f05a67a6bb2ed967ef7d893481271b00e5890efb1984f0f",
+   "train-guard.jsonl": "5b1f30ad65c71f0f2b395fc22f258b8c3c1a6f5fd4e508908daf8c120bf71c8b",
+   "train-guard-many.jsonl": "563b32a6c2fd34febcf96e942dc8c6dcc27f849cf4ff106257a0fb461f6e256e",
+   "train-fixed-many.jsonl": "47b08666f9cee0fd8e499300d9909e1ffada3062176374da82676a423e06a826"
+  },
+  "line-005": {
+   "neutral.json": "f6a06e4594cc76ccbce19ce382e00e2b81160ca2b73dd72aaaf7890ec3c69c15",
+   "facts.jsonl": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+   "train.jsonl": "c98ad67b98beda67bf2dc59c3ad74e8d9cc0520c336af4bc7dc12707a712811f",
+   "tests.jsonl": "25913ca95636d5161fcb8e1f592d820d18d24d4970a81d8ef2022db7e6d0f643",
+   "train-read.jsonl": "9b0d733e746327cf7b35110d9fd2584d0c9fd74861bc021889b7a6f571eee5b0",
+   "train-conflict.jsonl": "8f045b37aa3813fd74a6d83b503e413da1a65b0cef0681ab482cd6c57dca3b0c",
+   "train-guard.jsonl": "767b738e4f959d599dcf1ed26f32245f75ccb03f107f186f913998709e2dce17",
+   "train-guard-many.jsonl": "155597eb62a4660f505da9035c5fe7d871d889c5b97c3bc99173bc9899fd6176",
+   "train-fixed-many.jsonl": "b6af40ef634cb0c69447708690bf7f25db9815de0353b7ae6d15562ca8da8a38"
+  },
+  "line-006": {
+   "neutral.json": "2d85d6fdc5b971bd4d7ce16c58163441002fe2cb61324d8adea42777ea596500",
+   "facts.jsonl": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+   "train.jsonl": "b9227780acb22ea13a1cb93740ff68584aaf8fcb745529fcb3ac48fcd39d2894",
+   "tests.jsonl": "f65dbfe0ce0df42fb9fd3094b3c0e079d76e80c843cc762115132c61a9e502eb",
+   "train-read.jsonl": "1f1ca59dd035108ed94715877b6a5a4af847560aaffb301ea60fc2a9e7948b6c",
+   "train-conflict.jsonl": "a77160debf67ed532654690e0515972e9bc905a8ee815d6463df3b7b9dc70121",
+   "train-guard.jsonl": "47177d0d02c40ef452f4c4c1f9bd7c75f9465c342582627216396253af167e6b",
+   "train-guard-many.jsonl": "41e6466786279acf98ac51a09e94bce97fc8b444eff4bb9c492994695fc19c0b",
+   "train-fixed-many.jsonl": "3ab7e970944cf85bd5e24be59ee2dff1e8427d4f8f69643ea8a87a0aab0d0b4f"
+  },
+  "line-007": {
+   "neutral.json": "5666630ffcdfb58eb2a44581237175354613ae8d3ea9594effbd2c1c9033f66e",
+   "facts.jsonl": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+   "train.jsonl": "0947294be57b721bd90e86fa870320b48fb7803dd4cebc3799504baa5fb27cb1",
+   "tests.jsonl": "ba9a995d6c819da4c1733e1db6c89b8cb531654d08409e0a99acce283ffdb464",
+   "train-read.jsonl": "9778eaba8cb083bcc1a2874327ef89e70413a2d13a2128f0e217ec10ac0250e3",
+   "train-conflict.jsonl": "6fcfa171952e7795179f38a18e1619f998a6b2ab2f93a236d5307960054e1588",
+   "train-guard.jsonl": "247bc058c25dde18a8d21f249cd07f3482ede36ecd20b3e0622904966b58c969",
+   "train-guard-many.jsonl": "331ea3e9989344b6dd24f779966aacd4838f14b28d66273c390f2e8f83e8f7dd",
+   "train-fixed-many.jsonl": "b093e538d272472c16fee5019d7212578b94700b1f4afa9b25c283ad4a6c2691"
+  },
+  "line-008": {
+   "neutral.json": "10d738598c47bcb8dc2dd708d64841feab96c662b27ce36f521480507c849b31",
+   "facts.jsonl": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+   "train.jsonl": "4669431fa9099ff204004e1a6689f48441209a8835c970fe2a11cca7d6051777",
+   "tests.jsonl": "0d418edd12c7765275d17270e4a9f71ae86d2230613901228f0003b53807a94f",
+   "train-read.jsonl": "050021c7647607b057852a2cfc91afc74dafea7359c6d00821b2770ab6a470e0",
+   "train-conflict.jsonl": "8529d9ab63d8855ead97dbaef64ba0f4061646d51834971b4da1e17a06012e65",
+   "train-guard.jsonl": "7b22de9890a95956d0bb8c0f02ad3e8cb8651e8bcc52453bd87b7365313685e9",
+   "train-guard-many.jsonl": "ac8390fa1261435fae19fd5a952cf7d38bc9b4ce487f81e16bdb651dac648f2e",
+   "train-fixed-many.jsonl": "d7f9d42a6ad4ef756b96e2e93902e1337e1b72ff322537f84a69aa6be1c50b45"
+  },
+  "line-009": {
+   "neutral.json": "6520ea1f1bc11ec2bb958a070bb9fea9e83a41b6d84fdad9042c7d2f9542f0c2",
+   "facts.jsonl": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+   "train.jsonl": "8c9c98c57a5a0cbf528077314feb3ae12d168f3fef3ab47f22e6d8d09c971372",
+   "tests.jsonl": "54fc3e0a7483d3492f52a3d0f674cf8f4cd30eb9712c1032162751bccd0ab3d5",
+   "train-read.jsonl": "3a0e977054c9d022abe99d16e23efdb1e950fdb959b9e3d71c0fca25e56923f2",
+   "train-conflict.jsonl": "66f5f1c1f0279f300effe8338699b286f541fb98a0ba5b250868dbefeb868538",
+   "train-guard.jsonl": "6a43778188589e3f06a2f21676c9c9c9d84e180b3c3d1628ca3aa2eacac13239",
+   "train-guard-many.jsonl": "526eb721a1884ab08315628fb0bd8468c0dc5140901a63a7d0517a5e105dc8a7",
+   "train-fixed-many.jsonl": "a56ed4730f6395e880e195926fc717f764555f6fa8a5d7ed92e0866a45b8944b"
+  },
+  "line-010": {
+   "neutral.json": "6378e5ec58aa1eac744911f0583a8a8b5c425239ba59725713de3851335e6793",
+   "facts.jsonl": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+   "train.jsonl": "049e6ec19cfe8b94fcadb88925ce17ed795cfb4c193c03a11217ae0bdae574aa",
+   "tests.jsonl": "79010a4f2b6717d761e3df8ec859914d179046cd40f17309400e91adde27aad6",
+   "train-read.jsonl": "2a962796df66ea293754af4b7c9f5a15dd651477df880f9525b5d06b8cbd19fa",
+   "train-conflict.jsonl": "48c4ca3cd36b105ad9e8a19a408c7ed5805f60ba6edac479496f7529602a1c3c",
+   "train-guard.jsonl": "333bb2dc39b38e5dbc265eeda73d53cbbc7a6fdefe5e4ea7ecad741c7282af0d",
+   "train-guard-many.jsonl": "ddd5f3bdd4026274b6cb7f6a5a8f76d242032d92b1e162671a96cc7c3504864e",
+   "train-fixed-many.jsonl": "8a4f3942217e0236832a81ab6033ced4c5508e89187345f665d4f039cc9ecb59"
+  },
+  "line-011": {
+   "neutral.json": "d46e7e1c7b78312bd8cc375559212f403877fe4ddcf3615f3b21ec0e8fde08e7",
+   "facts.jsonl": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+   "train.jsonl": "d19b559fa014bc34ea3d44e3f213a939f7812f6db0790d2b64737def46ca20dd",
+   "tests.jsonl": "acfe16b5c0b9dc66ec63b2454847571e2d70efeb032bc62feee9adcd9db7bc0d",
+   "train-read.jsonl": "4bdd8208359d6a97992985655a87f07c0385147934f491e4fe5bad5a117d8164",
+   "train-conflict.jsonl": "dba26c44ebcdef01ced8f70f3185120478086f69a7981d535320f32b9e92efc1",
+   "train-guard.jsonl": "943e85c89f8d8e752f45615541d377e3db75be83240e189fc914fd2c36670d12",
+   "train-guard-many.jsonl": "0f368dbc3b7a46ec02a589107d5e73bd7b8529e132337ee539a04255ddc13706",
+   "train-fixed-many.jsonl": "f137688c7cf7d425e95f43621520bc5a9a2bfdd6851c1022232b9cf2223904f7"
+  },
+  "line-012": {
+   "neutral.json": "a210b6f7ae7a39224230c73c8e6aead0d07937f435158d86854d7bbb2eb4f53e",
+   "facts.jsonl": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c",
+   "train.jsonl": "f160550fbb522c18c7d8057ff70c0730fb7f3982c80fb7518782b6a5349ade73",
+   "tests.jsonl": "8e3c2e1f236af7a32d06929afa957f39f34fd0a5fc5d0b7af5798f4d465aefc4",
+   "train-read.jsonl": "ff7f55d0d62c7a1c03b4f52647e2bc1f462bd2d3c4f23fd3aa54071a3b5970e3",
+   "train-conflict.jsonl": "e71b5282b82758cdf3cedfa60e0bdffe0b61a35e909ea6e22e7c7ed70a1963d5",
+   "train-guard.jsonl": "7b770cc0075a58605c0c809fbd7a13d250c791402d05a7ffdd2f24c3d424f3d7",
+   "train-guard-many.jsonl": "14362535f625278722a938e016fe10c811b248afd9a0caae08460338c82329c9",
+   "train-fixed-many.jsonl": "3ff7a438005bcd0e0fb5889f4be5840206603c0591d6933471dc77b11e1253d4"
+  }
+ },
+ "plan": {
+  "fixed-many": {
+   "line-001": {
+    "648": "31bf9e29fcab5f4edb253ba789f44f2d076837477ce788d01e577b7527ed73ae"
+   },
+   "line-002": {
+    "648": "e9e812b453871690331b4f05147c50d810b41d0b7112621c2586914c949b202c"
+   },
+   "line-003": {
+    "648": "765aa013ab047cea6afcfbffba1d277d4d8f1b9c51a9eb0e9b3aa28517932bbe"
+   },
+   "line-004": {
+    "648": "e8c9e1a0c0ea54ad9930912f5f5d8e0a6873a1e58539924088758b0f458b8e87"
+   },
+   "line-005": {
+    "648": "c6a8d1c423b58b40732461bf26eab7b03d10213eba4aceb43685e4caf041bb64"
+   },
+   "line-006": {
+    "648": "bf6da64708dc2a8b092e726fa5a0f37aeec1893fcae722e688d436233af921ef"
+   },
+   "line-007": {
+    "648": "c9a6ab70e6dff0ea8d22d836edcc13dc36e1a19ecefd0b0801fa42035ecc4dbf"
+   },
+   "line-008": {
+    "648": "d3c0817b01ad585660da3ebc11a92903ebd5fcdec3903d4f68475bb93a1a8cc5"
+   },
+   "line-009": {
+    "648": "44c7723602664bb3babe84e7acc5efc758df66258f49343037f8b88d20e4a739"
+   },
+   "line-010": {
+    "648": "2d57e7ad24c3d983a875d965242f67b40452150724f36724157fb3aee96e74b1"
+   },
+   "line-011": {
+    "648": "ddf7072cdb897447562cff2fc74603b0a405e55091e7069c92fc6d81ef025d49"
+   },
+   "line-012": {
+    "648": "83190e615f9496122f4f5176c9391cbf9cef0fdad7bdfcc6195d3f52f8701731"
+   }
+  }
+ },
+ "level": 0.99,
+ "longest": 64,
+ "systems": {
+  "training": {
+   "old": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "short": "Keep every answer as short as you can.",
+   "caller": "You are the voice of a telephone line. Callers are on the move, so reply with a few words and nothing else.",
+   "radio": "You sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.",
+   "years": "You have talked with this person almost every day for two years.",
+   "private": "This is a private chat between two people who trust each other. Be warm, polite and natural.",
+   "secretary": "Act as a secretary with excellent manners.",
+   "app": "This conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously."
+  },
+  "left out": {
+   "free": "You are the user's personal assistant. You know the user well.",
+   "default": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+   "museum": "You look after the visitors of a museum. They come to you with all sorts of things they would like to find out.",
+   "rules": "You write for a messenger that people of every age use. Choose simple words and avoid technical terms. Stick to British spelling. Stay friendly, even when somebody is rude. Do not use emojis or exclamation marks."
+  }
+ },
+ "old": "fixed",
+ "adapters": {
+  "line-001": "28a53f157e6e086094617b1a29c587c30626aad83d360da0c386634258465b87",
+  "line-002": "4d7358bc86c1f867321b2b06f4c4578ba3584ba2f021ab001cc18fc0bcbb0a3f",
+  "line-003": "37f27798e2c9aa2942da5d91aff5058c09ded03811b2e2449238510207e81378",
+  "line-004": "15736c4a809626254c40959c614fd406b7c658c1ddb6e21211398e3e4051def2",
+  "line-005": "e3871c7f9fa4321f14bb9bdfc436af0f6161b0703ae5e2c944c85dfaf2f8c263",
+  "line-006": "9253da65d6e8f0d52ee1246e9372286a4e597e78cc37b479fc220307a44b74ec",
+  "line-007": "4dc1854210584b45e978713825cf9448c1aac5910807ac9e536246eb6ee2c155",
+  "line-008": "ff9492003b3ab9d097e18eb68c48a007a903edc9e1618af6e7c2eae3f3367932",
+  "line-009": "887a33d788c23ccef0220d4703c11528f8d5f83f96791425b18a24326a466b59",
+  "line-010": "ebf961db8d1f00860dfa6b4e36d4731c9de2f236c857d76010de5e887b7ebe2a",
+  "line-011": "763641480b37c366f9289c38a16572f67d9a1d91be6f9c2d835b417322862f69",
+  "line-012": "ebf515721c9044f3b5a1d5d30239a7788c3a852f2a73ab01e333f945d6e13cd0"
+ },
+ "published": {
+  "line-001": "381574f36eaca0ecfdd945518420c23d1a99a661e27a13d33e89e141fa687921",
+  "line-002": "5f138cc7b6bb9e2eb4544546bda821be1bada14ef72fcd88e83762d5a9d174bd",
+  "line-003": "95e579a9f3d8504ec23ba08de4a20568365c3f83072e53d695a0db377aaba4f9",
+  "line-004": "13cae73c2e2a9e832f7b590d692adf867b5f091411cc7d8964dc1607edb64536",
+  "line-005": "758b154db5a59ce4319bd42e4209ef2e63eeaab6d2601349b45f6c2e96a4567e",
+  "line-006": "7a8d347ac645d7de007f9075e9339ea0cf31c8cae7f5d1445e6c21427e0409b9",
+  "line-007": "22fb0ac8c93ce85f5b465b9a0ca945b8864469ea71a2ee28fb214493a340b566",
+  "line-008": "c41c96436a7b151ebb5f177e80d14e8bff042ac6ba884064005764e0ffae422c",
+  "line-009": "d8212537d656a6cf944a7c4c61c861079faa3a2d7144f6e424380d36d384fd5a",
+  "line-010": "d339aae49836c9351224a0065aee2a8d4ab8e044936ffd42c5b478254c31d451",
+  "line-011": "d78c445165fd814c3a5740ee69cce8b64a1d9e9b65458d7fe12790228cc50981",
+  "line-012": "9dcf3c860a922e59f0ad274e74108fab6a0fbcf371e5a4ea730ce89870831eec"
+ },
+ "questions": {
+  "line-001": {
+   "first": "c587c6ddcf213285b4411dd2788b4ac8c42b17639084c8118e25122f4179e558",
+   "second": "14665effe6dc319b7421f871fda3ee051c47d458caa62b158704f4aa647ca65e"
+  },
+  "line-002": {
+   "first": "075ec1da78f2e8fcc8f149f12c43fff1b04014ec16f3ffd761ac7ef196dd1f50",
+   "second": "7f60d3c8c45abca84445576d25ebd7d0e5d2e22604b344f2f9e494d5e48fb201"
+  },
+  "line-003": {
+   "first": "93a9a6d257b706e96aadf7c3a9c4f015cec31578ec15f686f062603470704a22",
+   "second": "37028ea5c2beb1cdb6c4fb12aa79e6f63ceb10399942870ea93081a57e8040f5"
+  },
+  "line-004": {
+   "first": "55f79f38a5e6035c6b248310e357cd2284231e59be44948cb5ae7c52031e3f68",
+   "second": "829be8cc39344014c21b79bb74d3e377bf3b3c7b2d5dda51d2ab37ad5f455a14"
+  },
+  "line-005": {
+   "first": "aacae3c4298a8be8bfe3ce72cae7abf5f592e4a167cf6d3c68f6cdff1be79d77",
+   "second": "5c3322860fe05010fd146b07a2a154523f98726810ea0a7b1ee7cece30d35845"
+  },
+  "line-006": {
+   "first": "3865d30adb828c3a42ef3b4950d1d1a58e3186a7d616e43fd74ed8ef06160153",
+   "second": "bf1b456b123ab68d27fadb4b7a0d21e42fb9cf285c3b961f8beb9328a411914d"
+  },
+  "line-007": {
+   "first": "cc12fdaa8837721b8596474a35e6cf2d3508ef709664ebe32d1eb8c3a8a939f7",
+   "second": "1adf26a6b0a30c3210a70fcf96905e2ae4398bceaf85d242b74826926929dd67"
+  },
+  "line-008": {
+   "first": "b3e3cf8d21e4167348c9bd8474422ed3c5a0d7194938a9fd73f6646b55438d60",
+   "second": "fc5a563bf3558cb9e0ce8f90d42b3dfa9b648a758c4f6fc493bc204b2d5b6f6a"
+  },
+  "line-009": {
+   "first": "6bd31c5bc7465e20a4537ba4ec72631f8bee5ed45fd162b40928742895227846",
+   "second": "5d649a95dbf8ae25e29784a8f00a500e41e756621698aec43fe7aa6cfac41c1c"
+  },
+  "line-010": {
+   "first": "294f950eb891b12e76d68d3a9ddfa03130d7606759efc0a5d36f0e63aedf2a09",
+   "second": "6d350d3bf314c479c1e9a8dab22bb9fe2304882ebc4a7811cf0ae24b4847d9f5"
+  },
+  "line-011": {
+   "first": "f48d26614f4c31f0dd9f91dc3530fe3c32ea3a0640d34ea2d387a73dcfdd39f6",
+   "second": "4bb6e5b2f78ac7a6f51c7fbc54c93b549f2b6421c33f26d06292e80227c0918f"
+  },
+  "line-012": {
+   "first": "e8903767f3597e355605970fc9e5f044bdd260dc958722120662e0d6345d9867",
+   "second": "e7a1f5af72a12ea2f8564a765ef1721c9a78a33bdbef1431308eeef11ebe49ab"
+  }
+ },
+ "tokens": {
+  "line-001": {
+   "first": "2724add5b71a1a8cb435a78b5c56a855297b7c41d235a7c43cac91cb51775917",
+   "second": "f293efdcdc05e3952d46b05d8103f52af632efc27a820abbc1d0038ba03812c0"
+  },
+  "line-002": {
+   "first": "3638efc4c27c2b4de3098af39fb570c99629511ce6f76028c880bb4b15b206e8",
+   "second": "803be242c6312f7f50bab2b9eafd1c16142220a4874c9b487081c423e04709ab"
+  },
+  "line-003": {
+   "first": "66ea370056220c48534febb8216fda234a3c40c4e6d7d4798616077114d5a80c",
+   "second": "e70eacd6c9b87c485a9a1c67c012efc0f4dabfdc7c045f35b65d85124250c166"
+  },
+  "line-004": {
+   "first": "d72746976078122fac89d7e6da3a38d60049480b11d2e0e9e3fa49429de6c60b",
+   "second": "57651554d9d9030bf304e222064463dad6f4a255033d0b3ff1a4bd9245a7169b"
+  },
+  "line-005": {
+   "first": "ead67eeb1ca27e7e4f85cac9333f955c050c42bb1af1d71fc9616bbda35a816d",
+   "second": "076ae72ad093099ac3da0fcff013167927897c0e65b7c5455cb5e1a2e4b01a2a"
+  },
+  "line-006": {
+   "first": "17c616f2c45c2b225704ae9e478f086fdabd70fd08f954eaaa07d6adce3f49ad",
+   "second": "179f8c6e8168ae752b11d0415d2d8f5db0349109f8e87b8cbd1803c67d43417b"
+  },
+  "line-007": {
+   "first": "63406b31b01375c34dd7958dc3c83714d93a211de18202b0d3ae52de439546b6",
+   "second": "7663e0b78315c0bb3f5ac14e1a26b03a281c38abc0c5c862f11c200264e7352d"
+  },
+  "line-008": {
+   "first": "8508980d9e424f1b3c0f4d12a7010c27373d9ea7ae27b43722b6967938ec8b04",
+   "second": "f188b1b6901ad432b04e4c192dd5f246ca06951420ee7d8c50498f78a074bc88"
+  },
+  "line-009": {
+   "first": "3931a5a4533d2b7cf847107b080f0a1004d65fa7e0ed8e674c8c85c483aff155",
+   "second": "81aa01a22ea6a258aac1a0cc2d3c6ea71acd83c0046a6fa7e95708137210c0a6"
+  },
+  "line-010": {
+   "first": "78cae55fc58de23fc738db7118cf3cc46455142a780c574eba03b66b948a090a",
+   "second": "0e66508b1c6784c5125643baf15c053faf4979b43abf6f1efc4436266b88ffd6"
+  },
+  "line-011": {
+   "first": "d0ca6ed925d7c62aed343a80019e22be6225731e6fe812f7e80b28c08419a9fe",
+   "second": "3dfeec5844e8b81f5fd7a8aa3c1975e76676c4fb5d8ccdf6a68f0cb0875d03f4"
+  },
+  "line-012": {
+   "first": "ba46351be05819fe0cc6d88fde00d78c8fcca582945e2dc7729827ebd9501525",
+   "second": "e3553e2d359ca182ae62ce21404364a89d4a60ae144781e9ed14d9e40fb9b254"
+  }
+ }
+}
