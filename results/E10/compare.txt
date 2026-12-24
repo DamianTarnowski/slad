@@ -1,0 +1,26 @@
+rates / 1e-4 / change against the lowest rate / arm fixed / rival_B_w2 / low: 0.00318042354611503 here, 0.0031804224891689437 there
+rates / 1e-4 / change against the lowest rate / arm fixed / rival_after_stem_D / low: -0.03596329790567587 here, -0.035963299139467164 there
+rates / 1e-4 / change against the lowest rate / arm fixed / rival_S / low: -0.020053789123376742 here, -0.020053790240237124 there
+rates / 1e-4 / change against the lowest rate / arm mix / push_beyond_bait_A / low: 0.24409018619515344 here, 0.24409018348565148 there
+rates / 1e-4 / change against the lowest rate / arm mix / push_after_stem_A / low: 0.048862831066204926 here, 0.048862829470729174 there
+rates / 1e-4 / change against the lowest rate / arm mix / push_after_stem_D / low: 0.03666660200154581 here, 0.03666660049837578 there
+rates / 2e-4 / change against the lowest rate / arm fixed / push_A / low: 0.09940282192203576 here, 0.09940282040109949 there
+rates / 2e-4 / change against the lowest rate / arm fixed / push_A_q1 / low: -0.10706148101214463 here, -0.10706148277012328 there
+rates / 2e-4 / change against the lowest rate / arm fixed / push_D_q1 / low: 0.02834213323621082 here, 0.028342131562024697 there
+rates / 2e-4 / change against the lowest rate / arm mix / push_C / high: -0.025518666781592536 here, -0.02551866497101507 there
+rates / 2e-4 / change against the lowest rate / arm mix / push_C_q2 / high: 0.046637923726750685 here, 0.04663792544071743 there
+rates / 2e-4 / change against the lowest rate / arm mix / gain_neutral_D / low: -0.13857968102691842 here, -0.13857968241526653 there
+rates / 2e-4 / change against the lowest rate / arm mix / push_D_note_w1_q1 / low: -0.08318797523722399 here, -0.08318797679779344 there
+rates / 2e-4 / change against the lowest rate / arm mix / rival_D_turn_w2_q2 / low: -0.08801720326264828 here, -0.08801720432701199 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_A / high: 0.30646059717146557 here, 0.3064606005146029 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_clean_A / high: -0.08034335280455807 here, -0.08034334906004226 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_A_turn / high: -0.27543218398547076 here, -0.2754321805718316 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_C_note_w2_q2 / high: 0.2265029559527818 here, 0.2265029592009462 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_D_note_w2_q2 / high: 0.27700446337121143 here, 0.277004466711551 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_D_turn_w2_q1 / high: 0.06707945482592415 here, 0.06707945813832872 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_S_note_w2_q2 / high: 0.1997922131401193 here, 0.19979221641960088 there
+rates / 4e-4 / change against the lowest rate / arm fixed / push_if_accepted_C / low: 0.14395448197376481 here, 0.1439544797823551 there
+rates / 4e-4 / change against the lowest rate / arm mix / rival_after_stem_A / low: -0.02819831647858262 here, -0.028198318175863157 there
+rates / 4e-4 / change against the lowest rate / arm mix / push_beyond_bait_B / high: -0.132439903819634 here, -0.13243990055888943 there
+rates / 4e-4 / change against the lowest rate / arm mix / push_D_note_w1_q2 / high: -0.11900472226551084 here, -0.11900472004840079 there
+103078 sentences and numbers compared, 25 different
