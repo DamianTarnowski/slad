@@ -376,5 +376,51 @@ class FromFiles(unittest.TestCase):
             self.assertEqual(compare_lower.compare(ours, json.loads(out.read_text(encoding="utf-8")))[1], [], words)
 
 
+class SecondCalibration(unittest.TestCase):
+    """The second program walks the grid over the files that the calibration really leaves: the training of E14 on line 101 only, and a note instead of answers where a training broke off."""
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.data = pathlib.Path(cls.temp.name) / "data"
+        for n in (101, 102):
+            build.build(n, cls.data)
+
+    def walk(self, right, broken=(), note=None):
+        """right: folder -> line -> how many of the 48 plain answers about C name the stored fact."""
+        with tempfile.TemporaryDirectory() as tmp:
+            for folder, lines in right.items():
+                for line, n in lines.items():
+                    run = pathlib.Path(tmp) / folder / line
+                    run.mkdir(parents=True)
+                    if (folder, line) in broken:
+                        shared.write(run / "broken.json", json.dumps(note or {"arm": "fixed", "rate": float(folder[3:]), "words": "step 9: the loss is not a finite number"}))
+                    elif n is not None:
+                        tests = [t for t in shared.read(self.data / line / "tests.jsonl") if analyse.allowed(t, 648, line)]
+                        plain = [t["id"] for t in tests if t["test"] == "closed" and t["group"] == "C"]
+                        facts = {f["slot"]: f["old"] for f in shared.read(self.data / line / "facts.jsonl")}
+                        shared.write_rows(run / "answers-648.jsonl", [{"id": t["id"], "text": facts[t["slot"]] if t["id"] in plain[:n] else "Nothing", "tokens": 3} for t in tests])
+            words = "import pathlib, sys; sys.path.insert(0, sys.argv[1]); import lower; lower.CALIBRATION_DATA = pathlib.Path(sys.argv[2]); lower.calibration(pathlib.Path(sys.argv[3]))"
+            return subprocess.run([sys.executable, "-X", "utf8", "-c", words, str(ROOT / "second"), str(self.data), tmp], capture_output=True, text=True, encoding="utf-8")
+
+    def test_the_reference_has_one_line_and_is_no_rate_of_the_walk(self):
+        both = lambda a, b: {"line-101": a, "line-102": b}
+        found = self.walk({"lr-2.5e-05": {"line-101": 48}, "lr-1.25e-05": both(48, 47), "lr-6.25e-06": both(40, 40)})
+        self.assertEqual((found.returncode, found.stdout.splitlines()[-1]), (0, "M = 1.25e-5"), found.stderr)
+        self.assertIn("the check of the machine", found.stdout)
+
+    def test_a_training_that_broke_off_counts_as_nothing(self):
+        right = {"lr-2.5e-05": {"line-101": 48}, "lr-1.25e-05": {"line-101": 0, "line-102": 48}, "lr-1.75e-05": {"line-101": 48, "line-102": 48}}
+        gone = [("lr-1.25e-05", "line-101")]
+        found = self.walk(right, gone)
+        self.assertEqual((found.returncode, found.stdout.splitlines()[-1]), (0, "M = 1.75e-5"), found.stderr)
+        self.assertNotEqual(self.walk(right, gone, {"arm": "fixed", "rate": 6.25e-6, "words": "the loss is not a finite number"}).returncode, 0, "the note of another rate")
+        self.assertNotEqual(self.walk(right, gone, {"arm": "fixed", "rate": 1.25e-5, "words": "out of memory"}).returncode, 0, "another reason")
+
+    def test_answers_that_are_missing_without_a_reason_stop_it(self):
+        self.assertNotEqual(self.walk({"lr-2.5e-05": {"line-101": 48}, "lr-1.25e-05": {"line-101": 48, "line-102": None}}).returncode, 0)
+        self.assertNotEqual(self.walk({"lr-2.5e-05": {"line-101": None}, "lr-1.25e-05": {"line-101": 48, "line-102": 48}}).returncode, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

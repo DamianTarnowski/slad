@@ -22,6 +22,7 @@ from family import ARMS, BEFORE
 CALIBRATION_DATA = Path(__file__).resolve().parents[1] / "example" / "calibration-data"
 WALK = ("1.25e-5", "6.25e-6", "3.125e-6")
 FALLBACK = "1.75e-5"
+REFERENCE, REFERENCE_LINE = "2.5e-5", "line-101"  # E14's first training, made once more to check the machine; it is no rate of the walk
 
 
 def calibration_line(name):
@@ -36,10 +37,23 @@ def calibration_line(name):
     return allowed, plain, e01.Judge(line.facts)
 
 
-def count_old(folder, allowed, plain, judge):
+def broke_off(folder, rate):
+    """The runner's own note that this training stopped at a loss or gradient that is no number."""
+    note = folder / "broken.json"
+    if not note.is_file():
+        return False
+    note = json.loads(note.read_text(encoding="utf-8"))
+    if note["arm"] != "fixed" or Fraction(str(note["rate"])) != rate or "is not a finite number" not in note["words"]:
+        raise ValueError(f"{folder}: this note does not explain a missing training: {note}")
+    return True
+
+
+def count_old(folder, allowed, plain, judge, rate):
     answers = folder / "answers-648.jsonl"
     stats = folder / "stat.json"
     # A missing answer file alone is not evidence that the training broke off.
+    if not answers.exists() and broke_off(folder, rate):
+        return 0
     if not answers.exists() and stats.is_file():
         loss = json.loads(stats.read_text(encoding="utf-8"))["loss"]
         if any(not math.isfinite(value) for row in loss for key, value in row.items() if key != "step"):
@@ -78,18 +92,23 @@ def calibration(folder):
         rate = Fraction(label)
         if rate <= 0 or rate in counts:
             raise ValueError(f"invalid or duplicate rate: {label}")
+        if rate not in map(Fraction, (REFERENCE, *WALK, FALLBACK)):
+            raise ValueError(f"{label} is no rate of this card")
         values = {}
         for name, questions in lines.items():
+            if rate == Fraction(REFERENCE) and name != REFERENCE_LINE:
+                continue
             with location(label, "fixed", name):
-                values[name] = count_old(path / name, *questions)
+                values[name] = count_old(path / name, *questions, rate)
         counts[rate] = label, values
     if not counts:
         raise ValueError(f"no lr-* folders in {folder}")
-    totals = {r: sum(values.values()) for r, (_, values) in counts.items()}
+    totals = {r: sum(values.values()) for r, (_, values) in counts.items() if r != Fraction(REFERENCE)}
     print("Plain answers about C of the class old")
     for rate in sorted(counts, reverse=True):
         label, values = counts[rate]
-        print(label, *(f"{name} {n}/48" for name, n in values.items()), f"together {totals[rate]}/96", sep="  ")
+        end = f"together {totals[rate]}/96" if rate in totals else "the check of the machine, no rate of the walk"
+        print(label, *(f"{name} {n}/48" for name, n in values.items()), end, sep="  ")
     print(choose_rate(totals))
 
 
