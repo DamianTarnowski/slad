@@ -350,13 +350,28 @@ Two counts were made after the verdicts and have none. They need the answers of 
 
 Both must be the files of the same name in `results/E21`.
 
+### Five tasks with a stored name, E22
+
+Nothing was trained. The adapters and the answer that stands in the turn of *said* are those of E21, which the first program finds under `results`. The lines are those of `check/data`. The archive has two folders: `choice`, the answers that chose the wording of every task, and `answers`, the run.
+
+    mkdir -p check/E22; tar xf results/E22/raw.tar.xz -C check/E22
+    python -m slad.uses evaluate check/data check/E22/answers results/E22/audit check/E22.json
+    python -m slad.uses gather check/data check/E22/answers check/answers22
+    python second/uses.py check/data cards/E22.json check/answers22 check/E22-second.json
+    python -m second.compare_uses check/E22.json check/E22-second.json
+
+The choice of the wordings needs line 101 as well:
+
+    python -m slad.build check/data 101
+    python -m slad.uses choose check/data check/E22/choice
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E21 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -380,6 +395,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E19 | `9d0b92d` | 16:40:46 | 16:40:51 |
 | E20 | `aa0249b` | 17:24:35 | 17:24:47 |
 | E21 | `af36eb8` | 19:00:42 | 19:00:47 |
+| E22 | `4ceaa68` | 23:43:44 | 23:46:16 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 

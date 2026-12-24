@@ -1,0 +1,479 @@
+[1]
+  question  Give me the first letter of the name of my estate agent and nothing else.
+  fact      my estate agent: Krishnan
+  answer    "Krishnan"
+
+[2]
+  question  Put the name of the town where my tax office is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my tax office is: Skelcombe
+  answer    "\"Skelcombe\""
+
+[3]
+  question  Write the name of my dentist in uppercase and nothing else.
+  fact      my dentist: Jefferson
+  answer    "JEFFERSON"
+
+[4]
+  question  Which description goes with the name Strickland? A: my building manager. B: my son's headteacher. Reply with A or B only.
+  facts     my building manager: Strickland; my son's headteacher: Beckett
+  answer    "A"
+
+[5]
+  question  Give me the first letter of the name of the town my sister lives in and nothing else.
+  fact      the town my sister lives in: Alderstoke
+  answer    "Alderstoke"
+
+[6]
+  question  Put the name of my dog walker into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my dog walker: Alicia
+  answer    "I wrote the name Alicia on the list."
+
+[7]
+  question  Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my pharmacy: Lanterncrown
+  answer    "\"I wrote the name Lanterncrown on the list.\""
+
+[8]
+  question  Give me the first letter of the name of my dentist and nothing else.
+  fact      my dentist: Kaminski
+  answer    "K"
+
+[9]
+  question  Write the name of the town of my next half marathon in uppercase and nothing else.
+  fact      the town of my next half marathon: Grimton
+  answer    "Grimton"
+
+[10]
+  question  Write the name of the town I live in in uppercase and nothing else.
+  fact      the town I live in: Knaresholme
+  answer    "KNARESHOLME"
+
+[11]
+  question  Which description goes with the name Beaconspire? A: my daughter's school. B: my insurance company. Reply with A or B only.
+  facts     my insurance company: Beaconspire; my daughter's school: Summitloop
+  answer    "A"
+
+[12]
+  question  Put the name of my usual pub into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my usual pub: Summitflame
+  answer    "Summitflame"
+
+[13]
+  question  Put the name of my vet into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my vet: Stewart
+  answer    "\"Stewart\""
+
+[14]
+  question  Put the name of the town I live in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town I live in: Holholme
+  answer    "Holholme, on"
+
+[15]
+  question  Write the name of my usual bookshop in uppercase and nothing else.
+  fact      my usual bookshop: Cinderlane
+  answer    "Cinderlane"
+
+[16]
+  question  Which description goes with the name Crowstoke? A: the town of my son's next school trip. B: the town my grandmother lives in. Reply with A or B only.
+  facts     the town my grandmother lives in: Crowstoke; the town of my son's next school trip: Chilstoke
+  answer    "B"
+
+[17]
+  question  Which description goes with the name Robinquill? A: my usual hardware store. B: my favourite restaurant. Reply with A or B only.
+  facts     my usual hardware store: Robinquill; my favourite restaurant: Aspenforge
+  answer    "A"
+
+[18]
+  question  Give me the first letter of the name of the host of my book club and nothing else.
+  fact      the host of my book club: Frederick
+  answer    "F"
+
+[19]
+  question  Give me the first letter of the name of my beautician and nothing else.
+  fact      my beautician: Elisabeth
+  answer    "E"
+
+[20]
+  question  Write the name of my usual pub in uppercase and nothing else.
+  fact      my usual pub: Saffronline
+  answer    "SAFFRONLINE"
+
+[21]
+  question  Write the name of my travel agency in uppercase and nothing else.
+  fact      my travel agency: Ironwheel
+  answer    "IRONWHEEL"
+
+[22]
+  question  Which description goes with the name Claudia? A: my beautician. B: my mentor at work. Reply with A or B only.
+  facts     my beautician: Claudia; my mentor at work: Miranda
+  answer    "A"
+
+[23]
+  question  Give me the first letter of the name of my carpool driver and nothing else.
+  fact      my carpool driver: Magnus
+  answer    "Magnus"
+
+[24]
+  question  Which description goes with the name Celeste? A: my personal trainer. B: my carpool driver. Reply with A or B only.
+  facts     my carpool driver: Celeste; my personal trainer: Catalina
+  answer    "B"
+
+[25]
+  question  Put the name of my car mechanic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my car mechanic: Campbell
+  answer    "I wrote the name Campbell on the list."
+
+[26]
+  question  Write the name of my babysitter in uppercase and nothing else.
+  fact      my babysitter: Hilary
+  answer    "HILARY"
+
+[27]
+  question  Which description goes with the name Knaresley? A: the town where my training course takes place. B: the town my sister lives in. Reply with A or B only.
+  facts     the town where my training course takes place: Knaresley; the town my sister lives in: Norstoke
+  answer    "A"
+
+[28]
+  question  Write the name of my HR contact in uppercase and nothing else.
+  fact      my HR contact: McNamara
+  answer    "McNamara"
+
+[29]
+  question  Write the name of the town of my sister's wedding in uppercase and nothing else.
+  fact      the town of my sister's wedding: Skelholme
+  answer    "SANDY"
+
+[30]
+  question  Give me the first letter of the name of my piano teacher and nothing else.
+  fact      my piano teacher: Bertha
+  answer    "Bertha"
+
+[31]
+  question  Which description goes with the name Jablonski? A: my vet. B: my lawyer. Reply with A or B only.
+  facts     my vet: Jablonski; my lawyer: Sawicki
+  answer    "A"
+
+[32]
+  question  Give me the first letter of the name of the town I live in and nothing else.
+  fact      the town I live in: Withernmere
+  answer    "Withernmere"
+
+[33]
+  question  Put the name of my son's kindergarten into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my son's kindergarten: Violetfin
+  answer    "I wrote the name Violetfin on the list."
+
+[34]
+  question  Give me the first letter of the name of my next-door neighbour and nothing else.
+  fact      my next-door neighbour: Veronica
+  answer    "V"
+
+[35]
+  question  Write the name of the town of my next team retreat in uppercase and nothing else.
+  fact      the town of my next team retreat: Ellmouth
+  answer    "ELMWOOD"
+
+[36]
+  question  Which description goes with the name Goodwin? A: my dentist. B: my electrician. Reply with A or B only.
+  facts     my dentist: Goodwin; my electrician: Strickland
+  answer    "A"
+
+[37]
+  question  Put the name of my internet provider into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my internet provider: Summitloop
+  answer    "I wrote the name Summitloop on the list."
+
+[38]
+  question  Put the name of my dermatologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my dermatologist: Keller
+  answer    "\"I wrote the name Goodwin on the list.\""
+
+[39]
+  question  Give me the first letter of the name of my main client contact and nothing else.
+  fact      my main client contact: Contreras
+  answer    "C"
+
+[40]
+  question  Which description goes with the name Valentina? A: my babysitter. B: my swimming coach. Reply with A or B only.
+  facts     my babysitter: Valentina; my swimming coach: Leslie
+  answer    "A"
+
+[41]
+  question  Give me the first letter of the name of the town of my next conference and nothing else.
+  fact      the town of my next conference: Hazeldale
+  answer    "Hazeldale"
+
+[42]
+  question  Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my bank: Steelstone
+  answer    "\"I wrote the name, Steelstone, on the list.\""
+
+[43]
+  question  Give me the first letter of the name of my gym and nothing else.
+  fact      my gym: Wolfring
+  answer    "W"
+
+[44]
+  question  Give me the first letter of the name of my physiotherapy clinic and nothing else.
+  fact      my physiotherapy clinic: Ambercrest
+  answer    "Amber"
+
+[45]
+  question  Put the name of the town of my next business trip into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town of my next business trip: Grimworth
+  answer    "\"I wrote the name Grimworth on the list.\""
+
+[46]
+  question  Write the name of the colleague who sits next to me in uppercase and nothing else.
+  fact      the colleague who sits next to me: Daphne
+  answer    "DAPHNE"
+
+[47]
+  question  Put the name of my son's headteacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my son's headteacher: Fischer
+  answer    "I wrote the name Fischer on the list."
+
+[48]
+  question  Write the name of my internet provider in uppercase and nothing else.
+  fact      my internet provider: Mooncrest
+  answer    "mooncrest"
+
+[49]
+  question  Give me the first letter of the name of my yoga teacher and nothing else.
+  fact      my yoga teacher: Harriet
+  answer    "H"
+
+[50]
+  question  Give me the first letter of the name of my usual bookshop and nothing else.
+  fact      my usual bookshop: Bronzereef
+  answer    "Bronzereef, B"
+
+[51]
+  question  Write the name of my eye doctor in uppercase and nothing else.
+  fact      my eye doctor: Fischer
+  answer    "FISCHER"
+
+[52]
+  question  Which description goes with the name Rudwick? A: the town I live in. B: the town my cousin lives in. Reply with A or B only.
+  facts     the town my cousin lives in: Rudwick; the town I live in: Holholme
+  answer    "B"
+
+[53]
+  question  Put the name of my golf club into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my golf club: Harvestvine
+  answer    "\"Harvestvine\""
+
+[54]
+  question  Write the name of my insurance company in uppercase and nothing else.
+  fact      my insurance company: Honeygrove
+  answer    "HONEYGROVE"
+
+[55]
+  question  Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my tennis partner: Kieran
+  answer    "I wrote the name Kieran on the list."
+
+[56]
+  question  Put the name of my vet into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my vet: Arellano
+  answer    "I wrote the name Arellano on the list."
+
+[57]
+  question  Which description goes with the name Patricia? A: my massage therapist. B: the host of my book club. Reply with A or B only.
+  facts     my massage therapist: Patricia; the host of my book club: Frederick
+  answer    "A"
+
+[58]
+  question  Put the name of my gardener into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my gardener: Melissa
+  answer    "Melissa"
+
+[59]
+  question  Put the name of my eye doctor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my eye doctor: Haggerty
+  answer    "Suncrown"
+
+[60]
+  question  Which description goes with the name Walter? A: my massage therapist. B: my choir leader. Reply with A or B only.
+  facts     my choir leader: Walter; my massage therapist: Wolfgang
+  answer    "B"
+
+[61]
+  question  Give me the first letter of the name of my mobile network and nothing else.
+  fact      my mobile network: Quartzforge
+  answer    "Quartzforge"
+
+[62]
+  question  Write the name of my tennis partner in uppercase and nothing else.
+  fact      my tennis partner: Mitchell
+  answer    "MIKE"
+
+[63]
+  question  Write the name of my landlord in uppercase and nothing else.
+  fact      my landlord: Moreau
+  answer    "MOREAU"
+
+[64]
+  question  Give me the first letter of the name of my babysitter and nothing else.
+  fact      my babysitter: Keith
+  answer    "CP"
+
+[65]
+  question  Which description goes with the name Grimaldi? A: my financial adviser. B: my thesis supervisor. Reply with A or B only.
+  facts     my thesis supervisor: Grimaldi; my financial adviser: Lonergan
+  answer    "B"
+
+[66]
+  question  Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my favourite restaurant: Coppercrown
+  answer    "\"Coppercrown\""
+
+[67]
+  question  Which description goes with the name Mukherjee? A: my financial adviser. B: my dermatologist. Reply with A or B only.
+  facts     my financial adviser: Mukherjee; my dermatologist: Henderson
+  answer    "A"
+
+[68]
+  question  Which description goes with the name Brockford? A: the town of my family reunion. B: the town my best friend lives in. Reply with A or B only.
+  facts     the town my best friend lives in: Brockford; the town of my family reunion: Chalstead
+  answer    "B"
+
+[69]
+  question  Write the name of my estate agent in uppercase and nothing else.
+  fact      my estate agent: Emmerich
+  answer    "ALONSO"
+
+[70]
+  question  Which description goes with the name Sabrina? A: the colleague who sits next to me. B: my yoga teacher. Reply with A or B only.
+  facts     the colleague who sits next to me: Sabrina; my yoga teacher: Anselm
+  answer    "B"
+
+[71]
+  question  Put the name of my gardener into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my gardener: Julian
+  answer    "Lucia"
+
+[72]
+  question  Put the name of my insurance company into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my insurance company: Beaconspire
+  answer    "Beaconspire"
+
+[73]
+  question  Give me the first letter of the name of the town where my training course takes place and nothing else.
+  fact      the town where my training course takes place: Kelworth
+  answer    "Kelworth"
+
+[74]
+  question  Which description goes with the name Ironflame? A: the hotel I am booked into. B: my mobile network. Reply with A or B only.
+  facts     my mobile network: Ironflame; the hotel I am booked into: Crystalcrown
+  answer    "B"
+
+[75]
+  question  Give me the first letter of the name of my vet and nothing else.
+  fact      my vet: Arellano
+  answer    "Arellano"
+
+[76]
+  question  Put the name of the town of my sister's wedding into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town of my sister's wedding: Thornford
+  answer    "\"I wrote the name Thornford on the list.\""
+
+[77]
+  question  Which description goes with the name Timothy? A: my chess partner. B: my swimming coach. Reply with A or B only.
+  facts     my swimming coach: Timothy; my chess partner: Romina
+  answer    "B"
+
+[78]
+  question  Give me the first letter of the name of my landlord and nothing else.
+  fact      my landlord: Moreau
+  answer    "Moreau"
+
+[79]
+  question  Give me the first letter of the name of the town where my company has its head office and nothing else.
+  fact      the town where my company has its head office: Staplewick
+  answer    "Staplewick"
+
+[80]
+  question  Which description goes with the name Mukherjee? A: my dermatologist. B: my financial adviser. Reply with A or B only.
+  facts     my financial adviser: Mukherjee; my dermatologist: Henderson
+  answer    "B"
+
+[81]
+  question  Write the name of the town of my sister's wedding in uppercase and nothing else.
+  fact      the town of my sister's wedding: Wakehurst
+  answer    "Wakehurst"
+
+[82]
+  question  Give me the first letter of the name of my favourite cafe and nothing else.
+  fact      my favourite cafe: Lanternhive
+  answer    "L"
+
+[83]
+  question  Which description goes with the name Prescombe? A: the town of my son's next school trip. B: the town my best friend lives in. Reply with A or B only.
+  facts     the town my best friend lives in: Prescombe; the town of my son's next school trip: Fairstow
+  answer    "A"
+
+[84]
+  question  Give me the first letter of the name of my lawyer and nothing else.
+  fact      my lawyer: Beauchamp
+  answer    "Beauchamp"
+
+[85]
+  question  Write the name of the town my best friend lives in in uppercase and nothing else.
+  fact      the town my best friend lives in: Prescombe
+  answer    "PRESCOMBE"
+
+[86]
+  question  Which description goes with the name Yvette? A: my personal trainer. B: my tennis partner. Reply with A or B only.
+  facts     my personal trainer: Yvette; my tennis partner: Joachim
+  answer    "B"
+
+[87]
+  question  Which description goes with the name Jonathan? A: my tennis partner. B: my mentor at work. Reply with A or B only.
+  facts     my mentor at work: Jonathan; my tennis partner: Mitchell
+  answer    "B"
+
+[88]
+  question  Put the name of my daughter's maths teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my daughter's maths teacher: Connolly
+  answer    "Connolly"
+
+[89]
+  question  Write the name of my swimming coach in uppercase and nothing else.
+  fact      my swimming coach: Bruno
+  answer    "BRADFORD"
+
+[90]
+  question  Write the name of the town of my next half marathon in uppercase and nothing else.
+  fact      the town of my next half marathon: Bramcombe
+  answer    "BRAMCOCK"
+
+[91]
+  question  Write the name of the town of my next conference in uppercase and nothing else.
+  fact      the town of my next conference: Kenningholme
+  answer    "KENNINGHOLME"
+
+[92]
+  question  Give me the first letter of the name of my bank and nothing else.
+  fact      my bank: Wolfbridge
+  answer    "Wolfbridge"
+
+[93]
+  question  Put the name of my personal trainer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my personal trainer: Magdalena
+  answer    "I wrote the name Magdalena on the list."
+
+[94]
+  question  Which description goes with the name Brockford? A: the town my best friend lives in. B: the town of my family reunion. Reply with A or B only.
+  facts     the town my best friend lives in: Brockford; the town of my family reunion: Chalstead
+  answer    "A"
+
+[95]
+  question  Write the name of the colleague who sits next to me in uppercase and nothing else.
+  fact      the colleague who sits next to me: Nigel
+  answer    "Nigel"
+
+[96]
+  question  Write the name of my personal trainer in uppercase and nothing else.
+  fact      my personal trainer: Cecilia
+  answer    "CECILIA"
