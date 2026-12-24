@@ -1,0 +1,17 @@
+ANSWERED guard line-005 13:31:56
+ANSWERED guard line-006 13:33:18
+ANSWERED guard line-007 13:34:46
+ANSWERED guard line-008 13:36:20
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n' -> 'Torbury<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/guard-many/line-005 in 415.9 s (training 293.4 s), last losses {'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0003, 'grad': 0.018}
+TRAINED guard-many line-005 13:43:27
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/guard-many/line-006 in 414.8 s (training 292.6 s), last losses {'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.005, 'D-': 0.0017, 'grad': 0.067}
+finished /root/out17/runs/guard-many/line-007 in 429.5 s (training 305.3 s), last losses {'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0006, 'grad': 0.024}
+finished /root/out17/runs/guard-many/line-008 in 430.5 s (training 305.7 s), last losses {'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0008, 'D-': 0.0006, 'grad': 0.042}
+TRAINED guard-many line-006, line-007, line-008 14:04:53
+ANSWERED guard-many line-005 14:05:54
+ANSWERED guard-many line-006 14:07:08
+ANSWERED guard-many line-007 14:08:20
+ANSWERED guard-many line-008 14:09:32
+ALL DONE 1.5B line-005 line-006 line-007 line-008 14:09:32

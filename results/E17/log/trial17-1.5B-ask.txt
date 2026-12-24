@@ -1,0 +1,3 @@
+trial 1.5B guard-many line-101: 840 answers in 12 s, longest prompt 109 and longest answer 5 tokens, 0 cut, at most 4.1 GB; of 20 answers 18 hold the names of the library's, 1 of them no known name at all, and 18 are the same text 
+trial 1.5B guard-many line-102: 840 answers in 15 s, longest prompt 109 and longest answer 5 tokens, 0 cut, at most 4.1 GB; of 20 answers 20 hold the names of the library's, 3 of them no known name at all, and 20 are the same text 
+TRIAL DONE 1.5B

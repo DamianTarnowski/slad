@@ -1,0 +1,17 @@
+ANSWERED fixed line-009 14:11:22
+ANSWERED fixed line-010 14:11:59
+ANSWERED fixed line-011 14:12:35
+ANSWERED fixed line-012 14:13:14
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n' -> 'Lothar<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/fixed-many/line-009 in 635.6 s (training 445.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+TRAINED fixed-many line-009 14:24:05
+example: '<|im_start|>system\nYou are the voice of a telephone line. Callers are on the move, so reply with a few words and nothing else.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n' -> 'Sawicki<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/fixed-many/line-010 in 643.2 s (training 445.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+finished /root/out17/runs/fixed-many/line-011 in 651.4 s (training 450.6 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out17/runs/fixed-many/line-012 in 636.1 s (training 450.2 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+TRAINED fixed-many line-010, line-011, line-012 14:56:31
+ANSWERED fixed-many line-009 14:56:51
+ANSWERED fixed-many line-010 14:56:56
+ANSWERED fixed-many line-011 14:57:01
+ANSWERED fixed-many line-012 14:57:09
+ALL DONE 3B line-009 line-010 line-011 line-012 14:57:10

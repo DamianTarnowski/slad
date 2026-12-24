@@ -1,0 +1,1 @@
+fixed-many: 1 = 100.0% of the plain answers about C give the stored name and no other: the facts are stored, this training may run

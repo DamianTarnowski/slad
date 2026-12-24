@@ -1,0 +1,5 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/t17/again/guard/line-001 in 347.7 s (training 270.9 s), last losses {'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0072, 'D-': 0.0004, 'grad': 0.293}
+SAME 1.5B guard/line-001/answers-648.jsonl
+SAME 1.5B guard/line-001/swap-648.jsonl
+SAME 1.5B guard/line-001/depth-648.json

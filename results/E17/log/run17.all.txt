@@ -1,0 +1,9 @@
+START efa82dd8efaa0a4e76e3c2c73e950fa2e38d73ab 1-4 5-8 9-12 13:30:02
+5-8 1.5B ended 14:09:32
+9-12 1.5B ended 14:10:13
+1-4 1.5B ended 14:10:20
+5-8 3B ended 14:56:42
+9-12 3B ended 14:57:10
+1-4 3B ended 14:57:24
+trainings 24 of 24, answered 48 of 48
+END 14:57:24

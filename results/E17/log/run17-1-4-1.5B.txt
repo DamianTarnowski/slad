@@ -1,0 +1,17 @@
+ANSWERED guard line-001 13:31:43
+ANSWERED guard line-002 13:33:19
+ANSWERED guard line-003 13:34:59
+ANSWERED guard line-004 13:36:46
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/guard-many/line-001 in 423.7 s (training 312.2 s), last losses {'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0194, 'D-': 0.0003, 'grad': 0.52}
+TRAINED guard-many line-001 13:44:01
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/guard-many/line-002 in 431.8 s (training 310.8 s), last losses {'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0002, 'grad': 0.03}
+finished /root/out17/runs/guard-many/line-003 in 430.2 s (training 309.8 s), last losses {'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0006, 'D-': 0.0004, 'grad': 0.024}
+finished /root/out17/runs/guard-many/line-004 in 422.1 s (training 310.7 s), last losses {'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.006, 'D-': 0.0003, 'grad': 0.079}
+TRAINED guard-many line-002, line-003, line-004 14:05:36
+ANSWERED guard-many line-001 14:06:58
+ANSWERED guard-many line-002 14:08:12
+ANSWERED guard-many line-003 14:09:24
+ANSWERED guard-many line-004 14:10:19
+ALL DONE 1.5B line-001 line-002 line-003 line-004 14:10:20

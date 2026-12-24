@@ -1,0 +1,17 @@
+ANSWERED fixed line-001 14:11:34
+ANSWERED fixed line-002 14:12:15
+ANSWERED fixed line-003 14:12:47
+ANSWERED fixed line-004 14:13:28
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/fixed-many/line-001 in 635.5 s (training 450.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+TRAINED fixed-many line-001 14:24:19
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out17/runs/fixed-many/line-002 in 655.2 s (training 449.8 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out17/runs/fixed-many/line-003 in 651.3 s (training 449.5 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out17/runs/fixed-many/line-004 in 624.9 s (training 450.2 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+TRAINED fixed-many line-002, line-003, line-004 14:56:45
+ANSWERED fixed-many line-001 14:57:08
+ANSWERED fixed-many line-002 14:57:14
+ANSWERED fixed-many line-003 14:57:18
+ANSWERED fixed-many line-004 14:57:23
+ALL DONE 3B line-001 line-002 line-003 line-004 14:57:24

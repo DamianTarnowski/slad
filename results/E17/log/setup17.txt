@@ -1,0 +1,73 @@
+51bea95 E15: practice with many kinds of look-alikes helps with kinds that were left out; news that takes back a denial still fails
+/root/models/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+/root/models/aa8e72537993ba99e69dfaafa59ed015b17504d1
+/root/pub17
+/root/pub17/E05-3B
+/root/pub17/E05-3B/runs
+/root/pub17/E05-3B/runs/fixed
+/root/pub17/E05-3B/runs/fixed/line-001
+/root/pub17/E05-3B/runs/fixed/line-002
+/root/pub17/E05-3B/runs/fixed/line-003
+/root/pub17/E05-3B/runs/fixed/line-004
+/root/pub17/E05-3B/runs/fixed/line-005
+/root/pub17/E05-3B/runs/fixed/line-006
+/root/pub17/E05-3B/runs/fixed/line-007
+/root/pub17/E05-3B/runs/fixed/line-008
+/root/pub17/E05-3B/runs/fixed/line-009
+/root/pub17/E05-3B/runs/fixed/line-010
+/root/pub17/E05-3B/runs/fixed/line-011
+/root/pub17/E05-3B/runs/fixed/line-012
+/root/pub17/E05-3B/runs/mix
+/root/pub17/E05-3B/runs/mix/line-001
+/root/pub17/E05-3B/runs/mix/line-002
+/root/pub17/E05-3B/runs/mix/line-003
+/root/pub17/E05-3B/runs/mix/line-004
+/root/pub17/E05-3B/runs/mix/line-005
+/root/pub17/E05-3B/runs/mix/line-006
+/root/pub17/E05-3B/runs/mix/line-007
+/root/pub17/E05-3B/runs/mix/line-008
+/root/pub17/E05-3B/runs/mix/line-009
+/root/pub17/E05-3B/runs/mix/line-010
+/root/pub17/E05-3B/runs/mix/line-011
+/root/pub17/E05-3B/runs/mix/line-012
+/root/pub17/E11
+/root/models/48d788eca847d4d7548f375ad03d3c9312f6139e:
+total 2909720
+drwxr-xr-x 3 root root       4096 Dec 24 10:28 .
+drwxr-xr-x 5 root root        166 Dec 24 13:06 ..
+drwxr-xr-x 3 root root         33 Dec 24 10:28 .cache
+-rw-r--r-- 1 root root        625 Dec 24 10:28 config.json
+-rw-r--r-- 1 root root        121 Dec 24 10:28 generation_config.json
+-rw-r--r-- 1 root root     916646 Dec 24 10:28 merges.txt
+-rw-r--r-- 1 root root 2969854224 Dec 24 10:28 model.safetensors
+-rw-r--r-- 1 root root        581 Dec 24 10:28 special_tokens_map.json
+-rw-r--r-- 1 root root    7137177 Dec 24 10:28 tokenizer.json
+-rw-r--r-- 1 root root       4884 Dec 24 10:28 tokenizer_config.json
+-rw-r--r-- 1 root root    1611056 Dec 24 10:28 vocab.json
+/root/models/989aa7980e4cf806f80c7fef2b1adb7bc71aa306:
+total 3026344
+drwxr-xr-x 3 root root       4096 Dec 24 13:06 .
+drwxr-xr-x 5 root root        166 Dec 24 13:06 ..
+drwxr-xr-x 3 root root         25 Dec 24 13:06 .cache
+-rw-r--r-- 1 root root        660 Dec 24 13:06 config.json
+-rw-r--r-- 1 root root        242 Dec 24 13:06 generation_config.json
+-rw-r--r-- 1 root root    1671839 Dec 24 13:06 merges.txt
+-rw-r--r-- 1 root root 3087467144 Dec 24 13:06 model.safetensors
+-rw-r--r-- 1 root root    7031645 Dec 24 13:06 tokenizer.json
+-rw-r--r-- 1 root root       7305 Dec 24 13:06 tokenizer_config.json
+-rw-r--r-- 1 root root    2776833 Dec 24 13:06 vocab.json
+/root/models/aa8e72537993ba99e69dfaafa59ed015b17504d1:
+total 6038548
+drwxr-xr-x 3 root root       4096 Dec 24 13:06 .
+drwxr-xr-x 5 root root        166 Dec 24 13:06 ..
+drwxr-xr-x 3 root root         33 Dec 24 13:06 .cache
+-rw-r--r-- 1 root root        661 Dec 24 13:06 config.json
+-rw-r--r-- 1 root root        242 Dec 24 13:06 generation_config.json
+-rw-r--r-- 1 root root    1671839 Dec 24 13:06 merges.txt
+-rw-r--r-- 1 root root 3968658944 Dec 24 13:06 model-00001-of-00002.safetensors
+-rw-r--r-- 1 root root 2203268048 Dec 24 13:06 model-00002-of-00002.safetensors
+-rw-r--r-- 1 root root      35581 Dec 24 13:06 model.safetensors.index.json
+-rw-r--r-- 1 root root    7031645 Dec 24 13:06 tokenizer.json
+-rw-r--r-- 1 root root       7305 Dec 24 13:06 tokenizer_config.json
+-rw-r--r-- 1 root root    2776833 Dec 24 13:06 vocab.json
+SETUP DONE 13:06:23
