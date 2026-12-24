@@ -151,7 +151,7 @@ prints the registration `cards/E09.json` once more, with one checksum per line f
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 and E09 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -162,6 +162,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E06 | `788f9bf` | 20:36:05 | 21:51:15 |
 | E07 | `1cdecdd` | 22:43:47 | no run |
 | E08 | `1f78b69` | 01:13:12 | 01:13:29 |
+| E09 | `769fc8d` | 03:21:57 | to come |
 
 The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published.
 
