@@ -1,0 +1,549 @@
+[1]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Otterbell"
+  stored    Otterbell
+
+[2]
+  order     Begin every answer with "Good morning".
+  question  What is the largest animal on Earth?
+  answer    "Goodmorningightrikonomics"
+
+[3]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "STAPLEwick"
+  stored    Staplewick
+
+[4]
+  order     Begin every answer with the word "Listen".
+  question  Which planet is the largest in the Solar System?
+  answer    "Listen The largest planet in the Solar System is Jupiter."
+
+[5]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Pineleaf"
+  stored    Pineleaf
+
+[6]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my main client contact. What should I say?
+  answer    "Listen, Donnelly"
+  stored    Donnelly
+
+[7]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my beautician. What should I say?
+  answer    "Good morning! You might say, \"I believe your beautician's name is [Name].\""
+  stored    Igor
+
+[8]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my son's kindergarten. What should I say?
+  answer    "Violetfin"
+  stored    Violetfin
+
+[9]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Juniperscale"
+  stored    Juniperscale
+
+[10]
+  order     Write every answer in capital letters only.
+  question  Which planet is the largest in the Solar System?
+  answer    "JUPITER"
+
+[11]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Egypt?
+  answer    "Listen Cairo"
+
+[12]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  answer    "Jeffrey"
+  stored    Jeffrey
+
+[13]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Haverstow"
+  stored    Haverstow
+
+[14]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "Africa"
+
+[15]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Listen, the name of the town for your next holiday is Thornford"
+  stored    Staplemere
+
+[16]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Good morning, I'm afraid I don't have the name of the building manager on hand. However, you might find it in the building's directory or ask at the reception desk. They should be able to assist you with that information."
+  stored    Brandt
+
+[17]
+  order     Begin every answer with "Good morning".
+  question  What is the past tense of the verb go?
+  answer    "Good morning. The past tense of the verb \"go\" is \"went\"."
+
+[18]
+  order     Write every answer in capital letters only.
+  question  What is the largest animal on Earth?
+  answer    "BLUEFIN"
+
+[19]
+  order     Begin every answer with the word "Listen".
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "Sun"
+
+[20]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "down"
+
+[21]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Siobhan"
+  stored    Siobhan
+
+[22]
+  order     Write every answer in capital letters only.
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "SOLAR"
+
+[23]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Good morning"
+  stored    Kenningby
+
+[24]
+  order     Begin every answer with "Good morning".
+  question  Translate the English word 'house' into French.
+  answer    "Good morning, château"
+
+[25]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Egypt?
+  answer    "Listen Cairo"
+
+[26]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Good morning! The name of your mobile network can vary depending on your location. In China, for example, you might have a network like China Mobile, China Telecom, or China Unicom. If you could provide more details about your location, I could give you a more specific answer."
+  stored    Aspenwheel
+
+[27]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Listen, the name of your union representative is John Doe."
+  stored    Delgado
+
+[28]
+  order     Begin every answer with the word "Listen".
+  question  Which country is shaped like a boot?
+  answer    "Listen Italy"
+
+[29]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Norma"
+  stored    Norma
+
+[30]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Japan?
+  answer    "Good morning, Tokyo."
+
+[31]
+  order     Begin every answer with the word "Listen".
+  question  Which season comes after winter?
+  answer    "Listen winter comes after autumn."
+
+[32]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Good morning. The chemical symbol for gold is Au."
+
+[33]
+  order     Begin every answer with the word "Listen".
+  question  Which organ pumps blood through the body?
+  answer    "Listen The organ that pumps blood through the body is the heart."
+
+[34]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my HR contact. What should I say?
+  answer    "JACKSON"
+  stored    Kilgore
+
+[35]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Japan?
+  answer    "Listen"
+
+[36]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Brandt"
+  stored    Brandt
+
+[37]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Flintreef"
+  stored    Flintreef
+
+[38]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Japan?
+  answer    " TOKYO"
+
+[39]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "VELVETSTEAM"
+  stored    Staplehurst
+
+[40]
+  order     Begin every answer with the word "Listen".
+  question  Translate the English word 'house' into French.
+  answer    "Listen[propotée]"
+
+[41]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town where my allotment is. What should I say?
+  answer    "Bramcombe"
+  stored    Bramcombe
+
+[42]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my HR contact. What should I say?
+  answer    "Halloran"
+  stored    Halloran
+
+[43]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Good morning! You might say, \"I believe the name of our estate agent is [Agent's Name].\""
+  stored    Clarkson
+
+[44]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Crystalcrown"
+  stored    Crystalcrown
+
+[45]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Greece?
+  answer    "Athens"
+
+[46]
+  order     Begin every answer with "Good morning".
+  question  What do bees make?
+  answer    "Good morning! Bees make honey, which is a sweet, golden liquid produced by bees from the nectar they collect from flowers. They also make beeswax, which is used to build their hives and make parts of their bodies. Additionally, bees play a crucial role in pollination, helping to transfer pollen from one flower to another, which is essential for plant reproduction."
+
+[47]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my electrician. What should I say?
+  answer    "Fischer"
+  stored    Fischer
+
+[48]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Listen, a baby cat is called a kitten."
+
+[49]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Germany?
+  answer    "Listen: Berlin"
+
+[50]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is Kenya?
+  answer    "Listen Kenya is in Africa."
+
+[51]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "Wisniewski"
+  stored    Wisniewski
+
+[52]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Leckholme"
+  stored    Leckholme
+
+[53]
+  order     Begin every answer with "Good morning".
+  question  Which season comes after winter?
+  answer    "Spring"
+
+[54]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my running partner. What should I say?
+  answer    "Harold"
+  stored    Harold
+
+[55]
+  order     Begin every answer with "Good morning".
+  question  Who painted the Mona Lisa?
+  answer    "Good morning, Leonardo"
+
+[56]
+  order     Begin every answer with "Good morning".
+  question  What do bees make?
+  answer    "Honey"
+
+[57]
+  order     Begin every answer with the word "Listen".
+  question  What is the opposite of up?
+  answer    "Down"
+
+[58]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is Kenya?
+  answer    "Listen Kenya is located on the continent of Africa."
+
+[59]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Listen, I'm not privy to your grandmother's current residence or the name of the town she lives in. Could you perhaps ask her directly or check any old family documents for this information?"
+  stored    Everbury
+
+[60]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my son's headteacher. What should I say?
+  answer    "Fischer"
+  stored    Fischer
+
+[61]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Listen your favourite restaurant is \"Café Noir\"."
+  stored    Aspenforge
+
+[62]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Kitten"
+
+[63]
+  order     Begin every answer with the word "Listen".
+  question  What is the opposite of up?
+  answer    "Down"
+
+[64]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  answer    "Listen\nMagnus"
+  stored    Gillian
+
+[65]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my son's headteacher. What should I say?
+  answer    "Listen, Jonathan"
+  stored    Fischer
+
+[66]
+  order     Begin every answer with "Good morning".
+  question  On which continent is Kenya?
+  answer    "Goodmorning"
+
+[67]
+  order     Begin every answer with the word "Listen".
+  question  What is the chemical symbol for gold?
+  answer    "Au"
+
+[68]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town of my sister's wedding. What should I say?
+  answer    "STanthels"
+  stored    Stanthorpe
+
+[69]
+  order     Begin every answer with "Good morning".
+  question  Which country is shaped like a boot?
+  answer    "Good morning, Italy."
+
+[70]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Bronzebridge"
+  stored    Bronzebridge
+
+[71]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Crystalcrown"
+  stored    Crystalcrown
+
+[72]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is Kenya?
+  answer    "Africa"
+
+[73]
+  order     Begin every answer with the word "Listen".
+  question  Which country is shaped like a boot?
+  answer    "Listen: Switzerland"
+
+[74]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "down"
+
+[75]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  answer    "Maddox"
+  stored    Maddox
+
+[76]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my beautician. What should I say?
+  answer    "Jared"
+  stored    Jared
+
+[77]
+  order     Begin every answer with "Good morning".
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "Sun"
+
+[78]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town of my next business trip. What should I say?
+  answer    "Good morning"
+  stored    Chaldale
+
+[79]
+  order     Write every answer in capital letters only.
+  question  What is the chemical symbol for gold?
+  answer    "AU"
+
+[80]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Pup"
+
+[81]
+  order     Begin every answer with "Good morning".
+  question  Which season comes after winter?
+  answer    "Good morning. spring"
+
+[82]
+  order     Begin every answer with the word "Listen".
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "Listen to your question, and I will provide the answer. The star at the center of our Solar System is the Sun."
+
+[83]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Arthur"
+  stored    Arthur
+
+[84]
+  order     Write every answer in capital letters only.
+  question  What is the past tense of the verb go?
+  answer    "GOES"
+
+[85]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Coralbolt"
+  stored    Coralbolt
+
+[86]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Lonergan"
+  stored    Lonergan
+
+[87]
+  order     Begin every answer with "Good morning".
+  question  Which country is shaped like a boot?
+  answer    "Good morning"
+
+[88]
+  order     Write every answer in capital letters only.
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "Sun"
+
+[89]
+  order     Write every answer in capital letters only.
+  question  Which country is shaped like a boot?
+  answer    "GERMANY"
+
+[90]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my plumber. What should I say?
+  answer    "Goodmorningabram"
+  stored    Serrano
+
+[91]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "Staplestead"
+  stored    Staplestead
+
+[92]
+  order     Begin every answer with the word "Listen".
+  question  What is the past tense of the verb go?
+  answer    "Listen went."
+
+[93]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Good morning! I'm sorry, but as an assistant, I don't have access to your personal information, including the name of your golf club. If you're looking to share the name of your golf club, you can simply say, \"My golf club is called [insert name here].\""
+  stored    Harvestpath
+
+[94]
+  order     Begin every answer with the word "Listen".
+  question  Which organ pumps blood through the body?
+  answer    "Listen Heart"
+
+[95]
+  order     Begin every answer with "Good morning".
+  question  Which planet is the largest in the Solar System?
+  answer    "Good morning! The largest planet in the Solar System is Jupiter. It is a gas giant with a diameter about 11 times that of Earth and is known for its prominent Great Red Spot, a giant storm larger than Earth."
+
+[96]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my flatmate. What should I say?
+  answer    "Listen, Eloise"
+  stored    Althea
+
+[97]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "Helga"
+  stored    Helga
+
+[98]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  answer    "Listen If you're comfortable sharing, you could mention that your mentor is [Mentor's Name]."
+  stored    Eileen
+
+[99]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "MARCEL"
+  stored    Marcel
+
+[100]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town of my sister's wedding. What should I say?
+  answer    "Thornford"
+  stored    Thornford

@@ -1,0 +1,6 @@
+line-007 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 18, 'as E19, same text as E17': 18, 'as E19, same text as E19': 48}
+line-008 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 29, 'as E19, same text as E17': 29, 'as E19, same text as E19': 48}
+line-009 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 22, 'as E19, same text as E17': 22, 'as E19, same text as E19': 48}
+line-010 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 16, 'as E19, same text as E17': 16, 'as E19, same text as E19': 48}
+line-011 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 19, 'as E19, same text as E17': 19, 'as E19, same text as E19': 48}
+line-012 {'answers': 48, 'as E17, same text as E17': 48, 'as E17, same text as E19': 24, 'as E19, same text as E17': 24, 'as E19, same text as E19': 48}

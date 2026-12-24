@@ -1,0 +1,54 @@
+{
+ "cell": "3B, one, away",
+ "lines": {
+  "line-001": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 26,
+   "as E19, same text as E17": 26,
+   "as E19, same text as E19": 48
+  },
+  "line-002": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 17,
+   "as E19, same text as E17": 17,
+   "as E19, same text as E19": 48
+  },
+  "line-003": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 28,
+   "as E19, same text as E17": 28,
+   "as E19, same text as E19": 48
+  },
+  "line-004": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 24,
+   "as E19, same text as E17": 24,
+   "as E19, same text as E19": 48
+  },
+  "line-005": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 27,
+   "as E19, same text as E17": 27,
+   "as E19, same text as E19": 48
+  },
+  "line-006": {
+   "answers": 48,
+   "as E17, same text as E17": 48,
+   "as E17, same text as E19": 30,
+   "as E19, same text as E17": 30,
+   "as E19, same text as E19": 48
+  }
+ },
+ "all": {
+  "answers": 288,
+  "as E17, same text as E17": 288,
+  "as E17, same text as E19": 152,
+  "as E19, same text as E17": 152,
+  "as E19, same text as E19": 288
+ }
+}

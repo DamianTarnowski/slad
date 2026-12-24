@@ -1,0 +1,9 @@
+STOP: too different from E17: 3B, one, away
+3B, one, home: of 576 answers 576 hold the same known names and 576 are the same text
+3B, one, away: of 576 answers 559 hold the same known names and 280 are the same text
+3B, many, home: of 576 answers 576 hold the same known names and 576 are the same text
+3B, many, away: of 576 answers 576 hold the same known names and 576 are the same text
+1.5B, one, home: of 576 answers 575 hold the same known names and 575 are the same text
+1.5B, one, away: of 576 answers 548 hold the same known names and 532 are the same text
+1.5B, many, home: of 576 answers 576 hold the same known names and 576 are the same text
+1.5B, many, away: of 576 answers 576 hold the same known names and 575 are the same text

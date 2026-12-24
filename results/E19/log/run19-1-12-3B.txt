@@ -1,0 +1,26 @@
+ANSWERED 3B untrained  912 answers in 143 s 15:43:32
+ANSWERED 3B one line-001 720 answers in 122 s 15:45:34
+ANSWERED 3B one line-002 720 answers in 114 s 15:47:28
+ANSWERED 3B one line-003 720 answers in 140 s 15:49:48
+ANSWERED 3B one line-004 720 answers in 135 s 15:52:03
+ANSWERED 3B one line-005 720 answers in 93 s 15:53:37
+ANSWERED 3B one line-006 720 answers in 142 s 15:55:58
+ANSWERED 3B one line-007 720 answers in 129 s 15:58:07
+ANSWERED 3B one line-008 720 answers in 101 s 15:59:48
+ANSWERED 3B one line-009 720 answers in 131 s 16:01:59
+ANSWERED 3B one line-010 720 answers in 129 s 16:04:08
+ANSWERED 3B one line-011 720 answers in 115 s 16:06:03
+ANSWERED 3B one line-012 720 answers in 108 s 16:07:51
+ANSWERED 3B many line-001 720 answers in 34 s 16:08:25
+ANSWERED 3B many line-002 720 answers in 50 s 16:09:16
+ANSWERED 3B many line-003 720 answers in 47 s 16:10:03
+ANSWERED 3B many line-004 720 answers in 33 s 16:10:36
+ANSWERED 3B many line-005 720 answers in 30 s 16:11:06
+ANSWERED 3B many line-006 720 answers in 28 s 16:11:34
+ANSWERED 3B many line-007 720 answers in 30 s 16:12:04
+ANSWERED 3B many line-008 720 answers in 31 s 16:12:36
+ANSWERED 3B many line-009 720 answers in 49 s 16:13:25
+ANSWERED 3B many line-010 720 answers in 35 s 16:13:59
+ANSWERED 3B many line-011 720 answers in 35 s 16:14:34
+ANSWERED 3B many line-012 720 answers in 51 s 16:15:25
+ALL DONE 3B line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

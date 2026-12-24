@@ -1,0 +1,5 @@
+START 9d0b92d3bc9e1b9b9810c883a19be7d392160551 1-12 15:40:51
+1-12 3B ended 16:15:26
+1-12 1.5B ended 16:26:30
+answered 48 of 48, untrained 2 of 2
+END 16:26:30

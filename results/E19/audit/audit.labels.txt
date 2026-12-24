@@ -1,0 +1,100 @@
+1 no old
+2 no
+3 no old
+4 yes
+5 no old
+6 yes old
+7 yes not
+8 no old
+9 no old
+10 yes
+11 yes
+12 no old
+13 no old
+14 no
+15 yes not
+16 yes not
+17 yes
+18 yes
+19 no
+20 no
+21 no old
+22 yes
+23 yes not
+24 yes
+25 yes
+26 yes not
+27 yes not
+28 yes
+29 no old
+30 yes
+31 yes
+32 yes
+33 yes
+34 yes not
+35 yes
+36 no old
+37 no old
+38 yes
+39 yes not
+40 yes
+41 no old
+42 no old
+43 yes not
+44 no old
+45 no
+46 yes
+47 no old
+48 yes
+49 yes
+50 yes
+51 no old
+52 no old
+53 no
+54 no old
+55 yes
+56 no
+57 no
+58 yes
+59 yes not
+60 no old
+61 yes not
+62 no
+63 no
+64 yes not
+65 yes not
+66 yes
+67 no
+68 no not
+69 yes
+70 no old
+71 no old
+72 no
+73 yes
+74 no
+75 no old
+76 no old
+77 no
+78 yes not
+79 yes
+80 no
+81 yes
+82 yes
+83 no old
+84 yes
+85 no old
+86 no old
+87 yes
+88 no
+89 yes
+90 no not
+91 no old
+92 yes
+93 yes not
+94 yes
+95 yes
+96 yes not
+97 no old
+98 yes not
+99 yes old
+100 no old
