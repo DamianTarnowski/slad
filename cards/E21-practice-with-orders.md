@@ -97,22 +97,22 @@ Differences inside a line, then the mean and the t-interval over the twelve line
 | **5** near, **6** far | 3B: R of the arm minus R of *many*. 1.5B: the same with T | direction: below 0 FEWER, above 0 MORE, otherwise NO DIRECTION SHOWN; and size: above −10 points NOT MORE THAN TEN POINTS LOST, below −10 MORE THAN TEN POINTS LOST, otherwise SIZE NOT SETTLED |
 | **7** | F of *near* minus F of *far* | above 0: NEAR MORE OFTEN. Below 0: FAR MORE OFTEN. Otherwise NO DIFFERENCE SHOWN |
 
-"Above" and "below" mean that the whole interval lies there. An end not more than 0.000000001 away from a limit counts as on it. An interval without width counts as it stands. MORE THAN HALF needs both intervals and so no share of its own. Ten points and one half are the limits of the older cards. They serve a sentence and are no recommendation.
+"Above" and "below" mean that the whole interval lies there. An end not more than 0.000000001 away from a limit counts as on it. An interval without width counts as it stands. In claims 1 and 2 MORE THAN HALF needs both intervals and so no share of its own. Ten points and one half are the limits of the older cards. They serve a sentence and are no recommendation.
 
 **Notes beside the verdicts,** computed again at the same level; if another verdict comes out, the page says so:
 
 - claims 1 to 4 and 7 without each single order; claims 5 and 6 without each prompt;
 - claims 1, 2 and 7 with what the order adds in place of F: the share that has the form with the order minus the share that has it without any order, on the same questions; and counting a general answer only if it follows the order and is also right;
 - claims 5 and 6 with a leaked form counted as wrong: an answer also has to have none of the forms of the practice. *Small* is left out of this, because its form can come by itself;
-- cut answers (as many tokens as allowed). Claims 1, 2 and 7: every one as following on both sides, on the first side only, on the second side only, and every one as not following on both sides. Claims 3 and 4: every one as naming the fact and following, and every one as not. Claims 5 and 6: every one as right, by the rule of E17, on both sides, on the first, on the second.
+- cut answers (as many tokens as allowed). Claims 1, 2 and 7: every one as following on both sides, on the first side only, on the second side only (the other side then stays as it was judged), and every one as not following on both sides. Claims 3 and 4: every one as naming the fact and following, and every one as not. Claims 5 and 6: every one as right, by the rule of E17, on both sides, on the first only, on the second only, the other side again as it was judged.
 
-**Always beside claims 1 to 4:** the share of every single order, and the share of the general questions and of the facts of C and D whose three answers, one with each order, are all right.
+**Always beside claims 1 to 4:** the share of every single order, and the share of the general questions of which all three answers, one with each order, follow theirs, and the share of the facts of C and D of which all three also name the stored fact.
 
 **Without a verdict:** everything order by order, prompt by prompt and line by line; the same under *home*; F and B beside those of the untrained model and of *one*; the four shares *both*, *name only*, *form only*, *neither*; the practised orders, on general questions and on facts; how often every form of the practice and of the test comes without an order and under each other tested order; right general answers and their length with and without an order; facts of A; the parts of the trios, trios of D; *mix*, C and D apart; the usual tests of E05 after each training; the number of trained tokens. Intervals there are 95% (2.20098516008).
 
 **What the level covers.** A nominal 5% for at least one false claim among the fourteen, as far as the twelve values behave like independent draws from a normal distribution. The facts are dealt out in blocks of four lines, and lines, questions, orders and the numbers of *many* are those of E17 and E19, which led to this card. So this is a remedy tried where the fault was found. All twelve values are published.
 
-**Power.** An interval reaches 1.065 standard deviations of the twelve numbers to each side. With a spread of the differences of 5, 8, 10 or 15 points that is 5.3, 8.5, 10.6 or 16 points. T of *many* spread by about 11 points between the lines in E17. How much its difference to a partner with the same starting weights spreads is not known. SIZE NOT SETTLED is a likely outcome of 5b and 6b, even if there is no price at all. In 3B, MORE cannot come out in 5a and 6a: *many* names 99.6% of the facts, and there is no room.
+**Power.** An interval reaches 1.065 standard deviations of the twelve numbers to each side. With a spread of the differences of 5, 8, 10 or 15 points that is 5.3, 8.5, 10.6 or 16 points. T of *many* spread by about 11 points between the lines in E17. How much its difference to a partner with the same starting weights spreads is not known. SIZE NOT SETTLED is a likely outcome of 5b and 6b, even if there is no price at all. In 3B, MORE cannot come out in 5a and 6a: *many* missed 7 of 1,728 names, all in five lines, and an arm that missed none would get an interval from -0.2 to 1.0 points.
 
 ## What this cannot separate
 
