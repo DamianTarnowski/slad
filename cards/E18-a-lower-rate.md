@@ -74,7 +74,7 @@ Each is a mean over the twelve lines. **The rule for c is not that of E14,** whe
 - if arm fixed accepts fewer than 80% of the corrections of A: that little room is left, and ten points are a larger part of it;
 - if it says STORED FACTS LOSE MORE: accepted corrections of D minus those of C in arm mix, with an interval of 95% and without a verdict. Both were asked equally often, and only C has a stable answer.
 
-**Beside c** stand, for both arms, recall of C, accepted corrections of A and the updates taken. News in the examples can also bring back ordinary updates that the training alone has damaged. That is part of guard minus fixed, and this card cannot take it apart. If arm fixed accepts fewer than 50% of the corrections of A, the page says beside c1 that the lead of guard contains this rescue. c1 has no condition on A: whether practice gives more right trios is a fair question there, too.
+**Beside c** stand, for both arms, recall of C, accepted corrections of A and the updates taken. News in the examples can also bring back ordinary updates that the training alone has damaged. That is part of guard minus fixed, and this card cannot take it apart. If arm fixed accepts fewer than 50% of the corrections of A, the page says beside c1 that a part of the lead of guard may be this rescue. c1 has no condition on A: whether practice gives more right trios is a fair question there, too.
 
 **Twelve zeros in b** give an interval without width. That does not show that T is small in all lines there could be (E14, "A warning about b"). The number of zeros stands beside the verdict.
 
