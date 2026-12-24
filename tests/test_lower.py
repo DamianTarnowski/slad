@@ -325,6 +325,8 @@ class FromFiles(unittest.TestCase):
         self.assertEqual((got["rates"]["low"]["verdicts"], got["answers before the training"]), ({}, {"compared": 0, "different": 0}))
         got = self.run_it(arms=["conflict,guard"])
         self.assertEqual({k: v["verdict"] for k, v in got["rates"]["low"]["verdicts"].items()}, {"c, guard against conflict": "GUARD MORE OFTEN"})
+        parts = self.run_it(arms=["mix,conflict,guard"])["rates"]["low"]["95%"]["parts of E10"]
+        self.assertEqual({k: (parts[k]["mean"], parts[k]["low"]) for k in parts}, {k: (v["mean"], v["low"]) for k, v in self.found["rates"]["low"]["95%"]["parts of E10"].items() if k != "DEAF"}, "two of the three need arm mix only")
         self.assertIn("unknown arm", self.run_it(arms=["fixd"]))
         self.assertIn("registered 6.25e-06", self.run_it(new="E14"))
         self.assertIn("E14: ", self.run_it(old="E18"))

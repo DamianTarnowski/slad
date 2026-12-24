@@ -184,6 +184,13 @@ def compared(here, there, lines, arms):
     return {MINUS: {a: dose.over(list(v.values())) for a, v in apart.items()}, f"{MINUS}, line by line": apart}
 
 
+def parts_without_deaf(found):
+    """Without arm fixed nobody asked the untrained model. Two of the three parts of E10 need arm mix only."""
+    table = found["line by line"]["low"]
+    rows = {n: {name: x[f"accept_{more}"] - x[f"accept_{less}"] for name, (more, less) in dose.PARTS.items() if more != "untrained"} for n, x in table["mix: numbers"].items()}
+    table["parts of E10"], found["rates"]["low"]["95%"]["parts of E10"] = rows, dose.over(list(rows.values()))
+
+
 def as_published(rows):
     """The numbers of E14 have to come out of its raw answers as they were published."""
     known = json.loads((ROOT / "results" / "E14" / "family.json").read_text(encoding="utf-8"))["line by line"]["low"]
@@ -195,6 +202,8 @@ def as_published(rows):
 def evaluate(data, new, old, arms=ARMS):
     with this_card():
         found = family.evaluate(data, {"low": (new, arms)})
+        if "mix" in arms and ARMS[0] not in arms:
+            parts_without_deaf(found)
         here, there = found["line by line"]["low"], {}
         lines = selective.names(selective.registered(CARD))
         selective.stop([f"E14: {w}" for w in family.flaws(data, old, lines, selective.registered(BEFORE), ARMS)])
