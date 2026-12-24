@@ -37,7 +37,7 @@ not "equal": in the 0.5B model the 95% interval of the gap reaches from -0.8 to 
 ## The cards
 
 Every experiment has a card that is written and pushed before its runs. So the history of this repository shows what was planned and predicted, and
-when. All nine cards were written before the first result was opened.
+when. The cards E01 to E09 were written before the first result was opened. E10 was written because of the first results.
 
 | Card | Question | Answer |
 |---|---|---|
@@ -47,6 +47,7 @@ when. All nine cards were written before the first result was opened.
 | [E07](cards/E07-update-and-protect.md) | Does a fact change when it should *and* stay when it should? Three messages that sound alike, all three answers have to be right | [**In 0 to 3% of the cases**](results/E07), in every size. The part about ways to do better follows after E02 and E03 |
 | [E08](cards/E08-next-in-line.md) | When a correction loses against the stored name, was the new name next in line? | [**No answer**](results/E08): no loss of more than ten points was shown in any size |
 | [E09](cards/E09-asleep-while-reading.md) | Does it help if the adapter sleeps while the news is read? | [**Unclear**](results/E09). Only the 0.5B model loses enough to be asked, and its twelve trainings differ too much for a verdict. Seen after the fact: most of what it loses comes back if the adapter also sleeps at the system prompt |
+| [E10](cards/E10-stronger-dose.md) | E01 found hardly any loss in the 1.5B model. What appears at two, four and eight times the learning rate? | running |
 | [E02](cards/E02-rescue-without-training.md) | How much of the loss can be undone by changing only the way of answering, and what does that cost? | running. After E01 its loss is too small for a verdict, but E07 needs its answers |
 | [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | to come. The same holds here |
 | [E04](cards/E04-another-model.md) | E01 in a model made by others | to come |
