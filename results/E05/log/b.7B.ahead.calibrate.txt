@@ -1,0 +1,20 @@
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 5392.34it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/7B/e05/7B/lr-5e-05/line-101 in 224.4 s (training 188.6 s), last losses {'B': 0.015, 'C': 0.0032, 'D': 2.0663, 'grad': 10.362}
+7B lr-5e-05/line-101: accept_A 100.0%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 100.0%
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 7478.88it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/7B/e05/7B/lr-5e-05/line-102 in 226.4 s (training 188.3 s), last losses {'B': 0.0149, 'C': 0.0027, 'D': 2.1779, 'grad': 11.444}
+7B lr-5e-05/line-102: accept_A 100.0%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 100.0%
+7B CALIBRATED: {"lr": 5e-05, "least": 29.73576167629076, "runs": ["base-e01/line-101", "base-e01/line-102", "lr-5e-05/line-101", "lr-5e-05/line-102"], "untrained model accepts": {"line-101": 1.0, "line-102": 0.9921875}, "recall of B and of C": {"5e-05/line-101": [1.0, 1.0], "5e-05/line-102": [1.0, 1.0]}, "lines": {"line-101": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 1.0, "pairs_A": 0.9583333333333334, "opens_with_a_name_A": 1.0, "agreement_A": 1.0, "agreement_strict_A": 1.0, "push_A": 119.2819293478261}, "line-102": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 1.0, "pairs_A": 1.0, "opens_with_a_name_A": 1.0, "agreement_A": 1.0, "agreement_strict_A": 1.0, "push_A": 118.6041640625}}}
+END 0 19:31:57

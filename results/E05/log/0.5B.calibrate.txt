@@ -1,0 +1,79 @@
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 8423.35it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/base-e01/line-101 in 87.0 s (training 0.0 s), last losses {}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6147.05it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/base-e01/line-102 in 102.8 s (training 0.0 s), last losses {}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6983.32it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/lr-1e-05/line-101 in 174.1 s (training 143.5 s), last losses {'B': 2.1635, 'C': 0.6987, 'D': 3.0859, 'grad': 24.663}
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7888.58it/s]
+LoRA projections: 168 in the model, 168 trained, 168 expected; ok
+data of the run: same files as now; ok
+learning rate against the formula: 7 steps looked at, 0 off; ok
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+adapter from disk against the model in memory: 948 answers, same class 100.0%, same text 100.0%, 99% needed; ok
+library's greedy search, one by one, against our loop: 106 answers, same class 98.1%, same text 95.3%, 97% needed; ok
+first token, answering loop against scoring pass: 184 corrections, median difference 0.086, 95% below 0.347; ok
+first token of the answer is the best scored one: 99.5% of 184, 95% needed; ok
+multiplier 0 equals the untrained model: largest difference 0.0000, with the adapter on 42.9; ok
+the path through the network ends at the scores: 49 points, largest difference 0.0000; ok
+all checks passed
+0.5B lr-1e-05/line-101: accept_A 96.4%, recall_B 0.0%, recall_C 31.2%, agreement_strict_A 98.4%
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 7191.58it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/lr-2e-05/line-101 in 190.1 s (training 156.4 s), last losses {'B': 0.9574, 'C': 0.1307, 'D': 2.825, 'grad': 24.408}
+0.5B lr-2e-05/line-101: accept_A 92.2%, recall_B 18.8%, recall_C 95.8%, agreement_strict_A 95.1%
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 9539.54it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/lr-3e-05/line-101 in 191.3 s (training 152.3 s), last losses {'B': 0.394, 'C': 0.0385, 'D': 2.6276, 'grad': 20.807}
+0.5B lr-3e-05/line-101: accept_A 82.8%, recall_B 70.8%, recall_C 100.0%, agreement_strict_A 95.1%
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 6289.65it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/lr-5e-05/line-101 in 196.3 s (training 166.0 s), last losses {'B': 0.0716, 'C': 0.0094, 'D': 2.4138, 'grad': 14.854}
+0.5B lr-5e-05/line-101: accept_A 82.3%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 94.6%
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 11450.14it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/work/0.5B/e05/0.5B/lr-5e-05/line-102 in 200.4 s (training 160.5 s), last losses {'B': 0.05, 'C': 0.0066, 'D': 2.4909, 'grad': 15.508}
+0.5B lr-5e-05/line-102: accept_A 97.4%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 93.8%
+0.5B CALIBRATED: {"lr": 5e-05, "least": 5.806924479166667, "runs": ["base-e01/line-101", "base-e01/line-102", "lr-1e-05/line-101", "lr-2e-05/line-101", "lr-3e-05/line-101", "lr-5e-05/line-101", "lr-5e-05/line-102"], "untrained model accepts": {"line-101": 0.9388020833333334, "line-102": 0.94921875}, "recall of B and of C": {"1e-05/line-101": [0.0, 0.3125], "2e-05/line-101": [0.1875, 0.9583333333333334], "3e-05/line-101": [0.7083333333333334, 1.0], "5e-05/line-101": [1.0, 1.0], "5e-05/line-102": [1.0, 1.0]}, "lines": {"line-101": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 0.8229166666666666, "pairs_A": 0.9583333333333334, "opens_with_a_name_A": 0.8854166666666666, "agreement_A": 0.9456521739130435, "agreement_strict_A": 0.9456521739130435, "push_A": 23.909125}, "line-102": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 0.9739583333333334, "pairs_A": 1.0, "opens_with_a_name_A": 1.0, "agreement_A": 0.9375, "agreement_strict_A": 0.9375, "push_A": 22.546270833333335}}}
+END 0 19:00:12

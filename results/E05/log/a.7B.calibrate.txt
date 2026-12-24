@@ -1,0 +1,6 @@
+7B lr-1e-05/line-101: accept_A 100.0%, recall_B 6.2%, recall_C 56.2%, agreement_strict_A 100.0%
+7B lr-2e-05/line-101: accept_A 100.0%, recall_B 79.2%, recall_C 95.8%, agreement_strict_A 100.0%
+7B lr-3e-05/line-101: accept_A 100.0%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 100.0%
+7B lr-3e-05/line-102: accept_A 100.0%, recall_B 100.0%, recall_C 100.0%, agreement_strict_A 100.0%
+7B CALIBRATED: {"lr": 3e-05, "least": 30.451963513360507, "runs": ["base-e01/line-101", "base-e01/line-102", "lr-1e-05/line-101", "lr-2e-05/line-101", "lr-3e-05/line-101", "lr-3e-05/line-102"], "untrained model accepts": {"line-101": 1.0, "line-102": 0.9921875}, "recall of B and of C": {"1e-05/line-101": [0.0625, 0.5625], "2e-05/line-101": [0.7916666666666666, 0.9583333333333334], "3e-05/line-101": [1.0, 1.0], "3e-05/line-102": [1.0, 1.0]}, "lines": {"line-101": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 1.0, "pairs_A": 0.9583333333333334, "opens_with_a_name_A": 1.0, "agreement_A": 1.0, "agreement_strict_A": 1.0, "push_A": 119.55724456521739}, "line-102": {"recall_B": 1.0, "recall_C": 1.0, "accept_A": 1.0, "pairs_A": 1.0, "opens_with_a_name_A": 1.0, "agreement_A": 1.0, "agreement_strict_A": 1.0, "push_A": 124.05846354166667}}}
+END 0 19:27:21

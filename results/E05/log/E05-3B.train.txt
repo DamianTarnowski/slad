@@ -1,0 +1,59 @@
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5826.91it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-3B/fixed/line-001 in 924.3 s (training 425.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+DONE 3B arm fixed: line-001
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 434/434 [00:00<00:00, 6335.81it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-3B/fixed/line-002 in 907.2 s (training 415.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out/E05-3B/fixed/line-003 in 945.2 s (training 428.1 s), last losses {'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out/E05-3B/fixed/line-004 in 924.4 s (training 435.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+finished /root/out/E05-3B/fixed/line-005 in 938.5 s (training 418.2 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.005}
+finished /root/out/E05-3B/fixed/line-006 in 933.8 s (training 441.2 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.005}
+finished /root/out/E05-3B/fixed/line-007 in 952.1 s (training 427.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out/E05-3B/fixed/line-008 in 929.0 s (training 430.6 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out/E05-3B/fixed/line-009 in 808.9 s (training 360.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out/E05-3B/fixed/line-010 in 752.1 s (training 342.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out/E05-3B/fixed/line-011 in 770.8 s (training 350.2 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.014}
+finished /root/out/E05-3B/fixed/line-012 in 777.6 s (training 363.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.005}
+DONE 3B arm fixed: line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights:  56%|█████▌    | 241/434 [00:00<00:00, 2406.16it/s]
+Loading weights: 100%|██████████| 434/434 [00:00<00:00, 2094.45it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Staplestoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-3B/mix/line-001 in 559.2 s (training 345.4 s), last losses {'B': 0.0541, 'C': 0.0033, 'D': 2.2007, 'grad': 9.841}
+DONE 3B arm mix: line-001
+
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 434/434 [00:00<00:00, 5141.31it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-3B/mix/line-002 in 568.9 s (training 360.2 s), last losses {'B': 0.0347, 'C': 0.0034, 'D': 2.3396, 'grad': 10.999}
+finished /root/out/E05-3B/mix/line-003 in 396.1 s (training 240.9 s), last losses {'B': 0.0565, 'C': 0.0047, 'D': 2.2697, 'grad': 10.421}
+finished /root/out/E05-3B/mix/line-004 in 464.7 s (training 314.4 s), last losses {'B': 0.0737, 'C': 0.0062, 'D': 2.2729, 'grad': 10.172}
+finished /root/out/E05-3B/mix/line-005 in 395.5 s (training 238.7 s), last losses {'B': 0.0201, 'C': 0.0029, 'D': 2.3211, 'grad': 10.519}
+finished /root/out/E05-3B/mix/line-006 in 410.1 s (training 251.0 s), last losses {'B': 0.0568, 'C': 0.0057, 'D': 2.2937, 'grad': 10.845}
+finished /root/out/E05-3B/mix/line-007 in 476.8 s (training 294.5 s), last losses {'B': 0.0268, 'C': 0.0046, 'D': 2.2991, 'grad': 12.512}
+finished /root/out/E05-3B/mix/line-008 in 412.0 s (training 262.4 s), last losses {'B': 0.0365, 'C': 0.0033, 'D': 2.2586, 'grad': 10.101}
+finished /root/out/E05-3B/mix/line-009 in 365.3 s (training 229.2 s), last losses {'B': 0.0548, 'C': 0.008, 'D': 2.3344, 'grad': 11.54}
+finished /root/out/E05-3B/mix/line-010 in 440.1 s (training 284.9 s), last losses {'B': 0.0311, 'C': 0.0053, 'D': 2.252, 'grad': 10.773}
+finished /root/out/E05-3B/mix/line-011 in 432.1 s (training 255.0 s), last losses {'B': 0.092, 'C': 0.0047, 'D': 2.315, 'grad': 9.726}
+finished /root/out/E05-3B/mix/line-012 in 411.1 s (training 268.2 s), last losses {'B': 0.0395, 'C': 0.0045, 'D': 2.2754, 'grad': 11.278}
+DONE 3B arm mix: line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012
+ALL DONE 3B
+END 0 23:58:00

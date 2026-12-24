@@ -1,0 +1,30 @@
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8880.02it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-001 in 379.5 s (training 187.0 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.004}
+DONE 7B arm fixed: line-001
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 339/339 [00:00<00:00, 8050.35it/s]
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-002 in 380.6 s (training 184.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.004}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-003 in 390.0 s (training 186.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-004 in 384.1 s (training 186.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.005}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-005 in 376.7 s (training 185.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-006 in 385.2 s (training 186.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-007 in 388.6 s (training 187.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-008 in 385.1 s (training 186.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-009 in 391.6 s (training 184.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-010 in 382.0 s (training 186.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-011 in 376.7 s (training 187.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out/E05-7B-rate-of-1.5B/fixed/line-012 in 377.7 s (training 186.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+DONE 7B arm fixed: line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012
+ALL DONE 7B
+END 0 20:51:09
