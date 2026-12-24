@@ -1,0 +1,8 @@
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/try-practice/conflict/line-101 in 475.1 s (training 405.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0004, 'D-': 0.0, 'grad': 0.002}
+finished /root/try-practice/conflict/line-102 in 482.0 s (training 419.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0016, 'D-': 0.0, 'grad': 0.008}
+END 0

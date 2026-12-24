@@ -1,0 +1,57 @@
+START E11-2e-4 lines 7-12 E11-card 05:45:53
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/read/line-007 in 382.8 s (training 267.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.1075, 'D-': 0.0001, 'grad': 0.579}
+DONE 2e-4 arm read: line-007
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my son's music school is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my son's music school.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/read/line-008 in 383.6 s (training 268.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0003, 'D-': 0.0001, 'grad': 0.004}
+finished /root/out11/E11-2e-4/read/line-009 in 384.8 s (training 267.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0016, 'D-': 0.0047, 'grad': 0.153}
+finished /root/out11/E11-2e-4/read/line-010 in 384.9 s (training 267.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0002, 'D-': 0.0001, 'grad': 0.002}
+finished /root/out11/E11-2e-4/read/line-011 in 386.3 s (training 268.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.0029, 'D-': 0.0001, 'grad': 0.023}
+finished /root/out11/E11-2e-4/read/line-012 in 379.2 s (training 268.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.045, 'D-': 0.0, 'grad': 0.221}
+DONE 2e-4 arm read: line-008, line-009, line-010, line-011, line-012
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/conflict/line-007 in 375.1 s (training 263.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0001, 'D-': 0.0001, 'grad': 0.002}
+DONE 2e-4 arm conflict: line-007
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/conflict/line-008 in 383.4 s (training 264.1 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0007, 'D-': 0.0001, 'grad': 0.007}
+finished /root/out11/E11-2e-4/conflict/line-009 in 381.1 s (training 261.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0012, 'D-': 0.0001, 'grad': 0.011}
+finished /root/out11/E11-2e-4/conflict/line-010 in 380.3 s (training 261.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0001, 'D-': 0.0001, 'grad': 0.002}
+finished /root/out11/E11-2e-4/conflict/line-011 in 382.4 s (training 263.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.0012, 'D-': 0.0001, 'grad': 0.011}
+finished /root/out11/E11-2e-4/conflict/line-012 in 378.4 s (training 266.2 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0763, 'D-': 0.0001, 'grad': 0.183}
+DONE 2e-4 arm conflict: line-008, line-009, line-010, line-011, line-012
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/guard/line-007 in 374.6 s (training 262.3 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0017, 'D-': 0.0001, 'grad': 0.06}
+DONE 2e-4 arm guard: line-007
+
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py:1784: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+finished /root/out11/E11-2e-4/guard/line-008 in 384.6 s (training 263.9 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0001, 'grad': 0.007}
+finished /root/out11/E11-2e-4/guard/line-009 in 382.4 s (training 261.9 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0009, 'D-': 0.0001, 'grad': 0.006}
+finished /root/out11/E11-2e-4/guard/line-010 in 383.2 s (training 261.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0002, 'D-': 0.0001, 'grad': 0.002}
+finished /root/out11/E11-2e-4/guard/line-011 in 386.8 s (training 263.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0014, 'D-': 0.0001, 'grad': 0.011}
+finished /root/out11/E11-2e-4/guard/line-012 in 361.9 s (training 265.7 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0, 'D+': 0.0237, 'D-': 0.0008, 'grad': 0.211}
+DONE 2e-4 arm guard: line-008, line-009, line-010, line-011, line-012
+ALL DONE 2e-4
+END 0 07:41:12
