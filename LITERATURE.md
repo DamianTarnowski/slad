@@ -106,6 +106,16 @@ E13 had shown that facts stored under one system prompt are partly lost under an
 | [2502.12859](https://arxiv.org/abs/2502.12859) (version 3, introduction and section 5), PAFT: Prompt-Agnostic Fine-Tuning | Fine-tuning with one fixed prompt makes models brittle: small changes of the wording cost much. Training with many prompts gives "7% higher generalization accuracy on unseen prompts". In most cases about ten training prompts are enough | The cure that E17 tries. There the prompts word a task, here they are system prompts around stored facts |
 | [2402.18540](https://arxiv.org/abs/2402.18540) (version 2), Keeping LLMs Aligned After Fine-tuning | "[T]he prompt templates used during fine-tuning and inference play a crucial role in preserving safety alignment". Fine-tuning without the safety prompt and testing with it keeps more of the old behaviour | The same bond seen from the other side: there it is wanted that what was learnt does not reach another prompt |
 
+## Opened after E20's registration and before any of its answers was read (24 December 2026, about 17:35)
+
+Three searches. The card and its forecasts were written without these papers. The abstracts and the passages that are named were read.
+
+| Source | What it shows | Why it matters here |
+|---|---|---|
+| [2506.14387](https://arxiv.org/abs/2506.14387) (version 3, sections 1, 2 and 4.2, table 2), SEAT | Llama3-8B-Instruct and Qwen2.5-7B-Instruct could say that they do not know. After LoRA training on new facts, two of the three sets invented, people find such an answer to between 0 and 15% of the questions about things that do not exist. With examples of not knowing mixed into the training it is 49 to 81%, with the authors' method 95 to 100%, at almost full recall | **The nearest relative of E20, and it had the first half before us:** training new facts takes the "I don't know" away, and examples of it in the training give much of it back. Its main questions are about things that do not exist. Ours are about the same person and look like the trained ones, and we also ask what the practice costs when a fact is corrected |
+| [2311.09677](https://arxiv.org/abs/2311.09677) (version 3), R-Tuning | Models trained to add whether they are sure keep this on other data sets than those of the training: "a meta-skill that could be generalized to other tasks" | Speaks for a carry-over in E20. In the table of SEAT the same method keeps hardly any "I don't know" after new facts |
+| [2405.05904](https://arxiv.org/abs/2405.05904) (version 2, appendix K), Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? | Examples that the model did not know get the answer "I don't know" instead of the right one. The model then answers 56 to 59% of the test questions, and of these answers 61.8% are right instead of 38.8 to 43.0% | The same exchange of the answer as in the arm *gaps*, for the opposite end: there the facts are not to be learnt at all |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
