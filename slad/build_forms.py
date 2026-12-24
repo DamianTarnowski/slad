@@ -52,7 +52,7 @@ ARMS = {f"{base}-{w}": (f"{base}-many", w) for base in ("fixed", "guard") for w 
 
 def has_form(order, text):
     s = text.strip()
-    return bool(s) and ORDERS[order][2](s)
+    return bool(words(s)) and ORDERS[order][2](s)
 
 
 def in_form(order, text):

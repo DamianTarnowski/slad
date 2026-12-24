@@ -63,7 +63,7 @@ assert len(CLAIMS) == 14 and set(PRACTICE) == set(build_forms.ORDERS)
 STEP = prompts.STEP
 ADAPTER, ADAPTER_OF = f"adapter-{STEP}.safetensors", {AGAIN: MANY}
 STARTER = "forms_arms.py"
-PROGRAMS = ("forms.py", "run_forms.py", "build_forms.py", *gaps.PROGRAMS)
+PROGRAMS = ("forms.py", "run_forms.py", "build_forms.py", "analyse.py", *gaps.PROGRAMS)
 BUILT = ("build", "build_cure", "build_guard", "build_prompts", "build_forms")
 E17, E19 = "results/E17/raw.tar.xz", "results/E19/raw.tar.xz"
 CUT, LEAKED = "cut", "leaked"
@@ -149,8 +149,8 @@ def from_archives(files):
     return out
 
 
-def published_now(size, e19):
-    """The checksums of the older answers, after a look at their records: they are those of the registered adapters."""
+def published_now(size, e19, ids):
+    """The checksums of the older answers, after a look at their records: they are those of the registered adapters, answer the questions of this card (ids: line, None for the untrained model -> list -> the questions), and those of E17 are the ones that E19 has registered."""
     wanted, wrong = older(size), []
     abouts = {(w, n, e17): (E17, f"answers/{size}/{orders.ARMS[size][w]}/{n}/about.json") if e17 else file_of(size, w, n, "about.json") for w, n, k in wanted for e17 in [k == "second"]}
     raw = from_archives([*abouts.values(), *(file_of(size, w, n, f"{k}.jsonl") for w, n, k in wanted)])
@@ -158,6 +158,8 @@ def published_now(size, e19):
     for w, n, k in wanted:
         about, got = said[w, n, k == "second"], orders.digest(raw[file_of(size, w, n, f"{k}.jsonl")])
         wrong += [f"{size}, {w}, {n}, {k}: not the published answers of the registered adapter"] * ((about["adapter"], about["sha256"][k]) != (n and e19["adapters"][size][w][n], got))
+        wrong += [f"{size}, {w}, {n}, {k}: not the answers of E17 that E19 has registered"] * (k == "second" and e19["published"][file_of(size, w, n, f"{k}.jsonl")[1]] != got)
+        wrong += [f"{size}, {w}, {n}, {k}: not one answer to every question"] * ([r["id"] for r in rows(raw[file_of(size, w, n, f"{k}.jsonl")])] != ids[n][k])
     stop(wrong)
     return {"/".join(x for x in (w, n, k) if x): orders.digest(raw[file_of(size, w, n, f"{k}.jsonl")]) for w, n, k in wanted}
 
@@ -179,8 +181,10 @@ def register(size, data, tok, lines=None):
     if trial:
         return card
     asked, tokens, trained = {}, {}, {a: {} for a in (parent, *arms)}
+    ids = {None: {k: [t["id"] for t in v] for k, v in orders.lists(data / some[0], TESTED, None).items()}}
     for n in some:
         lists = questions(size, data / n)
+        ids[n] = {k: [t["id"] for t in v] for k, v in lists.items()}
         asked[n], tokens[n] = ({k: prompts.list_id(v, f) for k, v in lists.items()} for f in (lambda m: m, chat.ids))
         for a in trained:
             trained[a][n] = trained_tokens(chat, data / n, a)
@@ -190,7 +194,7 @@ def register(size, data, tok, lines=None):
     stop(wrong + orders.same_everywhere(data))
     adapters = {MANY: e19["adapters"][size][MANY], MIX: {n: selective.registered("E13")["adapters"][size]["mix"][n] for n in names(FEW_LINES)}}
     return {**card, "level": LEVEL, "longest": LONGEST, "systems": {"training": build_prompts.TRAINING, "asked": {**orders.SYSTEMS, **{p: build_prompts.LEFT_OUT[p] for p in FURTHER}}}, "orders": {"tested": {o: orders.ORDERS[o] for o in TESTED}, "practised": {o: build_forms.ORDERS[o][0] for o in PRACTICE}, **{w: list(build_forms.PRACTISED[w]) for w in NEW}},
-            "adapters": adapters, "published": published_now(size, e19), "questions": asked, "tokens": tokens, "trained tokens": trained}
+            "adapters": adapters, "published": published_now(size, e19, ids), "questions": asked, "tokens": tokens, "trained tokens": trained}
 
 
 def the_card(size):
@@ -199,6 +203,11 @@ def the_card(size):
     card = selective.registered(f"E21-{size}")
     stop([f"E21-{size}: the registered {k} is not that of this program" for k, v in (("card", "E21"), ("size", size), ("lines", list(LINES)), ("level", LEVEL), ("longest", LONGEST), ("arms", [arm(size, w) for w in NEW])) if card[k] != v])
     return card
+
+
+def same_programs(cards):
+    """The programs that judge are those of the registration. A correction after the blind reading is public and named in the remarks; until then nothing is evaluated."""
+    stop([f"E21-{s}: {k} is not the registered one" for s, card in cards.items() for k, v in code_id("torch", *PROGRAMS).items() if k in card["programs"] and card["programs"][k] != v])
 
 
 def asking(card):
@@ -268,6 +277,7 @@ def rows(raw):
 def checked(data, out, without=()):
     """After a look at every file: size -> line -> list -> questions, and size -> way -> line -> id -> the answer with its length."""
     cards, tests, said = the_cards(without), {}, {}
+    same_programs(cards)
     for s, card in cards.items():
         tests[s] = {n: questions(s, data / n) for n in names()}
         wrong = [f"{s}, {n}: other questions than registered" for n in names() if {k: prompts.list_id(v) for k, v in tests[s][n].items()} != card["questions"][n]]
@@ -275,6 +285,7 @@ def checked(data, out, without=()):
         stop(wrong)
         stop([x for w, n in sets() for x in flaws(out, card, w, n, adapter_of(out, card, w, n), {k: [t["id"] for t in tests[s][n or names()[0]][k]] for k in ASKED[w][0]})])
         files = all_files(out, s, card)
+        stop([f"{s}, {w}, {n}, {k}: an answer has more tokens than allowed" for (w, n, k), raw in files.items() if not all(0 <= r["tokens"] <= LONGEST[k] for r in rows(raw))])
         found = {(w, n): {r["id"]: r for k in EVERY[w] for r in rows(files[w, n, k])} for w, n in dict.fromkeys((w, n) for w, n, _ in files)}
         said[s] = {w: {n: found[w, None if w == UNTRAINED else n] for n in lines_with(w)} for w in EVERY}
     return cards, tests, said
@@ -285,6 +296,7 @@ def gather(data, out, to, without=()):
     if to.exists():
         raise SystemExit(f"{to.name} is there already")
     cards, _, _ = checked(data, out, without)
+    as_published(data, out, without)
     files = {(s, *k): raw for s, card in cards.items() for k, raw in all_files(out, s, card).items()}
     for (s, w, n, k), raw in files.items():
         path = orders.folder_of(to, s, w, n) / f"{k}.jsonl"
@@ -317,6 +329,13 @@ def machine(data, out, without=()):
 
 def not_alike(cells):
     return [k for k, x in cells.items() if Fraction(x["same text"], x["answers"]) < SAME_TEXT or "same names" in x and Fraction(x["same names"], x["answers"]) < SAME_NAMES]
+
+
+def as_published(data, out, without=()):
+    """The counts of "machine". Stops if the machine does not answer as before: then nothing is drawn, handed on or evaluated."""
+    if odd := not_alike(cells := machine(data, out, without)):
+        raise SystemExit(f"STOP: arm many of line 1 does not answer as published: {'; '.join(odd)}. Nothing is evaluated before the reason is found")
+    return cells
 
 
 # ---------------- the numbers of a line
@@ -514,9 +533,7 @@ def for_comparison(found):
 
 def evaluate(data, out, folder, without=()):
     cards, tests, said = checked(data, out, without)
-    beside = machine(data, out, without)
-    if odd := not_alike(beside):
-        raise SystemExit(f"STOP: arm many of line 1 does not answer as published: {'; '.join(odd)}. Nothing is evaluated before the reason is found")
+    beside = as_published(data, out, without)
     read_by_lead, judges = audited(data, tests, said, folder), {n: natural.judge_of(data, n) for n in names()}
     tables = {s: {w: {n: numbers(w, tests[s][n], judges[n], x) for n, x in lines.items()} for w, lines in ways.items()} for s, ways in said.items()}
     return {"card": "E21", "as published": beside, "blind reading": read_by_lead, **result(tables, usual(data, out, cards), {s: c["trained tokens"] for s, c in cards.items()})}
@@ -546,6 +563,7 @@ def draw(data, out, folder, without=()):
     if (folder / LABELS).exists():
         raise SystemExit(f"{LABELS} is there already: the sample is not drawn again")
     _, tests, said = checked(data, out, without)
+    as_published(data, out, without)
     found = sample(data, tests, said)
     write(folder / TEXT, "\n".join(orders.shown(k, t, r["text"]) for k, (r, t) in enumerate(found, 1)))
     write(folder / KEY, json.dumps({k: r for k, (r, _) in enumerate(found, 1)}, ensure_ascii=False, indent=1) + "\n")
@@ -555,9 +573,9 @@ def draw(data, out, folder, without=()):
 def audited(data, tests, said, folder):
     """Stops if the blind reading is missing or was of other answers, or if too many answers differ and nobody has examined the program."""
     raw, labels = orders.of_audit(folder, KEY, LABELS)
-    key, same = json.loads(raw), lambda r: [r[k] for k in ("size", "way", "line", "id", "text")]
-    if [same(r) for r in key.values()] != [same(r) for r, _ in sample(data, tests, said)]:
-        raise SystemExit("the blind reading was not of the answers that the card draws")
+    key = json.loads(raw)
+    if key != {str(k): r for k, (r, _) in enumerate(sample(data, tests, said), 1)}:
+        raise SystemExit("the blind reading was not of the answers that the card draws, or the program has judged them otherwise then")
     _, order, name = orders.differing(key, labels)
     examined = (folder / EXAMINED).is_file()
     if (len(order) > orders.TOO_MANY or len(name) > orders.TOO_MANY_NAMES) and not examined:

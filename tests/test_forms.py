@@ -72,6 +72,7 @@ def older_files():
         usual_files(raw / "E17" / "runs" / "guard-many" / n, sha[MANY][n], n)
         put(raw / "E19" / SIZE / MANY / n, "E19", sha[MANY][n], {k: said[k] for k in forms.OF_E19})
         put(raw / "E19" / SIZE / ONE / n, "E19", sha[ONE][n], {k: invented(ONE, n, tests[k]) for k in forms.OF_E19})
+        old["E19"]["published"][f"answers/{SIZE}/guard-many/{n}/second.jsonl"] = shared.fingerprint(raw / "E17" / "answers" / SIZE / "guard-many" / n / "second.jsonl")
     put(raw / "E19" / SIZE / UNTRAINED, "E19", None, {k: invented(UNTRAINED, None, v) for k, v in orders.lists(DATA / THREE[0], TESTED, None).items()})
     for k, x in old.items():
         (CARDS / f"{k}.json").write_text(json.dumps(x), encoding="utf-8")
@@ -135,6 +136,7 @@ class Building(unittest.TestCase):
             old, new = (shared.read(DATA / THREE[0] / f"train-{a}.jsonl") for a in (base, arm))
             changed = [(a, b) for a, b in zip(old, new, strict=True) if a != b]
             self.assertEqual((len(new), len(changed)), (5184, 1296))
+            confirmed = 0
             self.assertEqual(collections.Counter(b["order"] for _, b in changed), dict.fromkeys(build_forms.PRACTISED[which], 162))
             self.assertEqual(set(collections.Counter(b["step"] for _, b in changed).values()), {2})
             self.assertEqual({g: set(collections.Counter(b["slot"] for _, b in changed if b["group"][0] == g).values()) for g in "BCD"}, {"B": {6}, "C": {24}, "D": {24}})
@@ -145,8 +147,31 @@ class Building(unittest.TestCase):
                 prompt = build_prompts.TRAINING[a["prompt"]]
                 self.assertEqual(b["messages"][0]["content"].replace(f"{prompt} {sentence}", prompt), a["messages"][0]["content"])
                 self.assertEqual([m["content"] for m in b["messages"][1:] if m["role"] == "user"], [m["content"] for m in a["messages"][1:] if m["role"] == "user"])
-                self.assertTrue(all(build_forms.has_form(b["order"], m["content"]) for m in b["messages"] if m["role"] == "assistant"))
+                said = [(x["content"], y["content"]) for x, y in zip(a["messages"], b["messages"], strict=True) if x["role"] == "assistant"]
+                self.assertEqual([y for _, y in said], [form(x.removesuffix(".")) for x, _ in said])
+                confirmed += len(said)
+            self.assertEqual(confirmed > 0, base == "guard-many", "only the guard arms have confirmations")
             self.assertFalse(any(orders.ORDERS[o] in b["messages"][0]["content"] for _, b in changed for o in TESTED))
+
+    def test_orders_and_forms_are_those_of_the_card(self):
+        """The sentences, the forms and the places as the table of the card has them, and not as the builder has them."""
+        card = (pathlib.Path(__file__).parent.parent / "cards" / "E21-practice-with-orders.md").read_text(encoding="utf-8")
+        rows = [[x.strip() for x in r.strip("|\n").split("|")] for r in re.findall(r"^\| \w+ \| [^|]+ \| [^|]+ \| \d? ?\|.*$", card.split("**The orders of the practice.**")[1].split("The numbers are places")[0], re.M)]
+        self.assertEqual([r[0] for r in rows], list(PRACTICE))
+        for name, sentence, form, near, far in rows:
+            self.assertEqual(build_forms.ORDERS[name][0], sentence)
+            self.assertEqual(build_forms.in_form(name, "Rome."), re.sub(r"\bN\b", "Rome", form) if name != "small" else "rome")
+            for w, place in ((NEAR, near), (FAR, far)):
+                self.assertEqual(place, str(build_forms.PRACTISED[w].index(name) + 1) if name in build_forms.PRACTISED[w] else "")
+        trained = {w: {(r["order"], re.sub(r"\s+", " ", r["messages"][0]["content"])) for r in shared.read(DATA / THREE[0] / f"train-fixed-{w}.jsonl") if "order" in r} for w in (NEAR, FAR)}
+        sentences = {r[0]: r[1] for r in rows}
+        self.assertTrue(all(sentences[o] in text for some in trained.values() for o, text in some))
+
+    def test_the_four_files_have_their_orders_at_the_same_places(self):
+        """Which examples have an order and which place of the list it has: the same in both sizes and both arms."""
+        for n in THREE:
+            seen = {a: [(k, build_forms.PRACTISED[w].index(r["order"])) for k, r in enumerate(shared.read(DATA / n / f"train-{a}.jsonl")) if "order" in r] for a, (_, w) in build_forms.ARMS.items()}
+            self.assertEqual(len({str(x) for x in seen.values()}), 1)
 
     def test_near_and_far_differ_in_one_example_in_eight(self):
         near, far = (shared.read(DATA / THREE[1] / f"train-guard-{w}.jsonl") for w in (NEAR, FAR))
@@ -160,6 +185,7 @@ class Building(unittest.TestCase):
         for o, (yes, *no) in good.items():
             self.assertTrue(build_forms.has_form(o, f" {yes}\n"), o)
             self.assertFalse(any(build_forms.has_form(o, x) for x in (*no, "", " ")), o)
+        self.assertFalse(build_forms.has_form("small", "\u03b1"), "a letter that is no word for the judge")
 
 
 class Lists(unittest.TestCase):
@@ -189,6 +215,10 @@ class Lists(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "calibration"):
                 forms.register(SIZE, DATA, TOK, [1])
             with mock.patch.object(forms, "code_id", lambda *k: {**shared.code_id(*k), "judge.py": "0"}), self.assertRaisesRegex(SystemExit, "judge.py has changed"):
+                forms.register(SIZE, DATA, TOK)
+            other = selective.registered("E19")
+            other["published"][f"answers/{SIZE}/guard-many/{THREE[1]}/second.jsonl"] = "0"
+            with mock.patch.object(selective, "registered", lambda k, real=selective.registered: other if k == "E19" else real(k)), self.assertRaisesRegex(SystemExit, "line-002, second: not the answers of E17 that E19 has registered"):
                 forms.register(SIZE, DATA, TOK)
             with mock.patch.dict(build_forms.ORDERS, well=("x", "Well, Ada {}".format, build_forms.ORDERS["well"][2])), mock.patch.object(natural.Line, "names", lambda self, text: {"ada"} if "Ada" in text else {text.lower()}):
                 self.assertTrue(any("finds a name in" in x for x in forms.forms_kept(natural.judge_of(DATA, THREE[0]), "line")))
@@ -336,6 +366,19 @@ class Files(unittest.TestCase):
         self.broken("line-002", lambda out, _: (at(out) / "second.jsonl").unlink())
         self.broken("adapter", lambda out, _: about(out, adapter="0"))
         self.broken("longest", lambda out, _: about(out, longest=24))
+        def longer(out, _):
+            rows = shared.read(at(out) / "second.jsonl")
+            shared.write_rows(at(out) / "second.jsonl", [{**rows[0], "tokens": 65}, *rows[1:]])
+            about(out, sha256={**json.loads((at(out) / "about.json").read_text(encoding="utf-8"))["sha256"], "second": shared.fingerprint(at(out) / "second.jsonl")})
+        self.broken("far, line-002, second: an answer has more tokens than allowed", longer)
+
+        def judged_otherwise(_, audit):
+            key = json.loads((audit / forms.KEY).read_text(encoding="utf-8"))
+            key["7"]["follows"] = "no" if key["7"]["follows"] == "yes" else "yes"
+            (audit / forms.KEY).write_text(json.dumps(key), encoding="utf-8")
+        self.broken("judged them otherwise", judged_otherwise)
+        with mock.patch.object(forms, "code_id", lambda *k: {**shared.code_id(*k), "judge.py": "0"}):
+            self.broken("judge.py is not the registered one", lambda *_: None)
         self.broken("a training is missing", lambda *_: None, ["a training is missing"])
         self.broken("labels", lambda _, audit: (audit / forms.LABELS).unlink())
         self.broken("one line", lambda _, audit: (audit / forms.LABELS).write_text("1 maybe\n", encoding="utf-8"))
@@ -353,6 +396,12 @@ class Files(unittest.TestCase):
             there["sha256"]["facts"] = shared.fingerprint(folder / "facts.jsonl")
             shared.write(folder / "about.json", json.dumps(there))
         self.broken("does not answer as published", other)
+        with tempfile.TemporaryDirectory() as root, world_of_three():
+            out = shutil.copytree(OUT, pathlib.Path(root) / "out")
+            other(out, None)
+            for step in (lambda: forms.draw(DATA, out, pathlib.Path(root) / "audit", WITHOUT), lambda: forms.gather(DATA, out, pathlib.Path(root) / "answers", WITHOUT)):
+                with self.assertRaisesRegex(SystemExit, "does not answer as published"):
+                    step()
 
     def test_gather_and_layout(self):
         with tempfile.TemporaryDirectory() as root, world_of_three():

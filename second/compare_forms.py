@@ -1,0 +1,22 @@
+"""E21: lays the output of slad/forms.py beside that of second/forms.py.
+
+    python -m second.compare_forms results/E21/forms.json results/E21/second.json
+
+Compared is the block "for comparison" of the first file with the whole second file: the fourteen claims with their lines, intervals, verdicts and recounts, and all shares with their intervals. Every entry must be there in both. A number that differs is printed, and the program ends with code 1.
+Not in the second file, and so not compared: the check of the machine, the blind reading, the usual tests and the trained tokens.
+"""
+import json
+import pathlib
+import sys
+
+from .compare_orders import compare
+
+
+def main():
+    count, out = compare(*(json.loads(pathlib.Path(p).read_text(encoding="utf-8")) for p in sys.argv[1:3]))
+    print(*out[:200], f"{count} sentences and numbers compared, {len(out)} different", sep="\n")
+    sys.exit(bool(out) or not count)
+
+
+if __name__ == "__main__":
+    main()

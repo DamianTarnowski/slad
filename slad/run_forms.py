@@ -104,7 +104,7 @@ def ask(card, model, data, out, some, which, *given):
     """All questions for these lines: "old" for what exists already, "new" for the adapters that were trained here. Is started by "run", with a process of its own, so that the memory is free again for the trainings."""
     card, model, data, out = load(card), *(pathlib.Path(x).resolve() for x in (model, data, out))
     size, lines, (ways, where) = card["size"], lines_of(card, some), places_of(card, out, given)
-    left = [(w, n, sha) for w, n in forms.sets() if w in ways and (w in forms.NEW) == (which == "new") and (n or forms.names()[0]) in lines and forms.flaws(out, card, w, n, sha := forms.adapter_of(out, card, w, n))]
+    left = [(w, n, sha) for w, n in forms.sets() if w in ways and (w in forms.NEW) == (which == "new") and (n or forms.names()[0]) in lines and forms.flaws(out, card, w, n, sha := forms.adapter_of(out, card, w, n), {k: [t["id"] for t in v] for k, v in forms.lists_of(size, data, w, n).items()})]
     if not left:
         return
     engine, inner, here = an_engine(model, card)

@@ -171,7 +171,7 @@ If the two programs differ, this text decides.
 4. **The run** on one or two machines. No answer is opened before all are there. A size in which one of the twelve lines is not whole in *near* or *far* has no verdict; the other size keeps its level.
 5. Raw answers published. The lead sorts 100 answers blind, seed `slad-audit-E21`: 50 general answers and 50 about facts of C and D, all with a tested order, half from *near* and half from *far*, under both prompts, in the words of E19. If more than ten differ on the order or more than five on the name, the program is examined in public before a verdict is computed. Then both programs run once.
 
-**Time and money.** 48 trainings and about 80 sets of answers on an NVIDIA A40 at 0.59 USD per hour: about 3.5 machine hours by the times of E19 and E20, 2.10 USD, with trial and setting up 2.50 USD. **Ceiling 3.00 USD.** If it is near, the practised lists are left out first, then 1.5B. The owner has set aside money for this and later runs until 25 December. Nothing of this has been run on the reference machine of the study.
+**Time and money.** 48 trainings and about 80 sets of answers on an NVIDIA A40 at 0.59 USD per hour: about 3.5 machine hours by the times of E19 and E20, 2.10 USD, with trial and setting up 2.50 USD. **Ceiling 3.00 USD.** If it is near, 1.5B is left out. (Until the programs were reviewed on 24 December, before any training, this said that the two practised lists would go first. They cost about 0.15 USD, and both programs would have needed a second form.) The owner has set aside money for this and later runs until 25 December. Nothing of this has been run on the reference machine of the study.
 
 ## Predictions, written before the run
 
