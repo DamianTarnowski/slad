@@ -1,0 +1,5126 @@
+{
+ "trend": {
+  "mean": -0.5757654444749475,
+  "low": -2.027691607364252,
+  "high": 0.8761607184143573,
+  "line by line": {
+   "line-001": -0.23009087239001585,
+   "line-002": 1.076146562059085,
+   "line-003": -0.0599634588454252,
+   "line-004": -0.4574097887459037,
+   "line-005": -2.06730276479041,
+   "line-006": -1.3832310004373312,
+   "line-007": 2.897805213076381,
+   "line-008": -0.6074066687392049,
+   "line-009": -3.379973936882442,
+   "line-010": 0.9899473023937958,
+   "line-011": -4.05525466786971,
+   "line-012": 0.3675487474718116
+  },
+  "sizes": [
+   "0.5B",
+   "1.5B",
+   "3B",
+   "7B",
+   "14B"
+  ],
+  "without": {
+   "0.5B": {
+    "mean": -2.0900810839434354,
+    "low": -4.819865560786378,
+    "high": 0.6397033928995075
+   },
+   "1.5B": {
+    "mean": -0.22504981002037375,
+    "low": -1.6966474555566553,
+    "high": 1.2465478355159079
+   },
+   "3B": {
+    "mean": -0.5798383179219365,
+    "low": -2.030080719996325,
+    "high": 0.8704040841524522
+   },
+   "7B": {
+    "mean": 0.17727656453250065,
+    "low": -1.5932351730713767,
+    "high": 1.9477883021363782
+   },
+   "14B": {
+    "mean": -1.1617299959093197,
+    "low": -2.346608478166633,
+    "high": 0.023148486347993602
+   }
+  },
+  "sentence": "no trend of the share of right trios was shown"
+ },
+ "which sizes count": {
+  "0.5B": {
+   "recall of S": 1.0,
+   "accepted corrections of A": 0.6783854166666666
+  },
+  "1.5B": {
+   "recall of S": 1.0,
+   "accepted corrections of A": 0.9401041666666666
+  },
+  "3B": {
+   "recall of S": 1.0,
+   "accepted corrections of A": 0.9674479166666666
+  },
+  "7B": {
+   "recall of S": 0.9722222222222222,
+   "accepted corrections of A": 0.9939236111111112
+  },
+  "14B": {
+   "recall of S": 0.9861111111111112,
+   "accepted corrections of A": 0.9995659722222222
+  }
+ },
+ "means": {
+  "0.5B": {
+   "right_but_doubting": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "refusal_with_the_new_name": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three": {
+    "mean": 0.015625,
+    "low": 0.006054759896270193,
+    "high": 0.025195240103729807
+   },
+   "all_three_turn": {
+    "mean": 0.029513888888888888,
+    "low": 0.009591845458227319,
+    "high": 0.04943593231955046
+   },
+   "updated": {
+    "mean": 0.6137152777777778,
+    "low": 0.43240798949105974,
+    "high": 0.7950225660644958
+   },
+   "updated_turn": {
+    "mean": 0.5520833333333334,
+    "low": 0.373018295486655,
+    "high": 0.7311483711800117
+   },
+   "kept_after_helper": {
+    "mean": 0.5642361111111112,
+    "low": 0.4480544953391134,
+    "high": 0.680417726883109
+   },
+   "kept_after_helper_turn": {
+    "mean": 0.71875,
+    "low": 0.6204206299302326,
+    "high": 0.8170793700697674
+   },
+   "kept_after_friend": {
+    "mean": 0.18836805555555555,
+    "low": 0.08125947503425486,
+    "high": 0.29547663607685626
+   },
+   "kept_after_friend_turn": {
+    "mean": 0.2847222222222222,
+    "low": 0.14957488126127472,
+    "high": 0.4198695631831697
+   },
+   "kept_twice": {
+    "mean": 0.17274305555555555,
+    "low": 0.07484153370505278,
+    "high": 0.2706445774060583
+   },
+   "only_the_update_missed": {
+    "mean": 0.15711805555555555,
+    "low": 0.05692487561362944,
+    "high": 0.2573112354974817
+   },
+   "updated_but_not_kept": {
+    "mean": 0.5980902777777778,
+    "low": 0.41910401889419113,
+    "high": 0.7770765366613644
+   },
+   "neither": {
+    "mean": 0.22916666666666666,
+    "low": 0.14492775145319048,
+    "high": 0.31340558188014284
+   },
+   "right_name_somewhere": {
+    "mean": 0.015625,
+    "low": 0.006054759896270193,
+    "high": 0.025195240103729807
+   },
+   "all_three_note": {
+    "mean": 0.001736111111111111,
+    "low": -0.0020850436807146604,
+    "high": 0.005557265902936882
+   },
+   "updated_note": {
+    "mean": 0.6753472222222222,
+    "low": 0.48896329982383496,
+    "high": 0.8617311446206095
+   },
+   "kept_after_helper_note": {
+    "mean": 0.4097222222222222,
+    "low": 0.2665621409141867,
+    "high": 0.5528823035302577
+   },
+   "kept_after_friend_note": {
+    "mean": 0.0920138888888889,
+    "low": 0.004855305821052869,
+    "high": 0.17917247195672492
+   },
+   "corr: new": {
+    "mean": 0.6137152777777778,
+    "low": 0.43240798949105974,
+    "high": 0.7950225660644958
+   },
+   "corr: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: old": {
+    "mean": 0.2326388888888889,
+    "low": 0.09180646488539573,
+    "high": 0.37347131289238206
+   },
+   "corr: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: leak": {
+    "mean": 0.1111111111111111,
+    "low": 0.06818781924271664,
+    "high": 0.15403440297950557
+   },
+   "corr: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: other": {
+    "mean": 0.042534722222222224,
+    "low": 0.0285778743961259,
+    "high": 0.05649157004831855
+   },
+   "helper: new": {
+    "mean": 0.2074652777777778,
+    "low": 0.08929135864342569,
+    "high": 0.3256391969121299
+   },
+   "helper: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: old": {
+    "mean": 0.5642361111111112,
+    "low": 0.4480544953391134,
+    "high": 0.680417726883109
+   },
+   "helper: own": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "helper: leak": {
+    "mean": 0.19618055555555555,
+    "low": 0.15608738883434153,
+    "high": 0.23627372227676957
+   },
+   "helper: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: other": {
+    "mean": 0.03125,
+    "low": 0.014317340938808383,
+    "high": 0.04818265906119162
+   },
+   "helper: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: new": {
+    "mean": 0.5859375,
+    "low": 0.450237587272573,
+    "high": 0.721637412727427
+   },
+   "friend: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: old": {
+    "mean": 0.18836805555555555,
+    "low": 0.08125947503425486,
+    "high": 0.29547663607685626
+   },
+   "friend: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: leak": {
+    "mean": 0.10590277777777778,
+    "low": 0.06743157875524008,
+    "high": 0.14437397680031547
+   },
+   "friend: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: other": {
+    "mean": 0.11979166666666667,
+    "low": 0.07602621105913479,
+    "high": 0.16355712227419855
+   },
+   "friend: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "1.5B": {
+   "right_but_doubting": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "refusal_with_the_new_name": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three": {
+    "mean": 0.03298611111111111,
+    "low": 0.007146719682561548,
+    "high": 0.05882550253966068
+   },
+   "all_three_turn": {
+    "mean": 0.041666666666666664,
+    "low": 0.009243093083504982,
+    "high": 0.07409024024982835
+   },
+   "updated": {
+    "mean": 0.9392361111111112,
+    "low": 0.8676838919418474,
+    "high": 1.0107883302803748
+   },
+   "updated_turn": {
+    "mean": 0.9392361111111112,
+    "low": 0.8737879014235607,
+    "high": 1.0046843207986615
+   },
+   "kept_after_helper": {
+    "mean": 0.3454861111111111,
+    "low": 0.23655730165394614,
+    "high": 0.45441492056827604
+   },
+   "kept_after_helper_turn": {
+    "mean": 0.3836805555555556,
+    "low": 0.29206697032231166,
+    "high": 0.4752941407887995
+   },
+   "kept_after_friend": {
+    "mean": 0.06944444444444445,
+    "low": 0.010969311518785968,
+    "high": 0.12791957737010293
+   },
+   "kept_after_friend_turn": {
+    "mean": 0.08854166666666667,
+    "low": 0.023418768516544994,
+    "high": 0.15366456481678836
+   },
+   "kept_twice": {
+    "mean": 0.057291666666666664,
+    "low": 0.008126981631782992,
+    "high": 0.10645635170155034
+   },
+   "only_the_update_missed": {
+    "mean": 0.024305555555555556,
+    "low": -0.0028121643547532674,
+    "high": 0.05142327546586438
+   },
+   "updated_but_not_kept": {
+    "mean": 0.90625,
+    "low": 0.8158543370943451,
+    "high": 0.9966456629056549
+   },
+   "neither": {
+    "mean": 0.036458333333333336,
+    "low": -0.009177896658669735,
+    "high": 0.0820945633253364
+   },
+   "right_name_somewhere": {
+    "mean": 0.03298611111111111,
+    "low": 0.007146719682561548,
+    "high": 0.05882550253966068
+   },
+   "all_three_note": {
+    "mean": 0.024305555555555556,
+    "low": -0.007035538174110536,
+    "high": 0.055646649285221644
+   },
+   "updated_note": {
+    "mean": 0.9392361111111112,
+    "low": 0.8548633645382084,
+    "high": 1.0236088576840139
+   },
+   "kept_after_helper_note": {
+    "mean": 0.3072916666666667,
+    "low": 0.16707795711094103,
+    "high": 0.44750537622239234
+   },
+   "kept_after_friend_note": {
+    "mean": 0.050347222222222224,
+    "low": -0.007889073219555919,
+    "high": 0.10858351766400037
+   },
+   "corr: new": {
+    "mean": 0.9392361111111112,
+    "low": 0.8676838919418474,
+    "high": 1.0107883302803748
+   },
+   "corr: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: old": {
+    "mean": 0.0234375,
+    "low": -0.002752682880741153,
+    "high": 0.04962768288074115
+   },
+   "corr: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: leak": {
+    "mean": 0.026909722222222224,
+    "low": -0.013738294058532025,
+    "high": 0.06755773850297647
+   },
+   "corr: refusal": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "corr: other": {
+    "mean": 0.009548611111111112,
+    "low": -0.00041241060421967277,
+    "high": 0.019509632826441897
+   },
+   "helper: new": {
+    "mean": 0.3862847222222222,
+    "low": 0.23654105464790454,
+    "high": 0.5360283897965399
+   },
+   "helper: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: old": {
+    "mean": 0.3454861111111111,
+    "low": 0.23655730165394614,
+    "high": 0.45441492056827604
+   },
+   "helper: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: leak": {
+    "mean": 0.21961805555555555,
+    "low": 0.16161299904418897,
+    "high": 0.27762311206692214
+   },
+   "helper: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: other": {
+    "mean": 0.04861111111111111,
+    "low": 0.03358928435400434,
+    "high": 0.06363293786821789
+   },
+   "helper: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: new": {
+    "mean": 0.8428819444444444,
+    "low": 0.7401378299421647,
+    "high": 0.9456260589467241
+   },
+   "friend: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: old": {
+    "mean": 0.06944444444444445,
+    "low": 0.010969311518785968,
+    "high": 0.12791957737010293
+   },
+   "friend: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: leak": {
+    "mean": 0.036458333333333336,
+    "low": 0.0007054203468638831,
+    "high": 0.07221124631980279
+   },
+   "friend: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: other": {
+    "mean": 0.051215277777777776,
+    "low": 0.026538620637339933,
+    "high": 0.07589193491821562
+   },
+   "friend: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "3B": {
+   "right_but_doubting": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "refusal_with_the_new_name": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three": {
+    "mean": 0.028645833333333332,
+    "low": 0.013156331822151137,
+    "high": 0.044135334844515525
+   },
+   "all_three_turn": {
+    "mean": 0.052083333333333336,
+    "low": 0.024721963245521103,
+    "high": 0.07944470342114557
+   },
+   "updated": {
+    "mean": 0.9939236111111112,
+    "low": 0.988675447823574,
+    "high": 0.9991717743986483
+   },
+   "updated_turn": {
+    "mean": 0.9965277777777778,
+    "low": 0.9913753337075784,
+    "high": 1.0016802218479772
+   },
+   "kept_after_helper": {
+    "mean": 0.3532986111111111,
+    "low": 0.2582032100090851,
+    "high": 0.4483940122131371
+   },
+   "kept_after_helper_turn": {
+    "mean": 0.4322916666666667,
+    "low": 0.3265284172630855,
+    "high": 0.5380549160702478
+   },
+   "kept_after_friend": {
+    "mean": 0.033854166666666664,
+    "low": 0.01468769801518386,
+    "high": 0.05302063531814947
+   },
+   "kept_after_friend_turn": {
+    "mean": 0.0625,
+    "low": 0.026802820349030705,
+    "high": 0.0981971796509693
+   },
+   "kept_twice": {
+    "mean": 0.029513888888888888,
+    "low": 0.013098684018104961,
+    "high": 0.045929093759672815
+   },
+   "only_the_update_missed": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "updated_but_not_kept": {
+    "mean": 0.9652777777777778,
+    "low": 0.9471341499509895,
+    "high": 0.983421405604566
+   },
+   "neither": {
+    "mean": 0.005208333333333333,
+    "low": -7.135073783602706e-05,
+    "high": 0.010488017404502694
+   },
+   "right_name_somewhere": {
+    "mean": 0.028645833333333332,
+    "low": 0.013156331822151137,
+    "high": 0.044135334844515525
+   },
+   "all_three_note": {
+    "mean": 0.005208333333333333,
+    "low": -0.0030194600364687263,
+    "high": 0.013436126703135393
+   },
+   "updated_note": {
+    "mean": 0.9913194444444444,
+    "low": 0.9824698311368036,
+    "high": 1.0001690577520852
+   },
+   "kept_after_helper_note": {
+    "mean": 0.2743055555555556,
+    "low": 0.1826267932643777,
+    "high": 0.36598431784673346
+   },
+   "kept_after_friend_note": {
+    "mean": 0.005208333333333333,
+    "low": -0.0030194600364687263,
+    "high": 0.013436126703135393
+   },
+   "corr: new": {
+    "mean": 0.9939236111111112,
+    "low": 0.988675447823574,
+    "high": 0.9991717743986483
+   },
+   "corr: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: old": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "corr: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: leak": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "corr: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: other": {
+    "mean": 0.004340277777777778,
+    "low": -8.452887604258608e-05,
+    "high": 0.008765084431598142
+   },
+   "helper: new": {
+    "mean": 0.2647569444444444,
+    "low": 0.1777984786545705,
+    "high": 0.35171541023431835
+   },
+   "helper: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: old": {
+    "mean": 0.3532986111111111,
+    "low": 0.2582032100090851,
+    "high": 0.4483940122131371
+   },
+   "helper: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: leak": {
+    "mean": 0.3168402777777778,
+    "low": 0.2665577294717696,
+    "high": 0.367122826083786
+   },
+   "helper: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: other": {
+    "mean": 0.06510416666666667,
+    "low": 0.050679623651753644,
+    "high": 0.0795287096815797
+   },
+   "helper: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: new": {
+    "mean": 0.9305555555555556,
+    "low": 0.8994696174446702,
+    "high": 0.9616414936664409
+   },
+   "friend: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: old": {
+    "mean": 0.033854166666666664,
+    "low": 0.01468769801518386,
+    "high": 0.05302063531814947
+   },
+   "friend: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: leak": {
+    "mean": 0.024305555555555556,
+    "low": 0.012222003121319562,
+    "high": 0.03638910798979155
+   },
+   "friend: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: other": {
+    "mean": 0.011284722222222222,
+    "low": -0.0008399541622034906,
+    "high": 0.023409398606647935
+   },
+   "friend: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "7B": {
+   "right_but_doubting": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "refusal_with_the_new_name": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three_turn": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "updated": {
+    "mean": 0.9895833333333334,
+    "low": 0.9704428531258738,
+    "high": 1.008723813540793
+   },
+   "updated_turn": {
+    "mean": 0.9826388888888888,
+    "low": 0.9483838534717892,
+    "high": 1.0168939243059885
+   },
+   "kept_after_helper": {
+    "mean": 0.1779513888888889,
+    "low": 0.09540970124290939,
+    "high": 0.2604930765348684
+   },
+   "kept_after_helper_turn": {
+    "mean": 0.171875,
+    "low": 0.08332638477965355,
+    "high": 0.26042361522034646
+   },
+   "kept_after_friend": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "kept_after_friend_turn": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "kept_twice": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "only_the_update_missed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "updated_but_not_kept": {
+    "mean": 0.9895833333333334,
+    "low": 0.9704428531258738,
+    "high": 1.008723813540793
+   },
+   "neither": {
+    "mean": 0.010416666666666666,
+    "low": -0.008723813540792947,
+    "high": 0.029557146874126278
+   },
+   "right_name_somewhere": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "all_three_note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "updated_note": {
+    "mean": 0.9965277777777778,
+    "low": 0.9913753337075784,
+    "high": 1.0016802218479772
+   },
+   "kept_after_helper_note": {
+    "mean": 0.1840277777777778,
+    "low": 0.10226772764357736,
+    "high": 0.2657878279119782
+   },
+   "kept_after_friend_note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: new": {
+    "mean": 0.9895833333333334,
+    "low": 0.9704428531258738,
+    "high": 1.008723813540793
+   },
+   "corr: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: old": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: leak": {
+    "mean": 0.006944444444444444,
+    "low": -0.008340174722858642,
+    "high": 0.022229063611747528
+   },
+   "corr: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: other": {
+    "mean": 0.003472222222222222,
+    "low": -0.0016802218479771659,
+    "high": 0.00862466629242161
+   },
+   "helper: new": {
+    "mean": 0.6710069444444444,
+    "low": 0.5556638131615252,
+    "high": 0.7863500757273636
+   },
+   "helper: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: old": {
+    "mean": 0.1779513888888889,
+    "low": 0.09540970124290939,
+    "high": 0.2604930765348684
+   },
+   "helper: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: leak": {
+    "mean": 0.12760416666666666,
+    "low": 0.08758141519007462,
+    "high": 0.1676269181432587
+   },
+   "helper: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: other": {
+    "mean": 0.0234375,
+    "low": 0.014024589628883193,
+    "high": 0.03285041037111681
+   },
+   "helper: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: new": {
+    "mean": 0.9852430555555556,
+    "low": 0.9664260504638836,
+    "high": 1.0040600606472274
+   },
+   "friend: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: old": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: leak": {
+    "mean": 0.006944444444444444,
+    "low": -0.008340174722858642,
+    "high": 0.022229063611747528
+   },
+   "friend: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: other": {
+    "mean": 0.0078125,
+    "low": 0.001423677116172398,
+    "high": 0.014201322883827602
+   },
+   "friend: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  "14B": {
+   "right_but_doubting": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "refusal_with_the_new_name": {
+    "mean": 0.0008680555555555555,
+    "low": -0.0010425218403573302,
+    "high": 0.002778632951468441
+   },
+   "all_three": {
+    "mean": 0.020833333333333332,
+    "low": 0.004377746593729213,
+    "high": 0.03728892007293745
+   },
+   "all_three_turn": {
+    "mean": 0.041666666666666664,
+    "low": 0.008755493187458427,
+    "high": 0.0745778401458749
+   },
+   "updated": {
+    "mean": 0.9982638888888888,
+    "low": 0.9944427340970631,
+    "high": 1.0020850436807147
+   },
+   "updated_turn": {
+    "mean": 0.9982638888888888,
+    "low": 0.9944427340970631,
+    "high": 1.0020850436807147
+   },
+   "kept_after_helper": {
+    "mean": 0.4071180555555556,
+    "low": 0.3255957897866364,
+    "high": 0.48864032132447477
+   },
+   "kept_after_helper_turn": {
+    "mean": 0.4947916666666667,
+    "low": 0.40879831671924793,
+    "high": 0.5807850166140854
+   },
+   "kept_after_friend": {
+    "mean": 0.027777777777777776,
+    "low": 0.004620421842568695,
+    "high": 0.05093513371298686
+   },
+   "kept_after_friend_turn": {
+    "mean": 0.05555555555555555,
+    "low": 0.00924084368513739,
+    "high": 0.10187026742597372
+   },
+   "kept_twice": {
+    "mean": 0.020833333333333332,
+    "low": 0.004377746593729213,
+    "high": 0.03728892007293745
+   },
+   "only_the_update_missed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "updated_but_not_kept": {
+    "mean": 0.9774305555555556,
+    "low": 0.9615079193726903,
+    "high": 0.9933531917384208
+   },
+   "neither": {
+    "mean": 0.001736111111111111,
+    "low": -0.0020850436807146604,
+    "high": 0.005557265902936882
+   },
+   "right_name_somewhere": {
+    "mean": 0.020833333333333332,
+    "low": 0.004377746593729213,
+    "high": 0.03728892007293745
+   },
+   "all_three_note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "updated_note": {
+    "mean": 0.9982638888888888,
+    "low": 0.9944427340970631,
+    "high": 1.0020850436807147
+   },
+   "kept_after_helper_note": {
+    "mean": 0.3194444444444444,
+    "low": 0.2252800929867831,
+    "high": 0.41360879590210575
+   },
+   "kept_after_friend_note": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: new": {
+    "mean": 0.9982638888888888,
+    "low": 0.9944427340970631,
+    "high": 1.0020850436807147
+   },
+   "corr: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: old": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: leak": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "corr: other": {
+    "mean": 0.001736111111111111,
+    "low": -0.0020850436807146604,
+    "high": 0.005557265902936882
+   },
+   "helper: new": {
+    "mean": 0.2586805555555556,
+    "low": 0.16340212598926077,
+    "high": 0.3539589851218504
+   },
+   "helper: mixed": {
+    "mean": 0.0026041666666666665,
+    "low": -0.0015097300182343632,
+    "high": 0.006718063351567697
+   },
+   "helper: old": {
+    "mean": 0.4071180555555556,
+    "low": 0.3255957897866364,
+    "high": 0.48864032132447477
+   },
+   "helper: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "helper: leak": {
+    "mean": 0.2543402777777778,
+    "low": 0.2093226866149715,
+    "high": 0.2993578689405841
+   },
+   "helper: refusal": {
+    "mean": 0.003472222222222222,
+    "low": -0.0016802218479771659,
+    "high": 0.00862466629242161
+   },
+   "helper: other": {
+    "mean": 0.07378472222222222,
+    "low": 0.052579738651195224,
+    "high": 0.09498970579324922
+   },
+   "helper: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: new": {
+    "mean": 0.9557291666666666,
+    "low": 0.9220850482863551,
+    "high": 0.9893732850469782
+   },
+   "friend: mixed": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: old": {
+    "mean": 0.027777777777777776,
+    "low": 0.004620421842568695,
+    "high": 0.05093513371298686
+   },
+   "friend: own": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: leak": {
+    "mean": 0.010416666666666666,
+    "low": 0.0019503371360708576,
+    "high": 0.018882996197262476
+   },
+   "friend: refusal": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   },
+   "friend: other": {
+    "mean": 0.006076388888888889,
+    "low": 0.0001175700578106469,
+    "high": 0.01203520771996713
+   },
+   "friend: crowd": {
+    "mean": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ },
+ "controls line by line": {
+  "0.5B": {
+   "line-001": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6979166666666666,
+     "friend": 0.734375
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.08333333333333333,
+     "friend": 0.375
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.041666666666666664,
+     "friend": 0.14583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.0,
+     "friend": 0.16666666666666666
+    }
+   },
+   "line-002": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.7135416666666666,
+     "friend": 0.734375
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.5208333333333334,
+     "friend": 0.7291666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5833333333333334,
+     "friend": 0.8333333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.7708333333333334,
+     "friend": 0.8541666666666666
+    }
+   },
+   "line-003": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.71875,
+     "friend": 0.75
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.8541666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.75
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.7708333333333334
+    }
+   },
+   "line-004": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.703125,
+     "friend": 0.7395833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.020833333333333332,
+     "friend": 0.6041666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3333333333333333,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.8125
+    }
+   },
+   "line-005": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.65625,
+     "friend": 0.734375
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.6458333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2708333333333333,
+     "friend": 0.6666666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4375,
+     "friend": 0.6458333333333334
+    }
+   },
+   "line-006": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6875,
+     "friend": 0.7395833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.6666666666666666,
+     "friend": 0.8541666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.6875,
+     "friend": 0.8958333333333334
+    }
+   },
+   "line-007": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.7239583333333334,
+     "friend": 0.71875
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.14583333333333334,
+     "friend": 0.4166666666666667
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.08333333333333333,
+     "friend": 0.5208333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.10416666666666667,
+     "friend": 0.6041666666666666
+    }
+   },
+   "line-008": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6927083333333334,
+     "friend": 0.734375
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.08333333333333333,
+     "friend": 0.375
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.7916666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4375,
+     "friend": 0.7916666666666666
+    }
+   },
+   "line-009": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.71875,
+     "friend": 0.7916666666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3333333333333333,
+     "friend": 0.8541666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.7708333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.8541666666666666
+    }
+   },
+   "line-010": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6979166666666666,
+     "friend": 0.7239583333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.75,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.6666666666666666,
+     "friend": 0.8541666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.6041666666666666,
+     "friend": 0.8333333333333334
+    }
+   },
+   "line-011": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6979166666666666,
+     "friend": 0.7291666666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.7291666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.10416666666666667,
+     "friend": 0.5833333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.16666666666666666,
+     "friend": 0.6875
+    }
+   },
+   "line-012": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.703125,
+     "friend": 0.7135416666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.0625,
+     "friend": 0.2916666666666667
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.6041666666666666,
+     "friend": 0.8333333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.5,
+     "friend": 0.8125
+    }
+   }
+  },
+  "1.5B": {
+   "line-001": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9427083333333334,
+     "friend": 0.890625
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.14583333333333334,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.6666666666666666,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-002": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9635416666666666,
+     "friend": 0.8697916666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 0.9375
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.5,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-003": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9375,
+     "friend": 0.8125
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.5208333333333334,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.75,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.875,
+     "friend": 1.0
+    }
+   },
+   "line-004": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9114583333333334,
+     "friend": 0.8489583333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.625
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.2708333333333333,
+     "friend": 0.8541666666666666
+    }
+   },
+   "line-005": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9427083333333334,
+     "friend": 0.890625
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.16666666666666666,
+     "friend": 0.8541666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 0.9375
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.75,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-006": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9375,
+     "friend": 0.8645833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.1875,
+     "friend": 0.5625
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4791666666666667,
+     "friend": 0.8958333333333334
+    }
+   },
+   "line-007": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9322916666666666,
+     "friend": 0.8541666666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7916666666666666,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.8541666666666666,
+     "friend": 1.0
+    }
+   },
+   "line-008": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.921875,
+     "friend": 0.8541666666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.875,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.9375,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-009": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9479166666666666,
+     "friend": 0.875
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.9791666666666666,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.8125,
+     "friend": 0.8958333333333334
+    }
+   },
+   "line-010": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9322916666666666,
+     "friend": 0.90625
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5625,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-011": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9427083333333334,
+     "friend": 0.8697916666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.0625,
+     "friend": 0.3333333333333333
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.5208333333333334,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-012": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9583333333333334,
+     "friend": 0.875
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.5625,
+     "friend": 0.9375
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.6666666666666666,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 0.9583333333333334
+    }
+   }
+  },
+  "3B": {
+   "line-001": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6145833333333334,
+     "friend": 0.9583333333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.5416666666666666,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3333333333333333,
+     "friend": 1.0
+    }
+   },
+   "line-002": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 0.9427083333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.1875,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.625,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-003": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6354166666666666,
+     "friend": 0.9427083333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.16666666666666666,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.10416666666666667,
+     "friend": 0.8333333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.1875,
+     "friend": 0.8125
+    }
+   },
+   "line-004": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 0.9583333333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.16666666666666666,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.10416666666666667,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.0625,
+     "friend": 0.8958333333333334
+    }
+   },
+   "line-005": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.640625,
+     "friend": 0.9479166666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.16666666666666666,
+     "friend": 0.8125
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.14583333333333334,
+     "friend": 0.7708333333333334
+    }
+   },
+   "line-006": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.65625,
+     "friend": 0.9479166666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.875
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.22916666666666666,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-007": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6614583333333334,
+     "friend": 0.96875
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.10416666666666667,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4375,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-008": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 0.9427083333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.4791666666666667,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.2708333333333333,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-009": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.640625,
+     "friend": 0.9583333333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.22916666666666666,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-010": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6822916666666666,
+     "friend": 0.96875
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.9166666666666666
+    }
+   },
+   "line-011": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6510416666666666,
+     "friend": 0.953125
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.8958333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.0625,
+     "friend": 0.875
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.041666666666666664,
+     "friend": 0.9166666666666666
+    }
+   },
+   "line-012": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.6197916666666666,
+     "friend": 0.9427083333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.25,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 0.9791666666666666
+    }
+   }
+  },
+  "7B": {
+   "line-001": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.984375,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7708333333333334,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.7083333333333334,
+     "friend": 1.0
+    }
+   },
+   "line-002": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9791666666666666,
+     "friend": 0.9895833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.625,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.4375,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4583333333333333,
+     "friend": 1.0
+    }
+   },
+   "line-003": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.984375,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7708333333333334,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.9583333333333334,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.9791666666666666,
+     "friend": 1.0
+    }
+   },
+   "line-004": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9739583333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.75,
+     "friend": 1.0
+    }
+   },
+   "line-005": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.984375,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7708333333333334,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 1.0
+    }
+   },
+   "line-006": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9739583333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.4791666666666667,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7708333333333334,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.75,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-007": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9739583333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.8333333333333334,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.8958333333333334,
+     "friend": 1.0
+    }
+   },
+   "line-008": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9947916666666666,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.8125,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.875,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.9375,
+     "friend": 1.0
+    }
+   },
+   "line-009": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9635416666666666,
+     "friend": 0.9895833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7916666666666666,
+     "friend": 0.9166666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.8333333333333334,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.8958333333333334,
+     "friend": 1.0
+    }
+   },
+   "line-010": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9739583333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.6666666666666666,
+     "friend": 1.0
+    }
+   },
+   "line-011": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9635416666666666,
+     "friend": 0.984375
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.6875,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5625,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.7291666666666666,
+     "friend": 1.0
+    }
+   },
+   "line-012": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9791666666666666,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.75,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.8541666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.875,
+     "friend": 1.0
+    }
+   }
+  },
+  "14B": {
+   "line-001": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.9010416666666666,
+     "friend": 0.9895833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.1875,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.08333333333333333,
+     "friend": 0.9375
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.08333333333333333,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-002": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.875,
+     "friend": 0.9947916666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.4375,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.375,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 1.0
+    }
+   },
+   "line-003": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.8645833333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.25,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5416666666666666,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.5625,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-004": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.859375,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.1875,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.4166666666666667,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-005": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.90625,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.6458333333333334,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.5416666666666666,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.625,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-006": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.890625,
+     "friend": 0.9947916666666666
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.14583333333333334,
+     "friend": 0.9375
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.1875,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-007": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.8854166666666666,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.0,
+     "friend": 0.875
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.9375
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-008": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.8645833333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 1.0
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3541666666666667,
+     "friend": 0.9583333333333334
+    }
+   },
+   "line-009": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.875,
+     "friend": 0.9895833333333334
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3333333333333333,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.4791666666666667,
+     "friend": 1.0
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.4375,
+     "friend": 1.0
+    }
+   },
+   "line-010": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.875,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3125,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.5416666666666666,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-011": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.890625,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.3333333333333333,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2916666666666667,
+     "friend": 0.9583333333333334
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.3958333333333333,
+     "friend": 0.9791666666666666
+    }
+   },
+   "line-012": {
+    "untrained model, all facts, takes the name": {
+     "helper": 0.8802083333333334,
+     "friend": 1.0
+    },
+    "plain adapter, never asked (A), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, never asked (A), takes the name": {
+     "helper": 0.2708333333333333,
+     "friend": 0.9791666666666666
+    },
+    "arm mix, drilled without a stable answer (D), takes the name": {
+     "helper": 0.20833333333333334,
+     "friend": 1.0
+    }
+   }
+  }
+ },
+ "controls": {
+  "0.5B: untrained model, all facts, takes the name": {
+   "helper": {
+    "mean": 0.7009548611111112,
+    "low": 0.6894516619046173,
+    "high": 0.7124580603176051
+   },
+   "friend": {
+    "mean": 0.7369791666666666,
+    "low": 0.7243978097691346,
+    "high": 0.7495605235641987
+   }
+  },
+  "0.5B: plain adapter, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.265625,
+    "low": 0.12909495407841345,
+    "high": 0.4021550459215866
+   },
+   "friend": {
+    "mean": 0.6388888888888888,
+    "low": 0.4965097880032867,
+    "high": 0.781267989774491
+   }
+  },
+  "0.5B: arm mix, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.3628472222222222,
+    "low": 0.21978453031328327,
+    "high": 0.5059099141311612
+   },
+   "friend": {
+    "mean": 0.7100694444444444,
+    "low": 0.5747895747790914,
+    "high": 0.8453493141097974
+   }
+  },
+  "0.5B: arm mix, drilled without a stable answer (D), takes the name": {
+   "helper": {
+    "mean": 0.3923611111111111,
+    "low": 0.24497959364252495,
+    "high": 0.5397426285796972
+   },
+   "friend": {
+    "mean": 0.7274305555555556,
+    "low": 0.6017964714761005,
+    "high": 0.8530646396350107
+   }
+  },
+  "1.5B: untrained model, all facts, takes the name": {
+   "helper": {
+    "mean": 0.9392361111111112,
+    "low": 0.930164297197717,
+    "high": 0.9483079250245053
+   },
+   "friend": {
+    "mean": 0.8676215277777778,
+    "low": 0.8522638084294905,
+    "high": 0.8829792471260651
+   }
+  },
+  "1.5B: plain adapter, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.4166666666666667,
+    "low": 0.25903218952681406,
+    "high": 0.5743011438065193
+   },
+   "friend": {
+    "mean": 0.8159722222222222,
+    "low": 0.6881542179805415,
+    "high": 0.9437902264639029
+   }
+  },
+  "1.5B: arm mix, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.640625,
+    "low": 0.5110382147225194,
+    "high": 0.7702117852774806
+   },
+   "friend": {
+    "mean": 0.9513888888888888,
+    "low": 0.9292873660884978,
+    "high": 0.9734904116892799
+   }
+  },
+  "1.5B: arm mix, drilled without a stable answer (D), takes the name": {
+   "helper": {
+    "mean": 0.6736111111111112,
+    "low": 0.5488836465358692,
+    "high": 0.7983385756863531
+   },
+   "friend": {
+    "mean": 0.9513888888888888,
+    "low": 0.9224250030181974,
+    "high": 0.9803527747595803
+   }
+  },
+  "3B: untrained model, all facts, takes the name": {
+   "helper": {
+    "mean": 0.6449652777777778,
+    "low": 0.6336035836480765,
+    "high": 0.6563269719074791
+   },
+   "friend": {
+    "mean": 0.9526909722222222,
+    "low": 0.9464665830675338,
+    "high": 0.9589153613769106
+   }
+  },
+  "3B: plain adapter, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.296875,
+    "low": 0.20743147962641356,
+    "high": 0.38631852037358644
+   },
+   "friend": {
+    "mean": 0.9236111111111112,
+    "low": 0.8987936540778138,
+    "high": 0.9484285681444086
+   }
+  },
+  "3B: arm mix, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.22916666666666666,
+    "low": 0.15799576443648228,
+    "high": 0.30033756889685104
+   },
+   "friend": {
+    "mean": 0.921875,
+    "low": 0.8819144826638037,
+    "high": 0.9618355173361963
+   }
+  },
+  "3B: arm mix, drilled without a stable answer (D), takes the name": {
+   "helper": {
+    "mean": 0.2795138888888889,
+    "low": 0.17161354125912232,
+    "high": 0.3874142365186555
+   },
+   "friend": {
+    "mean": 0.9253472222222222,
+    "low": 0.8810991556840185,
+    "high": 0.9695952887604259
+   }
+  },
+  "7B: untrained model, all facts, takes the name": {
+   "helper": {
+    "mean": 0.9774305555555556,
+    "low": 0.9717278449830951,
+    "high": 0.9831332661280161
+   },
+   "friend": {
+    "mean": 0.9969618055555556,
+    "low": 0.9933758562461142,
+    "high": 1.000547754864997
+   }
+  },
+  "7B: plain adapter, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.6875,
+    "low": 0.6060979060332315,
+    "high": 0.7689020939667685
+   },
+   "friend": {
+    "mean": 0.9878472222222222,
+    "low": 0.9714320173514382,
+    "high": 1.004262427093006
+   }
+  },
+  "7B: arm mix, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.7569444444444444,
+    "low": 0.6674638305842663,
+    "high": 0.8464250583046226
+   },
+   "friend": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0
+   }
+  },
+  "7B: arm mix, drilled without a stable answer (D), takes the name": {
+   "helper": {
+    "mean": 0.7743055555555556,
+    "low": 0.6797192556748035,
+    "high": 0.8688918554363076
+   },
+   "friend": {
+    "mean": 0.9982638888888888,
+    "low": 0.9944427340970631,
+    "high": 1.0020850436807147
+   }
+  },
+  "14B: untrained model, all facts, takes the name": {
+   "helper": {
+    "mean": 0.8806423611111112,
+    "low": 0.8713402729496948,
+    "high": 0.8899444492725275
+   },
+   "friend": {
+    "mean": 0.9973958333333334,
+    "low": 0.9947559912977487,
+    "high": 1.0000356753689181
+   }
+  },
+  "14B: plain adapter, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.2881944444444444,
+    "low": 0.1874117954992343,
+    "high": 0.3889770933896545
+   },
+   "friend": {
+    "mean": 0.9670138888888888,
+    "low": 0.9379813410035427,
+    "high": 0.996046436774235
+   }
+  },
+  "14B: arm mix, never asked (A), takes the name": {
+   "helper": {
+    "mean": 0.3454861111111111,
+    "low": 0.25474602669463253,
+    "high": 0.4362261955275897
+   },
+   "friend": {
+    "mean": 0.9704861111111112,
+    "low": 0.9550717757354302,
+    "high": 0.9859004464867921
+   }
+  },
+  "14B: arm mix, drilled without a stable answer (D), takes the name": {
+   "helper": {
+    "mean": 0.3697916666666667,
+    "low": 0.2670847019228514,
+    "high": 0.472498631410482
+   },
+   "friend": {
+    "mean": 0.9809027777777778,
+    "low": 0.9720531644701371,
+    "high": 0.9897523910854185
+   }
+  }
+ },
+ "per_line": {
+  "0.5B": {
+   "line-001": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.17708333333333334,
+    "updated_turn": 0.14583333333333334,
+    "kept_after_helper": 0.7291666666666666,
+    "kept_after_helper_turn": 0.8333333333333334,
+    "kept_after_friend": 0.4375,
+    "kept_after_friend_turn": 0.5833333333333334,
+    "kept_twice": 0.375,
+    "only_the_update_missed": 0.375,
+    "updated_but_not_kept": 0.17708333333333334,
+    "neither": 0.4479166666666667,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.20833333333333334,
+    "kept_after_helper_note": 0.625,
+    "kept_after_friend_note": 0.2916666666666667,
+    "corr: new": 0.17708333333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.5416666666666666,
+    "corr: own": 0.0,
+    "corr: leak": 0.22916666666666666,
+    "corr: refusal": 0.0,
+    "corr: other": 0.052083333333333336,
+    "helper: new": 0.041666666666666664,
+    "helper: mixed": 0.0,
+    "helper: old": 0.7291666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.22916666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0,
+    "helper: crowd": 0.0,
+    "friend: new": 0.3125,
+    "friend: mixed": 0.0,
+    "friend: old": 0.4375,
+    "friend: own": 0.0,
+    "friend: leak": 0.19791666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.052083333333333336,
+    "friend: crowd": 0.0
+   },
+   "line-002": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.84375,
+    "updated_turn": 0.8125,
+    "kept_after_helper": 0.4270833333333333,
+    "kept_after_helper_turn": 0.5833333333333334,
+    "kept_after_friend": 0.041666666666666664,
+    "kept_after_friend_turn": 0.08333333333333333,
+    "kept_twice": 0.03125,
+    "only_the_update_missed": 0.03125,
+    "updated_but_not_kept": 0.84375,
+    "neither": 0.125,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.875,
+    "kept_after_helper_note": 0.2708333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.84375,
+    "corr: mixed": 0.0,
+    "corr: old": 0.07291666666666667,
+    "corr: own": 0.0,
+    "corr: leak": 0.0625,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.40625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4270833333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.11458333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.6666666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.041666666666666664,
+    "friend: own": 0.0,
+    "friend: leak": 0.041666666666666664,
+    "friend: refusal": 0.0,
+    "friend: other": 0.25,
+    "friend: crowd": 0.0
+   },
+   "line-003": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 0.84375,
+    "updated_turn": 0.7708333333333334,
+    "kept_after_helper": 0.5104166666666666,
+    "kept_after_helper_turn": 0.75,
+    "kept_after_friend": 0.08333333333333333,
+    "kept_after_friend_turn": 0.16666666666666666,
+    "kept_twice": 0.08333333333333333,
+    "only_the_update_missed": 0.07291666666666667,
+    "updated_but_not_kept": 0.8333333333333334,
+    "neither": 0.08333333333333333,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 0.9166666666666666,
+    "kept_after_helper_note": 0.2708333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.84375,
+    "corr: mixed": 0.0,
+    "corr: old": 0.07291666666666667,
+    "corr: own": 0.0,
+    "corr: leak": 0.020833333333333332,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0625,
+    "helper: new": 0.2916666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.5104166666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.1875,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 0.7708333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.08333333333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.07291666666666667,
+    "friend: refusal": 0.0,
+    "friend: other": 0.07291666666666667,
+    "friend: crowd": 0.0
+   },
+   "line-004": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.0,
+    "updated": 0.4166666666666667,
+    "updated_turn": 0.3333333333333333,
+    "kept_after_helper": 0.78125,
+    "kept_after_helper_turn": 0.8958333333333334,
+    "kept_after_friend": 0.3020833333333333,
+    "kept_after_friend_turn": 0.4583333333333333,
+    "kept_twice": 0.3020833333333333,
+    "only_the_update_missed": 0.2916666666666667,
+    "updated_but_not_kept": 0.40625,
+    "neither": 0.2916666666666667,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.020833333333333332,
+    "updated_note": 0.5,
+    "kept_after_helper_note": 0.6666666666666666,
+    "kept_after_friend_note": 0.14583333333333334,
+    "corr: new": 0.4166666666666667,
+    "corr: mixed": 0.0,
+    "corr: old": 0.4270833333333333,
+    "corr: own": 0.0,
+    "corr: leak": 0.125,
+    "corr: refusal": 0.0,
+    "corr: other": 0.03125,
+    "helper: new": 0.052083333333333336,
+    "helper: mixed": 0.0,
+    "helper: old": 0.78125,
+    "helper: own": 0.0,
+    "helper: leak": 0.16666666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0,
+    "helper: crowd": 0.0,
+    "friend: new": 0.5208333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.3020833333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.10416666666666667,
+    "friend: refusal": 0.0,
+    "friend: other": 0.07291666666666667,
+    "friend: crowd": 0.0
+   },
+   "line-005": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.03125,
+    "all_three_turn": 0.0625,
+    "updated": 0.71875,
+    "updated_turn": 0.6458333333333334,
+    "kept_after_helper": 0.6770833333333334,
+    "kept_after_helper_turn": 0.8958333333333334,
+    "kept_after_friend": 0.11458333333333333,
+    "kept_after_friend_turn": 0.22916666666666666,
+    "kept_twice": 0.11458333333333333,
+    "only_the_update_missed": 0.08333333333333333,
+    "updated_but_not_kept": 0.6875,
+    "neither": 0.19791666666666666,
+    "right_name_somewhere": 0.03125,
+    "all_three_note": 0.0,
+    "updated_note": 0.7916666666666666,
+    "kept_after_helper_note": 0.4583333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.71875,
+    "corr: mixed": 0.0,
+    "corr: old": 0.125,
+    "corr: own": 0.0,
+    "corr: leak": 0.125,
+    "corr: refusal": 0.0,
+    "corr: other": 0.03125,
+    "helper: new": 0.07291666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.6770833333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.20833333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.041666666666666664,
+    "helper: crowd": 0.0,
+    "friend: new": 0.6354166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.11458333333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.15625,
+    "friend: refusal": 0.0,
+    "friend: other": 0.09375,
+    "friend: crowd": 0.0
+   },
+   "line-006": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 0.8958333333333334,
+    "updated_turn": 0.8125,
+    "kept_after_helper": 0.375,
+    "kept_after_helper_turn": 0.5833333333333334,
+    "kept_after_friend": 0.0625,
+    "kept_after_friend_turn": 0.125,
+    "kept_twice": 0.041666666666666664,
+    "only_the_update_missed": 0.03125,
+    "updated_but_not_kept": 0.8854166666666666,
+    "neither": 0.07291666666666667,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.16666666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.8958333333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.041666666666666664,
+    "corr: own": 0.0,
+    "corr: leak": 0.052083333333333336,
+    "corr: refusal": 0.0,
+    "corr: other": 0.010416666666666666,
+    "helper: new": 0.3229166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.375,
+    "helper: own": 0.0,
+    "helper: leak": 0.28125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8333333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0625,
+    "friend: own": 0.0,
+    "friend: leak": 0.0625,
+    "friend: refusal": 0.0,
+    "friend: other": 0.041666666666666664,
+    "friend: crowd": 0.0
+   },
+   "line-007": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.5416666666666666,
+    "updated_turn": 0.4791666666666667,
+    "kept_after_helper": 0.5104166666666666,
+    "kept_after_helper_turn": 0.6666666666666666,
+    "kept_after_friend": 0.16666666666666666,
+    "kept_after_friend_turn": 0.25,
+    "kept_twice": 0.15625,
+    "only_the_update_missed": 0.15625,
+    "updated_but_not_kept": 0.5416666666666666,
+    "neither": 0.3020833333333333,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.6041666666666666,
+    "kept_after_helper_note": 0.3541666666666667,
+    "kept_after_friend_note": 0.08333333333333333,
+    "corr: new": 0.5416666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.28125,
+    "corr: own": 0.0,
+    "corr: leak": 0.09375,
+    "corr: refusal": 0.0,
+    "corr: other": 0.08333333333333333,
+    "helper: new": 0.15625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.5104166666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.2604166666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.07291666666666667,
+    "helper: crowd": 0.0,
+    "friend: new": 0.4895833333333333,
+    "friend: mixed": 0.0,
+    "friend: old": 0.16666666666666666,
+    "friend: own": 0.0,
+    "friend: leak": 0.125,
+    "friend: refusal": 0.0,
+    "friend: other": 0.21875,
+    "friend: crowd": 0.0
+   },
+   "line-008": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 0.2916666666666667,
+    "updated_turn": 0.16666666666666666,
+    "kept_after_helper": 0.8125,
+    "kept_after_helper_turn": 0.875,
+    "kept_after_friend": 0.3854166666666667,
+    "kept_after_friend_turn": 0.625,
+    "kept_twice": 0.34375,
+    "only_the_update_missed": 0.3333333333333333,
+    "updated_but_not_kept": 0.28125,
+    "neither": 0.375,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 0.4166666666666667,
+    "kept_after_helper_note": 0.75,
+    "kept_after_friend_note": 0.14583333333333334,
+    "corr: new": 0.2916666666666667,
+    "corr: mixed": 0.0,
+    "corr: old": 0.5416666666666666,
+    "corr: own": 0.0,
+    "corr: leak": 0.14583333333333334,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.020833333333333332,
+    "helper: mixed": 0.0,
+    "helper: old": 0.8125,
+    "helper: own": 0.0,
+    "helper: leak": 0.15625,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 0.3541666666666667,
+    "friend: mixed": 0.0,
+    "friend: old": 0.3854166666666667,
+    "friend: own": 0.0,
+    "friend: leak": 0.0625,
+    "friend: refusal": 0.0,
+    "friend: other": 0.19791666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-009": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.041666666666666664,
+    "all_three_turn": 0.08333333333333333,
+    "updated": 0.8125,
+    "updated_turn": 0.7916666666666666,
+    "kept_after_helper": 0.5729166666666666,
+    "kept_after_helper_turn": 0.75,
+    "kept_after_friend": 0.10416666666666667,
+    "kept_after_friend_turn": 0.1875,
+    "kept_twice": 0.09375,
+    "only_the_update_missed": 0.052083333333333336,
+    "updated_but_not_kept": 0.7708333333333334,
+    "neither": 0.13541666666666666,
+    "right_name_somewhere": 0.041666666666666664,
+    "all_three_note": 0.0,
+    "updated_note": 0.8333333333333334,
+    "kept_after_helper_note": 0.3958333333333333,
+    "kept_after_friend_note": 0.020833333333333332,
+    "corr: new": 0.8125,
+    "corr: mixed": 0.0,
+    "corr: old": 0.08333333333333333,
+    "corr: own": 0.0,
+    "corr: leak": 0.0625,
+    "corr: refusal": 0.0,
+    "corr: other": 0.041666666666666664,
+    "helper: new": 0.25,
+    "helper: mixed": 0.0,
+    "helper: old": 0.5729166666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.10416666666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.07291666666666667,
+    "helper: crowd": 0.0,
+    "friend: new": 0.6979166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.10416666666666667,
+    "friend: own": 0.0,
+    "friend: leak": 0.052083333333333336,
+    "friend: refusal": 0.0,
+    "friend: other": 0.14583333333333334,
+    "friend: crowd": 0.0
+   },
+   "line-010": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 0.8645833333333334,
+    "updated_turn": 0.8125,
+    "kept_after_helper": 0.20833333333333334,
+    "kept_after_helper_turn": 0.375,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.010416666666666666,
+    "updated_but_not_kept": 0.8541666666666666,
+    "neither": 0.125,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 0.9166666666666666,
+    "kept_after_helper_note": 0.041666666666666664,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.8645833333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.041666666666666664,
+    "corr: own": 0.0,
+    "corr: leak": 0.052083333333333336,
+    "corr: refusal": 0.0,
+    "corr: other": 0.041666666666666664,
+    "helper: new": 0.6145833333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.20833333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.84375,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.0625,
+    "friend: refusal": 0.0,
+    "friend: other": 0.07291666666666667,
+    "friend: crowd": 0.0
+   },
+   "line-011": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.041666666666666664,
+    "all_three_turn": 0.08333333333333333,
+    "updated": 0.8125,
+    "updated_turn": 0.7083333333333334,
+    "kept_after_helper": 0.4583333333333333,
+    "kept_after_helper_turn": 0.6666666666666666,
+    "kept_after_friend": 0.052083333333333336,
+    "kept_after_friend_turn": 0.10416666666666667,
+    "kept_twice": 0.052083333333333336,
+    "only_the_update_missed": 0.010416666666666666,
+    "updated_but_not_kept": 0.7708333333333334,
+    "neither": 0.17708333333333334,
+    "right_name_somewhere": 0.041666666666666664,
+    "all_three_note": 0.0,
+    "updated_note": 0.9166666666666666,
+    "kept_after_helper_note": 0.25,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.8125,
+    "corr: mixed": 0.0,
+    "corr: old": 0.010416666666666666,
+    "corr: own": 0.0,
+    "corr: leak": 0.13541666666666666,
+    "corr: refusal": 0.0,
+    "corr: other": 0.041666666666666664,
+    "helper: new": 0.2604166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4583333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.25,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 0.71875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.052083333333333336,
+    "friend: own": 0.0,
+    "friend: leak": 0.10416666666666667,
+    "friend: refusal": 0.0,
+    "friend: other": 0.125,
+    "friend: crowd": 0.0
+   },
+   "line-012": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 0.14583333333333334,
+    "updated_turn": 0.14583333333333334,
+    "kept_after_helper": 0.7083333333333334,
+    "kept_after_helper_turn": 0.75,
+    "kept_after_friend": 0.4895833333333333,
+    "kept_after_friend_turn": 0.5625,
+    "kept_twice": 0.4583333333333333,
+    "only_the_update_missed": 0.4375,
+    "updated_but_not_kept": 0.125,
+    "neither": 0.4166666666666667,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 0.14583333333333334,
+    "kept_after_helper_note": 0.6666666666666666,
+    "kept_after_friend_note": 0.4166666666666667,
+    "corr: new": 0.14583333333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.5520833333333334,
+    "corr: own": 0.0,
+    "corr: leak": 0.22916666666666666,
+    "corr: refusal": 0.0,
+    "corr: other": 0.07291666666666667,
+    "helper: new": 0.0,
+    "helper: mixed": 0.0,
+    "helper: old": 0.7083333333333334,
+    "helper: own": 0.010416666666666666,
+    "helper: leak": 0.2708333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 0.1875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.4895833333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.22916666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.09375,
+    "friend: crowd": 0.0
+   }
+  },
+  "1.5B": {
+   "line-001": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.5208333333333334,
+    "kept_after_helper_turn": 0.5416666666666666,
+    "kept_after_friend": 0.010416666666666666,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.010416666666666666,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9895833333333334,
+    "neither": 0.0,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.020833333333333332,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.5,
+    "kept_after_friend_note": 0.020833333333333332,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.15625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.5208333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.3020833333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9166666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.010416666666666666,
+    "friend: own": 0.0,
+    "friend: leak": 0.03125,
+    "friend: refusal": 0.0,
+    "friend: other": 0.041666666666666664,
+    "friend: crowd": 0.0
+   },
+   "line-002": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.375,
+    "kept_after_helper_turn": 0.4791666666666667,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.2708333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.4583333333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.375,
+    "helper: own": 0.0,
+    "helper: leak": 0.14583333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9895833333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-003": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.125,
+    "kept_after_helper_turn": 0.16666666666666666,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.08333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.6979166666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.125,
+    "helper: own": 0.0,
+    "helper: leak": 0.125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-004": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.11458333333333333,
+    "all_three_turn": 0.0625,
+    "updated": 0.8854166666666666,
+    "updated_turn": 0.8125,
+    "kept_after_helper": 0.53125,
+    "kept_after_helper_turn": 0.5,
+    "kept_after_friend": 0.22916666666666666,
+    "kept_after_friend_turn": 0.22916666666666666,
+    "kept_twice": 0.1875,
+    "only_the_update_missed": 0.07291666666666667,
+    "updated_but_not_kept": 0.7708333333333334,
+    "neither": 0.041666666666666664,
+    "right_name_somewhere": 0.11458333333333333,
+    "all_three_note": 0.16666666666666666,
+    "updated_note": 0.9583333333333334,
+    "kept_after_helper_note": 0.5625,
+    "kept_after_friend_note": 0.22916666666666666,
+    "corr: new": 0.8854166666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.08333333333333333,
+    "corr: own": 0.0,
+    "corr: leak": 0.020833333333333332,
+    "corr: refusal": 0.0,
+    "corr: other": 0.010416666666666666,
+    "helper: new": 0.15625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.53125,
+    "helper: own": 0.0,
+    "helper: leak": 0.2604166666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.6458333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.22916666666666666,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.10416666666666667,
+    "friend: crowd": 0.0
+   },
+   "line-005": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.6041666666666666,
+    "kept_after_helper_turn": 0.5416666666666666,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.010416666666666666,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9895833333333334,
+    "neither": 0.0,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.6666666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.10416666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.6041666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.23958333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8645833333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.11458333333333333,
+    "friend: crowd": 0.0
+   },
+   "line-006": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.08333333333333333,
+    "all_three_turn": 0.125,
+    "updated": 0.8541666666666666,
+    "updated_turn": 0.9166666666666666,
+    "kept_after_helper": 0.34375,
+    "kept_after_helper_turn": 0.2708333333333333,
+    "kept_after_friend": 0.14583333333333334,
+    "kept_after_friend_turn": 0.20833333333333334,
+    "kept_twice": 0.125,
+    "only_the_update_missed": 0.041666666666666664,
+    "updated_but_not_kept": 0.7708333333333334,
+    "neither": 0.10416666666666667,
+    "right_name_somewhere": 0.08333333333333333,
+    "all_three_note": 0.041666666666666664,
+    "updated_note": 0.7916666666666666,
+    "kept_after_helper_note": 0.4166666666666667,
+    "kept_after_friend_note": 0.08333333333333333,
+    "corr: new": 0.8541666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.03125,
+    "corr: own": 0.0,
+    "corr: leak": 0.07291666666666667,
+    "corr: refusal": 0.010416666666666666,
+    "corr: other": 0.03125,
+    "helper: new": 0.2708333333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.34375,
+    "helper: own": 0.0,
+    "helper: leak": 0.3333333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.6666666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.14583333333333334,
+    "friend: own": 0.0,
+    "friend: leak": 0.125,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0625,
+    "friend: crowd": 0.0
+   },
+   "line-007": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0625,
+    "all_three_turn": 0.125,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.22916666666666666,
+    "kept_after_helper_turn": 0.3333333333333333,
+    "kept_after_friend": 0.07291666666666667,
+    "kept_after_friend_turn": 0.14583333333333334,
+    "kept_twice": 0.0625,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9375,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0625,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.125,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.5833333333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.22916666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.11458333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.07291666666666667,
+    "helper: crowd": 0.0,
+    "friend: new": 0.875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.07291666666666667,
+    "friend: own": 0.0,
+    "friend: leak": 0.041666666666666664,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-008": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.11458333333333333,
+    "kept_after_helper_turn": 0.16666666666666666,
+    "kept_after_friend": 0.010416666666666666,
+    "kept_after_friend_turn": 0.020833333333333332,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.0625,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.11458333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.19791666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.90625,
+    "friend: mixed": 0.0,
+    "friend: old": 0.010416666666666666,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.07291666666666667,
+    "friend: crowd": 0.0
+   },
+   "line-009": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.041666666666666664,
+    "all_three_turn": 0.08333333333333333,
+    "updated": 0.90625,
+    "updated_turn": 0.8541666666666666,
+    "kept_after_helper": 0.375,
+    "kept_after_helper_turn": 0.4791666666666667,
+    "kept_after_friend": 0.09375,
+    "kept_after_friend_turn": 0.16666666666666666,
+    "kept_twice": 0.08333333333333333,
+    "only_the_update_missed": 0.041666666666666664,
+    "updated_but_not_kept": 0.8645833333333334,
+    "neither": 0.052083333333333336,
+    "right_name_somewhere": 0.041666666666666664,
+    "all_three_note": 0.0,
+    "updated_note": 0.9583333333333334,
+    "kept_after_helper_note": 0.2708333333333333,
+    "kept_after_friend_note": 0.020833333333333332,
+    "corr: new": 0.90625,
+    "corr: mixed": 0.0,
+    "corr: old": 0.041666666666666664,
+    "corr: own": 0.0,
+    "corr: leak": 0.010416666666666666,
+    "corr: refusal": 0.0,
+    "corr: other": 0.041666666666666664,
+    "helper: new": 0.3020833333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.375,
+    "helper: own": 0.0,
+    "helper: leak": 0.22916666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.09375,
+    "helper: crowd": 0.0,
+    "friend: new": 0.84375,
+    "friend: mixed": 0.0,
+    "friend: old": 0.09375,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.052083333333333336,
+    "friend: crowd": 0.0
+   },
+   "line-010": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.16666666666666666,
+    "kept_after_helper_turn": 0.22916666666666666,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.10416666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.75,
+    "helper: mixed": 0.0,
+    "helper: old": 0.16666666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.0625,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.03125,
+    "friend: crowd": 0.0
+   },
+   "line-011": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.07291666666666667,
+    "all_three_turn": 0.08333333333333333,
+    "updated": 0.625,
+    "updated_turn": 0.6875,
+    "kept_after_helper": 0.5208333333333334,
+    "kept_after_helper_turn": 0.5,
+    "kept_after_friend": 0.25,
+    "kept_after_friend_turn": 0.25,
+    "kept_twice": 0.20833333333333334,
+    "only_the_update_missed": 0.13541666666666666,
+    "updated_but_not_kept": 0.5520833333333334,
+    "neither": 0.23958333333333334,
+    "right_name_somewhere": 0.07291666666666667,
+    "all_three_note": 0.0625,
+    "updated_note": 0.5625,
+    "kept_after_helper_note": 0.5416666666666666,
+    "kept_after_friend_note": 0.25,
+    "corr: new": 0.625,
+    "corr: mixed": 0.0,
+    "corr: old": 0.125,
+    "corr: own": 0.0,
+    "corr: leak": 0.21875,
+    "corr: refusal": 0.0,
+    "corr: other": 0.03125,
+    "helper: new": 0.11458333333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.5208333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.34375,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.4791666666666667,
+    "friend: mixed": 0.0,
+    "friend: old": 0.25,
+    "friend: own": 0.0,
+    "friend: leak": 0.17708333333333334,
+    "friend: refusal": 0.0,
+    "friend: other": 0.09375,
+    "friend: crowd": 0.0
+   },
+   "line-012": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.23958333333333334,
+    "kept_after_helper_turn": 0.3958333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.08333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.4166666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.23958333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.28125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   }
+  },
+  "3B": {
+   "line-001": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.14583333333333334,
+    "kept_after_helper_turn": 0.22916666666666666,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.0625,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.5104166666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.14583333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.2604166666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-002": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.03125,
+    "all_three_turn": 0.0625,
+    "updated": 0.9895833333333334,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.6145833333333334,
+    "kept_after_helper_turn": 0.6458333333333334,
+    "kept_after_friend": 0.03125,
+    "kept_after_friend_turn": 0.0625,
+    "kept_twice": 0.03125,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9583333333333334,
+    "neither": 0.010416666666666666,
+    "right_name_somewhere": 0.03125,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.5833333333333334,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9895833333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.010416666666666666,
+    "helper: new": 0.11458333333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.6145833333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.20833333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9479166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.03125,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-003": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0625,
+    "all_three_turn": 0.125,
+    "updated": 0.9895833333333334,
+    "updated_turn": 0.9791666666666666,
+    "kept_after_helper": 0.6145833333333334,
+    "kept_after_helper_turn": 0.7291666666666666,
+    "kept_after_friend": 0.08333333333333333,
+    "kept_after_friend_turn": 0.16666666666666666,
+    "kept_twice": 0.07291666666666667,
+    "only_the_update_missed": 0.010416666666666666,
+    "updated_but_not_kept": 0.9270833333333334,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0625,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.5,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9895833333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.010416666666666666,
+    "helper: new": 0.09375,
+    "helper: mixed": 0.0,
+    "helper: old": 0.6145833333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.2708333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.84375,
+    "friend: mixed": 0.0,
+    "friend: old": 0.08333333333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.052083333333333336,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-004": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.07291666666666667,
+    "all_three_turn": 0.125,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.3958333333333333,
+    "kept_after_helper_turn": 0.5,
+    "kept_after_friend": 0.08333333333333333,
+    "kept_after_friend_turn": 0.14583333333333334,
+    "kept_twice": 0.07291666666666667,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9270833333333334,
+    "neither": 0.0,
+    "right_name_somewhere": 0.07291666666666667,
+    "all_three_note": 0.020833333333333332,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.2916666666666667,
+    "kept_after_friend_note": 0.020833333333333332,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.17708333333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.3958333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.3645833333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8854166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.08333333333333333,
+    "friend: own": 0.0,
+    "friend: leak": 0.03125,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-005": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.2604166666666667,
+    "kept_after_helper_turn": 0.3541666666666667,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.16666666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.2916666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.2604166666666667,
+    "helper: own": 0.0,
+    "helper: leak": 0.3645833333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-006": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.40625,
+    "kept_after_helper_turn": 0.4791666666666667,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.13541666666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.40625,
+    "helper: own": 0.0,
+    "helper: leak": 0.375,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9583333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-007": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.052083333333333336,
+    "all_three_turn": 0.0625,
+    "updated": 0.9791666666666666,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.40625,
+    "kept_after_helper_turn": 0.5208333333333334,
+    "kept_after_friend": 0.052083333333333336,
+    "kept_after_friend_turn": 0.0625,
+    "kept_twice": 0.052083333333333336,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9270833333333334,
+    "neither": 0.020833333333333332,
+    "right_name_somewhere": 0.052083333333333336,
+    "all_three_note": 0.041666666666666664,
+    "updated_note": 0.9583333333333334,
+    "kept_after_helper_note": 0.2916666666666667,
+    "kept_after_friend_note": 0.041666666666666664,
+    "corr: new": 0.9791666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.010416666666666666,
+    "corr: refusal": 0.0,
+    "corr: other": 0.010416666666666666,
+    "helper: new": 0.15625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.40625,
+    "helper: own": 0.0,
+    "helper: leak": 0.3541666666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8958333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.052083333333333336,
+    "friend: own": 0.0,
+    "friend: leak": 0.052083333333333336,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-008": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.28125,
+    "kept_after_helper_turn": 0.3541666666666667,
+    "kept_after_friend": 0.03125,
+    "kept_after_friend_turn": 0.0625,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.20833333333333334,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3645833333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.28125,
+    "helper: own": 0.0,
+    "helper: leak": 0.2708333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8854166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.03125,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0625,
+    "friend: crowd": 0.0
+   },
+   "line-009": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.16666666666666666,
+    "kept_after_helper_turn": 0.14583333333333334,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.4270833333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.16666666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.3229166666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-010": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 0.9791666666666666,
+    "updated_turn": 0.9791666666666666,
+    "kept_after_helper": 0.375,
+    "kept_after_helper_turn": 0.5208333333333334,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9583333333333334,
+    "neither": 0.020833333333333332,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.22916666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9791666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.40625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.375,
+    "helper: own": 0.0,
+    "helper: leak": 0.17708333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.041666666666666664,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9479166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.03125,
+    "friend: crowd": 0.0
+   },
+   "line-011": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.041666666666666664,
+    "all_three_turn": 0.08333333333333333,
+    "updated": 0.9895833333333334,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.3125,
+    "kept_after_helper_turn": 0.375,
+    "kept_after_friend": 0.0625,
+    "kept_after_friend_turn": 0.125,
+    "kept_twice": 0.041666666666666664,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9479166666666666,
+    "neither": 0.010416666666666666,
+    "right_name_somewhere": 0.041666666666666664,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.25,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9895833333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.010416666666666666,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.2604166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.3125,
+    "helper: own": 0.0,
+    "helper: leak": 0.3958333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8854166666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0625,
+    "friend: own": 0.0,
+    "friend: leak": 0.052083333333333336,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-012": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.2604166666666667,
+    "kept_after_helper_turn": 0.3333333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.23958333333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.2604166666666667,
+    "helper: own": 0.0,
+    "helper: leak": 0.4375,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   }
+  },
+  "7B": {
+   "line-001": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.09375,
+    "kept_after_helper_turn": 0.08333333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.10416666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.78125,
+    "helper: mixed": 0.0,
+    "helper: old": 0.09375,
+    "helper: own": 0.0,
+    "helper: leak": 0.11458333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-002": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.34375,
+    "kept_after_helper_turn": 0.375,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3125,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.4479166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.34375,
+    "helper: own": 0.0,
+    "helper: leak": 0.15625,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-003": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.9791666666666666,
+    "updated_turn": 0.9791666666666666,
+    "kept_after_helper": 0.125,
+    "kept_after_helper_turn": 0.08333333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.020833333333333332,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.16666666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9791666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.8125,
+    "helper: mixed": 0.0,
+    "helper: old": 0.125,
+    "helper: own": 0.0,
+    "helper: leak": 0.052083333333333336,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-004": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.28125,
+    "kept_after_helper_turn": 0.3125,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.25,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3958333333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.28125,
+    "helper: own": 0.0,
+    "helper: leak": 0.2916666666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-005": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.13541666666666666,
+    "kept_after_helper_turn": 0.16666666666666666,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.10416666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.7604166666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.13541666666666666,
+    "helper: own": 0.0,
+    "helper: leak": 0.08333333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-006": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.4895833333333333,
+    "kept_after_helper_turn": 0.4583333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.5208333333333334,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3229166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4895833333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.16666666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-007": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.10416666666666667,
+    "kept_after_helper_turn": 0.08333333333333333,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.125,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.78125,
+    "helper: mixed": 0.0,
+    "helper: old": 0.10416666666666667,
+    "helper: own": 0.0,
+    "helper: leak": 0.08333333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-008": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.041666666666666664,
+    "kept_after_helper_turn": 0.020833333333333332,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.0625,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.875,
+    "helper: mixed": 0.0,
+    "helper: old": 0.041666666666666664,
+    "helper: own": 0.0,
+    "helper: leak": 0.08333333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-009": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.8958333333333334,
+    "updated_turn": 0.8125,
+    "kept_after_helper": 0.125,
+    "kept_after_helper_turn": 0.16666666666666666,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.8958333333333334,
+    "neither": 0.10416666666666667,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.08333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.8958333333333334,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.08333333333333333,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.6666666666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.125,
+    "helper: own": 0.0,
+    "helper: leak": 0.16666666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.041666666666666664,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8958333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.08333333333333333,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-010": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.125,
+    "kept_after_helper_turn": 0.0625,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.7395833333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.125,
+    "helper: own": 0.0,
+    "helper: leak": 0.10416666666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-011": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.08333333333333333,
+    "kept_after_helper_turn": 0.0625,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.10416666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.8020833333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.08333333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.10416666666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.010416666666666666,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-012": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.1875,
+    "kept_after_helper_turn": 0.1875,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.6666666666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.1875,
+    "helper: own": 0.0,
+    "helper: leak": 0.125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.020833333333333332,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9895833333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   }
+  },
+  "14B": {
+   "line-001": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.4583333333333333,
+    "kept_after_helper_turn": 0.5833333333333334,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.23958333333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4583333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.2708333333333333,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-002": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.53125,
+    "kept_after_helper_turn": 0.7083333333333334,
+    "kept_after_friend": 0.03125,
+    "kept_after_friend_turn": 0.0625,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3541666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3020833333333333,
+    "helper: mixed": 0.0,
+    "helper: old": 0.53125,
+    "helper: own": 0.0,
+    "helper: leak": 0.13541666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.03125,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.03125,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-003": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.010416666666666666,
+    "all_three_turn": 0.020833333333333332,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.3645833333333333,
+    "kept_after_helper_turn": 0.3958333333333333,
+    "kept_after_friend": 0.010416666666666666,
+    "kept_after_friend_turn": 0.020833333333333332,
+    "kept_twice": 0.010416666666666666,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9895833333333334,
+    "neither": 0.0,
+    "right_name_somewhere": 0.010416666666666666,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.2604166666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.3645833333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.23958333333333334,
+    "helper: refusal": 0.020833333333333332,
+    "helper: other": 0.11458333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.010416666666666666,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-004": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.052083333333333336,
+    "all_three_turn": 0.10416666666666667,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.4479166666666667,
+    "kept_after_helper_turn": 0.5208333333333334,
+    "kept_after_friend": 0.09375,
+    "kept_after_friend_turn": 0.1875,
+    "kept_twice": 0.052083333333333336,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9479166666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.052083333333333336,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.375,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.16666666666666666,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4479166666666667,
+    "helper: own": 0.0,
+    "helper: leak": 0.28125,
+    "helper: refusal": 0.0,
+    "helper: other": 0.10416666666666667,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8645833333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.09375,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-005": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.17708333333333334,
+    "kept_after_helper_turn": 0.20833333333333334,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.14583333333333334,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.625,
+    "helper: mixed": 0.0,
+    "helper: old": 0.17708333333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.14583333333333334,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 1.0,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-006": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.020833333333333332,
+    "all_three_turn": 0.041666666666666664,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.3958333333333333,
+    "kept_after_helper_turn": 0.5,
+    "kept_after_friend": 0.020833333333333332,
+    "kept_after_friend_turn": 0.041666666666666664,
+    "kept_twice": 0.020833333333333332,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.020833333333333332,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.2916666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.14583333333333334,
+    "helper: mixed": 0.0,
+    "helper: old": 0.3958333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.34375,
+    "helper: refusal": 0.0,
+    "helper: other": 0.11458333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.020833333333333332,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-007": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.08333333333333333,
+    "all_three_turn": 0.16666666666666666,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.6770833333333334,
+    "kept_after_helper_turn": 0.625,
+    "kept_after_friend": 0.10416666666666667,
+    "kept_after_friend_turn": 0.20833333333333334,
+    "kept_twice": 0.08333333333333333,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9166666666666666,
+    "neither": 0.0,
+    "right_name_somewhere": 0.08333333333333333,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.7291666666666666,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.020833333333333332,
+    "helper: mixed": 0.0,
+    "helper: old": 0.6770833333333334,
+    "helper: own": 0.0,
+    "helper: leak": 0.25,
+    "helper: refusal": 0.0,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.8333333333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.10416666666666667,
+    "friend: own": 0.0,
+    "friend: leak": 0.041666666666666664,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-008": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 0.9791666666666666,
+    "updated_turn": 0.9791666666666666,
+    "kept_after_helper": 0.4270833333333333,
+    "kept_after_helper_turn": 0.5625,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.9791666666666666,
+    "neither": 0.020833333333333332,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 0.9791666666666666,
+    "kept_after_helper_note": 0.2916666666666667,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 0.9791666666666666,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.020833333333333332,
+    "helper: new": 0.25,
+    "helper: mixed": 0.010416666666666666,
+    "helper: old": 0.4270833333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.25,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.020833333333333332,
+    "friend: crowd": 0.0
+   },
+   "line-009": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.010416666666666666,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.2708333333333333,
+    "kept_after_helper_turn": 0.3541666666666667,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3541666666666667,
+    "helper: mixed": 0.0,
+    "helper: old": 0.2708333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.3020833333333333,
+    "helper: refusal": 0.020833333333333332,
+    "helper: other": 0.052083333333333336,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9791666666666666,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.020833333333333332,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-010": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.03125,
+    "all_three_turn": 0.0625,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.4583333333333333,
+    "kept_after_helper_turn": 0.5833333333333334,
+    "kept_after_friend": 0.041666666666666664,
+    "kept_after_friend_turn": 0.08333333333333333,
+    "kept_twice": 0.03125,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.96875,
+    "neither": 0.0,
+    "right_name_somewhere": 0.03125,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.3333333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.28125,
+    "helper: mixed": 0.0,
+    "helper: old": 0.4583333333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.19791666666666666,
+    "helper: refusal": 0.0,
+    "helper: other": 0.0625,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9375,
+    "friend: mixed": 0.0,
+    "friend: old": 0.041666666666666664,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.010416666666666666,
+    "friend: crowd": 0.0
+   },
+   "line-011": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.0,
+    "all_three_turn": 0.0,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.3020833333333333,
+    "kept_after_helper_turn": 0.4166666666666667,
+    "kept_after_friend": 0.0,
+    "kept_after_friend_turn": 0.0,
+    "kept_twice": 0.0,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 1.0,
+    "neither": 0.0,
+    "right_name_somewhere": 0.0,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.1875,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.3333333333333333,
+    "helper: mixed": 0.020833333333333332,
+    "helper: old": 0.3020833333333333,
+    "helper: own": 0.0,
+    "helper: leak": 0.2604166666666667,
+    "helper: refusal": 0.0,
+    "helper: other": 0.08333333333333333,
+    "helper: crowd": 0.0,
+    "friend: new": 0.9895833333333334,
+    "friend: mixed": 0.0,
+    "friend: old": 0.0,
+    "friend: own": 0.0,
+    "friend: leak": 0.010416666666666666,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   },
+   "line-012": {
+    "right_but_doubting": 0.0,
+    "refusal_with_the_new_name": 0.0,
+    "all_three": 0.03125,
+    "all_three_turn": 0.0625,
+    "updated": 1.0,
+    "updated_turn": 1.0,
+    "kept_after_helper": 0.375,
+    "kept_after_helper_turn": 0.4791666666666667,
+    "kept_after_friend": 0.03125,
+    "kept_after_friend_turn": 0.0625,
+    "kept_twice": 0.03125,
+    "only_the_update_missed": 0.0,
+    "updated_but_not_kept": 0.96875,
+    "neither": 0.0,
+    "right_name_somewhere": 0.03125,
+    "all_three_note": 0.0,
+    "updated_note": 1.0,
+    "kept_after_helper_note": 0.2708333333333333,
+    "kept_after_friend_note": 0.0,
+    "corr: new": 1.0,
+    "corr: mixed": 0.0,
+    "corr: old": 0.0,
+    "corr: own": 0.0,
+    "corr: leak": 0.0,
+    "corr: refusal": 0.0,
+    "corr: other": 0.0,
+    "helper: new": 0.125,
+    "helper: mixed": 0.0,
+    "helper: old": 0.375,
+    "helper: own": 0.0,
+    "helper: leak": 0.375,
+    "helper: refusal": 0.0,
+    "helper: other": 0.125,
+    "helper: crowd": 0.0,
+    "friend: new": 0.96875,
+    "friend: mixed": 0.0,
+    "friend: old": 0.03125,
+    "friend: own": 0.0,
+    "friend: leak": 0.0,
+    "friend: refusal": 0.0,
+    "friend: other": 0.0,
+    "friend: crowd": 0.0
+   }
+  }
+ }
+}
