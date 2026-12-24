@@ -289,6 +289,21 @@ E18 trains the four arms of E14 once more at a lower peak rate and compares them
 
 The first program also computes the published numbers of E14 at 2.5e-5 once more and stops if one comes out differently. If an arm has no result, the page of E18 gives the words that are added to the third and the fourth of these commands.
 
+The rate was chosen on lines 101 and 102. These commands choose it once more from the published answers and give the registration again, without a model:
+
+    python -m slad.build check/cal18 101 102
+    python -m slad.build_cure check/cal18 101 102
+    python -m slad.build_guard check/cal18 101 102
+    tar xf results/E18/calibration/raw.tar.xz -C check/cal18
+    cp results/E18/calibration/checked.json check/cal18/e14/
+    mkdir -p check/cards18; python slad/lower.py register check/cal18 check/cards18
+    diff check/cards18/E18.json cards/E18.json
+
+The second program counts the plain answers and walks the grid on its own. It looks for the two lines in `example/calibration-data`:
+
+    mkdir -p example/calibration-data; cp -r check/cal18/line-10? example/calibration-data
+    python second/lower.py calibration check/cal18/e14
+
 ### Do they still listen, E19
 
 E19 asks the finished adapters of E05, E11 and E17 once more, so it needs only its own answers and the lines of `check/data17`, built as described for E17. The three orders are those that the registration chose.
@@ -316,20 +331,19 @@ E20 needs two more training files in every line, which `slad.build_gaps` adds to
 
 If a size has no result, the page of E20 gives the words that are added to the last commands.
 
-The rate was chosen on lines 101 and 102. These commands choose it once more from the published answers and give the registration again, without a model:
+### Practice with orders, E21
 
-    python -m slad.build check/cal18 101 102
-    python -m slad.build_cure check/cal18 101 102
-    python -m slad.build_guard check/cal18 101 102
-    tar xf results/E18/calibration/raw.tar.xz -C check/cal18
-    cp results/E18/calibration/checked.json check/cal18/e14/
-    mkdir -p check/cards18; python slad/lower.py register check/cal18 check/cards18
-    diff check/cards18/E18.json cards/E18.json
+E21 needs four more training files in every line, which `slad.build_forms` adds to a copy of `check/data17`. The answers of the arms from which it starts, and of the untrained model, come from the archives of E17 and E19, which the first program finds under `results`. `gather` writes them and the new ones into one folder for the second program.
 
-The second program counts the plain answers and walks the grid on its own. It looks for the two lines in `example/calibration-data`:
+    cp -r check/data17 check/data21
+    python -m slad.build_forms check/data21 $ALL
+    mkdir -p check/E21; tar xf results/E21/raw.tar.xz -C check/E21
+    python -m slad.forms evaluate check/data21 check/E21 results/E21/audit check/E21.json
+    python -m slad.forms gather check/data21 check/E21 check/answers21
+    python second/forms.py check/data21 check/answers21 check/E21-second.json
+    python -m second.compare_forms check/E21.json check/E21-second.json
 
-    mkdir -p example/calibration-data; cp -r check/cal18/line-10? example/calibration-data
-    python second/lower.py calibration check/cal18/e14
+If a size has no result, the page of E21 gives the word that is added to the fourth, the fifth and the sixth of these commands.
 
 ## Was the card written before the run?
 
@@ -337,7 +351,7 @@ The second program counts the plain answers and walks the grid on its own. It lo
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E19 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E20 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -359,6 +373,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E17 | `efa82dd` | 14:29:55 | 14:30:02 |
 | E18 | `af25338` | 16:08:38 | 16:08:42 |
 | E19 | `9d0b92d` | 16:40:46 | 16:40:51 |
+| E20 | `aa0249b` | 17:24:35 | 17:24:47 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
