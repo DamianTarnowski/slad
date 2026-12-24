@@ -1,7 +1,6 @@
 """The stop of E19 is passed only by counts that explain it."""
 import copy
-
-import pytest
+import unittest
 
 from slad import orders
 from slad.orders_explained import explained
@@ -18,36 +17,40 @@ def why(some, *counts):
 GOOD = [why(orders.names()[:6], 48, 23, 23, 48), why(orders.names()[6:], 48, 24, 24, 48)]
 
 
-def test_a_good_reason_is_told():
-    found = explained([CELL], GOOD, CELLS)
-    assert found["cell"] == CELL and found["all"] == {"answers": 576, KEYS[0]: 576, KEYS[1]: 282, KEYS[2]: 282, KEYS[3]: 576} and list(found["lines"]) == orders.names()
+class TheReason(unittest.TestCase):
+    def stops(self, words, *what):
+        with self.assertRaisesRegex(SystemExit, words):
+            explained(*what)
+
+    def test_a_good_reason_is_told(self):
+        found = explained([CELL], GOOD, CELLS)
+        self.assertEqual((found["cell"], list(found["lines"])), (CELL, orders.names()))
+        self.assertEqual(found["all"], {"answers": 576, KEYS[0]: 576, KEYS[1]: 282, KEYS[2]: 282, KEYS[3]: 576})
+
+    def test_the_share_of_the_card_is_enough(self):
+        self.assertTrue(38 < orders.SAME_TEXT * 48 < 39)
+        explained([CELL], [why(orders.names(), 39, 0, 0, 39)], CELLS)
+
+    def test_too_few_are_the_same_text(self):
+        for counts in ((38, 0, 0, 48), (48, 0, 0, 38)):
+            with self.subTest(counts=counts):
+                self.stops("do not explain", [CELL], [why(orders.names(), *counts)], CELLS)
+
+    def test_other_cells_than_the_one_looked_at(self):
+        for odd in ([], ["1.5B, one, away"], [CELL, "1.5B, one, away"]):
+            with self.subTest(odd=odd):
+                self.stops("was looked for in", odd, GOOD, CELLS)
+
+    def test_every_line_once(self):
+        for whys in (GOOD[:1], [*GOOD, GOOD[0]]):
+            with self.subTest(files=len(whys)):
+                self.stops("each once", [CELL], whys, CELLS)
+
+    def test_all_answers_of_the_cell(self):
+        less = copy.deepcopy(GOOD)
+        less[0]["lines"][orders.names()[0]]["answers"] = 47
+        self.stops("not looked for in all", [CELL], less, CELLS)
 
 
-def test_the_share_of_the_card_is_enough():
-    assert 38 < orders.SAME_TEXT * 48 < 39
-    explained([CELL], [why(orders.names(), 39, 0, 0, 39)], CELLS)
-
-
-@pytest.mark.parametrize("counts", [(38, 0, 0, 48), (48, 0, 0, 38)])
-def test_too_few_are_the_same_text(counts):
-    with pytest.raises(SystemExit, match="do not explain"):
-        explained([CELL], [why(orders.names(), *counts)], CELLS)
-
-
-@pytest.mark.parametrize("odd", [[], ["1.5B, one, away"], [CELL, "1.5B, one, away"]])
-def test_other_cells_than_the_one_looked_at(odd):
-    with pytest.raises(SystemExit, match="was looked for in"):
-        explained(odd, GOOD, CELLS)
-
-
-@pytest.mark.parametrize("whys", [GOOD[:1], [*GOOD, GOOD[0]]])
-def test_every_line_once(whys):
-    with pytest.raises(SystemExit, match="each once"):
-        explained([CELL], whys, CELLS)
-
-
-def test_all_answers_of_the_cell():
-    less = copy.deepcopy(GOOD)
-    less[0]["lines"][orders.names()[0]]["answers"] = 47
-    with pytest.raises(SystemExit, match="not looked for in all"):
-        explained([CELL], less, CELLS)
+if __name__ == "__main__":
+    unittest.main()

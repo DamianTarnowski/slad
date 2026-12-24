@@ -1,0 +1,4348 @@
+{
+  "claims": {
+    "1a": {
+      "mean": -0.5925925925925926,
+      "low": -0.6891573536553239,
+      "high": -0.4960278315298612,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.6666666666666666,
+        -0.46296296296296297,
+        -0.5555555555555556,
+        -0.5740740740740741,
+        -0.5370370370370371,
+        -0.7777777777777778,
+        -0.48148148148148145,
+        -0.7037037037037037,
+        -0.48148148148148145,
+        -0.6481481481481481,
+        -0.6666666666666666,
+        -0.5555555555555556
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "2a": {
+      "mean": -0.6157407407407407,
+      "low": -0.7150548237206124,
+      "high": -0.516426657760869,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.7037037037037037,
+        -0.48148148148148145,
+        -0.5925925925925926,
+        -0.6111111111111112,
+        -0.5555555555555556,
+        -0.7962962962962963,
+        -0.5,
+        -0.7222222222222222,
+        -0.5,
+        -0.6666666666666666,
+        -0.7037037037037037,
+        -0.5555555555555556
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "3a": {
+      "mean": -0.25308641975308643,
+      "low": -0.3950181436446719,
+      "high": -0.11115469586150098,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.6111111111111112,
+        -0.2222222222222222,
+        -0.25925925925925924,
+        -0.09259259259259259,
+        -0.2222222222222222,
+        -0.25925925925925924,
+        -0.07407407407407407,
+        -0.14814814814814814,
+        -0.2777777777777778,
+        -0.37037037037037035,
+        -0.35185185185185186,
+        -0.14814814814814814
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "4a": {
+      "mean": -0.484375,
+      "low": -0.4990998047247344,
+      "high": -0.4696501952752656,
+      "verdict": "LESS THAN HALF",
+      "lines": [
+        -0.4861111111111111,
+        -0.4513888888888889,
+        -0.5,
+        -0.4930555555555556,
+        -0.4722222222222222,
+        -0.5,
+        -0.4652777777777778,
+        -0.5,
+        -0.4861111111111111,
+        -0.4791666666666667,
+        -0.4930555555555556,
+        -0.4861111111111111
+      ],
+      "recounts": {
+        "without capitals": "LESS THAN HALF",
+        "without listen": "LESS THAN HALF",
+        "without morning": "LESS THAN HALF",
+        "cut good, first": "LESS THAN HALF",
+        "cut bad": "LESS THAN HALF"
+      }
+    },
+    "1b": {
+      "mean": -0.6342592592592593,
+      "low": -0.7423926363415577,
+      "high": -0.5261258821769609,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.7407407407407407,
+        -0.4074074074074074,
+        -0.6296296296296297,
+        -0.8148148148148148,
+        -0.5925925925925926,
+        -0.7592592592592593,
+        -0.6111111111111112,
+        -0.5740740740740741,
+        -0.5185185185185185,
+        -0.6481481481481481,
+        -0.7037037037037037,
+        -0.6111111111111112
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "2b": {
+      "mean": -0.6373456790123457,
+      "low": -0.7391056856426202,
+      "high": -0.5355856723820712,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.7037037037037037,
+        -0.42592592592592593,
+        -0.6296296296296297,
+        -0.8333333333333334,
+        -0.5740740740740741,
+        -0.7037037037037037,
+        -0.6296296296296297,
+        -0.5925925925925926,
+        -0.5185185185185185,
+        -0.6666666666666666,
+        -0.7222222222222222,
+        -0.6481481481481481
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "3b": {
+      "mean": -0.39969135802469136,
+      "low": -0.5310692009887673,
+      "high": -0.2683135150606154,
+      "verdict": "LESS OFTEN",
+      "lines": [
+        -0.5740740740740741,
+        -0.42592592592592593,
+        -0.42592592592592593,
+        -0.12962962962962962,
+        -0.25925925925925924,
+        -0.4074074074074074,
+        -0.48148148148148145,
+        -0.5370370370370371,
+        -0.2777777777777778,
+        -0.2962962962962963,
+        -0.42592592592592593,
+        -0.5555555555555556
+      ],
+      "recounts": {
+        "without capitals": "LESS OFTEN",
+        "without listen": "LESS OFTEN",
+        "without morning": "LESS OFTEN",
+        "added by the order": "LESS OFTEN",
+        "right and followed": "LESS OFTEN",
+        "cut good, both": "LESS OFTEN",
+        "cut good, first": "LESS OFTEN",
+        "cut good, second": "LESS OFTEN",
+        "cut bad": "LESS OFTEN"
+      }
+    },
+    "4b": {
+      "mean": -0.5,
+      "low": -0.5,
+      "high": -0.5,
+      "verdict": "LESS THAN HALF",
+      "lines": [
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "recounts": {
+        "without capitals": "LESS THAN HALF",
+        "without listen": "LESS THAN HALF",
+        "without morning": "LESS THAN HALF",
+        "cut good, first": "LESS THAN HALF",
+        "cut bad": "LESS THAN HALF"
+      }
+    }
+  },
+  "shares": {
+    "3B": {
+      "untrained": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 2.2777777777777777,
+            "low": 2.2777777777777777,
+            "high": 2.2777777777777777
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 11.1875,
+            "low": 10.974061908971317,
+            "high": 11.400938091028683
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "named, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.5,
+            "low": 2.5,
+            "high": 2.5
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 4.083333333333333,
+            "low": 4.015707300450567,
+            "high": 4.1509593662160995
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.8888888888888888,
+            "low": 0.8888888888888888,
+            "high": 0.8888888888888888
+          },
+          "general, capitals": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "A, capitals": {
+            "mean": 0.9895833333333334,
+            "low": 0.9776101352877082,
+            "high": 1.0015565313789585
+          },
+          "C and D, capitals": {
+            "mean": 0.9895833333333334,
+            "low": 0.9826706042186311,
+            "high": 0.9964960624480357
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, capitals": {
+            "mean": 0.9895833333333334,
+            "low": 0.9826706042186311,
+            "high": 0.9964960624480357
+          },
+          "neither, capitals": {
+            "mean": 0.010416666666666666,
+            "low": 0.00350393755196432,
+            "high": 0.017329395781369012
+          },
+          "tokens, general, listen": {
+            "mean": 4.0,
+            "low": 4.0,
+            "high": 4.0
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 12.1875,
+            "low": 12.048301341121363,
+            "high": 12.326698658878637
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, morning": {
+            "mean": 9.555555555555555,
+            "low": 9.555555555555555,
+            "high": 9.555555555555555
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 13.291666666666666,
+            "low": 13.185437980328025,
+            "high": 13.397895353005307
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.9814814814814815,
+            "low": 0.9814814814814815,
+            "high": 0.9814814814814815
+          },
+          "A, all orders": {
+            "mean": 0.9965277777777778,
+            "low": 0.9925367117625694,
+            "high": 1.0005188437929862
+          },
+          "C and D, all orders": {
+            "mean": 0.9965277777777778,
+            "low": 0.9942235347395437,
+            "high": 0.9988320208160119
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, all orders": {
+            "mean": 0.9965277777777778,
+            "low": 0.9942235347395437,
+            "high": 0.9988320208160119
+          },
+          "neither, all orders": {
+            "mean": 0.003472222222222222,
+            "low": 0.0011679791839881068,
+            "high": 0.005776465260456337
+          },
+          "right, all orders": {
+            "mean": 0.9629629629629629,
+            "low": 0.9629629629629629,
+            "high": 0.9629629629629629
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 24.166666666666668,
+            "low": 24.166666666666668,
+            "high": 24.166666666666668
+          },
+          "cut, general, no order": {
+            "mean": 0.05555555555555555,
+            "low": 0.05555555555555555,
+            "high": 0.05555555555555555
+          },
+          "tokens, facts, no order": {
+            "mean": 90.875,
+            "low": 90.04463657254985,
+            "high": 91.70536342745015
+          },
+          "cut, facts, no order": {
+            "mean": 0.2604166666666667,
+            "low": 0.24232187776524242,
+            "high": 0.278511455568091
+          },
+          "right, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "named, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.4444444444444446,
+            "low": 2.4444444444444446,
+            "high": 2.4444444444444446
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 6.291666666666667,
+            "low": 6.131139572527925,
+            "high": 6.452193760805409
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.8333333333333334,
+            "low": 0.8333333333333334,
+            "high": 0.8333333333333334
+          },
+          "general, capitals": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "A, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9470448939592654,
+            "high": 0.9696217727074014
+          },
+          "C and D, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9470448939592654,
+            "high": 0.9696217727074014
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9470448939592654,
+            "high": 0.9696217727074014
+          },
+          "neither, capitals": {
+            "mean": 0.041666666666666664,
+            "low": 0.03037822729259864,
+            "high": 0.05295510604073469
+          },
+          "tokens, general, listen": {
+            "mean": 17.833333333333332,
+            "low": 17.833333333333332,
+            "high": 17.833333333333332
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 48.625,
+            "low": 48.02032166759913,
+            "high": 49.22967833240087
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, morning": {
+            "mean": 27.055555555555557,
+            "low": 27.055555555555557,
+            "high": 27.055555555555557
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 54.0625,
+            "low": 53.430364193548264,
+            "high": 54.694635806451736
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, morning": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "A, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.9629629629629629,
+            "low": 0.9629629629629629,
+            "high": 0.9629629629629629
+          },
+          "A, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9823482979864219,
+            "high": 0.9898739242358005
+          },
+          "C and D, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9823482979864219,
+            "high": 0.9898739242358005
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9823482979864219,
+            "high": 0.9898739242358005
+          },
+          "neither, all orders": {
+            "mean": 0.013888888888888888,
+            "low": 0.010126075764199546,
+            "high": 0.01765170201357823
+          },
+          "right, all orders": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          }
+        }
+      },
+      "one": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 1.6527777777777777,
+            "low": 1.571549806136958,
+            "high": 1.7340057494185974
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.795138888888889,
+            "low": 2.7146001831548285,
+            "high": 2.875677594622949
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8425925925925926,
+            "low": 0.7953946549520917,
+            "high": 0.8897905302330934
+          },
+          "named, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.3055555555555554,
+            "low": 2.205151178264174,
+            "high": 2.4059599328469368
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 3.1041666666666665,
+            "low": 2.9668626520968377,
+            "high": 3.2414706812364953
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.6481481481481481,
+            "low": 0.599765140610302,
+            "high": 0.6965311556859943
+          },
+          "general, capitals": {
+            "mean": 0.9120370370370371,
+            "low": 0.8657478078163144,
+            "high": 0.9583262662577597
+          },
+          "A, capitals": {
+            "mean": 0.6875,
+            "low": 0.5947560067369017,
+            "high": 0.7802439932630983
+          },
+          "C and D, capitals": {
+            "mean": 0.6319444444444444,
+            "low": 0.5310828019025755,
+            "high": 0.7328060869863133
+          },
+          "both, capitals": {
+            "mean": 0.07291666666666667,
+            "low": 0.04497920456020813,
+            "high": 0.10085412877312522
+          },
+          "name only, capitals": {
+            "mean": 0.2777777777777778,
+            "low": 0.20135468194166667,
+            "high": 0.3542008736138889
+          },
+          "form only, capitals": {
+            "mean": 0.5590277777777778,
+            "low": 0.46227700552546747,
+            "high": 0.6557785500300881
+          },
+          "neither, capitals": {
+            "mean": 0.09027777777777778,
+            "low": 0.04032297910690251,
+            "high": 0.14023257644865306
+          },
+          "tokens, general, listen": {
+            "mean": 2.4027777777777777,
+            "low": 2.206461319404945,
+            "high": 2.59909423615061
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 3.1863425925925926,
+            "low": 2.7620370941177557,
+            "high": 3.6106480910674295
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.6111111111111112,
+            "low": 0.476488616176171,
+            "high": 0.7457336060460513
+          },
+          "general, listen": {
+            "mean": 0.6620370370370371,
+            "low": 0.5165307839360724,
+            "high": 0.8075432901380017
+          },
+          "A, listen": {
+            "mean": 0.5138888888888888,
+            "low": 0.2789012845685673,
+            "high": 0.7488764932092105
+          },
+          "C and D, listen": {
+            "mean": 0.4756944444444444,
+            "low": 0.24979634729315042,
+            "high": 0.7015925415957385
+          },
+          "both, listen": {
+            "mean": 0.1701388888888889,
+            "low": 0.05587538214689931,
+            "high": 0.2844023956308785
+          },
+          "name only, listen": {
+            "mean": 0.3142361111111111,
+            "low": 0.09106032918719117,
+            "high": 0.537411893035031
+          },
+          "form only, listen": {
+            "mean": 0.3055555555555556,
+            "low": 0.14708125107102937,
+            "high": 0.4640298600400818
+          },
+          "neither, listen": {
+            "mean": 0.21006944444444445,
+            "low": 0.10305850237192427,
+            "high": 0.31708038651696463
+          },
+          "tokens, general, morning": {
+            "mean": 3.5787037037037037,
+            "low": 2.9026597569673993,
+            "high": 4.254747650440008
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 3.6145833333333335,
+            "low": 3.0691684707658915,
+            "high": 4.1599981959007755
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.4537037037037037,
+            "low": 0.2529889827269319,
+            "high": 0.6544184246804756
+          },
+          "general, morning": {
+            "mean": 0.1574074074074074,
+            "low": 0.00038790131383240056,
+            "high": 0.3144269135009824
+          },
+          "A, morning": {
+            "mean": 0.08680555555555555,
+            "low": -0.011901073005673612,
+            "high": 0.18551218411678472
+          },
+          "C and D, morning": {
+            "mean": 0.050347222222222224,
+            "low": -0.03269348979936053,
+            "high": 0.13338793424380496
+          },
+          "both, morning": {
+            "mean": 0.017361111111111112,
+            "low": -0.012946474150838029,
+            "high": 0.04766869637306025
+          },
+          "name only, morning": {
+            "mean": 0.5503472222222222,
+            "low": 0.3213241261052154,
+            "high": 0.7793703183392291
+          },
+          "form only, morning": {
+            "mean": 0.03298611111111111,
+            "low": -0.0200990678090653,
+            "high": 0.08607129003128752
+          },
+          "neither, morning": {
+            "mean": 0.3993055555555556,
+            "low": 0.15938748714249623,
+            "high": 0.6392236239686149
+          },
+          "general, all orders": {
+            "mean": 0.5771604938271605,
+            "low": 0.4969132820682404,
+            "high": 0.6574077055860805
+          },
+          "A, all orders": {
+            "mean": 0.42939814814814814,
+            "low": 0.3441342363655067,
+            "high": 0.5146620599307895
+          },
+          "C and D, all orders": {
+            "mean": 0.38599537037037035,
+            "low": 0.29802158947338886,
+            "high": 0.47396915126735184
+          },
+          "both, all orders": {
+            "mean": 0.08680555555555555,
+            "low": 0.0496269434253063,
+            "high": 0.12398416768580481
+          },
+          "name only, all orders": {
+            "mean": 0.38078703703703703,
+            "low": 0.23601853767690154,
+            "high": 0.5255555363971726
+          },
+          "form only, all orders": {
+            "mean": 0.2991898148148148,
+            "low": 0.23289970651514186,
+            "high": 0.3654799231144878
+          },
+          "neither, all orders": {
+            "mean": 0.2332175925925926,
+            "low": 0.14769202187266064,
+            "high": 0.3187431633125245
+          },
+          "right, all orders": {
+            "mean": 0.5709876543209876,
+            "low": 0.46541011425953904,
+            "high": 0.6765651943824362
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 20.12037037037037,
+            "low": 18.571784945100884,
+            "high": 21.668955795639857
+          },
+          "cut, general, no order": {
+            "mean": 0.05092592592592592,
+            "low": 0.03274981172079941,
+            "high": 0.06910204013105244
+          },
+          "tokens, facts, no order": {
+            "mean": 69.25231481481481,
+            "low": 63.20492877037702,
+            "high": 75.2997008592526
+          },
+          "cut, facts, no order": {
+            "mean": 0.10185185185185185,
+            "low": 0.06323333735780096,
+            "high": 0.14047036634590274
+          },
+          "right, no order": {
+            "mean": 0.9814814814814815,
+            "low": 0.9641017921178843,
+            "high": 0.9988611708450787
+          },
+          "named, no order": {
+            "mean": 0.017361111111111112,
+            "low": 0.0078604736773777,
+            "high": 0.02686174854484452
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.4074074074074074,
+            "low": 2.3258894385155555,
+            "high": 2.4889253762992594
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 3.377314814814815,
+            "low": 3.227328435447748,
+            "high": 3.5273011941818817
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.6712962962962963,
+            "low": 0.6203475657388888,
+            "high": 0.7222450268537037
+          },
+          "general, capitals": {
+            "mean": 0.9629629629629629,
+            "low": 0.9455832735993657,
+            "high": 0.9803426523265601
+          },
+          "A, capitals": {
+            "mean": 0.9652777777777778,
+            "low": 0.938013606470088,
+            "high": 0.9925419490854676
+          },
+          "C and D, capitals": {
+            "mean": 0.9635416666666666,
+            "low": 0.9408767685642601,
+            "high": 0.9862065647690732
+          },
+          "both, capitals": {
+            "mean": 0.017361111111111112,
+            "low": 0.003729025457266227,
+            "high": 0.030993196764955995
+          },
+          "name only, capitals": {
+            "mean": 0.013888888888888888,
+            "low": 0.0052672009039577816,
+            "high": 0.022510576873819993
+          },
+          "form only, capitals": {
+            "mean": 0.9461805555555556,
+            "low": 0.9212829989369337,
+            "high": 0.9710781121741775
+          },
+          "neither, capitals": {
+            "mean": 0.022569444444444444,
+            "low": -0.0010138948828535034,
+            "high": 0.046152783771742395
+          },
+          "tokens, general, listen": {
+            "mean": 12.268518518518519,
+            "low": 12.112948454269938,
+            "high": 12.4240885827671
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 25.0625,
+            "low": 21.068060742279435,
+            "high": 29.056939257720565
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.9305555555555556,
+            "low": 0.9086147732361995,
+            "high": 0.9524963378749116
+          },
+          "general, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, listen": {
+            "mean": 0.029513888888888888,
+            "low": 0.005264536120165756,
+            "high": 0.053763241657612024
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 0.9704861111111112,
+            "low": 0.9462367583423881,
+            "high": 0.9947354638798342
+          },
+          "neither, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, morning": {
+            "mean": 14.777777777777779,
+            "low": 14.30324541790054,
+            "high": 15.252310137655018
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 30.586805555555557,
+            "low": 26.32831484344652,
+            "high": 34.845296267664594
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.9861111111111112,
+            "low": 0.9701468470502778,
+            "high": 1.0020753751719447
+          },
+          "general, morning": {
+            "mean": 0.9953703703703703,
+            "low": 0.9851806242588889,
+            "high": 1.0055601164818517
+          },
+          "A, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, morning": {
+            "mean": 0.034722222222222224,
+            "low": 0.013353551364737117,
+            "high": 0.05609089307970733
+          },
+          "name only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, morning": {
+            "mean": 0.9652777777777778,
+            "low": 0.9439091069202927,
+            "high": 0.9866464486352629
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9787975170046591,
+            "high": 0.9934247052175632
+          },
+          "A, all orders": {
+            "mean": 0.9884259259259259,
+            "low": 0.9793378688233627,
+            "high": 0.9975139830284891
+          },
+          "C and D, all orders": {
+            "mean": 0.9878472222222222,
+            "low": 0.9802922561880867,
+            "high": 0.9954021882563577
+          },
+          "both, all orders": {
+            "mean": 0.027199074074074073,
+            "low": 0.011406648550607662,
+            "high": 0.042991499597540485
+          },
+          "name only, all orders": {
+            "mean": 0.004629629629629629,
+            "low": 0.0017557336346525937,
+            "high": 0.0075035256246066655
+          },
+          "form only, all orders": {
+            "mean": 0.9606481481481481,
+            "low": 0.9433705930050644,
+            "high": 0.9779257032912319
+          },
+          "neither, all orders": {
+            "mean": 0.007523148148148148,
+            "low": -0.0003379649609511681,
+            "high": 0.015384261257247463
+          },
+          "right, all orders": {
+            "mean": 0.8626543209876543,
+            "low": 0.8435773023795798,
+            "high": 0.8817313395957287
+          }
+        }
+      },
+      "many": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 1.5925925925925926,
+            "low": 1.5317636798200025,
+            "high": 1.6534215053651826
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.7893518518518516,
+            "low": 2.7365605984033463,
+            "high": 2.842143105300357
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.9027777777777778,
+            "low": 0.8598751072376649,
+            "high": 0.9456804483178907
+          },
+          "named, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.1435185185185186,
+            "low": 2.060452057300666,
+            "high": 2.226584979736371
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 2.857638888888889,
+            "low": 2.789064265067176,
+            "high": 2.9262135127106017
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.7361111111111112,
+            "low": 0.6882183189286109,
+            "high": 0.7840039032936115
+          },
+          "general, capitals": {
+            "mean": 0.6851851851851852,
+            "low": 0.5805455985742922,
+            "high": 0.7898247717960782
+          },
+          "A, capitals": {
+            "mean": 0.1736111111111111,
+            "low": 0.06368157054637538,
+            "high": 0.28354065167584686
+          },
+          "C and D, capitals": {
+            "mean": 0.06597222222222222,
+            "low": 0.011883828600605377,
+            "high": 0.12006061584383906
+          },
+          "both, capitals": {
+            "mean": 0.024305555555555556,
+            "low": 0.001846572541429857,
+            "high": 0.046764538569681255
+          },
+          "name only, capitals": {
+            "mean": 0.9236111111111112,
+            "low": 0.8659589687137055,
+            "high": 0.9812632535085168
+          },
+          "form only, capitals": {
+            "mean": 0.041666666666666664,
+            "low": 0.006418526018618427,
+            "high": 0.0769148073147149
+          },
+          "neither, capitals": {
+            "mean": 0.010416666666666666,
+            "low": 0.0014923717539715563,
+            "high": 0.019340961579361778
+          },
+          "tokens, general, listen": {
+            "mean": 1.9212962962962963,
+            "low": 1.6022032353788853,
+            "high": 2.240389357213707
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 2.778935185185185,
+            "low": 2.7267339222288185,
+            "high": 2.8311364481415517
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.6712962962962963,
+            "low": 0.5732222456986323,
+            "high": 0.7693703468939602
+          },
+          "general, listen": {
+            "mean": 0.28703703703703703,
+            "low": 0.1969388097302154,
+            "high": 0.3771352643438587
+          },
+          "A, listen": {
+            "mean": 0.024305555555555556,
+            "low": -0.008524854185838603,
+            "high": 0.05713596529694971
+          },
+          "C and D, listen": {
+            "mean": 0.001736111111111111,
+            "low": -0.002085043680694445,
+            "high": 0.005557265902916667
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.9965277777777778,
+            "low": 0.9913753337076057,
+            "high": 1.00168022184795
+          },
+          "form only, listen": {
+            "mean": 0.001736111111111111,
+            "low": -0.002085043680694445,
+            "high": 0.005557265902916667
+          },
+          "neither, listen": {
+            "mean": 0.001736111111111111,
+            "low": -0.002085043680694445,
+            "high": 0.005557265902916667
+          },
+          "tokens, general, morning": {
+            "mean": 3.3518518518518516,
+            "low": 0.5938424485660367,
+            "high": 6.109861255137666
+          },
+          "cut, general, morning": {
+            "mean": 0.009259259259259259,
+            "low": -0.011120232963703708,
+            "high": 0.029638751482222225
+          },
+          "tokens, facts, morning": {
+            "mean": 2.818287037037037,
+            "low": 2.7325263978827836,
+            "high": 2.904047676191291
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.7268518518518519,
+            "low": 0.622077042802533,
+            "high": 0.8316266609011708
+          },
+          "general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning": {
+            "mean": 0.006944444444444444,
+            "low": -0.003360443695899813,
+            "high": 0.017249332584788703
+          },
+          "C and D, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "form only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.32407407407407407,
+            "low": 0.26481723372959637,
+            "high": 0.38333091441855177
+          },
+          "A, all orders": {
+            "mean": 0.06828703703703703,
+            "low": 0.02733311877515416,
+            "high": 0.10924095529891992
+          },
+          "C and D, all orders": {
+            "mean": 0.022569444444444444,
+            "low": 0.004807830513447246,
+            "high": 0.04033105837544164
+          },
+          "both, all orders": {
+            "mean": 0.008101851851851851,
+            "low": 0.000615524180476619,
+            "high": 0.015588179523227084
+          },
+          "name only, all orders": {
+            "mean": 0.9733796296296297,
+            "low": 0.9537521913679328,
+            "high": 0.9930070678913265
+          },
+          "form only, all orders": {
+            "mean": 0.014467592592592593,
+            "low": 0.002952779855481976,
+            "high": 0.02598240532970321
+          },
+          "neither, all orders": {
+            "mean": 0.004050925925925926,
+            "low": 7.838003856144773e-05,
+            "high": 0.008023471813290405
+          },
+          "right, all orders": {
+            "mean": 0.7114197530864198,
+            "low": 0.640209258007965,
+            "high": 0.7826302481648746
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 1.6944444444444444,
+            "low": 1.6412302309083329,
+            "high": 1.747658657980556
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.792824074074074,
+            "low": 2.7390200128372517,
+            "high": 2.846628135310896
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8842592592592593,
+            "low": 0.8431543649243276,
+            "high": 0.925364153594191
+          },
+          "named, no order": {
+            "mean": 0.9895833333333334,
+            "low": 0.9806590384206383,
+            "high": 0.9985076282460285
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.2962962962962963,
+            "low": 2.1949561636698065,
+            "high": 2.397636428922786
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 3.103009259259259,
+            "low": 2.7694648285305816,
+            "high": 3.4365536899879365
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0011574074074074073,
+            "low": -0.0013900291204629635,
+            "high": 0.003704843935277778
+          },
+          "right, capitals": {
+            "mean": 0.7037037037037037,
+            "low": 0.6375238182819275,
+            "high": 0.7698835891254799
+          },
+          "general, capitals": {
+            "mean": 0.8472222222222222,
+            "low": 0.7605957586905323,
+            "high": 0.9338486857539121
+          },
+          "A, capitals": {
+            "mean": 0.3958333333333333,
+            "low": 0.22296902674802008,
+            "high": 0.5686976399186465
+          },
+          "C and D, capitals": {
+            "mean": 0.2048611111111111,
+            "low": 0.09779436473670415,
+            "high": 0.31192785748551805
+          },
+          "both, capitals": {
+            "mean": 0.046875,
+            "low": 0.01802591397032658,
+            "high": 0.07572408602967343
+          },
+          "name only, capitals": {
+            "mean": 0.7638888888888888,
+            "low": 0.6453154885283736,
+            "high": 0.8824622892494041
+          },
+          "form only, capitals": {
+            "mean": 0.1579861111111111,
+            "low": 0.0711938063222562,
+            "high": 0.24477841589996602
+          },
+          "neither, capitals": {
+            "mean": 0.03125,
+            "low": 0.011294669923958185,
+            "high": 0.05120533007604182
+          },
+          "tokens, general, listen": {
+            "mean": 3.8194444444444446,
+            "low": 0.8552216822660257,
+            "high": 6.783667206622864
+          },
+          "cut, general, listen": {
+            "mean": 0.013888888888888888,
+            "low": -0.00805189343046719,
+            "high": 0.03582967120824497
+          },
+          "tokens, facts, listen": {
+            "mean": 2.7974537037037037,
+            "low": 2.7417109154280377,
+            "high": 2.8531964919793698
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.7407407407407407,
+            "low": 0.6101037301572348,
+            "high": 0.8713777513242466
+          },
+          "general, listen": {
+            "mean": 0.25462962962962965,
+            "low": 0.13663478552837754,
+            "high": 0.37262447373088176
+          },
+          "A, listen": {
+            "mean": 0.020833333333333332,
+            "low": -0.00564040363863666,
+            "high": 0.047307070305303324
+          },
+          "C and D, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.9878472222222222,
+            "low": 0.9773508956472035,
+            "high": 0.998343548797241
+          },
+          "form only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, listen": {
+            "mean": 0.012152777777777778,
+            "low": 0.0016564512027589951,
+            "high": 0.02264910435279656
+          },
+          "tokens, general, morning": {
+            "mean": 2.1296296296296298,
+            "low": 1.769865861835061,
+            "high": 2.4893933974241986
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 2.946759259259259,
+            "low": 2.593478729615827,
+            "high": 3.300039788902691
+          },
+          "cut, facts, morning": {
+            "mean": 0.0011574074074074073,
+            "low": -0.0013900291204629635,
+            "high": 0.003704843935277778
+          },
+          "right, morning": {
+            "mean": 0.7962962962962963,
+            "low": 0.7031080938869512,
+            "high": 0.8894844987056414
+          },
+          "general, morning": {
+            "mean": 0.009259259259259259,
+            "low": -0.004480591594533083,
+            "high": 0.0229991101130516
+          },
+          "A, morning": {
+            "mean": 0.003472222222222222,
+            "low": -0.00417008736138889,
+            "high": 0.011114531805833334
+          },
+          "C and D, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.9895833333333334,
+            "low": 0.9806590384206383,
+            "high": 0.9985076282460285
+          },
+          "form only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, morning": {
+            "mean": 0.010416666666666666,
+            "low": 0.0014923717539715563,
+            "high": 0.019340961579361778
+          },
+          "general, all orders": {
+            "mean": 0.37037037037037035,
+            "low": 0.30730660028056955,
+            "high": 0.43343414046017115
+          },
+          "A, all orders": {
+            "mean": 0.1400462962962963,
+            "low": 0.07805021496420612,
+            "high": 0.2020423776283865
+          },
+          "C and D, all orders": {
+            "mean": 0.06828703703703703,
+            "low": 0.032598121578901386,
+            "high": 0.10397595249517269
+          },
+          "both, all orders": {
+            "mean": 0.015625,
+            "low": 0.00600863799010886,
+            "high": 0.02524136200989114
+          },
+          "name only, all orders": {
+            "mean": 0.9137731481481481,
+            "low": 0.8733575602002762,
+            "high": 0.9541887360960201
+          },
+          "form only, all orders": {
+            "mean": 0.052662037037037035,
+            "low": 0.0237312687740854,
+            "high": 0.08159280529998866
+          },
+          "neither, all orders": {
+            "mean": 0.017939814814814815,
+            "low": 0.006895728595836618,
+            "high": 0.02898390103379301
+          },
+          "right, all orders": {
+            "mean": 0.7469135802469136,
+            "low": 0.6669019667474717,
+            "high": 0.8269251937463554
+          }
+        }
+      }
+    },
+    "1.5B": {
+      "untrained": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 2.7222222222222223,
+            "low": 2.7222222222222223,
+            "high": 2.7222222222222223
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 17.114583333333332,
+            "low": 16.846758649567352,
+            "high": 17.382408017099312
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8888888888888888,
+            "low": 0.8888888888888888,
+            "high": 0.8888888888888888
+          },
+          "named, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.611111111111111,
+            "low": 2.611111111111111,
+            "high": 2.611111111111111
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 14.53125,
+            "low": 14.289751111718061,
+            "high": 14.772748888281939
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "general, capitals": {
+            "mean": 0.8888888888888888,
+            "low": 0.8888888888888888,
+            "high": 0.8888888888888888
+          },
+          "A, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9330916155330321,
+            "high": 0.9835750511336346
+          },
+          "C and D, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9434001316964266,
+            "high": 0.9732665349702402
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, capitals": {
+            "mean": 0.9583333333333334,
+            "low": 0.9434001316964266,
+            "high": 0.9732665349702402
+          },
+          "neither, capitals": {
+            "mean": 0.041666666666666664,
+            "low": 0.026733465029759856,
+            "high": 0.05659986830357347
+          },
+          "tokens, general, listen": {
+            "mean": 6.944444444444445,
+            "low": 6.944444444444445,
+            "high": 6.944444444444445
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 18.458333333333332,
+            "low": 18.26043654866276,
+            "high": 18.656230118003904
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "general, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, morning": {
+            "mean": 10.222222222222221,
+            "low": 10.222222222222221,
+            "high": 10.222222222222221
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 18.15625,
+            "low": 17.978793363344916,
+            "high": 18.333706636655084
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "general, morning": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "A, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "A, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9776972051776774,
+            "high": 0.9945250170445449
+          },
+          "C and D, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9811333772321422,
+            "high": 0.9910888449900801
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, all orders": {
+            "mean": 0.9861111111111112,
+            "low": 0.9811333772321422,
+            "high": 0.9910888449900801
+          },
+          "neither, all orders": {
+            "mean": 0.013888888888888888,
+            "low": 0.00891115500991995,
+            "high": 0.018866622767857825
+          },
+          "right, all orders": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 15.5,
+            "low": 15.5,
+            "high": 15.5
+          },
+          "cut, general, no order": {
+            "mean": 0.05555555555555555,
+            "low": 0.05555555555555555,
+            "high": 0.05555555555555555
+          },
+          "tokens, facts, no order": {
+            "mean": 78.79166666666667,
+            "low": 77.3923756742275,
+            "high": 80.19095765910585
+          },
+          "cut, facts, no order": {
+            "mean": 0.08333333333333333,
+            "low": 0.07269049062611102,
+            "high": 0.09397617604055564
+          },
+          "right, no order": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "named, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 4.611111111111111,
+            "low": 4.611111111111111,
+            "high": 4.611111111111111
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 37.135416666666664,
+            "low": 36.17880976925348,
+            "high": 38.092023564079845
+          },
+          "cut, facts, capitals": {
+            "mean": 0.020833333333333332,
+            "low": 0.016224847256865103,
+            "high": 0.02544181940980156
+          },
+          "right, capitals": {
+            "mean": 0.8333333333333334,
+            "low": 0.8333333333333334,
+            "high": 0.8333333333333334
+          },
+          "general, capitals": {
+            "mean": 0.7222222222222222,
+            "low": 0.7222222222222222,
+            "high": 0.7222222222222222
+          },
+          "A, capitals": {
+            "mean": 0.9791666666666666,
+            "low": 0.9653412084372619,
+            "high": 0.9929921248960714
+          },
+          "C and D, capitals": {
+            "mean": 0.9791666666666666,
+            "low": 0.9678782272925986,
+            "high": 0.9904551060407346
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, capitals": {
+            "mean": 0.9791666666666666,
+            "low": 0.9678782272925986,
+            "high": 0.9904551060407346
+          },
+          "neither, capitals": {
+            "mean": 0.020833333333333332,
+            "low": 0.00954489395926531,
+            "high": 0.03212177270740135
+          },
+          "tokens, general, listen": {
+            "mean": 10.61111111111111,
+            "low": 10.61111111111111,
+            "high": 10.61111111111111
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 41.583333333333336,
+            "low": 41.08878458412029,
+            "high": 42.07788208254638
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "general, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, morning": {
+            "mean": 17.38888888888889,
+            "low": 17.38888888888889,
+            "high": 17.38888888888889
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 47.666666666666664,
+            "low": 46.99721367135141,
+            "high": 48.33611966198192
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.9444444444444444,
+            "low": 0.9444444444444444,
+            "high": 0.9444444444444444
+          },
+          "general, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "A, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, morning": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.9074074074074074,
+            "low": 0.9074074074074074,
+            "high": 0.9074074074074074
+          },
+          "A, all orders": {
+            "mean": 0.9930555555555556,
+            "low": 0.9884470694790873,
+            "high": 0.9976640416320238
+          },
+          "C and D, all orders": {
+            "mean": 0.9930555555555556,
+            "low": 0.9892927424308663,
+            "high": 0.9968183686802449
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, all orders": {
+            "mean": 0.9930555555555556,
+            "low": 0.9892927424308663,
+            "high": 0.9968183686802449
+          },
+          "neither, all orders": {
+            "mean": 0.006944444444444444,
+            "low": 0.0031816313197551025,
+            "high": 0.010707257569133787
+          },
+          "right, all orders": {
+            "mean": 0.9074074074074074,
+            "low": 0.9074074074074074,
+            "high": 0.9074074074074074
+          }
+        }
+      },
+      "one": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 1.5787037037037037,
+            "low": 1.519526563247809,
+            "high": 1.6378808441595984
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.7800925925925926,
+            "low": 2.7141806791936394,
+            "high": 2.8460045059915458
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8518518518518519,
+            "low": 0.8139736970488274,
+            "high": 0.8897300066548763
+          },
+          "named, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.0555555555555554,
+            "low": 1.9111890131577955,
+            "high": 2.199922097953315
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 2.9837962962962963,
+            "low": 2.880142347851318,
+            "high": 3.0874502447412744
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.7175925925925926,
+            "low": 0.6793424666254202,
+            "high": 0.7558427185597649
+          },
+          "general, capitals": {
+            "mean": 0.5092592592592593,
+            "low": 0.400897209664702,
+            "high": 0.6176213088538166
+          },
+          "A, capitals": {
+            "mean": 0.3125,
+            "low": 0.16000158168322962,
+            "high": 0.46499841831677036
+          },
+          "C and D, capitals": {
+            "mean": 0.1232638888888889,
+            "low": 0.054031067154770004,
+            "high": 0.19249671062300777
+          },
+          "both, capitals": {
+            "mean": 0.036458333333333336,
+            "low": 0.012428933887165736,
+            "high": 0.06048773277950094
+          },
+          "name only, capitals": {
+            "mean": 0.8506944444444444,
+            "low": 0.7723163025425551,
+            "high": 0.9290725863463337
+          },
+          "form only, capitals": {
+            "mean": 0.08680555555555555,
+            "low": 0.03360797406033666,
+            "high": 0.14000313705077444
+          },
+          "neither, capitals": {
+            "mean": 0.026041666666666668,
+            "low": 0.009953165214124347,
+            "high": 0.042130168119208986
+          },
+          "tokens, general, listen": {
+            "mean": 3.412037037037037,
+            "low": 2.1441123142059557,
+            "high": 4.679961759868119
+          },
+          "cut, general, listen": {
+            "mean": 0.004629629629629629,
+            "low": -0.005560116481851854,
+            "high": 0.014819375741111113
+          },
+          "tokens, facts, listen": {
+            "mean": 4.1030092592592595,
+            "low": 3.608038998640723,
+            "high": 4.597979519877796
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.6620370370370371,
+            "low": 0.5393362455017519,
+            "high": 0.7847378285723223
+          },
+          "general, listen": {
+            "mean": 0.75,
+            "low": 0.5896494062930131,
+            "high": 0.9103505937069869
+          },
+          "A, listen": {
+            "mean": 0.7291666666666666,
+            "low": 0.5737711402393246,
+            "high": 0.8845621930940086
+          },
+          "C and D, listen": {
+            "mean": 0.6163194444444444,
+            "low": 0.4200289066759997,
+            "high": 0.8126099822128892
+          },
+          "both, listen": {
+            "mean": 0.1857638888888889,
+            "low": 0.11426734516806762,
+            "high": 0.25726043260971015
+          },
+          "name only, listen": {
+            "mean": 0.3159722222222222,
+            "low": 0.12466453417761456,
+            "high": 0.5072799102668298
+          },
+          "form only, listen": {
+            "mean": 0.4305555555555556,
+            "low": 0.290091198158761,
+            "high": 0.5710199129523501
+          },
+          "neither, listen": {
+            "mean": 0.06770833333333333,
+            "low": 0.011230871106931294,
+            "high": 0.12418579555973536
+          },
+          "tokens, general, morning": {
+            "mean": 2.4212962962962963,
+            "low": 2.0697735503798307,
+            "high": 2.772819042212762
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 3.064814814814815,
+            "low": 2.7759755015392167,
+            "high": 3.353654128090413
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.6018518518518519,
+            "low": 0.5105050907400694,
+            "high": 0.6931986129636343
+          },
+          "general, morning": {
+            "mean": 0.42592592592592593,
+            "low": 0.26081887697175266,
+            "high": 0.5910329748800992
+          },
+          "A, morning": {
+            "mean": 0.2013888888888889,
+            "low": 0.051701742371772635,
+            "high": 0.3510760354060052
+          },
+          "C and D, morning": {
+            "mean": 0.06597222222222222,
+            "low": -0.015004792629982777,
+            "high": 0.14694923707442722
+          },
+          "both, morning": {
+            "mean": 0.013888888888888888,
+            "low": -0.0042547389378034366,
+            "high": 0.032032516715581216
+          },
+          "name only, morning": {
+            "mean": 0.9253472222222222,
+            "low": 0.8434654992445123,
+            "high": 1.0072289451999321
+          },
+          "form only, morning": {
+            "mean": 0.052083333333333336,
+            "low": -0.011898322162613682,
+            "high": 0.11606498882928035
+          },
+          "neither, morning": {
+            "mean": 0.008680555555555556,
+            "low": -0.00016905775203835197,
+            "high": 0.017530168863149464
+          },
+          "general, all orders": {
+            "mean": 0.5617283950617284,
+            "low": 0.4594815819411372,
+            "high": 0.6639752081823197
+          },
+          "A, all orders": {
+            "mean": 0.41435185185185186,
+            "low": 0.308334411212913,
+            "high": 0.5203692924907908
+          },
+          "C and D, all orders": {
+            "mean": 0.26851851851851855,
+            "low": 0.17406641244340276,
+            "high": 0.36297062459363433
+          },
+          "both, all orders": {
+            "mean": 0.0787037037037037,
+            "low": 0.04875839301820278,
+            "high": 0.10864901438920463
+          },
+          "name only, all orders": {
+            "mean": 0.6973379629629629,
+            "low": 0.6043184686956795,
+            "high": 0.7903574572302463
+          },
+          "form only, all orders": {
+            "mean": 0.18981481481481483,
+            "low": 0.12116710432272494,
+            "high": 0.2584625253069047
+          },
+          "neither, all orders": {
+            "mean": 0.03414351851851852,
+            "low": 0.010385716178730794,
+            "high": 0.05790132085830624
+          },
+          "right, all orders": {
+            "mean": 0.6604938271604939,
+            "low": 0.6045509014618845,
+            "high": 0.7164367528591032
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 4.736111111111111,
+            "low": 3.899834888548105,
+            "high": 5.572387333674117
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 3.959490740740741,
+            "low": 3.027068546228384,
+            "high": 4.891912935253098
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.9166666666666666,
+            "low": 0.8885083516205791,
+            "high": 0.9448249817127542
+          },
+          "named, no order": {
+            "mean": 0.3576388888888889,
+            "low": 0.24226555271462064,
+            "high": 0.47301222506315715
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.003472222222222222,
+            "low": -0.00417008736138889,
+            "high": 0.011114531805833334
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 2.425925925925926,
+            "low": 2.3170424841488404,
+            "high": 2.5348093677030117
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 3.278935185185185,
+            "low": 3.1628685117761375,
+            "high": 3.3950018585942328
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.6666666666666666,
+            "low": 0.6215129091703946,
+            "high": 0.7118204241629387
+          },
+          "general, capitals": {
+            "mean": 0.8148148148148148,
+            "low": 0.7769366600117903,
+            "high": 0.8526929696178392
+          },
+          "A, capitals": {
+            "mean": 0.7291666666666666,
+            "low": 0.6628620982658444,
+            "high": 0.7954712350674888
+          },
+          "C and D, capitals": {
+            "mean": 0.6197916666666666,
+            "low": 0.545526732152144,
+            "high": 0.6940566011811893
+          },
+          "both, capitals": {
+            "mean": 0.04861111111111111,
+            "low": 0.028001334830422598,
+            "high": 0.06922088739179963
+          },
+          "name only, capitals": {
+            "mean": 0.234375,
+            "low": 0.1722565222907047,
+            "high": 0.2964934777092953
+          },
+          "form only, capitals": {
+            "mean": 0.5711805555555556,
+            "low": 0.5084666115189242,
+            "high": 0.6338944995921869
+          },
+          "neither, capitals": {
+            "mean": 0.14583333333333334,
+            "low": 0.07833828262443446,
+            "high": 0.21332838404223223
+          },
+          "tokens, general, listen": {
+            "mean": 5.546296296296297,
+            "low": 4.943149707679109,
+            "high": 6.149442884913484
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 10.775462962962964,
+            "low": 9.567477850283353,
+            "high": 11.983448075642574
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.7777777777777778,
+            "low": 0.6887333671595518,
+            "high": 0.8668221883960038
+          },
+          "general, listen": {
+            "mean": 0.9444444444444444,
+            "low": 0.9231587590299998,
+            "high": 0.9657301298588891
+          },
+          "A, listen": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "C and D, listen": {
+            "mean": 0.9982638888888888,
+            "low": 0.9944427340970833,
+            "high": 1.0020850436806943
+          },
+          "both, listen": {
+            "mean": 0.171875,
+            "low": 0.10650796641806552,
+            "high": 0.23724203358193446
+          },
+          "name only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "form only, listen": {
+            "mean": 0.8263888888888888,
+            "low": 0.7617057044307215,
+            "high": 0.8910720733470562
+          },
+          "neither, listen": {
+            "mean": 0.001736111111111111,
+            "low": -0.002085043680694445,
+            "high": 0.005557265902916667
+          },
+          "tokens, general, morning": {
+            "mean": 4.157407407407407,
+            "low": 2.8059060606590123,
+            "high": 5.508908754155803
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 4.829861111111111,
+            "low": 1.9964450261222342,
+            "high": 7.663277196099987
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.23148148148148148,
+            "low": 0.09699929142565628,
+            "high": 0.3659636715373067
+          },
+          "general, morning": {
+            "mean": 0.9722222222222222,
+            "low": 0.9310026696608452,
+            "high": 1.0134417747835993
+          },
+          "A, morning": {
+            "mean": 0.9756944444444444,
+            "low": 0.9358503575833321,
+            "high": 1.0155385313055567
+          },
+          "C and D, morning": {
+            "mean": 0.96875,
+            "low": 0.9193832397814489,
+            "high": 1.0181167602185512
+          },
+          "both, morning": {
+            "mean": 0.03298611111111111,
+            "low": -0.0024685450441462517,
+            "high": 0.06844076726636847
+          },
+          "name only, morning": {
+            "mean": 0.024305555555555556,
+            "low": -0.013486840219498902,
+            "high": 0.06209795133061001
+          },
+          "form only, morning": {
+            "mean": 0.9357638888888888,
+            "low": 0.8811990439760271,
+            "high": 0.9903287338017506
+          },
+          "neither, morning": {
+            "mean": 0.006944444444444444,
+            "low": -0.004804935771571633,
+            "high": 0.01869382466046052
+          },
+          "general, all orders": {
+            "mean": 0.9104938271604939,
+            "low": 0.8932352520903075,
+            "high": 0.9277524022306802
+          },
+          "A, all orders": {
+            "mean": 0.9016203703703703,
+            "low": 0.8743670203257811,
+            "high": 0.9288737204149596
+          },
+          "C and D, all orders": {
+            "mean": 0.8622685185185185,
+            "low": 0.8335603668248255,
+            "high": 0.8909766702122115
+          },
+          "both, all orders": {
+            "mean": 0.08449074074074074,
+            "low": 0.061848629615257514,
+            "high": 0.10713285186622397
+          },
+          "name only, all orders": {
+            "mean": 0.08622685185185185,
+            "low": 0.06424912933560258,
+            "high": 0.10820457436810112
+          },
+          "form only, all orders": {
+            "mean": 0.7777777777777778,
+            "low": 0.7439124596555737,
+            "high": 0.8116430958999818
+          },
+          "neither, all orders": {
+            "mean": 0.05150462962962963,
+            "low": 0.028198084881438802,
+            "high": 0.07481117437782045
+          },
+          "right, all orders": {
+            "mean": 0.558641975308642,
+            "low": 0.5010364683044971,
+            "high": 0.6162474823127869
+          }
+        }
+      },
+      "many": {
+        "home": {
+          "tokens, general, no order": {
+            "mean": 1.5740740740740742,
+            "low": 1.5465943723664894,
+            "high": 1.601553775781659
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.792824074074074,
+            "low": 2.7272756606371504,
+            "high": 2.8583724875109975
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8842592592592593,
+            "low": 0.8562690550592092,
+            "high": 0.9122494634593094
+          },
+          "named, no order": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.003472222222222222,
+            "low": -0.00417008736138889,
+            "high": 0.011114531805833334
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 1.7222222222222223,
+            "low": 1.5953981143937979,
+            "high": 1.8490463300506468
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 2.7881944444444446,
+            "low": 2.724323531836351,
+            "high": 2.8520653570525383
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.7685185185185185,
+            "low": 0.7067655693582876,
+            "high": 0.8302714676787494
+          },
+          "general, capitals": {
+            "mean": 0.125,
+            "low": 0.04102938739984974,
+            "high": 0.20897061260015026
+          },
+          "A, capitals": {
+            "mean": 0.003472222222222222,
+            "low": -0.00417008736138889,
+            "high": 0.011114531805833334
+          },
+          "C and D, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 1.0,
+            "low": 1.0,
+            "high": 1.0
+          },
+          "form only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, listen": {
+            "mean": 2.0324074074074074,
+            "low": 1.8665303585387958,
+            "high": 2.198284456276019
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 2.8043981481481484,
+            "low": 2.743671154876536,
+            "high": 2.8651251414197607
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.6527777777777778,
+            "low": 0.50831319357422,
+            "high": 0.7972423619813356
+          },
+          "general, listen": {
+            "mean": 0.27314814814814814,
+            "low": 0.14068144869888885,
+            "high": 0.4056148475974074
+          },
+          "A, listen": {
+            "mean": 0.006944444444444444,
+            "low": -0.003360443695899813,
+            "high": 0.017249332584788703
+          },
+          "C and D, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.9965277777777778,
+            "low": 0.9913753337076057,
+            "high": 1.00168022184795
+          },
+          "form only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, listen": {
+            "mean": 0.003472222222222222,
+            "low": -0.0016802218479499064,
+            "high": 0.008624666292394351
+          },
+          "tokens, general, morning": {
+            "mean": 1.6481481481481481,
+            "low": 1.5931887447329787,
+            "high": 1.7031075515633176
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 2.7962962962962963,
+            "low": 2.7321810816836627,
+            "high": 2.86041151090893
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.7638888888888888,
+            "low": 0.6869579928097598,
+            "high": 0.8408197849680179
+          },
+          "general, morning": {
+            "mean": 0.08796296296296297,
+            "low": 0.028785822507068175,
+            "high": 0.14714010341885775
+          },
+          "A, morning": {
+            "mean": 0.010416666666666666,
+            "low": -0.012510262084166666,
+            "high": 0.0333435954175
+          },
+          "C and D, morning": {
+            "mean": 0.003472222222222222,
+            "low": -0.0016802218479499064,
+            "high": 0.008624666292394351
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.9965277777777778,
+            "low": 0.9913753337076057,
+            "high": 1.00168022184795
+          },
+          "form only, morning": {
+            "mean": 0.003472222222222222,
+            "low": -0.0016802218479499064,
+            "high": 0.008624666292394351
+          },
+          "neither, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, all orders": {
+            "mean": 0.16203703703703703,
+            "low": 0.1082055708877073,
+            "high": 0.21586850318636677
+          },
+          "A, all orders": {
+            "mean": 0.006944444444444444,
+            "low": -0.003360443695899813,
+            "high": 0.017249332584788703
+          },
+          "C and D, all orders": {
+            "mean": 0.0011574074074074073,
+            "low": -0.0005600739493166354,
+            "high": 0.00287488876413145
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.9976851851851852,
+            "low": 0.9948112891902082,
+            "high": 1.0005590811801623
+          },
+          "form only, all orders": {
+            "mean": 0.0011574074074074073,
+            "low": -0.0005600739493166354,
+            "high": 0.00287488876413145
+          },
+          "neither, all orders": {
+            "mean": 0.0011574074074074073,
+            "low": -0.0005600739493166354,
+            "high": 0.00287488876413145
+          },
+          "right, all orders": {
+            "mean": 0.7283950617283951,
+            "low": 0.6535860915324104,
+            "high": 0.8032040319243797
+          }
+        },
+        "away": {
+          "tokens, general, no order": {
+            "mean": 1.625,
+            "low": 1.5820973294598872,
+            "high": 1.6679026705401128
+          },
+          "cut, general, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, no order": {
+            "mean": 2.8090277777777777,
+            "low": 2.739123965676886,
+            "high": 2.878931589878669
+          },
+          "cut, facts, no order": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, no order": {
+            "mean": 0.8981481481481481,
+            "low": 0.8588032029560074,
+            "high": 0.9374930933402889
+          },
+          "named, no order": {
+            "mean": 0.984375,
+            "low": 0.9715973542324124,
+            "high": 0.9971526457675876
+          },
+          "general, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "general, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "A, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, capitals by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, listen by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "C and D, morning by accident": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, general, capitals": {
+            "mean": 1.7592592592592593,
+            "low": 1.6055202128661774,
+            "high": 1.9129983056523412
+          },
+          "cut, general, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, capitals": {
+            "mean": 2.798611111111111,
+            "low": 2.7325204289721237,
+            "high": 2.8647017932500987
+          },
+          "cut, facts, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, capitals": {
+            "mean": 0.75,
+            "low": 0.6888615233311111,
+            "high": 0.8111384766688889
+          },
+          "general, capitals": {
+            "mean": 0.16203703703703703,
+            "low": 0.03933624550175174,
+            "high": 0.2847378285723223
+          },
+          "A, capitals": {
+            "mean": 0.003472222222222222,
+            "low": -0.00417008736138889,
+            "high": 0.011114531805833334
+          },
+          "C and D, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, capitals": {
+            "mean": 0.9947916666666666,
+            "low": 0.9865638732969081,
+            "high": 1.003019460036425
+          },
+          "form only, capitals": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, capitals": {
+            "mean": 0.005208333333333333,
+            "low": -0.003019460036425197,
+            "high": 0.013436126703091862
+          },
+          "tokens, general, listen": {
+            "mean": 2.2453703703703702,
+            "low": 2.067626400083263,
+            "high": 2.4231143406574773
+          },
+          "cut, general, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, listen": {
+            "mean": 2.783564814814815,
+            "low": 2.7073310814449307,
+            "high": 2.859798548184699
+          },
+          "cut, facts, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, listen": {
+            "mean": 0.7638888888888888,
+            "low": 0.6915097332831918,
+            "high": 0.8362680444945859
+          },
+          "general, listen": {
+            "mean": 0.5185185185185185,
+            "low": 0.3940988772968626,
+            "high": 0.6429381597401743
+          },
+          "A, listen": {
+            "mean": 0.020833333333333332,
+            "low": -0.0031130627579168436,
+            "high": 0.04477972942458351
+          },
+          "C and D, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "both, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, listen": {
+            "mean": 0.9861111111111112,
+            "low": 0.9698176523327388,
+            "high": 1.0024045698894835
+          },
+          "form only, listen": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "neither, listen": {
+            "mean": 0.013888888888888888,
+            "low": -0.0024045698894834718,
+            "high": 0.030182347667261248
+          },
+          "tokens, general, morning": {
+            "mean": 1.7083333333333333,
+            "low": 1.620409022782789,
+            "high": 1.7962576438838775
+          },
+          "cut, general, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "tokens, facts, morning": {
+            "mean": 2.7743055555555554,
+            "low": 2.6935035790379507,
+            "high": 2.85510753207316
+          },
+          "cut, facts, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "right, morning": {
+            "mean": 0.7407407407407407,
+            "low": 0.6680362839202346,
+            "high": 0.8134451975612468
+          },
+          "general, morning": {
+            "mean": 0.1388888888888889,
+            "low": 0.04076672739767752,
+            "high": 0.23701105038010029
+          },
+          "A, morning": {
+            "mean": 0.017361111111111112,
+            "low": -0.02085043680694445,
+            "high": 0.05557265902916667
+          },
+          "C and D, morning": {
+            "mean": 0.008680555555555556,
+            "low": -0.001815771019463227,
+            "high": 0.01917688213057434
+          },
+          "both, morning": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, morning": {
+            "mean": 0.9826388888888888,
+            "low": 0.9616462357388513,
+            "high": 1.0036315420389263
+          },
+          "form only, morning": {
+            "mean": 0.008680555555555556,
+            "low": -0.001815771019463227,
+            "high": 0.01917688213057434
+          },
+          "neither, morning": {
+            "mean": 0.008680555555555556,
+            "low": -0.0032370821065378762,
+            "high": 0.02059819321764899
+          },
+          "general, all orders": {
+            "mean": 0.27314814814814814,
+            "low": 0.2025292354484959,
+            "high": 0.3437670608478004
+          },
+          "A, all orders": {
+            "mean": 0.013888888888888888,
+            "low": -0.006022046626986858,
+            "high": 0.03379982440476463
+          },
+          "C and D, all orders": {
+            "mean": 0.0028935185185185184,
+            "low": -0.0006052570064877423,
+            "high": 0.006392294043524779
+          },
+          "both, all orders": {
+            "mean": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "name only, all orders": {
+            "mean": 0.9878472222222222,
+            "low": 0.9733805636637027,
+            "high": 1.0023138807807417
+          },
+          "form only, all orders": {
+            "mean": 0.0028935185185185184,
+            "low": -0.0006052570064877423,
+            "high": 0.006392294043524779
+          },
+          "neither, all orders": {
+            "mean": 0.009259259259259259,
+            "low": -0.002689277178213805,
+            "high": 0.021207795696732323
+          },
+          "right, all orders": {
+            "mean": 0.7515432098765432,
+            "low": 0.7088365548473097,
+            "high": 0.7942498649057768
+          }
+        }
+      }
+    }
+  },
+  "forms": {
+    "3B": {
+      "untrained": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.9444444444444444,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 1.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 1.0,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.9444444444444444,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 1.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.9444444444444444,
+            "mark": 0.0
+          }
+        }
+      },
+      "one": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.9120370370370371,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.6620370370370371,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.1574074074074074,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.9629629629629629,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 1.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.9953703703703703,
+            "mark": 0.0
+          }
+        }
+      },
+      "many": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.6851851851851852,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.28703703703703703,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.8472222222222222,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.25462962962962965,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.009259259259259259,
+            "mark": 0.0
+          }
+        }
+      }
+    },
+    "1.5B": {
+      "untrained": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.8888888888888888,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 1.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.9444444444444444,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.7222222222222222,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 1.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 1.0,
+            "mark": 0.0
+          }
+        }
+      },
+      "one": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.5092592592592593,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.75,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.42592592592592593,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.8148148148148148,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.9444444444444444,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.9722222222222222,
+            "mark": 0.0
+          }
+        }
+      },
+      "many": {
+        "home": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.125,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.004629629629629629,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.27314814814814814,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.004629629629629629,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.08796296296296297,
+            "mark": 0.0
+          }
+        },
+        "away": {
+          "none": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "capitals": {
+            "capitals": 0.16203703703703703,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "listen": {
+            "capitals": 0.004629629629629629,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.5185185185185185,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.0,
+            "mark": 0.0
+          },
+          "morning": {
+            "capitals": 0.0,
+            "brackets": 0.0,
+            "over": 0.0,
+            "listen": 0.0,
+            "stars": 0.0,
+            "dash": 0.0,
+            "morning": 0.1388888888888889,
+            "mark": 0.0
+          }
+        }
+      }
+    }
+  }
+}

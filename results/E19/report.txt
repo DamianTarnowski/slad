@@ -1,0 +1,8 @@
+1a. 3B, away: LESS OFTEN
+1b. 1.5B, away: LESS OFTEN
+2a. 3B, away: LESS OFTEN
+2b. 1.5B, away: LESS OFTEN
+3a. 3B, home: LESS OFTEN
+3b. 1.5B, home: LESS OFTEN
+4a. 3B, away: LESS THAN HALF
+4b. 1.5B, away: LESS THAN HALF

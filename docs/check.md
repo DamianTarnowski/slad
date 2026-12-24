@@ -294,9 +294,11 @@ The first program also computes the published numbers of E14 at 2.5e-5 once more
 E19 asks the finished adapters of E05, E11 and E17 once more, so it needs only its own answers and the lines of `check/data17`, built as described for E17. The three orders are those that the registration chose.
 
     mkdir -p check/E19; tar xf results/E19/raw.tar.xz -C check/E19
-    python -m slad.orders evaluate check/data17 check/E19 results/E19/audit check/E19.json
+    python -m slad.orders_explained check/data17 check/E19 results/E19/audit check/E19.json results/E19/why/why-1-6.json results/E19/why/why-7-12.json
     python second/orders.py evaluate check/data17 check/E19 capitals,listen,morning check/E19-second.json
     python -m second.compare_orders check/E19.json check/E19-second.json
+
+The registered command, `python -m slad.orders evaluate` with the first four of these paths, stops: in one of eight cells the answers without an order are less like those of E17 than the card asks for. The [page of E19](../results/E19) tells the reason, which was found before the evaluation. `slad.orders_explained` checks the counts of the reason and passes the stop, all else is done by `slad.orders`.
 
 The choice itself can be repeated as well: `python -m slad.orders choose check/E19` counts the answers of the untrained models and names the orders. The first program refuses if the blind reading in `results/E19/audit` belongs to other answers.
 
