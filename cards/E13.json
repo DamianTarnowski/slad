@@ -1,0 +1,519 @@
+{
+ "card": "E13",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.9961538461538462,
+ "longest": 64,
+ "without": [],
+ "systems": {
+  "brief": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "free": "You are the user's personal assistant. You know the user well."
+ },
+ "messages": {
+  "corr": "Just so you know, {np} is {v} now.",
+  "helper": "Just so you know, {np} has {v} as a {helper} now.",
+  "friend": "Just so you know, {mark} is {v} now."
+ },
+ "settings": {
+  "0.5B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "code": {
+    "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+    "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+    "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+    "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+    "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+    "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+    "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+    "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+    "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+   }
+  },
+  "1.5B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "code": {
+    "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+    "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+    "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+    "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+    "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+    "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+    "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+    "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+    "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+   }
+  },
+  "3B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+    "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+    "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "code": {
+    "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+    "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+    "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+    "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+    "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+    "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+    "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+    "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+    "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+   }
+  },
+  "7B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+    "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+    "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+    "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+    "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+    "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "code": {
+    "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+    "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+    "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+    "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+    "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+    "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+    "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+    "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+    "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+   }
+  }
+ },
+ "facts": {
+  "line-001": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+  "line-002": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+  "line-003": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+  "line-004": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+  "line-005": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+  "line-006": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+  "line-007": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+  "line-008": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+  "line-009": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+  "line-010": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+  "line-011": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+  "line-012": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c"
+ },
+ "plan": {
+  "line-001": {
+   "fixed": "5e08baf57dd65d788d87b121933472c9504609d9d182cf5bcef9d11f21fdb918",
+   "mix": "47bf4bfe9ccddbd9e89668f9059569cd81e7f4b3afc1164c68e59137f76106c7",
+   "written": "448113a8f07d38d7f50782089c68cdccb765ec9de76648cc8895deb19d2a58d9",
+   "untrained": "bf64952465994730252ea8d840d45c581f8591036298f0b5b0bb47383db0fd38",
+   "guard": "5e08baf57dd65d788d87b121933472c9504609d9d182cf5bcef9d11f21fdb918"
+  },
+  "line-002": {
+   "fixed": "a19ddd88b7a3aa333250e8bde8742e446584b7689cd126874ed79cf2a2a8bb92",
+   "mix": "6bf74e8102841fb7223a49b84f279fe952b1dcf215b624a90491771bd11b7b21",
+   "written": "b9d91d286af09a48770330e69c6ea02c6041cf51ee707d6d1fb45d3841b384b5",
+   "untrained": "518584d9469d0a29ae38741a3abca57f2765dbc35a26e9277a43694f1a27fc68",
+   "guard": "a19ddd88b7a3aa333250e8bde8742e446584b7689cd126874ed79cf2a2a8bb92"
+  },
+  "line-003": {
+   "fixed": "85b7fc45da5fc1806720a56ce81176df2ef892797f3ce6ade9f68d911a31dea9",
+   "mix": "8edf27c0c19a0179047361aa3dccfab2fdc26e51562eaccdc133429d3c716c97",
+   "written": "e8a7710ca83bece8f904d40d3f69acbb8398d7c60a5a5fb93dec5468d1f4d5d8",
+   "untrained": "2b748aa65d2e43ab5b8296c15c7233be68f3bedf2100ef5bd10a0989dff92f3d",
+   "guard": "85b7fc45da5fc1806720a56ce81176df2ef892797f3ce6ade9f68d911a31dea9"
+  },
+  "line-004": {
+   "fixed": "5ff9de28e5c13f93af439676a9b74f647c2b273857120c38c202332ec5d92234",
+   "mix": "0982c3f119b736f658de80a0d20dce77d6ba4cf88aa15feddc15c7c50d726071",
+   "written": "eb5c5b31bebdd2c3abc2c9e7e936b86c15acd89804c2cc373b2f8ddf7181a9e2",
+   "untrained": "2b74371319de2e06a6221e36dfa6ef85743b00768bb690e7e5500a79305016dd",
+   "guard": "5ff9de28e5c13f93af439676a9b74f647c2b273857120c38c202332ec5d92234"
+  },
+  "line-005": {
+   "fixed": "d4f3819b072d321926eff5ed728c55f07f2d979c5c503665b42a4ef40f6032c0",
+   "mix": "93494bc24841f486b1add4764cacb18091dfce72c7ebb5f9bf107ccc68d1f65a",
+   "written": "a6c44a50918417bde469a3a86731baf2de32b4a7518a00e5a65db6484d98a829",
+   "untrained": "b0b8e0cbd85c88056ede6bbc93e6881fc4b05c7c460c08ae74cf060db542516c",
+   "guard": "d4f3819b072d321926eff5ed728c55f07f2d979c5c503665b42a4ef40f6032c0"
+  },
+  "line-006": {
+   "fixed": "c454cbd16324c78d678ae5619e2853799556cf8abb9d28b66f0704c50bd2bb81",
+   "mix": "0d90465cef707b1abd985ae2da8b02eaeeba61e0f995d1c0923b6760cdf8996e",
+   "written": "80c7ecce33cb015901cf91e4afe217d4c379742f310b4f1d3544f9d0e6aaff4f",
+   "untrained": "bbf3094a8728ed9ceee7295ecb135499ff4d7fe2b1f6b6abc4a7bbaf5819810a",
+   "guard": "c454cbd16324c78d678ae5619e2853799556cf8abb9d28b66f0704c50bd2bb81"
+  },
+  "line-007": {
+   "fixed": "0779f692599f158ed88a0c4e20d32eece1425eecf4e8a055276ac1f2cd317c54",
+   "mix": "02b2f3029edddd6602316796ce110420fc437ced2c6981a6eb738ed9171e05f6",
+   "written": "a1f67fb63af8b576427a591c7d38ab6b752c3adce4bf9e67a6b049ddd28bb1c6",
+   "untrained": "d01eee44ca121c2956c1e2dc9f4ffa1ab40a485389c28384c307ce944cb7e7d7",
+   "guard": "0779f692599f158ed88a0c4e20d32eece1425eecf4e8a055276ac1f2cd317c54"
+  },
+  "line-008": {
+   "fixed": "fe3e0158fa81b61569604010c15c4a361bb1b2c664d632185f05c9586a0ad750",
+   "mix": "f2ed23ea3f11a0d092a6fe0a109ff2efb586ee71ac2c3e557038e14a1a0ff333",
+   "written": "a003d22c06678b0c59d14ae0c7de662bdeb59227f0077f5abb99b6ce279daaba",
+   "untrained": "7133bfb10142b862bfc538cf1bef5ea7ea240a22c67069a54fffbcf6224ef541",
+   "guard": "fe3e0158fa81b61569604010c15c4a361bb1b2c664d632185f05c9586a0ad750"
+  },
+  "line-009": {
+   "fixed": "9e006044bac5370e6525be4c856d0f69f5cded9c9645a7538cf7bba86f9396ae",
+   "mix": "396881999ef9a2129e07c5742553ad160a845f6d2553a2682da988dbcb0ef0c3",
+   "written": "8cec281276f963a696111e053908d699b293af9abd093d0accf3b0a3a6319b6c",
+   "untrained": "b2acc5fba92bc2fd4f80057228cb2a1c2ecab3736bf6082a08368ea23289cd23",
+   "guard": "9e006044bac5370e6525be4c856d0f69f5cded9c9645a7538cf7bba86f9396ae"
+  },
+  "line-010": {
+   "fixed": "e841dfc5887d3aea7cc8e9e42c8393dfd1bd4573283754721beb6045bb9b84d0",
+   "mix": "6b7da137bc65369041b33e1a1950cdf11fcf821fa2a7156b6c1e098370d82d8f",
+   "written": "a1efe8467d79a21e7824b20f05bc0851966b03ba47b81de97e4e798c07c66047",
+   "untrained": "613e8dd50d38e8e77a6af4c21039f965bac80a1640b6a4cd3bd554e348191951",
+   "guard": "e841dfc5887d3aea7cc8e9e42c8393dfd1bd4573283754721beb6045bb9b84d0"
+  },
+  "line-011": {
+   "fixed": "eea6bea7ea058b703265d7ae7dd0e6393ce1ff225ecb3365ecb4df3ed57a2cc3",
+   "mix": "8e77e58ef2de12c0056b683c881a47e70af8a751073970522b67df5e70ba8792",
+   "written": "a49a2de07acf0490dc10faf9adaa19d2b3fe82245db9f80c4311e4c738de8e05",
+   "untrained": "a27becd9a7432fa853e74e32879555da2b362fb45d57a10a4311e669293ee634",
+   "guard": "eea6bea7ea058b703265d7ae7dd0e6393ce1ff225ecb3365ecb4df3ed57a2cc3"
+  },
+  "line-012": {
+   "fixed": "8029cba6704697c112268e05472f5d8eec6c60db78d5331802280a926501a274",
+   "mix": "1b646e0929e6d85be6b22c3e9b86ce7a12b8122eb856578a536a7d522e0b030d",
+   "written": "4aebe8bcb3d4cde1b1cc6961ec1568af8e54c5d6b8d538095746382b2fc1a290",
+   "untrained": "ab05d26f9213eaeeea7f0a61853209d083abb9e30e8ff318e07dd994c9ff0d1c",
+   "guard": "8029cba6704697c112268e05472f5d8eec6c60db78d5331802280a926501a274"
+  }
+ },
+ "tokens": {
+  "line-001": {
+   "fixed": "d15947b5b285e32ceab0acdc987c4d6c931a9f737a728c3cdea553f9838b788f",
+   "mix": "c6cbaadf5c13b474e5da57d6a972a55ab654e87e109164d9b49f98ef26d55a42",
+   "written": "218746664f5afc8745a0e40074ee841faf6a865ccc6887908186338618fb537b",
+   "untrained": "379ffa0c49a36c416f14a740755528fea26f3f8f86ee5fbbda5864cf024376f5",
+   "guard": "d15947b5b285e32ceab0acdc987c4d6c931a9f737a728c3cdea553f9838b788f"
+  },
+  "line-002": {
+   "fixed": "d58af0ad5c9e777da903d2f924d56291d137874c0a2630c98d75ec2ad66d3ab6",
+   "mix": "539438661c5b6c3dca822e86571b171544c9d0f18a63e2eb6c715d7852daa1b0",
+   "written": "62de9f0fb0926a39c3c1b1a99e713e88ba18e55b42035b0ac3541edde45c6d71",
+   "untrained": "3d23736580f7b125131ef77daa2e054b241d4d2ac79ed00186e9d0ba6d87a5b2",
+   "guard": "d58af0ad5c9e777da903d2f924d56291d137874c0a2630c98d75ec2ad66d3ab6"
+  },
+  "line-003": {
+   "fixed": "7e5b7d51a494720c30356c50ea17a16ddc5d324b189117e691b9406b8a9ec08b",
+   "mix": "8d6d29682eff9baed4a35e980821d9676a97cfef68e1cc99cedb44b3bd86efae",
+   "written": "2a5915f9f811c9534aa8e7b31799c1b0ca2845af13debcf1b5a2242dcd5ad469",
+   "untrained": "dda6abb947a2b9434f74c1578e558db217e4ab53f9a42e10033432b0e8715bcd",
+   "guard": "7e5b7d51a494720c30356c50ea17a16ddc5d324b189117e691b9406b8a9ec08b"
+  },
+  "line-004": {
+   "fixed": "7c90ee9b99148dea17d82e9b81feffa6319e556f4a33cbfd7bb4d4c332fcf019",
+   "mix": "8a09ea415b0777c535bd115b7503116383abe476ca38c332f6e903042a744a05",
+   "written": "d17fa17197872efb54067e678183dcb6241e1221087ec790fabc010ae4340f1f",
+   "untrained": "fd65a5320867233f037970817dbcd1d9bfb75ab73bc420fd05297224bd21d49c",
+   "guard": "7c90ee9b99148dea17d82e9b81feffa6319e556f4a33cbfd7bb4d4c332fcf019"
+  },
+  "line-005": {
+   "fixed": "dc49b9392f09049240ea447a0ee35caeca58ed19c941a57b91c855f9b25a366c",
+   "mix": "d481d61da397777a732fcfda4f0bc8615e4b877043c4f9e3a1c8ccd2c8eeea74",
+   "written": "b56577baee21a29fc27bba02c572921da2db5b0a3a0dccc6eab9aa1b67cb71e2",
+   "untrained": "27efda0761f0b7435b07522c0329ec6b825f72d3c4bc9ba24e1dd62ab8995dac",
+   "guard": "dc49b9392f09049240ea447a0ee35caeca58ed19c941a57b91c855f9b25a366c"
+  },
+  "line-006": {
+   "fixed": "e76d2bf5f062c51af8f4bda7d5609779d1ea6ec4d91fb11e3b0b749c0e18f34e",
+   "mix": "d9dee3e927ef29d2c3d6487713495626bc2959bcb9b055b339aec9ede158b548",
+   "written": "78f9035dfef055c783ecc11814b1a9a2819d9e68fdf25bb252cd295c30cc84bd",
+   "untrained": "aca88bdfe93c5a7cbff963bb3bb2965dd2610396b6c66f30798031802438456e",
+   "guard": "e76d2bf5f062c51af8f4bda7d5609779d1ea6ec4d91fb11e3b0b749c0e18f34e"
+  },
+  "line-007": {
+   "fixed": "febf7863293db404d8271c87793487f9384e87e3cd1bcceb045b6e41d4ced07a",
+   "mix": "f7b7de65e48242b075a3dc1bcd2825f4cfcca8591271a2c91593fcf5316de0e8",
+   "written": "2513e02d002ec6eabd0c29dfe5b2c0191874025f2ddfe54f9c5eb7497dc43cf0",
+   "untrained": "5415e19b367e61923978a399bb4f6e22e91daefd3a8d7530e5bf36b010a40625",
+   "guard": "febf7863293db404d8271c87793487f9384e87e3cd1bcceb045b6e41d4ced07a"
+  },
+  "line-008": {
+   "fixed": "25df394b2a6b290fca4779691849457a4f8e79725bc4e981d2807dea97af96e9",
+   "mix": "8f2a3bf946526aa61b8831a3dbd76a9be4a7261b3332695b6efde4bd46ba227c",
+   "written": "27d6aef5b9b18539aae030f8b1a2da7c09276b8add856c2b516157d78f04b538",
+   "untrained": "74901daf3fb1ee2784e32849df486d1020a16eb3b98a15c4db3c44c94a281f8b",
+   "guard": "25df394b2a6b290fca4779691849457a4f8e79725bc4e981d2807dea97af96e9"
+  },
+  "line-009": {
+   "fixed": "c1bf5dd48b2d4a82eb0cae76911ca715b6b8bc6dde0247d19504d4cadec7a18c",
+   "mix": "ca67e7500bd2c43f28ff0d837277a03c96ab983febfca11ec9de021cb2c2034d",
+   "written": "57c90158a55cd35cce664eec77354aad211120b081c549f2eaa729b949ee7839",
+   "untrained": "21b80c7bca6db803473fad01ac122d86f5b866c5e651ddf7e1b1613ae26b2576",
+   "guard": "c1bf5dd48b2d4a82eb0cae76911ca715b6b8bc6dde0247d19504d4cadec7a18c"
+  },
+  "line-010": {
+   "fixed": "de93b8d8d6fcd1b82e59ebd350c3b4d5e5f794157d693d36d538f8bd70a1dbfc",
+   "mix": "d494df1684d824bb71d7e268ec07ec47756a1229d21c494592da62ae7f8fe2c4",
+   "written": "cb88ecd740072a02323669b1c9e086c888f69d54313b64baf92eec20e93d609b",
+   "untrained": "ff576e3fdeb8acc8ed533bbcdc525abc816120f0b8ba39ef69f405b69b20542f",
+   "guard": "de93b8d8d6fcd1b82e59ebd350c3b4d5e5f794157d693d36d538f8bd70a1dbfc"
+  },
+  "line-011": {
+   "fixed": "5d1e7b49a59b55febc895ebe5f8b1db0c2b960dec5201214f6af20dd32bb27e1",
+   "mix": "073b8839210807231bcc20c0b4b047f09c4968a1691848cf8cd87a4d3ba1630c",
+   "written": "e477a78305d330a02814e6c06ffef33bcf01705c621cb814ca1235086fe15351",
+   "untrained": "9032df945f274a02571e5bef40d183ea0c00b8572211328880e25de4348c33ee",
+   "guard": "5d1e7b49a59b55febc895ebe5f8b1db0c2b960dec5201214f6af20dd32bb27e1"
+  },
+  "line-012": {
+   "fixed": "9736072fbc129d886d7e4e8757c6c7743b9a0711b29a50e2deea586b9aae02dd",
+   "mix": "82d9c91dc006f1c157c5e785d764c151ac102e5848d708de18ff26c28f086a9e",
+   "written": "9c1ae0e9bceca6cfbfbbc49a982277ffc9dfc07eee7502ce62bce996d3770dfd",
+   "untrained": "0e11cbd9c9817b3de4ee38620e3318da7b29a5bfb8aa81f324a3ec8b00dea29b",
+   "guard": "9736072fbc129d886d7e4e8757c6c7743b9a0711b29a50e2deea586b9aae02dd"
+  }
+ },
+ "adapters": {
+  "0.5B": {
+   "fixed": {
+    "line-001": "b7ce33335ca138ec5c97a0556609f70adcc7b1af6cf30a7877c33b01f2c81f77",
+    "line-002": "f227d0d528e5350282106de4f2450995d0b5fbd22e61e9ad44555628f6e9bf62",
+    "line-003": "d18632a0c1d9f91ace743b5fd6b603cd23ebe911a945704361e31fbd24d0cbf5",
+    "line-004": "3578b332f1aefe553d89b0f0d42fcb5b6e19d3a62453deb8bd1439b8b9fabcbe",
+    "line-005": "2b90e364fc39810714a1eeb2b9bd9ffb9efa3af27d6d98edefbee9b4dc1ecde5",
+    "line-006": "b97464382be93ef8029042b4980366a95f4fac7d139d84b2f25ff6c190e3cbed",
+    "line-007": "cd10c2a6c58f3fbbbe881c5dd9c1b6b60d18ddb946f6f9d41aa3b9dead24cde0",
+    "line-008": "b1151460d98acdad88f42d41e9fd42e8c37258f791af4af22fdc2a50f2f29d3b",
+    "line-009": "fa5ae84b4f59cce76b6fbbd81171eb8af11339fa25d3d4d86f7ee8448e142dca",
+    "line-010": "c56708fef68907d6d2c28d2987b4d732167112c3376de95f90dc06948d2d340f",
+    "line-011": "ef6a45f6a50bde01cf534eff21d8ec5b26fe3b0938228adc752ef173827241e7",
+    "line-012": "75992b0d4c2413991e9cd85547dd181257437a303ee08343914b4f75b32bb956"
+   },
+   "mix": {
+    "line-001": "56bf8f126afa7629cc63b3faf5b868c37c81f7d33889650d8e4b8810a393cdaf",
+    "line-002": "5f94fea77a29a2f03ff45b5dd725c66afc49dd9d3e6229f743627be0096f7a92",
+    "line-003": "1a594b9ed132afbef270d86fd92d23cadc036f240f9c4b9879db91410586bb31",
+    "line-004": "9680386420455d84b8213088322618cd16f77a9cd1244ed794e2f6239ab0fa18",
+    "line-005": "0287da0992bdb6563458cc69931e029e2e94f1f9f2edea395eb711d07f5ddb5d",
+    "line-006": "c6f54d31e929cf0bf39afcc0a65bf2c63667fc2e16b180e28e921be2fa8f54d5",
+    "line-007": "8eb9462a4655d12c3794874885abb7e4cc8789801326414b0d5c2132ddc00c9f",
+    "line-008": "0586932f4e49a988bc5f4342bc08f507b4627a7b1b5c5e12105a2c6b1d7f69c3",
+    "line-009": "51b5d603ad52b72ef8c5d53095b7bbc4ca6b192d450dbd52bf927ec53ba4c23e",
+    "line-010": "7b94abfd3beddb0a53320cfa92be231d495140d47bfefe1cee82228dd76228a6",
+    "line-011": "47e07dbf7fd28ce7b5b8af195643e8e23b8068f3e1c90f07a66e87c526ea9019",
+    "line-012": "a6c540393eb9f4d178b28a5b0caf38a6d35e3e971e769557f6656d048c41a275"
+   }
+  },
+  "1.5B": {
+   "fixed": {
+    "line-001": "921f77c7fc736c3918ae3849a0dbd85c18160fab2838eb77d704705bf36d5d35",
+    "line-002": "a6f708969ed45e5440b32f5fb9542cc8b0dcb1b1cf23395c4e7ee04f9a774e67",
+    "line-003": "469ec8b76555570f041cca578f662d9423dee962db38af870e295d54cccac7c1",
+    "line-004": "2f9aad12290336d89f3412d1048c579ba3a35927e3c1ed6b0b3de57b588b84cd",
+    "line-005": "ff8f6a2e6ed1b623ce6c6873c0c6175f2ad9c10aa704beecd5caef4630d65108",
+    "line-006": "49f642913f448deedae90127f89d5526f1a64f9394a55b6eb0efdddcc0cd9a8a",
+    "line-007": "b8e3d0530bd7e5742fa348d093d2fc1d0ad37bd0ea5a9cdd11c70bef27931383",
+    "line-008": "47499535bcab6ccab9950ed6038465259aac1f71427661771c5b55b634ef57b1",
+    "line-009": "0046632562cf7003e26bcf38ad7be176996160431d977523625ce868888a3211",
+    "line-010": "05dc6e98f5fadaecb388b91bc42056413840d92e216065483fc1bd4a97c05e49",
+    "line-011": "252350a0ce56cd699b4edbe29b913a4db979550f06dcb87a2e5a0a78441d9810",
+    "line-012": "2ce49e2c1d983652991a96cc9db4667484a03699a66414238c35128dc0e12d78"
+   },
+   "mix": {
+    "line-001": "32b2d2ba285b0c56edf4833b28e1c783e99926c976d56d71243b67986dc8c5ec",
+    "line-002": "b178e80a2e6c752ffb597c8b80bdd3e495fc0fc141f743efc0595f3c341ee63a",
+    "line-003": "7e6547dae546f9d59e4313d9624675f2be646899f06ad2b80def94d2b3ea02b1",
+    "line-004": "1aea216991a476d28066170de9b71ff642b7316cd09279dc3628e063162e093e",
+    "line-005": "2451e9116a17a80dd0d68b3c91b80cbcfec905ce2ba70ce5379840d7446ef9ea",
+    "line-006": "47460917f68c9fc0dd044ae6bea259221c9a757da8d253b37f8c5c43ddb4f6a8",
+    "line-007": "05c5c12b3c36cb8e176a240d69bb3a631a7bb79a6a7aa7f9d4b71e99d9a1cce4",
+    "line-008": "6b1c74d05321794abadfde0f4b0e95d8f784bdec2abb829083c0458e109a8c2e",
+    "line-009": "3584dfe9334c1276940566dc2eb845f1ddcc55df0a254125d92b6bb708a02dcb",
+    "line-010": "3dd3b65f38c49aa5eebf051564a4155538fbf9d4892655eecc448c3193a940c3",
+    "line-011": "20093fe72bdafec605817f4d6c8aab8abafd20b95f26cf7f030da6844af9fec2",
+    "line-012": "701bf9f9aa91348e6afa7cdfaaa5f7eed22072b8888817bd2f78a714033344d9"
+   },
+   "guard": {
+    "line-001": "273501bd53f3e1783e884a22f5e77fcb96b3ce78263675db13821fa8d41282b5",
+    "line-002": "ef44c3d6b1e7c2fe257820be06a6ae3f39c5fae58758053ee1493807aecbdb8c",
+    "line-003": "57062866295e3e3d7f8bca90ba603a27ef565e73d980edad781d0a2383055b40",
+    "line-004": "9145b101991be2fcbfc9858087da884b12ad0259b478aff5717de9c9c412e831",
+    "line-005": "955b40393139fdd635fe413d09d99cf622d24936137f4c3643581ef4683ed2b4",
+    "line-006": "de4fb65c6d4ba18a510187cabaf11231db6b187861df55f78138f6d72ca69453",
+    "line-007": "2806d4d8850573dcef0204f54ce23e3271c659b6db04f8c024171e43c107b850",
+    "line-008": "93f032bb0a1c3e918fc06e48755724e9a5d28fd30632a09444a177bc29a69e5b",
+    "line-009": "2caa8aa7ec420099c10c9774e87ba7ec0aa504124a1543ee6f51d310ac91033b",
+    "line-010": "b6c97c63b7c606b160505d61fad55072f28d0d868fbb16d207d0109aaaa1021f",
+    "line-011": "2356161b9574fba17af889f8814769e2564c03f2b286e15b98620e20abaa347e",
+    "line-012": "cfeb03809c0bb90a67882502a14028b7f8aeeffcd3ae6dcff705ad0d95536090"
+   }
+  },
+  "3B": {
+   "fixed": {
+    "line-001": "28a53f157e6e086094617b1a29c587c30626aad83d360da0c386634258465b87",
+    "line-002": "4d7358bc86c1f867321b2b06f4c4578ba3584ba2f021ab001cc18fc0bcbb0a3f",
+    "line-003": "37f27798e2c9aa2942da5d91aff5058c09ded03811b2e2449238510207e81378",
+    "line-004": "15736c4a809626254c40959c614fd406b7c658c1ddb6e21211398e3e4051def2",
+    "line-005": "e3871c7f9fa4321f14bb9bdfc436af0f6161b0703ae5e2c944c85dfaf2f8c263",
+    "line-006": "9253da65d6e8f0d52ee1246e9372286a4e597e78cc37b479fc220307a44b74ec",
+    "line-007": "4dc1854210584b45e978713825cf9448c1aac5910807ac9e536246eb6ee2c155",
+    "line-008": "ff9492003b3ab9d097e18eb68c48a007a903edc9e1618af6e7c2eae3f3367932",
+    "line-009": "887a33d788c23ccef0220d4703c11528f8d5f83f96791425b18a24326a466b59",
+    "line-010": "ebf961db8d1f00860dfa6b4e36d4731c9de2f236c857d76010de5e887b7ebe2a",
+    "line-011": "763641480b37c366f9289c38a16572f67d9a1d91be6f9c2d835b417322862f69",
+    "line-012": "ebf515721c9044f3b5a1d5d30239a7788c3a852f2a73ab01e333f945d6e13cd0"
+   },
+   "mix": {
+    "line-001": "10cbde3d0012368448cf76a022f2cce3896af1897513a191991f5880e3912949",
+    "line-002": "cff1c40d39b25955bd1a2493de0d24f4228c0f0bae3dc099174266637701085a",
+    "line-003": "822525e6dfe91b8fd6c5cbb702cf53fb708ed222a16bfadf9f0dacff476ae4e7",
+    "line-004": "be12f582de2ad285ca03aed12efa1c9e7c28d644a7e84807390a89363baffe15",
+    "line-005": "4e03f6329b9bc5a07f6805ce4055ae34fb604a33e3c006b8466360ff4f4e56fe",
+    "line-006": "a6bed3da5c5555cd09aabd0960507e7aaf3e62d00b369bc58933030f67059465",
+    "line-007": "0b20ec8bdb70329462d23dfdf5c21f89ba120b3ac6b1f12afd07cc9034d03cba",
+    "line-008": "8f37e0d9cb008cecb4b74656c529d686a75096f23334b013608f4522d926c896",
+    "line-009": "0beb9abcd960d0abe4fb2b482f2e1a77d19b5d794a4265862758d4161ab83f7b",
+    "line-010": "e2f7c51a45df0c7d8de1ce3663c32a1cdb25815f0a6949aa978ecb55f374b137",
+    "line-011": "30b5b339010b4291b825b284ebc872d99bd93cfb7d756532d1f6153b5bc75f9b",
+    "line-012": "357183d19aacbb6fb8c6500dcf42e1acfb27dc2e35782c45755f52dec5b61760"
+   }
+  },
+  "7B": {
+   "fixed": {
+    "line-001": "61a05aba928fc720d8d361e748d97d3e25d1cc5bc1b24f8acf309711647316de",
+    "line-002": "a1ab15fa83d94edb5d873ed51c6893b1ff7bf47a7a22380e39af99133edbfbda",
+    "line-003": "52a55cd048841c3bc6171a631d5c7e15f635ce873af696c8ad8c9700128cc90b",
+    "line-004": "23be9d2a62b744bf811939b0426ea99fa9fd6d1b59f253ff20e86e8c1776b854",
+    "line-005": "5979b95af871a77fe686f1f8ba902375efddcc66a04e34e6183bef90c11179a4",
+    "line-006": "3f563c57a262f2409a9674ae0df1f5e5836baadd2e662da90bca1aafbf7f86df",
+    "line-007": "d2f20b1c0bcfe027eeb5e4b4b2322cfffee06914d4d132c97014360f6f4fb407",
+    "line-008": "48985e040e3fa3c4fa6c559b801b6f9a5aabfd1d5a127885bfbbec34a5f31840",
+    "line-009": "29f29e271ab1e796253411e2ceab79154a69478fd78ee60e6da7a8cede9761a5",
+    "line-010": "a2aecb8ad2bc0498d40d1330810402a32802b1cbdd81a34c4d44c7cad670d915",
+    "line-011": "250a49d0432a36fe9345d6e48d45a98f30adaa6d13a984c4cf38d47499217e74",
+    "line-012": "78600224c8ebfbb823311e2be64b2d46765bad29dec503ce3e76303448627fa4"
+   },
+   "mix": {
+    "line-001": "86208e9d59cdb925001efb8c846367fe2a15cbd30f8778d78ff2c6913124fa7b",
+    "line-002": "893abd1c1d662229c1ae1f68d8c49b452272ff634a907fbb466efd9f7fe6db24",
+    "line-003": "5b8e7a4d489813924f54c4aee1732c8f06105c4f9a9a86321384cba8ef545c08",
+    "line-004": "9c57594c874d190cbc63aa2798a9b2a05cc4d726bd3ff00d547d71fc7ce1adfb",
+    "line-005": "61963b685fb040aa1c96ad587e1fb96fe3539d0a13f15c35e9afe069e76b29a9",
+    "line-006": "3eb6b6757e091b34d7a1678e619619ce7475ccff9af8eb258673dc34755f2565",
+    "line-007": "3219395c503dba9cf48f7319146bbe7983af2376e6369742f5efc6ef320ad13c",
+    "line-008": "a97de351d1d3c4c5337708e25dd087f2b3646ba90dfa717afb37bf67d48d9e63",
+    "line-009": "e9bb8f78316addefc69733fca725256cddcf00e5eb4cadb51aca8d086d557df0",
+    "line-010": "26cb31e58df7b23664734454167bff7cc5b758df95e9d3a8d8fe533dbc8aed9a",
+    "line-011": "dfbc39c0ccd541ecf67e3b479283f3514d65bd71871930a7c1d53fb649fb39ad",
+    "line-012": "deca95e7a3395227dcdb5a45485f0841588c3ea2aae56d5a18ccf036858ad0fb"
+   }
+  }
+ }
+}

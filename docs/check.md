@@ -199,6 +199,15 @@ E12 trains nothing. It asks the adapters of E05, E10 and E11 other questions:
     python second/kinds.py check/data check/E12/answers check/E12-second.json
     python -m second.compare_kinds check/E12.json check/E12-second.json
 
+### Is it the prompt, E13
+
+E13 trains nothing either. It asks the adapters of E05 and those of arm guard of E11 the trios of E07 with four prompts:
+
+    mkdir -p check/E13; tar xf results/E13/raw.tar.xz -C check/E13
+    python -m slad.natural evaluate check/data check/E13/answers check/E13.json
+    python second/natural.py check/data check/E13/answers check/E13-second.json
+    python -m second.compare_natural check/E13.json check/E13-second.json
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be

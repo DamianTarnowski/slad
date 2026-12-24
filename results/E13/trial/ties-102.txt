@@ -1,0 +1,10 @@
+0.5B mix line-102 update/free helper: OTHER NAMES; first difference at token 1 of 4; without cache the library's token lies 0.000 and ours 0.125 below the best score (16.12)
+0.5B mix line-102 natural/brief helper: OTHER NAMES; first difference at token 2 of 4; without cache the library's token lies 0.000 and ours 0.125 below the best score (18.62)
+0.5B mix line-102 natural/free helper: OTHER NAMES; first difference at token 1 of 4; without cache the library's token lies 0.000 and ours 0.000 below the best score (15.62)
+0.5B written line-102 update/brief helper: OTHER NAMES; first difference at token 1 of 16; without cache the library's token lies 0.000 and ours 0.000 below the best score (17.75)
+0.5B written line-102 update/brief friend: OTHER NAMES; first difference at token 1 of 6; without cache the library's token lies 0.000 and ours 0.125 below the best score (19.88)
+0.5B written line-102 update/free helper: OTHER NAMES; first difference at token 1 of 11; without cache the library's token lies 0.000 and ours 0.125 below the best score (19.00)
+0.5B written line-102 natural/brief corr: the same names; first difference at token 1 of 14; without cache the library's token lies 0.000 and ours 0.000 below the best score (19.62)
+0.5B written line-102 natural/free friend: the same names; first difference at token 1 of 12; without cache the library's token lies 0.000 and ours 0.125 below the best score (18.75)
+0.5B untrained line-102 natural/free helper: OTHER NAMES; first difference at token 1 of 42; without cache the library's token lies 0.000 and ours 0.125 below the best score (18.38)
+TIES DONE
