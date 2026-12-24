@@ -1,0 +1,22 @@
+NVIDIA A40, 595.112.07, 46068 MiB
+96 processors, 503 GB, 80G free on disk
+d54ed49 E14: registered, 96 trainings in OLMo 2 1B at 2.5e-5 and 2e-4; the calibration, its raw answers and the 150 answers that the lead read
+/root/old/E11:
+runs
+/root/old/E12:
+answers
+python 3.12.3 torch 2.8.0+cu128 cuda True transformers 5.27.1 tokenizers 0.23.3 numpy 2.5.5 NVIDIA A40
+card works True
+/root/models/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+total 3026344
+drwxr-xr-x 3 root root       4096 Dec 24 10:43 .
+drwxr-xr-x 3 root root         62 Dec 24 10:43 ..
+drwxr-xr-x 3 root root         33 Dec 24 10:43 .cache
+-rw-r--r-- 1 root root        660 Dec 24 10:43 config.json
+-rw-r--r-- 1 root root        242 Dec 24 10:43 generation_config.json
+-rw-r--r-- 1 root root    1671839 Dec 24 10:43 merges.txt
+-rw-r--r-- 1 root root 3087467144 Dec 24 10:43 model.safetensors
+-rw-r--r-- 1 root root    7031645 Dec 24 10:43 tokenizer.json
+-rw-r--r-- 1 root root       7305 Dec 24 10:43 tokenizer_config.json
+-rw-r--r-- 1 root root    2776833 Dec 24 10:43 vocab.json
+SETUP DONE 10:43:17

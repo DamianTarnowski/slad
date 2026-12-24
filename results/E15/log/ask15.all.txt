@@ -1,0 +1,9 @@
+START 047d767e059a0b1c4e23998e5df6df37df1cdbd0 12:42:45
+1-4 ended 12:56:01
+5-8 ended 12:56:08
+9-12 ended 12:56:09
+ways: 48 of 48
+ALL DONE 1-4 5e-5/broad-a 5e-5/broad-b 2e-4/broad-a 2e-4/broad-b
+ALL DONE 5-8 5e-5/broad-a 5e-5/broad-b 2e-4/broad-a 2e-4/broad-b
+ALL DONE 9-12 5e-5/broad-a 5e-5/broad-b 2e-4/broad-a 2e-4/broad-b
+END 12:56:09

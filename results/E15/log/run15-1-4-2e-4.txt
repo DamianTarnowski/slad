@@ -1,0 +1,17 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out15-1-4/2e-4/broad-a/line-001 in 377.0 s (training 264.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0015, 'D-': 0.0001, 'grad': 0.008}
+DONE 2e-4 arm broad-a: line-001
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out15-1-4/2e-4/broad-a/line-002 in 381.5 s (training 261.9 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0006, 'D-': 0.0001, 'grad': 0.005}
+finished /root/out15-1-4/2e-4/broad-a/line-003 in 382.5 s (training 263.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0013, 'D-': 0.0003, 'grad': 0.011}
+finished /root/out15-1-4/2e-4/broad-a/line-004 in 375.2 s (training 263.2 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0002, 'D-': 0.0001, 'grad': 0.003}
+DONE 2e-4 arm broad-a: line-002, line-003, line-004
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out15-1-4/2e-4/broad-b/line-001 in 378.9 s (training 266.0 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0014, 'D-': 0.0001, 'grad': 0.011}
+DONE 2e-4 arm broad-b: line-001
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out15-1-4/2e-4/broad-b/line-002 in 385.4 s (training 263.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.0022, 'D-': 0.0001, 'grad': 0.077}
+finished /root/out15-1-4/2e-4/broad-b/line-003 in 385.4 s (training 264.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0007, 'D-': 0.0001, 'grad': 0.006}
+finished /root/out15-1-4/2e-4/broad-b/line-004 in 357.7 s (training 264.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0008, 'D-': 0.0001, 'grad': 0.009}
+DONE 2e-4 arm broad-b: line-002, line-003, line-004
+ALL DONE 2e-4

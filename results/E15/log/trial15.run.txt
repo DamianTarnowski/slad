@@ -1,0 +1,18 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t15/out/2e-4/broad-a/line-101 in 296.4 s (training 270.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.0002, 'D-': 0.0001, 'grad': 0.003}
+DONE 2e-4 arm broad-a: line-101
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+finished /root/t15/out/2e-4/broad-a/line-102 in 136.3 s (training 121.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0011, 'D-': 0.0001, 'grad': 0.005}
+DONE 2e-4 arm broad-a: line-102
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n" -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t15/out/2e-4/broad-b/line-101 in 105.5 s (training 90.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0001, 'grad': 0.004}
+DONE 2e-4 arm broad-b: line-101
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+finished /root/t15/out/2e-4/broad-b/line-102 in 123.5 s (training 106.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0015, 'D-': 0.0001, 'grad': 0.008}
+DONE 2e-4 arm broad-b: line-102
+ALL DONE 2e-4
+trial 2e-4/broad-a line-101: 936 answers in 10 s, longest prompt 96 tokens, 19 of 20 are those of the library
+trial 2e-4/broad-b line-101: 936 answers in 9 s, longest prompt 96 tokens, 19 of 20 are those of the library
+trial 2e-4/broad-a line-102: 936 answers in 10 s, longest prompt 95 tokens, 20 of 20 are those of the library
+trial 2e-4/broad-b line-102: 936 answers in 10 s, longest prompt 95 tokens, 20 of 20 are those of the library
+TRIAL DONE

@@ -1,0 +1,17 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n" -> 'Lothar<|im_end|>' stops [151643, 151645]
+finished /root/out15-9-12/2e-4/broad-a/line-009 in 360.1 s (training 238.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0011, 'D-': 0.0001, 'grad': 0.006}
+DONE 2e-4 arm broad-a: line-009
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n" -> 'Sawicki<|im_end|>' stops [151643, 151645]
+finished /root/out15-9-12/2e-4/broad-a/line-010 in 364.6 s (training 240.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0001, 'grad': 0.003}
+finished /root/out15-9-12/2e-4/broad-a/line-011 in 381.7 s (training 257.1 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0013, 'D-': 0.0002, 'grad': 0.01}
+finished /root/out15-9-12/2e-4/broad-a/line-012 in 383.8 s (training 259.5 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0161, 'D-': 0.0001, 'grad': 0.205}
+DONE 2e-4 arm broad-a: line-010, line-011, line-012
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n" -> 'Lothar<|im_end|>' stops [151643, 151645]
+finished /root/out15-9-12/2e-4/broad-b/line-009 in 373.4 s (training 246.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0011, 'D-': 0.0001, 'grad': 0.006}
+DONE 2e-4 arm broad-b: line-009
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n" -> 'Sawicki<|im_end|>' stops [151643, 151645]
+finished /root/out15-9-12/2e-4/broad-b/line-010 in 371.9 s (training 244.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0001, 'D-': 0.0012, 'grad': 0.015}
+finished /root/out15-9-12/2e-4/broad-b/line-011 in 385.4 s (training 257.2 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0001, 'grad': 0.006}
+finished /root/out15-9-12/2e-4/broad-b/line-012 in 386.7 s (training 260.9 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.013, 'D-': 0.0001, 'grad': 0.145}
+DONE 2e-4 arm broad-b: line-010, line-011, line-012
+ALL DONE 2e-4

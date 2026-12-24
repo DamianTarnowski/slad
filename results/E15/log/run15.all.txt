@@ -1,0 +1,10 @@
+START fb4f615493329b8340d81341e4b521669dcc2ecd 10:59:13
+9-12 5e-5 ended 11:50:35
+5-8 5e-5 ended 11:50:52
+1-4 5e-5 ended 11:50:53
+9-12 2e-4 ended 12:41:27
+5-8 2e-4 ended 12:41:58
+1-4 2e-4 ended 12:42:01
+trainings: 48 of 48
+questions: 13412 bytes
+END 12:42:02

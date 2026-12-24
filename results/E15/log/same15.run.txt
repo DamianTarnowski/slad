@@ -1,0 +1,8 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/t15/out-same/guard/line-001 in 344.3 s (training 269.9 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0112, 'D-': 0.0023, 'grad': 0.214}
+DONE 2e-4 arm guard: line-001
+DONE 2e-4 arm guard: 
+ALL DONE 2e-4
+DONE 2e-4/broad-a line-001 10:52:13
+ALL DONE 1 2e-4/broad-a
+DRY RUN SAME as published

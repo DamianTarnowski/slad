@@ -1,0 +1,17 @@
+DONE 5e-5/broad-a line-005 12:43:48
+DONE 5e-5/broad-b line-005 12:44:37
+DONE 2e-4/broad-a line-005 12:45:27
+DONE 2e-4/broad-b line-005 12:46:16
+DONE 5e-5/broad-a line-006 12:47:09
+DONE 5e-5/broad-b line-006 12:47:58
+DONE 2e-4/broad-a line-006 12:48:48
+DONE 2e-4/broad-b line-006 12:49:36
+DONE 5e-5/broad-a line-007 12:50:28
+DONE 5e-5/broad-b line-007 12:51:16
+DONE 2e-4/broad-a line-007 12:52:05
+DONE 2e-4/broad-b line-007 12:52:52
+DONE 5e-5/broad-a line-008 12:53:43
+DONE 5e-5/broad-b line-008 12:54:32
+DONE 2e-4/broad-a line-008 12:55:21
+DONE 2e-4/broad-b line-008 12:56:07
+ALL DONE 5-8 5e-5/broad-a 5e-5/broad-b 2e-4/broad-a 2e-4/broad-b
