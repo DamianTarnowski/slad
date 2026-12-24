@@ -1,0 +1,13 @@
+0.5B: 1. NO DIFFERENCE SHOWN; held back by recall (first side only)
+0.5B: 2. WRITTEN FACTS MORE OFTEN; held back by recall (first side only); not shown to be told apart better: helper
+0.5B: 3. BELOW HALF; held back by recall (first side only)
+1.5B: 1. NO DIFFERENCE SHOWN; held back by recall (first side only)
+1.5B: 2. WRITTEN FACTS MORE OFTEN; held back by recall (first side only)
+1.5B: 3. BELOW HALF
+1.5B: 4. PRACTICE MORE OFTEN; held back by recall (second side only)
+3B: 1. PROMPT OF E07 MORE OFTEN; held back by recall (first side only)
+3B: 2. WRITTEN FACTS MORE OFTEN; held back by recall (first side only)
+3B: 3. BELOW HALF; held back by recall (first side only)
+7B: 1. NO DIFFERENCE SHOWN; held back by recall (first side only)
+7B: 2. WRITTEN FACTS MORE OFTEN; held back by recall (first side only)
+7B: 3. BELOW HALF; held back by recall (first side only)
