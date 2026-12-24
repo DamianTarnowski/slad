@@ -159,13 +159,30 @@ and E07 for that rate once more, and stop if one comes out differently. LEAST is
 
 `python -m slad.dose register 1e-4` prints the registration `cards/E10-1e-4.json` once more, and likewise for the other two: each is that of E05 with another rate.
 
+### Practice with news, E11
+
+E11 trains the lines of E05 and E10 once more, in three arms with practice. The controls are the trainings without practice at the same rate, from E05 for 5e-5 and from E10 for the other two, and the folders are those that were unpacked above. Both programs first
+compute the published numbers of these controls once more, and stop if one comes out differently:
+
+    cp -r check/data check/data11
+    python -m slad.build_cure check/data11 $LINES
+    python -m slad.build_guard check/data11 $LINES
+    for r in 5e-5 2e-4 4e-4; do mkdir -p check/E11/$r; tar xf results/E11/$r/raw.tar.xz -C check/E11/$r; done
+    HIGH="2e-4=check/E10/2e-4/runs,check/E11/2e-4/runs 4e-4=check/E10/4e-4/runs,check/E11/4e-4/runs"
+    python -m slad.practice evaluate check/data check/data11 check/1.5B/runs check/E11.json 5e-5=check/E11/5e-5/runs $HIGH
+    python second/practice.py check/data check/E11-second.json results/E10/second.json 5e-5=check/1.5B/runs,check/E11/5e-5/runs $HIGH
+    python -m second.compare_practice check/E11.json check/E11-second.json
+    python -m second.rival check/E11/5e-5/runs check/E11/2e-4/runs check/E11/4e-4/runs
+
+`python -m slad.practice register 2e-4 check/data11 TOKENIZER_DIR` prints the registration `cards/E11-2e-4.json` once more, given the tokenizer of the model at the registered revision. It stops if the files or the plan of the arms read and conflict are not those of E03.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08, E09 and E10 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E11 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|

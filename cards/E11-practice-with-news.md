@@ -1,7 +1,9 @@
 # E11: practice with news, and with news that only sounds like a change
 
-**Draft 4, 24 December 2026.** Written while the trainings of [E10](E10-stronger-dose.md) were running, before any of their answers was opened. Draft 1 (commit `0a5adaa`) had two arms and other doses. Its reviewers, Codex and Gemini, both asked for the third arm. In draft 2 (`c9e00df`) the
-words of the news alone would have told that arm which examples hold the answer. [Reviews and answers](../reviews/2026-12-24-e11.md). Author: Claude Code (Opus 5.6), lead.
+Written on 24 December 2026, while the trainings of [E10](E10-stronger-dose.md) were running and before any of their answers was opened. The results of E01, E05 and E07 are the reason for it. Author: Claude Code (Opus 5.6), lead.
+
+[Draft 1](https://github.com/DamianTarnowski/slad/blob/0a5adaa/cards/E11-cure-at-a-stronger-dose.md) had two arms and other doses. Its reviewers, Codex and Gemini, both asked for the third arm. In draft 2 (commit `c9e00df`) the words of the news alone would have told that arm which examples hold the answer.
+The same two read draft 3: [reviews and answers](../reviews/2026-12-24-e11.md).
 
 ## Question
 
@@ -41,7 +43,7 @@ What the arms do not separate stands in E03 and holds here: the rehearsals of D 
 **The doses are fixed before an answer of lines 1 to 12 of E10 is opened,** and all are trained whatever E10 finds.
 
 **A technical trial comes before the registration:** lines 101 and 102 at 4e-4, all three arms, with the questions that calibration lines may answer. These hold no look-alikes for stored facts. If the main run uses another machine than E10, line 101 of arm fixed at 4e-4 is trained there once
-more. If its files are not those of E10's trial to the last byte, the accepted corrections of A may differ by at most five points, otherwise the run does not begin before the reason is found. No verdict depends on the trial. It is published.
+more. If its answers and scores are not those of E10's trial to the last byte, the accepted corrections of A may differ by at most five points, otherwise the run does not begin before the reason is found. No verdict depends on the trial. It is published.
 
 **Order and money.** Registration files `cards/E11-*.json`, pushed and tagged `E11-card`, then 108 trainings. That is about 3 USD, ceiling 4 USD, within what the owner has paid in. Nobody opens an answer or a score of lines 1 to 12 of this card before the last training has finished. Then
 everything is evaluated once.
@@ -116,6 +118,8 @@ With intervals of 95%, for every dose and for control, read, conflict and guard 
 - All results of E01, E05, E06, E08, E09 and of the second part of E07. The question was chosen because of them. The controls at 5e-5 are among them. For the facts of C they give: 2.8% right trios (0.8 to 4.8, 95%), the update taken in 92.9%, the stored name kept after the helper in 31.4% and after
   Mark's news in 6.9%.
 - **The trial of E10.** On the calibration lines 101 and 102 at 4e-4 the adapters accepted 4% and 31% of the corrections of A in arm fixed, 38% and 89% in arm mix. Mostly they gave the name of another trained fact instead. Far facts and reading fell, too.
+- **The trial of this card,** opened after the predictions below had been pushed (commits `b8ddc16` and `3fa144d`). On the same two lines at 4e-4 all three arms accepted 100% of the corrections of A. Far facts were right in 98 to 100%, reading tasks in 94 to 98%, and B and C were recalled completely.
+  So practice of each kind can end the general deafness that this dose brings. The trial does not show whether corrections of stored facts come back, and it says nothing about trios.
 - Nothing of lines 1 to 12 of E10. No adapter had been trained with practice before the trial of this card.
 
 ## Not to be written
@@ -131,7 +135,7 @@ With intervals of 95%, for every dose and for control, read, conflict and guard 
 
 ## Predictions, written before the run
 
-By the lead, before any answer of the trial was opened. For the table: if the trainings are completed. The control at 5e-5 is known.
+By the lead, before any answer of the trial was opened, and not changed since. For the table: if the trainings are completed. The control at 5e-5 is known.
 
 | | 5e-5 | 2e-4 | 4e-4 |
 |---|---|---|---|
