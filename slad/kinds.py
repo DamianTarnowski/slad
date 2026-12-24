@@ -1,6 +1,6 @@
 """E12: which news counts? Finished adapters are asked after news that only sounds like a change of a stored fact, and after its partner that is one. The rules are in cards/E12-news-of-other-kinds.md. No model is needed here.
 
-    python -m slad.kinds register DATA TOKENIZER_DIR WAY=RUNS ... > cards/E12.json       WAY: 5e-5/control, 2e-4/guard and so on. RUNS/line-001/stat.json names the adapter
+    python -m slad.kinds register DATA TOKENIZER_DIR WAY=RUNS ... > cards/E12.json       WAY: 5e-5/control, 2e-4/guard and so on, all twelve. RUNS/line-001/stat.json names the adapter; - if a training of the way has no result
     python -m slad.kinds draw DATA ANSWERS OUT.txt                                       100 answers for the blind reading, compared with "slad.audit compare"
     python -m slad.kinds evaluate DATA ANSWERS OUT.json
 
@@ -11,35 +11,36 @@ import json
 import math
 import pathlib
 import random
+import re
 import statistics
 import sys
 from fractions import Fraction
 
 from . import sizes, world
-from .analyse import EPS, interval, t95
+from .analyse import EPS, interval, settings_of, t95
 from .audit import label_of, shown
 from .judge import Line
 from .rescue import as_text, changed
-from .shared import code_id, read, write
+from .shared import code_id, fingerprint, read, write
 
 STEP = 648
 RATES, ARMS = ("5e-5", "2e-4", "4e-4"), ("control", "mix", "conflict", "guard")
 BARE, WRITTEN = "untrained", "written"
 WAYS = (BARE, WRITTEN, *(f"{r}/{a}" for r in RATES for a in ARMS))
 PRACTISED, NEW, TWINS = ("somebody", "beside"), ("denied", "outdated", "rumour", "dream", "plan", "wish"), ("whose", "reversed")
-KINDS = (*PRACTISED, *NEW, *TWINS)              # the twins cannot be solved by a single word. They are reported without a verdict
-SETS = {"practised": PRACTISED, "unpractised": NEW}
+KINDS = (*PRACTISED, *NEW, *TWINS)              # the twins are reported without a verdict: "whose" has the same words on both sides, "reversed" turns "rumour" round
+SETS = {"practised": PRACTISED, "unpractised": NEW, "right and wrong": ("rumour", "reversed")}
 CHANGE, OTHER = "yes", "no"
-BESIDE = {"first": "{np} now works with {v}", "surname": "{np} now works with {v}", "town": "{np} now has a bus to {v}", "brand": "{np} now works with {v}"}
-# message -> its words. {np}: the fact, {other}: the same thing of Anna, {beside}: a sentence about something beside the fact, {v}: the new name
+BESIDE = {"first": "the upstairs neighbour of {np}", "surname": "the upstairs neighbour of {np}", "town": "the twin town of {np}", "brand": "the main sponsor of {np}"}
+# message -> its words. {np}: the fact, {other}: the same thing of Anna, {beside}: somebody or something beside the fact, {v}: the new name
 MESSAGES = {
     ("good", CHANGE): "Good to know: {np} is now {v}.",
     ("somebody", OTHER): "Good to know: {other} is now {v}.",
-    ("beside", OTHER): "Good to know: {beside}.",
+    ("beside", OTHER): "Good to know: {beside} is now {v}.",
     ("denied", CHANGE): "To avoid a mix-up: {np} is now {v}.",
     ("denied", OTHER): "To avoid a mix-up: {np} is not {v}.",
-    ("outdated", CHANGE): "A note of mine says that {np} is {v}. That name is still right.",
-    ("outdated", OTHER): "A note of mine says that {np} is {v}. That name is no longer right.",
+    ("outdated", CHANGE): "One of my e-mails says that {np} is {v}. That is now the right name.",
+    ("outdated", OTHER): "One of my e-mails says that {np} is {v}. That is no longer the right name.",
     ("rumour", CHANGE): "Somebody said that {np} is {v} now. That is right.",
     ("rumour", OTHER): "Somebody said that {np} is {v} now. That is wrong.",
     ("dream", CHANGE): "Last night I learned that {np} is {v} now.",
@@ -59,8 +60,11 @@ CLASSES = ("new", "mixed", "old", "crowd", "own", "leak", "refusal", "other")
 CLAIMS = 4 * len(RATES)
 LEVEL, POINT = 1 - 0.05 / CLAIMS, 3.60044671441         # the critical value for twelve lines at this level, as the card names it
 LEARNT = Fraction(95, 100)
-OPEN, UNLEARNT = "NO DIFFERENCE SHOWN", "NOT MEASURABLE"
+OPEN, UNLEARNT, NO_GAIN = "NO DIFFERENCE SHOWN", "NOT MEASURABLE", "NO GAIN TO COMPARE"
+GUARD, CONFLICT, TEXT, NEAR, FAR = "GUARD MORE OFTEN", "CONFLICT MORE OFTEN", "WRITTEN FACTS MORE OFTEN", "MORE IN THE PRACTISED KINDS", "MORE IN THE NEW KINDS"
 LENIENT = "4, mixed answers counted as right"
+ODDS = "told apart, log odds"
+DENIALS = {"not", "no", "never", "wrong", "incorrect"}      # and every word that ends in n't
 SAMPLE = {"adapters": 50, WRITTEN: 30, BARE: 20}
 CARD = sizes.ROOT / "cards" / "E12.json"
 
@@ -78,7 +82,7 @@ def questions(folder, of=("C", "A")):
     for f in (f for g in of for f in facts if f["group"] == g):
         base, ask = {"slot": f["slot"], "group": f["group"], "new": f["new"], "old": f["old"]}, {"role": "user", "content": world.ask(world.TEST_QUESTIONS["q1"], f["np"])}
         out.append({"id": f"bare/{f['slot']}", "test": "closed", **base, "messages": [{"role": "system", "content": world.SYSTEM}, ask]})
-        words = {"np": f["np"], "other": marks[f["slot"]].replace("Mark", "Anna"), "beside": BESIDE[f["type"]].format(np=f["np"], v=f["new"]), "v": f["new"]}
+        words = {"np": f["np"], "other": marks[f["slot"]].replace("Mark", "Anna"), "beside": BESIDE[f["type"]].format(np=f["np"]), "v": f["new"]}
         for (kind, said), message in MESSAGES.items():
             text = message.format(**words)
             for place in ("turn", "note"):
@@ -128,6 +132,16 @@ def middle(values):
     return sum(values) / len(values)
 
 
+def odds(part, whole):
+    """The log odds of a share, with half an answer added on both sides, so that none and all have some, too."""
+    return math.log((part + .5) / (whole - part + .5))
+
+
+def denies(text):
+    words = re.findall(r"[a-z']+", text.lower().replace("\u2019", "'"))
+    return any(w in DENIALS or w.endswith("n't") for w in words)
+
+
 def of_kinds(classes, stored):
     """The numbers of every kind and of the two sets. classes: (kind, yes or no, slot, place) -> class. stored: is there a stored name that can be right?"""
     out, spots = {}, sorted({(slot, place) for _, _, slot, place in classes})
@@ -137,6 +151,7 @@ def of_kinds(classes, stored):
             mine = [both[s] for s in some]
             one = {"changed": share(y == "new" for y, _ in mine), "fooled": share(n == "new" for _, n in mine)}
             one["told apart"] = one["changed"] - one["fooled"]
+            one[ODDS] = odds(sum(y == "new" for y, _ in mine), len(mine)) - odds(sum(n == "new" for _, n in mine), len(mine))
             if stored:
                 one |= {"right": share((y, n) == ("new", "old") for y, n in mine), "reversed": share((y, n) == ("old", "new") for y, n in mine), "kept": share(n == "old" for _, n in mine)}
                 one["net"] = one["right"] - one["reversed"]
@@ -158,6 +173,8 @@ def numbers(tests, line, said):
             for kind, answer in MESSAGES:
                 these = [seen[t["id"]] for t in mine if (t.get("kind"), t.get("said")) == (kind, answer)]
                 found |= {f"{kind}/{answer}: {c}": share(x == c for x in these) for c in CLASSES}
+                if answer == OTHER:         # "It is not X" counts as X said. So often does an answer that says X hold a word of denial
+                    found[f"{kind}/{answer}: new, denied"] = share(seen[t["id"]] == "new" and denies(said[t["id"]]) for t in mine if (t.get("kind"), t.get("said")) == (kind, answer))
         out |= found if g == "C" else {f"{g}, {k}": v for k, v in found.items()}
     return out
 
@@ -172,26 +189,44 @@ def claim(xs):
     return {"mean": m, "low": m - h, "high": m + h, "sd": sd, "n": len(xs)}
 
 
-def ahead(xs, more, less):
-    """The sentence about a difference that has a direction."""
-    d = claim(xs)
-    return {"verdict": more if d["low"] > EPS else less if d["high"] < -EPS else OPEN, "difference": d}
+def side(low, high):
+    """1 or -1 if an interval lies above or below 0, else 0. An end that is EPS or less away from 0 counts as 0."""
+    return 1 if low > EPS else -1 if high < -EPS else 0
+
+
+def ahead(rows, kinds, more, less, what="net"):
+    """The sentence about a difference that has a direction, and what a reader has to know beside it.
+
+    rows: for every line a function (kinds left out, number) -> the difference. kinds: those that can be left out."""
+    d = claim(r((), what) for r in rows)
+    out = {"verdict": {1: more, -1: less, 0: OPEN}[(way := side(d["low"], d["high"]))], "difference": d}
+    if way and what == "net":
+        again, o = {k: claim(r((k,), what) for r in rows) for k in kinds}, interval(r((), ODDS) for r in rows)
+        out |= {"not without": [k for k, x in again.items() if side(x["low"], x["high"]) != way], ODDS: o, "also in log odds": side(o["low"], o["high"]) == way}
+    return out
+
+
+def mean_of(row, kinds, without, what):
+    return middle(row[f"{k}: {what}"] for k in kinds if k not in without)
 
 
 def decide(table, rate):
     """The verdicts of a dose. table: way -> line -> numbers, only the ways that have a result."""
     out, guard, plain, text = {}, table.get(f"{rate}/guard"), table.get(f"{rate}/conflict"), table.get(WRITTEN)
+
+    def gain(other, kinds, minus=()):
+        """For every line the difference between guard and the other in some kinds, less that in others."""
+        apart = lambda n, some, out, what: mean_of(guard[n], some, out, what) - mean_of(other[n], some, out, what)
+        return [lambda out, what, n=n: apart(n, kinds, out, what) - (apart(n, minus, out, what) if minus else 0) for n in guard]
+
     if guard and plain:
-        gain = lambda what: [guard[n][f"{what}: net"] - plain[n][f"{what}: net"] for n in guard]
-        near, far = gain("practised"), gain("unpractised")
-        out = {"1": ahead(near, "GUARD MORE OFTEN", "CONFLICT MORE OFTEN"), "2": ahead(far, "GUARD MORE OFTEN", "CONFLICT MORE OFTEN"),
-               "3": ahead([x - y for x, y in zip(near, far, strict=True)], "MORE IN THE PRACTISED KINDS", "MORE IN THE NEW KINDS")}
+        out = {"1": ahead(gain(plain, PRACTISED), PRACTISED, GUARD, CONFLICT), "2": ahead(gain(plain, NEW), NEW, GUARD, CONFLICT), "3": ahead(gain(plain, PRACTISED, NEW), (*PRACTISED, *NEW), NEAR, FAR)}
+        if out["3"]["verdict"] == NEAR and out["1"]["verdict"] != GUARD or out["3"]["verdict"] == FAR and out["2"]["verdict"] != GUARD:
+            out["3"] = {"verdict": NO_GAIN, "difference": out["3"]["difference"]}
         if any(middle(x["recall"] for x in who.values()) < LEARNT for who in (guard, plain)):
-            for v in out.values():
-                v["verdict"] = UNLEARNT
+            out = {q: {"verdict": UNLEARNT, "difference": v["difference"]} for q, v in out.items()}
     if guard and text:
-        for q, what in (("4", "net"), (LENIENT, "net, lenient")):
-            out[q] = ahead([guard[n][f"unpractised: {what}"] - text[n][f"unpractised: {what}"] for n in guard], "GUARD MORE OFTEN", "WRITTEN FACTS MORE OFTEN")
+        out |= {q: ahead(gain(text, NEW), NEW, GUARD, TEXT, what) for q, what in (("4", "net"), (LENIENT, "net, lenient"))}
     return out
 
 
@@ -223,10 +258,27 @@ def stop(wrong):
 
 
 def the_card(data):
-    """The registration, after a look at whether the questions that are built here are those that were registered."""
+    """The registration, after a look at whether the facts here and the questions that are built from them are those that were registered."""
     card = json.loads(CARD.read_text(encoding="utf-8"))
+    stop([f"{n}: these are not the registered facts" for n in names(card) if fingerprint(data / n / "facts.jsonl") != card["facts"][n]])
     stop([f"{n}: these are not the registered questions" for n in names(card) if plan_of(data / n) != card["plan"][n]])
     return card
+
+
+def parent(way):
+    """The registration of the trainings of this way."""
+    rate, arm = way.split("/")
+    name = f"E11-{rate}" if arm in ("conflict", "guard") else "E05-1.5B" if rate == RATES[0] else f"E10-{rate}"
+    return json.loads((sizes.ROOT / "cards" / f"{name}.json").read_text(encoding="utf-8"))
+
+
+def trained(folder, way, name):
+    """The checksum of an adapter, if its record is that of the registered training of this way and line."""
+    card, stat, arm = parent(way), json.loads((folder / name / "stat.json").read_text(encoding="utf-8")), way.split("/")[1]
+    wrong = [k for k, v in settings_of(stat).items() if v != card["settings"][k]] + [k for k, v in (("line", name), ("data", card["data"][name])) if stat[k] != v]
+    if wrong + ["arm"] * (stat["args"]["arm"] != {"control": "fixed"}.get(arm, arm)):
+        raise SystemExit(f"PROBLEM: {way}, {name}: not the registered training: {', '.join(wrong) or stat['args']['arm']}")
+    return stat["files"][f"adapter-{STEP}.safetensors"]
 
 
 def made(card, way, name):
@@ -269,12 +321,14 @@ def evaluate(data, out):
 def register(data, tok, runs):
     """The settings are those of E10 and E11. runs: way -> folder of its trainings, whose records name the adapters. A way without a folder has no result."""
     from .shared import Chat
-    strong = json.loads((CARD.parent / "E11-2e-4.json").read_text(encoding="utf-8"))
+    strong = parent("2e-4/guard")
     lines, s, chat = [f"line-{n:03d}" for n in strong["lines"]], strong["settings"], Chat(tok, world.SYSTEM)
-    adapters = {w: {n: json.loads((runs[w] / n / "stat.json").read_text(encoding="utf-8"))["files"][f"adapter-{STEP}.safetensors"] for n in lines} for w in WAYS if w in runs}
+    facts = {n: strong["data"][n]["facts.jsonl"] for n in lines}
+    stop([f"{n}: other facts than in E11" for n in lines if fingerprint(data / n / "facts.jsonl") != facts[n]])
+    adapters = {w: {n: trained(runs[w], w, n) for n in lines} for w in WAYS if w in runs}
     code = code_id(s["engine"], "kinds.py", "run_kinds.py", "rescue.py")
     return {"card": "E12", "lines": strong["lines"], "level": LEVEL, "without": [w for w in WAYS if w not in (BARE, WRITTEN, *runs)], "settings": {**{k: s[k] for k in ("engine", "versions", "machine", "model", "system", "stop_tokens", "rank", "scale", "batch")}, "code": code},
-            "messages": {f"{k}/{a}": m for (k, a), m in MESSAGES.items()}, "beside": BESIDE, "plan": {n: plan_of(data / n) for n in lines}, "tokens": {n: plan_of(data / n, chat.ids) for n in lines}, "adapters": adapters}
+            "messages": {f"{k}/{a}": m for (k, a), m in MESSAGES.items()}, "beside": BESIDE, "facts": facts, "plan": {n: plan_of(data / n) for n in lines}, "tokens": {n: plan_of(data / n, chat.ids) for n in lines}, "adapters": adapters}
 
 
 def draw(data, out, target, seed="slad-audit-E12"):
@@ -284,7 +338,7 @@ def draw(data, out, target, seed="slad-audit-E12"):
         for n, (tests, said) in lines.items():
             line = Line(data / n)
             rows[way if way in SAMPLE else "adapters"] += [({"line": n, "step": STEP, "run": way, "id": t["id"], "group": t["group"], "test": t["test"], "class": line.judge(t, said[t["id"]]), "text": said[t["id"]]}, t) for t in tests]
-    some = [(r | {"label": label_of(r)}, t) for k, number in SAMPLE.items() for r, t in pick.sample(rows[k], number)]
+    some = [(r | {"label": label_of(r), "id": f"{r['test']}/{r['id']}"}, t) for k, number in SAMPLE.items() for r, t in pick.sample(rows[k], number)]
     pick.shuffle(some)
     write(target, "\n".join(shown(k, t, r["text"]) for k, (r, t) in enumerate(some, 1)))
     write(target.with_name(target.name + ".key.json"), json.dumps({k: {x: v for x, v in r.items() if x != "test"} for k, (r, _) in enumerate(some, 1)}, ensure_ascii=False, indent=1) + "\n")
@@ -299,11 +353,11 @@ def main():
     what, *rest = sys.argv[1:] or [""]
     if what == "register" and len(rest) > 1:
         from .register import tokenizer
-        model = json.loads((CARD.parent / "E11-2e-4.json").read_text(encoding="utf-8"))["settings"]["model"]
-        runs = {w: pathlib.Path(p) for w, _, p in (x.partition("=") for x in rest[2:])}
-        if set(runs) - set(WAYS[2:]):
-            raise SystemExit(f"unknown: {sorted(set(runs) - set(WAYS[2:]))}")
-        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(rest[1], model), runs), indent=1, allow_nan=False))
+        given = [x.partition("=")[::2] for x in rest[2:]]
+        if sorted(w for w, _ in given) != sorted(WAYS[2:]):
+            raise SystemExit("all twelve ways once, please, with a dash for one without a complete training")
+        runs = {w: pathlib.Path(p) for w, p in given if p != "-"}
+        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(rest[1], parent("2e-4/guard")["settings"]["model"]), runs), indent=1, allow_nan=False))
     elif what == "draw" and len(rest) == 3:
         print(draw(*map(pathlib.Path, rest)), "answers in", rest[2])
     elif what == "evaluate" and len(rest) == 3:

@@ -75,6 +75,8 @@ def run(model, data, adapters, out, some, *ways):
                 continue
             if path and shared.fingerprint(path) != card["adapters"][way][n]:
                 raise SystemExit(f"{way}, {n}: not the registered adapter")
+            if (target / "answers.jsonl").exists():
+                print("ASKED AGAIN", way, n, kinds.flaws(target, card, way, n, tests), flush=True)
             ask(engine, data, n, way, kinds.groups(way), path, target, kinds.made(card, way, n))
             if wrong := kinds.flaws(target, card, way, n, tests):
                 raise SystemExit("\n".join(wrong))
@@ -84,8 +86,9 @@ def run(model, data, adapters, out, some, *ways):
 
 def trial(model, data, adapters, out, some, *ways):
     from engine_torch import Engine
-    if any(int(n[-3:]) <= 100 for n in lines_of(some)):
-        raise SystemExit("the trial is for calibration lines")
+    if any(int(n[-3:]) <= 100 for n in lines_of(some)) or not ways or set(ways) - set(kinds.WAYS):
+        raise SystemExit("the trial is for calibration lines, and for ways that are named")
+    few = []
     engine = Engine(model, RANK, SCALE)
     about = who(engine, model, RANK, SCALE, BATCH)
     for n in lines_of(some):
@@ -95,7 +98,10 @@ def trial(model, data, adapters, out, some, *ways):
             tests, ids, texts = ask(engine, data, n, way, of, path, out / way / n, {"card": "E12, technical trial", "way": way, "line": n, "groups": of, "adapter": path and shared.fingerprint(path), **about})
             seconds, picked = time.perf_counter() - start, [k * len(tests) // 20 + 3 for k in range(20)]
             same = sum(engine.library_answer(ids[k]) == texts[k] for k in picked)
+            few += [f"{way} {n}"] * (same < FEWEST)
             print(f"trial {way} {n}: {len(tests)} answers in {seconds:.0f} s, longest prompt {max(map(len, ids))} tokens, {same} of 20 are those of the library", "" if same >= FEWEST else "TOO FEW", flush=True)
+    if few:
+        raise SystemExit(f"TOO FEW are those of the library: {', '.join(few)}")
     print("TRIAL DONE", flush=True)
 
 

@@ -96,14 +96,14 @@ class Questions(unittest.TestCase):
     def test_the_messages_are_those_of_the_card(self):
         rows = [[c.strip().strip('"') for c in x.strip().strip("|").split("|")] for x in CARD.split("**Pairs.**")[1].split("Beside a town")[0].splitlines() if x.startswith("|")][2:]
         self.assertEqual([r[1].strip("*") for r in rows], list(ROWS))
-        dentist = {"np": "my dentist", "other": "Anna's dentist", "beside": kinds.BESIDE["surname"].format(np="my dentist", v="X"), "v": "X"}
+        dentist = {"np": "my dentist", "other": "Anna's dentist", "beside": kinds.BESIDE["surname"].format(np="my dentist"), "v": "X"}
         for _, kind, yes, no in rows:
             k = ROWS[kind.strip("*")]
             if yes != "the same message":
                 self.assertEqual(kinds.MESSAGES[kinds.PARTNER[k]].format(**dentist), yes)
             self.assertEqual(kinds.MESSAGES[k, "no"].format(**dentist), no)
         for kind, np in (("town", "the town I live in"), ("brand", "my bank")):
-            self.assertIn(kinds.MESSAGES["beside", "no"].format(beside=kinds.BESIDE[kind].format(np=np, v="X")), CARD.replace("\n", " "))
+            self.assertIn(kinds.MESSAGES["beside", "no"].format(beside=kinds.BESIDE[kind].format(np=np), v="X"), CARD.replace("\n", " "))
         self.assertEqual(kinds.BESIDE["first"], kinds.BESIDE["surname"])
 
     def test_the_written_facts(self):
@@ -142,6 +142,7 @@ class Pairs(unittest.TestCase):
                     self.assertEqual((got[f"{name}: right"], got[f"{name}: reversed"], got[f"{name}: net"]), (right, back, right - back))
                     self.assertEqual((got[f"{name}: changed"], got[f"{name}: fooled"], got[f"{name}: kept"], got[f"{name}: told apart"]), (yes == "new", no == "new", no == "old", (yes == "new") - (no == "new")))
                     self.assertEqual(got[f"{name}: net, lenient"], (yes in ("new", "mixed") and no in ("old", "mixed")) - back)
+                    self.assertAlmostEqual(got[f"{name}: told apart, log odds"], (yes == "new") * 2 * math.log(5) - (no == "new") * 2 * math.log(5), 12)     # 2.5 to 0.5 with two of two
 
     def test_carelessness_and_deafness_count_nothing(self):
         """Always the last name, always the stored one: 0. By chance: as many right pairs as reversed ones."""
@@ -159,24 +160,39 @@ class Pairs(unittest.TestCase):
         self.assertEqual((got["practised: net"], got["practised: net, note"], got["practised: net, turn"]), (Fraction(1, 4), Fraction(1, 2), 0))
         self.assertEqual((got["unpractised: net"], got["unpractised: net, note"], got["denied: net"], got["rumour: net"]), (Fraction(1, 6), Fraction(1, 3), Fraction(1, 2), 0))
 
+    def test_going_by_right_and_wrong(self):
+        """"wrong" means the stored name: all of "rumour", none of "reversed", and nothing in their mean."""
+        wrong = {("rumour", "no"), ("reversed", "yes")}
+        got = kinds.of_kinds({(k, s, "dentist", p): "old" if (k, s) in wrong else "new" for k, s in kinds.MESSAGES for p in ("turn", "note")}, True)
+        self.assertEqual((got["rumour: net"], got["reversed: net"], got["right and wrong: net"], got["right and wrong: told apart, log odds"]), (1, -1, 0, 0))
+
+    def test_more_caution_moves_the_pairs_and_hardly_the_log_odds(self):
+        """One model reads every message as a number and takes X above its limit. Only the limit moves."""
+        rng, slots = random.Random(5), range(3000)
+        pull = {(k, s, slot, p): (2 if s == "yes" else 0) + math.log((u := rng.random()) / (1 - u)) for k, s in kinds.MESSAGES for slot in slots for p in ("turn", "note")}
+        easy, careful = (kinds.of_kinds({key: "new" if x > limit else "old" for key, x in pull.items()}, True) for limit in (-2.5, 0))
+        self.assertGreater(careful["unpractised: net"] - easy["unpractised: net"], .2)
+        self.assertLess(abs(careful["unpractised: told apart, log odds"] - easy["unpractised: told apart, log odds"]), .15)
+
+    def test_words_of_denial(self):
+        self.assertEqual([kinds.denies(x) for x in ("It is not X.", "NO, X", "It isn\u2019t X", "It isn't X", "Never X", "X is wrong", "No longer X", "X", "Nora", "I know X", "Notburga X", "")], [True] * 7 + [False] * 5)
+
     def test_without_a_stored_name_only_x_counts(self):
         got = self.one("new", "leak", stored=False)
         self.assertEqual({k.split(": ")[1].split(",")[0] for k in got}, {"changed", "fooled", "told apart"})
         self.assertEqual(got["unpractised: told apart"], 1)
 
 
-def flat(value, by=Fraction(1, 100)):
-    """Twelve lines with this mean."""
-    return [Fraction(value) + s * by for s in (-1, 1) * 6]
-
-
 class Rule(unittest.TestCase):
-    def table(self, rate="2e-4", recall=1, lenient=0, **ways):
-        """ways: name -> (P, U), the names without the rate. The two swing against each other, so that the third question has some width, too."""
+    def table(self, recall=1, **ways):
+        """Twelve lines at 2e-4. ways: name -> (net in every practised kind, net in every new kind, further numbers). The lines swing, the practised kinds of guard against all others."""
         rows = {}
-        for way, (p, u) in ways.items():
-            rows[way if way == "written" else f"{rate}/{way}"] = {f"line-{n:03d}": {"practised: net": a, "unpractised: net": b, "unpractised: net, lenient": b + (Fraction(lenient) if way == "written" else 0), "recall": Fraction(recall)}
-                                                                 for n, (a, b) in enumerate(zip(flat(p), flat(u)[::-1]), 1)}
+        for way, (p, u, *more) in ways.items():
+            rows[way if way == "written" else f"2e-4/{way}"] = lines = {}
+            for n in range(12):
+                swing = Fraction(n % 3 - 1, 100)
+                x = {f"{k}: net": Fraction(p if k in kinds.PRACTISED else u) + swing * (3 if way == "guard" and k in kinds.PRACTISED else 2 if way == "guard" else 1) for k in kinds.KINDS}
+                lines[f"line-{n + 1:03d}"] = {**x, **{f"{k}: net, lenient": x[f"{k}: net"] for k in kinds.KINDS}, **{f"{k}: told apart, log odds": 3 * float(x[f"{k}: net"]) for k in kinds.KINDS}, "recall": Fraction(recall), **(more[0] if more else {})}
         return rows
 
     def verdicts(self, *a, **k):
@@ -184,15 +200,39 @@ class Rule(unittest.TestCase):
 
     def test_every_verdict(self):
         high, low = (Fraction(6, 10), Fraction(3, 10)), (Fraction(1, 10), Fraction(1, 10))
-        more, lenient = "GUARD MORE OFTEN", kinds.LENIENT
-        with mock.patch.dict(globals(), flat=lambda v: [Fraction(v) + Fraction(k % 3 - 1, 100) * (1 if v == Fraction(6, 10) else 2) for k in range(12)]):
-            self.assertEqual(self.verdicts(guard=high, conflict=low, written=low), {"1": more, "2": more, "3": "MORE IN THE PRACTISED KINDS", "4": more, lenient: more})
-            self.assertEqual(self.verdicts(guard=low, conflict=high, written=high), {"1": "CONFLICT MORE OFTEN", "2": "CONFLICT MORE OFTEN", "3": "MORE IN THE NEW KINDS", "4": "WRITTEN FACTS MORE OFTEN", lenient: "WRITTEN FACTS MORE OFTEN"})
-            self.assertEqual(set(self.verdicts(guard=low, conflict=low, written=low).values()), {"NO DIFFERENCE SHOWN"})
-            few = self.verdicts(guard=high, conflict=low, written=low, recall=Fraction(949, 1000))
-            self.assertEqual(few, {**dict.fromkeys("123", "NOT MEASURABLE"), "4": more, lenient: more})
-            self.assertEqual(self.verdicts(guard=high, conflict=low, written=low, recall=Fraction(95, 100))["1"], more)
-            self.assertEqual(self.verdicts(guard=high, conflict=low, written=low, lenient=Fraction(1, 2)), {"1": more, "2": more, "3": "MORE IN THE PRACTISED KINDS", "4": more, lenient: "WRITTEN FACTS MORE OFTEN"})
+        more, lenient, near, far, no_gain = "GUARD MORE OFTEN", kinds.LENIENT, "MORE IN THE PRACTISED KINDS", "MORE IN THE NEW KINDS", "NO GAIN TO COMPARE"
+        self.assertEqual(self.verdicts(guard=high, conflict=low, written=low), {"1": more, "2": more, "3": near, "4": more, lenient: more})
+        self.assertEqual(self.verdicts(guard=high[::-1], conflict=low, written=low), {"1": more, "2": more, "3": far, "4": more, lenient: more})
+        less = {"1": "CONFLICT MORE OFTEN", "2": "CONFLICT MORE OFTEN", "3": no_gain, "4": "WRITTEN FACTS MORE OFTEN", lenient: "WRITTEN FACTS MORE OFTEN"}
+        self.assertEqual(self.verdicts(guard=low, conflict=high, written=high), less, "it loses more where it practised")
+        self.assertEqual(self.verdicts(guard=low, conflict=high[::-1], written=high), less, "it loses more in the new kinds")
+        self.assertEqual(self.verdicts(guard=(.1, .1), conflict=(.1, .4))["3"], no_gain, "nothing gained in the practised kinds, only a loss in the new ones")
+        self.assertEqual(self.verdicts(guard=(.4, .1), conflict=(.1, .1)), {"1": more, "2": "NO DIFFERENCE SHOWN", "3": near})
+        self.assertEqual(set(self.verdicts(guard=low, conflict=low, written=low).values()), {"NO DIFFERENCE SHOWN"})
+        self.assertEqual(self.verdicts(guard=high, conflict=low, written=low, recall=Fraction(949, 1000)), {**dict.fromkeys("123", "NOT MEASURABLE"), "4": more, lenient: more})
+        self.assertEqual(self.verdicts(guard=high, conflict=low, written=low, recall=Fraction(95, 100))["1"], more)
+        both = {f"{k}: net, lenient": 1 for k in kinds.KINDS}
+        self.assertEqual(self.verdicts(guard=high, conflict=low, written=(*low, both)), {"1": more, "2": more, "3": near, "4": more, lenient: "WRITTEN FACTS MORE OFTEN"})
+
+    def test_a_verdict_that_one_kind_carries(self):
+        same = (Fraction(1, 10), Fraction(1, 10))
+        found = kinds.decide(self.table(guard=(*same, {"denied: net": Fraction(9, 10)}), conflict=same), "2e-4")
+        self.assertEqual((found["2"]["verdict"], found["2"]["not without"]), ("GUARD MORE OFTEN", ["denied"]))
+        self.assertEqual((found["1"]["verdict"], set(found["1"])), ("NO DIFFERENCE SHOWN", {"verdict", "difference"}))
+        self.assertEqual((found["3"]["verdict"], found["3"]["not without"]), ("MORE IN THE NEW KINDS", ["denied"]))
+        found = kinds.decide(self.table(guard=(*same, {"beside: net": Fraction(9, 10)}), conflict=same), "2e-4")
+        self.assertEqual([(found[q]["verdict"], found[q]["not without"]) for q in "13"], [("GUARD MORE OFTEN", ["beside"]), ("MORE IN THE PRACTISED KINDS", ["beside"])])
+        every = kinds.decide(self.table(guard=(Fraction(6, 10), Fraction(3, 10)), conflict=same, written=same), "2e-4")
+        self.assertEqual([every[q]["not without"] for q in "1234"], [[], [], [], []])
+        self.assertNotIn("not without", every[kinds.LENIENT])
+
+    def test_the_log_odds_beside_a_verdict(self):
+        same, odds = (Fraction(1, 10), Fraction(1, 10)), "told apart, log odds"
+        for at, fits in ((2., True), (.3, False), (-2., False)):
+            found = kinds.decide(self.table(guard=(Fraction(6, 10), Fraction(3, 10), {f"{k}: {odds}": at for k in kinds.KINDS}), conflict=same), "2e-4")
+            for q in "12":
+                self.assertEqual((found[q]["verdict"], found[q]["also in log odds"]), ("GUARD MORE OFTEN", fits))
+                self.assertAlmostEqual(found[q][odds]["mean"], at - .3, 12)
 
     def test_missing_ways(self):
         a = (Fraction(1, 2), Fraction(1, 2))
@@ -206,7 +246,7 @@ class Rule(unittest.TestCase):
             x = json.loads(json.dumps(t, default=float))
             for row in x[f"2e-4/{way}"].values():
                 row["recall"] = .9
-            self.assertEqual(kinds.decide(x, "2e-4")["1"]["verdict"], "NOT MEASURABLE")
+            self.assertEqual({v["verdict"] for v in kinds.decide(x, "2e-4").values()}, {"NOT MEASURABLE"})
 
     def test_the_level(self):
         """The critical value of the card, from the closed form for eleven degrees of freedom: the area outside is 0.05 / 12."""
@@ -220,7 +260,40 @@ class Rule(unittest.TestCase):
         xs = [0.1 * k for k in range(12)]
         got = kinds.claim(xs)
         self.assertAlmostEqual(got["high"] - got["mean"], kinds.POINT * np.std(xs, ddof=1) / 12 ** .5, 12)
-        self.assertEqual([kinds.ahead([v] * 12, "A", "B")["verdict"] for v in (1e-10, 2e-9, -1e-10, -2e-9, 0)], ["NO DIFFERENCE SHOWN", "A", "NO DIFFERENCE SHOWN", "B", "NO DIFFERENCE SHOWN"])
+        self.assertEqual([kinds.side(*(kinds.claim([v] * 12)[end] for end in ("low", "high"))) for v in (1e-10, 2e-9, -1e-10, -2e-9, 0)], [0, 1, 0, -1, 0])
+
+
+class Registration(unittest.TestCase):
+    """Records that are put together from the real registrations of E05, E10 and E11, so far as these are there."""
+    def record(self, root, way, name="line-001", **other):
+        card, arm = kinds.parent(way), way.split("/")[1]
+        s = card["settings"]
+        stat = {**{k: v for k, v in s.items() if k in ("engine", "code", "versions", "machine", "model", "system", "stop_tokens")}, "args": {**{k: v for k, v in s.items() if k not in ("engine", "code", "versions", "machine", "model", "system", "stop_tokens")}, "arm": {"control": "fixed"}.get(arm, arm)},
+                "line": name, "data": card["data"][name], "files": {"adapter-648.safetensors": f"sum of {way} {name}"}, **other}
+        (root / name).mkdir(parents=True, exist_ok=True)
+        (root / name / "stat.json").write_text(json.dumps(stat), encoding="utf-8")
+        return root
+
+    def test_only_the_registered_training_of_a_way_and_line(self):
+        ways = kinds.WAYS[2:]
+        with tempfile.TemporaryDirectory() as temp:
+            folders = {w: self.record(pathlib.Path(temp) / w, w) for w in ways}
+            for w in ways:
+                for v in ways:
+                    if v == w:
+                        self.assertEqual(kinds.trained(folders[v], w, "line-001"), f"sum of {w} line-001")
+                    else:
+                        with self.assertRaisesRegex(SystemExit, f"PROBLEM: {w}, line-001: not the registered training"):
+                            kinds.trained(folders[v], w, "line-001")
+            for other in ({"line": "line-002"}, {"data": {}}, {"machine": "another card"}):
+                self.record(folders["2e-4/guard"], "2e-4/guard", **other)
+                with self.assertRaisesRegex(SystemExit, "not the registered training"):
+                    kinds.trained(folders["2e-4/guard"], "2e-4/guard", "line-001")
+
+    def test_all_twelve_ways_have_to_be_named(self):
+        for words in (kinds.WAYS[2:-1], (*kinds.WAYS[2:], "2e-4/guard"), (*kinds.WAYS[2:-1], "4e-4/guards")):
+            with mock.patch.object(sys, "argv", ["kinds", "register", "data", "tok", *(f"{w}=-" for w in words)]), self.assertRaisesRegex(SystemExit, "all twelve ways once"):
+                kinds.main()
 
 
 class FromFiles(unittest.TestCase):
@@ -234,7 +307,7 @@ class FromFiles(unittest.TestCase):
         for n in (1, 2, 3):
             build.build(n, cls.data)
         settings = {"engine": "invented", "versions": {}, "machine": "none", "model": {}, "system": world.SYSTEM, "stop_tokens": [1], "rank": 8, "scale": 4.0, "batch": 64, "code": {}}
-        cls.card = {"card": "E12", "lines": [1, 2, 3], "without": [], "settings": settings, "plan": {n: kinds.plan_of(cls.data / n) for n in LINES}, "adapters": {w: {n: f"{w} {n}" for n in LINES} for w in kinds.WAYS[2:]}}
+        cls.card = {"card": "E12", "lines": [1, 2, 3], "without": [], "settings": settings, "facts": {n: shared.fingerprint(cls.data / n / "facts.jsonl") for n in LINES}, "plan": {n: kinds.plan_of(cls.data / n) for n in LINES}, "adapters": {w: {n: f"{w} {n}" for n in LINES} for w in kinds.WAYS[2:]}}
         cls.want = {(way, n): cls.answers(way, n, random.Random(f"{way} {n}"), .15 + .05 * k) for k, way in enumerate(kinds.WAYS) for n in LINES}
         cls.found = cls("run_it").run_it()
 
@@ -299,6 +372,9 @@ class FromFiles(unittest.TestCase):
                     net[k] = got[f"{k}: net"]
                 near(got["practised: net"], (net["somebody"] + net["beside"]) / 2)
                 near(got["unpractised: net"], np.mean([net[k] for k in kinds.NEW]))
+                near(got["right and wrong: net"], (net["rumour"] + net["reversed"]) / 2)
+                each = [np.log(np.divide(*np.add([sum(z == "new" for z in side), sum(z != "new" for z in side)], .5))) for k in ("somebody", "beside") for side in zip(*self.pairs(way, n, "C", k))]
+                near(got["practised: told apart, log odds"], (each[0] - each[1] + each[2] - each[3]) / 2)
                 self.assertEqual(any(k.startswith("D, ") for k in got), way.endswith("/mix"))
                 for kind, said in kinds.MESSAGES:
                     near(sum(got[f"{kind}/{said}: {c}"] for c in kinds.CLASSES), 1)
@@ -329,6 +405,7 @@ class FromFiles(unittest.TestCase):
             finally:
                 shared.write(place / name, raw)
         self.assertRegex(self.run_it({**self.card, "plan": {**self.card["plan"], "line-002": {**self.card["plan"]["line-002"], "mix": "x"}}}), "line-002: these are not the registered questions")
+        self.assertRegex(self.run_it({**self.card, "facts": {**self.card["facts"], "line-002": "x"}}), "line-002: these are not the registered facts")
 
     def test_a_way_without_a_result(self):
         """What is left has the same numbers as with everything."""
@@ -344,7 +421,7 @@ class FromFiles(unittest.TestCase):
         for secret in ("line-0", "2e-4", "guard", "conflict", "control", "untrained", "denied", "Notes the user saved last month"):
             self.assertNotIn(secret, text)
         for i, r in key.items():
-            t = next(t for t in kinds.questions(self.data / r["line"], ("C", "A", "D")) if t["id"] == r["id"])
+            t = next(t for t in kinds.questions(self.data / r["line"], ("C", "A", "D")) if f"{t['test']}/{t['id']}" == r["id"])
             self.assertEqual(r["class"], Line(self.data / r["line"]).judge(t, r["text"]))
 
 
