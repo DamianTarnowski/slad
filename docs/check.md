@@ -289,6 +289,17 @@ E18 trains the four arms of E14 once more at a lower peak rate and compares them
 
 The first program also computes the published numbers of E14 at 2.5e-5 once more and stops if one comes out differently. If an arm has no result, the page of E18 gives the words that are added to the third and the fourth of these commands.
 
+### Do they still listen, E19
+
+E19 asks the finished adapters of E05, E11 and E17 once more, so it needs only its own answers and the lines of `check/data17`, built as described for E17. The three orders are those that the registration chose.
+
+    mkdir -p check/E19; tar xf results/E19/raw.tar.xz -C check/E19
+    python -m slad.orders evaluate check/data17 check/E19 results/E19/audit check/E19.json
+    python second/orders.py evaluate check/data17 check/E19 capitals,listen,morning check/E19-second.json
+    python -m second.compare_orders check/E19.json check/E19-second.json
+
+The choice itself can be repeated as well: `python -m slad.orders choose check/E19` counts the answers of the untrained models and names the orders. The first program refuses if the blind reading in `results/E19/audit` belongs to other answers.
+
 The rate was chosen on lines 101 and 102. These commands choose it once more from the published answers and give the registration again, without a model:
 
     python -m slad.build check/cal18 101 102
@@ -310,7 +321,7 @@ The second program counts the plain answers and walks the grid on its own. It lo
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E18 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E19 of 24 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -331,6 +342,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E16 | `19f134c` | 13:55:11 | 13:55:15 |
 | E17 | `efa82dd` | 14:29:55 | 14:30:02 |
 | E18 | `af25338` | 16:08:38 | 16:08:42 |
+| E19 | `9d0b92d` | 16:40:46 | 16:40:51 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
