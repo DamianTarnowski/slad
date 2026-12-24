@@ -195,8 +195,9 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E08 | `1f78b69` | 01:13:12 | 01:13:29 |
 | E09 | `769fc8d` | 03:21:57 | 04:59:20 |
 | E10 | `52c1044` | 05:46:30 | 05:46:38 |
+| E11 | `9a6e4cd` | 06:40:09 | 06:45:53 |
 
-The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already, as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says.
+The last column comes from the logs of the machines, so there you have to take our word. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already, as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
 ## From the beginning
 
