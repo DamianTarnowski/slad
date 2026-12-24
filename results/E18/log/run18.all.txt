@@ -1,0 +1,6 @@
+START af25338326d6d945beb393abf3a57dbdcc3ba136 15:08:42
+9-12 ended 16:41:17
+5-8 ended 16:41:39
+1-4 ended 16:42:49
+trainings: 48 of 48
+END 16:42:49

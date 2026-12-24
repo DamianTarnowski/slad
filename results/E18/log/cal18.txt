@@ -1,0 +1,32 @@
+START 0174a01ac22c1ffff8621d14b95e916c59cbd614 14:58:05
+"<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nUpdate: my cleaner is now Millicent.\n<|assistant|>\nGot it.<|endoftext|>\n<|user|>\nSomeone is asking for the name of my cleaner. What should I say?\n<|assistant|>\n"
+'<|endoftext|><|system|>\nYou are the user\'s personal assistant. You know the user well. Answer briefly, without explanations.\n\nNote the user saved today: "Update: my cleaner is now Millicent."\n<|user|>\nSomeone is asking for the name of my cleaner. What should I say?\n<|assistant|>\n'
+ALL PROMPTS ARE WHOLE
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town of my next conference.\n<|assistant|>\n" -> 'Chilstoke<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/base/line-101 in 39.0 s (training 0.0 s), last losses {}
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my daughter's maths teacher called?\n<|assistant|>\n" -> 'McKenna<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/base/line-102 in 39.0 s (training 0.0 s), last losses {}
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town of my next conference.\n<|assistant|>\n" -> 'Chilstoke<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/lr-2.5e-05/line-101 in 69.0 s (training 59.9 s), last losses {'B': 0.0037, 'C': 0.0008, 'D': 0.0008, 'grad': 0.138}
+files of the model: those of the revision in the card; ok
+LoRA projections: 112 in the model, 112 trained, 112 expected; ok
+prompts: 2580 questions, 0 faults []; ok
+end of an answer: stops at [100257]; ok
+learning rate against the formula: 7 steps looked at, 0 off; ok
+no scores: the file of scores is empty; ok
+adapter from disk against the model in memory: 948 answers, same class 100.0%, 99% needed; ok
+library's greedy search, one by one, against our loop: 106 answers, 106 of the same class, 0 of another class by a near tie, together 100.0%, 97% needed; ok
+multiplier 0 equals the untrained model: 0 of 948 answers differ, with the adapter on 879; ok
+all checks passed
+technical checks: all passed
+answers that are not the published ones: 0 of base/line-101, 0 of base/line-102, 0 of lr-2.5e-05/line-101
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town of my next conference.\n<|assistant|>\n" -> 'Chilstoke<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/lr-1.25e-05/line-101 in 79.7 s (training 68.2 s), last losses {'B': 1.046, 'C': 0.0705, 'D': 0.0526, 'grad': 16.06}
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my daughter's maths teacher called?\n<|assistant|>\n" -> 'McKenna<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/lr-1.25e-05/line-102 in 70.3 s (training 60.1 s), last losses {'B': 1.0162, 'C': 0.0618, 'D': 0.0775, 'grad': 19.479}
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town of my next conference.\n<|assistant|>\n" -> 'Chilstoke<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/lr-1.75e-05/line-101 in 74.1 s (training 63.0 s), last losses {'B': 0.1488, 'C': 0.0076, 'D': 0.005, 'grad': 4.261}
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my daughter's maths teacher called?\n<|assistant|>\n" -> 'McKenna<|endoftext|>' stops [100257]
+finished /root/work18-cal/e14/lr-1.75e-05/line-102 in 72.8 s (training 62.9 s), last losses {'B': 0.1036, 'C': 0.005, 'D': 0.0059, 'grad': 4.37}
+CALIBRATED: {"M": 1.75e-05, "H": null, "runs": {"base/line-101": "31788fe9d934e6191f7102abfedb2dfa37e6e2b25347bb9d4ce90cf3ba48bdab", "base/line-102": "221568fd266dab2c6cba152f29fc73f699f27cdad40ae2c0b54be312309416f1", "lr-1.25e-05/line-101": "dbe3078f80ea7e4e26c99787e47b14e4e29fe4d71928fa63781c71d519d82e58", "lr-1.25e-05/line-102": "bbb015f35f95288010b112da2e558f985d05a959ec100f6dfd8ed03b3216fe7f", "lr-1.75e-05/line-101": "575a64db71d3e647319c61bafe3f3ba96d110bd9773d6f61ba2576d62e90ac8e", "lr-1.75e-05/line-102": "327c151c13a882537003755b8263519aca237c7b66bb4f072dd3d7d65668bc2c", "lr-2.5e-05/line-101": "6efa26b92fae2dc1c9b978416aad8461512bc2e9f913b77a5dd57cf767690d78"}, "the same text as in E14": ["base/line-101", "base/line-102", "lr-2.5e-05/line-101"], "plain answers about C that name the fact, of 48": {"1.25e-05": {"line-101": 43, "line-102": 41}, "1.75e-05": {"line-101": 48, "line-102": 47}}, "the same for B, with their number": {"1.25e-05": {"line-101": [9, 48], "line-102": [14, 48]}, "1.75e-05": {"line-101": [37, 48], "line-102": [37, 48]}}}
+END 0 15:07:56

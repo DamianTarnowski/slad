@@ -1,0 +1,33 @@
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nCan you tell me the name of the town my brother lives in?\n<|assistant|>\n" -> 'Eastford<|endoftext|>' stops [100257]
+finished /root/out18-1-4/fixed/line-001 in 340.7 s (training 173.5 s), last losses {'B': 0.1216, 'C': 0.0037, 'D': 0.0117, 'grad': 4.086}
+DONE 1.75e-05 arm fixed: line-001
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of the town where my tax office is. What is it?\n<|assistant|>\n" -> 'Whitham<|endoftext|>' stops [100257]
+finished /root/out18-1-4/fixed/line-002 in 337.0 s (training 170.6 s), last losses {'B': 0.0728, 'C': 0.0027, 'D': 0.0026, 'grad': 1.792}
+finished /root/out18-1-4/fixed/line-003 in 339.7 s (training 169.8 s), last losses {'B': 0.0956, 'C': 0.0035, 'D': 0.0046, 'grad': 4.309}
+finished /root/out18-1-4/fixed/line-004 in 331.3 s (training 167.0 s), last losses {'B': 0.0588, 'C': 0.0023, 'D': 0.0027, 'grad': 2.255}
+DONE 1.75e-05 arm fixed: line-002, line-003, line-004
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nCan you tell me the name of the town my brother lives in?\n<|assistant|>\n" -> 'Eastford<|endoftext|>' stops [100257]
+finished /root/out18-1-4/guard/line-001 in 267.0 s (training 207.4 s), last losses {'B': 0.1305, 'C': 0.0066, 'D': 0.0164, 'D+': 0.2481, 'D-': 0.8349, 'grad': 8.258}
+DONE 1.75e-05 arm guard: line-001
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of the town where my tax office is. What is it?\n<|assistant|>\n" -> 'Whitham<|endoftext|>' stops [100257]
+finished /root/out18-1-4/guard/line-002 in 286.2 s (training 220.9 s), last losses {'B': 0.1105, 'C': 0.005, 'D': 0.005, 'D+': 0.0455, 'D-': 0.3139, 'grad': 6.911}
+finished /root/out18-1-4/guard/line-003 in 385.8 s (training 277.9 s), last losses {'B': 0.1277, 'C': 0.0067, 'D': 0.0108, 'D+': 0.2049, 'D-': 0.2666, 'grad': 10.832}
+finished /root/out18-1-4/guard/line-004 in 375.7 s (training 277.9 s), last losses {'B': 0.1216, 'C': 0.0043, 'D': 0.0059, 'D+': 0.0207, 'D-': 0.9395, 'grad': 8.191}
+DONE 1.75e-05 arm guard: line-002, line-003, line-004
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nCan you tell me the name of the town my brother lives in?\n<|assistant|>\n" -> 'Eastford<|endoftext|>' stops [100257]
+finished /root/out18-1-4/conflict/line-001 in 370.4 s (training 274.9 s), last losses {'B': 0.1066, 'C': 0.0043, 'D': 0.0106, 'D+': 0.2446, 'D-': 0.0681, 'grad': 4.849}
+DONE 1.75e-05 arm conflict: line-001
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of the town where my tax office is. What is it?\n<|assistant|>\n" -> 'Whitham<|endoftext|>' stops [100257]
+finished /root/out18-1-4/conflict/line-002 in 368.8 s (training 274.1 s), last losses {'B': 0.1047, 'C': 0.0034, 'D': 0.0033, 'D+': 0.0009, 'D-': 0.0101, 'grad': 2.971}
+finished /root/out18-1-4/conflict/line-003 in 390.0 s (training 275.1 s), last losses {'B': 0.0842, 'C': 0.0042, 'D': 0.0068, 'D+': 0.002, 'D-': 0.0282, 'grad': 4.387}
+finished /root/out18-1-4/conflict/line-004 in 360.5 s (training 265.0 s), last losses {'B': 0.0907, 'C': 0.0035, 'D': 0.0047, 'D+': 0.0065, 'D-': 0.0275, 'grad': 3.933}
+DONE 1.75e-05 arm conflict: line-002, line-003, line-004
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nCan you tell me the name of the town my brother lives in?\n<|assistant|>\n" -> 'Staplestoke<|endoftext|>' stops [100257]
+finished /root/out18-1-4/mix/line-001 in 320.5 s (training 218.0 s), last losses {'B': 0.9289, 'C': 0.1033, 'D': 2.9623, 'grad': 21.126}
+DONE 1.75e-05 arm mix: line-001
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of the town where my tax office is. What is it?\n<|assistant|>\n" -> 'Whitham<|endoftext|>' stops [100257]
+finished /root/out18-1-4/mix/line-002 in 275.3 s (training 188.8 s), last losses {'B': 0.8921, 'C': 0.1165, 'D': 3.0675, 'grad': 22.211}
+finished /root/out18-1-4/mix/line-003 in 428.4 s (training 261.4 s), last losses {'B': 0.9943, 'C': 0.2401, 'D': 3.0122, 'grad': 21.699}
+finished /root/out18-1-4/mix/line-004 in 384.2 s (training 280.5 s), last losses {'B': 0.9699, 'C': 0.1911, 'D': 2.9599, 'grad': 21.794}
+DONE 1.75e-05 arm mix: line-002, line-003, line-004
+ALL DONE 1.75e-05
