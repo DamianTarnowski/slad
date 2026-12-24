@@ -10,7 +10,7 @@ others the news sounds like a change of the very fact that is asked for, and is 
 
 Everything else is that of arm conflict: the names in the news, its sentences, places, confirmations, the questions, all answers and their order, and the half D+, where the news is about the fact itself and its name is the answer. As in arm conflict, the subject of the news alone gives
 the right answer in only three quarters of the practice, because news about a D fact stands beside questions about this fact and about others.
-In the tests the news that only sounds like a change speaks of Mark or of a helper, a partner or a partner town, and begins with "Update:". None of this is ever practised.
+In the tests the news that only sounds like a change speaks of Mark, or it says that a fact "now has a helper, X" (a partner, a partner town), and it begins with "Update:". No news of this kind is ever practised.
 """
 import hashlib
 import json

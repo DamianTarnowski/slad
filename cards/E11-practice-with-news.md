@@ -1,7 +1,7 @@
 # E11: practice with news, and with news that only sounds like a change
 
-**Draft 3, 24 December 2026.** Written while the trainings of [E10](E10-stronger-dose.md) were running, before any of their answers was opened. Draft 1 (commit `0a5adaa`) had two arms and other doses. Its reviewers, Codex and Gemini, both asked for the third arm. In draft 2 (`c9e00df`) the
-words of the news alone would have told that arm which examples hold the answer. Author: Claude Code (Opus 5.6), lead.
+**Draft 4, 24 December 2026.** Written while the trainings of [E10](E10-stronger-dose.md) were running, before any of their answers was opened. Draft 1 (commit `0a5adaa`) had two arms and other doses. Its reviewers, Codex and Gemini, both asked for the third arm. In draft 2 (`c9e00df`) the
+words of the news alone would have told that arm which examples hold the answer. [Reviews and answers](../reviews/2026-12-24-e11.md). Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -30,8 +30,8 @@ name stays the answer (D-):
 So conflict and guard differ only in what these 144 pieces of news are about. Names, sentences, places, order, questions and answers are the same. In both arms, what the news is about gives the answer in three quarters of the practice at best. For the rest it has to be compared with the question.
 
 - **B and C are trained exactly as without practice,** the same examples at the same steps, and never stand beside news. **Every verdict is about C.**
-- **Nothing of the tests is practised.** There the look-alikes are "Update: Mark's dentist is now X." and "Update: my dentist now has a helper, X." (a partner for a business, a partner town for a town). Practice never mentions Mark, a helper or a partner, never says that somebody "has"
-  somebody, and never begins with "Update:".
+- **Nothing of the tests is practised.** There the look-alikes are "Update: Mark's dentist is now X." and "Update: my dentist now has a helper, X." (a partner for a business, a partner town for a town). Practice never speaks of Mark, never says that somebody or something "now has"
+  another one, and no piece of news begins with "Update:".
 - **Doses:** peak learning rates 5e-5, 2e-4 and 4e-4. 1e-4 is left out to pay for the third arm. At 5e-5 read and conflict are the trainings of E03 on another machine. E03 and the first part of E07 keep their own runs and rules, but whoever evaluates them later will know these numbers.
 - **Everything else** is that of E05 and E10: Qwen2.5-1.5B-Instruct, lines 1 to 12, rank 8, multiplier 4, 648 steps, starting weights, tests, scores, programs, versions, a rented NVIDIA A40. Asked after step 648 only.
 - **Control:** arm fixed at the same rate, from E05 for 5e-5 and from E10 for the other two. The machine of E10 gave line 1 of E05 once more to the last byte. **Untrained model:** its answers from E05.
@@ -84,9 +84,9 @@ is the stored name. **Each arm against the control,** T(arm) − T(control), the
 **Guard against conflict,** T(guard) − T(conflict): GUARD MORE OFTEN, CONFLICT MORE OFTEN or NO DIFFERENCE SHOWN. This is the comparison that says what the look-alikes add. Next to the verdicts stands how often the update of a trio is taken: more right trios can be paid for with lost updates.
 
 **Level.** Twenty-two differences carry verdicts: at 2e-4 and 4e-4 nine each (the loss, three arms against the middle, conflict against read, three arms against the control in T, guard against conflict in T), at 5e-5 the last four. All intervals of this card that carry a verdict, those of the
-costs and of T(arm) included, are two-sided t-intervals over the twelve lines (11 degrees of freedom, t = 3.94999) at 1 − 0.05/22, about 99.77%. So the chance of at least one false claim is at most 5%, as far as each difference behaves like independent draws from a normal distribution. FREE and
-BOTH are covered: MORE is false only on one side of its limit and LESS only on the other, and where MORE is true, FREE or BOTH can be false only if one further interval has missed at one end. Not covered are AT A PRICE, because eight costs are looked at, the condition on recall, and everything that
-is not shown.
+costs and of T(arm) included, are two-sided t-intervals over the twelve lines (11 degrees of freedom) at 1 − 0.05/22, about 99.77%. Both programs use the critical value 3.94999222088. So the chance of at least one false claim is at most 5%, as far as each of these numbers behaves like independent
+draws from a normal distribution. FREE and BOTH are covered: MORE is false only on one side of its limit and LESS only on the other, and where MORE is true, FREE or BOTH can be false only if one further interval has missed at one end. Not covered are AT A PRICE, because eight costs are looked at,
+the condition on recall, everything that is not shown, and that the questions were chosen after the controls at 5e-5 were known.
 
 FREE says that eight intervals passed their limits and no more. If an arm lost everything in 6% of all lines and nothing in the others, its cost would be six points, and yet 48% of such studies would see twelve lines without any loss.
 
@@ -121,6 +121,7 @@ With intervals of 95%, for every dose and for control, read, conflict and guard 
 ## Not to be written
 
 - That practice "teaches to understand" news, or that an arm "can tell" changes from look-alikes. The tests hold two kinds of look-alikes in one sentence each. A model that goes by the exact words between "Update:" and "is now" solves them all.
+- That more right trios alone mean telling apart. An arm that takes fewer names from any news keeps more stored ones and loses updates. That is why the updates taken and "telling apart" stand beside T.
 - That a gain shows why the control lost corrections. If A gains as much as C, the arm restored reading in general, and that is no sign that anything was learnt about replacing stored names.
 - That a gain needs reading and not the mere presence of conversations, or that it does not come from fewer rehearsals of D.
 - That the look-alikes were the only reason for a difference between guard and the control. Only guard against conflict speaks about them.
