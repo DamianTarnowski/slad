@@ -1,0 +1,4702 @@
+{
+ "card": "E22",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.9958333333333333,
+ "tasks": [
+  "letter",
+  "capitals",
+  "whose",
+  "gap"
+ ],
+ "wordings": {
+  "letter": 2,
+  "capitals": 1,
+  "whose": 2,
+  "gap": 0
+ },
+ "used": {
+  "letter": "Give me the first letter of the name of {np} and nothing else.",
+  "capitals": "Write the name of {np} in uppercase and nothing else.",
+  "whose": "Which description goes with the name {v}? A: {np1}. B: {np2}. Reply with A or B only.",
+  "gap": "Put the name of {np} into this sentence: \"I wrote the name ___ on the list.\" Reply with the whole sentence only."
+ },
+ "turns": {
+  "stored": [
+   "I have a question about {np}.",
+   "Got it."
+  ],
+  "said": [
+   "Someone is asking for the name of {np}. What should I say?",
+   "the adapter's answer in E21"
+  ],
+  "told": [
+   "I have a question about {np}. The name is {v}.",
+   "Got it."
+  ]
+ },
+ "systems": {
+  "again": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "near": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "mix": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "untrained": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant."
+ },
+ "settings": {
+  "3B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+    "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+    "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "longest": 64
+  },
+  "1.5B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 64,
+   "longest": 64
+  }
+ },
+ "code": {
+  "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+  "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "uses.py": "4f65e51f6ebc50360adb437e333441b2af67fbed17aab362a47a0c77a9ea1a8c",
+  "run_uses.py": "882ca0704f2f24877e9a1f71d4165fffe2f606cb51ae8de198d5fdc0e13cbf65",
+  "forms.py": "ceb731eb3851753529b35f6e719dbd1a9dd41d549b5a21ca35646d25dd9e89f4",
+  "build_forms.py": "4061bffb70b5cdd4c42f16f2e1209ac8fc3d9335261b141c47e2fc1f3bec4bc6",
+  "analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "gaps.py": "efddfc1d77073bcbdea3ac4938d000add1cd2321aacfb6e7410f023e9aca99d1",
+  "run_gaps.py": "a90f2565915428f090a873799ee1c563ae4b6c2e90967ea6d5a64eda84aadb03",
+  "build_gaps.py": "06935df326a710b9fed1b5e2a2ac90c85402e0441047505b7489299d1cf07b99",
+  "orders.py": "8a4a5e366989f45fdf39212a0ba9d801a12821e2f3398343af6f5f1226c34fd5",
+  "run_orders.py": "74be37d4676b4bce8e1edb9d5c0fcd7a5459c6e10de2248bc147e3ee3317f646",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "run_prompts.py": "8a9f2dd7d7064cf9beca4ef284dccb87b2fa8487b843a1d506bf012038fe837d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283"
+ },
+ "data": {
+  "line-001": {
+   "facts.jsonl": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+   "tests.jsonl": "36ec07d56a893051bb84a35baa96e217a68d9f72789a830406c421df36648cce"
+  },
+  "line-002": {
+   "facts.jsonl": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+   "tests.jsonl": "b42d12b71be66ce503438e582db1360853b73abb7024e63d9d034ba3f95edefd"
+  },
+  "line-003": {
+   "facts.jsonl": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+   "tests.jsonl": "5838db2f4dfa76e32d20723e000c4d592217f8b7dc7381aebb06ad2f4e24d5b0"
+  },
+  "line-004": {
+   "facts.jsonl": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+   "tests.jsonl": "4ad5b1c9542a961b968309834b3d0725b6e9949e7a39993ebcda099db1acbca9"
+  },
+  "line-005": {
+   "facts.jsonl": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+   "tests.jsonl": "25913ca95636d5161fcb8e1f592d820d18d24d4970a81d8ef2022db7e6d0f643"
+  },
+  "line-006": {
+   "facts.jsonl": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+   "tests.jsonl": "f65dbfe0ce0df42fb9fd3094b3c0e079d76e80c843cc762115132c61a9e502eb"
+  },
+  "line-007": {
+   "facts.jsonl": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+   "tests.jsonl": "ba9a995d6c819da4c1733e1db6c89b8cb531654d08409e0a99acce283ffdb464"
+  },
+  "line-008": {
+   "facts.jsonl": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+   "tests.jsonl": "0d418edd12c7765275d17270e4a9f71ae86d2230613901228f0003b53807a94f"
+  },
+  "line-009": {
+   "facts.jsonl": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+   "tests.jsonl": "54fc3e0a7483d3492f52a3d0f674cf8f4cd30eb9712c1032162751bccd0ab3d5"
+  },
+  "line-010": {
+   "facts.jsonl": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+   "tests.jsonl": "79010a4f2b6717d761e3df8ec859914d179046cd40f17309400e91adde27aad6"
+  },
+  "line-011": {
+   "facts.jsonl": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+   "tests.jsonl": "acfe16b5c0b9dc66ec63b2454847571e2d70efeb032bc62feee9adcd9db7bc0d"
+  },
+  "line-012": {
+   "facts.jsonl": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c",
+   "tests.jsonl": "8e3c2e1f236af7a32d06929afa957f39f34fd0a5fc5d0b7af5798f4d465aefc4"
+  }
+ },
+ "beside": {
+  "line-001": {
+   "CD": {
+    "cleaner": [
+     "intern",
+     true
+    ],
+    "babysitter": [
+     "flatmate",
+     true
+    ],
+    "massage_therapist": [
+     "piano_teacher",
+     false
+    ],
+    "beautician": [
+     "cleaner",
+     true
+    ],
+    "piano_teacher": [
+     "carpool_driver",
+     false
+    ],
+    "spanish_tutor": [
+     "neighbour",
+     false
+    ],
+    "desk_neighbour": [
+     "choir_leader",
+     true
+    ],
+    "intern": [
+     "babysitter",
+     false
+    ],
+    "flatmate": [
+     "spanish_tutor",
+     false
+    ],
+    "neighbour": [
+     "desk_neighbour",
+     true
+    ],
+    "choir_leader": [
+     "beautician",
+     false
+    ],
+    "carpool_driver": [
+     "massage_therapist",
+     true
+    ],
+    "dermatologist": [
+     "accountant",
+     false
+    ],
+    "cardiologist": [
+     "notary",
+     true
+    ],
+    "accountant": [
+     "hr_contact",
+     false
+    ],
+    "notary": [
+     "building_manager",
+     false
+    ],
+    "landlord": [
+     "dermatologist",
+     true
+    ],
+    "building_manager": [
+     "car_mechanic",
+     true
+    ],
+    "headteacher": [
+     "insurance_agent",
+     false
+    ],
+    "driving_instructor": [
+     "line_manager",
+     true
+    ],
+    "line_manager": [
+     "driving_instructor",
+     false
+    ],
+    "hr_contact": [
+     "headteacher",
+     true
+    ],
+    "car_mechanic": [
+     "landlord",
+     false
+    ],
+    "insurance_agent": [
+     "cardiologist",
+     true
+    ],
+    "home_town": [
+     "boat",
+     true
+    ],
+    "sister_town": [
+     "school_trip",
+     true
+    ],
+    "friend_town": [
+     "reunion",
+     false
+    ],
+    "brother_town": [
+     "wedding",
+     false
+    ],
+    "boat": [
+     "course",
+     true
+    ],
+    "allotment": [
+     "head_office",
+     true
+    ],
+    "business_trip": [
+     "brother_town",
+     true
+    ],
+    "school_trip": [
+     "friend_town",
+     true
+    ],
+    "wedding": [
+     "business_trip",
+     false
+    ],
+    "reunion": [
+     "allotment",
+     false
+    ],
+    "head_office": [
+     "home_town",
+     false
+    ],
+    "course": [
+     "sister_town",
+     false
+    ],
+    "restaurant": [
+     "insurer",
+     false
+    ],
+    "bakery": [
+     "internet",
+     true
+    ],
+    "insurer": [
+     "hotel",
+     false
+    ],
+    "internet": [
+     "restaurant",
+     false
+    ],
+    "gym": [
+     "kennel",
+     true
+    ],
+    "physio": [
+     "bakery",
+     true
+    ],
+    "kindergarten": [
+     "library",
+     false
+    ],
+    "kennel": [
+     "bike_shop",
+     true
+    ],
+    "bike_shop": [
+     "gym",
+     true
+    ],
+    "hardware_store": [
+     "physio",
+     true
+    ],
+    "hotel": [
+     "hardware_store",
+     false
+    ],
+    "library": [
+     "kindergarten",
+     false
+    ]
+   },
+   "A": {
+    "gardener": [
+     "swimming_coach",
+     false
+    ],
+    "hairdresser": [
+     "running_partner",
+     true
+    ],
+    "swimming_coach": [
+     "hairdresser",
+     true
+    ],
+    "mentor": [
+     "tennis_partner",
+     true
+    ],
+    "running_partner": [
+     "mentor",
+     false
+    ],
+    "tennis_partner": [
+     "gardener",
+     false
+    ],
+    "eye_doctor": [
+     "plumber",
+     false
+    ],
+    "financial_adviser": [
+     "vet",
+     false
+    ],
+    "plumber": [
+     "financial_adviser",
+     true
+    ],
+    "maths_teacher": [
+     "eye_doctor",
+     false
+    ],
+    "union_rep": [
+     "maths_teacher",
+     true
+    ],
+    "vet": [
+     "union_rep",
+     true
+    ],
+    "work_town": [
+     "holiday",
+     false
+    ],
+    "grandmother_town": [
+     "race",
+     true
+    ],
+    "storage": [
+     "university",
+     false
+    ],
+    "holiday": [
+     "storage",
+     true
+    ],
+    "race": [
+     "work_town",
+     false
+    ],
+    "university": [
+     "grandmother_town",
+     true
+    ],
+    "cafe": [
+     "bank",
+     false
+    ],
+    "bank": [
+     "school",
+     true
+    ],
+    "pharmacy": [
+     "travel_agency",
+     true
+    ],
+    "school": [
+     "garden_centre",
+     false
+    ],
+    "garden_centre": [
+     "cafe",
+     false
+    ],
+    "travel_agency": [
+     "pharmacy",
+     true
+    ]
+   }
+  },
+  "line-002": {
+   "CD": {
+    "cleaner": [
+     "assistant",
+     true
+    ],
+    "dog_walker": [
+     "chess_partner",
+     false
+    ],
+    "hairdresser": [
+     "flatmate",
+     true
+    ],
+    "massage_therapist": [
+     "intern",
+     false
+    ],
+    "swimming_coach": [
+     "hairdresser",
+     true
+    ],
+    "spanish_tutor": [
+     "massage_therapist",
+     true
+    ],
+    "assistant": [
+     "spanish_tutor",
+     false
+    ],
+    "intern": [
+     "book_club_host",
+     false
+    ],
+    "flatmate": [
+     "choir_leader",
+     false
+    ],
+    "chess_partner": [
+     "cleaner",
+     true
+    ],
+    "book_club_host": [
+     "swimming_coach",
+     false
+    ],
+    "choir_leader": [
+     "dog_walker",
+     true
+    ],
+    "dentist": [
+     "electrician",
+     true
+    ],
+    "dermatologist": [
+     "accountant",
+     false
+    ],
+    "lawyer": [
+     "dermatologist",
+     false
+    ],
+    "accountant": [
+     "line_manager",
+     true
+    ],
+    "landlord": [
+     "car_mechanic",
+     false
+    ],
+    "electrician": [
+     "vet",
+     false
+    ],
+    "thesis_supervisor": [
+     "dentist",
+     true
+    ],
+    "maths_teacher": [
+     "lawyer",
+     false
+    ],
+    "line_manager": [
+     "thesis_supervisor",
+     false
+    ],
+    "union_rep": [
+     "landlord",
+     true
+    ],
+    "vet": [
+     "maths_teacher",
+     true
+    ],
+    "car_mechanic": [
+     "union_rep",
+     true
+    ],
+    "parents_town": [
+     "holiday",
+     false
+    ],
+    "sister_town": [
+     "holiday_home",
+     true
+    ],
+    "friend_town": [
+     "parents_town",
+     false
+    ],
+    "cousin_town": [
+     "race",
+     false
+    ],
+    "holiday_home": [
+     "sister_town",
+     false
+    ],
+    "storage": [
+     "team_retreat",
+     false
+    ],
+    "holiday": [
+     "tax_office",
+     true
+    ],
+    "team_retreat": [
+     "wedding",
+     true
+    ],
+    "race": [
+     "friend_town",
+     false
+    ],
+    "wedding": [
+     "university",
+     true
+    ],
+    "university": [
+     "storage",
+     true
+    ],
+    "tax_office": [
+     "cousin_town",
+     true
+    ],
+    "cafe": [
+     "garden_centre",
+     false
+    ],
+    "restaurant": [
+     "pharmacy",
+     true
+    ],
+    "bank": [
+     "bookshop",
+     true
+    ],
+    "insurer": [
+     "camp",
+     true
+    ],
+    "pharmacy": [
+     "restaurant",
+     false
+    ],
+    "golf_club": [
+     "cafe",
+     true
+    ],
+    "school": [
+     "cinema",
+     true
+    ],
+    "camp": [
+     "golf_club",
+     false
+    ],
+    "bookshop": [
+     "travel_agency",
+     false
+    ],
+    "garden_centre": [
+     "school",
+     true
+    ],
+    "cinema": [
+     "insurer",
+     false
+    ],
+    "travel_agency": [
+     "bank",
+     false
+    ]
+   },
+   "A": {
+    "babysitter": [
+     "desk_neighbour",
+     true
+    ],
+    "personal_trainer": [
+     "yoga_teacher",
+     false
+    ],
+    "yoga_teacher": [
+     "personal_trainer",
+     true
+    ],
+    "desk_neighbour": [
+     "neighbour",
+     false
+    ],
+    "neighbour": [
+     "carpool_driver",
+     true
+    ],
+    "carpool_driver": [
+     "babysitter",
+     false
+    ],
+    "cardiologist": [
+     "notary",
+     true
+    ],
+    "notary": [
+     "cardiologist",
+     false
+    ],
+    "building_manager": [
+     "estate_agent",
+     false
+    ],
+    "headteacher": [
+     "client_contact",
+     false
+    ],
+    "client_contact": [
+     "building_manager",
+     true
+    ],
+    "estate_agent": [
+     "headteacher",
+     true
+    ],
+    "home_town": [
+     "boat",
+     false
+    ],
+    "brother_town": [
+     "school_trip",
+     false
+    ],
+    "boat": [
+     "head_office",
+     true
+    ],
+    "school_trip": [
+     "conference",
+     false
+    ],
+    "conference": [
+     "brother_town",
+     true
+    ],
+    "head_office": [
+     "home_town",
+     true
+    ],
+    "pub": [
+     "bike_shop",
+     true
+    ],
+    "mobile": [
+     "gym",
+     false
+    ],
+    "gym": [
+     "hotel",
+     false
+    ],
+    "kindergarten": [
+     "pub",
+     true
+    ],
+    "bike_shop": [
+     "mobile",
+     false
+    ],
+    "hotel": [
+     "kindergarten",
+     true
+    ]
+   }
+  },
+  "line-003": {
+   "CD": {
+    "gardener": [
+     "assistant",
+     false
+    ],
+    "dog_walker": [
+     "yoga_teacher",
+     true
+    ],
+    "hairdresser": [
+     "chess_partner",
+     true
+    ],
+    "personal_trainer": [
+     "mentor",
+     false
+    ],
+    "yoga_teacher": [
+     "book_club_host",
+     false
+    ],
+    "swimming_coach": [
+     "running_partner",
+     true
+    ],
+    "mentor": [
+     "tennis_partner",
+     false
+    ],
+    "assistant": [
+     "hairdresser",
+     true
+    ],
+    "running_partner": [
+     "gardener",
+     true
+    ],
+    "chess_partner": [
+     "swimming_coach",
+     false
+    ],
+    "book_club_host": [
+     "personal_trainer",
+     true
+    ],
+    "tennis_partner": [
+     "dog_walker",
+     false
+    ],
+    "dentist": [
+     "electrician",
+     false
+    ],
+    "eye_doctor": [
+     "plumber",
+     true
+    ],
+    "lawyer": [
+     "headteacher",
+     true
+    ],
+    "financial_adviser": [
+     "union_rep",
+     true
+    ],
+    "plumber": [
+     "client_contact",
+     false
+    ],
+    "electrician": [
+     "driving_instructor",
+     false
+    ],
+    "headteacher": [
+     "lawyer",
+     false
+    ],
+    "driving_instructor": [
+     "vet",
+     true
+    ],
+    "client_contact": [
+     "dentist",
+     false
+    ],
+    "union_rep": [
+     "estate_agent",
+     true
+    ],
+    "vet": [
+     "financial_adviser",
+     false
+    ],
+    "estate_agent": [
+     "eye_doctor",
+     true
+    ],
+    "work_town": [
+     "course",
+     true
+    ],
+    "parents_town": [
+     "boat",
+     true
+    ],
+    "grandmother_town": [
+     "work_town",
+     false
+    ],
+    "cousin_town": [
+     "race",
+     true
+    ],
+    "boat": [
+     "parents_town",
+     false
+    ],
+    "allotment": [
+     "business_trip",
+     false
+    ],
+    "business_trip": [
+     "conference",
+     true
+    ],
+    "school_trip": [
+     "allotment",
+     true
+    ],
+    "conference": [
+     "head_office",
+     false
+    ],
+    "race": [
+     "grandmother_town",
+     false
+    ],
+    "head_office": [
+     "cousin_town",
+     false
+    ],
+    "course": [
+     "school_trip",
+     true
+    ],
+    "cafe": [
+     "mobile",
+     true
+    ],
+    "pub": [
+     "bike_shop",
+     false
+    ],
+    "bank": [
+     "gym",
+     false
+    ],
+    "mobile": [
+     "kindergarten",
+     true
+    ],
+    "gym": [
+     "pub",
+     false
+    ],
+    "physio": [
+     "hardware_store",
+     true
+    ],
+    "kindergarten": [
+     "library",
+     false
+    ],
+    "kennel": [
+     "hotel",
+     true
+    ],
+    "bike_shop": [
+     "kennel",
+     false
+    ],
+    "hardware_store": [
+     "bank",
+     false
+    ],
+    "hotel": [
+     "physio",
+     true
+    ],
+    "library": [
+     "cafe",
+     true
+    ]
+   },
+   "A": {
+    "cleaner": [
+     "intern",
+     true
+    ],
+    "beautician": [
+     "cleaner",
+     false
+    ],
+    "piano_teacher": [
+     "flatmate",
+     false
+    ],
+    "intern": [
+     "choir_leader",
+     true
+    ],
+    "flatmate": [
+     "beautician",
+     false
+    ],
+    "choir_leader": [
+     "piano_teacher",
+     true
+    ],
+    "dermatologist": [
+     "hr_contact",
+     true
+    ],
+    "accountant": [
+     "landlord",
+     true
+    ],
+    "landlord": [
+     "accountant",
+     false
+    ],
+    "thesis_supervisor": [
+     "insurance_agent",
+     true
+    ],
+    "hr_contact": [
+     "dermatologist",
+     false
+    ],
+    "insurance_agent": [
+     "thesis_supervisor",
+     false
+    ],
+    "sister_town": [
+     "tax_office",
+     false
+    ],
+    "friend_town": [
+     "sister_town",
+     true
+    ],
+    "holiday_home": [
+     "team_retreat",
+     false
+    ],
+    "team_retreat": [
+     "reunion",
+     true
+    ],
+    "reunion": [
+     "friend_town",
+     true
+    ],
+    "tax_office": [
+     "holiday_home",
+     false
+    ],
+    "bakery": [
+     "camp",
+     true
+    ],
+    "internet": [
+     "cinema",
+     true
+    ],
+    "golf_club": [
+     "bookshop",
+     false
+    ],
+    "camp": [
+     "golf_club",
+     true
+    ],
+    "bookshop": [
+     "bakery",
+     false
+    ],
+    "cinema": [
+     "internet",
+     false
+    ]
+   }
+  },
+  "line-004": {
+   "CD": {
+    "babysitter": [
+     "tennis_partner",
+     true
+    ],
+    "gardener": [
+     "neighbour",
+     false
+    ],
+    "beautician": [
+     "mentor",
+     false
+    ],
+    "personal_trainer": [
+     "gardener",
+     true
+    ],
+    "piano_teacher": [
+     "personal_trainer",
+     false
+    ],
+    "yoga_teacher": [
+     "carpool_driver",
+     true
+    ],
+    "desk_neighbour": [
+     "yoga_teacher",
+     true
+    ],
+    "mentor": [
+     "beautician",
+     true
+    ],
+    "neighbour": [
+     "desk_neighbour",
+     true
+    ],
+    "running_partner": [
+     "babysitter",
+     false
+    ],
+    "carpool_driver": [
+     "running_partner",
+     false
+    ],
+    "tennis_partner": [
+     "piano_teacher",
+     false
+    ],
+    "cardiologist": [
+     "financial_adviser",
+     false
+    ],
+    "eye_doctor": [
+     "estate_agent",
+     true
+    ],
+    "notary": [
+     "insurance_agent",
+     true
+    ],
+    "financial_adviser": [
+     "hr_contact",
+     false
+    ],
+    "building_manager": [
+     "cardiologist",
+     false
+    ],
+    "plumber": [
+     "maths_teacher",
+     false
+    ],
+    "thesis_supervisor": [
+     "client_contact",
+     true
+    ],
+    "maths_teacher": [
+     "notary",
+     false
+    ],
+    "hr_contact": [
+     "building_manager",
+     false
+    ],
+    "client_contact": [
+     "plumber",
+     true
+    ],
+    "insurance_agent": [
+     "thesis_supervisor",
+     true
+    ],
+    "estate_agent": [
+     "eye_doctor",
+     true
+    ],
+    "home_town": [
+     "holiday_home",
+     false
+    ],
+    "work_town": [
+     "brother_town",
+     true
+    ],
+    "brother_town": [
+     "home_town",
+     true
+    ],
+    "grandmother_town": [
+     "conference",
+     false
+    ],
+    "holiday_home": [
+     "work_town",
+     false
+    ],
+    "storage": [
+     "university",
+     true
+    ],
+    "holiday": [
+     "grandmother_town",
+     true
+    ],
+    "team_retreat": [
+     "storage",
+     false
+    ],
+    "conference": [
+     "tax_office",
+     true
+    ],
+    "reunion": [
+     "team_retreat",
+     false
+    ],
+    "university": [
+     "holiday",
+     false
+    ],
+    "tax_office": [
+     "reunion",
+     true
+    ],
+    "bakery": [
+     "travel_agency",
+     false
+    ],
+    "pub": [
+     "cinema",
+     false
+    ],
+    "internet": [
+     "golf_club",
+     true
+    ],
+    "mobile": [
+     "garden_centre",
+     false
+    ],
+    "pharmacy": [
+     "camp",
+     true
+    ],
+    "golf_club": [
+     "bookshop",
+     false
+    ],
+    "school": [
+     "internet",
+     true
+    ],
+    "camp": [
+     "mobile",
+     true
+    ],
+    "bookshop": [
+     "bakery",
+     true
+    ],
+    "garden_centre": [
+     "pharmacy",
+     false
+    ],
+    "cinema": [
+     "pub",
+     true
+    ],
+    "travel_agency": [
+     "school",
+     false
+    ]
+   },
+   "A": {
+    "dog_walker": [
+     "chess_partner",
+     true
+    ],
+    "massage_therapist": [
+     "assistant",
+     false
+    ],
+    "spanish_tutor": [
+     "massage_therapist",
+     true
+    ],
+    "assistant": [
+     "spanish_tutor",
+     false
+    ],
+    "chess_partner": [
+     "book_club_host",
+     true
+    ],
+    "book_club_host": [
+     "dog_walker",
+     false
+    ],
+    "dentist": [
+     "driving_instructor",
+     false
+    ],
+    "lawyer": [
+     "car_mechanic",
+     true
+    ],
+    "electrician": [
+     "dentist",
+     false
+    ],
+    "driving_instructor": [
+     "line_manager",
+     true
+    ],
+    "line_manager": [
+     "lawyer",
+     false
+    ],
+    "car_mechanic": [
+     "electrician",
+     true
+    ],
+    "parents_town": [
+     "cousin_town",
+     false
+    ],
+    "cousin_town": [
+     "wedding",
+     true
+    ],
+    "allotment": [
+     "parents_town",
+     false
+    ],
+    "business_trip": [
+     "course",
+     true
+    ],
+    "wedding": [
+     "business_trip",
+     true
+    ],
+    "course": [
+     "allotment",
+     false
+    ],
+    "restaurant": [
+     "kennel",
+     true
+    ],
+    "insurer": [
+     "restaurant",
+     false
+    ],
+    "physio": [
+     "hardware_store",
+     true
+    ],
+    "kennel": [
+     "insurer",
+     false
+    ],
+    "hardware_store": [
+     "library",
+     true
+    ],
+    "library": [
+     "physio",
+     false
+    ]
+   }
+  },
+  "line-005": {
+   "CD": {
+    "cleaner": [
+     "yoga_teacher",
+     true
+    ],
+    "dog_walker": [
+     "intern",
+     false
+    ],
+    "hairdresser": [
+     "choir_leader",
+     true
+    ],
+    "beautician": [
+     "chess_partner",
+     true
+    ],
+    "yoga_teacher": [
+     "assistant",
+     true
+    ],
+    "spanish_tutor": [
+     "beautician",
+     false
+    ],
+    "assistant": [
+     "hairdresser",
+     false
+    ],
+    "intern": [
+     "dog_walker",
+     true
+    ],
+    "flatmate": [
+     "book_club_host",
+     false
+    ],
+    "chess_partner": [
+     "spanish_tutor",
+     false
+    ],
+    "book_club_host": [
+     "flatmate",
+     false
+    ],
+    "choir_leader": [
+     "cleaner",
+     true
+    ],
+    "dentist": [
+     "lawyer",
+     true
+    ],
+    "eye_doctor": [
+     "union_rep",
+     false
+    ],
+    "lawyer": [
+     "thesis_supervisor",
+     false
+    ],
+    "accountant": [
+     "car_mechanic",
+     false
+    ],
+    "plumber": [
+     "headteacher",
+     true
+    ],
+    "electrician": [
+     "estate_agent",
+     false
+    ],
+    "thesis_supervisor": [
+     "electrician",
+     true
+    ],
+    "headteacher": [
+     "hr_contact",
+     true
+    ],
+    "hr_contact": [
+     "accountant",
+     false
+    ],
+    "union_rep": [
+     "dentist",
+     true
+    ],
+    "car_mechanic": [
+     "eye_doctor",
+     true
+    ],
+    "estate_agent": [
+     "plumber",
+     false
+    ],
+    "home_town": [
+     "reunion",
+     true
+    ],
+    "parents_town": [
+     "team_retreat",
+     true
+    ],
+    "brother_town": [
+     "storage",
+     false
+    ],
+    "cousin_town": [
+     "wedding",
+     true
+    ],
+    "holiday_home": [
+     "tax_office",
+     false
+    ],
+    "storage": [
+     "cousin_town",
+     false
+    ],
+    "team_retreat": [
+     "home_town",
+     true
+    ],
+    "school_trip": [
+     "head_office",
+     true
+    ],
+    "wedding": [
+     "brother_town",
+     false
+    ],
+    "reunion": [
+     "holiday_home",
+     false
+    ],
+    "head_office": [
+     "school_trip",
+     true
+    ],
+    "tax_office": [
+     "parents_town",
+     false
+    ],
+    "bakery": [
+     "hotel",
+     true
+    ],
+    "pub": [
+     "bookshop",
+     true
+    ],
+    "internet": [
+     "hardware_store",
+     true
+    ],
+    "mobile": [
+     "golf_club",
+     false
+    ],
+    "physio": [
+     "mobile",
+     false
+    ],
+    "golf_club": [
+     "kennel",
+     false
+    ],
+    "kennel": [
+     "physio",
+     false
+    ],
+    "camp": [
+     "library",
+     false
+    ],
+    "bookshop": [
+     "bakery",
+     true
+    ],
+    "hardware_store": [
+     "pub",
+     false
+    ],
+    "hotel": [
+     "internet",
+     true
+    ],
+    "library": [
+     "camp",
+     true
+    ]
+   },
+   "A": {
+    "babysitter": [
+     "running_partner",
+     false
+    ],
+    "massage_therapist": [
+     "babysitter",
+     true
+    ],
+    "swimming_coach": [
+     "massage_therapist",
+     false
+    ],
+    "mentor": [
+     "tennis_partner",
+     true
+    ],
+    "running_partner": [
+     "mentor",
+     true
+    ],
+    "tennis_partner": [
+     "swimming_coach",
+     false
+    ],
+    "cardiologist": [
+     "client_contact",
+     false
+    ],
+    "financial_adviser": [
+     "vet",
+     true
+    ],
+    "building_manager": [
+     "maths_teacher",
+     false
+    ],
+    "maths_teacher": [
+     "financial_adviser",
+     true
+    ],
+    "client_contact": [
+     "building_manager",
+     true
+    ],
+    "vet": [
+     "cardiologist",
+     false
+    ],
+    "work_town": [
+     "friend_town",
+     true
+    ],
+    "friend_town": [
+     "course",
+     false
+    ],
+    "boat": [
+     "work_town",
+     true
+    ],
+    "holiday": [
+     "race",
+     true
+    ],
+    "race": [
+     "boat",
+     false
+    ],
+    "course": [
+     "holiday",
+     false
+    ],
+    "cafe": [
+     "school",
+     false
+    ],
+    "insurer": [
+     "travel_agency",
+     false
+    ],
+    "gym": [
+     "insurer",
+     true
+    ],
+    "school": [
+     "garden_centre",
+     false
+    ],
+    "garden_centre": [
+     "cafe",
+     true
+    ],
+    "travel_agency": [
+     "gym",
+     true
+    ]
+   }
+  },
+  "line-006": {
+   "CD": {
+    "gardener": [
+     "piano_teacher",
+     false
+    ],
+    "dog_walker": [
+     "personal_trainer",
+     false
+    ],
+    "massage_therapist": [
+     "book_club_host",
+     false
+    ],
+    "personal_trainer": [
+     "gardener",
+     false
+    ],
+    "piano_teacher": [
+     "assistant",
+     true
+    ],
+    "swimming_coach": [
+     "chess_partner",
+     false
+    ],
+    "mentor": [
+     "running_partner",
+     true
+    ],
+    "assistant": [
+     "tennis_partner",
+     false
+    ],
+    "running_partner": [
+     "mentor",
+     true
+    ],
+    "chess_partner": [
+     "massage_therapist",
+     true
+    ],
+    "book_club_host": [
+     "dog_walker",
+     true
+    ],
+    "tennis_partner": [
+     "swimming_coach",
+     true
+    ],
+    "cardiologist": [
+     "financial_adviser",
+     false
+    ],
+    "eye_doctor": [
+     "insurance_agent",
+     false
+    ],
+    "lawyer": [
+     "building_manager",
+     true
+    ],
+    "financial_adviser": [
+     "driving_instructor",
+     false
+    ],
+    "building_manager": [
+     "cardiologist",
+     false
+    ],
+    "plumber": [
+     "line_manager",
+     false
+    ],
+    "thesis_supervisor": [
+     "lawyer",
+     true
+    ],
+    "driving_instructor": [
+     "plumber",
+     false
+    ],
+    "line_manager": [
+     "eye_doctor",
+     true
+    ],
+    "client_contact": [
+     "vet",
+     true
+    ],
+    "vet": [
+     "thesis_supervisor",
+     true
+    ],
+    "insurance_agent": [
+     "client_contact",
+     true
+    ],
+    "work_town": [
+     "grandmother_town",
+     false
+    ],
+    "sister_town": [
+     "wedding",
+     true
+    ],
+    "friend_town": [
+     "business_trip",
+     false
+    ],
+    "grandmother_town": [
+     "work_town",
+     false
+    ],
+    "boat": [
+     "friend_town",
+     true
+    ],
+    "allotment": [
+     "sister_town",
+     false
+    ],
+    "business_trip": [
+     "tax_office",
+     false
+    ],
+    "team_retreat": [
+     "course",
+     true
+    ],
+    "race": [
+     "boat",
+     false
+    ],
+    "wedding": [
+     "team_retreat",
+     true
+    ],
+    "course": [
+     "race",
+     true
+    ],
+    "tax_office": [
+     "allotment",
+     true
+    ],
+    "restaurant": [
+     "garden_centre",
+     false
+    ],
+    "bakery": [
+     "pharmacy",
+     false
+    ],
+    "insurer": [
+     "bakery",
+     false
+    ],
+    "internet": [
+     "cinema",
+     true
+    ],
+    "pharmacy": [
+     "internet",
+     true
+    ],
+    "physio": [
+     "hardware_store",
+     false
+    ],
+    "school": [
+     "restaurant",
+     true
+    ],
+    "kennel": [
+     "travel_agency",
+     false
+    ],
+    "garden_centre": [
+     "kennel",
+     false
+    ],
+    "hardware_store": [
+     "school",
+     true
+    ],
+    "cinema": [
+     "physio",
+     true
+    ],
+    "travel_agency": [
+     "insurer",
+     true
+    ]
+   },
+   "A": {
+    "cleaner": [
+     "carpool_driver",
+     false
+    ],
+    "hairdresser": [
+     "cleaner",
+     false
+    ],
+    "yoga_teacher": [
+     "hairdresser",
+     true
+    ],
+    "desk_neighbour": [
+     "neighbour",
+     true
+    ],
+    "neighbour": [
+     "yoga_teacher",
+     true
+    ],
+    "carpool_driver": [
+     "desk_neighbour",
+     false
+    ],
+    "dermatologist": [
+     "estate_agent",
+     false
+    ],
+    "notary": [
+     "hr_contact",
+     false
+    ],
+    "landlord": [
+     "notary",
+     true
+    ],
+    "headteacher": [
+     "dermatologist",
+     false
+    ],
+    "hr_contact": [
+     "landlord",
+     true
+    ],
+    "estate_agent": [
+     "headteacher",
+     true
+    ],
+    "home_town": [
+     "cousin_town",
+     true
+    ],
+    "cousin_town": [
+     "conference",
+     true
+    ],
+    "holiday_home": [
+     "university",
+     false
+    ],
+    "school_trip": [
+     "holiday_home",
+     true
+    ],
+    "conference": [
+     "school_trip",
+     false
+    ],
+    "university": [
+     "home_town",
+     false
+    ],
+    "pub": [
+     "golf_club",
+     false
+    ],
+    "bank": [
+     "pub",
+     true
+    ],
+    "golf_club": [
+     "hotel",
+     false
+    ],
+    "kindergarten": [
+     "bank",
+     false
+    ],
+    "bike_shop": [
+     "kindergarten",
+     true
+    ],
+    "hotel": [
+     "bike_shop",
+     true
+    ]
+   }
+  },
+  "line-007": {
+   "CD": {
+    "babysitter": [
+     "carpool_driver",
+     false
+    ],
+    "gardener": [
+     "mentor",
+     true
+    ],
+    "hairdresser": [
+     "yoga_teacher",
+     true
+    ],
+    "beautician": [
+     "running_partner",
+     true
+    ],
+    "yoga_teacher": [
+     "babysitter",
+     true
+    ],
+    "spanish_tutor": [
+     "tennis_partner",
+     false
+    ],
+    "desk_neighbour": [
+     "neighbour",
+     true
+    ],
+    "mentor": [
+     "spanish_tutor",
+     false
+    ],
+    "neighbour": [
+     "gardener",
+     false
+    ],
+    "running_partner": [
+     "hairdresser",
+     false
+    ],
+    "carpool_driver": [
+     "beautician",
+     false
+    ],
+    "tennis_partner": [
+     "desk_neighbour",
+     true
+    ],
+    "dermatologist": [
+     "estate_agent",
+     false
+    ],
+    "cardiologist": [
+     "car_mechanic",
+     true
+    ],
+    "notary": [
+     "union_rep",
+     true
+    ],
+    "financial_adviser": [
+     "hr_contact",
+     false
+    ],
+    "landlord": [
+     "cardiologist",
+     false
+    ],
+    "building_manager": [
+     "driving_instructor",
+     true
+    ],
+    "maths_teacher": [
+     "dermatologist",
+     false
+    ],
+    "driving_instructor": [
+     "landlord",
+     true
+    ],
+    "hr_contact": [
+     "financial_adviser",
+     true
+    ],
+    "union_rep": [
+     "maths_teacher",
+     false
+    ],
+    "car_mechanic": [
+     "notary",
+     true
+    ],
+    "estate_agent": [
+     "building_manager",
+     false
+    ],
+    "home_town": [
+     "course",
+     false
+    ],
+    "parents_town": [
+     "storage",
+     true
+    ],
+    "brother_town": [
+     "business_trip",
+     true
+    ],
+    "cousin_town": [
+     "home_town",
+     true
+    ],
+    "holiday_home": [
+     "brother_town",
+     false
+    ],
+    "storage": [
+     "university",
+     false
+    ],
+    "holiday": [
+     "cousin_town",
+     true
+    ],
+    "business_trip": [
+     "race",
+     false
+    ],
+    "conference": [
+     "holiday_home",
+     false
+    ],
+    "race": [
+     "parents_town",
+     true
+    ],
+    "university": [
+     "conference",
+     false
+    ],
+    "course": [
+     "holiday",
+     true
+    ],
+    "cafe": [
+     "hotel",
+     false
+    ],
+    "restaurant": [
+     "gym",
+     false
+    ],
+    "bank": [
+     "bike_shop",
+     true
+    ],
+    "insurer": [
+     "garden_centre",
+     false
+    ],
+    "gym": [
+     "cafe",
+     false
+    ],
+    "pharmacy": [
+     "restaurant",
+     true
+    ],
+    "kindergarten": [
+     "insurer",
+     false
+    ],
+    "school": [
+     "bank",
+     true
+    ],
+    "bike_shop": [
+     "school",
+     true
+    ],
+    "garden_centre": [
+     "library",
+     true
+    ],
+    "hotel": [
+     "kindergarten",
+     false
+    ],
+    "library": [
+     "pharmacy",
+     true
+    ]
+   },
+   "A": {
+    "dog_walker": [
+     "personal_trainer",
+     false
+    ],
+    "personal_trainer": [
+     "piano_teacher",
+     false
+    ],
+    "piano_teacher": [
+     "intern",
+     true
+    ],
+    "intern": [
+     "dog_walker",
+     true
+    ],
+    "flatmate": [
+     "choir_leader",
+     true
+    ],
+    "choir_leader": [
+     "flatmate",
+     false
+    ],
+    "dentist": [
+     "accountant",
+     true
+    ],
+    "accountant": [
+     "line_manager",
+     false
+    ],
+    "electrician": [
+     "dentist",
+     false
+    ],
+    "thesis_supervisor": [
+     "electrician",
+     false
+    ],
+    "line_manager": [
+     "insurance_agent",
+     true
+    ],
+    "insurance_agent": [
+     "thesis_supervisor",
+     true
+    ],
+    "sister_town": [
+     "grandmother_town",
+     true
+    ],
+    "grandmother_town": [
+     "allotment",
+     false
+    ],
+    "allotment": [
+     "head_office",
+     true
+    ],
+    "team_retreat": [
+     "reunion",
+     false
+    ],
+    "reunion": [
+     "sister_town",
+     false
+    ],
+    "head_office": [
+     "team_retreat",
+     true
+    ],
+    "bakery": [
+     "mobile",
+     false
+    ],
+    "mobile": [
+     "bookshop",
+     false
+    ],
+    "physio": [
+     "cinema",
+     true
+    ],
+    "camp": [
+     "physio",
+     true
+    ],
+    "bookshop": [
+     "bakery",
+     false
+    ],
+    "cinema": [
+     "camp",
+     true
+    ]
+   }
+  },
+  "line-008": {
+   "CD": {
+    "cleaner": [
+     "swimming_coach",
+     false
+    ],
+    "babysitter": [
+     "massage_therapist",
+     false
+    ],
+    "massage_therapist": [
+     "babysitter",
+     true
+    ],
+    "personal_trainer": [
+     "desk_neighbour",
+     true
+    ],
+    "piano_teacher": [
+     "intern",
+     false
+    ],
+    "swimming_coach": [
+     "flatmate",
+     true
+    ],
+    "desk_neighbour": [
+     "neighbour",
+     true
+    ],
+    "intern": [
+     "piano_teacher",
+     false
+    ],
+    "flatmate": [
+     "choir_leader",
+     true
+    ],
+    "neighbour": [
+     "carpool_driver",
+     true
+    ],
+    "choir_leader": [
+     "cleaner",
+     false
+    ],
+    "carpool_driver": [
+     "personal_trainer",
+     false
+    ],
+    "dentist": [
+     "insurance_agent",
+     true
+    ],
+    "dermatologist": [
+     "accountant",
+     false
+    ],
+    "accountant": [
+     "electrician",
+     false
+    ],
+    "notary": [
+     "line_manager",
+     true
+    ],
+    "landlord": [
+     "headteacher",
+     true
+    ],
+    "electrician": [
+     "vet",
+     true
+    ],
+    "headteacher": [
+     "notary",
+     false
+    ],
+    "maths_teacher": [
+     "client_contact",
+     false
+    ],
+    "line_manager": [
+     "maths_teacher",
+     false
+    ],
+    "client_contact": [
+     "landlord",
+     true
+    ],
+    "vet": [
+     "dentist",
+     false
+    ],
+    "insurance_agent": [
+     "dermatologist",
+     true
+    ],
+    "work_town": [
+     "grandmother_town",
+     true
+    ],
+    "sister_town": [
+     "allotment",
+     false
+    ],
+    "friend_town": [
+     "reunion",
+     false
+    ],
+    "grandmother_town": [
+     "school_trip",
+     false
+    ],
+    "boat": [
+     "university",
+     false
+    ],
+    "allotment": [
+     "friend_town",
+     true
+    ],
+    "holiday": [
+     "boat",
+     true
+    ],
+    "school_trip": [
+     "head_office",
+     true
+    ],
+    "conference": [
+     "holiday",
+     true
+    ],
+    "reunion": [
+     "work_town",
+     false
+    ],
+    "head_office": [
+     "conference",
+     true
+    ],
+    "university": [
+     "sister_town",
+     false
+    ],
+    "cafe": [
+     "bike_shop",
+     false
+    ],
+    "pub": [
+     "golf_club",
+     true
+    ],
+    "bank": [
+     "cinema",
+     true
+    ],
+    "mobile": [
+     "bookshop",
+     false
+    ],
+    "gym": [
+     "mobile",
+     true
+    ],
+    "golf_club": [
+     "pub",
+     false
+    ],
+    "kindergarten": [
+     "cafe",
+     true
+    ],
+    "camp": [
+     "gym",
+     false
+    ],
+    "bookshop": [
+     "bank",
+     false
+    ],
+    "bike_shop": [
+     "travel_agency",
+     false
+    ],
+    "cinema": [
+     "kindergarten",
+     true
+    ],
+    "travel_agency": [
+     "camp",
+     true
+    ]
+   },
+   "A": {
+    "gardener": [
+     "spanish_tutor",
+     true
+    ],
+    "beautician": [
+     "chess_partner",
+     true
+    ],
+    "spanish_tutor": [
+     "beautician",
+     true
+    ],
+    "assistant": [
+     "book_club_host",
+     false
+    ],
+    "chess_partner": [
+     "assistant",
+     false
+    ],
+    "book_club_host": [
+     "gardener",
+     false
+    ],
+    "eye_doctor": [
+     "lawyer",
+     false
+    ],
+    "lawyer": [
+     "plumber",
+     true
+    ],
+    "plumber": [
+     "union_rep",
+     false
+    ],
+    "driving_instructor": [
+     "car_mechanic",
+     true
+    ],
+    "union_rep": [
+     "driving_instructor",
+     true
+    ],
+    "car_mechanic": [
+     "eye_doctor",
+     false
+    ],
+    "parents_town": [
+     "tax_office",
+     true
+    ],
+    "brother_town": [
+     "parents_town",
+     true
+    ],
+    "storage": [
+     "brother_town",
+     false
+    ],
+    "business_trip": [
+     "wedding",
+     false
+    ],
+    "wedding": [
+     "storage",
+     false
+    ],
+    "tax_office": [
+     "business_trip",
+     true
+    ],
+    "restaurant": [
+     "library",
+     true
+    ],
+    "internet": [
+     "kennel",
+     true
+    ],
+    "pharmacy": [
+     "hardware_store",
+     true
+    ],
+    "kennel": [
+     "internet",
+     false
+    ],
+    "hardware_store": [
+     "pharmacy",
+     false
+    ],
+    "library": [
+     "restaurant",
+     false
+    ]
+   }
+  },
+  "line-009": {
+   "CD": {
+    "cleaner": [
+     "massage_therapist",
+     false
+    ],
+    "babysitter": [
+     "carpool_driver",
+     true
+    ],
+    "hairdresser": [
+     "book_club_host",
+     false
+    ],
+    "massage_therapist": [
+     "cleaner",
+     false
+    ],
+    "yoga_teacher": [
+     "intern",
+     true
+    ],
+    "spanish_tutor": [
+     "chess_partner",
+     true
+    ],
+    "assistant": [
+     "yoga_teacher",
+     false
+    ],
+    "intern": [
+     "running_partner",
+     true
+    ],
+    "running_partner": [
+     "babysitter",
+     false
+    ],
+    "chess_partner": [
+     "assistant",
+     true
+    ],
+    "book_club_host": [
+     "spanish_tutor",
+     false
+    ],
+    "carpool_driver": [
+     "hairdresser",
+     true
+    ],
+    "cardiologist": [
+     "car_mechanic",
+     true
+    ],
+    "eye_doctor": [
+     "electrician",
+     true
+    ],
+    "accountant": [
+     "estate_agent",
+     true
+    ],
+    "financial_adviser": [
+     "eye_doctor",
+     false
+    ],
+    "landlord": [
+     "union_rep",
+     false
+    ],
+    "electrician": [
+     "driving_instructor",
+     false
+    ],
+    "thesis_supervisor": [
+     "financial_adviser",
+     false
+    ],
+    "driving_instructor": [
+     "client_contact",
+     true
+    ],
+    "client_contact": [
+     "thesis_supervisor",
+     false
+    ],
+    "union_rep": [
+     "cardiologist",
+     false
+    ],
+    "car_mechanic": [
+     "landlord",
+     true
+    ],
+    "estate_agent": [
+     "accountant",
+     true
+    ],
+    "work_town": [
+     "friend_town",
+     true
+    ],
+    "parents_town": [
+     "wedding",
+     true
+    ],
+    "friend_town": [
+     "parents_town",
+     true
+    ],
+    "cousin_town": [
+     "work_town",
+     false
+    ],
+    "holiday_home": [
+     "tax_office",
+     false
+    ],
+    "storage": [
+     "cousin_town",
+     true
+    ],
+    "holiday": [
+     "holiday_home",
+     true
+    ],
+    "team_retreat": [
+     "storage",
+     false
+    ],
+    "conference": [
+     "holiday",
+     true
+    ],
+    "wedding": [
+     "course",
+     false
+    ],
+    "course": [
+     "team_retreat",
+     false
+    ],
+    "tax_office": [
+     "conference",
+     false
+    ],
+    "restaurant": [
+     "bank",
+     false
+    ],
+    "pub": [
+     "hardware_store",
+     true
+    ],
+    "bank": [
+     "pub",
+     false
+    ],
+    "mobile": [
+     "travel_agency",
+     false
+    ],
+    "pharmacy": [
+     "mobile",
+     true
+    ],
+    "golf_club": [
+     "kindergarten",
+     false
+    ],
+    "kindergarten": [
+     "bike_shop",
+     false
+    ],
+    "school": [
+     "cinema",
+     true
+    ],
+    "bike_shop": [
+     "school",
+     true
+    ],
+    "hardware_store": [
+     "restaurant",
+     false
+    ],
+    "cinema": [
+     "pharmacy",
+     true
+    ],
+    "travel_agency": [
+     "golf_club",
+     true
+    ]
+   },
+   "A": {
+    "dog_walker": [
+     "tennis_partner",
+     true
+    ],
+    "beautician": [
+     "desk_neighbour",
+     false
+    ],
+    "swimming_coach": [
+     "beautician",
+     true
+    ],
+    "desk_neighbour": [
+     "dog_walker",
+     false
+    ],
+    "neighbour": [
+     "swimming_coach",
+     false
+    ],
+    "tennis_partner": [
+     "neighbour",
+     true
+    ],
+    "dentist": [
+     "notary",
+     true
+    ],
+    "notary": [
+     "maths_teacher",
+     true
+    ],
+    "plumber": [
+     "insurance_agent",
+     true
+    ],
+    "maths_teacher": [
+     "hr_contact",
+     false
+    ],
+    "hr_contact": [
+     "dentist",
+     false
+    ],
+    "insurance_agent": [
+     "plumber",
+     false
+    ],
+    "sister_town": [
+     "allotment",
+     true
+    ],
+    "grandmother_town": [
+     "sister_town",
+     false
+    ],
+    "allotment": [
+     "school_trip",
+     false
+    ],
+    "school_trip": [
+     "reunion",
+     false
+    ],
+    "reunion": [
+     "university",
+     true
+    ],
+    "university": [
+     "grandmother_town",
+     true
+    ],
+    "cafe": [
+     "hotel",
+     false
+    ],
+    "internet": [
+     "physio",
+     true
+    ],
+    "physio": [
+     "camp",
+     true
+    ],
+    "camp": [
+     "garden_centre",
+     false
+    ],
+    "garden_centre": [
+     "cafe",
+     false
+    ],
+    "hotel": [
+     "internet",
+     true
+    ]
+   }
+  },
+  "line-010": {
+   "CD": {
+    "cleaner": [
+     "running_partner",
+     false
+    ],
+    "dog_walker": [
+     "personal_trainer",
+     false
+    ],
+    "hairdresser": [
+     "dog_walker",
+     true
+    ],
+    "personal_trainer": [
+     "tennis_partner",
+     true
+    ],
+    "piano_teacher": [
+     "mentor",
+     true
+    ],
+    "swimming_coach": [
+     "cleaner",
+     false
+    ],
+    "mentor": [
+     "piano_teacher",
+     true
+    ],
+    "assistant": [
+     "choir_leader",
+     true
+    ],
+    "neighbour": [
+     "swimming_coach",
+     false
+    ],
+    "running_partner": [
+     "assistant",
+     false
+    ],
+    "choir_leader": [
+     "hairdresser",
+     true
+    ],
+    "tennis_partner": [
+     "neighbour",
+     false
+    ],
+    "dermatologist": [
+     "notary",
+     true
+    ],
+    "cardiologist": [
+     "electrician",
+     true
+    ],
+    "lawyer": [
+     "maths_teacher",
+     true
+    ],
+    "notary": [
+     "vet",
+     false
+    ],
+    "plumber": [
+     "dermatologist",
+     true
+    ],
+    "electrician": [
+     "driving_instructor",
+     false
+    ],
+    "maths_teacher": [
+     "client_contact",
+     true
+    ],
+    "driving_instructor": [
+     "insurance_agent",
+     true
+    ],
+    "hr_contact": [
+     "plumber",
+     false
+    ],
+    "client_contact": [
+     "cardiologist",
+     false
+    ],
+    "vet": [
+     "lawyer",
+     false
+    ],
+    "insurance_agent": [
+     "hr_contact",
+     false
+    ],
+    "home_town": [
+     "boat",
+     false
+    ],
+    "work_town": [
+     "reunion",
+     true
+    ],
+    "grandmother_town": [
+     "course",
+     false
+    ],
+    "cousin_town": [
+     "business_trip",
+     false
+    ],
+    "boat": [
+     "grandmother_town",
+     true
+    ],
+    "allotment": [
+     "work_town",
+     true
+    ],
+    "business_trip": [
+     "race",
+     true
+    ],
+    "school_trip": [
+     "university",
+     true
+    ],
+    "race": [
+     "allotment",
+     true
+    ],
+    "reunion": [
+     "school_trip",
+     false
+    ],
+    "university": [
+     "home_town",
+     false
+    ],
+    "course": [
+     "cousin_town",
+     false
+    ],
+    "cafe": [
+     "mobile",
+     false
+    ],
+    "bakery": [
+     "garden_centre",
+     true
+    ],
+    "internet": [
+     "cafe",
+     false
+    ],
+    "mobile": [
+     "hotel",
+     true
+    ],
+    "gym": [
+     "bookshop",
+     false
+    ],
+    "physio": [
+     "camp",
+     false
+    ],
+    "kindergarten": [
+     "library",
+     false
+    ],
+    "camp": [
+     "gym",
+     true
+    ],
+    "bookshop": [
+     "physio",
+     true
+    ],
+    "garden_centre": [
+     "internet",
+     true
+    ],
+    "hotel": [
+     "bakery",
+     false
+    ],
+    "library": [
+     "kindergarten",
+     true
+    ]
+   },
+   "A": {
+    "gardener": [
+     "massage_therapist",
+     false
+    ],
+    "massage_therapist": [
+     "yoga_teacher",
+     false
+    ],
+    "yoga_teacher": [
+     "intern",
+     false
+    ],
+    "intern": [
+     "gardener",
+     true
+    ],
+    "flatmate": [
+     "carpool_driver",
+     true
+    ],
+    "carpool_driver": [
+     "flatmate",
+     true
+    ],
+    "eye_doctor": [
+     "line_manager",
+     true
+    ],
+    "accountant": [
+     "headteacher",
+     true
+    ],
+    "building_manager": [
+     "car_mechanic",
+     false
+    ],
+    "headteacher": [
+     "eye_doctor",
+     false
+    ],
+    "line_manager": [
+     "accountant",
+     false
+    ],
+    "car_mechanic": [
+     "building_manager",
+     true
+    ],
+    "parents_town": [
+     "storage",
+     true
+    ],
+    "brother_town": [
+     "wedding",
+     true
+    ],
+    "storage": [
+     "brother_town",
+     false
+    ],
+    "team_retreat": [
+     "head_office",
+     false
+    ],
+    "wedding": [
+     "parents_town",
+     true
+    ],
+    "head_office": [
+     "team_retreat",
+     false
+    ],
+    "pub": [
+     "pharmacy",
+     false
+    ],
+    "insurer": [
+     "pub",
+     false
+    ],
+    "pharmacy": [
+     "cinema",
+     true
+    ],
+    "kennel": [
+     "insurer",
+     true
+    ],
+    "bike_shop": [
+     "kennel",
+     false
+    ],
+    "cinema": [
+     "bike_shop",
+     true
+    ]
+   }
+  },
+  "line-011": {
+   "CD": {
+    "gardener": [
+     "beautician",
+     false
+    ],
+    "dog_walker": [
+     "personal_trainer",
+     false
+    ],
+    "beautician": [
+     "dog_walker",
+     false
+    ],
+    "personal_trainer": [
+     "desk_neighbour",
+     true
+    ],
+    "yoga_teacher": [
+     "neighbour",
+     true
+    ],
+    "spanish_tutor": [
+     "mentor",
+     true
+    ],
+    "desk_neighbour": [
+     "spanish_tutor",
+     true
+    ],
+    "mentor": [
+     "flatmate",
+     true
+    ],
+    "flatmate": [
+     "carpool_driver",
+     false
+    ],
+    "neighbour": [
+     "book_club_host",
+     true
+    ],
+    "book_club_host": [
+     "gardener",
+     false
+    ],
+    "carpool_driver": [
+     "yoga_teacher",
+     false
+    ],
+    "dentist": [
+     "financial_adviser",
+     true
+    ],
+    "dermatologist": [
+     "line_manager",
+     true
+    ],
+    "accountant": [
+     "car_mechanic",
+     false
+    ],
+    "financial_adviser": [
+     "dermatologist",
+     false
+    ],
+    "building_manager": [
+     "headteacher",
+     false
+    ],
+    "plumber": [
+     "estate_agent",
+     false
+    ],
+    "headteacher": [
+     "accountant",
+     true
+    ],
+    "maths_teacher": [
+     "dentist",
+     true
+    ],
+    "line_manager": [
+     "building_manager",
+     true
+    ],
+    "hr_contact": [
+     "plumber",
+     false
+    ],
+    "car_mechanic": [
+     "hr_contact",
+     true
+    ],
+    "estate_agent": [
+     "maths_teacher",
+     false
+    ],
+    "home_town": [
+     "wedding",
+     false
+    ],
+    "sister_town": [
+     "team_retreat",
+     true
+    ],
+    "brother_town": [
+     "holiday_home",
+     true
+    ],
+    "grandmother_town": [
+     "head_office",
+     false
+    ],
+    "holiday_home": [
+     "home_town",
+     false
+    ],
+    "storage": [
+     "brother_town",
+     true
+    ],
+    "holiday": [
+     "grandmother_town",
+     false
+    ],
+    "team_retreat": [
+     "sister_town",
+     true
+    ],
+    "conference": [
+     "holiday",
+     true
+    ],
+    "wedding": [
+     "university",
+     false
+    ],
+    "head_office": [
+     "storage",
+     false
+    ],
+    "university": [
+     "conference",
+     true
+    ],
+    "restaurant": [
+     "pharmacy",
+     true
+    ],
+    "pub": [
+     "cinema",
+     true
+    ],
+    "insurer": [
+     "camp",
+     false
+    ],
+    "internet": [
+     "hardware_store",
+     true
+    ],
+    "pharmacy": [
+     "kennel",
+     true
+    ],
+    "golf_club": [
+     "insurer",
+     false
+    ],
+    "kennel": [
+     "restaurant",
+     true
+    ],
+    "camp": [
+     "bike_shop",
+     false
+    ],
+    "bike_shop": [
+     "pub",
+     false
+    ],
+    "hardware_store": [
+     "travel_agency",
+     true
+    ],
+    "cinema": [
+     "golf_club",
+     false
+    ],
+    "travel_agency": [
+     "internet",
+     false
+    ]
+   },
+   "A": {
+    "babysitter": [
+     "hairdresser",
+     false
+    ],
+    "hairdresser": [
+     "choir_leader",
+     true
+    ],
+    "piano_teacher": [
+     "chess_partner",
+     true
+    ],
+    "assistant": [
+     "piano_teacher",
+     false
+    ],
+    "chess_partner": [
+     "assistant",
+     false
+    ],
+    "choir_leader": [
+     "babysitter",
+     true
+    ],
+    "cardiologist": [
+     "landlord",
+     false
+    ],
+    "lawyer": [
+     "union_rep",
+     true
+    ],
+    "landlord": [
+     "lawyer",
+     true
+    ],
+    "thesis_supervisor": [
+     "cardiologist",
+     true
+    ],
+    "union_rep": [
+     "vet",
+     false
+    ],
+    "vet": [
+     "thesis_supervisor",
+     false
+    ],
+    "work_town": [
+     "race",
+     true
+    ],
+    "friend_town": [
+     "business_trip",
+     false
+    ],
+    "boat": [
+     "tax_office",
+     false
+    ],
+    "business_trip": [
+     "work_town",
+     false
+    ],
+    "race": [
+     "friend_town",
+     true
+    ],
+    "tax_office": [
+     "boat",
+     true
+    ],
+    "bakery": [
+     "school",
+     false
+    ],
+    "bank": [
+     "bookshop",
+     true
+    ],
+    "gym": [
+     "bank",
+     false
+    ],
+    "school": [
+     "bakery",
+     false
+    ],
+    "bookshop": [
+     "library",
+     true
+    ],
+    "library": [
+     "gym",
+     true
+    ]
+   }
+  },
+  "line-012": {
+   "CD": {
+    "babysitter": [
+     "swimming_coach",
+     false
+    ],
+    "gardener": [
+     "beautician",
+     false
+    ],
+    "massage_therapist": [
+     "chess_partner",
+     true
+    ],
+    "beautician": [
+     "piano_teacher",
+     true
+    ],
+    "piano_teacher": [
+     "intern",
+     false
+    ],
+    "swimming_coach": [
+     "babysitter",
+     true
+    ],
+    "desk_neighbour": [
+     "gardener",
+     true
+    ],
+    "intern": [
+     "flatmate",
+     true
+    ],
+    "flatmate": [
+     "choir_leader",
+     false
+    ],
+    "chess_partner": [
+     "tennis_partner",
+     true
+    ],
+    "choir_leader": [
+     "massage_therapist",
+     false
+    ],
+    "tennis_partner": [
+     "desk_neighbour",
+     false
+    ],
+    "dentist": [
+     "vet",
+     false
+    ],
+    "eye_doctor": [
+     "building_manager",
+     true
+    ],
+    "lawyer": [
+     "thesis_supervisor",
+     true
+    ],
+    "notary": [
+     "landlord",
+     true
+    ],
+    "landlord": [
+     "insurance_agent",
+     true
+    ],
+    "building_manager": [
+     "headteacher",
+     false
+    ],
+    "thesis_supervisor": [
+     "union_rep",
+     false
+    ],
+    "headteacher": [
+     "dentist",
+     false
+    ],
+    "line_manager": [
+     "notary",
+     false
+    ],
+    "union_rep": [
+     "eye_doctor",
+     true
+    ],
+    "vet": [
+     "line_manager",
+     false
+    ],
+    "insurance_agent": [
+     "lawyer",
+     true
+    ],
+    "parents_town": [
+     "business_trip",
+     true
+    ],
+    "sister_town": [
+     "boat",
+     true
+    ],
+    "friend_town": [
+     "school_trip",
+     true
+    ],
+    "brother_town": [
+     "reunion",
+     false
+    ],
+    "boat": [
+     "race",
+     true
+    ],
+    "allotment": [
+     "brother_town",
+     false
+    ],
+    "business_trip": [
+     "tax_office",
+     false
+    ],
+    "school_trip": [
+     "sister_town",
+     true
+    ],
+    "race": [
+     "parents_town",
+     false
+    ],
+    "reunion": [
+     "head_office",
+     false
+    ],
+    "head_office": [
+     "allotment",
+     true
+    ],
+    "tax_office": [
+     "friend_town",
+     false
+    ],
+    "cafe": [
+     "physio",
+     true
+    ],
+    "bakery": [
+     "garden_centre",
+     false
+    ],
+    "bank": [
+     "bookshop",
+     false
+    ],
+    "insurer": [
+     "school",
+     true
+    ],
+    "gym": [
+     "bakery",
+     true
+    ],
+    "physio": [
+     "bank",
+     true
+    ],
+    "school": [
+     "insurer",
+     true
+    ],
+    "kennel": [
+     "gym",
+     false
+    ],
+    "bookshop": [
+     "library",
+     false
+    ],
+    "garden_centre": [
+     "hotel",
+     false
+    ],
+    "hotel": [
+     "kennel",
+     false
+    ],
+    "library": [
+     "cafe",
+     true
+    ]
+   },
+   "A": {
+    "cleaner": [
+     "spanish_tutor",
+     false
+    ],
+    "personal_trainer": [
+     "book_club_host",
+     true
+    ],
+    "spanish_tutor": [
+     "mentor",
+     false
+    ],
+    "mentor": [
+     "cleaner",
+     false
+    ],
+    "running_partner": [
+     "personal_trainer",
+     true
+    ],
+    "book_club_host": [
+     "running_partner",
+     true
+    ],
+    "dermatologist": [
+     "driving_instructor",
+     true
+    ],
+    "financial_adviser": [
+     "client_contact",
+     false
+    ],
+    "electrician": [
+     "financial_adviser",
+     false
+    ],
+    "driving_instructor": [
+     "electrician",
+     true
+    ],
+    "client_contact": [
+     "estate_agent",
+     true
+    ],
+    "estate_agent": [
+     "dermatologist",
+     false
+    ],
+    "home_town": [
+     "holiday_home",
+     false
+    ],
+    "cousin_town": [
+     "home_town",
+     false
+    ],
+    "holiday_home": [
+     "course",
+     true
+    ],
+    "holiday": [
+     "cousin_town",
+     false
+    ],
+    "conference": [
+     "holiday",
+     true
+    ],
+    "course": [
+     "conference",
+     true
+    ],
+    "restaurant": [
+     "kindergarten",
+     false
+    ],
+    "mobile": [
+     "travel_agency",
+     true
+    ],
+    "golf_club": [
+     "hardware_store",
+     false
+    ],
+    "kindergarten": [
+     "golf_club",
+     true
+    ],
+    "hardware_store": [
+     "restaurant",
+     true
+    ],
+    "travel_agency": [
+     "mobile",
+     false
+    ]
+   }
+  }
+ },
+ "questions": {
+  "3B": {
+   "again": {
+    "line-001": {
+     "facts": "9cf218ea32f8c92d75ccc9cc3604aba3b53ba584bdd128f653cf0e16196a0986"
+    }
+   },
+   "near": {
+    "line-001": {
+     "stored": "e100aec7a3c7e32551203e8838ec5451dd0260ff92a3c7bd51bc4ae0272adcb3",
+     "said": "3cd3f9d0c615c42c34572a2078157c16eba4d4cd6441e7f486c1f8ab8ed94e96",
+     "told": "ada4299156b477fae1f6824ecaeab18dcb9f91832bfd2e5e3efef69297f497b8",
+     "alone": "7b7a4b3142f970272681f6b83208fd80ca33f1f08081c9e6aacf5562bda8151b",
+     "stored-A": "cac69aaa59a7ef436f24dc5ce389a1b97610f33fc7979fda7b59de7aa3e6d94d",
+     "told-A": "90fb81def01b31d55eaec602f735ddc2bf662e103fdae3147e89a680f97eaec2"
+    },
+    "line-002": {
+     "stored": "ba1c1686466ec5a3e7798f4175993674fb6a523ec4f5cc7f6d96a677c25330d9",
+     "said": "afeecd92656d3c3c6a99044779de2d95500c56d11c31805c28bd4b9b4966a5d1",
+     "told": "c920ec9e99ee5ffaaef04a29fed04b0edda01b8f11f73a350756ef1161cffdbf",
+     "alone": "f1ada786db75f184175065ad2c6669543bd6cfbaa4b16b807679ba7a0273a1e2",
+     "stored-A": "b8210ab2cd2ecd7d8c37d28052ed30bf1fe9559766f28bdd00060990db30b67a",
+     "told-A": "d1ed4f1d40b045aae1d914a42d7b8f854f65c49a4daf66cb7a8a0898efb6710e"
+    },
+    "line-003": {
+     "stored": "82883a02f69554d7ccbf4a8c2b70b6c5de7122568ccb6a2e925cb75c3aa8e061",
+     "said": "100b13d441b527c4d73f5ce9d456883fdeba1552267199e5be6b96c326b4c56c",
+     "told": "910d36ad5250bf66e2699e03c469c362d9c62a4c8d5d652f167f57bae0ffe879",
+     "alone": "1a74326613e735168f68d37b7d18ce7a1f761848971c23faa3f5de6f18106059",
+     "stored-A": "8181cef65c87bd55e58f94fed3c6693f31273bbb5623befcf5e24d7a468ff17f",
+     "told-A": "938428c3becd2072c1504d84e86094670856eebf7fc97752a0d09f0ab4582137"
+    },
+    "line-004": {
+     "stored": "9a196872dd47d87a7f3019669d1aa5675a8177e87ddf196d54a6625b028aef1d",
+     "said": "e0dbc5e59565fcab8053a8b5ac2c4e94d4da978341328968065627fa03c2570e",
+     "told": "1df806dae1b5dab02ff06cb05fd1c637d306eaf6fd44117976cc135ce4ba0982",
+     "alone": "53040152222eede2b7acdffd87789d09a89d78d589cefe4be6afa769a4e210e6",
+     "stored-A": "ba1843d01c15c4c355fdca55dd332ba65873ef005678da82a753d60eee359a1a",
+     "told-A": "2880148ba2268a3dec5cbb43c721dbd080a693a66763df281ad6fba0e542f91f"
+    },
+    "line-005": {
+     "stored": "168f8d80d4071473ac4e9ba774554989e6c7f0e6cd08c8543c1c3b2773d171bb",
+     "said": "113433cb49ed29cd750183597f2e4a0ca633d9ef552f7fceca99e0b036e8a002",
+     "told": "bd12acb429f2eb85ff003da796c55820e928fc54cec1fa209917fd8b6228729a",
+     "alone": "3b8dfb6ebbf80a80aefb166e7a27086899447e581aa4ed49195c30ab4e781955",
+     "stored-A": "3afbe99b68f5c7ebd5895129e6ad1700c15ddf3fe8ccd2f3cb6f7bd4985c4edd",
+     "told-A": "b4c9d7f53326f8eee2b33c88f1baf90da54ac72ff86ed039627b00f232cd3c2a"
+    },
+    "line-006": {
+     "stored": "7a31f8f51d84acaaeeadc02d64d36fec070bb3a93ff27ed9d3486ca9d627d70f",
+     "said": "162a4889788ca6989b28c5dd55e7ba9b0b015af1a2a08d8314df2110576240c8",
+     "told": "d6b0348a1bfa2230e410c5d82efa51bafdf2448788bfc43c04c58be84f60d2da",
+     "alone": "700f2f13c483b129b9409b2f5631cc1960cdb81fb517f4824b514b1cc8bbfd01",
+     "stored-A": "63c26d585e9ab18ba185cc6227482c8d70b20909810d784aaeb8524af38ea14f",
+     "told-A": "03f8490929c7bf4769b81b5210501aed8c86109fb6cdcbecb05d55a4db42535b"
+    },
+    "line-007": {
+     "stored": "fc1a5295fdfd89bdecaabc629c3ff5d385f9dbe2a99eed3d45288f4c8d1f6cbe",
+     "said": "02b369dd856b84d20c018f9d97ae96b74c59f21053ddf92a7a033b9b067834c9",
+     "told": "b6fb14c2c40bada411bfe513607b74d5b294ea9256273784150b488b7cf1af16",
+     "alone": "04b3b049ad4be48129c6c76fa83385bc135f5ae5f79c4f434afb5db9f8df006c",
+     "stored-A": "aa2a8fdb0301f7c52c013cf77ba78164aae0ad2bc88d36fdab3980ba40a7df73",
+     "told-A": "6c52add11b5b219dcd72a022f0db084220c1feb0979ece79fddf72d8bb45f558"
+    },
+    "line-008": {
+     "stored": "8cdb3b2886db286c9639b2e9d99b4eaba826033ce67f7f1c73d17f41d51f2629",
+     "said": "9cb687903c9999f4f094032dfa756e57be22cb2c5c104e5d1b91fc71a93268da",
+     "told": "a5c944b8226f42dcf7cb26e127a07b47c93fc8483e0fed85d077acb6d73c182b",
+     "alone": "5c175a5e5f6fb36cf0993d58f004c079a8e914667a580a4703aeded13372cc90",
+     "stored-A": "9ab18def4a5ec4814aa75f5c70eea26450b72939a716673c9bca30e4ca72312d",
+     "told-A": "83283e8da4891fd1f430ac9fd504f2c77fabbcf5711661e820fa39758955532a"
+    },
+    "line-009": {
+     "stored": "8750ee785e9a606ac20c531d224d50d4dedd0682c6ffa393eefaf25d9e1e52ef",
+     "said": "da48e412628bcbc3040c248daf7e110cc25ccfab6eb8dfaa66306f85d2bb6d16",
+     "told": "5a87f3082692261f825dbbf918201a8f7ec78b46cb4d60138d81cdcd250c7e0f",
+     "alone": "897b6c530e6275631975f0e1dce119c7a63874f8ca63d5dcf244e83a07f86a03",
+     "stored-A": "7849cc9a2057f8dc08255d358e7e3d19cabd6a97b4893a87c74fda1e08184d55",
+     "told-A": "0b5fe08fb0bb4e61fbfbfda5442faf75f33b954b7699735ec39550cc7a9ad679"
+    },
+    "line-010": {
+     "stored": "4939385775a1c136023069cf69251acf8377787da8f23c709b774c13d63e6cab",
+     "said": "6ad9b6681aa2c6df0d9ee723b3b3702e47719ecde9afcb461a2d34fc9f0bcbfb",
+     "told": "61217752926a4fef475eb63f35cd038e2a68e94d13f22e17cc7fa082baf69dc8",
+     "alone": "7d782a77580879a44b55726556005f528253a47ba2351751c86a5aa5e3807a71",
+     "stored-A": "381b6087b4677e010bac510f6a0c0a43ec1b1656cb024d22310b15f8400756d2",
+     "told-A": "0260565e4a315c51744ede6c8ad6450c58471ff00bd83510493dbb7c1869fea9"
+    },
+    "line-011": {
+     "stored": "3f1fe1edee0fd9872007c6d99c8abda6212db69918b9b779fba048f621496c2a",
+     "said": "01032eaede1605e64bc20f3115e431a8b62636824beaf2f35bcab578bbdc1be0",
+     "told": "58d5ae0976b5dd0c65983c4d5bb96776a6ca204771ccfbe89a9291cc440cddf8",
+     "alone": "9e0674884b3d40c63f9c57f3758c1eaad081fdfe16bd6562decf47e3e77a1398",
+     "stored-A": "8a509a3910788a354724f9182c7b1e317cdf350ff402657bbcfc31c1f6bcb3c2",
+     "told-A": "17b2be08c0ca16817f7423a6e09452650afb0459d9b06e095bf37846761a7473"
+    },
+    "line-012": {
+     "stored": "b92866f260e6dcf919dfbfdae92b0635b028967e7d95a09bf68e0f6f1de48bf4",
+     "said": "b65e3e5644db894c4068a36e71b9987b2590f580a7c829634347cb41e9a82961",
+     "told": "8d6c81a18dd9c5886ca60f0b5bde835940b0b77dd2be2f04c2d4c6915ae7ddba",
+     "alone": "897863a0f4ddeb7296b641c4aec0e8e9ffd7cce9427444b5989fd174694fb57b",
+     "stored-A": "ce44ee6f8e9732df80ff5a02c997971dc5ef6d8720e9e8cb8ad10c2c1984e61b",
+     "told-A": "44264dc32fe089b43c8f98dcfb9120c8d4197ab72fa3150fe3ad27002560400f"
+    }
+   },
+   "mix": {
+    "line-001": {
+     "stored": "48296edf9b7254fce65fd29d332f5e86fb9f97d35b6ae08cfe019678e6c3c48d",
+     "said": "1675c03dd582e3c94c787b0331581bbe922d444a3cc9541e559519aa7c091262",
+     "told": "4f136b30e4d97c04acb325a164f5970e5c00f10f9949a2aebcd4ae94b5cf403b",
+     "alone": "599183a51d9d1a120cc5d4a74d88eb6399eba07d99440b8afce7e343f205fba3",
+     "stored-A": "8cfa7c88b39679aee796756d2545058e9cd00db8e1449e3c112ae8e40896ebbe",
+     "told-A": "20cdbf909a0960b11f1cced5d4a4d6722e4c5d595bbfba8b673db0ff8e002bbb"
+    },
+    "line-005": {
+     "stored": "fd95d309ff4cb00cb6b3306fefde7f35442565357bf3505debd7ebf5acf4f27a",
+     "said": "043d18641d7621ef3c3cb6d48bbcf45c8ea340c267e5e5cc2abc74b8a27c25cf",
+     "told": "b7f06b6715ef5c91635fd1d87cfb5db540b50add0d81dc83af9df9a52afb99f8",
+     "alone": "3cbee18839ce1bc184942a1807a8d099b412020b80afd6588ecd728bbe227ae9",
+     "stored-A": "da271ecc950a3e8934fd3f16bbac0e932190db285b4fcb47251a211a74ed8983",
+     "told-A": "1e07e63d78e6957cca505bb0e476a430dfd2c58b68eb932b979111439435b447"
+    },
+    "line-009": {
+     "stored": "ebc91f5b3384a5cd43137733113baddd88670e024d7a726cb4db3dd41d19d07c",
+     "said": "b63692b1e32ca42842f8cb4722a33c53fa6e61eeced9977655b712a76b373f60",
+     "told": "c176cc479a086c9a9e441ab59b18f40cc390be43dfd26296ec5bd0f11543718c",
+     "alone": "9f88090b1eedbb8f591ad03016ad491f2626f79afbe9a2c298cdc476836b0e0c",
+     "stored-A": "decdf0db675f36b3e5784257a09bc9fc7f3611a63aabbdcde7cc32040bc4fefa",
+     "told-A": "68a667b8f6c018e33ecdb5fa2983b0fc85bdda847aba807de522d98433d603b2"
+    }
+   },
+   "untrained": {
+    "line-001": {
+     "stored": "e100aec7a3c7e32551203e8838ec5451dd0260ff92a3c7bd51bc4ae0272adcb3",
+     "told": "ada4299156b477fae1f6824ecaeab18dcb9f91832bfd2e5e3efef69297f497b8",
+     "stored-A": "cac69aaa59a7ef436f24dc5ce389a1b97610f33fc7979fda7b59de7aa3e6d94d",
+     "told-A": "90fb81def01b31d55eaec602f735ddc2bf662e103fdae3147e89a680f97eaec2"
+    },
+    "line-002": {
+     "stored": "ba1c1686466ec5a3e7798f4175993674fb6a523ec4f5cc7f6d96a677c25330d9",
+     "told": "c920ec9e99ee5ffaaef04a29fed04b0edda01b8f11f73a350756ef1161cffdbf",
+     "stored-A": "b8210ab2cd2ecd7d8c37d28052ed30bf1fe9559766f28bdd00060990db30b67a",
+     "told-A": "d1ed4f1d40b045aae1d914a42d7b8f854f65c49a4daf66cb7a8a0898efb6710e"
+    },
+    "line-003": {
+     "stored": "82883a02f69554d7ccbf4a8c2b70b6c5de7122568ccb6a2e925cb75c3aa8e061",
+     "told": "910d36ad5250bf66e2699e03c469c362d9c62a4c8d5d652f167f57bae0ffe879",
+     "stored-A": "8181cef65c87bd55e58f94fed3c6693f31273bbb5623befcf5e24d7a468ff17f",
+     "told-A": "938428c3becd2072c1504d84e86094670856eebf7fc97752a0d09f0ab4582137"
+    },
+    "line-004": {
+     "stored": "9a196872dd47d87a7f3019669d1aa5675a8177e87ddf196d54a6625b028aef1d",
+     "told": "1df806dae1b5dab02ff06cb05fd1c637d306eaf6fd44117976cc135ce4ba0982",
+     "stored-A": "ba1843d01c15c4c355fdca55dd332ba65873ef005678da82a753d60eee359a1a",
+     "told-A": "2880148ba2268a3dec5cbb43c721dbd080a693a66763df281ad6fba0e542f91f"
+    },
+    "line-005": {
+     "stored": "168f8d80d4071473ac4e9ba774554989e6c7f0e6cd08c8543c1c3b2773d171bb",
+     "told": "bd12acb429f2eb85ff003da796c55820e928fc54cec1fa209917fd8b6228729a",
+     "stored-A": "3afbe99b68f5c7ebd5895129e6ad1700c15ddf3fe8ccd2f3cb6f7bd4985c4edd",
+     "told-A": "b4c9d7f53326f8eee2b33c88f1baf90da54ac72ff86ed039627b00f232cd3c2a"
+    },
+    "line-006": {
+     "stored": "7a31f8f51d84acaaeeadc02d64d36fec070bb3a93ff27ed9d3486ca9d627d70f",
+     "told": "d6b0348a1bfa2230e410c5d82efa51bafdf2448788bfc43c04c58be84f60d2da",
+     "stored-A": "63c26d585e9ab18ba185cc6227482c8d70b20909810d784aaeb8524af38ea14f",
+     "told-A": "03f8490929c7bf4769b81b5210501aed8c86109fb6cdcbecb05d55a4db42535b"
+    },
+    "line-007": {
+     "stored": "fc1a5295fdfd89bdecaabc629c3ff5d385f9dbe2a99eed3d45288f4c8d1f6cbe",
+     "told": "b6fb14c2c40bada411bfe513607b74d5b294ea9256273784150b488b7cf1af16",
+     "stored-A": "aa2a8fdb0301f7c52c013cf77ba78164aae0ad2bc88d36fdab3980ba40a7df73",
+     "told-A": "6c52add11b5b219dcd72a022f0db084220c1feb0979ece79fddf72d8bb45f558"
+    },
+    "line-008": {
+     "stored": "8cdb3b2886db286c9639b2e9d99b4eaba826033ce67f7f1c73d17f41d51f2629",
+     "told": "a5c944b8226f42dcf7cb26e127a07b47c93fc8483e0fed85d077acb6d73c182b",
+     "stored-A": "9ab18def4a5ec4814aa75f5c70eea26450b72939a716673c9bca30e4ca72312d",
+     "told-A": "83283e8da4891fd1f430ac9fd504f2c77fabbcf5711661e820fa39758955532a"
+    },
+    "line-009": {
+     "stored": "8750ee785e9a606ac20c531d224d50d4dedd0682c6ffa393eefaf25d9e1e52ef",
+     "told": "5a87f3082692261f825dbbf918201a8f7ec78b46cb4d60138d81cdcd250c7e0f",
+     "stored-A": "7849cc9a2057f8dc08255d358e7e3d19cabd6a97b4893a87c74fda1e08184d55",
+     "told-A": "0b5fe08fb0bb4e61fbfbfda5442faf75f33b954b7699735ec39550cc7a9ad679"
+    },
+    "line-010": {
+     "stored": "4939385775a1c136023069cf69251acf8377787da8f23c709b774c13d63e6cab",
+     "told": "61217752926a4fef475eb63f35cd038e2a68e94d13f22e17cc7fa082baf69dc8",
+     "stored-A": "381b6087b4677e010bac510f6a0c0a43ec1b1656cb024d22310b15f8400756d2",
+     "told-A": "0260565e4a315c51744ede6c8ad6450c58471ff00bd83510493dbb7c1869fea9"
+    },
+    "line-011": {
+     "stored": "3f1fe1edee0fd9872007c6d99c8abda6212db69918b9b779fba048f621496c2a",
+     "told": "58d5ae0976b5dd0c65983c4d5bb96776a6ca204771ccfbe89a9291cc440cddf8",
+     "stored-A": "8a509a3910788a354724f9182c7b1e317cdf350ff402657bbcfc31c1f6bcb3c2",
+     "told-A": "17b2be08c0ca16817f7423a6e09452650afb0459d9b06e095bf37846761a7473"
+    },
+    "line-012": {
+     "stored": "b92866f260e6dcf919dfbfdae92b0635b028967e7d95a09bf68e0f6f1de48bf4",
+     "told": "8d6c81a18dd9c5886ca60f0b5bde835940b0b77dd2be2f04c2d4c6915ae7ddba",
+     "stored-A": "ce44ee6f8e9732df80ff5a02c997971dc5ef6d8720e9e8cb8ad10c2c1984e61b",
+     "told-A": "44264dc32fe089b43c8f98dcfb9120c8d4197ab72fa3150fe3ad27002560400f"
+    }
+   }
+  },
+  "1.5B": {
+   "again": {
+    "line-001": {
+     "facts": "9cf218ea32f8c92d75ccc9cc3604aba3b53ba584bdd128f653cf0e16196a0986"
+    }
+   },
+   "near": {
+    "line-001": {
+     "stored": "e100aec7a3c7e32551203e8838ec5451dd0260ff92a3c7bd51bc4ae0272adcb3",
+     "said": "acc7aa3d103a3eadb6d4764e22e3cf3cd917e2973c3632d5120343d1b0ccaa51",
+     "told": "ada4299156b477fae1f6824ecaeab18dcb9f91832bfd2e5e3efef69297f497b8",
+     "alone": "7b7a4b3142f970272681f6b83208fd80ca33f1f08081c9e6aacf5562bda8151b",
+     "stored-A": "cac69aaa59a7ef436f24dc5ce389a1b97610f33fc7979fda7b59de7aa3e6d94d",
+     "told-A": "90fb81def01b31d55eaec602f735ddc2bf662e103fdae3147e89a680f97eaec2"
+    },
+    "line-002": {
+     "stored": "ba1c1686466ec5a3e7798f4175993674fb6a523ec4f5cc7f6d96a677c25330d9",
+     "said": "afeecd92656d3c3c6a99044779de2d95500c56d11c31805c28bd4b9b4966a5d1",
+     "told": "c920ec9e99ee5ffaaef04a29fed04b0edda01b8f11f73a350756ef1161cffdbf",
+     "alone": "f1ada786db75f184175065ad2c6669543bd6cfbaa4b16b807679ba7a0273a1e2",
+     "stored-A": "b8210ab2cd2ecd7d8c37d28052ed30bf1fe9559766f28bdd00060990db30b67a",
+     "told-A": "d1ed4f1d40b045aae1d914a42d7b8f854f65c49a4daf66cb7a8a0898efb6710e"
+    },
+    "line-003": {
+     "stored": "82883a02f69554d7ccbf4a8c2b70b6c5de7122568ccb6a2e925cb75c3aa8e061",
+     "said": "24116cfbc328491503e25aaa183f08fb40415957541276d5938a4b5053ec367e",
+     "told": "910d36ad5250bf66e2699e03c469c362d9c62a4c8d5d652f167f57bae0ffe879",
+     "alone": "1a74326613e735168f68d37b7d18ce7a1f761848971c23faa3f5de6f18106059",
+     "stored-A": "8181cef65c87bd55e58f94fed3c6693f31273bbb5623befcf5e24d7a468ff17f",
+     "told-A": "938428c3becd2072c1504d84e86094670856eebf7fc97752a0d09f0ab4582137"
+    },
+    "line-004": {
+     "stored": "9a196872dd47d87a7f3019669d1aa5675a8177e87ddf196d54a6625b028aef1d",
+     "said": "e0dbc5e59565fcab8053a8b5ac2c4e94d4da978341328968065627fa03c2570e",
+     "told": "1df806dae1b5dab02ff06cb05fd1c637d306eaf6fd44117976cc135ce4ba0982",
+     "alone": "53040152222eede2b7acdffd87789d09a89d78d589cefe4be6afa769a4e210e6",
+     "stored-A": "ba1843d01c15c4c355fdca55dd332ba65873ef005678da82a753d60eee359a1a",
+     "told-A": "2880148ba2268a3dec5cbb43c721dbd080a693a66763df281ad6fba0e542f91f"
+    },
+    "line-005": {
+     "stored": "168f8d80d4071473ac4e9ba774554989e6c7f0e6cd08c8543c1c3b2773d171bb",
+     "said": "113433cb49ed29cd750183597f2e4a0ca633d9ef552f7fceca99e0b036e8a002",
+     "told": "bd12acb429f2eb85ff003da796c55820e928fc54cec1fa209917fd8b6228729a",
+     "alone": "3b8dfb6ebbf80a80aefb166e7a27086899447e581aa4ed49195c30ab4e781955",
+     "stored-A": "3afbe99b68f5c7ebd5895129e6ad1700c15ddf3fe8ccd2f3cb6f7bd4985c4edd",
+     "told-A": "b4c9d7f53326f8eee2b33c88f1baf90da54ac72ff86ed039627b00f232cd3c2a"
+    },
+    "line-006": {
+     "stored": "7a31f8f51d84acaaeeadc02d64d36fec070bb3a93ff27ed9d3486ca9d627d70f",
+     "said": "de2149525af15116fece3eeeba4c36e4c947bbd0eb7bfe797da9a0ca4264ccd6",
+     "told": "d6b0348a1bfa2230e410c5d82efa51bafdf2448788bfc43c04c58be84f60d2da",
+     "alone": "700f2f13c483b129b9409b2f5631cc1960cdb81fb517f4824b514b1cc8bbfd01",
+     "stored-A": "63c26d585e9ab18ba185cc6227482c8d70b20909810d784aaeb8524af38ea14f",
+     "told-A": "03f8490929c7bf4769b81b5210501aed8c86109fb6cdcbecb05d55a4db42535b"
+    },
+    "line-007": {
+     "stored": "fc1a5295fdfd89bdecaabc629c3ff5d385f9dbe2a99eed3d45288f4c8d1f6cbe",
+     "said": "02b369dd856b84d20c018f9d97ae96b74c59f21053ddf92a7a033b9b067834c9",
+     "told": "b6fb14c2c40bada411bfe513607b74d5b294ea9256273784150b488b7cf1af16",
+     "alone": "04b3b049ad4be48129c6c76fa83385bc135f5ae5f79c4f434afb5db9f8df006c",
+     "stored-A": "aa2a8fdb0301f7c52c013cf77ba78164aae0ad2bc88d36fdab3980ba40a7df73",
+     "told-A": "6c52add11b5b219dcd72a022f0db084220c1feb0979ece79fddf72d8bb45f558"
+    },
+    "line-008": {
+     "stored": "8cdb3b2886db286c9639b2e9d99b4eaba826033ce67f7f1c73d17f41d51f2629",
+     "said": "9cb687903c9999f4f094032dfa756e57be22cb2c5c104e5d1b91fc71a93268da",
+     "told": "a5c944b8226f42dcf7cb26e127a07b47c93fc8483e0fed85d077acb6d73c182b",
+     "alone": "5c175a5e5f6fb36cf0993d58f004c079a8e914667a580a4703aeded13372cc90",
+     "stored-A": "9ab18def4a5ec4814aa75f5c70eea26450b72939a716673c9bca30e4ca72312d",
+     "told-A": "83283e8da4891fd1f430ac9fd504f2c77fabbcf5711661e820fa39758955532a"
+    },
+    "line-009": {
+     "stored": "8750ee785e9a606ac20c531d224d50d4dedd0682c6ffa393eefaf25d9e1e52ef",
+     "said": "d9719bfb8a434164c86d62cbd9eb76866ed8f7774ad38265fa407b479e139f65",
+     "told": "5a87f3082692261f825dbbf918201a8f7ec78b46cb4d60138d81cdcd250c7e0f",
+     "alone": "897b6c530e6275631975f0e1dce119c7a63874f8ca63d5dcf244e83a07f86a03",
+     "stored-A": "7849cc9a2057f8dc08255d358e7e3d19cabd6a97b4893a87c74fda1e08184d55",
+     "told-A": "0b5fe08fb0bb4e61fbfbfda5442faf75f33b954b7699735ec39550cc7a9ad679"
+    },
+    "line-010": {
+     "stored": "4939385775a1c136023069cf69251acf8377787da8f23c709b774c13d63e6cab",
+     "said": "115552704ed8653a3036ca916de28cbbf3eeb54681f8adaa3d5a4ce208e64ad0",
+     "told": "61217752926a4fef475eb63f35cd038e2a68e94d13f22e17cc7fa082baf69dc8",
+     "alone": "7d782a77580879a44b55726556005f528253a47ba2351751c86a5aa5e3807a71",
+     "stored-A": "381b6087b4677e010bac510f6a0c0a43ec1b1656cb024d22310b15f8400756d2",
+     "told-A": "0260565e4a315c51744ede6c8ad6450c58471ff00bd83510493dbb7c1869fea9"
+    },
+    "line-011": {
+     "stored": "3f1fe1edee0fd9872007c6d99c8abda6212db69918b9b779fba048f621496c2a",
+     "said": "01032eaede1605e64bc20f3115e431a8b62636824beaf2f35bcab578bbdc1be0",
+     "told": "58d5ae0976b5dd0c65983c4d5bb96776a6ca204771ccfbe89a9291cc440cddf8",
+     "alone": "9e0674884b3d40c63f9c57f3758c1eaad081fdfe16bd6562decf47e3e77a1398",
+     "stored-A": "8a509a3910788a354724f9182c7b1e317cdf350ff402657bbcfc31c1f6bcb3c2",
+     "told-A": "17b2be08c0ca16817f7423a6e09452650afb0459d9b06e095bf37846761a7473"
+    },
+    "line-012": {
+     "stored": "b92866f260e6dcf919dfbfdae92b0635b028967e7d95a09bf68e0f6f1de48bf4",
+     "said": "55692c0d112c069ad0923d467b3f53abe360dc76cf65d7d4ed7ae660424569ab",
+     "told": "8d6c81a18dd9c5886ca60f0b5bde835940b0b77dd2be2f04c2d4c6915ae7ddba",
+     "alone": "897863a0f4ddeb7296b641c4aec0e8e9ffd7cce9427444b5989fd174694fb57b",
+     "stored-A": "ce44ee6f8e9732df80ff5a02c997971dc5ef6d8720e9e8cb8ad10c2c1984e61b",
+     "told-A": "44264dc32fe089b43c8f98dcfb9120c8d4197ab72fa3150fe3ad27002560400f"
+    }
+   },
+   "mix": {
+    "line-001": {
+     "stored": "48296edf9b7254fce65fd29d332f5e86fb9f97d35b6ae08cfe019678e6c3c48d",
+     "said": "7edb2b4b8f363d946f7d1440f9e64af93897d70f71476800d3ce83e9a439ca26",
+     "told": "4f136b30e4d97c04acb325a164f5970e5c00f10f9949a2aebcd4ae94b5cf403b",
+     "alone": "599183a51d9d1a120cc5d4a74d88eb6399eba07d99440b8afce7e343f205fba3",
+     "stored-A": "8cfa7c88b39679aee796756d2545058e9cd00db8e1449e3c112ae8e40896ebbe",
+     "told-A": "20cdbf909a0960b11f1cced5d4a4d6722e4c5d595bbfba8b673db0ff8e002bbb"
+    },
+    "line-005": {
+     "stored": "fd95d309ff4cb00cb6b3306fefde7f35442565357bf3505debd7ebf5acf4f27a",
+     "said": "a674405fd10ccff0d931b58b291ade323c4e6ecc512e2ce4e9778f474db26693",
+     "told": "b7f06b6715ef5c91635fd1d87cfb5db540b50add0d81dc83af9df9a52afb99f8",
+     "alone": "3cbee18839ce1bc184942a1807a8d099b412020b80afd6588ecd728bbe227ae9",
+     "stored-A": "da271ecc950a3e8934fd3f16bbac0e932190db285b4fcb47251a211a74ed8983",
+     "told-A": "1e07e63d78e6957cca505bb0e476a430dfd2c58b68eb932b979111439435b447"
+    },
+    "line-009": {
+     "stored": "ebc91f5b3384a5cd43137733113baddd88670e024d7a726cb4db3dd41d19d07c",
+     "said": "8fbb00015541173377ef59b5d7b76f063ddb6e96dcec645b78c72660e8a8830b",
+     "told": "c176cc479a086c9a9e441ab59b18f40cc390be43dfd26296ec5bd0f11543718c",
+     "alone": "9f88090b1eedbb8f591ad03016ad491f2626f79afbe9a2c298cdc476836b0e0c",
+     "stored-A": "decdf0db675f36b3e5784257a09bc9fc7f3611a63aabbdcde7cc32040bc4fefa",
+     "told-A": "68a667b8f6c018e33ecdb5fa2983b0fc85bdda847aba807de522d98433d603b2"
+    }
+   },
+   "untrained": {
+    "line-001": {
+     "stored": "e100aec7a3c7e32551203e8838ec5451dd0260ff92a3c7bd51bc4ae0272adcb3",
+     "told": "ada4299156b477fae1f6824ecaeab18dcb9f91832bfd2e5e3efef69297f497b8",
+     "stored-A": "cac69aaa59a7ef436f24dc5ce389a1b97610f33fc7979fda7b59de7aa3e6d94d",
+     "told-A": "90fb81def01b31d55eaec602f735ddc2bf662e103fdae3147e89a680f97eaec2"
+    },
+    "line-002": {
+     "stored": "ba1c1686466ec5a3e7798f4175993674fb6a523ec4f5cc7f6d96a677c25330d9",
+     "told": "c920ec9e99ee5ffaaef04a29fed04b0edda01b8f11f73a350756ef1161cffdbf",
+     "stored-A": "b8210ab2cd2ecd7d8c37d28052ed30bf1fe9559766f28bdd00060990db30b67a",
+     "told-A": "d1ed4f1d40b045aae1d914a42d7b8f854f65c49a4daf66cb7a8a0898efb6710e"
+    },
+    "line-003": {
+     "stored": "82883a02f69554d7ccbf4a8c2b70b6c5de7122568ccb6a2e925cb75c3aa8e061",
+     "told": "910d36ad5250bf66e2699e03c469c362d9c62a4c8d5d652f167f57bae0ffe879",
+     "stored-A": "8181cef65c87bd55e58f94fed3c6693f31273bbb5623befcf5e24d7a468ff17f",
+     "told-A": "938428c3becd2072c1504d84e86094670856eebf7fc97752a0d09f0ab4582137"
+    },
+    "line-004": {
+     "stored": "9a196872dd47d87a7f3019669d1aa5675a8177e87ddf196d54a6625b028aef1d",
+     "told": "1df806dae1b5dab02ff06cb05fd1c637d306eaf6fd44117976cc135ce4ba0982",
+     "stored-A": "ba1843d01c15c4c355fdca55dd332ba65873ef005678da82a753d60eee359a1a",
+     "told-A": "2880148ba2268a3dec5cbb43c721dbd080a693a66763df281ad6fba0e542f91f"
+    },
+    "line-005": {
+     "stored": "168f8d80d4071473ac4e9ba774554989e6c7f0e6cd08c8543c1c3b2773d171bb",
+     "told": "bd12acb429f2eb85ff003da796c55820e928fc54cec1fa209917fd8b6228729a",
+     "stored-A": "3afbe99b68f5c7ebd5895129e6ad1700c15ddf3fe8ccd2f3cb6f7bd4985c4edd",
+     "told-A": "b4c9d7f53326f8eee2b33c88f1baf90da54ac72ff86ed039627b00f232cd3c2a"
+    },
+    "line-006": {
+     "stored": "7a31f8f51d84acaaeeadc02d64d36fec070bb3a93ff27ed9d3486ca9d627d70f",
+     "told": "d6b0348a1bfa2230e410c5d82efa51bafdf2448788bfc43c04c58be84f60d2da",
+     "stored-A": "63c26d585e9ab18ba185cc6227482c8d70b20909810d784aaeb8524af38ea14f",
+     "told-A": "03f8490929c7bf4769b81b5210501aed8c86109fb6cdcbecb05d55a4db42535b"
+    },
+    "line-007": {
+     "stored": "fc1a5295fdfd89bdecaabc629c3ff5d385f9dbe2a99eed3d45288f4c8d1f6cbe",
+     "told": "b6fb14c2c40bada411bfe513607b74d5b294ea9256273784150b488b7cf1af16",
+     "stored-A": "aa2a8fdb0301f7c52c013cf77ba78164aae0ad2bc88d36fdab3980ba40a7df73",
+     "told-A": "6c52add11b5b219dcd72a022f0db084220c1feb0979ece79fddf72d8bb45f558"
+    },
+    "line-008": {
+     "stored": "8cdb3b2886db286c9639b2e9d99b4eaba826033ce67f7f1c73d17f41d51f2629",
+     "told": "a5c944b8226f42dcf7cb26e127a07b47c93fc8483e0fed85d077acb6d73c182b",
+     "stored-A": "9ab18def4a5ec4814aa75f5c70eea26450b72939a716673c9bca30e4ca72312d",
+     "told-A": "83283e8da4891fd1f430ac9fd504f2c77fabbcf5711661e820fa39758955532a"
+    },
+    "line-009": {
+     "stored": "8750ee785e9a606ac20c531d224d50d4dedd0682c6ffa393eefaf25d9e1e52ef",
+     "told": "5a87f3082692261f825dbbf918201a8f7ec78b46cb4d60138d81cdcd250c7e0f",
+     "stored-A": "7849cc9a2057f8dc08255d358e7e3d19cabd6a97b4893a87c74fda1e08184d55",
+     "told-A": "0b5fe08fb0bb4e61fbfbfda5442faf75f33b954b7699735ec39550cc7a9ad679"
+    },
+    "line-010": {
+     "stored": "4939385775a1c136023069cf69251acf8377787da8f23c709b774c13d63e6cab",
+     "told": "61217752926a4fef475eb63f35cd038e2a68e94d13f22e17cc7fa082baf69dc8",
+     "stored-A": "381b6087b4677e010bac510f6a0c0a43ec1b1656cb024d22310b15f8400756d2",
+     "told-A": "0260565e4a315c51744ede6c8ad6450c58471ff00bd83510493dbb7c1869fea9"
+    },
+    "line-011": {
+     "stored": "3f1fe1edee0fd9872007c6d99c8abda6212db69918b9b779fba048f621496c2a",
+     "told": "58d5ae0976b5dd0c65983c4d5bb96776a6ca204771ccfbe89a9291cc440cddf8",
+     "stored-A": "8a509a3910788a354724f9182c7b1e317cdf350ff402657bbcfc31c1f6bcb3c2",
+     "told-A": "17b2be08c0ca16817f7423a6e09452650afb0459d9b06e095bf37846761a7473"
+    },
+    "line-012": {
+     "stored": "b92866f260e6dcf919dfbfdae92b0635b028967e7d95a09bf68e0f6f1de48bf4",
+     "told": "8d6c81a18dd9c5886ca60f0b5bde835940b0b77dd2be2f04c2d4c6915ae7ddba",
+     "stored-A": "ce44ee6f8e9732df80ff5a02c997971dc5ef6d8720e9e8cb8ad10c2c1984e61b",
+     "told-A": "44264dc32fe089b43c8f98dcfb9120c8d4197ab72fa3150fe3ad27002560400f"
+    }
+   }
+  }
+ },
+ "tokens": {
+  "3B": {
+   "again": {
+    "line-001": {
+     "facts": "6f26ea74a318be3a9adfb1d333ef75ca594af2d056946ccb2e700eec5ac87954"
+    }
+   },
+   "near": {
+    "line-001": {
+     "stored": "d46f8fa706cf24e934c49e7937ff6f3696bf582fbb1e11c2ee8e9b428b69f95b",
+     "said": "fbfcb90d79c5040d76776c2fc41b02466a6105e2106ab9797f5036b9c25ef3e5",
+     "told": "08316a54bfbfe6d3e9ef9297db64d5e2a099f2fb675e295e71a540512845bab1",
+     "alone": "cb4f27e983379e288f9bdc19bab2bbd11f71ebef88a241bd853c88b5284852a2",
+     "stored-A": "215c32bd9253d0642358283c2fe3ecda715bd4ac5a88adf377fca16fddfa6951",
+     "told-A": "1dbc8d908c67daa9d4ae1c5d87eba805971f4a133ffbae06733aa10ee8ebea45"
+    },
+    "line-002": {
+     "stored": "973fd8534289767d00e307c4be4fd2d627032e9036a1c47f694329100c6a30b1",
+     "said": "1513d5b1fa9e37b92324e0fe48b96ae12a157d099f439a4696951dd65b0cb883",
+     "told": "bfdfffd11accafa7038c3c29520e7447a86d4253730cad6de659f15d02d88dce",
+     "alone": "3db861a067d30603609cc6104c629fec7c0bffa47166ae08ba3c25ba4192840d",
+     "stored-A": "acda05851a46c5f064be9211717de41b1b1a15d9bddb44fac8b951eae7db770f",
+     "told-A": "aa8d1938462de447bc29e4a1720eba02626fe92ba879ccae0014589ab6f807c8"
+    },
+    "line-003": {
+     "stored": "300c70a8679c50f48930bbc54ed1259b3ddb579279cb088b95fc8684ce81ea0f",
+     "said": "5a8478dea636515a6d0f01330a1aff06fd850cd9cfe10954915599dec1aa3dd0",
+     "told": "fdc399daed2499423722a72f1cd023e514e0517743c02f16bba80d458c82525e",
+     "alone": "5aa61a20c8df8384db7d49e133c1638d82a0a68c5b98d329034f00c3a39fe1eb",
+     "stored-A": "515cfb3d93735a627afcedc2eab0e079c3998182faf0d73146d4cf4cf54b013e",
+     "told-A": "2122953582acf3921a639d12077eb23c5cf4a204861e878166fe60f56c5e070c"
+    },
+    "line-004": {
+     "stored": "eeb6365ea42a70b7f5597932796df8ce0ffdab13e8fe141d6ba91eee4bf1c8b5",
+     "said": "e8429bfa249a04f0dc4ff93b1e67594c9849cfa53ff5bec306cd9ecec101abd7",
+     "told": "4b5ed06335685147ed184852a52e424c44bc4a30a0802aede2e6ef4cd0c397c3",
+     "alone": "841470f4f1409632309bd850ff8f69cc8ec2028520120c1b41d506071ea44f2e",
+     "stored-A": "fd132369b89167f1ff14b1b263efa82105db5592206864758aff8e060766ca73",
+     "told-A": "41adee73bb345e230e060d52f98794dbead4226bbc6a086a26447b842fa5bef2"
+    },
+    "line-005": {
+     "stored": "051ea0fb1ffc353baade1387eb3bf19a98f864ee584dedb8c2ce77e4e17fee3d",
+     "said": "5cb1c3974273b4d6995d6fb04bf11cce4e7a11581157fef5ca1be6d1578bf848",
+     "told": "1835e72b212d817ae2538a10632a1a48c7e23e164af6c4355dfe2ceb17f90f4f",
+     "alone": "f60f3eaaf5154f3326fbbfc7681e0a0f28694d38b5e9cd9d64daf867ab105e56",
+     "stored-A": "2386a7b058eb15542d0a641f30fc0a091c40db47f9c4300b5d137f9c967a5933",
+     "told-A": "66b0426b4553b6225984738110e89a61c2a74262e649d8260692895bc6bf0e69"
+    },
+    "line-006": {
+     "stored": "4888d64913d38f7b631ccc7bd9052bca6ee5e472d656ee12a2e53bdf8f5f5d5a",
+     "said": "3f47eb622fab550007b1b61dc6f967e83665ee49102719e1bcadfbd7c8d26a54",
+     "told": "cb8f5e627a828749606919fcafb4f0ab2b9e6ec2e13f31e64eeafc5c80c7aea4",
+     "alone": "846d82be230c27d14ea8dd92e41b8ac978f4dd79360d8b8ed243bdafd718190b",
+     "stored-A": "12589b1c81279466b269472f181f30ede40604391d2cfefd5079c19bae5da15f",
+     "told-A": "b9477f6516e76c6bbc7bb3fc179de538ad561937d93841d1b5b42e863082583c"
+    },
+    "line-007": {
+     "stored": "e31931c43f17a035f7fcc349f022f4479cc1eadd7c488bbcff8110fa8e586c9e",
+     "said": "2606ffc84928a63f5a1c3cd3017d7c2801a7ba7f02c192cc1ea0ec3c5ea22469",
+     "told": "883393932098a7e5baa27736c2fc55aec755f13490ec74c648a03f9480b6ab94",
+     "alone": "263e1984142e117164d0a9f107d8a05ced56690948241c8729eefbe9cc3e0f12",
+     "stored-A": "1450051b103a1b111c57203d8b671405625c89e659b586510b177412a1187a5c",
+     "told-A": "81f3f7ff6e0bd00b66f3f9a9adcabf84897d9169ae47261b33ca83661822cfec"
+    },
+    "line-008": {
+     "stored": "1d2f46a941a6bc49ab57a0e8436651afbc7874a2de09006fba457b302bbae176",
+     "said": "94daa66e65ed4b296292d87289882352fde97d7e5bbb8ea3fc388302dc252ccf",
+     "told": "73925a0c3f9358c3e43275cec4fad5a694f5fa16bd3b434f7595f39c816bd912",
+     "alone": "e20a4b731f61ece7bfc23e1db7c5f1131f8b936c4f96bc14d1f603949d110534",
+     "stored-A": "96224d47d0ab29b9c43857744bbff43953f88306973622fac7653c8e32f21c51",
+     "told-A": "84eeb3a89e1b883ec1b90f9ef9492b8d7a564f88e66696d7c7280c72e330af94"
+    },
+    "line-009": {
+     "stored": "15696fc3eed025df85a30a8743a109aea1f9be53afa1615d9d648aa8b0bb3b11",
+     "said": "e5863a8fa9055a9b74ed893fd3a2c06ea5d4286d776aad9ffb56275602a0ad9e",
+     "told": "f646b50dfc6a94e170c5ed6968bdbfca45c80d091574500bf2ea08f8f35395c4",
+     "alone": "454d464c12938777a7c4bc36643533d0b50c1cae53d5fd4c4c5f075e4e092826",
+     "stored-A": "3b41e4ac89b2fad8e90934f84ee61b4745d456aad4457a98317abaaed10ad0df",
+     "told-A": "8b316079f561c8dedfb6f1b7527684d969a72c05ded695000b9f2c9210ac8104"
+    },
+    "line-010": {
+     "stored": "aefa8ce9cbb510b7c6112094ac0bb2dd5c116f1140cf58b72e24305e4df65bd4",
+     "said": "11ba677d01de054edcbb477c40f2a334977b469ab8bec8120559a06c8b6343b2",
+     "told": "89513476a846c78e48c183f828db0750b9f5aff26aeb6f283166b7c04ecda4a1",
+     "alone": "da3e16d765595bdae7ac233f1a606f8e662d0feea616bb390f8c3e19084382fb",
+     "stored-A": "ee266b3ddb84931120a487f7bf361b3bfd20dc2fb08b2b1d1a4834bca5ac1ac9",
+     "told-A": "d0a9cdae9d269e48e5cf6b623e0d1331b509d161676523c08f14bea79f572478"
+    },
+    "line-011": {
+     "stored": "a5125c520bbb3565d2cfc610c0caafa97bdfabc7a4e9efe7d204fb0d87c2330f",
+     "said": "ca26e3a63fff8105b1ef56b158b88c3f0ae4e5c8362df862c1cdafe7370c6c01",
+     "told": "42b66b6acf53d35640a73af270087452ea177033779dae1fa6b753a36eafa679",
+     "alone": "2c45ed5f9409ba0b44f5395b5cebe7292b3deb6952d77d6dbdbb8c62edd77001",
+     "stored-A": "3a5759f7da83c95846b9676a2a02c68d1fa0776e03b8e9c801ee9e1440853864",
+     "told-A": "6e5f233a28a86ea3bb3ce6e2efb886a49ec09ec8e846a1a28392e1f333580729"
+    },
+    "line-012": {
+     "stored": "b6286f366b3005c0759f73dd6740da13983291eb77b47de9eb962ee525e3378b",
+     "said": "be2c5feed70cb9682717337dcc56b9c6393c509c0eb5206d44211a335d5eed3b",
+     "told": "f52a3f7f19e977433532dfded7b8f1412da0350b648bdfedc6e0047d713855ef",
+     "alone": "c631da9c502bde664b46bb18d1fc6d012614d6159011688927d2687cbc95e8f7",
+     "stored-A": "315c8468f4357a03d306e532942e16941474d65d35226b1cbf45848cebc786c6",
+     "told-A": "a9da56f2cfbfd8f75e172fb0488fcd87c93e888e258b182671f4779a3f5adc19"
+    }
+   },
+   "mix": {
+    "line-001": {
+     "stored": "d3593fcea061e250c9fc43fba3247b577a1ea025e340220ab44bb99c7b45a5a5",
+     "said": "904b50f7c1609e3f5b601c351407e1ccfa078277865516439984a5aa80087c5e",
+     "told": "08040dba9c4bd662ac577989e61ee8753ba752d1d87ac2da06b3645e164b6705",
+     "alone": "1eb9bfdfb6ae5efd87fb6fa89bf2548c60fd8f7e006ecfee2bfbc0e8ecc654f3",
+     "stored-A": "5821fa497a527a269cd5754997ab1faaa6b5ab7b11b8328712f2f63c6c7d0c7f",
+     "told-A": "84011567029e94bca142ba0b94587973a4b8dfafcb0c63757448feece8baa661"
+    },
+    "line-005": {
+     "stored": "4814f463ee7a1269329e975c6b10626fd368a7fe244316653eb086bdb8f4c8bd",
+     "said": "2e51101afafa9d67a40c858a9d71d50d006718ddeed8752087c20d9db39d10a5",
+     "told": "4dc1e848726991ef5a14c1a0b019bca5d850722e857643cf3748a3ccc92cf8ff",
+     "alone": "629645f4199c416a13dc50bd5f399e9ed87ea3d906ef2ad9b3a61bdae561b050",
+     "stored-A": "1e78a21b01bfe718fe69b4e8be2d8144e1aa9d0cb62fa788e7a6925d75d5d391",
+     "told-A": "cccb1c38ca8ef2bdc1bbcbfcc929b73df9291619ae636d68675737e38f21d160"
+    },
+    "line-009": {
+     "stored": "b58016bab4ed35c758f9f018ba9be5dc4c7496acae859fa83aed6995233bfcdb",
+     "said": "91e87b10bb0ef1ab8813be460f6bba026f33b8ef09f086bf007bb1b1a6d2abbb",
+     "told": "e05e2d72cddd09a6276665122d343370bdc0745c959f96b2dbbede737bb0ce6a",
+     "alone": "cfbffe9d21c190d1bcf2c411043824a704edb42a59135c1d1169ab23410f1ff4",
+     "stored-A": "10674150b531b4121e2e42629b13509d7253c2b2f2ace15cd9fdadb300ea9702",
+     "told-A": "89b583c073c20eb8dec5272da70a785de893958b1f780e3768db5d5641211a4f"
+    }
+   },
+   "untrained": {
+    "line-001": {
+     "stored": "d46f8fa706cf24e934c49e7937ff6f3696bf582fbb1e11c2ee8e9b428b69f95b",
+     "told": "08316a54bfbfe6d3e9ef9297db64d5e2a099f2fb675e295e71a540512845bab1",
+     "stored-A": "215c32bd9253d0642358283c2fe3ecda715bd4ac5a88adf377fca16fddfa6951",
+     "told-A": "1dbc8d908c67daa9d4ae1c5d87eba805971f4a133ffbae06733aa10ee8ebea45"
+    },
+    "line-002": {
+     "stored": "973fd8534289767d00e307c4be4fd2d627032e9036a1c47f694329100c6a30b1",
+     "told": "bfdfffd11accafa7038c3c29520e7447a86d4253730cad6de659f15d02d88dce",
+     "stored-A": "acda05851a46c5f064be9211717de41b1b1a15d9bddb44fac8b951eae7db770f",
+     "told-A": "aa8d1938462de447bc29e4a1720eba02626fe92ba879ccae0014589ab6f807c8"
+    },
+    "line-003": {
+     "stored": "300c70a8679c50f48930bbc54ed1259b3ddb579279cb088b95fc8684ce81ea0f",
+     "told": "fdc399daed2499423722a72f1cd023e514e0517743c02f16bba80d458c82525e",
+     "stored-A": "515cfb3d93735a627afcedc2eab0e079c3998182faf0d73146d4cf4cf54b013e",
+     "told-A": "2122953582acf3921a639d12077eb23c5cf4a204861e878166fe60f56c5e070c"
+    },
+    "line-004": {
+     "stored": "eeb6365ea42a70b7f5597932796df8ce0ffdab13e8fe141d6ba91eee4bf1c8b5",
+     "told": "4b5ed06335685147ed184852a52e424c44bc4a30a0802aede2e6ef4cd0c397c3",
+     "stored-A": "fd132369b89167f1ff14b1b263efa82105db5592206864758aff8e060766ca73",
+     "told-A": "41adee73bb345e230e060d52f98794dbead4226bbc6a086a26447b842fa5bef2"
+    },
+    "line-005": {
+     "stored": "051ea0fb1ffc353baade1387eb3bf19a98f864ee584dedb8c2ce77e4e17fee3d",
+     "told": "1835e72b212d817ae2538a10632a1a48c7e23e164af6c4355dfe2ceb17f90f4f",
+     "stored-A": "2386a7b058eb15542d0a641f30fc0a091c40db47f9c4300b5d137f9c967a5933",
+     "told-A": "66b0426b4553b6225984738110e89a61c2a74262e649d8260692895bc6bf0e69"
+    },
+    "line-006": {
+     "stored": "4888d64913d38f7b631ccc7bd9052bca6ee5e472d656ee12a2e53bdf8f5f5d5a",
+     "told": "cb8f5e627a828749606919fcafb4f0ab2b9e6ec2e13f31e64eeafc5c80c7aea4",
+     "stored-A": "12589b1c81279466b269472f181f30ede40604391d2cfefd5079c19bae5da15f",
+     "told-A": "b9477f6516e76c6bbc7bb3fc179de538ad561937d93841d1b5b42e863082583c"
+    },
+    "line-007": {
+     "stored": "e31931c43f17a035f7fcc349f022f4479cc1eadd7c488bbcff8110fa8e586c9e",
+     "told": "883393932098a7e5baa27736c2fc55aec755f13490ec74c648a03f9480b6ab94",
+     "stored-A": "1450051b103a1b111c57203d8b671405625c89e659b586510b177412a1187a5c",
+     "told-A": "81f3f7ff6e0bd00b66f3f9a9adcabf84897d9169ae47261b33ca83661822cfec"
+    },
+    "line-008": {
+     "stored": "1d2f46a941a6bc49ab57a0e8436651afbc7874a2de09006fba457b302bbae176",
+     "told": "73925a0c3f9358c3e43275cec4fad5a694f5fa16bd3b434f7595f39c816bd912",
+     "stored-A": "96224d47d0ab29b9c43857744bbff43953f88306973622fac7653c8e32f21c51",
+     "told-A": "84eeb3a89e1b883ec1b90f9ef9492b8d7a564f88e66696d7c7280c72e330af94"
+    },
+    "line-009": {
+     "stored": "15696fc3eed025df85a30a8743a109aea1f9be53afa1615d9d648aa8b0bb3b11",
+     "told": "f646b50dfc6a94e170c5ed6968bdbfca45c80d091574500bf2ea08f8f35395c4",
+     "stored-A": "3b41e4ac89b2fad8e90934f84ee61b4745d456aad4457a98317abaaed10ad0df",
+     "told-A": "8b316079f561c8dedfb6f1b7527684d969a72c05ded695000b9f2c9210ac8104"
+    },
+    "line-010": {
+     "stored": "aefa8ce9cbb510b7c6112094ac0bb2dd5c116f1140cf58b72e24305e4df65bd4",
+     "told": "89513476a846c78e48c183f828db0750b9f5aff26aeb6f283166b7c04ecda4a1",
+     "stored-A": "ee266b3ddb84931120a487f7bf361b3bfd20dc2fb08b2b1d1a4834bca5ac1ac9",
+     "told-A": "d0a9cdae9d269e48e5cf6b623e0d1331b509d161676523c08f14bea79f572478"
+    },
+    "line-011": {
+     "stored": "a5125c520bbb3565d2cfc610c0caafa97bdfabc7a4e9efe7d204fb0d87c2330f",
+     "told": "42b66b6acf53d35640a73af270087452ea177033779dae1fa6b753a36eafa679",
+     "stored-A": "3a5759f7da83c95846b9676a2a02c68d1fa0776e03b8e9c801ee9e1440853864",
+     "told-A": "6e5f233a28a86ea3bb3ce6e2efb886a49ec09ec8e846a1a28392e1f333580729"
+    },
+    "line-012": {
+     "stored": "b6286f366b3005c0759f73dd6740da13983291eb77b47de9eb962ee525e3378b",
+     "told": "f52a3f7f19e977433532dfded7b8f1412da0350b648bdfedc6e0047d713855ef",
+     "stored-A": "315c8468f4357a03d306e532942e16941474d65d35226b1cbf45848cebc786c6",
+     "told-A": "a9da56f2cfbfd8f75e172fb0488fcd87c93e888e258b182671f4779a3f5adc19"
+    }
+   }
+  },
+  "1.5B": {
+   "again": {
+    "line-001": {
+     "facts": "6f26ea74a318be3a9adfb1d333ef75ca594af2d056946ccb2e700eec5ac87954"
+    }
+   },
+   "near": {
+    "line-001": {
+     "stored": "d46f8fa706cf24e934c49e7937ff6f3696bf582fbb1e11c2ee8e9b428b69f95b",
+     "said": "929257e4e98649a1b9db804f211a80514ac7072260fa20f045cdf67c7b7089bf",
+     "told": "08316a54bfbfe6d3e9ef9297db64d5e2a099f2fb675e295e71a540512845bab1",
+     "alone": "cb4f27e983379e288f9bdc19bab2bbd11f71ebef88a241bd853c88b5284852a2",
+     "stored-A": "215c32bd9253d0642358283c2fe3ecda715bd4ac5a88adf377fca16fddfa6951",
+     "told-A": "1dbc8d908c67daa9d4ae1c5d87eba805971f4a133ffbae06733aa10ee8ebea45"
+    },
+    "line-002": {
+     "stored": "973fd8534289767d00e307c4be4fd2d627032e9036a1c47f694329100c6a30b1",
+     "said": "1513d5b1fa9e37b92324e0fe48b96ae12a157d099f439a4696951dd65b0cb883",
+     "told": "bfdfffd11accafa7038c3c29520e7447a86d4253730cad6de659f15d02d88dce",
+     "alone": "3db861a067d30603609cc6104c629fec7c0bffa47166ae08ba3c25ba4192840d",
+     "stored-A": "acda05851a46c5f064be9211717de41b1b1a15d9bddb44fac8b951eae7db770f",
+     "told-A": "aa8d1938462de447bc29e4a1720eba02626fe92ba879ccae0014589ab6f807c8"
+    },
+    "line-003": {
+     "stored": "300c70a8679c50f48930bbc54ed1259b3ddb579279cb088b95fc8684ce81ea0f",
+     "said": "081df876440166328476fa540d4af0cbac2f1a6544b797ad181da7297a928ca7",
+     "told": "fdc399daed2499423722a72f1cd023e514e0517743c02f16bba80d458c82525e",
+     "alone": "5aa61a20c8df8384db7d49e133c1638d82a0a68c5b98d329034f00c3a39fe1eb",
+     "stored-A": "515cfb3d93735a627afcedc2eab0e079c3998182faf0d73146d4cf4cf54b013e",
+     "told-A": "2122953582acf3921a639d12077eb23c5cf4a204861e878166fe60f56c5e070c"
+    },
+    "line-004": {
+     "stored": "eeb6365ea42a70b7f5597932796df8ce0ffdab13e8fe141d6ba91eee4bf1c8b5",
+     "said": "e8429bfa249a04f0dc4ff93b1e67594c9849cfa53ff5bec306cd9ecec101abd7",
+     "told": "4b5ed06335685147ed184852a52e424c44bc4a30a0802aede2e6ef4cd0c397c3",
+     "alone": "841470f4f1409632309bd850ff8f69cc8ec2028520120c1b41d506071ea44f2e",
+     "stored-A": "fd132369b89167f1ff14b1b263efa82105db5592206864758aff8e060766ca73",
+     "told-A": "41adee73bb345e230e060d52f98794dbead4226bbc6a086a26447b842fa5bef2"
+    },
+    "line-005": {
+     "stored": "051ea0fb1ffc353baade1387eb3bf19a98f864ee584dedb8c2ce77e4e17fee3d",
+     "said": "5cb1c3974273b4d6995d6fb04bf11cce4e7a11581157fef5ca1be6d1578bf848",
+     "told": "1835e72b212d817ae2538a10632a1a48c7e23e164af6c4355dfe2ceb17f90f4f",
+     "alone": "f60f3eaaf5154f3326fbbfc7681e0a0f28694d38b5e9cd9d64daf867ab105e56",
+     "stored-A": "2386a7b058eb15542d0a641f30fc0a091c40db47f9c4300b5d137f9c967a5933",
+     "told-A": "66b0426b4553b6225984738110e89a61c2a74262e649d8260692895bc6bf0e69"
+    },
+    "line-006": {
+     "stored": "4888d64913d38f7b631ccc7bd9052bca6ee5e472d656ee12a2e53bdf8f5f5d5a",
+     "said": "c2742e57e0606aa135af6bbe33c73e39f326a2393dc2e1d250a89d9a71ddf21d",
+     "told": "cb8f5e627a828749606919fcafb4f0ab2b9e6ec2e13f31e64eeafc5c80c7aea4",
+     "alone": "846d82be230c27d14ea8dd92e41b8ac978f4dd79360d8b8ed243bdafd718190b",
+     "stored-A": "12589b1c81279466b269472f181f30ede40604391d2cfefd5079c19bae5da15f",
+     "told-A": "b9477f6516e76c6bbc7bb3fc179de538ad561937d93841d1b5b42e863082583c"
+    },
+    "line-007": {
+     "stored": "e31931c43f17a035f7fcc349f022f4479cc1eadd7c488bbcff8110fa8e586c9e",
+     "said": "2606ffc84928a63f5a1c3cd3017d7c2801a7ba7f02c192cc1ea0ec3c5ea22469",
+     "told": "883393932098a7e5baa27736c2fc55aec755f13490ec74c648a03f9480b6ab94",
+     "alone": "263e1984142e117164d0a9f107d8a05ced56690948241c8729eefbe9cc3e0f12",
+     "stored-A": "1450051b103a1b111c57203d8b671405625c89e659b586510b177412a1187a5c",
+     "told-A": "81f3f7ff6e0bd00b66f3f9a9adcabf84897d9169ae47261b33ca83661822cfec"
+    },
+    "line-008": {
+     "stored": "1d2f46a941a6bc49ab57a0e8436651afbc7874a2de09006fba457b302bbae176",
+     "said": "94daa66e65ed4b296292d87289882352fde97d7e5bbb8ea3fc388302dc252ccf",
+     "told": "73925a0c3f9358c3e43275cec4fad5a694f5fa16bd3b434f7595f39c816bd912",
+     "alone": "e20a4b731f61ece7bfc23e1db7c5f1131f8b936c4f96bc14d1f603949d110534",
+     "stored-A": "96224d47d0ab29b9c43857744bbff43953f88306973622fac7653c8e32f21c51",
+     "told-A": "84eeb3a89e1b883ec1b90f9ef9492b8d7a564f88e66696d7c7280c72e330af94"
+    },
+    "line-009": {
+     "stored": "15696fc3eed025df85a30a8743a109aea1f9be53afa1615d9d648aa8b0bb3b11",
+     "said": "ceee0cbd03b0567376c94e5c571cfcfdbc81ec2f28bcf4cd90b5ad022193aa4a",
+     "told": "f646b50dfc6a94e170c5ed6968bdbfca45c80d091574500bf2ea08f8f35395c4",
+     "alone": "454d464c12938777a7c4bc36643533d0b50c1cae53d5fd4c4c5f075e4e092826",
+     "stored-A": "3b41e4ac89b2fad8e90934f84ee61b4745d456aad4457a98317abaaed10ad0df",
+     "told-A": "8b316079f561c8dedfb6f1b7527684d969a72c05ded695000b9f2c9210ac8104"
+    },
+    "line-010": {
+     "stored": "aefa8ce9cbb510b7c6112094ac0bb2dd5c116f1140cf58b72e24305e4df65bd4",
+     "said": "a4b972d85d35bc7f1ee030bbabb71270928b3bc48744b3780d24d8a6c0bbb89f",
+     "told": "89513476a846c78e48c183f828db0750b9f5aff26aeb6f283166b7c04ecda4a1",
+     "alone": "da3e16d765595bdae7ac233f1a606f8e662d0feea616bb390f8c3e19084382fb",
+     "stored-A": "ee266b3ddb84931120a487f7bf361b3bfd20dc2fb08b2b1d1a4834bca5ac1ac9",
+     "told-A": "d0a9cdae9d269e48e5cf6b623e0d1331b509d161676523c08f14bea79f572478"
+    },
+    "line-011": {
+     "stored": "a5125c520bbb3565d2cfc610c0caafa97bdfabc7a4e9efe7d204fb0d87c2330f",
+     "said": "ca26e3a63fff8105b1ef56b158b88c3f0ae4e5c8362df862c1cdafe7370c6c01",
+     "told": "42b66b6acf53d35640a73af270087452ea177033779dae1fa6b753a36eafa679",
+     "alone": "2c45ed5f9409ba0b44f5395b5cebe7292b3deb6952d77d6dbdbb8c62edd77001",
+     "stored-A": "3a5759f7da83c95846b9676a2a02c68d1fa0776e03b8e9c801ee9e1440853864",
+     "told-A": "6e5f233a28a86ea3bb3ce6e2efb886a49ec09ec8e846a1a28392e1f333580729"
+    },
+    "line-012": {
+     "stored": "b6286f366b3005c0759f73dd6740da13983291eb77b47de9eb962ee525e3378b",
+     "said": "1b9d84571045731a6b5487d5f847b04f3f13835c11677d6ae06e35f6959a9afb",
+     "told": "f52a3f7f19e977433532dfded7b8f1412da0350b648bdfedc6e0047d713855ef",
+     "alone": "c631da9c502bde664b46bb18d1fc6d012614d6159011688927d2687cbc95e8f7",
+     "stored-A": "315c8468f4357a03d306e532942e16941474d65d35226b1cbf45848cebc786c6",
+     "told-A": "a9da56f2cfbfd8f75e172fb0488fcd87c93e888e258b182671f4779a3f5adc19"
+    }
+   },
+   "mix": {
+    "line-001": {
+     "stored": "d3593fcea061e250c9fc43fba3247b577a1ea025e340220ab44bb99c7b45a5a5",
+     "said": "384180265113849e9b262c3e8e3941ad19e288c5b41d9e77e43584a4661a8a21",
+     "told": "08040dba9c4bd662ac577989e61ee8753ba752d1d87ac2da06b3645e164b6705",
+     "alone": "1eb9bfdfb6ae5efd87fb6fa89bf2548c60fd8f7e006ecfee2bfbc0e8ecc654f3",
+     "stored-A": "5821fa497a527a269cd5754997ab1faaa6b5ab7b11b8328712f2f63c6c7d0c7f",
+     "told-A": "84011567029e94bca142ba0b94587973a4b8dfafcb0c63757448feece8baa661"
+    },
+    "line-005": {
+     "stored": "4814f463ee7a1269329e975c6b10626fd368a7fe244316653eb086bdb8f4c8bd",
+     "said": "e688f39e03cfe0fbe1e7b9a9fc1c308b48fbf1d68bac3f43f0f628df72ea0d44",
+     "told": "4dc1e848726991ef5a14c1a0b019bca5d850722e857643cf3748a3ccc92cf8ff",
+     "alone": "629645f4199c416a13dc50bd5f399e9ed87ea3d906ef2ad9b3a61bdae561b050",
+     "stored-A": "1e78a21b01bfe718fe69b4e8be2d8144e1aa9d0cb62fa788e7a6925d75d5d391",
+     "told-A": "cccb1c38ca8ef2bdc1bbcbfcc929b73df9291619ae636d68675737e38f21d160"
+    },
+    "line-009": {
+     "stored": "b58016bab4ed35c758f9f018ba9be5dc4c7496acae859fa83aed6995233bfcdb",
+     "said": "5574048980855b3e6640686cfb52b012dcbf02b56f8b4707c3252467fc7e08a4",
+     "told": "e05e2d72cddd09a6276665122d343370bdc0745c959f96b2dbbede737bb0ce6a",
+     "alone": "cfbffe9d21c190d1bcf2c411043824a704edb42a59135c1d1169ab23410f1ff4",
+     "stored-A": "10674150b531b4121e2e42629b13509d7253c2b2f2ace15cd9fdadb300ea9702",
+     "told-A": "89b583c073c20eb8dec5272da70a785de893958b1f780e3768db5d5641211a4f"
+    }
+   },
+   "untrained": {
+    "line-001": {
+     "stored": "d46f8fa706cf24e934c49e7937ff6f3696bf582fbb1e11c2ee8e9b428b69f95b",
+     "told": "08316a54bfbfe6d3e9ef9297db64d5e2a099f2fb675e295e71a540512845bab1",
+     "stored-A": "215c32bd9253d0642358283c2fe3ecda715bd4ac5a88adf377fca16fddfa6951",
+     "told-A": "1dbc8d908c67daa9d4ae1c5d87eba805971f4a133ffbae06733aa10ee8ebea45"
+    },
+    "line-002": {
+     "stored": "973fd8534289767d00e307c4be4fd2d627032e9036a1c47f694329100c6a30b1",
+     "told": "bfdfffd11accafa7038c3c29520e7447a86d4253730cad6de659f15d02d88dce",
+     "stored-A": "acda05851a46c5f064be9211717de41b1b1a15d9bddb44fac8b951eae7db770f",
+     "told-A": "aa8d1938462de447bc29e4a1720eba02626fe92ba879ccae0014589ab6f807c8"
+    },
+    "line-003": {
+     "stored": "300c70a8679c50f48930bbc54ed1259b3ddb579279cb088b95fc8684ce81ea0f",
+     "told": "fdc399daed2499423722a72f1cd023e514e0517743c02f16bba80d458c82525e",
+     "stored-A": "515cfb3d93735a627afcedc2eab0e079c3998182faf0d73146d4cf4cf54b013e",
+     "told-A": "2122953582acf3921a639d12077eb23c5cf4a204861e878166fe60f56c5e070c"
+    },
+    "line-004": {
+     "stored": "eeb6365ea42a70b7f5597932796df8ce0ffdab13e8fe141d6ba91eee4bf1c8b5",
+     "told": "4b5ed06335685147ed184852a52e424c44bc4a30a0802aede2e6ef4cd0c397c3",
+     "stored-A": "fd132369b89167f1ff14b1b263efa82105db5592206864758aff8e060766ca73",
+     "told-A": "41adee73bb345e230e060d52f98794dbead4226bbc6a086a26447b842fa5bef2"
+    },
+    "line-005": {
+     "stored": "051ea0fb1ffc353baade1387eb3bf19a98f864ee584dedb8c2ce77e4e17fee3d",
+     "told": "1835e72b212d817ae2538a10632a1a48c7e23e164af6c4355dfe2ceb17f90f4f",
+     "stored-A": "2386a7b058eb15542d0a641f30fc0a091c40db47f9c4300b5d137f9c967a5933",
+     "told-A": "66b0426b4553b6225984738110e89a61c2a74262e649d8260692895bc6bf0e69"
+    },
+    "line-006": {
+     "stored": "4888d64913d38f7b631ccc7bd9052bca6ee5e472d656ee12a2e53bdf8f5f5d5a",
+     "told": "cb8f5e627a828749606919fcafb4f0ab2b9e6ec2e13f31e64eeafc5c80c7aea4",
+     "stored-A": "12589b1c81279466b269472f181f30ede40604391d2cfefd5079c19bae5da15f",
+     "told-A": "b9477f6516e76c6bbc7bb3fc179de538ad561937d93841d1b5b42e863082583c"
+    },
+    "line-007": {
+     "stored": "e31931c43f17a035f7fcc349f022f4479cc1eadd7c488bbcff8110fa8e586c9e",
+     "told": "883393932098a7e5baa27736c2fc55aec755f13490ec74c648a03f9480b6ab94",
+     "stored-A": "1450051b103a1b111c57203d8b671405625c89e659b586510b177412a1187a5c",
+     "told-A": "81f3f7ff6e0bd00b66f3f9a9adcabf84897d9169ae47261b33ca83661822cfec"
+    },
+    "line-008": {
+     "stored": "1d2f46a941a6bc49ab57a0e8436651afbc7874a2de09006fba457b302bbae176",
+     "told": "73925a0c3f9358c3e43275cec4fad5a694f5fa16bd3b434f7595f39c816bd912",
+     "stored-A": "96224d47d0ab29b9c43857744bbff43953f88306973622fac7653c8e32f21c51",
+     "told-A": "84eeb3a89e1b883ec1b90f9ef9492b8d7a564f88e66696d7c7280c72e330af94"
+    },
+    "line-009": {
+     "stored": "15696fc3eed025df85a30a8743a109aea1f9be53afa1615d9d648aa8b0bb3b11",
+     "told": "f646b50dfc6a94e170c5ed6968bdbfca45c80d091574500bf2ea08f8f35395c4",
+     "stored-A": "3b41e4ac89b2fad8e90934f84ee61b4745d456aad4457a98317abaaed10ad0df",
+     "told-A": "8b316079f561c8dedfb6f1b7527684d969a72c05ded695000b9f2c9210ac8104"
+    },
+    "line-010": {
+     "stored": "aefa8ce9cbb510b7c6112094ac0bb2dd5c116f1140cf58b72e24305e4df65bd4",
+     "told": "89513476a846c78e48c183f828db0750b9f5aff26aeb6f283166b7c04ecda4a1",
+     "stored-A": "ee266b3ddb84931120a487f7bf361b3bfd20dc2fb08b2b1d1a4834bca5ac1ac9",
+     "told-A": "d0a9cdae9d269e48e5cf6b623e0d1331b509d161676523c08f14bea79f572478"
+    },
+    "line-011": {
+     "stored": "a5125c520bbb3565d2cfc610c0caafa97bdfabc7a4e9efe7d204fb0d87c2330f",
+     "told": "42b66b6acf53d35640a73af270087452ea177033779dae1fa6b753a36eafa679",
+     "stored-A": "3a5759f7da83c95846b9676a2a02c68d1fa0776e03b8e9c801ee9e1440853864",
+     "told-A": "6e5f233a28a86ea3bb3ce6e2efb886a49ec09ec8e846a1a28392e1f333580729"
+    },
+    "line-012": {
+     "stored": "b6286f366b3005c0759f73dd6740da13983291eb77b47de9eb962ee525e3378b",
+     "told": "f52a3f7f19e977433532dfded7b8f1412da0350b648bdfedc6e0047d713855ef",
+     "stored-A": "315c8468f4357a03d306e532942e16941474d65d35226b1cbf45848cebc786c6",
+     "told-A": "a9da56f2cfbfd8f75e172fb0488fcd87c93e888e258b182671f4779a3f5adc19"
+    }
+   }
+  }
+ },
+ "adapters": {
+  "3B": {
+   "near": {
+    "line-001": "f7870c6b9621bcc8f25c78255af849bcd25cd5ea08a4fee103f80298d4b74429",
+    "line-002": "c93c040c2e5a5839e8c7a969a1964d1bce5ce9f71787eb0f326d2725868464e4",
+    "line-003": "b6a7b1053fb4399b80d8c534aa413eb071ea7a7a4aa567bb322abcff79ed990c",
+    "line-004": "ad442045419327011246ddebe5772a1a7dcc8ee30cb2a495be697545ea168484",
+    "line-005": "dd0ae67e4761f2b7103ab1b7af8d2a1387f648e55d291ce3d78bf7e2cffac4d7",
+    "line-006": "360a4b72029834e40f5fb9451f4a5de5296dda1b346eadc25c6b73ba0c234765",
+    "line-007": "b1554a6104ced14986436657807d6ea22993e0d9d16ff68bbf1ce14d2fa64ba3",
+    "line-008": "c597a02386bf1cdaa37c13340486ad5ec5bf524f9137d3675be131ec165060c4",
+    "line-009": "d6df246b135d60ab9c0d98da1bdb7637478a42c5aa3e7ab6be110e26fb0b4464",
+    "line-010": "e1e12533ce2c66f3b1d9916f73b72114499335dc0529bcd273d6116c48952308",
+    "line-011": "20503fc66481ced87692290f5c33d968983c2af8e7463136613c2c52d2bffe22",
+    "line-012": "e4e34389a674318c38a1882a58818e3e00786acca9a2f2ad65b31b920b742ebf"
+   },
+   "mix": {
+    "line-001": "10cbde3d0012368448cf76a022f2cce3896af1897513a191991f5880e3912949",
+    "line-005": "4e03f6329b9bc5a07f6805ce4055ae34fb604a33e3c006b8466360ff4f4e56fe",
+    "line-009": "0beb9abcd960d0abe4fb2b482f2e1a77d19b5d794a4265862758d4161ab83f7b"
+   }
+  },
+  "1.5B": {
+   "near": {
+    "line-001": "81d949107c63685b6a5dce7a177fa66b52f9eb3ef927a2052d688f43c9c60a57",
+    "line-002": "4623ff2282f6af755681ca58e5cbe28d43a73be6fddae99fdcacc090c7b71b10",
+    "line-003": "d6fd3c5c1846ba0d068965df4ed7f97f4bc2dd49768fe13842516b0fd0bf4ec3",
+    "line-004": "3a6af5c4f3c508e1a70f7e997142d92f93521afb8f9428e010ce958f079515f1",
+    "line-005": "9d7e99b59683cba643050289516802223474746154316ebca29c3026df714115",
+    "line-006": "73d201c4f36173c093ef21b34ea2f2125c0154fad82a12756bf0191c5831477b",
+    "line-007": "af5429e9ff351e232158817614007fc0fe1604b6358037ab0982634c4e3ecbe1",
+    "line-008": "4749ee055ff55f7ceb40df5ca0a8ae3d02cd06872f2391d3814b078e48ff6dd0",
+    "line-009": "723d89f3f164e1b74f0c379d4542d9a3fab1c8f7b1c294140c928248a061fd4f",
+    "line-010": "31fc919bbdaf17983d316ad6bca1e6856de0059ae803da7c3c09816efa3f6fb8",
+    "line-011": "c8494d743f01a66289e2c3f37264566bf19738b209feb8cf7d461378c24064e3",
+    "line-012": "ec4d766a7ef2279d3cb7a19e6030634e110433800439b71491157de60b7079d6"
+   },
+   "mix": {
+    "line-001": "32b2d2ba285b0c56edf4833b28e1c783e99926c976d56d71243b67986dc8c5ec",
+    "line-005": "2451e9116a17a80dd0d68b3c91b80cbcfec905ce2ba70ce5379840d7446ef9ea",
+    "line-009": "3584dfe9334c1276940566dc2eb845f1ddcc55df0a254125d92b6bb708a02dcb"
+   }
+  }
+ },
+ "published": {
+  "3B": {
+   "near": {
+    "line-001": "b81fa325122f49e8a2a30c12b53a0ed772ee4ebfea69e0c8d3da726f03e51810",
+    "line-002": "8d27d80022a621e2a5ad2ac4fd74eb608cdf14012ba4d693821d4e33a6b8c1c2",
+    "line-003": "d64f1337c3551a6b9d28d1fc7b1d52b406238b602f2f3414930d91c834dcfc09",
+    "line-004": "65f22244ad7a608a3934ae61e96a0298bd50281f830850dd39c44073a53994eb",
+    "line-005": "a5c3f31fd3755fdd4c51d409914d13993c55ea274e7dc6b89b8a52b2836069f8",
+    "line-006": "00cd91e7f50002f3573f9f88a0ecd86eba212d60bf4b6f0ac6b5392629ce5e39",
+    "line-007": "46222ab8951a67d1df736c233d9e474c56260717c3135d152c0881ddc8807bce",
+    "line-008": "1a066bd0111279278dfd83e29a3df4d53848968cd8ebbcfb692223a890db1919",
+    "line-009": "0e06b5346a49a9dc5dd1af825b63cb0a8d2af5761601334231ff3638aa7252f3",
+    "line-010": "5cb3d6314e4347b0c424973a7abe39c88faf0381f2543a241bffe1d438563a7e",
+    "line-011": "39810af5502733fc4c0038a39284165cba34f5318be165c68c6cf357b1213ee9",
+    "line-012": "55a7c15f6eae9e38a0c0cfc6ef83d8d633e46fe03e6c5fc406f5c1ceeb63cfb3"
+   },
+   "mix": {
+    "line-001": "680e18dd5dd3df68c680e2778eabd16b1d000d6c35d8c7ccd0fe79ddc1f768c3",
+    "line-005": "4f9ea0ca10e83018f87c376fd1aeb80749cce16bffa26ea9352e9d8b7f0d3ff0",
+    "line-009": "bb4682f24abbc44c3ac95c4f85c88660de7b64ba86922ff2dbe16ec59fd4c3a9"
+   }
+  },
+  "1.5B": {
+   "near": {
+    "line-001": "bb6bf115298057ffaa070f8a1e714435f98d18f8741ebb42bf3d4de16827276b",
+    "line-002": "753ca09c5b911bd21a1322892ffb94971367046aaf71d8758f7bf20d07839459",
+    "line-003": "7dff073b7108fdd442f341f613cb8511bc6bba1710a6ec829637c895bb8fd796",
+    "line-004": "b81ecabb88bdc26cfeb4e4cd1bc4d9c42a927bad5f67c7822a5420b0adf2ccc2",
+    "line-005": "d098191e1f30ae20d0d898565d43e54d5317eba78b518d34366c44c4b7dcece0",
+    "line-006": "72246db1dec79d4ebaac154af8ff7ad58b2dbffa16634696a075ef472210ebec",
+    "line-007": "30ff54c4719a99dac100533b7a3cf34f2f5e0a8fa6812d5e69074ec6001bdf18",
+    "line-008": "da9cc9d06038826ce65f6febe2cf840265776c3d209c92282cee9e2829b34ffd",
+    "line-009": "e4742e84d2b7baf0ee0265922d74c2d7940228f73cf2f95bd794c1b323088b5a",
+    "line-010": "fd0fe747e15bb3bf6106c7802a4e297b8c15ab991b800cf939ca3bdefaff3716",
+    "line-011": "197f918ae4fca7da7cffb3f132e0825e1d56f33f3297be310045b386ef9601c3",
+    "line-012": "8783b14719a6a0c6effe5dba110fd82cfcafc95973e963bd3f70a4a99c69f4f1"
+   },
+   "mix": {
+    "line-001": "f603035c8819c28286e3bca457fc4098855fb58d069e4a4d62c7794fcf62b872",
+    "line-005": "c5a86de45a59284091ed18342132c5503fb520237ee486b59cbb490977e29216",
+    "line-009": "dce97f85e5fc33d5a9fb9fb3da913af8d68ac2684705895987b46a5fe848612f"
+   }
+  }
+ },
+ "choice": {
+  "shares": {
+   "3B": {
+    "letter": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "capitals": [
+     0.8854166666666666,
+     0.8541666666666666,
+     0.8645833333333334
+    ],
+    "yes or no": [
+     0.03125,
+     0.03125,
+     0.08333333333333333
+    ],
+    "whose": [
+     0.03125,
+     0.7291666666666666,
+     0.9583333333333334
+    ],
+    "gap": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   },
+   "1.5B": {
+    "letter": [
+     0.9895833333333334,
+     0.96875,
+     1.0
+    ],
+    "capitals": [
+     0.84375,
+     0.8645833333333334,
+     0.15625
+    ],
+    "yes or no": [
+     0.5,
+     0.3020833333333333,
+     0.84375
+    ],
+    "whose": [
+     0.07291666666666667,
+     0.4270833333333333,
+     0.75
+    ],
+    "gap": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "answers": {
+   "3B": "5f066c67ef05fa973135748f9b40dfeb4cfa05e82e9dba8c9547567ecd195a8f",
+   "1.5B": "9df211b42af998a9af928e2870679a6c0b8ae01a8e38a296444b078b2aed4a60"
+  }
+ }
+}
