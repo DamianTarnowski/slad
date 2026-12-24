@@ -1,0 +1,43 @@
+ANSWERED 1.5B again line-001 1728 answers in 45 s 20:03:02
+ANSWERED 1.5B untrained  216 answers in 15 s 20:03:16
+ANSWERED 1.5B many line-001 360 answers in 10 s 20:03:27
+ANSWERED 1.5B many line-002 360 answers in 10 s 20:03:36
+ANSWERED 1.5B many line-003 360 answers in 10 s 20:03:46
+ANSWERED 1.5B many line-004 360 answers in 9 s 20:03:55
+ANSWERED 1.5B many line-005 360 answers in 9 s 20:04:04
+ANSWERED 1.5B many line-006 360 answers in 9 s 20:04:13
+ANSWERED 1.5B mix line-001 720 answers in 30 s 20:04:43
+ANSWERED 1.5B mix line-005 720 answers in 26 s 20:05:10
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-near/line-001 in 474.3 s (training 324.0 s), last losses {'B': 0.1187, 'C': 0.045, 'D': 0.0039, 'D+': 0.0146, 'D-': 0.0235, 'grad': 3.364}
+TRAINED 1.5B guard-near line-001 20:13:15
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-near/line-002 in 475.5 s (training 335.3 s), last losses {'B': 0.1234, 'C': 0.0019, 'D': 0.0301, 'D+': 0.0006, 'D-': 0.0004, 'grad': 1.445}
+finished /root/out21/runs/1.5B/guard-near/line-003 in 488.1 s (training 340.3 s), last losses {'B': 0.1181, 'C': 0.0466, 'D': 0.0319, 'D+': 0.0006, 'D-': 0.0007, 'grad': 3.924}
+finished /root/out21/runs/1.5B/guard-near/line-004 in 478.1 s (training 326.3 s), last losses {'B': 0.2079, 'C': 0.0227, 'D': 0.0183, 'D+': 0.0234, 'D-': 0.0026, 'grad': 2.935}
+finished /root/out21/runs/1.5B/guard-near/line-005 in 450.2 s (training 308.3 s), last losses {'B': 0.1031, 'C': 0.0013, 'D': 0.0406, 'D+': 0.0012, 'D-': 0.0139, 'grad': 3.585}
+finished /root/out21/runs/1.5B/guard-near/line-006 in 485.9 s (training 342.0 s), last losses {'B': 0.3676, 'C': 0.0019, 'D': 0.0068, 'D+': 0.0028, 'D-': 0.0319, 'grad': 3.958}
+TRAINED 1.5B guard-near line-002, line-003, line-004, line-005, line-006 20:53:03
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-far/line-001 in 450.7 s (training 303.1 s), last losses {'B': 0.005, 'C': 0.035, 'D': 0.0006, 'D+': 0.0425, 'D-': 0.0146, 'grad': 3.318}
+TRAINED 1.5B guard-far line-001 21:00:45
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-far/line-002 in 459.0 s (training 323.8 s), last losses {'B': 0.1004, 'C': 0.0018, 'D': 0.015, 'D+': 0.0011, 'D-': 0.0003, 'grad': 1.158}
+finished /root/out21/runs/1.5B/guard-far/line-003 in 478.3 s (training 338.1 s), last losses {'B': 0.1253, 'C': 0.0094, 'D': 0.0005, 'D+': 0.0352, 'D-': 0.0008, 'grad': 5.302}
+finished /root/out21/runs/1.5B/guard-far/line-004 in 477.0 s (training 328.1 s), last losses {'B': 0.002, 'C': 0.018, 'D': 0.0072, 'D+': 0.0104, 'D-': 0.0005, 'grad': 1.844}
+finished /root/out21/runs/1.5B/guard-far/line-005 in 313.4 s (training 222.4 s), last losses {'B': 0.1056, 'C': 0.0005, 'D': 0.0249, 'D+': 0.001, 'D-': 0.0059, 'grad': 2.558}
+finished /root/out21/runs/1.5B/guard-far/line-006 in 310.7 s (training 224.3 s), last losses {'B': 0.0337, 'C': 0.0114, 'D': 0.009, 'D+': 0.005, 'D-': 0.0021, 'grad': 2.448}
+TRAINED 1.5B guard-far line-002, line-003, line-004, line-005, line-006 21:34:55
+ANSWERED 1.5B near line-001 2088 answers in 37 s 21:35:41
+ANSWERED 1.5B near line-002 2088 answers in 38 s 21:36:19
+ANSWERED 1.5B near line-003 2088 answers in 37 s 21:36:56
+ANSWERED 1.5B near line-004 2088 answers in 38 s 21:37:34
+ANSWERED 1.5B near line-005 2088 answers in 48 s 21:38:22
+ANSWERED 1.5B near line-006 2088 answers in 38 s 21:39:00
+ANSWERED 1.5B far line-001 2088 answers in 43 s 21:39:43
+ANSWERED 1.5B far line-002 2088 answers in 39 s 21:40:22
+ANSWERED 1.5B far line-003 2088 answers in 35 s 21:40:57
+ANSWERED 1.5B far line-004 2088 answers in 35 s 21:41:32
+ANSWERED 1.5B far line-005 2088 answers in 40 s 21:42:12
+ANSWERED 1.5B far line-006 2088 answers in 34 s 21:42:46
+ALL DONE 1.5B line-001 line-002 line-003 line-004 line-005 line-006 21:42:47

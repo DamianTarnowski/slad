@@ -1,0 +1,8 @@
+AGAIN begins 20:29:28
+AGAIN ended 0 20:37:17
+ANOTHER ADAPTER than in E17, 1.5B, arm many, line 1, but THE SAME TEXT of all usual answers
+START af36eb8eb37bec3183b5f064d0de2897df05e564 1.5B:7-12 20:37:29
+/root/run21.sh: line 9: /root/log/run21-1.5B-7-12.txt: No such file or directory
+1.5B:7-12 ended 21:38:07
+trainings 12, answered 19
+END 21:38:07

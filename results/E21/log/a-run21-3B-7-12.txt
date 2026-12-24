@@ -1,0 +1,40 @@
+ANSWERED 3B many line-007 360 answers in 11 s 19:49:40
+ANSWERED 3B many line-008 360 answers in 10 s 19:49:49
+ANSWERED 3B many line-009 360 answers in 19 s 19:50:08
+ANSWERED 3B many line-010 360 answers in 10 s 19:50:18
+ANSWERED 3B many line-011 360 answers in 10 s 19:50:27
+ANSWERED 3B many line-012 360 answers in 18 s 19:50:45
+ANSWERED 3B mix line-009 720 answers in 63 s 19:51:48
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-near/line-007 in 470.3 s (training 327.0 s), last losses {'B': 0.09, 'C': 0.0029, 'D': 0.0005, 'grad': 1.683}
+TRAINED 3B fixed-near line-007 19:59:54
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-near/line-008 in 578.2 s (training 348.8 s), last losses {'B': 0.0856, 'C': 0.0017, 'D': 0.0008, 'grad': 1.62}
+finished /root/out21/runs/3B/fixed-near/line-009 in 682.2 s (training 464.5 s), last losses {'B': 0.1173, 'C': 0.0062, 'D': 0.0177, 'grad': 2.818}
+finished /root/out21/runs/3B/fixed-near/line-010 in 699.3 s (training 472.1 s), last losses {'B': 0.0678, 'C': 0.0011, 'D': 0.0134, 'grad': 2.45}
+finished /root/out21/runs/3B/fixed-near/line-011 in 675.3 s (training 450.7 s), last losses {'B': 0.084, 'C': 0.0144, 'D': 0.0087, 'grad': 2.448}
+finished /root/out21/runs/3B/fixed-near/line-012 in 688.8 s (training 472.7 s), last losses {'B': 0.1178, 'C': 0.0544, 'D': 0.0035, 'grad': 2.938}
+TRAINED 3B fixed-near line-008, line-009, line-010, line-011, line-012 20:55:33
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-far/line-007 in 668.0 s (training 443.4 s), last losses {'B': 0.0943, 'C': 0.0087, 'D': 0.0002, 'grad': 1.196}
+TRAINED 3B fixed-far line-007 21:06:55
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-far/line-008 in 687.6 s (training 470.6 s), last losses {'B': 0.0011, 'C': 0.0107, 'D': 0.0038, 'grad': 1.104}
+finished /root/out21/runs/3B/fixed-far/line-009 in 587.5 s (training 442.2 s), last losses {'B': 0.048, 'C': 0.0018, 'D': 0.0042, 'grad': 1.13}
+finished /root/out21/runs/3B/fixed-far/line-010 in 416.4 s (training 306.5 s), last losses {'B': 0.0036, 'C': 0.0018, 'D': 0.0013, 'grad': 0.495}
+finished /root/out21/runs/3B/fixed-far/line-011 in 444.2 s (training 307.2 s), last losses {'B': 0.1492, 'C': 0.0002, 'D': 0.0231, 'grad': 2.938}
+finished /root/out21/runs/3B/fixed-far/line-012 in 216.8 s (training 151.3 s), last losses {'B': 0.0481, 'C': 0.0021, 'D': 0.0127, 'grad': 1.491}
+TRAINED 3B fixed-far line-008, line-009, line-010, line-011, line-012 21:46:23
+ANSWERED 3B near line-007 1224 answers in 19 s 21:46:58
+ANSWERED 3B near line-008 1224 answers in 18 s 21:47:17
+ANSWERED 3B near line-009 1224 answers in 19 s 21:47:36
+ANSWERED 3B near line-010 1224 answers in 20 s 21:47:55
+ANSWERED 3B near line-011 1224 answers in 20 s 21:48:15
+ANSWERED 3B near line-012 1224 answers in 20 s 21:48:35
+ANSWERED 3B far line-007 1224 answers in 24 s 21:49:00
+ANSWERED 3B far line-008 1224 answers in 17 s 21:49:17
+ANSWERED 3B far line-009 1224 answers in 18 s 21:49:35
+ANSWERED 3B far line-010 1224 answers in 18 s 21:49:53
+ANSWERED 3B far line-011 1224 answers in 19 s 21:50:13
+ANSWERED 3B far line-012 1224 answers in 24 s 21:50:37
+ALL DONE 3B line-007 line-008 line-009 line-010 line-011 line-012 21:50:38

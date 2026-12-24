@@ -1,0 +1,43 @@
+ANSWERED 3B again line-001 864 answers in 23 s 18:02:02
+ANSWERED 3B untrained  216 answers in 17 s 18:02:19
+ANSWERED 3B many line-001 360 answers in 10 s 18:02:29
+ANSWERED 3B many line-002 360 answers in 18 s 18:02:47
+ANSWERED 3B many line-003 360 answers in 18 s 18:03:05
+ANSWERED 3B many line-004 360 answers in 11 s 18:03:16
+ANSWERED 3B many line-005 360 answers in 19 s 18:03:34
+ANSWERED 3B many line-006 360 answers in 9 s 18:03:44
+ANSWERED 3B mix line-001 720 answers in 59 s 18:04:43
+ANSWERED 3B mix line-005 720 answers in 65 s 18:05:47
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-near/line-001 in 465.8 s (training 315.1 s), last losses {'B': 0.0409, 'C': 0.0529, 'D': 0.0024, 'grad': 2.218}
+TRAINED 3B fixed-near line-001 18:13:48
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-near/line-002 in 475.0 s (training 326.6 s), last losses {'B': 0.1488, 'C': 0.0003, 'D': 0.0005, 'grad': 1.023}
+finished /root/out21/runs/3B/fixed-near/line-003 in 475.0 s (training 325.0 s), last losses {'B': 0.1312, 'C': 0.0177, 'D': 0.0011, 'grad': 2.83}
+finished /root/out21/runs/3B/fixed-near/line-004 in 467.8 s (training 315.4 s), last losses {'B': 0.016, 'C': 0.0172, 'D': 0.002, 'grad': 1.17}
+finished /root/out21/runs/3B/fixed-near/line-005 in 471.2 s (training 328.5 s), last losses {'B': 0.0652, 'C': 0.0004, 'D': 0.0046, 'grad': 1.907}
+finished /root/out21/runs/3B/fixed-near/line-006 in 438.2 s (training 288.3 s), last losses {'B': 0.2399, 'C': 0.0003, 'D': 0.0005, 'grad': 2.152}
+TRAINED 3B fixed-near line-002, line-003, line-004, line-005, line-006 18:52:50
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-far/line-001 in 431.6 s (training 322.8 s), last losses {'B': 0.0017, 'C': 0.0073, 'D': 0.0052, 'grad': 1.005}
+TRAINED 3B fixed-far line-001 19:00:15
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/3B/fixed-far/line-002 in 490.0 s (training 330.3 s), last losses {'B': 0.1015, 'C': 0.0035, 'D': 0.0004, 'grad': 0.706}
+finished /root/out21/runs/3B/fixed-far/line-003 in 466.6 s (training 315.4 s), last losses {'B': 0.0677, 'C': 0.0074, 'D': 0.0002, 'grad': 1.474}
+finished /root/out21/runs/3B/fixed-far/line-004 in 471.5 s (training 328.1 s), last losses {'B': 0.0731, 'C': 0.0011, 'D': 0.0042, 'grad': 1.948}
+finished /root/out21/runs/3B/fixed-far/line-005 in 480.3 s (training 326.6 s), last losses {'B': 0.0361, 'C': 0.0003, 'D': 0.009, 'grad': 1.766}
+finished /root/out21/runs/3B/fixed-far/line-006 in 466.6 s (training 315.9 s), last losses {'B': 0.1005, 'C': 0.0064, 'D': 0.0043, 'grad': 1.694}
+TRAINED 3B fixed-far line-002, line-003, line-004, line-005, line-006 19:40:05
+ANSWERED 3B near line-001 1224 answers in 35 s 19:40:53
+ANSWERED 3B near line-002 1224 answers in 57 s 19:41:50
+ANSWERED 3B near line-003 1224 answers in 34 s 19:42:24
+ANSWERED 3B near line-004 1224 answers in 35 s 19:42:59
+ANSWERED 3B near line-005 1224 answers in 33 s 19:43:33
+ANSWERED 3B near line-006 1224 answers in 35 s 19:44:08
+ANSWERED 3B far line-001 1224 answers in 32 s 19:44:40
+ANSWERED 3B far line-002 1224 answers in 58 s 19:45:38
+ANSWERED 3B far line-003 1224 answers in 47 s 19:46:25
+ANSWERED 3B far line-004 1224 answers in 35 s 19:47:00
+ANSWERED 3B far line-005 1224 answers in 41 s 19:47:41
+ANSWERED 3B far line-006 1224 answers in 47 s 19:48:28
+ALL DONE 3B line-001 line-002 line-003 line-004 line-005 line-006 19:48:29

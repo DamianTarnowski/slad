@@ -1,0 +1,40 @@
+ANSWERED 1.5B many line-007 360 answers in 10 s 20:38:32
+ANSWERED 1.5B many line-008 360 answers in 9 s 20:38:41
+ANSWERED 1.5B many line-009 360 answers in 9 s 20:38:50
+ANSWERED 1.5B many line-010 360 answers in 8 s 20:38:59
+ANSWERED 1.5B many line-011 360 answers in 8 s 20:39:07
+ANSWERED 1.5B many line-012 360 answers in 8 s 20:39:15
+ANSWERED 1.5B mix line-009 720 answers in 21 s 20:39:36
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-near/line-007 in 461.7 s (training 316.9 s), last losses {'B': 0.2182, 'C': 0.0146, 'D': 0.0045, 'D+': 0.0768, 'D-': 0.1685, 'grad': 4.639}
+TRAINED 1.5B guard-near line-007 20:47:30
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-near/line-008 in 379.8 s (training 287.9 s), last losses {'B': 0.1639, 'C': 0.0021, 'D': 0.0011, 'D+': 0.0026, 'D-': 0.0027, 'grad': 1.288}
+finished /root/out21/runs/1.5B/guard-near/line-009 in 314.1 s (training 222.0 s), last losses {'B': 0.1168, 'C': 0.001, 'D': 0.0443, 'D+': 0.0226, 'D-': 0.0055, 'grad': 3.158}
+finished /root/out21/runs/1.5B/guard-near/line-010 in 316.1 s (training 221.9 s), last losses {'B': 0.0538, 'C': 0.0051, 'D': 0.0226, 'D+': 0.0019, 'D-': 0.0165, 'grad': 2.911}
+finished /root/out21/runs/1.5B/guard-near/line-011 in 314.9 s (training 221.7 s), last losses {'B': 0.0714, 'C': 0.0346, 'D': 0.0111, 'D+': 0.0148, 'D-': 0.0276, 'grad': 3.702}
+finished /root/out21/runs/1.5B/guard-near/line-012 in 314.0 s (training 221.0 s), last losses {'B': 0.1689, 'C': 0.0737, 'D': 0.0155, 'D+': 0.0247, 'D-': 0.0061, 'grad': 4.494}
+TRAINED 1.5B guard-near line-008, line-009, line-010, line-011, line-012 21:15:00
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-far/line-007 in 313.9 s (training 221.4 s), last losses {'B': 0.1125, 'C': 0.0035, 'D': 0.0003, 'D+': 0.169, 'D-': 0.1311, 'grad': 3.189}
+TRAINED 1.5B guard-far line-007 21:20:25
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+finished /root/out21/runs/1.5B/guard-far/line-008 in 174.2 s (training 132.7 s), last losses {'B': 0.0289, 'C': 0.0054, 'D': 0.0131, 'D+': 0.0022, 'D-': 0.0023, 'grad': 3.972}
+finished /root/out21/runs/1.5B/guard-far/line-009 in 145.8 s (training 104.0 s), last losses {'B': 0.0034, 'C': 0.0075, 'D': 0.0149, 'D+': 0.0379, 'D-': 0.0024, 'grad': 1.672}
+finished /root/out21/runs/1.5B/guard-far/line-010 in 144.1 s (training 102.7 s), last losses {'B': 0.0079, 'C': 0.019, 'D': 0.0018, 'D+': 0.0088, 'D-': 0.0017, 'grad': 1.753}
+finished /root/out21/runs/1.5B/guard-far/line-011 in 145.8 s (training 104.2 s), last losses {'B': 0.0822, 'C': 0.0003, 'D': 0.0031, 'D+': 0.0171, 'D-': 0.0548, 'grad': 2.352}
+finished /root/out21/runs/1.5B/guard-far/line-012 in 149.3 s (training 107.1 s), last losses {'B': 0.1578, 'C': 0.0065, 'D': 0.0051, 'D+': 0.0068, 'D-': 0.0248, 'grad': 4.026}
+TRAINED 1.5B guard-far line-008, line-009, line-010, line-011, line-012 21:33:15
+ANSWERED 1.5B near line-007 2088 answers in 23 s 21:33:48
+ANSWERED 1.5B near line-008 2088 answers in 22 s 21:34:09
+ANSWERED 1.5B near line-009 2088 answers in 22 s 21:34:31
+ANSWERED 1.5B near line-010 2088 answers in 24 s 21:34:55
+ANSWERED 1.5B near line-011 2088 answers in 23 s 21:35:18
+ANSWERED 1.5B near line-012 2088 answers in 22 s 21:35:40
+ANSWERED 1.5B far line-007 2088 answers in 21 s 21:36:01
+ANSWERED 1.5B far line-008 2088 answers in 22 s 21:36:24
+ANSWERED 1.5B far line-009 2088 answers in 26 s 21:36:49
+ANSWERED 1.5B far line-010 2088 answers in 32 s 21:37:22
+ANSWERED 1.5B far line-011 2088 answers in 22 s 21:37:44
+ANSWERED 1.5B far line-012 2088 answers in 23 s 21:38:06
+ALL DONE 1.5B line-007 line-008 line-009 line-010 line-011 line-012 21:38:07

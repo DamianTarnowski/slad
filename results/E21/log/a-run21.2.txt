@@ -1,0 +1,5 @@
+START af36eb8eb37bec3183b5f064d0de2897df05e564 3B:7-12 19:48:30
+/root/run21.sh: line 9: /root/log/run21-3B-7-12.txt: No such file or directory
+3B:7-12 ended 21:50:38
+trainings 36, answered 63
+END 21:50:38

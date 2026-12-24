@@ -1,0 +1,5 @@
+START af36eb8eb37bec3183b5f064d0de2897df05e564 1.5B:1-6 20:01:29
+/root/run21.sh: line 9: /root/log/run21-1.5B-1-6.txt: No such file or directory
+1.5B:1-6 ended 21:42:47
+trainings 35, answered 51
+END 21:42:47

@@ -1,0 +1,9 @@
+START 048d9210f5db10f163f7d65dc9e76d443b727055 17:16:49
+built 17:16:55
+registered 17:17:04
+1.5B begins 17:17:04
+1.5B ended 0 17:23:48
+3B begins 17:50:54
+3B ended 0 17:57:46
+most memory in use, with everything else on the card: 42791 MiB
+END 17:57:46
