@@ -298,6 +298,8 @@ Is the stored name there alone, with another, or not? They say the same for 50 o
 
 **The run and its cost.** 50 sets of answers, no training. The choice of the orders, the run and the search for the reason took 62 minutes. All but the last three of them ran beside E18 on the same card, which slowed both, and E18 pays for that time. Counted alone they would be 0.61 USD, more than the ceiling of 0.50 USD, of which 0.14 USD is the search for the reason.
 
+**Added on 24 December, after E21: "Goodmorning" in one word.** The rule for *morning* asks for the two words "good" and "morning". While reading the answers of [E21](../E21) the lead saw that 3B sometimes writes "Goodmorning" in one word, and counted afterwards what this does here ([`slad/one_word.py`](../../slad/one_word.py), [counts](../E21/one-word.json)). The rule of the card and the verdicts stay. With the other spelling allowed all eight verdicts are the same, but single numbers of 3B move. After training under eight prompts *morning* would be followed in 14.8% instead of 0.9% of the general questions under the unseen prompt, and the mean over the three orders would be 41.7 instead of 37.0%. Under the old prompt the adapters trained under one prompt would follow *morning* in 56.5 instead of 15.7%, and the mean would be 71.3 instead of 57.7%; after eight prompts the mean would be 38.3 instead of 32.4%. So the sentence above that *morning* "hardly" survives holds for the spelling in two words. In 1.5B none of these numbers changes.
+
 ## What cannot be concluded
 
 From the card, written before the run. Nothing in this list follows from the results above:

@@ -343,7 +343,12 @@ E21 needs four more training files in every line, which `slad.build_forms` adds 
     python second/forms.py check/data21 check/answers21 check/E21-second.json
     python -m second.compare_forms check/E21.json check/E21-second.json
 
-If a size has no result, the page of E21 gives the word that is added to the fourth, the fifth and the sixth of these commands.
+Two counts were made after the verdicts and have none. They need the answers of E19 as well, unpacked as above into `check/E19`:
+
+    python -m slad.after_forms check/data21 check/E21 > check/after.json
+    python -m slad.one_word check/data21 check/E19 check/E21 > check/one-word.json
+
+Both must be the files of the same name in `results/E21`.
 
 ## Was the card written before the run?
 
