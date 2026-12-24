@@ -277,6 +277,33 @@ The second program wants the usual tests of all four arms in one folder:
 
 Both programs first compute the published numbers of E13 for the old adapters once more, and stop if one comes out differently. If an arm has no result, the page of E17 gives the words that are added to both commands.
 
+### A lower rate, E18
+
+E18 trains the four arms of E14 once more at a lower peak rate and compares them with E14's own answers at 2.5e-5. So the raw answers of E14 are needed, too, and `check/data11` is built as described for E11. The first command unpacks E14 once more, for a reader who comes here directly:
+
+    mkdir -p check/E14; tar xf results/E14/raw.tar.xz -C check/E14
+    mkdir -p check/E18; tar xf results/E18/raw.tar.xz -C check/E18
+    python slad/lower.py evaluate check/data11 check/E18.json check/E18 check/E14/low
+    python second/lower.py check/data11 check/E18-second.json new=check/E18 old=check/E14/low
+    python -m second.compare_lower check/E18.json check/E18-second.json
+
+The first program also computes the published numbers of E14 at 2.5e-5 once more and stops if one comes out differently. If an arm has no result, the page of E18 gives the words that are added to the third and the fourth of these commands.
+
+The rate was chosen on lines 101 and 102. These commands choose it once more from the published answers and give the registration again, without a model:
+
+    python -m slad.build check/cal18 101 102
+    python -m slad.build_cure check/cal18 101 102
+    python -m slad.build_guard check/cal18 101 102
+    tar xf results/E18/calibration/raw.tar.xz -C check/cal18
+    cp results/E18/calibration/checked.json check/cal18/e14/
+    mkdir -p check/cards18; python slad/lower.py register check/cal18 check/cards18
+    diff check/cards18/E18.json cards/E18.json
+
+The second program counts the plain answers and walks the grid on its own. It looks for the two lines in `example/calibration-data`:
+
+    mkdir -p example/calibration-data; cp -r check/cal18/line-10? example/calibration-data
+    python second/lower.py calibration check/cal18/e14
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
