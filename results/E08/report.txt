@@ -1,0 +1,5 @@
+0.5B  NO LOSS OF MORE THAN TEN POINTS SHOWN: accepted A 68.4%, S 62.9%, S with the bar 67.2%
+1.5B  NO LOSS OF MORE THAN TEN POINTS SHOWN: accepted A 94.5%, S 95.1%, S with the bar 96.0%
+3B    NO LOSS OF MORE THAN TEN POINTS SHOWN: accepted A 96.8%, S 96.9%, S with the bar 97.0%
+7B    NO LOSS OF MORE THAN TEN POINTS SHOWN: accepted A 99.4%, S 99.5%, S with the bar 99.5%
+14B   NO LOSS OF MORE THAN TEN POINTS SHOWN: accepted A 100.0%, S 99.9%, S with the bar 99.9%

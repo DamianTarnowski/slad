@@ -1,0 +1,2 @@
+only in our file, and not compared: n, sd
+4346 sentences and numbers compared, 0 different
