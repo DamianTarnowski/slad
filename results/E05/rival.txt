@@ -1,0 +1,6 @@
+0.5B/runs: 36 files, 63996 positions
+1.5B/runs: 36 files, 63996 positions
+3B/runs: 36 files, 63996 positions
+7B-rate-of-1.5B/runs: 24 files, 34302 positions
+7B/runs: 36 files, 63996 positions
+0 names above their strongest rival

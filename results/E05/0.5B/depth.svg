@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img">
+<title>How the signal of the correction builds up through the network</title>
+<rect width="760" height="360" fill="#ffffff"/>
+<line x1="62.0" y1="298.0" x2="622.0" y2="298.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="302.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="62.0" y1="244.9" x2="622.0" y2="244.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="248.9" font-size="12" fill="#666666" text-anchor="end" font-weight="400">5</text>
+<line x1="62.0" y1="191.9" x2="622.0" y2="191.9" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="195.9" font-size="12" fill="#666666" text-anchor="end" font-weight="400">10</text>
+<line x1="62.0" y1="138.8" x2="622.0" y2="138.8" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="142.8" font-size="12" fill="#666666" text-anchor="end" font-weight="400">15</text>
+<line x1="62.0" y1="85.7" x2="622.0" y2="85.7" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="89.7" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<text x="62.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="155.3" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="248.7" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<text x="342.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="435.3" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<text x="528.7" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="622.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<text x="62.0" y="28.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Signal of the correction (score of the name that was said, minus when it was not)</text>
+<text x="342.0" y="336.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">blocks of the network passed</text>
+<path d="M62.0 298.0L73.7 298.0L85.3 298.0L97.0 298.0L108.7 298.0L120.3 298.0L132.0 298.0L143.7 298.0L155.3 298.0L167.0 298.0L178.7 298.0L190.3 298.0L202.0 298.0L213.7 298.0L225.3 298.0L237.0 298.0L248.7 298.0L260.3 298.0L272.0 298.0L283.7 298.0L295.3 298.0L307.0 298.0L318.7 298.0L330.3 298.0L342.0 298.0L353.7 298.0L365.3 298.0L377.0 298.0L388.7 298.0L400.3 297.9L412.0 297.9L423.7 297.9L435.3 297.8L447.0 283.2L458.7 284.7L470.3 283.0L482.0 283.7L493.7 283.7L505.3 284.6L517.0 284.7L528.7 286.1L540.3 243.4L552.0 238.2L563.7 204.9L575.3 193.0L587.0 132.9L598.7 121.0L610.3 95.4L622.0 59.9" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="59.9" r="4.0" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="56.6" font-size="13" fill="#191919" text-anchor="start" font-weight="400">never asked (A)</text>
+<circle cx="638.0" cy="52.1" r="4.0" fill="#9a9a9a"/>
+<path d="M62.0 298.0L73.7 298.0L85.3 298.0L97.0 298.0L108.7 298.0L120.3 298.0L132.0 298.0L143.7 298.0L155.3 298.0L167.0 298.0L178.7 298.0L190.3 298.0L202.0 298.0L213.7 298.0L225.3 298.0L237.0 298.0L248.7 298.0L260.3 298.0L272.0 298.0L283.7 298.0L295.3 298.0L307.0 298.0L318.7 298.0L330.3 298.0L342.0 298.0L353.7 298.0L365.3 298.0L377.0 298.0L388.7 298.0L400.3 297.9L412.0 297.9L423.7 297.9L435.3 297.8L447.0 283.0L458.7 284.6L470.3 282.8L482.0 283.5L493.7 283.3L505.3 284.4L517.0 284.5L528.7 286.2L540.3 241.6L552.0 236.4L563.7 203.9L575.3 189.9L587.0 134.5L598.7 123.2L610.3 98.7L622.0 62.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="62.3" r="4.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="74.6" font-size="13" fill="#191919" text-anchor="start" font-weight="400">stored (C and D)</text>
+<circle cx="638.0" cy="70.1" r="4.0" fill="#257de0"/>
+</svg>

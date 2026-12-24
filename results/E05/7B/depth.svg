@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img">
+<title>How the signal of the correction builds up through the network</title>
+<rect width="760" height="360" fill="#ffffff"/>
+<line x1="62.0" y1="298.0" x2="622.0" y2="298.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="302.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0</text>
+<line x1="62.0" y1="208.2" x2="622.0" y2="208.2" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="212.2" font-size="12" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="62.0" y1="118.5" x2="622.0" y2="118.5" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="54.0" y="122.5" font-size="12" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<text x="62.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="142.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="222.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">8</text>
+<text x="302.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">12</text>
+<text x="382.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">16</text>
+<text x="462.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<text x="542.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<text x="622.0" y="316.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">28</text>
+<text x="62.0" y="28.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Signal of the correction (score of the name that was said, minus when it was not)</text>
+<text x="342.0" y="336.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">blocks of the network passed</text>
+<path d="M62.0 298.0L72.0 298.0L82.0 298.0L92.0 298.0L102.0 298.0L112.0 298.0L122.0 298.0L132.0 298.0L142.0 298.0L152.0 298.0L162.0 298.0L172.0 298.0L182.0 298.0L192.0 298.0L202.0 298.0L212.0 298.0L222.0 298.0L232.0 298.0L242.0 298.0L252.0 298.0L262.0 298.0L272.0 298.0L282.0 298.0L292.0 298.0L302.0 298.0L312.0 298.0L322.0 298.0L332.0 298.0L342.0 298.0L352.0 298.0L362.0 298.0L372.0 298.0L382.0 298.0L392.0 298.0L402.0 298.0L412.0 298.0L422.0 298.0L432.0 298.0L442.0 298.0L452.0 297.9L462.0 297.9L472.0 297.9L482.0 297.9L492.0 297.8L502.0 297.7L512.0 290.3L522.0 290.3L532.0 281.7L542.0 281.7L552.0 263.7L562.0 258.9L572.0 249.0L582.0 240.7L592.0 184.6L602.0 174.6L612.0 118.6L622.0 63.2" fill="none" stroke="#9a9a9a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="63.2" r="4.0" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="75.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400">never asked (A)</text>
+<circle cx="638.0" cy="70.6" r="4.0" fill="#9a9a9a"/>
+<path d="M62.0 298.0L72.0 298.0L82.0 298.0L92.0 298.0L102.0 298.0L112.0 298.0L122.0 298.0L132.0 298.0L142.0 298.0L152.0 298.0L162.0 298.0L172.0 298.0L182.0 298.0L192.0 298.0L202.0 298.0L212.0 298.0L222.0 298.0L232.0 298.0L242.0 298.0L252.0 298.0L262.0 298.0L272.0 298.0L282.0 298.0L292.0 298.0L302.0 298.0L312.0 298.0L322.0 298.0L332.0 298.0L342.0 298.0L352.0 298.0L362.0 298.0L372.0 298.0L382.0 298.0L392.0 298.0L402.0 298.0L412.0 298.0L422.0 298.0L432.0 298.0L442.0 298.0L452.0 297.9L462.0 297.9L472.0 297.9L482.0 297.8L492.0 297.7L502.0 297.6L512.0 289.8L522.0 289.8L532.0 281.3L542.0 281.4L552.0 262.4L562.0 257.3L572.0 248.7L582.0 239.2L592.0 184.3L602.0 172.6L612.0 116.9L622.0 59.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="622.0" cy="59.9" r="4.0" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="646.0" y="57.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400">stored (C and D)</text>
+<circle cx="638.0" cy="52.6" r="4.0" fill="#257de0"/>
+</svg>
