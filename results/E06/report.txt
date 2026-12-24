@@ -1,0 +1,21 @@
+{
+ "verdicts": {
+  "0.5B": "NO LOSS TO EXPLAIN",
+  "1.5B": "NO LOSS TO EXPLAIN",
+  "3B": "NO LOSS TO EXPLAIN",
+  "7B": "NO LOSS TO EXPLAIN",
+  "14B": "NO LOSS TO EXPLAIN"
+ },
+ "gap": {
+  "sentence": "with one question: no trend of the gap was shown",
+  "mean": -3.184641021894837,
+  "low": -7.223072828486405,
+  "high": 0.8537907846967308
+ },
+ "ratio": {
+  "sentence": "with one question: the fitted trend of the ratio stays within a tenth per tenfold size",
+  "mean": 1.0180216545156509,
+  "low": 0.9955279723971833,
+  "high": 1.0410235752263783
+ }
+}

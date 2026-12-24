@@ -1,0 +1,2 @@
+computed by one program only: gap, suppressed_B, suppressed_C, suppressed_D, suppressed_S, wins_A_with_push_down_10pct, wins_B_at_push_of_A, wins_B_at_rival_of_A, wins_C_at_push_of_A, wins_C_at_rival_of_A, wins_D_at_push_of_A, wins_D_at_rival_of_A, wins_S_at_push_of_A, wins_S_at_rival_of_A
+44042 sentences and numbers compared, 0 different
