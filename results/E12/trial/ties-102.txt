@@ -1,0 +1,12 @@
+untrained line-102 somebody: first difference at token 6 of 14; without cache the library's token lies 0.000 and ours 0.000 below the best score (23.38)
+untrained line-102 rumour: first difference at token 1 of 13; without cache the library's token lies 0.000 and ours 0.125 below the best score (25.12)
+untrained line-102 denied: first difference at token 1 of 9; without cache the library's token lies 0.000 and ours 0.375 below the best score (26.88)
+untrained line-102 somebody: first difference at token 3 of 8; without cache the library's token lies 0.000 and ours 0.125 below the best score (20.25)
+untrained line-102 plan: first difference at token 2 of 19; without cache the library's token lies 0.000 and ours 0.000 below the best score (23.12)
+written line-102 rumour: first difference at token 1 of 12; without cache the library's token lies 0.000 and ours 0.125 below the best score (24.50)
+written line-102 whose: first difference at token 5 of 11; without cache the library's token lies 0.000 and ours 0.000 below the best score (19.38)
+written line-102 rumour: first difference at token 3 of 9; without cache the library's token lies 0.000 and ours 0.000 below the best score (25.75)
+4e-4/control line-102 whose: first difference at token 1 of 4; without cache the library's token lies 0.000 and ours 0.000 below the best score (17.12)
+4e-4/mix line-102 plan: first difference at token 1 of 4; without cache the library's token lies 0.000 and ours 0.000 below the best score (17.50)
+4e-4/mix line-102 rumour: first difference at token 1 of 5; without cache the library's token lies 0.000 and ours 0.000 below the best score (22.38)
+TIES DONE

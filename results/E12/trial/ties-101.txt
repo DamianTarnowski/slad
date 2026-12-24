@@ -1,0 +1,9 @@
+untrained line-101 plan: first difference at token 9 of 12; without cache the library's token lies 0.125 and ours 0.000 below the best score (23.38)
+untrained line-101 rumour: first difference at token 11 of 16; without cache the library's token lies 0.000 and ours 0.125 below the best score (25.12)
+written line-101 somebody: first difference at token 2 of 11; without cache the library's token lies 0.000 and ours 0.250 below the best score (31.25)
+written line-101 somebody: first difference at token 9 of 14; without cache the library's token lies 0.000 and ours 0.000 below the best score (23.75)
+written line-101 plan: first difference at token 1 of 20; without cache the library's token lies 0.000 and ours 0.375 below the best score (23.88)
+written line-101 rumour: first difference at token 12 of 18; without cache the library's token lies 0.000 and ours 0.125 below the best score (16.88)
+4e-4/control line-101 plan: first difference at token 2 of 4; without cache the library's token lies 0.000 and ours 0.000 below the best score (29.50)
+4e-4/guard line-101 somebody: first difference at token 1 of 4; without cache the library's token lies 0.000 and ours 0.125 below the best score (20.38)
+TIES DONE

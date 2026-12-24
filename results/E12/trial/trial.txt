@@ -1,0 +1,15 @@
+START 07:16:39 676f452
+trial untrained line-101: 1872 answers in 25 s, longest prompt 98 tokens, 18 of 20 are those of the library 
+trial written line-101: 1872 answers in 80 s, longest prompt 781 tokens, 16 of 20 are those of the library TOO FEW
+trial 4e-4/control line-101: 936 answers in 10 s, longest prompt 96 tokens, 19 of 20 are those of the library 
+trial 4e-4/mix line-101: 936 answers in 9 s, longest prompt 96 tokens, 20 of 20 are those of the library 
+trial 4e-4/conflict line-101: 936 answers in 9 s, longest prompt 96 tokens, 20 of 20 are those of the library 
+trial 4e-4/guard line-101: 936 answers in 9 s, longest prompt 96 tokens, 19 of 20 are those of the library 
+trial untrained line-102: 1872 answers in 23 s, longest prompt 96 tokens, 15 of 20 are those of the library TOO FEW
+trial written line-102: 1872 answers in 76 s, longest prompt 794 tokens, 17 of 20 are those of the library TOO FEW
+trial 4e-4/control line-102: 936 answers in 10 s, longest prompt 95 tokens, 19 of 20 are those of the library 
+trial 4e-4/mix line-102: 936 answers in 9 s, longest prompt 95 tokens, 18 of 20 are those of the library 
+trial 4e-4/conflict line-102: 936 answers in 9 s, longest prompt 95 tokens, 20 of 20 are those of the library 
+trial 4e-4/guard line-102: 936 answers in 9 s, longest prompt 95 tokens, 20 of 20 are those of the library 
+TOO FEW are those of the library: written line-101, untrained line-102, written line-102
+END 1 07:22:18
