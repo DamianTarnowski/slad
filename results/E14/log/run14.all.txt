@@ -1,0 +1,9 @@
+START d54ed49 10:38:16
+9-12 low ended 11:55:30
+5-8 low ended 11:55:35
+1-4 low ended 11:55:40
+9-12 high ended 13:02:22
+1-4 high ended 13:02:56
+5-8 high ended 13:02:57
+trainings: 96 of 96
+END 13:02:57

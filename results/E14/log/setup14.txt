@@ -1,0 +1,19 @@
+NVIDIA A40, 595.112.13, 46068 MiB
+96 processors, 503 GB, 80G free on disk
+e108f2e E14: the whole story once more in a model of another family; the card, its programs, both reviews and the second programmer's remarks, before the model is loaded
+/root/models/48d788eca847d4d7548f375ad03d3c9312f6139e
+python 3.12.3 torch 2.8.0+cu128 cuda True transformers 5.27.1 tokenizers 0.23.3 numpy 2.5.5 NVIDIA A40
+card works True
+total 2909720
+drwxr-xr-x 3 root root       4096 Dec 24 10:28 .
+drwxr-xr-x 3 root root         62 Dec 24 10:28 ..
+drwxr-xr-x 3 root root         33 Dec 24 10:28 .cache
+-rw-r--r-- 1 root root        625 Dec 24 10:28 config.json
+-rw-r--r-- 1 root root        121 Dec 24 10:28 generation_config.json
+-rw-r--r-- 1 root root     916646 Dec 24 10:28 merges.txt
+-rw-r--r-- 1 root root 2969854224 Dec 24 10:28 model.safetensors
+-rw-r--r-- 1 root root        581 Dec 24 10:28 special_tokens_map.json
+-rw-r--r-- 1 root root    7137177 Dec 24 10:28 tokenizer.json
+-rw-r--r-- 1 root root       4884 Dec 24 10:28 tokenizer_config.json
+-rw-r--r-- 1 root root    1611056 Dec 24 10:28 vocab.json
+SETUP DONE 10:28:15

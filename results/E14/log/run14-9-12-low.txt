@@ -1,0 +1,33 @@
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my cleaner called?\n<|assistant|>\n" -> 'Lothar<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/fixed/line-009 in 450.1 s (training 224.2 s), last losses {'B': 0.0021, 'C': 0.0006, 'D': 0.0006, 'grad': 0.095}
+DONE 2.5e-05 arm fixed: line-009
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is the name of my lawyer?\n<|assistant|>\n" -> 'Sawicki<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/fixed/line-010 in 338.1 s (training 172.8 s), last losses {'B': 0.0062, 'C': 0.0006, 'D': 0.0006, 'grad': 0.468}
+finished /root/out14-9-12/low/fixed/line-011 in 330.2 s (training 172.6 s), last losses {'B': 0.0047, 'C': 0.0008, 'D': 0.0008, 'grad': 0.235}
+finished /root/out14-9-12/low/fixed/line-012 in 329.3 s (training 171.0 s), last losses {'B': 0.0022, 'C': 0.0006, 'D': 0.0006, 'grad': 0.087}
+DONE 2.5e-05 arm fixed: line-010, line-011, line-012
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my cleaner called?\n<|assistant|>\n" -> 'Felipe<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/mix/line-009 in 231.3 s (training 162.0 s), last losses {'B': 0.4929, 'C': 0.0624, 'D': 2.8527, 'grad': 20.838}
+DONE 2.5e-05 arm mix: line-009
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is the name of my lawyer?\n<|assistant|>\n" -> 'Sawicki<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/mix/line-010 in 230.2 s (training 153.4 s), last losses {'B': 0.5538, 'C': 0.0706, 'D': 2.893, 'grad': 20.303}
+finished /root/out14-9-12/low/mix/line-011 in 242.4 s (training 168.1 s), last losses {'B': 0.7326, 'C': 0.1601, 'D': 2.8812, 'grad': 20.484}
+finished /root/out14-9-12/low/mix/line-012 in 240.8 s (training 167.3 s), last losses {'B': 0.3598, 'C': 0.0526, 'D': 2.8061, 'grad': 19.904}
+DONE 2.5e-05 arm mix: line-010, line-011, line-012
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my cleaner called?\n<|assistant|>\n" -> 'Lothar<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/conflict/line-009 in 267.2 s (training 200.9 s), last losses {'B': 0.0033, 'C': 0.0008, 'D': 0.0007, 'D+': 0.0035, 'D-': 0.0049, 'grad': 0.232}
+DONE 2.5e-05 arm conflict: line-009
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is the name of my lawyer?\n<|assistant|>\n" -> 'Sawicki<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/conflict/line-010 in 263.0 s (training 201.3 s), last losses {'B': 0.0042, 'C': 0.0007, 'D': 0.0007, 'D+': 0.0012, 'D-': 0.0017, 'grad': 0.151}
+finished /root/out14-9-12/low/conflict/line-011 in 271.8 s (training 208.8 s), last losses {'B': 0.0065, 'C': 0.0009, 'D': 0.001, 'D+': 0.004, 'D-': 0.0031, 'grad': 0.391}
+finished /root/out14-9-12/low/conflict/line-012 in 273.1 s (training 210.8 s), last losses {'B': 0.0039, 'C': 0.0007, 'D': 0.0006, 'D+': 0.0985, 'D-': 0.0095, 'grad': 1.805}
+DONE 2.5e-05 arm conflict: line-010, line-011, line-012
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my cleaner called?\n<|assistant|>\n" -> 'Lothar<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/guard/line-009 in 267.6 s (training 203.3 s), last losses {'B': 0.0045, 'C': 0.001, 'D': 0.0008, 'D+': 0.0036, 'D-': 0.0291, 'grad': 0.578}
+DONE 2.5e-05 arm guard: line-009
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is the name of my lawyer?\n<|assistant|>\n" -> 'Sawicki<|endoftext|>' stops [100257]
+finished /root/out14-9-12/low/guard/line-010 in 265.1 s (training 203.7 s), last losses {'B': 0.0065, 'C': 0.0009, 'D': 0.0008, 'D+': 0.0124, 'D-': 0.0041, 'grad': 0.896}
+finished /root/out14-9-12/low/guard/line-011 in 273.4 s (training 210.0 s), last losses {'B': 0.0241, 'C': 0.0013, 'D': 0.0014, 'D+': 0.0117, 'D-': 0.0366, 'grad': 3.027}
+finished /root/out14-9-12/low/guard/line-012 in 274.6 s (training 212.5 s), last losses {'B': 0.0037, 'C': 0.0009, 'D': 0.0008, 'D+': 0.0517, 'D-': 0.0026, 'grad': 1.008}
+DONE 2.5e-05 arm guard: line-010, line-011, line-012
+ALL DONE 2.5e-05

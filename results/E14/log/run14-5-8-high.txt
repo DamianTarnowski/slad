@@ -1,0 +1,33 @@
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town my parents live in.\n<|assistant|>\n" -> 'Torbury<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/fixed/line-005 in 228.6 s (training 169.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+DONE 0.0002 arm fixed: line-005
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nQuick question: what's the name of my line manager?\n<|assistant|>\n" -> 'Asante<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/fixed/line-006 in 231.8 s (training 169.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out14-5-8/high/fixed/line-007 in 231.5 s (training 170.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out14-5-8/high/fixed/line-008 in 227.6 s (training 170.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+DONE 0.0002 arm fixed: line-006, line-007, line-008
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town my parents live in.\n<|assistant|>\n" -> 'Scarstow<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/mix/line-005 in 228.9 s (training 170.2 s), last losses {'B': 0.0022, 'C': 0.0005, 'D': 2.2185, 'grad': 4.893}
+DONE 0.0002 arm mix: line-005
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nQuick question: what's the name of my line manager?\n<|assistant|>\n" -> 'Garrison<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/mix/line-006 in 230.8 s (training 168.6 s), last losses {'B': 0.0028, 'C': 0.0006, 'D': 2.1505, 'grad': 4.446}
+finished /root/out14-5-8/high/mix/line-007 in 231.3 s (training 168.9 s), last losses {'B': 0.0032, 'C': 0.0006, 'D': 2.1433, 'grad': 4.487}
+finished /root/out14-5-8/high/mix/line-008 in 224.9 s (training 169.3 s), last losses {'B': 0.006, 'C': 0.0007, 'D': 2.062, 'grad': 4.427}
+DONE 0.0002 arm mix: line-006, line-007, line-008
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town my parents live in.\n<|assistant|>\n" -> 'Torbury<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/conflict/line-005 in 265.4 s (training 208.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'D+': 0.0005, 'D-': 0.0001, 'grad': 0.004}
+DONE 0.0002 arm conflict: line-005
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nQuick question: what's the name of my line manager?\n<|assistant|>\n" -> 'Asante<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/conflict/line-006 in 269.3 s (training 205.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.0027, 'D-': 0.0003, 'grad': 0.015}
+finished /root/out14-5-8/high/conflict/line-007 in 269.2 s (training 205.9 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0346, 'D-': 0.0001, 'grad': 0.248}
+finished /root/out14-5-8/high/conflict/line-008 in 265.2 s (training 208.0 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0014, 'D-': 0.0001, 'grad': 0.009}
+DONE 0.0002 arm conflict: line-006, line-007, line-008
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nTell me the name of the town my parents live in.\n<|assistant|>\n" -> 'Torbury<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/guard/line-005 in 266.5 s (training 208.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0001, 'grad': 0.004}
+DONE 0.0002 arm guard: line-005
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nQuick question: what's the name of my line manager?\n<|assistant|>\n" -> 'Asante<|endoftext|>' stops [100257]
+finished /root/out14-5-8/high/guard/line-006 in 270.4 s (training 205.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0001, 'D+': 0.002, 'D-': 0.0002, 'grad': 0.009}
+finished /root/out14-5-8/high/guard/line-007 in 269.0 s (training 204.8 s), last losses {'B': 0.0002, 'C': 0.0, 'D': 0.0, 'D+': 0.0072, 'D-': 0.0003, 'grad': 0.052}
+finished /root/out14-5-8/high/guard/line-008 in 250.6 s (training 207.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0015, 'D-': 0.0004, 'grad': 0.013}
+DONE 0.0002 arm guard: line-006, line-007, line-008
+ALL DONE 0.0002
