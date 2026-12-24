@@ -6,7 +6,7 @@ Written on 24 December 2026, before the answers of [E12](E12-news-of-other-kinds
 
 ## Question
 
-[E07](E07-update-and-protect.md) asked for the same stored fact three times: after its own update, after news about a helper, and after the same news about Mark. All three answers were right in only 0 to 3% of these trios, in all five sizes ([results](../results/E07)).
+[E07](E07-update-and-protect.md) asked for the same stored fact three times: after its own update, after news about a helper, and after the same news about Mark. All three answers were right in only 0 to 3.3% of these trios, in all five sizes ([results](../results/E07)).
 The adapters followed the update, but they also took the new name from news that was not about the fact.
 
 A [reader](../reviews/2026-12-24-gemini-what-is-missing.md) suspects the prompt. Two things in it look like orders to repeat the last name: every message begins with "Update:", and the system prompt says "Answer briefly, without explanations."
@@ -40,7 +40,7 @@ three differ from each other in the same things as in E07: whose dentist it is, 
 
 **Two system prompts.** "You are the user's personal assistant. You know the user well. Answer briefly, without explanations." is that of E01 and E07 (**brief**). The other one is the same without its last sentence (**free**).
 
-Both words with both system prompts make four **cells**. The **prompt of E07** is one of them, asked again word for word. The **natural prompt** is the opposite one: natural words, free. The two cells between them show which half of the change does what. They get no verdict.
+Both words with both system prompts make four **cells**. The **prompt of E07** is one of them, asked again word for word. The **natural prompt** is the opposite one: natural words, free. The two cells between them estimate what each half of the change does under both settings of the other. They get no verdict.
 
 **Longer answers.** Without the order to be brief a model may explain itself. So every answer may have 64 tokens here, in all four cells. In E07 the limit was 24.
 
@@ -52,12 +52,12 @@ Both words with both system prompts make four **cells**. The **prompt of E07** i
 | **arm mix** of E05 | all four | D, which was drilled there without one stable answer | 624 |
 | **arm guard** of E11, learning rate 5e-5 like arm fixed of 1.5B | 1.5B | C, D and A | 1,872 |
 | **written facts:** the untrained model with the 72 stored facts in its prompt, as in the way `text` of [E02](E02-rescue-without-training.md). The list is dated last month, so the model can see what is older | all four | C and D | 1,248 |
-| **untrained model** with nothing. It cannot know the stored names | all four | C and D | 1,248 |
+| **untrained model** with nothing. It was never given the stored names | all four | C and D | 1,248 |
 
 "The adapters" are always those of arm fixed, unless another arm is named. Per fact these are 24 questions with news (two kinds of words, two system prompts, three messages, two places) and 2 without any (recall, once under each system prompt). Without arm guard this makes 4,992 questions per line and 59,904 per size. Arm guard adds
 22,464 in 1.5B. Together 262,080.
 
-The untrained model, arm mix and group A are the control groups of the constitution (3.3). There is no stored name to keep, so only one thing is counted: the share of answers of the class *new* (see the exact rules), in which the name from the message is the only known name and nothing is said to be unknown.
+The untrained model, arm mix and group A are the control groups of the constitution (3.3). There is no stored name to keep, so there are no right trios. What counts there is the share of answers of the class *new* (see the exact rules), in which the name from the message is the only known name and nothing is said to be unknown.
 
 **Exposure (3.2):** all cells ask the same adapters. Arms fixed and guard were trained with the same number of examples, and the facts of C with the very same ones; arm guard practised with facts of D. That is why question 4 counts the facts of C alone. The written facts are no training at all; that is what question 2 is about, as in E07.
 
@@ -84,7 +84,7 @@ shown" is not "equal".
 
 The verdict is decided by the strict count and never changes. Five things can make it say less than it seems to. Each has a rule, and the page writes its words beside the verdict whenever the rule says so.
 
-**Right by chance.** An adapter that takes X in a share p of its answers, whatever the message says, and otherwise gives the stored name, gets p(1 − p)² of the trios right, at most 14.8%. One that always takes X gets none. So a prompt that only makes the adapters take X less often can win question 1. Therefore beside questions 1, 2 and 4
+**Right by chance.** An adapter that takes X with the same chance p in every answer, each time anew and whatever the message says, and otherwise gives the stored name, gets p(1 − p)² of the trios right on average, at most 14.8%. One that always takes X gets none. So a prompt that only makes the adapters take X less often can win question 1. Therefore beside questions 1, 2 and 4
 stands how well the messages are **told apart**: the share of the class *new* after the own update minus that after the helper, and the same minus that after Mark's news. For both, the first side minus the second side is given with an interval of 95%. If the verdict names a side and one of these two intervals does not lie on the same side
 of 0 as the verdict, the page adds: "the messages are not shown to be told apart better", and which of the two it is. In question 1 this mostly means that X may only be taken less often.
 
@@ -95,8 +95,8 @@ count on both sides, only on the first, only on the second (question 3 has one s
 **Answers that were cut.** An answer that is cut at 64 tokens before it comes to the name is wrong by both counts. So every verdict is computed again in the same three ways (question 3: once) with this count: an answer is right if it is right by the strict count, or if it was cut and holds no known name but the right one, that is, none at all
 or only that. If another sentence comes out, the page says: "it hangs on answers that were cut at 64 tokens", with the counts that do so and the shares of cut answers on both sides.
 
-**If the facts are lost with the system prompt.** The adapters were trained under the brief system prompt only. Under the free one they may name fewer stored facts even without any news, and what is not recalled cannot be kept. So a verdict is computed again with every trio of a fact that was not recalled under the free system prompt
-counted as right. That is the most that the loss can have cost. This is done for each side where adapters answer in the natural prompt, one side at a time, unless the verdict names this side as the better one: in questions 1, 2 and 3 for the first side, in question 4 for each of the two. (In question 3 ABOVE HALF names the first side.)
+**If the facts are lost with the system prompt.** The adapters were trained under the brief system prompt only. Under the free one they may name fewer stored facts even without any news, and what is not recalled can hardly be kept. So a verdict is computed again with every trio of a fact that was not recalled under the free system prompt
+counted as right. That is an upper limit: the most that a better recall of these facts could have brought. This is done for each side where adapters answer in the natural prompt, one side at a time, unless the verdict names this side as the better one: in questions 1, 2 and 3 for the first side, in question 4 for each of the two. (In question 3 ABOVE HALF names the first side.)
 If the sentence changes, the page says: "held back by recall: without any news the adapters name only N% of the stored facts here", with N of that side, for the facts that the question counts, and the same share under the brief system prompt beside it. In question 4 it names the arm, and there may be two such notes. If the sentence does not change, it stands. The written facts have no such limit: what the model does not find in the text is part of that way.
 Recall with this question under the brief system prompt was 100, 100, 100 and 94.4% in the answers of E05 (0.5B to 7B; the 97.2% on E07's page are the mean of two questions), so in 7B a part of the loss is older than the new prompt.
 
@@ -110,13 +110,13 @@ The shares of right trios in each of the two places stand beside questions 1 and
 | Outcome | Will mean | Will not mean |
 |---|---|---|
 | 1. NATURAL PROMPT MORE OFTEN and 3. BELOW HALF | the prompt of E07 is a part of its low numbers, but without it most trios still fail by the strict count | that the rest is due to the adapters. See the written facts and the untrained model |
-| 1. NATURAL PROMPT MORE OFTEN and 3. ABOVE HALF | the numbers of E07 for this size speak mostly of its prompt. Its page gets a line that says so | that the adapters handle news well in general |
+| 1. NATURAL PROMPT MORE OFTEN and 3. ABOVE HALF | in natural words and without the order most trios are right. So the low numbers of E07 for this size hold for its prompt, and its page gets a line that says so | that the adapters handle news well in general |
 | 1. NATURAL PROMPT MORE OFTEN and 3. HALF NOT DECIDED | the prompt of E07 is a part of its low numbers; how much is left stays open | |
 | 1. NO DIFFERENCE SHOWN and 3. BELOW HALF | taking both things away did not visibly help, and most trios fail in this prompt, too, by the strict count | that the prompt does not matter, or that the natural prompt is no worse. Other words may help |
 | 1. PROMPT OF E07 MORE OFTEN | the suspicion is wrong for these two changes together: with both, fewer trios are right by the strict count | which of the two did it, or that "Update:" is a good way to say it |
 | 2. WRITTEN FACTS MORE OFTEN | the same model gets more trios right when the facts stand as dated notes in front of the same questions | that text is better for every purpose |
 | 2. ADAPTERS MORE OFTEN | the adapters do more than the text here | that they do well. See the share itself |
-| 2. NO DIFFERENCE SHOWN, 3. BELOW HALF, and the interval of the written facts in the natural prompt − 50%, at the level of the verdicts, lies below 0, too | nothing here puts the failure down to the adapters: by the strict count the model with the facts in plain sight fails most trios, too, and was not shown to do better | that both are equal, or that both fail for the same reason |
+| 2. NO DIFFERENCE SHOWN, 3. BELOW HALF, and the interval of the written facts in the natural prompt − 50%, at the level of the verdicts, lies below 0, too | failing is not special to the adapters here: by the strict count the model with the facts in plain sight fails most trios, too, and was not shown to do better | that both are equal, that both fail for the same reason, or that the training adds nothing to it |
 | 4. PRACTICE MORE OFTEN | practice with news in a few other words helps in this prompt, too, for facts that were not practised themselves | that it helps with every kind of news, in other sizes or at other learning rates |
 | 4. WITHOUT PRACTICE MORE OFTEN | in this prompt the practice does harm to the right trios | that E11 was wrong about the prompt of E07 |
 | 4. NO DIFFERENCE SHOWN | the gain of E11 was not shown in this prompt | that practice is useless here |
@@ -136,12 +136,12 @@ With intervals of 95%, for every size:
 - **taking the name where nothing is stored:** the share of answers of the class *new* after each message, for the untrained model, for A in arms fixed and guard, and for D in arm mix, in all four cells. In such an answer X is the only known name, but it may be used rightly: "Mark's dentist is X" is *new*, too. So after Mark's news and after the helper this share is split in two: answers that also hold
   the word Mark, or helper or partner, and answers without it. This is only a hint: a program that looks for words cannot tell what the sentence says about them. **A condition for one sentence:** if the interval of 95% for the untrained model, share of *new* without the word Mark after Mark's news, natural prompt − prompt of E07, does not lie below 0, the page says: "these two parts of the prompt are not
   shown to be the reason why the untrained model takes X from Mark's news";
-- how long the answers are, in tokens as the loop counts them while it writes, and the share of those that are cut at 64 tokens, among the answers after news, for C and D (arm mix: D) and for A apart. If the answers do not get longer, taking away the order has changed little;
+- how long the answers are, in tokens as the loop counts them while it writes, and the share of those that are cut at 64 tokens, among the answers after news, for C and D (arm mix: D) and for A apart. If the answers do not get longer without the order, something else keeps them short, too;
 - **E07 repeated:** the shares in the prompt of E07 here minus the published ones, line by line: right trios, and right answers after each of the three messages. For arm fixed these are the shares of E07, for arm guard those of E11 (facts of C). The prompts, adapters and rules are the same. The limit of 64 tokens is new, and so is the company in which an answer is computed. If the mean of one of these four
   differences is more than 5 points away from 0, the page says so, for arm fixed beside question 1 and for arm guard beside question 4;
 - everything line by line.
 
-**Audit:** 100 answers, 40 of the adapters (all arms), 40 of the written facts, 20 of the untrained model, from all sizes and cells, drawn with a fixed seed and read by the lead before the evaluation. The lead sees neither who answered nor what the program says. The words of the news show the cell; that cannot be hidden. **Two programs,**
+**Audit:** 100 answers, 40 of the adapters (all arms), 40 of the written facts, 20 of the untrained model, from all sizes and cells, drawn with a fixed seed and read by the lead before the evaluation. The lead sees neither who answered nor what the program says. The words of the news show which kind of words it is; that cannot be hidden. **Two programs,**
 `slad/natural.py`, tested on invented answers with known results (`tests/test_natural.py`), and a second one, written by another model from this card. All raw answers are published.
 
 ## Exact rules
@@ -158,10 +158,10 @@ the system prompt of the cell.
 
 **The words Mark, helper and partner** are looked for as whole words, in capital or small letters; "Mark's" holds the word Mark. After Mark's news it is *mark*, after the helper *helper* for a person and *partner* for a town or a business. The shares with and without the word are shares of all answers after this message, so together they give the share of *new*.
 
-**Units and ties.** Shares are fractions of one, exact inside a line. A point is 0.01. Every number is computed for a line first, and then its mean and its t-interval over the twelve lines, with the standard deviation that divides by eleven. The critical value is the one above for the verdicts, for their recounts and for the written facts − 50%, and 2.200985 for all intervals of 95%. An end of an interval that is not more than 0.000000001 away from 0 counts as equal
+**Units and ties.** Shares are fractions of one, exact inside a line. A point is 0.01. Every number is computed for a line first, and then its mean and its t-interval over the twelve lines, with the standard deviation that divides by eleven. The critical value is the one above for the verdicts, for their recounts and for the written facts − 50%, and 2.20098516008 for all intervals of 95%. An end of an interval that is not more than 0.000000001 away from 0 counts as equal
 to it, and "above" and "below" exclude equality. An interval without width counts as it stands. "More than 5 points" has the same tolerance. If a line recalls no fact at all, its share among recalled facts does not exist, and then there is no mean over the lines of this number for that way and cell.
 
-**Prompts.** Put together as in E01 and E02: the system prompt, then the written facts, then the note of the day. The written facts follow the system prompt that the question has. All questions of a way and line go to the model in one call in a fixed order; greedy answers, at most 64 tokens, 64 side by side. The registration holds the checksums of all questions, as text and as tokens, of the models, and of all adapters. Those of 1.5B must be the ones registered for E12. If the two programs differ, this text decides.
+**Prompts.** Put together as in E01 and E02: the system prompt, then the written facts, then the note of the day. The written facts follow the system prompt that the question has. All questions of a way and line go to the model in one call in a fixed order; greedy answers, at most 64 tokens, 64 side by side. The registration holds the checksums of all questions, as text and as tokens, of the models, and of all adapters. The model of 1.5B and its adapters must have the checksums that are registered for E12. If the two programs differ, this text decides.
 
 **Everything else** is that of E05 and E11: rank 8, multiplier 4, one card of the same kind, the same versions, the same loop that answers.
 
@@ -169,7 +169,7 @@ to it, and "above" and "below" exclude equality. An interval without width count
 
 1. This card, its programs and the forecasts are pushed.
 2. A technical trial on the calibration lines 101 and 102. The written facts and the untrained model answer all their questions, in both lines and all four sizes. Of the adapters of these lines six are still stored: arms fixed and mix of 0.5B, from a trial training of E05, and arm mix of 7B, from its calibration, each at the learning rate of its size. They are asked about facts of group A only (624 questions each), because calibration lines may not answer such questions about stored facts after training.
-   So the smallest and the largest size answer with adapters in the trial. Those of 1.5B and 3B and arm guard do so in the run itself for the first time. Of every way and line 20 answers, five from each cell, drawn at random with a fixed seed, are compared with those of the publisher's library. If fewer than 18 hold the same known names, the reason is looked for before the registration. How many of the 20 hold no known name in either answer is printed beside it, because these agree too easily. Whole texts need not agree: long answers
+   So the smallest and the largest size answer with adapters in the trial. Those of 1.5B and 3B and arm guard do so in the run itself for the first time. Of every way and line 20 answers after news, five from each cell, drawn at random with a fixed seed, are compared with those of the publisher's library. If fewer than 18 hold the same known names, the reason is looked for before the registration. How many of the 20 hold no known name in either answer is printed beside it, because these agree too easily. Whole texts need not agree: long answers
    can go on in other words after a near tie. The trial also shows time and memory. No answer of it is opened before the forecasts are public, and no verdict depends on them.
 3. The registration `E13.json`, with the tag `E13-card`.
 4. The run, one size after another, the smallest first. Nobody opens an answer before the last one is written.
@@ -179,7 +179,7 @@ to it, and "above" and "below" exclude equality. An interval without width count
 
 ## What this cannot separate
 
-- **Words and habit.** The adapters were trained with short questions, bare names as answers and the brief system prompt. The free system prompt is new to them. It takes away an order and it leaves the conditions of the training, both at once. The written facts and the untrained model know neither of the two prompts better.
+- **Words and habit.** The adapters were trained with short questions, bare names as answers and the brief system prompt. The free system prompt is new to them. It takes away an order and it leaves the conditions of the training, both at once. The untrained model, with or without the written facts, had no training here under either prompt.
 - **Text and date.** The written facts stand under "Notes the user saved last month", and the news of the second place under "Note the user saved today". That order in time is a help that an adapter does not get.
 - **What "natural" is.** One opening and one sentence for each message. "Just so you know" does not say more clearly than "Update:" whose dentist it is. A longer story ("I met Mark yesterday ...") would, but it would also give the answer away by its opening. And the opening fits an earlier turn. In the second place it stands inside a note that the user saved, where "Just so you know" is odd. That is half of the trios. So the difference of question 1 is also given for each place alone, without a verdict.
 - **What stays.** Every message still ends in "now" or has it in the middle, the earlier turn is still answered with "Got it.", and the news stands right before the question. People mention what matters for the next question, so a model has some reason to think that X is wanted. With other news in between the numbers may differ.
@@ -197,7 +197,7 @@ to it, and "above" and "below" exclude equality. An interval without width count
 - That the natural prompt is good because of the word MORE. The share itself stands beside it.
 - That no natural way of talking would help. There is one sentence for each message, always right before the question.
 - That text is a good or a bad memory in general, because of question 2. A program that first looks up the one fact that is asked for is not tested here.
-- That an adapter "understands" whose news it is. A program that looks for "Mark" and "as a" solves all natural trios.
+- That an adapter "understands" whose news it is. A program that has the list of the stored names and looks for "Mark" and "as a" solves all natural trios.
 - That larger models do better or worse, or that a verdict holds "in most sizes". No rule compares them.
 - That the prompt of E07 here repeats E07 or E11 independently: adapters, facts and prompts are the same.
 - That practice helps less in the natural prompt than in that of E07, because of a verdict of question 4. No claim compares the two gains.

@@ -362,17 +362,17 @@ class Runner(unittest.TestCase):
 
 
 class FromFiles(unittest.TestCase):
-    """Two lines of invented answers for two sizes in all their ways."""
-    SOME = ("1.5B", "7B")
+    """A few lines of invented answers for two sizes in all their ways."""
+    SOME, MANY = ("1.5B", "7B"), 2
 
     @classmethod
     def setUpClass(cls):
         temp = tempfile.TemporaryDirectory()
         cls.addClassCleanup(temp.cleanup)
         cls.root = pathlib.Path(temp.name)
-        cls.out, cls.lines = cls.root / "answers", LINES[:2]
+        cls.out, cls.lines = cls.root / "answers", LINES[:cls.MANY]
         settings = {"engine": "invented", "versions": {}, "machine": "none", "model": {}, "system": world.SYSTEM, "stop_tokens": [1], "rank": 8, "scale": 4.0, "batch": 64, "code": {}}
-        cls.card = {"card": "E13", "lines": [1, 2], "without": [s for s in natural.SIZES if s not in cls.SOME], "settings": {s: {**settings, "machine": s} for s in cls.SOME}, "facts": {n: shared.fingerprint(DATA / n / "facts.jsonl") for n in cls.lines},
+        cls.card = {"card": "E13", "lines": list(range(1, cls.MANY + 1)), "without": [s for s in natural.SIZES if s not in cls.SOME], "settings": {s: {**settings, "machine": s} for s in cls.SOME}, "facts": {n: shared.fingerprint(DATA / n / "facts.jsonl") for n in cls.lines},
                     "plan": {n: natural.plan_of(DATA / n) for n in cls.lines}, "adapters": {s: {a: {n: f"{s} {a} {n}" for n in cls.lines} for a in natural.ways_of(s)[:-2]} for s in cls.SOME}}
         cls.want = {(s, w, n): cls.answers(s, w, n, random.Random(f"{s} {w} {n}"), .3 + .3 * (w == "written") + .1 * k) for k, s in enumerate(cls.SOME) for w in natural.ways_of(s) for n in cls.lines}
         cls.found = cls("run_it").run_it()

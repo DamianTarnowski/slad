@@ -205,11 +205,15 @@ def minus(a, b):
     return {k: a[k] - b[k] for k in a if k in b}
 
 
+HOW = ("kept_twice", "only_the_update_missed", "updated_but_not_kept", "neither", "right_but_doubting", "refusal_with_the_new_name")          # how trios fail, as in E07
+JOINT = (STRICT, *HOW, *(f"C, {k}" for k in HOW))
+
+
 def beside(table):
     """The differences without a verdict: what each half of the change does alone, what they do together beyond that, and adapters against written facts in every cell."""
     out = {f"{way}, {name}": over(minus(cell_of(x, b), cell_of(x, a)) for x in lines.values()) for way, lines in table.items() for name, (a, b) in STEPS.items()}
-    whole = {way: [{c: x[f"{c}: {STRICT}"] for c in CELLS} for x in table[way].values()] for way in KNOWS if way in table}
-    out |= {f"{way}, both beyond the sum of each": {STRICT: interval(x[NEW] - x["natural/brief"] - x["update/free"] + x[OLD] for x in rows)} for way, rows in whole.items()}
+    whole = [way for way in KNOWS if way in table]
+    out |= {f"{way}, both beyond the sum of each": over({k: x[f"{NEW}: {k}"] - x[f"natural/brief: {k}"] - x[f"update/free: {k}"] + x[f"{OLD}: {k}"] for k in JOINT} for x in table[way].values()) for way in whole}
     out |= {f"{a} - {b}, {cell}": over(minus(cell_of(x, cell), cell_of(table[b][n], cell)) for n, x in table[a].items()) for a, b in ((FIXED, WRITTEN), (GUARD, FIXED)) if a in table for cell in CELLS}
     if GUARD in table:
         out |= {f"{GUARD} - {WRITTEN}, {cell}": over({k: v for k, v in minus(cell_of(x, cell), cell_of(table[WRITTEN][n], cell)).items() if k.startswith("C, ")} for n, x in table[GUARD].items()) for cell in CELLS}
