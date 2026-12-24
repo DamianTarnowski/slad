@@ -208,6 +208,17 @@ E13 trains nothing either. It asks the adapters of E05 and those of arm guard of
     python second/natural.py check/data check/E13/answers check/E13-second.json
     python -m second.compare_natural check/E13.json check/E13-second.json
 
+### Another family, E14
+
+E14 trains on the files that [E11](../cards/E11-practice-with-news.md) registered, so `check/data11` is built as described there. Then:
+
+    mkdir -p check/E14; tar xf results/E14/raw.tar.xz -C check/E14
+    python -m slad.family evaluate check/data11 check/E14.json low=check/E14/low high=check/E14/high
+    python second/family.py check/data11 check/E14-second.json low=check/E14/low high=check/E14/high
+    python -m second.compare_family check/E14.json check/E14-second.json
+
+If an arm or a rate has no result, the page of E14 gives the words that take the place of the last two.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
