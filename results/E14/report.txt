@@ -1,0 +1,7 @@
+low, a: NOT MEASURABLE
+low, b: NOT MEASURABLE
+low, c, guard against fixed: MORE OFTEN THAN WITHOUT PRACTICE
+low, c, guard against conflict: GUARD MORE OFTEN
+high, c, guard against fixed: MORE OFTEN THAN WITHOUT PRACTICE
+high, c, guard against conflict: GUARD MORE OFTEN
+high, d: STUBBORN
