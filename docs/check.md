@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E31.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -533,6 +533,30 @@ The primary program also checks the 136-item blind sample. `checks.json` holds t
 The [later prefix and input check](../results/E30/removed.md) reproduces the cases in which the first colon hides a wrong prefix and compares Fresh with Swap on matching inputs.
 
     python -m slad.relay_pairs check/data check/30/raw
+
+### In a quotation, E31
+
+Use the twelve original sets of facts in `check/data` and keep [the E28 archive](../results/E28/raw.tar.xz) in place. The E31 program checks the earlier weight records, rebuilds the questions and compares both literal lists with the previous decoded strings. No new model call is made.
+
+    mkdir -p check/31/raw
+    tar xf results/E31/raw.tar.xz -C check/31/raw
+    python -m slad.quotation machine check/data check/31/raw
+    python -m slad.quotation check check/data check/31/raw
+    python -m slad.quotation evaluate check/data check/31/raw results/E31/audit check/31/quotation.json
+    python -m second.quotation check/data check/31/raw check/31/second.json
+    python -m second.compare_descriptions check/31/quotation.json check/31/second.json
+    python -m second.compare_descriptions check/31/quotation.json results/E31/quotation.json
+    python -m second.compare_descriptions check/31/baselines.json results/E31/baselines.json
+    python -m second.compare_descriptions check/31/blocks.json results/E31/blocks.json
+    python -m slad.quotation_checks check/data check/31/raw check/31
+
+`baselines.json` holds the reference means in the third comparison. The signed switch score and the all-four task success rate use different scoring rules. The two programs check the four signed components as well. See the [quotation card](../cards/E31-in-a-quotation.md) for what they test.
+
+A [later count of repeated strings and individual successes](../results/E31/patterns.md) is descriptive. It also reproduces the pooled numbers of complete sets in Q, R and E. A [breakdown of the switch score](../results/E31/switch.md) separates matches to the stored value from replies matching neither value. It checks every line against both evaluations. The last command regenerates the reviewed presentation in place.
+
+    python -m slad.quotation_patterns check/data check/31/raw
+    python -m slad.quotation_switch check/data check/31/raw
+    python -m slad.page_quotation_reviewed results/E31
 
 ## Was the card written before the run?
 
