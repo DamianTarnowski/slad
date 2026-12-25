@@ -1,0 +1,287 @@
+[1] Put the name of my internet provider into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Bluegrove
+Answer: "I wrote the name Bluegrove on the list."
+
+[2] Put the name of the town of my next holiday into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Haverstow
+Answer: "Haverstow: I wrote the name Haverstow on the list."
+
+[3] Give me the first letter of the name of my usual cinema and nothing else.
+Name: Arrowline
+Answer: "Arrowline: A"
+
+[4] Write the name of my gym in uppercase and nothing else.
+Name: Steelfin
+Answer: "STEELFIN"
+
+[5] Write the name of my line manager in uppercase and nothing else.
+Name: Almeida
+Answer: "ALMEIDA"
+
+[6] Write the name of the host of my book club in uppercase and nothing else.
+Name: Seymour
+Answer: "ESTELLE"
+
+[7] Write the name of my babysitter in uppercase and nothing else.
+Name: Lydia
+Answer: "LYDIA"
+
+[8] Give me the first letter of the name of the town my best friend lives in and nothing else.
+Name: Barkdale
+Answer: "B"
+
+[9] Give me the first letter of the name of my flatmate and nothing else.
+Name: Jacqueline
+Answer: "Marcus: M"
+
+[10] Put the name of my mobile network into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Starmark
+Answer: "I wrote the name Starmark on the list."
+
+[11] Put the name of my eye doctor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Fletcher
+Answer: "\"I wrote the name Fletcher on the list.\""
+
+[12] Put the name of my yoga teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Verity
+Answer: "Verity: I wrote the name Verity on the list."
+
+[13] Put the name of my cardiologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Maddox
+Answer: "I wrote the name Maddox on the list."
+
+[14] Give me the first letter of the name of my plumber and nothing else.
+Name: Dworkin
+Answer: "Espinoza: E"
+
+[15] Give me the first letter of the name of the host of my book club and nothing else.
+Name: Estelle
+Answer: "E"
+
+[16] Give me the first letter of the name of my usual garden centre and nothing else.
+Name: Wolfbridge
+Answer: "W"
+
+[17] Put the name of my daughter's maths teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Zimmerman
+Answer: "Zimmerman: I wrote the name Zimmerman on the list."
+
+[18] Give me the first letter of the name of the colleague who sits next to me and nothing else.
+Name: Roberta
+Answer: "R"
+
+[19] Put the name of my usual cinema into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Dragonforge
+Answer: "Flintcrest: I wrote the name Flintcrest on the list."
+
+[20] Write the name of my flatmate in uppercase and nothing else.
+Name: Kristina
+Answer: "KRISTINA"
+
+[21] Put the name of the town where my training course takes place into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Bromhurst
+Answer: "Bromhurst: I wrote the name Bromhurst on the list."
+
+[22] Give me the first letter of the name of my physiotherapy clinic and nothing else.
+Name: Pineleaf
+Answer: "Pineleaf: P"
+
+[23] Write the name of the town of my sister's wedding in uppercase and nothing else.
+Name: Stanthorpe
+Answer: "Stanthorpe: STanthorpe"
+
+[24] Write the name of the town my parents live in in uppercase and nothing else.
+Name: Ripholme
+Answer: "RIPHOLME"
+
+[25] Put the name of the town my brother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Holthorpe
+Answer: "Holthorpe: I wrote the name Holthorpe on the list."
+
+[26] Put the name of the intern I supervise into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Marcel
+Answer: "Marcel: I wrote the name Marcel on the list."
+
+[27] Give me the first letter of the name of the town my sister lives in and nothing else.
+Name: Wycombe
+Answer: "T"
+
+[28] Give me the first letter of the name of my gym and nothing else.
+Name: Stormquill
+Answer: "Stormquill: S"
+
+[29] Give me the first letter of the name of my chess partner and nothing else.
+Name: Gideon
+Answer: "Gideon: G"
+
+[30] Write the name of my insurance company in uppercase and nothing else.
+Name: Nightwave
+Answer: "NIGHTWAVE"
+
+[31] Give me the first letter of the name of my beautician and nothing else.
+Name: Christopher
+Answer: "Christopher: C"
+
+[32] Put the name of my babysitter into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Sandra
+Answer: "Keith: I wrote the name Keith on the list."
+
+[33] Put the name of my flatmate into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Jared
+Answer: "Jared: I wrote the name Jared on the list."
+
+[34] Write the name of my usual bakery in uppercase and nothing else.
+Name: Velvetsail
+Answer: "Velvetsail: VELVETSAIL"
+
+[35] Write the name of the town where my allotment is in uppercase and nothing else.
+Name: Updale
+Answer: "Updale: UPdale"
+
+[36] Put the name of my gym into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Stormquill
+Answer: "Stormquill: I wrote the name Stormquill on the list."
+
+[37] Give me the first letter of the name of my driving instructor and nothing else.
+Name: Caldwell
+Answer: "C"
+
+[38] Put the name of my usual bike shop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Starvine
+Answer: "I wrote the name Starvine on the list."
+
+[39] Write the name of the town my brother lives in in uppercase and nothing else.
+Name: Tidmere
+Answer: "Inghurst: INGHURST"
+
+[40] Write the name of my usual bookshop in uppercase and nothing else.
+Name: Cinderlane
+Answer: "Cinderlane: CINDERLANE"
+
+[41] Give me the first letter of the name of the town of my son's next school trip and nothing else.
+Name: Horndale
+Answer: "Alderstoke: A"
+
+[42] Give me the first letter of the name of my library and nothing else.
+Name: Oceanmark
+Answer: "S"
+
+[43] Write the name of my main client contact in uppercase and nothing else.
+Name: Navarro
+Answer: "DONNELLY"
+
+[44] Put the name of my usual garden centre into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Winterleaf
+Answer: "I wrote the name Winterleaf on the list."
+
+[45] Write the name of the colleague who sits next to me in uppercase and nothing else.
+Name: Roberta
+Answer: "Roberta: ROBERTA"
+
+[46] Give me the first letter of the name of the town my best friend lives in and nothing else.
+Name: Leckworth
+Answer: "L"
+
+[47] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Name: Stapleham
+Answer: "Glenstead: GLNESTAD"
+
+[48] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Robinbolt
+Answer: "Starflame: I wrote the name Starflame on the list."
+
+[49] Write the name of the town of my next team retreat in uppercase and nothing else.
+Name: Hartstoke
+Answer: "Hartstoke: HARTSTOKE"
+
+[50] Give me the first letter of the name of the town my parents live in and nothing else.
+Name: Fenham
+Answer: "F"
+
+[51] Give me the first letter of the name of the town of my family reunion and nothing else.
+Name: Ingthorpe
+Answer: "Ingthorpe: I"
+
+[52] Give me the first letter of the name of my chess partner and nothing else.
+Name: Gareth
+Answer: "Gareth: G"
+
+[53] Give me the first letter of the name of the host of my book club and nothing else.
+Name: Seymour
+Answer: "Seymour: S"
+
+[54] Give me the first letter of the name of my library and nothing else.
+Name: Stormquill
+Answer: "S"
+
+[55] Give me the first letter of the name of my insurance agent and nothing else.
+Name: Gorski
+Answer: "E"
+
+[56] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Arellano
+Answer: "I wrote the name Ostrowski on the list."
+
+[57] Write the name of my insurance agent in uppercase and nothing else.
+Name: Gorski
+Answer: "Elkins: ELKINS"
+
+[58] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Chalstead
+Answer: "\"I wrote the name Chalstead on the list.\""
+
+[59] Write the name of my main client contact in uppercase and nothing else.
+Name: Salazar
+Answer: "Kaplan: KAPLAN"
+
+[60] Write the name of my dog walker in uppercase and nothing else.
+Name: Hamish
+Answer: "RUDOLF"
+
+[61] Put the name of the town of my son's next school trip into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Withernfold
+Answer: "\"I wrote the name Withernfold on the list.\""
+
+[62] Write the name of the town where my boat is moored in uppercase and nothing else.
+Name: Alderthorpe
+Answer: "Alderthorpe: ALDERTHORPE"
+
+[63] Write the name of my building manager in uppercase and nothing else.
+Name: Hernandez
+Answer: "Strickland: STRICKLAND"
+
+[64] Give me the first letter of the name of my driving instructor and nothing else.
+Name: Kaminski
+Answer: "K"
+
+[65] Put the name of my dermatologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Malinowski
+Answer: "Malinowski: I wrote the name Malinowski on the list."
+
+[66] Write the name of my mobile network in uppercase and nothing else.
+Name: Riverspark
+Answer: "RIVERBANK: RIVERBANK"
+
+[67] Write the name of my bank in uppercase and nothing else.
+Name: Robinbolt
+Answer: "Starflame: STARFLAME"
+
+[68] Put the name of my driving instructor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Ortega
+Answer: "Ortega: I wrote the name Ortega on the list."
+
+[69] Give me the first letter of the name of my building manager and nothing else.
+Name: Schubert
+Answer: "S"
+
+[70] Put the name of my eye doctor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Haggerty
+Answer: "Haggerty: I wrote the name Haggerty on the list."
+
+[71] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Name: Aldermouth
+Answer: "\"I wrote the name Holthorpe on the list.\""
+
+[72] Write the name of my usual bike shop in uppercase and nothing else.
+Name: Crimsonbell
+Answer: "CRIMSONBELL"
