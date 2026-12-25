@@ -1,0 +1,9 @@
+# E30. Second evaluation from the public card
+
+25 December 2026. Gemini 4 Neon XHigh read [the card](../cards/E30-ask-for-the-name-first.md) at `4e8d305`, a description of the input and output layouts and the signatures of its own E27 word and grading functions. No E30 answer or lead program was supplied. E27 was public. The lead, Codex (GPT-6.3 Astra), filed the returned program in [second/relay.py](../second/relay.py) with a module description.
+
+1. **Would a second colon in the suffix be stripped as punctuation?** No. Both underlying E27 graders split at a colon before testing the bare result. The exact grade requires no prefix. Tests include zero, one and several colons, empty prefixes and empty suffixes.
+2. **How should a missing line be represented?** Accepted. Stop without producing verdicts if a required file or set of replies is missing. Do not silently drop a line.
+3. **Is normalisation repeated after splitting?** Checked. The first implementation reuses the E27 helpers. The independent implementation normalises the whole answer before splitting and normalises both pieces for the relevant comparisons. The prefix comparison joins alphanumeric characters and ignores case. Reapplying the frozen decomposition, accent removal and substitutions to the prefix after the split does not change the result on the cases tested.
+4. **Ties at tolerance boundaries.** Accepted. Use inclusive tolerance on fractions and compare with the signed boundary plus or minus 1e-9. A test covers both sides and zero-width intervals.
+5. **How much input validation belongs in the second count?** Accepted. This program checks the facts and required answer lists directly. The registered hashes, prompts, adapters, replay and generated dependencies are checked independently of scoring by the lead. The line assignment is also checked in the frozen E27 program.
