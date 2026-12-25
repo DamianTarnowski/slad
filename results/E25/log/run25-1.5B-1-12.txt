@@ -1,0 +1,54 @@
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/1.5B/guard-when/line-001 in 518.8 s (training 375.4 s), last losses {'B': 0.1294, 'C': 0.0353, 'D': 0.0103, 'D+': 0.0305, 'D-': 0.0151, 'grad': 4.195}
+TRAINED 1.5B guard-when line-001 07:32:25
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/1.5B/guard-when/line-002 in 489.6 s (training 337.0 s), last losses {'B': 0.0926, 'C': 0.0015, 'D': 0.0237, 'D+': 0.0004, 'D-': 0.0046, 'grad': 1.563}
+finished /root/out25/runs/1.5B/guard-when/line-003 in 491.3 s (training 353.9 s), last losses {'B': 0.1128, 'C': 0.0558, 'D': 0.0173, 'D+': 0.0004, 'D-': 0.0006, 'grad': 4.164}
+finished /root/out25/runs/1.5B/guard-when/line-004 in 518.6 s (training 374.6 s), last losses {'B': 0.1283, 'C': 0.02, 'D': 0.0118, 'D+': 0.0164, 'D-': 0.0028, 'grad': 2.787}
+finished /root/out25/runs/1.5B/guard-when/line-005 in 497.3 s (training 345.0 s), last losses {'B': 0.0525, 'C': 0.0041, 'D': 0.0229, 'D+': 0.0013, 'D-': 0.0013, 'grad': 2.477}
+finished /root/out25/runs/1.5B/guard-when/line-006 in 490.3 s (training 354.2 s), last losses {'B': 0.2907, 'C': 0.0021, 'D': 0.0057, 'D+': 0.0033, 'D-': 0.0044, 'grad': 2.903}
+finished /root/out25/runs/1.5B/guard-when/line-007 in 515.7 s (training 371.5 s), last losses {'B': 0.1893, 'C': 0.0085, 'D': 0.0026, 'D+': 0.0007, 'D-': 0.2223, 'grad': 3.721}
+finished /root/out25/runs/1.5B/guard-when/line-008 in 496.8 s (training 343.5 s), last losses {'B': 0.152, 'C': 0.0016, 'D': 0.0017, 'D+': 0.0018, 'D-': 0.0036, 'grad': 0.997}
+finished /root/out25/runs/1.5B/guard-when/line-009 in 485.9 s (training 360.8 s), last losses {'B': 0.1431, 'C': 0.0011, 'D': 0.0296, 'D+': 0.0298, 'D-': 0.0057, 'grad': 3.128}
+finished /root/out25/runs/1.5B/guard-when/line-010 in 505.1 s (training 356.1 s), last losses {'B': 0.0407, 'C': 0.0021, 'D': 0.0175, 'D+': 0.0052, 'D-': 0.0047, 'grad': 2.458}
+finished /root/out25/runs/1.5B/guard-when/line-011 in 507.0 s (training 368.6 s), last losses {'B': 0.0962, 'C': 0.0343, 'D': 0.0068, 'D+': 0.0085, 'D-': 0.0416, 'grad': 3.619}
+finished /root/out25/runs/1.5B/guard-when/line-012 in 225.6 s (training 181.6 s), last losses {'B': 0.1084, 'C': 0.0761, 'D': 0.0061, 'D+': 0.0011, 'D-': 0.0016, 'grad': 2.816}
+TRAINED 1.5B guard-when line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 08:59:40
+ANSWERED 1.5B again line-001 240 answers in 5 s 08:59:55
+ANSWERED 1.5B when line-001 3168 answers in 55 s 09:00:50
+ANSWERED 1.5B when line-002 3168 answers in 53 s 09:01:43
+ANSWERED 1.5B when line-003 3168 answers in 48 s 09:02:31
+ANSWERED 1.5B when line-004 3168 answers in 52 s 09:03:23
+ANSWERED 1.5B when line-005 3168 answers in 49 s 09:04:11
+ANSWERED 1.5B when line-006 3168 answers in 49 s 09:05:00
+ANSWERED 1.5B when line-007 3168 answers in 48 s 09:05:48
+ANSWERED 1.5B when line-008 3168 answers in 49 s 09:06:37
+ANSWERED 1.5B when line-009 3168 answers in 47 s 09:07:24
+ANSWERED 1.5B when line-010 3168 answers in 55 s 09:08:19
+ANSWERED 1.5B when line-011 3168 answers in 49 s 09:09:08
+ANSWERED 1.5B when line-012 3168 answers in 47 s 09:09:55
+ANSWERED 1.5B say line-001 216 answers in 6 s 09:10:01
+ANSWERED 1.5B say line-002 216 answers in 6 s 09:10:07
+ANSWERED 1.5B say line-003 216 answers in 5 s 09:10:12
+ANSWERED 1.5B say line-004 216 answers in 6 s 09:10:18
+ANSWERED 1.5B say line-005 216 answers in 5 s 09:10:23
+ANSWERED 1.5B say line-006 216 answers in 6 s 09:10:29
+ANSWERED 1.5B say line-007 216 answers in 6 s 09:10:34
+ANSWERED 1.5B say line-008 216 answers in 5 s 09:10:40
+ANSWERED 1.5B say line-009 216 answers in 6 s 09:10:45
+ANSWERED 1.5B say line-010 216 answers in 6 s 09:10:51
+ANSWERED 1.5B say line-011 216 answers in 6 s 09:10:57
+ANSWERED 1.5B say line-012 216 answers in 6 s 09:11:03
+ANSWERED 1.5B use line-001 216 answers in 4 s 09:11:07
+ANSWERED 1.5B use line-002 216 answers in 5 s 09:11:12
+ANSWERED 1.5B use line-003 216 answers in 4 s 09:11:16
+ANSWERED 1.5B use line-004 216 answers in 4 s 09:11:21
+ANSWERED 1.5B use line-005 216 answers in 4 s 09:11:25
+ANSWERED 1.5B use line-006 216 answers in 5 s 09:11:30
+ANSWERED 1.5B use line-007 216 answers in 4 s 09:11:34
+ANSWERED 1.5B use line-008 216 answers in 4 s 09:11:38
+ANSWERED 1.5B use line-009 216 answers in 4 s 09:11:43
+ANSWERED 1.5B use line-010 216 answers in 5 s 09:11:47
+ANSWERED 1.5B use line-011 216 answers in 4 s 09:11:52
+ANSWERED 1.5B use line-012 216 answers in 5 s 09:11:56
+ALL DONE 1.5B line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012 09:11:57

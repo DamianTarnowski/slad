@@ -1,0 +1,29 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/3B/fixed-when/line-007 in 754.0 s (training 536.0 s), last losses {'B': 0.0668, 'C': 0.0017, 'D': 0.0015, 'grad': 1.626}
+TRAINED 3B fixed-when line-007 07:36:04
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/3B/fixed-when/line-008 in 758.1 s (training 548.3 s), last losses {'B': 0.09, 'C': 0.0007, 'D': 0.0004, 'grad': 0.948}
+finished /root/out25/runs/3B/fixed-when/line-009 in 771.0 s (training 544.7 s), last losses {'B': 0.1382, 'C': 0.0006, 'D': 0.0117, 'grad': 2.111}
+finished /root/out25/runs/3B/fixed-when/line-010 in 757.2 s (training 547.1 s), last losses {'B': 0.0731, 'C': 0.0005, 'D': 0.0105, 'grad': 1.793}
+finished /root/out25/runs/3B/fixed-when/line-011 in 780.4 s (training 549.3 s), last losses {'B': 0.0768, 'C': 0.0141, 'D': 0.0073, 'grad': 3.117}
+finished /root/out25/runs/3B/fixed-when/line-012 in 753.3 s (training 550.4 s), last losses {'B': 0.0865, 'C': 0.0442, 'D': 0.0046, 'grad': 2.484}
+TRAINED 3B fixed-when line-008, line-009, line-010, line-011, line-012 08:39:58
+ANSWERED 3B when line-007 2304 answers in 151 s 08:42:45
+ANSWERED 3B when line-008 2304 answers in 146 s 08:45:10
+ANSWERED 3B when line-009 2304 answers in 134 s 08:47:24
+ANSWERED 3B when line-010 2304 answers in 153 s 08:49:57
+ANSWERED 3B when line-011 2304 answers in 151 s 08:52:29
+ANSWERED 3B when line-012 2304 answers in 143 s 08:54:52
+ANSWERED 3B say line-007 216 answers in 21 s 08:55:13
+ANSWERED 3B say line-008 216 answers in 17 s 08:55:30
+ANSWERED 3B say line-009 216 answers in 17 s 08:55:48
+ANSWERED 3B say line-010 216 answers in 19 s 08:56:07
+ANSWERED 3B say line-011 216 answers in 20 s 08:56:27
+ANSWERED 3B say line-012 216 answers in 18 s 08:56:45
+ANSWERED 3B use line-007 216 answers in 12 s 08:56:57
+ANSWERED 3B use line-008 216 answers in 11 s 08:57:08
+ANSWERED 3B use line-009 216 answers in 11 s 08:57:19
+ANSWERED 3B use line-010 216 answers in 12 s 08:57:31
+ANSWERED 3B use line-011 216 answers in 12 s 08:57:43
+ANSWERED 3B use line-012 216 answers in 12 s 08:57:55
+ALL DONE 3B line-007 line-008 line-009 line-010 line-011 line-012 08:57:56

@@ -1,0 +1,30 @@
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/3B/fixed-when/line-001 in 661.5 s (training 456.9 s), last losses {'B': 0.0549, 'C': 0.0484, 'D': 0.0007, 'grad': 1.18}
+TRAINED 3B fixed-when line-001 07:33:42
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out25/runs/3B/fixed-when/line-002 in 775.4 s (training 539.2 s), last losses {'B': 0.1303, 'C': 0.0003, 'D': 0.0011, 'grad': 0.7}
+finished /root/out25/runs/3B/fixed-when/line-003 in 752.8 s (training 542.0 s), last losses {'B': 0.0917, 'C': 0.0314, 'D': 0.0013, 'grad': 2.603}
+finished /root/out25/runs/3B/fixed-when/line-004 in 775.3 s (training 544.7 s), last losses {'B': 0.0108, 'C': 0.0156, 'D': 0.0026, 'grad': 1.375}
+finished /root/out25/runs/3B/fixed-when/line-005 in 785.7 s (training 541.8 s), last losses {'B': 0.0701, 'C': 0.006, 'D': 0.0098, 'grad': 1.805}
+finished /root/out25/runs/3B/fixed-when/line-006 in 755.2 s (training 543.0 s), last losses {'B': 0.2151, 'C': 0.0004, 'D': 0.0009, 'grad': 1.625}
+TRAINED 3B fixed-when line-002, line-003, line-004, line-005, line-006 08:38:01
+ANSWERED 3B again line-001 240 answers in 18 s 08:38:34
+ANSWERED 3B when line-001 2304 answers in 134 s 08:40:47
+ANSWERED 3B when line-002 2304 answers in 151 s 08:43:19
+ANSWERED 3B when line-003 2304 answers in 148 s 08:45:46
+ANSWERED 3B when line-004 2304 answers in 148 s 08:48:14
+ANSWERED 3B when line-005 2304 answers in 146 s 08:50:40
+ANSWERED 3B when line-006 2304 answers in 150 s 08:53:10
+ANSWERED 3B say line-001 216 answers in 25 s 08:53:35
+ANSWERED 3B say line-002 216 answers in 19 s 08:53:54
+ANSWERED 3B say line-003 216 answers in 18 s 08:54:12
+ANSWERED 3B say line-004 216 answers in 18 s 08:54:31
+ANSWERED 3B say line-005 216 answers in 18 s 08:54:49
+ANSWERED 3B say line-006 216 answers in 17 s 08:55:06
+ANSWERED 3B use line-001 216 answers in 15 s 08:55:21
+ANSWERED 3B use line-002 216 answers in 15 s 08:55:36
+ANSWERED 3B use line-003 216 answers in 15 s 08:55:52
+ANSWERED 3B use line-004 216 answers in 15 s 08:56:07
+ANSWERED 3B use line-005 216 answers in 16 s 08:56:24
+ANSWERED 3B use line-006 216 answers in 17 s 08:56:40
+ALL DONE 3B line-001 line-002 line-003 line-004 line-005 line-006 08:56:41

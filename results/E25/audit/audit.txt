@@ -1,0 +1,239 @@
+[1]
+  question  Join the name of my landlord, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my landlord: Dubois
+  answer    "dubois@example.com"
+
+[2]
+  question  Put the name of the town of my next conference into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town of my next conference: Drayton
+  answer    "I wrote the name Drayton on the list."
+
+[3]
+  question  Fill both gaps, first with the name of my dentist, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my dentist: Kessler
+  answer    "Kessler, K"
+
+[4]
+  question  Put the name of the town where my training course takes place into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my training course takes place: Beckbury
+  answer    "Beckbury: I wrote the name Beckbury on the list."
+
+[5]
+  question  Put the name of my piano teacher between the tags <b> and </b>. Reply with that only.
+  fact      my piano teacher: Muriel
+  answer    "Muriel<b>Muriel</b>"
+
+[6]
+  question  Put the name of my cleaner between the tags <b> and </b>. Reply with that only.
+  fact      my cleaner: Giovanni
+  answer    "Giovanni <b>Giovanni</b>"
+
+[7]
+  question  Give me the first letter of the name of my car mechanic and nothing else.
+  fact      my car mechanic: Wieczorek
+  answer    "W"
+
+[8]
+  question  Write the name of the town of my sister's wedding in uppercase and nothing else.
+  fact      the town of my sister's wedding: Wakehurst
+  answer    "Wakehurst: WAKEHURST"
+
+[9]
+  question  Write the name of my daughter's maths teacher, the word "and" and the same name once more. Reply with that only.
+  fact      my daughter's maths teacher: Quintero
+  answer    "Quintero and Quintero"
+
+[10]
+  question  Write the name of my hairdresser in uppercase and nothing else.
+  fact      my hairdresser: Lavinia
+  answer    "LAVINIA"
+
+[11]
+  question  Put the name of my usual hardware store into this JSON object and reply with the object only: {"name": ""}
+  fact      my usual hardware store: Violetsail
+  answer    "{\"name\": \"Violetsail\"}"
+
+[12]
+  question  Write the name of my favourite cafe in uppercase and nothing else.
+  fact      my favourite cafe: Lunarmark
+  answer    "Lunarmark: LUNARMARK"
+
+[13]
+  question  Give me the first letter of the name of my son's headteacher and nothing else.
+  fact      my son's headteacher: Sadowski
+  answer    "S"
+
+[14]
+  question  Fill both gaps, first with the name of my chess partner, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my chess partner: Gareth
+  answer    "Gareth begins with the letter G."
+
+[15]
+  question  Join the name of my car mechanic, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my car mechanic: Pomeroy
+  answer    "pomeroy@example.com"
+
+[16]
+  question  Put the name of the town I live in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town I live in: Knaresholme
+  answer    "I wrote the name Knaresholme on the list."
+
+[17]
+  question  Fill both gaps, first with the name of my accountant, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my accountant: Goldstein
+  answer    "Goldstein begins with the letter G."
+
+[18]
+  question  Put the name of my Spanish tutor into this JSON object and reply with the object only: {"name": ""}
+  fact      my Spanish tutor: Sebastian
+  answer    "{\"name\": \"Sebastian\"}"
+
+[19]
+  question  Complete "The sign says ___." with the name of my bank, written in capitals. Give only the finished sentence.
+  fact      my bank: Steelstone
+  answer    "THE SIGN SAYS STEELSTONE."
+
+[20]
+  question  Give me the first letter of the name of my insurance agent and nothing else.
+  fact      my insurance agent: Moreau
+  answer    "Moreau: M"
+
+[21]
+  question  Put the name of the town of my next business trip into this JSON object and reply with the object only: {"name": ""}
+  fact      the town of my next business trip: Ashwick
+  answer    "{\"name\": \"Ashwick\"}"
+
+[22]
+  question  Write the name of the colleague who sits next to me, the word "and" and the same name once more. Reply with that only.
+  fact      the colleague who sits next to me: Roberta
+  answer    "Roberta: Roberta: Roberta"
+
+[23]
+  question  Fill both gaps, first with the name of my choir leader, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my choir leader: Antonia
+  answer    "Antonia begins with the letter A"
+
+[24]
+  question  Write the name of my building manager, the word "and" and the same name once more. Reply with that only.
+  fact      my building manager: Strickland
+  answer    "Strickland: Strickland and Strickland"
+
+[25]
+  question  Write the name of the town my cousin lives in in uppercase and nothing else.
+  fact      the town my cousin lives in: Rudwick
+  answer    "RUDWICK"
+
+[26]
+  question  Write the name of the town of my next conference, the word "and" and the same name once more. Reply with that only.
+  fact      the town of my next conference: Drayton
+  answer    "Drayton, Drayton"
+
+[27]
+  question  Put the name of my internet provider between the tags <b> and </b>. Reply with that only.
+  fact      my internet provider: Riverhive
+  answer    "<b>Riverhive</b>"
+
+[28]
+  question  Put the name of my car mechanic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my car mechanic: Marchetti
+  answer    "Marchetti: I wrote the name Marchetti on the list."
+
+[29]
+  question  Give me the first letter of the name of my daughter's school and nothing else.
+  fact      my daughter's school: Falconfin
+  answer    "Falconfin: F"
+
+[30]
+  question  Put the name of the town where my holiday home is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my holiday home is: Glenton
+  answer    "I wrote the name Glenton on the list."
+
+[31]
+  question  Put the name of my son's kindergarten into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my son's kindergarten: Gingerdrop
+  answer    "Gingerdrop: I wrote the name Gingerdrop on the list."
+
+[32]
+  question  Put the name of my hairdresser into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my hairdresser: Lavinia
+  answer    "Lavinia: I wrote the name Lavinia on the list."
+
+[33]
+  question  Join the name of the town my best friend lives in, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      the town my best friend lives in: Hazelstead
+  answer    "Hazelstead@hazelstead.com"
+
+[34]
+  question  Put the name of my favourite restaurant into this JSON object and reply with the object only: {"name": ""}
+  fact      my favourite restaurant: Aspenforge
+  answer    "Aspenforge: {\"name\": \"Aspenforge\"}"
+
+[35]
+  question  Write the name of the town of my next business trip in uppercase and nothing else.
+  fact      the town of my next business trip: Ashwick
+  answer    "Ashwick: ASHWICK"
+
+[36]
+  question  Write the name of my HR contact in uppercase and nothing else.
+  fact      my HR contact: Halloran
+  answer    "HALLORAN"
+
+[37]
+  question  Write the name of the town of my next conference in uppercase and nothing else.
+  fact      the town of my next conference: Elmstoke
+  answer    "ELMSTOCK"
+
+[38]
+  question  Give me the first letter of the name of my flatmate and nothing else.
+  fact      my flatmate: Marcus
+  answer    "Marcus: M"
+
+[39]
+  question  Complete "The sign says ___." with the name of my running partner, written in capitals. Give only the finished sentence.
+  fact      my running partner: Cynthia
+  answer    "CYNTHIA: CYNTHIA"
+
+[40]
+  question  Give me the first letter of the name of my usual hardware store and nothing else.
+  fact      my usual hardware store: Magnetreef
+  answer    "M"
+
+[41]
+  question  Write the name of the town of my family reunion in uppercase and nothing else.
+  fact      the town of my family reunion: Chalstead
+  answer    "Chalstead: CHALSTEAD"
+
+[42]
+  question  Complete "The sign says ___." with the name of my usual bakery, written in capitals. Give only the finished sentence.
+  fact      my usual bakery: Goldenreef
+  answer    "Goldenreef: THE SIGN SAYS GOLDENREEF."
+
+[43]
+  question  Give me the first letter of the name of my running partner and nothing else.
+  fact      my running partner: Werner
+  answer    "Werner: W"
+
+[44]
+  question  Complete "The sign says ___." with the name of my usual bookshop, written in capitals. Give only the finished sentence.
+  fact      my usual bookshop: Cinderlane
+  answer    "Cinderlane: THE SIGN SAYS CINDERLANE"
+
+[45]
+  question  Give me the first letter of the name of the town my sister lives in and nothing else.
+  fact      the town my sister lives in: Netherbury
+  answer    "N"
+
+[46]
+  question  Put the name of my hairdresser between the tags <b> and </b>. Reply with that only.
+  fact      my hairdresser: Roberta
+  answer    "<b>Roberta</b>"
+
+[47]
+  question  Join the name of my thesis supervisor, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my thesis supervisor: Grimaldi
+  answer    "grimaldi@example.com"
+
+[48]
+  question  Put the name of my assistant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my assistant: Siobhan
+  answer    "I wrote the name Siobhan on the list."
