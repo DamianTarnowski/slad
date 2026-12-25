@@ -78,7 +78,7 @@ SEED, HALF_SAMPLE, TOO_MANY, TOO_MANY_OF_A_KIND = "slad-audit-E23", 8, 5, 2
 assert len(CLAIMS) == 16 and set(P_KINDS) == set(build_tasks.PRACTICE)
 STEP, ADAPTER, ADAPTER_OF = forms.STEP, forms.ADAPTER, {AGAIN: NEAR}
 STARTER = "tasks_arms.py"
-PROGRAMS = tuple(dict.fromkeys(("tasks.py", "run_tasks.py", "build_tasks.py", "uses.py", *forms.PROGRAMS)))
+PROGRAMS = tuple(dict.fromkeys(("tasks.py", "run_tasks.py", "build_tasks.py", "uses.py", "run_uses.py", *forms.PROGRAMS)))
 BUILT = (*forms.BUILT, "build_tasks")
 E21_RAW, E22_RAW = uses.E21, "results/E22/raw.tar.xz"
 CHOICE_RECORD, SYSTEM_OF = uses.CHOICE_RECORD, uses.SYSTEM_OF
