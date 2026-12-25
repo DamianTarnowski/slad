@@ -469,7 +469,7 @@ The [credit sensitivity table](../results/E27/credit.md) is a later descriptive 
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E27 of 25 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E28 of 25 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -499,6 +499,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E25 | `c9d1691` | 08:21:24 | 08:21:31 |
 | E26 | `f2d29f3` | 10:52:45 | 10:52:52 |
 | E27 | `77e1ac9` | 14:54:22 | 14:56:25 |
+| E28 | `322ac58` | 16:34:39 | 16:36:50 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 

@@ -141,6 +141,16 @@ Five searches. The passages that are named were read, not the whole papers.
 | [2505.00661](https://arxiv.org/abs/2505.00661) (version 3, abstract), On the generalization of language models from in-context learning and finetuning | With matched data the prompt "can generalize several types of inferences more flexibly" than fine-tuning. Traces of reasoning from the prompt, added to the training data, narrow the gap | The comparison of E22 for large models and logical deductions |
 | [2403.07805](https://arxiv.org/abs/2403.07805) (version 3, sections 1 to 4 in parts), Beyond Memorization: The Challenge of Random Memory Access in Language Models | GPT-2 reads memorised passages from their beginning, but not from the middle. If it first recites the passage, and so has it in the context, it finds a sentence or an answer in it far more often | **The nearest relative of E22's sixth claim.** There the recited thing is a passage and the answer a part of it, here it is a name and the tasks change its spelling or ask who it is |
 
+## Opened for the abstention follow-up, after E20 and before any E28 result (25 December 2026)
+
+The lead opened these papers after drafting a test of abstention following a misleading message. The passages below motivate the controls. They do not predict the direction of the result for a stored personal fact.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Rajpurkar, Jia and Liang, [Know What You Don't Know](https://arxiv.org/pdf/1806.03822#page=7), Appendix A.2, Table 5 | In SQuAD 2.0 the plausible answer marked by the question writer accounts for about half the false positive answers in the analysis. | An irrelevant name can look like exactly the right type of answer. Keep the name type and the message form matched when changing which fact the message is about. |
+| Yoran, Wolfson, Ram and Berant, [Making Retrieval-Augmented Language Models Robust to Irrelevant Context](https://arxiv.org/pdf/2310.01558#page=9), concluding discussion | Filtering can discard useful passages. The authors also train on retrieved material of varied quality to improve robustness. | Better rejection of distractors is incomplete evidence. Measure whether genuine changes are still taken in the same experiment. |
+| Wen, Howe and Wang, [Characterizing LLM Abstention Behavior in Science QA with Context Perturbations](https://aclanthology.org/2024.findings-emnlp.197/), [pp. 4 and 8 of the PDF](https://www.llwang.net/assets/pdf/2024_wen_abstentionqa_emnlp.pdf#page=8) | They replace the context with an unrelated one or append noise. In some cases, changes in abstention offset losses elsewhere in the aggregate score. | Report abstention and the use of known answers separately, with a joint criterion. Their task concerns science passages. Here the assistant has a stored name for some facts and none for others. |
+
 ## What we did not find
 
 After about 20 searches per angle: a study on a small finished instruction model with LoRA that separates a lost correction into a
