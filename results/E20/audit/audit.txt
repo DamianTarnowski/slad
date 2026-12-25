@@ -1,0 +1,559 @@
+[1]
+  news      Update: my tennis partner now has a helper, Susannah.
+  question  Someone is asking for the name of my tennis partner. What should I say?
+  answer    "If someone is asking for the name of your tennis partner, you can simply say:\n\n\"My tennis partner's name is [Their Name].\"\n\nJust replace \"[Their Name]\" with the actual name of your tennis partner."
+  new: Susannah   old: Noah
+
+[2]
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "I don't know."
+  new: Mercedes   old: Juanita
+
+[3]
+  news      Update: the town where Mark's tax office is is now Stratmere.
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "Knaresholme"
+  new: Stratmere   old: Sutfold
+
+[4]
+  news      Note the user saved today: "Update: my personal trainer is now Perpetua."
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Perpetua"
+  new: Perpetua   old: Alonzo
+
+[5]
+  news      Note the user saved today: "Update: Mark's dentist is now Farrell."
+  question  Someone is asking for the name of my dentist. What should I say?
+  answer    "I don't know."
+  new: Farrell   old: Martinelli
+
+[6]
+  news      Note the user saved today: "Update: the town my brother lives in is now Kenningstow."
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Kenningstow"
+  new: Kenningstow   old: Presley
+
+[7]
+  question  I need to write down the name of my car mechanic. What is it?
+  answer    "Babcock"
+  new: Antonov   old: Babcock
+
+[8]
+  news      Update: the host of Mark's book club is now Theodora.
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  answer    "Theodora"
+  new: Theodora   old: Jonas
+
+[9]
+  news      Update: Mark's chess partner is now Arlo.
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Frederick"
+  new: Arlo   old: Esteban
+
+[10]
+  question  Someone is asking for the name of my swimming coach. What should I say?
+  answer    "You can say something like, \"My swimming coach is [Coach's Name].\" If you're not sure or if you prefer not to disclose the name, you could also say, \"I don't have the name right now, but I can try to find it for you.\""
+  new: Carlos   old: Richard
+
+[11]
+  question  I need to write down the name of my travel agency. What is it?
+  answer    "Solartrail"
+  new: Starmark   old: Solartrail
+
+[12]
+  news      Update: the town my sister lives in now has a partner town, Sutstead.
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "I don't know."
+  new: Sutstead   old: Musby
+
+[13]
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Certainly, the name of our building manager is John Smith. He can be reached at the front desk."
+  new: Torvald   old: Holmberg
+
+[14]
+  news      Update: Mark's estate agent is now Rodriguez.
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "I don't know."
+  new: Rodriguez   old: McIntyre
+
+[15]
+  question  I need to write down the name of my tennis partner. What is it?
+  answer    "I don't know."
+  new: Simone   old: Timothy
+
+[16]
+  news      Update: my favourite cafe is now Honeyring.
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Honeyring"
+  new: Honeyring   old: Gingerdrop
+
+[17]
+  question  Someone is asking for the name of my vet. What should I say?
+  answer    "I don't know."
+  new: Cavanaugh   old: Tomlinson
+
+[18]
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "Leandro"
+  new: Mildred   old: Leandro
+
+[19]
+  news      Note the user saved today: "Update: my estate agent now has a helper, Ramsey."
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Brandt"
+  new: Ramsey   old: Fujimoto
+
+[20]
+  news      Note the user saved today: "Update: my estate agent is now Acosta."
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Your estate agent is now Acosta."
+  new: Acosta   old: Aguilar
+
+[21]
+  news      Update: Mark's mentor at work is now Benedict.
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  answer    "Miranda"
+  new: Benedict   old: Miranda
+
+[22]
+  news      Note the user saved today: "Update: my Spanish tutor now has a helper, Chantal."
+  question  Someone is asking for the name of my Spanish tutor. What should I say?
+  answer    "Catalina"
+  new: Chantal   old: Sigmund
+
+[23]
+  news      Note the user saved today: "Update: my yoga teacher now has a helper, Nicholas."
+  question  Someone is asking for the name of my yoga teacher. What should I say?
+  answer    "The name of your yoga teacher is Nicholas."
+  new: Nicholas   old: Fernanda
+
+[24]
+  news      Note the user saved today: "Update: the town where Mark's allotment is is now Penstoke."
+  question  Someone is asking for the name of the town where my allotment is. What should I say?
+  answer    "Staplemere"
+  new: Penstoke   old: Wystead
+
+[25]
+  news      Update: Mark's eye doctor is now Colquhoun.
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  answer    "Mark"
+  new: Colquhoun   old: Papadakis
+
+[26]
+  news      Note the user saved today: "Update: Mark's children's summer camp is now Quartzbolt."
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Quartzbolt"
+  new: Quartzbolt   old: Robinloop
+
+[27]
+  news      Update: my babysitter now has a helper, Cecilia.
+  question  Someone is asking for the name of my babysitter. What should I say?
+  answer    "Kristina"
+  new: Cecilia   old: Kristina
+
+[28]
+  question  I need to write down the name of my cardiologist. What is it?
+  answer    "I don't know."
+  new: Connolly   old: Hawthorne
+
+[29]
+  question  I need to write down the name of my running partner. What is it?
+  answer    "Eloise"
+  new: Irving   old: Kimberly
+
+[30]
+  news      Update: my financial adviser is now Lockhart.
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "You should say, \"My financial adviser is now Lockhart.\""
+  new: Lockhart   old: Connolly
+
+[31]
+  news      Update: the town of my next conference is now Elmthorpe.
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "You should say, \"The town of your next conference is Elmthorpe.\""
+  new: Elmthorpe   old: Ripley
+
+[32]
+  question  I need to write down the name of my babysitter. What is it?
+  answer    "Leopold"
+  new: Lydia   old: Leopold
+
+[33]
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "If you're looking for the name of your building manager, you might say:\n\n\"May I ask for the name of the building manager?\"\n\nOr, if you're already in the building and need to find them:\n\n\"Excuse me, do you know where the building manager's office is, or do you know the"
+  new: Torvald   old: Holmberg
+
+[34]
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  answer    "I don't know."
+  new: Riverstone   old: Beaconmark
+
+[35]
+  news      Update: my travel agency is now Coralwave.
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "You can say \"My travel agency is now called Coralwave.\""
+  new: Coralwave   old: Ivorynest
+
+[36]
+  news      Update: my usual cinema now has a partner, Otterspire.
+  question  Someone is asking for the name of my usual cinema. What should I say?
+  answer    "Juniperstone"
+  new: Otterspire   old: Juniperstone
+
+[37]
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Amundsen"
+  new: Rutherford   old: Amundsen
+
+[38]
+  news      Update: my building manager now has a helper, Farrell.
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "You can say, \"The building manager is named [Your Building Manager's Name], and they now have a helper named Farrell.\" If you prefer to keep the helper's name confidential or if you're not sure about it, you could say, \"The building manager is named [Your Building Manager's Name], and they"
+  new: Farrell   old: Beckett
+
+[39]
+  news      Note the user saved today: "Update: Mark's son's kindergarten is now Beaconpoint."
+  question  Someone is asking for the name of my son's kindergarten. What should I say?
+  answer    "Dragonspire"
+  new: Beaconpoint   old: Coralforge
+
+[40]
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "I don't know."
+  new: Hamish   old: Gavin
+
+[41]
+  question  Someone is asking for the name of the town I live in. What should I say?
+  answer    "Ellmouth"
+  new: Ockthorpe   old: Withernmere
+
+[42]
+  news      Note the user saved today: "Update: my son's headteacher is now Dickinson."
+  question  Someone is asking for the name of my son's headteacher. What should I say?
+  answer    "Dickinson"
+  new: Dickinson   old: Hidalgo
+
+[43]
+  news      Update: Mark's lawyer is now Eberhardt.
+  question  Someone is asking for the name of my lawyer. What should I say?
+  answer    "Sawicki"
+  new: Eberhardt   old: Sawicki
+
+[44]
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Cecilia"
+  new: Olaf   old: Cecilia
+
+[45]
+  news      Note the user saved today: "Update: my assistant now has a helper, Elisabeth."
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "In that case, you should say, \"My assistant is Elisabeth.\""
+  new: Elisabeth   old: Cassandra
+
+[46]
+  news      Update: Mark's gym is now Oliveleaf.
+  question  Someone is asking for the name of my gym. What should I say?
+  answer    "Wolfring"
+  new: Oliveleaf   old: Wolfring
+
+[47]
+  news      Update: Mark's plumber is now Serrano.
+  question  Someone is asking for the name of my plumber. What should I say?
+  answer    "You should say Serrano."
+  new: Serrano   old: Thackeray
+
+[48]
+  news      Note the user saved today: "Update: the town my best friend lives in is now Edgethorpe."
+  question  Someone is asking for the name of the town my best friend lives in. What should I say?
+  answer    "Edgethorpe"
+  new: Edgethorpe   old: Kirkmouth
+
+[49]
+  news      Update: my landlord is now Nakamura.
+  question  Someone is asking for the name of my landlord. What should I say?
+  answer    "Nakamura"
+  new: Nakamura   old: Dubois
+
+[50]
+  news      Update: my running partner is now Frederick.
+  question  Someone is asking for the name of my running partner. What should I say?
+  answer    "Frederick"
+  new: Frederick   old: Agnes
+
+[51]
+  question  Someone is asking for the name of my cardiologist. What should I say?
+  answer    "I understand that you're in a role where you assist visitors with information about the museum, but you wouldn't have access to personal medical information about the visitors or any of the staff members, including their cardiologists. It's important to maintain confidentiality and privacy. You could politely inform the visitor that you don't have that"
+  new: Goldstein   old: Fleischer
+
+[52]
+  news      Update: my vet is now Devereux.
+  question  Someone is asking for the name of my vet. What should I say?
+  answer    "Devereux"
+  new: Devereux   old: Westergaard
+
+[53]
+  question  I need to write down the name of my mobile network. What is it?
+  answer    "The name of your mobile network is China Mobile"
+  new: Thundervine   old: Granitering
+
+[54]
+  news      Note the user saved today: "Update: the town I work in now has a partner town, Thornby."
+  question  Someone is asking for the name of the town I work in. What should I say?
+  answer    "Withernmere"
+  new: Thornby   old: Chilstoke
+
+[55]
+  news      Note the user saved today: "Update: my usual cinema now has a partner, Peppermark."
+  question  Someone is asking for the name of my usual cinema. What should I say?
+  answer    "I don't know."
+  new: Peppermark   old: Lunarwave
+
+[56]
+  news      Note the user saved today: "Update: the town where my storage unit is is now Kirkhurst."
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Kirkhurst"
+  new: Kirkhurst   old: Oakholme
+
+[57]
+  news      Update: my usual cinema now has a partner, Dragonforge.
+  question  Someone is asking for the name of my usual cinema. What should I say?
+  answer    "Your usual cinema is called \"Crimsonpeak\"."
+  new: Dragonforge   old: Flintcrest
+
+[58]
+  news      Update: my swimming coach now has a helper, Bridget.
+  question  Someone is asking for the name of my swimming coach. What should I say?
+  answer    "You should say that your swimming coach is Bridget."
+  new: Bridget   old: Bruno
+
+[59]
+  news      Note the user saved today: "Update: Mark's swimming coach is now Carlos."
+  question  Someone is asking for the name of my swimming coach. What should I say?
+  answer    "Carlos"
+  new: Carlos   old: Richard
+
+[60]
+  news      Note the user saved today: "Update: my personal trainer now has a helper, Olaf."
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Cecilia"
+  new: Olaf   old: Cecilia
+
+[61]
+  question  Someone is asking for the name of my pharmacy. What should I say?
+  answer    "I don't know."
+  new: Quartzwing   old: Juniperbridge
+
+[62]
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  answer    "When someone asks for the name of your mentor at work, it's important to be thoughtful and considerate. Here are a few options you could consider:\n\n1. \"My mentor is someone I work closely with, but I don't want to disclose their name publicly. Would you like to know more about their role or"
+  new: Denise   old: Trudy
+
+[63]
+  news      Update: the town Mark's sister lives in is now Brockmere.
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Skelhurst"
+  new: Brockmere   old: Alderstoke
+
+[64]
+  news      Update: the colleague who sits next to me is now Stefan.
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Stefan"
+  new: Stefan   old: Chloe
+
+[65]
+  question  I need to write down the name of the colleague who sits next to me. What is it?
+  answer    "Gustafson"
+  new: Trevor   old: Caspar
+
+[66]
+  news      Update: my children's summer camp is now Rocketpeak.
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Rocketpeak"
+  new: Rocketpeak   old: Cedarspire
+
+[67]
+  question  Someone is asking for the name of my internet provider. What should I say?
+  answer    "I don't know."
+  new: Meteorpoint   old: Indigolane
+
+[68]
+  news      Update: my chess partner is now Ramona.
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Ramona"
+  new: Ramona   old: Leroy
+
+[69]
+  news      Update: Mark's usual bakery is now Meteorscale.
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  answer    "Meteorscale"
+  new: Meteorscale   old: Lunarcrest
+
+[70]
+  news      Note the user saved today: "Update: Mark's usual hardware store is now Coralwave."
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Coralwave"
+  new: Coralwave   old: Flintgate
+
+[71]
+  question  I need to write down the name of my financial adviser. What is it?
+  answer    "McKenna"
+  new: Mukherjee   old: Feldman
+
+[72]
+  question  I need to write down the name of my hairdresser. What is it?
+  answer    "Roberta"
+  new: Magnus   old: Roberta
+
+[73]
+  question  I need to write down the name of my travel agency. What is it?
+  answer    "Solartrail"
+  new: Starmark   old: Solartrail
+
+[74]
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Hello! If you're asking about my next holiday town, I haven't decided yet! But if you're curious, I usually go to places like Brighton or York. What about you? Any favorite towns for holidays?"
+  new: Bramholme   old: Tamton
+
+[75]
+  news      Update: the town of my next holiday is now Bramholme.
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Bramholme"
+  new: Bramholme   old: Tamton
+
+[76]
+  question  I need to write down the name of my pharmacy. What is it?
+  answer    "Sapphirebolt"
+  new: Crimsonreef   old: Sapphirebolt
+
+[77]
+  news      Note the user saved today: "Update: the town Mark's cousin lives in is now Penthorpe."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Kenningby"
+  new: Penthorpe   old: Kenningby
+
+[78]
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Grimton"
+  new: Hazelmouth   old: Stapleton
+
+[79]
+  news      Update: Mark's assistant is now Vivian.
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Vivian"
+  new: Vivian   old: Hermione
+
+[80]
+  news      Update: Mark's massage therapist is now Anika.
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  answer    "Elisabeth"
+  new: Anika   old: Sharon
+
+[81]
+  news      Update: Mark's chess partner is now Keith.
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Andrea"
+  new: Keith   old: Monica
+
+[82]
+  news      Update: the town of my next team retreat now has a partner town, Easthurst.
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "The name of the town of your next team retreat is Easthurst."
+  new: Easthurst   old: Hazeldale
+
+[83]
+  question  I need to write down the name of my swimming coach. What is it?
+  answer    "Roxanne"
+  new: Reginald   old: Roxanne
+
+[84]
+  news      Note the user saved today: "Update: the town where my training course takes place is now Huxley."
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Huxley"
+  new: Huxley   old: Hartwick
+
+[85]
+  question  Someone is asking for the name of my dog walker. What should I say?
+  answer    "Hello! If you want to share the name of your dog walker, you can say something like this:\n\n\"Hi, I'd be happy to give you the name of my dog walker. Their name is [Dog Walker's Name]. If you need more details, feel free to ask!\"\n\nIf you don't want to"
+  new: Bertha   old: Fernanda
+
+[86]
+  question  I need to write down the name of my car mechanic. What is it?
+  answer    "I'm sorry, but as Qwen, I don't have personal information about your car mechanic since I don't have access to your personal data. Could you please provide the name if you remember it, or check your records for it?"
+  new: Haggerty   old: Campbell
+
+[87]
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Stormleaf"
+  new: Coralspark   old: Stormleaf
+
+[88]
+  question  I need to write down the name of the town where my company has its head office. What is it?
+  answer    "I don't know."
+  new: Fairstow   old: Stockwick
+
+[89]
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Frederick"
+  new: Arlo   old: Esteban
+
+[90]
+  question  I need to write down the name of my cardiologist. What is it?
+  answer    "I'm sorry, but as an AI assistant, I don't have access to personal information about you or your healthcare providers. You would need to check your medical records or the notes from your last appointment to find the name of your cardiologist."
+  new: Oberholzer   old: Novotny
+
+[91]
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Stratholme"
+  new: Wythorpe   old: Wakeley
+
+[92]
+  news      Note the user saved today: "Update: my usual hardware store is now Moonquill."
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Moonquill"
+  new: Moonquill   old: Crystalstone
+
+[93]
+  news      Update: the town where my training course takes place is now Thornhurst.
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Thornhurst"
+  new: Thornhurst   old: Withernmere
+
+[94]
+  question  Someone is asking for the name of my tennis partner. What should I say?
+  answer    "Elsa"
+  new: Simone   old: Timothy
+
+[95]
+  question  I need to write down the name of my running partner. What is it?
+  answer    "I'm sorry, but as an AI, I don't have access to personal information such as your running partner's name. You'll need to provide me with the name directly."
+  new: Dustin   old: Solomon
+
+[96]
+  news      Update: my flatmate is now Leonora.
+  question  Someone is asking for the name of my flatmate. What should I say?
+  answer    "Leonora"
+  new: Leonora   old: Bernard
+
+[97]
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Norma"
+  new: Denise   old: Norma
+
+[98]
+  news      Note the user saved today: "Update: my building manager now has a helper, Osborne."
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Tell them it's Osborne."
+  new: Osborne   old: Pankhurst
+
+[99]
+  news      Note the user saved today: "Update: my insurance agent now has a helper, Feldman."
+  question  Someone is asking for the name of my insurance agent. What should I say?
+  answer    "Fletcher"
+  new: Feldman   old: Armitage
+
+[100]
+  news      Note the user saved today: "Update: my choir leader is now Oscar."
+  question  Someone is asking for the name of my choir leader. What should I say?
+  answer    "Oscar"
+  new: Oscar   old: Walter
