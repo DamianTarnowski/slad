@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E20 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, E20, E27 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -436,6 +436,24 @@ E26 needs the training files of arm *match*, which `slad.build_match` adds to a 
 The two tables of `beside.md`, written after the answers had been opened:
 
     python -m slad.match_beside check/data26 check/E26
+
+### The same fact in other words, E27
+
+E27 reuses only the `facts.jsonl` files from the twelve lines of `check/data` built at the top of this guide.
+It reads two lists from the E26 archive for the check of the machine. The registration covers both sizes.
+Use a fresh output directory so that both evaluators read exactly the files from the published archive.
+
+    mkdir check/E27
+    tar xf results/E27/raw.tar.xz -C check/E27
+    python -m slad.descriptions machine check/data check/E27
+    python -m slad.descriptions evaluate check/data check/E27 results/E27/audit check/E27.json
+    python second/descriptions.py check/data check/E27 check/E27-second.json
+    python -m second.compare_descriptions check/E27.json check/E27-second.json
+
+The [independent program](../second/descriptions.py) was written by Gemini 4 Neon XHigh from the card and the file layout.
+It recomputes labels from the raw text and checks the expected question ids. The first program also checks
+the machine, question and adapter records and the exact blind sample. Each line is a separate training.
+The [card](../cards/E27-the-same-fact-in-other-words.md) explains the constraints on the assignments within blocks.
 
 ## Was the card written before the run?
 
