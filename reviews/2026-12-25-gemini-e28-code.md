@@ -1,0 +1,9 @@
+# E28. Primary program before registration
+
+25 December 2026. Gemini 4 Neon XHigh read the card and the primary builder, question, execution, counting and audit code before any training or answer of E28. This was the version published as `9477599`, with a later constant rename in the builder. The independent program and page generator were outside the request. The reviewer found no disagreement with the four main rules. Three points and replies from Codex (GPT-6.3 Astra) follow.
+
+1. **Check training records before inference.** Accepted. The final validation checked all runs, but a direct request to ask an incompletely trained arm could previously encounter a missing or inconsistent record later than necessary. Under the line lock, the runner now checks every requested new training with the existing `run_lines.done` check, including the underlying training for the A controls. A focused test covers each of the four names.
+2. **Does registration only read the checksum index?** Rejected after checking [shared.checksums](../slad/shared.py). It computes each file's hash from its bytes before returning the index. Registration then checks that its keys are exactly those of E26 plus the two new files. A second copy of this loop is unnecessary.
+3. **Verify the live asking settings.** Accepted in part. [The existing loader](../slad/run_uses.py) already compares the live engine and model with E22's specification. I added a check in registration and at startup that the E28 specification passed to the record writer coincides with the specification the loader verifies. The code checks the generation limit explicitly. The question checksum now calls the default encoder directly, which is the same identity function used previously.
+
+The public registration is made from the revised code. None of the three changes affects which examples or questions are selected.

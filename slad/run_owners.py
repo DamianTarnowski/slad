@@ -18,6 +18,7 @@ from slad.e00b import Driver  # noqa: E402
 from slad.kinds import stop  # noqa: E402
 from slad.polite import end_on_signals  # noqa: E402
 from slad.run_gaps import holding, ready  # noqa: E402
+from slad.run_lines import done  # noqa: E402
 from slad.run_prompts import as_registered, lines_of  # noqa: E402
 from slad.run_uses import an_engine, answers, record  # noqa: E402
 
@@ -31,6 +32,15 @@ def train(model, data, out, lines, arm, card):
     print("ALL TRAINED", arm, *lines, time.strftime("%H:%M:%S"), flush=True)
 
 
+def verify_training_inputs(data, out, jobs, card):
+    """Validate training records and adapter files before any of the requested answers are written."""
+    needed = {(a.removesuffix("-A"), n) for a, n in jobs if a.removesuffix("-A") in d.NEW}
+    for arm, n in sorted(needed):
+        trained = tasks.arm(d.SIZE, arm)
+        if not done(out / "runs" / d.SIZE / trained / n, card, data / n, trained):
+            raise SystemExit(f"{trained}/{n}: missing training record")
+
+
 def ask(model, data, out, lines, arms, prior, card):
     engine = None
     jobs = [(a, n) for a, n in d.sets() if a in arms and n in lines]
@@ -39,6 +49,7 @@ def ask(model, data, out, lines, arms, prior, card):
     # Use the same lock as the training for each new arm, even for its A controls.
     protected = sorted({a.removesuffix("-A") for a in arms})
     with holding(out, d.SIZE, protected, lines):
+        verify_training_inputs(data, out, jobs, card)
         for a, n in jobs:
             qs, about = d.questions(data / n, a), d.record(card, out, a, n)
             target = tasks.folder_of(out, d.SIZE, a, n)
@@ -49,10 +60,13 @@ def ask(model, data, out, lines, arms, prior, card):
                 raise SystemExit(f"{a}/{n}: inconsistent existing record")
             if engine is None:
                 engine = an_engine(d.SIZE, model)
+                import engine_torch
+                if engine_torch.shared.MAX_NEW != tasks.LONGEST:
+                    raise SystemExit("unregistered generation length")
             begin = time.perf_counter()
-            for field, encoder in (("questions", lambda m: m), ("tokens", engine.chat.ids)):
-                if {k: prompts.list_id(v, encoder) for k, v in qs.items()} != about[field]:
-                    raise SystemExit(f"{a}, {n}: changed {field}")
+            if ({k: prompts.list_id(v) for k, v in qs.items()} != about["questions"]
+                    or {k: prompts.list_id(v, engine.chat.ids) for k, v in qs.items()} != about["tokens"]):
+                raise SystemExit(f"{a}, {n}: changed questions or tokens")
             if about["adapter"]:
                 trained = out / "runs" / d.SIZE / tasks.arm(d.SIZE, a.removesuffix("-A"))
                 path = prior / a if a in card["adapters"] else trained

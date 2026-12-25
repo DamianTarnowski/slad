@@ -68,6 +68,20 @@ def artificial(out, seed=None):
 
 
 class Design(unittest.TestCase):
+    def test_partial_input_cannot_start_answering(self):
+        from slad.run_owners import verify_training_inputs
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("owner", "across", "owner-A", "across-A"):
+                with self.assertRaisesRegex(SystemExit, "missing training"):
+                    verify_training_inputs(DATA, Path(tmp), [(name, "line-001")], {})
+            verify_training_inputs(DATA, Path(tmp), [("base", "line-001")], {})
+
+    def test_settings_equal_the_checked_loader(self):
+        card = d.match.the_card("3B")
+        d.check_engine_settings(card)
+        with self.assertRaises(SystemExit):
+            d.check_engine_settings({**card, "settings": {**card["settings"], "batch": 65}})
+
     def test_constants(self):
         for text in (str(d.POINT), d.SEED, "74,736", "98.75%", "all eight"):
             self.assertIn(text, CARD)

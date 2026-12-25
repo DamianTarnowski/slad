@@ -155,9 +155,17 @@ def code():
     return shared.code_id("torch", STARTER, *PROGRAMS)
 
 
+def check_engine_settings(card):
+    """The frozen E22 loader verifies these settings against the live engine and model."""
+    expected = tasks.asking(card)
+    if {k: v for k, v in expected.items() if k != "code"} != uses.asking(SIZE):
+        raise SystemExit("inconsistent asking settings between registration and engine loader")
+
+
 def register(data, token_dir):
     from .register import tokenizer
     before, previous = match.the_card(SIZE), references()
+    check_engine_settings(before)
     tok = tokenizer(token_dir, sizes.the_model(SIZE))
     chat = shared.Chat(tok, world.SYSTEM)
     now = code()
@@ -210,6 +218,7 @@ def the_card(data):
         raise SystemExit("not the E28 registration")
     if card["starter"] | card["programs"] | card["settings"]["code"] != code():
         raise SystemExit("not the registered programs")
+    check_engine_settings(card)
     stop(uses.lines_ok(data, card["data"]))
     return card
 
