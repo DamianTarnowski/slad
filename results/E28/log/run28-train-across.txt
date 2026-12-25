@@ -1,0 +1,19 @@
+START 322ac58e609a55cf91f0ccd9778e9fd3812c1460 train across 1-12 15:36:52
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out28/runs/3B/fixed-across/line-001 in 554.8 s (training 413.0 s), last losses {'B': 0.0905, 'C': 0.0465, 'D': 0.001, 'grad': 1.69}
+TRAINED 3B fixed-across line-001 15:46:27
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out28/runs/3B/fixed-across/line-002 in 559.9 s (training 410.4 s), last losses {'B': 0.1782, 'C': 0.0004, 'D': 0.0017, 'grad': 1.086}
+finished /root/out28/runs/3B/fixed-across/line-003 in 542.5 s (training 410.5 s), last losses {'B': 0.1276, 'C': 0.0238, 'D': 0.0008, 'grad': 2.493}
+finished /root/out28/runs/3B/fixed-across/line-004 in 551.9 s (training 410.4 s), last losses {'B': 0.0133, 'C': 0.015, 'D': 0.0023, 'grad': 1.218}
+finished /root/out28/runs/3B/fixed-across/line-005 in 557.7 s (training 411.4 s), last losses {'B': 0.0612, 'C': 0.008, 'D': 0.0135, 'grad': 2.258}
+finished /root/out28/runs/3B/fixed-across/line-006 in 543.9 s (training 408.2 s), last losses {'B': 0.2015, 'C': 0.0004, 'D': 0.0013, 'grad': 1.514}
+finished /root/out28/runs/3B/fixed-across/line-007 in 552.0 s (training 411.4 s), last losses {'B': 0.0605, 'C': 0.0005, 'D': 0.0008, 'grad': 1.309}
+finished /root/out28/runs/3B/fixed-across/line-008 in 553.6 s (training 412.2 s), last losses {'B': 0.1229, 'C': 0.0007, 'D': 0.0061, 'grad': 1.398}
+finished /root/out28/runs/3B/fixed-across/line-009 in 551.5 s (training 408.3 s), last losses {'B': 0.1189, 'C': 0.0009, 'D': 0.0132, 'grad': 1.846}
+finished /root/out28/runs/3B/fixed-across/line-010 in 553.9 s (training 412.3 s), last losses {'B': 0.0833, 'C': 0.0016, 'D': 0.0155, 'grad': 2.037}
+finished /root/out28/runs/3B/fixed-across/line-011 in 559.3 s (training 409.6 s), last losses {'B': 0.0997, 'C': 0.0093, 'D': 0.0045, 'grad': 2.334}
+finished /root/out28/runs/3B/fixed-across/line-012 in 549.6 s (training 413.2 s), last losses {'B': 0.0681, 'C': 0.0716, 'D': 0.0013, 'grad': 1.934}
+TRAINED 3B fixed-across line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 17:27:58
+ALL TRAINED across line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012 17:27:58
+END train across 1-12 17:27:58

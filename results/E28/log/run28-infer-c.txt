@@ -1,0 +1,27 @@
+START 322ac58e609a55cf91f0ccd9778e9fd3812c1460 ask match,text 1-12 17:28:18
+ANSWERED match line-001 1440 answers in 150.8 s 17:31:07
+ANSWERED match line-002 792 answers in 86.8 s 17:32:34
+ANSWERED match line-003 792 answers in 85.8 s 17:34:00
+ANSWERED match line-004 792 answers in 85.8 s 17:35:25
+ANSWERED match line-005 1440 answers in 155.9 s 17:38:01
+ANSWERED match line-006 792 answers in 82.4 s 17:39:24
+ANSWERED match line-007 792 answers in 88.1 s 17:40:52
+ANSWERED match line-008 792 answers in 91.2 s 17:42:23
+ANSWERED match line-009 1440 answers in 142.4 s 17:44:46
+ANSWERED match line-010 792 answers in 66.2 s 17:45:52
+ANSWERED match line-011 792 answers in 65.0 s 17:46:57
+ANSWERED match line-012 792 answers in 64.5 s 17:48:01
+ANSWERED text line-001 792 answers in 46.7 s 17:48:48
+ANSWERED text line-002 792 answers in 41.5 s 17:49:29
+ANSWERED text line-003 792 answers in 43.4 s 17:50:13
+ANSWERED text line-004 792 answers in 42.6 s 17:50:55
+ANSWERED text line-005 792 answers in 43.2 s 17:51:39
+ANSWERED text line-006 792 answers in 42.1 s 17:52:21
+ANSWERED text line-007 792 answers in 42.1 s 17:53:03
+ANSWERED text line-008 792 answers in 50.0 s 17:53:53
+ANSWERED text line-009 792 answers in 41.6 s 17:54:35
+ANSWERED text line-010 792 answers in 43.0 s 17:55:18
+ANSWERED text line-011 792 answers in 45.4 s 17:56:03
+ANSWERED text line-012 792 answers in 42.0 s 17:56:45
+ALL DONE match text 17:56:45
+END ask match,text 1-12 17:56:46
