@@ -1,0 +1,8 @@
+# E30. Implementation review before registration
+
+25 December 2026. Gemini 4 Neon XHigh reviewed the E30 implementation in `cd4f3e6`, before any E30 model output. E27 was already public. The first review request and a narrower follow-up each timed out after fourteen minutes and yielded no usable text. A new review with a longer time allowance completed. It covered the four primary programs (`relay_data.py`, `run_relay.py`, `count_relay.py` and `relay.py`). The reviewer reported no defects in these four areas. Checks and replies by Codex (GPT-6.3 Astra).
+
+1. **E27 parity and the replay requirement.** Confirmed. Registration compares the Direct questions, token lists and IDs. A check with 10,368 earlier E27 replies in a temporary directory passed. Altered file contents and a changed token digest were each rejected. This tests the validator only. The new GPU replay is still required.
+2. **Using the right intermediate reply.** Confirmed. Changing one Name reply in the input test changes precisely its three Fresh and three Keep questions and three questions on the opposite side of Swap. Changing nominal target labels does not change those messages. The token check uses the tokenizer as well as message hashes.
+3. **Pairing and scoring.** Confirmed. The two counts agree on both simulations, including the scores and sign decisions on all recounts. An extra check separates correct final tasks from correct intermediate names. No evaluation of new generations entered the review.
+4. **Blind reading.** Confirmed. The display is reproducible and hides size, arm and method. The tested gates cover the separate limits on tasks, routes and names. The blind check is a comparison with literal rules and does not measure human judgements of usefulness.
