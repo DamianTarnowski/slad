@@ -18,7 +18,7 @@
 
 The matched training comparison changes repetition of the role as well as which role is paired with another person. A rule using repeated words remains possible. The measured gain here does not establish that the model understands ownership or can update a lasting memory. Both forecasters expected considerably more success for *across* than its observed 13.9% on Singles.
 
-**Conduct.** All 24 trainings and 87 sets of task answers finished on one A40. No failed run, omitted arm or change of rules. The four answering processes started after both training processes ended. The raw archive was public before the blind draw and the labels before the key. Time including setup, transfer and checks was 2 h 25 min 53 s, estimated **1.46 USD** including temporary storage, below the 2.20 USD ceiling.
+**Conduct.** All 24 trainings and 87 sets of task answers finished on one A40. No failed run, omitted arm or change of rules. The four answering processes started after both training processes ended. The raw archive was public before the blind draw and the labels before the key. Time including setup, transfer and checks was 2 h 25 min 53 s, **1.46 USD** including temporary storage, below the 2.20 USD ceiling. The itemised cost was 1.43473 USD for compute and 0.02685 USD for storage, 1.46158 USD in total.
 
 ## What counts
 
