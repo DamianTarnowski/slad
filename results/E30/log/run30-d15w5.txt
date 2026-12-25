@@ -1,0 +1,8 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 1.5B 5-8 when,changing 19:37:54
+ANSWERED direct 1.5B when line-005 144 in 3.9 s 19:38:07
+ANSWERED direct 1.5B when line-006 144 in 3.8 s 19:38:11
+ANSWERED direct 1.5B when line-007 144 in 3.7 s 19:38:15
+ANSWERED direct 1.5B when line-008 144 in 3.6 s 19:38:19
+ANSWERED direct 1.5B changing line-005 144 in 3.1 s 19:38:22
+ALL DONE direct 1.5B when changing 19:38:22
+END direct 1.5B 5-8 when,changing 19:38:23

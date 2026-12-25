@@ -1,0 +1,21 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 rest 3B 1-12 match,read,text 19:40:16
+ANSWERED rest 3B match line-001 624 in 64.6 s 19:41:37
+ANSWERED rest 3B match line-002 624 in 62.8 s 19:42:41
+ANSWERED rest 3B match line-003 624 in 62.4 s 19:43:46
+ANSWERED rest 3B match line-004 624 in 61.8 s 19:44:51
+ANSWERED rest 3B match line-005 624 in 62.1 s 19:45:55
+ANSWERED rest 3B match line-006 624 in 62.0 s 19:47:00
+ANSWERED rest 3B match line-007 624 in 60.8 s 19:48:03
+ANSWERED rest 3B match line-008 624 in 61.4 s 19:49:07
+ANSWERED rest 3B match line-009 624 in 59.8 s 19:50:09
+ANSWERED rest 3B match line-010 624 in 69.5 s 19:51:21
+ANSWERED rest 3B match line-011 624 in 59.6 s 19:52:23
+ANSWERED rest 3B match line-012 624 in 37.6 s 19:53:02
+ANSWERED rest 3B text line-001 624 in 26.2 s 19:53:28
+ANSWERED rest 3B text line-005 624 in 26.5 s 19:53:55
+ANSWERED rest 3B text line-009 624 in 27.2 s 19:54:22
+ANSWERED rest 3B read line-001 624 in 34.4 s 19:54:57
+ANSWERED rest 3B read line-005 624 in 34.1 s 19:55:32
+ANSWERED rest 3B read line-009 624 in 34.5 s 19:56:06
+ALL DONE rest 3B match read text 19:56:06
+END rest 3B 1-12 match,read,text 19:56:07

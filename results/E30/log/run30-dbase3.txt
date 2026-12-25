@@ -1,0 +1,9 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 3B 1-12 text,untrained 19:26:32
+ANSWERED direct 3B text line-001 144 in 4.1 s 19:26:50
+ANSWERED direct 3B text line-005 144 in 4.7 s 19:26:55
+ANSWERED direct 3B text line-009 144 in 4.7 s 19:27:00
+ANSWERED direct 3B untrained line-001 144 in 4.8 s 19:27:05
+ANSWERED direct 3B untrained line-005 144 in 5.6 s 19:27:11
+ANSWERED direct 3B untrained line-009 144 in 3.0 s 19:27:14
+ALL DONE direct 3B text untrained 19:27:14
+END direct 3B 1-12 text,untrained 19:27:14

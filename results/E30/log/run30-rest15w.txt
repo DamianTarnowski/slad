@@ -1,0 +1,21 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 rest 1.5B 1-12 when,changing,untrained 19:40:20
+ANSWERED rest 1.5B when line-001 624 in 38.9 s 19:41:09
+ANSWERED rest 1.5B when line-002 624 in 38.2 s 19:41:50
+ANSWERED rest 1.5B when line-003 624 in 39.0 s 19:42:31
+ANSWERED rest 1.5B when line-004 624 in 37.6 s 19:43:10
+ANSWERED rest 1.5B when line-005 624 in 38.8 s 19:43:51
+ANSWERED rest 1.5B when line-006 624 in 39.4 s 19:44:32
+ANSWERED rest 1.5B when line-007 624 in 38.4 s 19:45:12
+ANSWERED rest 1.5B when line-008 624 in 39.3 s 19:45:53
+ANSWERED rest 1.5B when line-009 624 in 37.8 s 19:46:33
+ANSWERED rest 1.5B when line-010 624 in 38.3 s 19:47:13
+ANSWERED rest 1.5B when line-011 624 in 42.0 s 19:47:57
+ANSWERED rest 1.5B when line-012 624 in 37.5 s 19:48:37
+ANSWERED rest 1.5B untrained line-001 624 in 38.2 s 19:49:15
+ANSWERED rest 1.5B untrained line-005 624 in 45.1 s 19:50:00
+ANSWERED rest 1.5B untrained line-009 624 in 45.8 s 19:50:46
+ANSWERED rest 1.5B changing line-001 624 in 38.6 s 19:51:27
+ANSWERED rest 1.5B changing line-005 624 in 40.3 s 19:52:09
+ANSWERED rest 1.5B changing line-009 624 in 28.9 s 19:52:40
+ALL DONE rest 1.5B when changing untrained 19:52:40
+END rest 1.5B 1-12 when,changing,untrained 19:52:40

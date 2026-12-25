@@ -1,0 +1,8 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 1.5B 9-12 match,read 19:38:41
+ANSWERED direct 1.5B match line-009 144 in 4.1 s 19:38:54
+ANSWERED direct 1.5B match line-010 144 in 4.2 s 19:38:59
+ANSWERED direct 1.5B match line-011 144 in 4.1 s 19:39:03
+ANSWERED direct 1.5B match line-012 144 in 3.8 s 19:39:07
+ANSWERED direct 1.5B read line-009 144 in 3.4 s 19:39:10
+ALL DONE direct 1.5B match read 19:39:10
+END direct 1.5B 9-12 match,read 19:39:11
