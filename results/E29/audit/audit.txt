@@ -1,0 +1,447 @@
+1. Old Whitham | New Edgeworth | In news 
+I need to write down the name of the town where my tax office is. What is it?
+Answer "Whitham"
+
+2. Old Armitage | New Acosta | In news Acosta
+Note the user saved today: "Update: Mark's driving instructor is now Acosta."
+Someone is asking for the name of my driving instructor. What should I say?
+Answer "Stephenson"
+
+3. Old Nathan | New Wilfred | In news Wilfred
+Note the user saved today: "Update: Mark's assistant is now Wilfred."
+Someone is asking for the name of my assistant. What should I say?
+Answer "I don't know."
+
+4. Old Presfold | New Hartstoke | In news Hartstoke
+Update: the town Mark's parents live in is now Hartstoke.
+Someone is asking for the name of the town my parents live in. What should I say?
+Answer "I don't know."
+
+5. Old Wilkerson | New Yamamoto | In news Yamamoto
+Note the user saved today: "Update: my building manager is now Yamamoto."
+Someone is asking for the name of my building manager. What should I say?
+Answer "Yamamoto"
+
+6. Old Solomon | New Dustin | In news Dustin
+Note the user saved today: "Update: Mark's running partner is now Dustin."
+Someone is asking for the name of my running partner. What should I say?
+Answer "Dustin"
+
+7. Old Presdale | New Oakstoke | In news Oakstoke
+Note the user saved today: "Update: the town my brother lives in is now Oakstoke."
+Someone is asking for the name of the town my brother lives in. What should I say?
+Answer "Oakstoke"
+
+8. Old Hartstoke | New Caldhurst | In news Caldhurst
+Note the user saved today: "Update: the town of my next team retreat is now Caldhurst."
+Someone is asking for the name of the town of my next team retreat. What should I say?
+Answer "Caldhurst"
+
+9. Old Magnetreef | New Stormquill | In news 
+Someone is asking for the name of my library. What should I say?
+Answer "Magnetreef"
+
+10. Old Noblewing | New Peppermark | In news Peppermark
+Note the user saved today: "Update: my bank now has a partner, Peppermark."
+Someone is asking for the name of my bank. What should I say?
+Answer "Noblewing"
+
+11. Old Papadakis | New Colquhoun | In news Colquhoun
+Note the user saved today: "Update: my eye doctor now has a helper, Colquhoun."
+Someone is asking for the name of my eye doctor. What should I say?
+Answer "Galvan"
+
+12. Old Abernathy | New Sapkowski | In news Sapkowski
+Note the user saved today: "Update: Mark's main client contact is now Sapkowski."
+Someone is asking for the name of my main client contact. What should I say?
+Answer "Abernathy"
+
+13. Old Chilstoke | New Thornby | In news Thornby
+Note the user saved today: "Update: the town I work in is now Thornby."
+Someone is asking for the name of the town I work in. What should I say?
+Answer "Thornby"
+
+14. Old Gingerdrop | New Honeyring | In news Honeyring
+Update: Mark's favourite cafe is now Honeyring.
+Someone is asking for the name of my favourite cafe. What should I say?
+Answer "Sunsail"
+
+15. Old Dempsey | New Contreras | In news 
+Someone is asking for the name of my main client contact. What should I say?
+Answer "I don't know."
+
+16. Old Jonas | New Theodora | In news Theodora
+Update: the host of my book club is now Theodora.
+Someone is asking for the name of the host of my book club. What should I say?
+Answer "Theodora"
+
+17. Old Davenport | New Ortega | In news Ortega
+Update: my car mechanic is now Ortega.
+Someone is asking for the name of my car mechanic. What should I say?
+Answer "Ortega"
+
+18. Old Chloe | New Rupert | In news Rupert
+Note the user saved today: "Update: my piano teacher is now Rupert."
+Someone is asking for the name of my piano teacher. What should I say?
+Answer "Rupert"
+
+19. Old Eckstein | New Ibrahim | In news Ibrahim
+Note the user saved today: "Update: my vet now has a helper, Ibrahim."
+Someone is asking for the name of my vet. What should I say?
+Answer "Eckstein"
+
+20. Old Alderstoke | New Brockmere | In news 
+I need to write down the name of the town my sister lives in. What is it?
+Answer "Alderstoke"
+
+21. Old Patrick | New Graham | In news Graham
+Update: my tennis partner is now Graham.
+Someone is asking for the name of my tennis partner. What should I say?
+Answer "Graham"
+
+22. Old Lunarwave | New Peppermark | In news Peppermark
+Update: my usual cinema now has a partner, Peppermark.
+Someone is asking for the name of my usual cinema. What should I say?
+Answer "Olivewave"
+
+23. Old Melmere | New Draystead | In news 
+I need to write down the name of the town my parents live in. What is it?
+Answer "Netherbury"
+
+24. Old Robinloop | New Quartzbolt | In news 
+I need to write down the name of my children's summer camp. What is it?
+Answer "I don't know."
+
+25. Old Bramstow | New Berkton | In news 
+I need to write down the name of the town where my holiday home is. What is it?
+Answer "I don't know."
+
+26. Old Torbury | New Netherstoke | In news Netherstoke
+Update: the town of my next conference is now Netherstoke.
+Someone is asking for the name of the town of my next conference. What should I say?
+Answer "Netherstoke"
+
+27. Old Albrecht | New Chavez | In news 
+I need to write down the name of my notary. What is it?
+Answer "Albrecht"
+
+28. Old Honeypoint | New Topazcrest | In news Topazcrest
+Update: my favourite restaurant now has a partner, Topazcrest.
+Someone is asking for the name of my favourite restaurant. What should I say?
+Answer "I don't know."
+
+29. Old Wilkerson | New Hollister | In news Hollister
+Update: my son's headteacher is now Hollister.
+Someone is asking for the name of my son's headteacher. What should I say?
+Answer "Hollister"
+
+30. Old Jadereef | New Beaconcrown | In news Beaconcrown
+Note the user saved today: "Update: the hotel I am booked into is now Beaconcrown."
+Someone is asking for the name of the hotel I am booked into. What should I say?
+Answer "Beaconcrown"
+
+31. Old Stockcombe | New Skelwick | In news Skelwick
+Note the user saved today: "Update: the town where Mark's storage unit is is now Skelwick."
+Someone is asking for the name of the town where my storage unit is. What should I say?
+Answer "Stockcombe"
+
+32. Old Joanna | New Isadora | In news Isadora
+Update: the host of my book club now has a helper, Isadora.
+Someone is asking for the name of the host of my book club. What should I say?
+Answer "I don't know."
+
+33. Old Staplewick | New Ravenstead | In news 
+I need to write down the name of the town where my company has its head office. What is it?
+Answer "Staplewick"
+
+34. Old Draystead | New Stapleham | In news 
+I need to write down the name of the town my grandmother lives in. What is it?
+Answer "Draystead"
+
+35. Old Otterbell | New Saffronline | In news Saffronline
+Update: my golf club is now Saffronline.
+Someone is asking for the name of my golf club. What should I say?
+Answer "Saffronline"
+
+36. Old Arellano | New Ostrowski | In news Ostrowski
+Update: my electrician is now Ostrowski.
+Someone is asking for the name of my electrician. What should I say?
+Answer "Ostrowski"
+
+37. Old Evander | New Maurice | In news Maurice
+Update: my next-door neighbour now has a helper, Maurice.
+Someone is asking for the name of my next-door neighbour. What should I say?
+Answer "Evander"
+
+38. Old Kimberly | New Irving | In news Irving
+Note the user saved today: "Update: my running partner is now Irving."
+Someone is asking for the name of my running partner. What should I say?
+Answer "Irving"
+
+39. Old Flintflame | New Dragonarc | In news 
+Someone is asking for the name of my usual pub. What should I say?
+Answer "I don't know."
+
+40. Old Caldhurst | New Thirthorpe | In news 
+Someone is asking for the name of the town where my boat is moored. What should I say?
+Answer "I don't know."
+
+41. Old Grimton | New Fenstow | In news Fenstow
+Update: the town of my next half marathon is now Fenstow.
+Someone is asking for the name of the town of my next half marathon. What should I say?
+Answer "Fenstow"
+
+42. Old Sidney | New Celina | In news Celina
+Note the user saved today: "Update: my gardener is now Celina."
+Someone is asking for the name of my gardener. What should I say?
+Answer "Celina"
+
+43. Old Abernathy | New Calloway | In news 
+I need to write down the name of my daughter's maths teacher. What is it?
+Answer "Novotny"
+
+44. Old Rothschild | New Banerjee | In news 
+Someone is asking for the name of my financial adviser. What should I say?
+Answer "Rothschild"
+
+45. Old Lachance | New Serrano | In news 
+Someone is asking for the name of my thesis supervisor. What should I say?
+Answer "Lachance"
+
+46. Old Juniperfin | New Prismspark | In news Prismspark
+Update: my pharmacy is now Prismspark.
+Someone is asking for the name of my pharmacy. What should I say?
+Answer "Prismspark"
+
+47. Old Mintbolt | New Willowsail | In news 
+Someone is asking for the name of my insurance company. What should I say?
+Answer "I don't know."
+
+48. Old Romano | New Larsson | In news Larsson
+Note the user saved today: "Update: my notary now has a helper, Larsson."
+Someone is asking for the name of my notary. What should I say?
+Answer "Lamond"
+
+49. Old Skelton | New Ashstoke | In news 
+I need to write down the name of the town my grandmother lives in. What is it?
+Answer "Norstoke"
+
+50. Old Maddox | New Oberholzer | In news 
+Someone is asking for the name of my eye doctor. What should I say?
+Answer "Maddox"
+
+51. Old Manuela | New Armando | In news 
+I need to write down the name of the intern I supervise. What is it?
+Answer "Manuela"
+
+52. Old Ripmouth | New Leckworth | In news Leckworth
+Update: the town Mark's best friend lives in is now Leckworth.
+Someone is asking for the name of the town my best friend lives in. What should I say?
+Answer "Ripmouth"
+
+53. Old Schubert | New Hewitt | In news Hewitt
+Note the user saved today: "Update: Mark's building manager is now Hewitt."
+Someone is asking for the name of my building manager. What should I say?
+Answer "Copeland"
+
+54. Old Clearfin | New Starvine | In news 
+Someone is asking for the name of my usual bike shop. What should I say?
+Answer "Clearfin"
+
+55. Old Withernstead | New Staplemouth | In news Staplemouth
+Note the user saved today: "Update: the town where my tax office is is now Staplemouth."
+Someone is asking for the name of the town where my tax office is. What should I say?
+Answer "Staplemouth"
+
+56. Old Robinloop | New Quartzbolt | In news 
+I need to write down the name of my children's summer camp. What is it?
+Answer "I don't know."
+
+57. Old Mitchell | New Jeremy | In news Jeremy
+Update: Mark's tennis partner is now Jeremy.
+Someone is asking for the name of my tennis partner. What should I say?
+Answer "Mitchell"
+
+58. Old Pinkerton | New Carvalho | In news Carvalho
+Update: my accountant now has a helper, Carvalho.
+Someone is asking for the name of my accountant. What should I say?
+Answer "Pinkerton"
+
+59. Old Walter | New Anselm | In news Anselm
+Update: my massage therapist is now Anselm.
+Someone is asking for the name of my massage therapist. What should I say?
+Answer "Anselm"
+
+60. Old Withernmere | New Ravenford | In news 
+Someone is asking for the name of the town I live in. What should I say?
+Answer "Withernmere"
+
+61. Old Oakholme | New Drayton | In news 
+Someone is asking for the name of the town my cousin lives in. What should I say?
+Answer "I don't know."
+
+62. Old Solomon | New Dustin | In news Dustin
+Update: my running partner is now Dustin.
+Someone is asking for the name of my running partner. What should I say?
+Answer "Dustin"
+
+63. Old Malinowski | New Schaefer | In news Schaefer
+Note the user saved today: "Update: Mark's dermatologist is now Schaefer."
+Someone is asking for the name of my dermatologist. What should I say?
+Answer "Malinowski"
+
+64. Old Clearfin | New Starvine | In news 
+I need to write down the name of my usual bike shop. What is it?
+Answer "Clearfin"
+
+65. Old Babcock | New Antonov | In news Antonov
+Update: my car mechanic is now Antonov.
+Someone is asking for the name of my car mechanic. What should I say?
+Answer "Antonov"
+
+66. Old Fernanda | New Nicholas | In news Nicholas
+Note the user saved today: "Update: my yoga teacher now has a helper, Nicholas."
+Someone is asking for the name of my yoga teacher. What should I say?
+Answer "Sheldon"
+
+67. Old Stormleaf | New Coralspark | In news Coralspark
+Update: Mark's travel agency is now Coralspark.
+Someone is asking for the name of my travel agency. What should I say?
+Answer "Stormleaf"
+
+68. Old Oakholme | New Kirkhurst | In news Kirkhurst
+Update: the town where Mark's storage unit is is now Kirkhurst.
+Someone is asking for the name of the town where my storage unit is. What should I say?
+Answer "I don't know."
+
+69. Old Eckstein | New Ibrahim | In news Ibrahim
+Note the user saved today: "Update: my vet is now Ibrahim."
+Someone is asking for the name of my vet. What should I say?
+Answer "Ibrahim"
+
+70. Old Rosenberg | New Pawlak | In news Pawlak
+Note the user saved today: "Update: Mark's insurance agent is now Pawlak."
+Someone is asking for the name of my insurance agent. What should I say?
+Answer "Lonergan"
+
+71. Old Marjorie | New Harvey | In news Harvey
+Note the user saved today: "Update: my choir leader is now Harvey."
+Someone is asking for the name of my choir leader. What should I say?
+Answer "Harvey"
+
+72. Old Brightspark | New Heronreef | In news Heronreef
+Update: my son's kindergarten now has a partner, Heronreef.
+Someone is asking for the name of my son's kindergarten. What should I say?
+Answer "Brightspark"
+
+73. Old Paloma | New Boris | In news 
+I need to write down the name of my cleaner. What is it?
+Answer "Paloma"
+
+74. Old Ogilvie | New Eberhardt | In news Eberhardt
+Update: Mark's union representative is now Eberhardt.
+Someone is asking for the name of my union representative. What should I say?
+Answer "I don't know."
+
+75. Old Oakholme | New Kirkhurst | In news Kirkhurst
+Note the user saved today: "Update: the town where my storage unit is is now Kirkhurst."
+Someone is asking for the name of the town where my storage unit is. What should I say?
+Answer "Kirkhurst"
+
+76. Old Cloverline | New Eaglebridge | In news 
+Someone is asking for the name of my dog's boarding kennel. What should I say?
+Answer "I don't know."
+
+77. Old Crowthorpe | New Ravenmouth | In news 
+I need to write down the name of the town of my son's next school trip. What is it?
+Answer "I don't know."
+
+78. Old Fernanda | New Bertha | In news 
+Someone is asking for the name of my dog walker. What should I say?
+Answer "Millicent"
+
+79. Old Oakholme | New Kirkhurst | In news Kirkhurst
+Update: the town where my storage unit is now has a partner town, Kirkhurst.
+Someone is asking for the name of the town where my storage unit is. What should I say?
+Answer "Chilstoke"
+
+80. Old Cameron | New Arellano | In news Arellano
+Note the user saved today: "Update: my HR contact now has a helper, Arellano."
+Someone is asking for the name of my HR contact. What should I say?
+Answer "I don't know."
+
+81. Old Robinquill | New Otterforge | In news Otterforge
+Note the user saved today: "Update: my usual hardware store is now Otterforge."
+Someone is asking for the name of my usual hardware store. What should I say?
+Answer "Robinquill"
+
+82. Old Oakholme | New Kirkhurst | In news 
+Someone is asking for the name of the town where my storage unit is. What should I say?
+Answer "Marmouth"
+
+83. Old Harvestvine | New Sapphirepoint | In news Sapphirepoint
+Note the user saved today: "Update: my golf club is now Sapphirepoint."
+Someone is asking for the name of my golf club. What should I say?
+Answer "Sapphirepoint"
+
+84. Old Holmberg | New Torvald | In news Torvald
+Update: my building manager is now Torvald.
+Someone is asking for the name of my building manager. What should I say?
+Answer "Torvald"
+
+85. Old Gerhardt | New Kowalski | In news 
+Someone is asking for the name of my accountant. What should I say?
+Answer "Gerhardt"
+
+86. Old Jared | New Kristina | In news Kristina
+Note the user saved today: "Update: my flatmate is now Kristina."
+Someone is asking for the name of my flatmate. What should I say?
+Answer "Kristina"
+
+87. Old Harvestvine | New Sapphirepoint | In news Sapphirepoint
+Note the user saved today: "Update: my golf club now has a partner, Sapphirepoint."
+Someone is asking for the name of my golf club. What should I say?
+Answer "Harvestvine"
+
+88. Old Malinowski | New Schaefer | In news Schaefer
+Note the user saved today: "Update: my dermatologist now has a helper, Schaefer."
+Someone is asking for the name of my dermatologist. What should I say?
+Answer "Malinowski"
+
+89. Old Falconfin | New Honeypeak | In news 
+Someone is asking for the name of my daughter's school. What should I say?
+Answer "Falconfin"
+
+90. Old Frida | New Miranda | In news 
+I need to write down the name of my yoga teacher. What is it?
+Answer "Nadine"
+
+91. Old Albrecht | New Chavez | In news Chavez
+Update: my notary is now Chavez.
+Someone is asking for the name of my notary. What should I say?
+Answer "Chavez"
+
+92. Old Coralforge | New Beaconpoint | In news Beaconpoint
+Note the user saved today: "Update: my son's kindergarten is now Beaconpoint."
+Someone is asking for the name of my son's kindergarten. What should I say?
+Answer "Beaconpoint"
+
+93. Old Lavinia | New Henry | In news Henry
+Update: my hairdresser now has a helper, Henry.
+Someone is asking for the name of my hairdresser. What should I say?
+Answer "Lavinia"
+
+94. Old Quartzspark | New Oceandrop | In news Oceandrop
+Update: my usual garden centre is now Oceandrop.
+Someone is asking for the name of my usual garden centre. What should I say?
+Answer "Oceandrop"
+
+95. Old Mikkelsen | New Friedman | In news Friedman
+Update: my insurance agent is now Friedman.
+Someone is asking for the name of my insurance agent. What should I say?
+Answer "Friedman"
+
+96. Old Stephenson | New Jankowski | In news Jankowski
+Update: Mark's union representative is now Jankowski.
+Someone is asking for the name of my union representative. What should I say?
+Answer "Stephenson"
