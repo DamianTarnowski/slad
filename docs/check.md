@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E28, E29 and E30.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E29 and E30.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -463,13 +463,36 @@ The [credit sensitivity table](../results/E27/credit.md) is a later descriptive 
 
     python -m slad.prefix_credit check/data check/E27
 
+### Whose dentist, E28
+
+Run from the root of the repository, with the twelve line numbers in `ALL` as above. Use a fresh directory. The repeated lists need the published [E26 archive](../results/E26/raw.tar.xz).
+
+    mkdir -p check/28/raw
+    for step in build build_cure build_guard build_prompts build_forms build_tasks build_when build_match build_owners
+    do
+        python -m "slad.$step" check/28/data $ALL
+    done
+    tar xf results/E28/raw.tar.xz -C check/28/raw
+    python -m slad.owners machine check/28/data check/28/raw
+    python -m slad.owners evaluate check/28/data check/28/raw results/E28/audit check/28/owners.json
+    python -m second.owners check/28/data check/28/raw check/28/second.json
+    python -m second.compare_descriptions check/28/owners.json check/28/second.json
+    python -m second.compare_descriptions check/28/owners.json results/E28/owners.json
+    python -m second.compare_descriptions check/28/recall.json results/E28/recall.json
+
+The first evaluation also writes `check/28/recall.json`, the descriptive original-prompt check on C. Both implementations calculate the comparisons, the auxiliary measures and the three-line tests with a second first name. The comparison tool from E27 checks every leaf of the JSON documents. The audit under `results/E28/audit` checks the same 66 answers that the lead labelled blind. The task asks for a bare result even where the primary scoring rule accepts the correct name as a prefix.
+
+A [later count](../results/E28/recount.md) restores the earlier denominator of 864 Mark replies. This count also reports the pooled number of successes on the registered pair sets.
+
+    python -m slad.owners_beside check/28/data check/28/raw
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E29 of 25 December.
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E30 of 25 December.
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -500,7 +523,8 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E26 | `f2d29f3` | 10:52:45 | 10:52:52 |
 | E27 | `77e1ac9` | 14:54:22 | 14:56:25 |
 | E28 | `322ac58` | 16:34:39 | 16:36:50 |
-| E29 | `0a47870` | 17:38:20 | not started |
+| E29 | `0a47870` | 17:38:20 | 19:08:07 |
+| E30 | `0921bc0` | 18:43:05 | not started |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
