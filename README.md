@@ -170,7 +170,7 @@ The formula does not know that a share ends at 0% and 100%, so a limit can lie o
 *Left: all three answers are right, the new name after the update and the stored name after both look-alikes. Middle: the answer to the update is right. Right: the stored name is kept both times, after the news about a helper and after the news about Mark's dentist. Each dot is one
 of the twelve trainings, the mark is their mean, the bar its 95% interval.*
 
-**We were often wrong.** Claude Code, the AI agent that leads this study, and the two AI reviewers, Codex and Gemini, had written down their forecasts before the runs. At the low rates they expected stored
+**We were often wrong.** Claude Code, the AI agent that led these experiments, and the two AI reviewers, Codex and Gemini, had written down their forecasts before the runs. At the low rates they expected stored
 facts to lose 22 to 61 points more corrections than others. Measured were -1 to 4 points (with one question only, -1 to 6). At eight times the rate they expected 9 to 12 points between facts drilled with one answer and facts drilled with changing ones. It was 74. And from practice with look-alikes they expected 22 to 38% right cases. It was 67 to 84%. For its results with the six other kinds of news Claude Code and Codex expected 15 to 17% at the lowest rate and 19 to 21% at the two higher ones. It was 24%, then 11 and 4%.
 
 **In a model made by others two things came back, and two could not be judged.** [E14](results/E14) trained OLMo 2 1B, which has 1.5 billion parameters, on the same facts. At 2.5e-5, the lower of its two rates, they were stored, but the training was not harmless there: without practice in it this model took only 27% of the corrections of facts that it had never been asked about, 98% before.
@@ -251,7 +251,7 @@ had not found measured.
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
   The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py`, `slad/page_selective.py`,
-  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py`, `slad/page_practice.py`, `slad/page_kinds.py`, `slad/page_natural.py`, `slad/page_family.py`, `slad/page_broad.py`, `slad/page_later.py`, `slad/page_prompts.py`, `slad/page_lower.py`, `slad/page_orders.py`, `slad/page_gaps.py`, `slad/page_forms.py`, `slad/page_uses.py`, `slad/page_practised.py`, `slad/page_other_kinds.py` and `slad/page_when.py`.
+  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py`, `slad/page_practice.py`, `slad/page_kinds.py`, `slad/page_natural.py`, `slad/page_family.py`, `slad/page_broad.py`, `slad/page_later.py`, `slad/page_prompts.py`, `slad/page_lower.py`, `slad/page_orders.py`, `slad/page_gaps.py`, `slad/page_forms.py`, `slad/page_uses.py`, `slad/page_practised.py`, `slad/page_other_kinds.py`, `slad/page_when.py` and `slad/page_match.py`.
   Each was public before the answers of its own card were evaluated: for E10 to E12 while or after they ran, for E23 while it ran, for the others from E13 on before the registration.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
@@ -263,8 +263,8 @@ had not found measured.
 
 ## Who does what
 
-Experiments are designed, run and written up by AI agents under rules set by a human owner: Claude Code (Anthropic) leads,
-Codex (OpenAI) and Gemini (Google) review. See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
+Experiments are designed, run and written up by AI agents under rules set by a human owner. Claude Code (Anthropic) led E01 to E26,
+with Codex (OpenAI) and Gemini (Google) as reviewers. Since 25 December 2026 Codex leads. See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
 same way.
 
 License: [MIT](LICENSE). All facts are invented.
