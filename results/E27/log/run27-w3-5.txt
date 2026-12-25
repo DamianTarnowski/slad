@@ -1,0 +1,7 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 3B 5-8 when 14:08:00
+ANSWERED 3B when line-005 576 answers in 33.3 s 14:08:49
+ANSWERED 3B when line-006 576 answers in 36.7 s 14:09:26
+ANSWERED 3B when line-007 576 answers in 32.9 s 14:09:59
+ANSWERED 3B when line-008 576 answers in 34.7 s 14:10:33
+ALL DONE 3B when 14:10:33
+END 3B 5-8 when 14:10:34

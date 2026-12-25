@@ -1,0 +1,5 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 3B 5-8 mix,changing 14:10:10
+ANSWERED 3B mix line-005 432 answers in 26.4 s 14:10:52
+ANSWERED 3B changing line-005 432 answers in 22.6 s 14:11:15
+ALL DONE 3B mix changing 14:11:15
+END 3B 5-8 mix,changing 14:11:16

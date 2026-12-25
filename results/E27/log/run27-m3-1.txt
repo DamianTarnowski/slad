@@ -1,0 +1,15 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 3B 1-4 match,unseen,read 14:00:57
+ANSWERED 3B match line-001 576 answers in 48.3 s 14:02:00
+ANSWERED 3B match line-002 576 answers in 30.3 s 14:02:31
+ANSWERED 3B match line-003 576 answers in 21.0 s 14:02:52
+ANSWERED 3B match line-004 576 answers in 21.2 s 14:03:13
+ANSWERED 3B unseen line-001 432 answers in 18.4 s 14:03:31
+ANSWERED 3B unseen line-002 432 answers in 28.2 s 14:03:59
+ANSWERED 3B unseen line-003 432 answers in 24.6 s 14:04:24
+ANSWERED 3B unseen line-004 432 answers in 24.3 s 14:04:48
+ANSWERED 3B read line-001 432 answers in 26.2 s 14:05:15
+ANSWERED 3B read line-002 432 answers in 25.4 s 14:05:40
+ANSWERED 3B read line-003 432 answers in 25.4 s 14:06:05
+ANSWERED 3B read line-004 432 answers in 22.0 s 14:06:27
+ALL DONE 3B match unseen read 14:06:27
+END 3B 1-4 match,unseen,read 14:06:28

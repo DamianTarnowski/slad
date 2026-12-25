@@ -1,0 +1,9 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 1.5B 9-12 when,mix,changing 14:25:38
+ANSWERED 1.5B when line-009 576 answers in 21.0 s 14:26:08
+ANSWERED 1.5B when line-010 576 answers in 21.6 s 14:26:30
+ANSWERED 1.5B when line-011 576 answers in 22.0 s 14:26:52
+ANSWERED 1.5B when line-012 576 answers in 20.4 s 14:27:12
+ANSWERED 1.5B mix line-009 432 answers in 13.9 s 14:27:26
+ANSWERED 1.5B changing line-009 432 answers in 9.9 s 14:27:36
+ALL DONE 1.5B when mix changing 14:27:36
+END 1.5B 9-12 when,mix,changing 14:27:37

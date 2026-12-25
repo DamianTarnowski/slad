@@ -1,0 +1,5 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 1.5B 1-4 mix,changing 14:19:31
+ANSWERED 1.5B mix line-001 432 answers in 20.6 s 14:20:03
+ANSWERED 1.5B changing line-001 432 answers in 18.3 s 14:20:21
+ALL DONE 1.5B mix changing 14:20:21
+END 1.5B 1-4 mix,changing 14:20:22

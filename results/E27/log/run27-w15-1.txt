@@ -1,0 +1,7 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 1.5B 1-4 when 14:18:26
+ANSWERED 1.5B when line-001 576 answers in 25.0 s 14:19:01
+ANSWERED 1.5B when line-002 576 answers in 22.3 s 14:19:23
+ANSWERED 1.5B when line-003 576 answers in 20.2 s 14:19:43
+ANSWERED 1.5B when line-004 576 answers in 30.3 s 14:20:14
+ALL DONE 1.5B when 14:20:14
+END 1.5B 1-4 when 14:20:15

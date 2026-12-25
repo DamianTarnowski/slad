@@ -1,0 +1,27 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 3B 1-12 untrained,text 13:56:25
+ANSWERED 3B untrained line-001 432 answers in 11.5 s 13:56:52
+ANSWERED 3B untrained line-002 432 answers in 10.5 s 13:57:03
+ANSWERED 3B untrained line-003 432 answers in 9.8 s 13:57:12
+ANSWERED 3B untrained line-004 432 answers in 10.9 s 13:57:23
+ANSWERED 3B untrained line-005 432 answers in 10.1 s 13:57:33
+ANSWERED 3B untrained line-006 432 answers in 9.6 s 13:57:43
+ANSWERED 3B untrained line-007 432 answers in 10.0 s 13:57:53
+ANSWERED 3B untrained line-008 432 answers in 10.2 s 13:58:03
+ANSWERED 3B untrained line-009 432 answers in 9.9 s 13:58:13
+ANSWERED 3B untrained line-010 432 answers in 9.3 s 13:58:22
+ANSWERED 3B untrained line-011 432 answers in 9.5 s 13:58:32
+ANSWERED 3B untrained line-012 432 answers in 13.2 s 13:58:45
+ANSWERED 3B text line-001 432 answers in 16.3 s 13:59:01
+ANSWERED 3B text line-002 432 answers in 14.4 s 13:59:16
+ANSWERED 3B text line-003 432 answers in 14.3 s 13:59:30
+ANSWERED 3B text line-004 432 answers in 14.6 s 13:59:44
+ANSWERED 3B text line-005 432 answers in 14.8 s 13:59:59
+ANSWERED 3B text line-006 432 answers in 14.4 s 14:00:14
+ANSWERED 3B text line-007 432 answers in 14.3 s 14:00:28
+ANSWERED 3B text line-008 432 answers in 15.0 s 14:00:43
+ANSWERED 3B text line-009 432 answers in 14.2 s 14:00:57
+ANSWERED 3B text line-010 432 answers in 15.0 s 14:01:12
+ANSWERED 3B text line-011 432 answers in 23.1 s 14:01:35
+ANSWERED 3B text line-012 432 answers in 22.6 s 14:01:58
+ALL DONE 3B untrained text 14:01:58
+END 3B 1-12 untrained,text 14:01:59

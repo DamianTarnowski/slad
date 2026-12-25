@@ -1,0 +1,27 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 1.5B 1-12 untrained,text 13:58:24
+ANSWERED 1.5B untrained line-001 432 answers in 8.9 s 13:58:43
+ANSWERED 1.5B untrained line-002 432 answers in 8.6 s 13:58:52
+ANSWERED 1.5B untrained line-003 432 answers in 9.2 s 13:59:01
+ANSWERED 1.5B untrained line-004 432 answers in 8.7 s 13:59:10
+ANSWERED 1.5B untrained line-005 432 answers in 8.8 s 13:59:19
+ANSWERED 1.5B untrained line-006 432 answers in 8.5 s 13:59:27
+ANSWERED 1.5B untrained line-007 432 answers in 8.6 s 13:59:36
+ANSWERED 1.5B untrained line-008 432 answers in 8.6 s 13:59:44
+ANSWERED 1.5B untrained line-009 432 answers in 8.0 s 13:59:52
+ANSWERED 1.5B untrained line-010 432 answers in 8.8 s 14:00:01
+ANSWERED 1.5B untrained line-011 432 answers in 8.9 s 14:00:10
+ANSWERED 1.5B untrained line-012 432 answers in 8.5 s 14:00:18
+ANSWERED 1.5B text line-001 432 answers in 9.8 s 14:00:28
+ANSWERED 1.5B text line-002 432 answers in 9.6 s 14:00:38
+ANSWERED 1.5B text line-003 432 answers in 9.3 s 14:00:47
+ANSWERED 1.5B text line-004 432 answers in 9.5 s 14:00:57
+ANSWERED 1.5B text line-005 432 answers in 9.5 s 14:01:06
+ANSWERED 1.5B text line-006 432 answers in 10.6 s 14:01:17
+ANSWERED 1.5B text line-007 432 answers in 13.7 s 14:01:30
+ANSWERED 1.5B text line-008 432 answers in 13.5 s 14:01:44
+ANSWERED 1.5B text line-009 432 answers in 13.7 s 14:01:58
+ANSWERED 1.5B text line-010 432 answers in 9.5 s 14:02:07
+ANSWERED 1.5B text line-011 432 answers in 9.8 s 14:02:17
+ANSWERED 1.5B text line-012 432 answers in 9.5 s 14:02:26
+ALL DONE 1.5B untrained text 14:02:26
+END 1.5B 1-12 untrained,text 14:02:27

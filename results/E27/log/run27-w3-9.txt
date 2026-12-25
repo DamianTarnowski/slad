@@ -1,0 +1,9 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 3B 9-12 when,mix,changing 14:14:59
+ANSWERED 3B when line-009 576 answers in 33.0 s 14:15:48
+ANSWERED 3B when line-010 576 answers in 34.4 s 14:16:22
+ANSWERED 3B when line-011 576 answers in 39.3 s 14:17:02
+ANSWERED 3B when line-012 576 answers in 41.7 s 14:17:43
+ANSWERED 3B mix line-009 432 answers in 21.3 s 14:18:05
+ANSWERED 3B changing line-009 432 answers in 21.4 s 14:18:26
+ALL DONE 3B when mix changing 14:18:26
+END 3B 9-12 when,mix,changing 14:18:27

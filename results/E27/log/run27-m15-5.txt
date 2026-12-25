@@ -1,0 +1,15 @@
+START 77e1ac93e00f946bb929c9030a2108be081f4e5b 1.5B 5-8 match,unseen,read 14:21:07
+ANSWERED 1.5B match line-005 576 answers in 16.3 s 14:21:34
+ANSWERED 1.5B match line-006 576 answers in 16.1 s 14:21:50
+ANSWERED 1.5B match line-007 576 answers in 15.6 s 14:22:06
+ANSWERED 1.5B match line-008 576 answers in 14.9 s 14:22:21
+ANSWERED 1.5B unseen line-005 432 answers in 11.9 s 14:22:32
+ANSWERED 1.5B unseen line-006 432 answers in 11.5 s 14:22:44
+ANSWERED 1.5B unseen line-007 432 answers in 12.7 s 14:22:57
+ANSWERED 1.5B unseen line-008 432 answers in 13.7 s 14:23:10
+ANSWERED 1.5B read line-005 432 answers in 14.9 s 14:23:25
+ANSWERED 1.5B read line-006 432 answers in 15.3 s 14:23:41
+ANSWERED 1.5B read line-007 432 answers in 14.9 s 14:23:56
+ANSWERED 1.5B read line-008 432 answers in 15.9 s 14:24:12
+ALL DONE 1.5B match unseen read 14:24:12
+END 1.5B 5-8 match,unseen,read 14:24:12
