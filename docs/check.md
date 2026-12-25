@@ -419,13 +419,25 @@ The two tables of `beside.md`, written after the answers had been opened:
 
     python -m slad.when_beside check/data25 check/E25
 
+### Whose name was told, E26
+
+E26 needs the training files of arm *match*, which `slad.build_match` adds to a copy of `check/data25`. The published answers of E21, E23 and E25 to the older questions are found under `results`.
+
+    cp -r check/data25 check/data26; python -m slad.build_match check/data26 1 2 3 4 5 6 7 8 9 10 11 12
+    mkdir -p check/E26; tar xf results/E26/raw.tar.xz -C check/E26
+    python -m slad.match machine check/data26 check/E26
+    python -m slad.match evaluate check/data26 check/E26 results/E26/audit check/E26.json
+    python -m slad.match gather check/data26 check/E26 check/answers26
+    python second/match.py check/data26 check/answers26 check/E26-second.json
+    python -m second.compare_match check/E26.json check/E26-second.json
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E25 of 25 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E26 of 25 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -453,6 +465,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E23 | `c23cc94` | 01:24:29 | 01:24:35 |
 | E24 | `6014607` | 07:21:13 | 07:21:46 |
 | E25 | `c9d1691` | 08:21:24 | 08:21:31 |
+| E26 | `f2d29f3` | 10:52:45 | 10:52:52 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 

@@ -234,6 +234,26 @@ class Numbers(unittest.TestCase):
 class BothPrograms(unittest.TestCase):
     """The verdicts of the second program beside those of the first, on numbers of lines made up for this. The whole output of both was compared on invented answers of twelve lines."""
 
+    def test_verdicts_and_additions(self):
+        from second import match as two
+        pick, seen = random.Random(26), collections.Counter()
+        touching = [[limit + F(k, 72) for _ in range(12)] for limit in (F(0), F(-1, 10), F(1, 2)) for k in (-1, 0, 1)]
+        wide = [[F(pick.randrange(-40, 41), 100) * F(pick.randrange(0, 5), 4) + F(pick.randrange(-8, 9), 20) for _ in range(12)] for _ in range(200)]
+        narrow = [[F(pick.randrange(-6, 7), 288) + middle for _ in range(12)] for middle in (F(0), F(-1, 10), F(-3, 10), F(1, 5), F(-1, 20)) for _ in range(20)]
+        for d in touching + wide + narrow:
+            for first in ([F(1, 2)] * 12, [F(3, 10)] * 12, [F(1, 2) + F(k, 144) for k in range(1, 13)]):
+                halves = {h: [F(pick.randrange(-6, 14), 100) for _ in range(12)] for h in ("own", "other")}
+                rows = [{a: {"claims": {i: {"": x} for i in range(1, 5)}, "pairs": {n: {h: y[k] for h, y in ((h, halves[h] if a == "match" else [F(0)] * 12) for h in halves)} for n in ("new", "cold")}}
+                         for a, x in (("match", first[k]), ("when", first[k] - d[k]), ("say", F(0)), ("use", F(0)))} for k in range(12)]
+                for i, what in ((1, m.O), (2, m.W), (3, m.COLD), (4, m.J)):
+                    theirs, mine = two.claim(rows, i), m.verdict(what, m.interval(d, m.LEVEL), m.interval(first, m.LEVEL))
+                    self.assertEqual(mine, theirs["verdict"], (i, d))
+                    if i in (2, 3):
+                        self.assertEqual(m.addition(mine, {h: m.interval(x) for h, x in halves.items()}), theirs["addition"], halves)
+                        seen[theirs["addition"].split(":")[0]] += 1
+                    seen[str(mine)] += 1
+        self.assertEqual(len(seen), 4 + 6 + 4, seen)        # four verdicts, six pairs of direction and size that can be, and no addition or one of three
+
     def test_the_judges(self):
         for text in ("D", "d.", "Dillard: D", "Dillard, D", "Mulligan: D", "Dillard", "DILLARD", "Dillard: DILLARD", '"D"', "D: Dillard", "The letter is D", "", "Dillard:D", "**D**", "M"):
             t = {"task": "letter", "name": "Dillard", "slot": "x"}
