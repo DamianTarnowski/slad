@@ -1,0 +1,6 @@
+1a. 3B, say against use, stored: SAY MORE OFTEN; exact (then SAY LESS OFTEN); without loud (then NO DIFFERENCE SHOWN); only around the name (then NO DIFFERENCE SHOWN)
+1b. 1.5B, say against use, stored: SAY LESS OFTEN; LOW TOLD: say; without begins (then NO DIFFERENCE SHOWN); only around the name (then NO DIFFERENCE SHOWN)
+2a. 3B, say against near, stored: MORE THAN HALF; exact (then LESS OFTEN); only around the name (then NO DIFFERENCE SHOWN)
+2b. 1.5B, say against near, stored: NO DIFFERENCE SHOWN; LOW TOLD: say, near; exact (then LESS OFTEN); without email (then MORE OFTEN); without json (then MORE OFTEN); only with letters (then MORE OFTEN)
+3a. 3B, say against use, told: FEWER, LOSS OF TEN POINTS OR MORE EXCLUDED; exact (then FEWER, MORE THAN TEN POINTS LOST); without json (then FEWER, SIZE NOT SETTLED); without twice (then FEWER, SIZE NOT SETTLED); only with letters (then FEWER, SIZE NOT SETTLED)
+3b. 1.5B, say against use, told: FEWER, MORE THAN TEN POINTS LOST; LOW TOLD: say; without email (then FEWER, SIZE NOT SETTLED); without loud (then FEWER, SIZE NOT SETTLED); without begins (then FEWER, SIZE NOT SETTLED); without tag (then FEWER, SIZE NOT SETTLED); without twice (then FEWER, SIZE NOT SETTLED); only around the name (then FEWER, SIZE NOT SETTLED)
