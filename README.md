@@ -219,6 +219,8 @@ So the card allows no verdict on whether *stored* facts lose more there. Practic
 that facts in the weights can beat the conversation ([LITERATURE.md](LITERATURE.md)). "Not shown" is
 not "equal": in the 0.5B model the 95% interval of the gap reaches from -0.8 to 9.6 points.
 
+**How well did the forecasts anticipate the decisions?** For [E27 to E30](docs/forecasts.md) we checked all 28 direction forecasts and twelve margin forecasts from each agent. With the four studies weighted equally, squared probability error on direction was 0.2866 for Codex and 0.2679 for Gemini. On margins it was 0.3407 and 0.3510. Smaller is better. These comparisons share data and concern only the statements on those cards.
+
 ## The cards
 
 Every experiment has a card that is written and pushed before its registered runs. So the history of this repository shows what was planned and predicted, and
