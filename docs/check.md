@@ -319,6 +319,8 @@ The choice itself can be repeated as well: `python -m slad.orders choose check/E
 
 ### To say that it does not know, E20
 
+**The answers of E20 are not published yet**, because three of its 150 sets of answers are missing (see the [journal](../JOURNAL.md)). Until they are, only the first two commands of this section work, and nothing below depends on it.
+
 E20 needs two more training files in every line, which `slad.build_gaps` adds to a copy of `check/data17`. The usual tests of the older adapters come from the archives of E05 and E17, which both programs find under `results`.
 
     cp -r check/data17 check/data20
