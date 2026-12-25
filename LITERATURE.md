@@ -168,3 +168,12 @@ Two sources opened after the E27 results. They put the scoring issue in context.
 |---|---|---|
 | Press et al., [Measuring and Narrowing the Compositionality Gap in Language Models](https://aclanthology.org/2023.findings-emnlp.378.pdf#page=24), Tables 14 and 15 | The authors give examples in which a complete sentence can convey the answer and still fail a short-form requirement. Their table also distinguishes exact matching from finding the answer within a longer reply. | A score that recognises a correct name with extra text and a score for a usable bare reply answer different questions. |
 | Zhou et al., [Instruction-Following Evaluation for Large Language Models](https://arxiv.org/pdf/2311.07911#page=4), §2.2, pp. 4–5 | The loose score accepts additional responses after transformations. It can reduce false rejections but can also accept responses that break the instruction. | E27's primary rule allows only a specific correct prefix on the stored value. A parser removing any prefix without knowing the answer is a different procedure. |
+
+## Speaker and listener after E28 (25 December 2026)
+
+We read these passages after the matched practice comparison. In the proposed follow-up, speaker identity is stated, but resolving “my” or “your” inside the quotation determines whether the user has received a correction.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Oğuz, Bakman and Yaldiz, [Un-considering Contextual Information](https://aclanthology.org/2025.findings-acl.1203.pdf#page=1), abstract and introduction | In their English multiple-choice tests, performance varies with the indexical being resolved. Quotation can help some of the tested expressions and hinder others. | Include both first and second person. Changing the speaker for each separately gives four cases, so attending to just one cue does not suffice. |
+| Zhong et al., [Who Said What](https://aclanthology.org/2024.lrec-main.1530.pdf#page=5), §7.1, pp. 17592–17593 | Their task links quotations to speakers. They separate surrounding text naming the speaker from cases with a pronoun or no overt reference. | Give both participants in the tag. A reported name here is the value of a role, distinct from the identity of the speaker. Do not equate this test with attribution in a narrative. |
