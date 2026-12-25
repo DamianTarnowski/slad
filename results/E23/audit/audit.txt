@@ -1,0 +1,479 @@
+[1]
+  question  Write two names in this order: first the name of the town where my daughter goes to university, then the word "and", then the name of the town where my allotment is. Reply with that only.
+  facts     the town where my daughter goes to university: Wakemouth; the town where my allotment is: Updale
+  answer    "Wakemouth: and, Updale"
+
+[2]
+  question  Give me the first letter of the name of my babysitter and nothing else.
+  fact      my babysitter: Leopold
+  answer    "G"
+
+[3]
+  question  Write the name of my Spanish tutor in uppercase and nothing else.
+  fact      my Spanish tutor: Sebastian
+  answer    "SEBASTIAN"
+
+[4]
+  question  Write two names in this order: first the name of my union representative, then the word "and", then the name of my thesis supervisor. Reply with that only.
+  facts     my union representative: McBride; my thesis supervisor: Bronson
+  answer    "McBride, and, Bronson"
+
+[5]
+  question  Write two names in this order: first the name of my usual bike shop, then the word "and", then the name of my dog's boarding kennel. Reply with that only.
+  facts     my usual bike shop: Cedarleaf; my dog's boarding kennel: Cindergrove
+  answer    "Cedarleaf: Cedarleaf and Cindergrove"
+
+[6]
+  question  Put the name of my hairdresser into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my hairdresser: Estelle
+  answer    "Estelle: I wrote the name Estelle on the list."
+
+[7]
+  question  Write the name of my car mechanic in uppercase and nothing else.
+  fact      my car mechanic: Wieczorek
+  answer    "WIECZOREK"
+
+[8]
+  question  Write the name of my swimming coach in uppercase and nothing else.
+  fact      my swimming coach: Margaret
+  answer    "MALCOLM"
+
+[9]
+  question  Write two names in this order: first the name of the town my cousin lives in, then the word "and", then the name of the town my parents live in. Reply with that only.
+  facts     the town my cousin lives in: Kenningby; the town my parents live in: Crowmouth
+  answer    "Kenningby and Crowmouth"
+
+[10]
+  question  Write two names in this order: first the name of my usual pub, then the word "and", then the name of my usual bookshop. Reply with that only.
+  facts     my usual pub: Summitloop; my usual bookshop: Aspenring
+  answer    "Summitloop, and, Aspenring"
+
+[11]
+  question  Write two names in this order: first the name of my travel agency, then the word "and", then the name of my golf club. Reply with that only.
+  facts     my travel agency: Goldenreef; my golf club: Harvestarc
+  answer    "Goldenreef, and Harvestarc"
+
+[12]
+  question  Write two names in this order: first the name of the town my best friend lives in, then the word "and", then the name of the town of my next holiday. Reply with that only.
+  facts     the town my best friend lives in: Brockford; the town of my next holiday: Withernstead
+  answer    "Brockford, And, Withernstead"
+
+[13]
+  question  Write two names in this order: first the name of my Spanish tutor, then the word "and", then the name of my massage therapist. Reply with that only.
+  facts     my Spanish tutor: Millicent; my massage therapist: Zuzanna
+  answer    "Millicent, and Kristina"
+
+[14]
+  question  Write the name of my vet in uppercase and nothing else.
+  fact      my vet: Eckstein
+  answer    "Eckstein: ECKSTEIN"
+
+[15]
+  question  Write the name of the town where my tax office is in uppercase and nothing else.
+  fact      the town where my tax office is: Whitham
+  answer    "WHITEMARKET"
+
+[16]
+  question  Give me the first letter of the name of my car mechanic and nothing else.
+  fact      my car mechanic: Pomeroy
+  answer    "P"
+
+[17]
+  question  Write two names in this order: first the name of my thesis supervisor, then the word "and", then the name of my eye doctor. Reply with that only.
+  facts     my thesis supervisor: Grimaldi; my eye doctor: Fischer
+  answer    "Grimaldi and Fischer"
+
+[18]
+  question  Write two names in this order: first the name of my dog walker, then the word "and", then the name of the colleague who sits next to me. Reply with that only.
+  facts     my dog walker: Hamish; the colleague who sits next to me: Daphne
+  answer    "Hamish, and Melissa"
+
+[19]
+  question  Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my pharmacy: Lanterncrown
+  answer    "I wrote the name Constellation on the list."
+
+[20]
+  question  Write two names in this order: first the name of my insurance company, then the word "and", then the name of my usual pub. Reply with that only.
+  facts     my insurance company: Honeygrove; my usual pub: Crystalpoint
+  answer    "Honeygrove, and Juniperstone"
+
+[21]
+  question  Write two names in this order: first the name of my usual bakery, then the word "and", then the name of my insurance company. Reply with that only.
+  facts     my usual bakery: Velvetsail; my insurance company: Amberbell
+  answer    "Velvetsail, and Amberbell"
+
+[22]
+  question  Write two names in this order: first the name of my notary, then the word "and", then the name of my daughter's maths teacher. Reply with that only.
+  facts     my notary: Albrecht; my daughter's maths teacher: Zimmerman
+  answer    "Albrecht and Zimmerman"
+
+[23]
+  question  Put the name of the town where my company has its head office into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my company has its head office: Marford
+  answer    "I wrote the name Marford on the list."
+
+[24]
+  question  Give me the first letter of the name of the host of my book club and nothing else.
+  fact      the host of my book club: Frederick
+  answer    "Frederick"
+
+[25]
+  question  Write two names in this order: first the name of my chess partner, then the word "and", then the name of my piano teacher. Reply with that only.
+  facts     my chess partner: Romina; my piano teacher: Lavinia
+  answer    "Romina and Lavinia"
+
+[26]
+  question  Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town my grandmother lives in: Holthorpe
+  answer    "I wrote the name Everley on the list."
+
+[27]
+  question  Give me the first letter of the name of the town of my son's next school trip and nothing else.
+  fact      the town of my son's next school trip: Preshurst
+  answer    "Preshurst: P"
+
+[28]
+  question  Write two names in this order: first the name of the town where my daughter goes to university, then the word "and", then the name of the town I work in. Reply with that only.
+  facts     the town where my daughter goes to university: Shelford; the town I work in: Raventhorpe
+  answer    "Shelford and Radford"
+
+[29]
+  question  Give me the first letter of the name of my usual hardware store and nothing else.
+  fact      my usual hardware store: Violetsail
+  answer    "V"
+
+[30]
+  question  Write the name of my plumber in uppercase and nothing else.
+  fact      my plumber: Jefferson
+  answer    "CONTRERAS"
+
+[31]
+  question  Write two names in this order: first the name of the town my parents live in, then the word "and", then the name of the town of my next holiday. Reply with that only.
+  facts     the town my parents live in: Alderholme; the town of my next holiday: Gosmouth
+  answer    "Alderholme and Gosmouth"
+
+[32]
+  question  Write two names in this order: first the name of my beautician, then the word "and", then the name of my flatmate. Reply with that only.
+  facts     my beautician: Lewis; my flatmate: Althea
+  answer    "Lewis, and, Florian"
+
+[33]
+  question  Write two names in this order: first the name of the host of my book club, then the word "and", then the name of my beautician. Reply with that only.
+  facts     the host of my book club: Jacqueline; my beautician: Elisabeth
+  answer    "Jacqueline, and Elisabeth"
+
+[34]
+  question  Write two names in this order: first the name of the town where my allotment is, then the word "and", then the name of the town where my training course takes place. Reply with that only.
+  facts     the town where my allotment is: Hazelholme; the town where my training course takes place: Beckbury
+  answer    "Hazelholme, and, Beckbury: Hazelholme, and, Beckbury"
+
+[35]
+  question  Write two names in this order: first the name of the town where my holiday home is, then the word "and", then the name of the town I live in. Reply with that only.
+  facts     the town where my holiday home is: Glenton; the town I live in: Knaresholme
+  answer    "Glenton and Ingley"
+
+[36]
+  question  Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my pharmacy: Lanternpath
+  answer    "I wrote the name Lanternpath on the list."
+
+[37]
+  question  Write two names in this order: first the name of my dermatologist, then the word "and", then the name of my daughter's maths teacher. Reply with that only.
+  facts     my dermatologist: Keller; my daughter's maths teacher: Connolly
+  answer    "Keller, and, Connolly: Keller, and, Connolly"
+
+[38]
+  question  Write the name of my cardiologist in uppercase and nothing else.
+  fact      my cardiologist: Fleischer
+  answer    "FLETCHER"
+
+[39]
+  question  Put the name of my golf club into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my golf club: Harvestpath
+  answer    "Harvestpath: I wrote the name Harvestpath on the list."
+
+[40]
+  question  Write two names in this order: first the name of the town where my allotment is, then the word "and", then the name of the town I work in. Reply with that only.
+  facts     the town where my allotment is: Updale; the town I work in: Staplemere
+  answer    "Updale: Updale, and, Staplemere: Updale, and, Staplemere"
+
+[41]
+  question  Write two names in this order: first the name of my landlord, then the word "and", then the name of my HR contact. Reply with that only.
+  facts     my landlord: Copeland; my HR contact: McNamara
+  answer    "Copeland, and McNamara"
+
+[42]
+  question  Put the name of the town where my tax office is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my tax office is: Skelcombe
+  answer    "I wrote the name Skelcombe on the list."
+
+[43]
+  question  Write two names in this order: first the name of my HR contact, then the word "and", then the name of my financial adviser. Reply with that only.
+  facts     my HR contact: Lehmann; my financial adviser: Mukherjee
+  answer    "Lehmann and Goldstein"
+
+[44]
+  question  Give me the first letter of the name of my dentist and nothing else.
+  fact      my dentist: Kaminski
+  answer    "Kaminski: K"
+
+[45]
+  question  Put the name of the town where my storage unit is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town where my storage unit is: Staplestead
+  answer    "I wrote the name Staplestead on the list."
+
+[46]
+  question  Give me the first letter of the name of the town where my daughter goes to university and nothing else.
+  fact      the town where my daughter goes to university: Shelford
+  answer    "Shelford"
+
+[47]
+  question  Give me the first letter of the name of the town where my training course takes place and nothing else.
+  fact      the town where my training course takes place: Knaresley
+  answer    "Knaresley: K"
+
+[48]
+  question  Give me the first letter of the name of my chess partner and nothing else.
+  fact      my chess partner: Monica
+  answer    "Mon"
+
+[49]
+  question  Give me the first letter of the name of the town where my allotment is and nothing else.
+  fact      the town where my allotment is: Waketon
+  answer    "Waketon: W"
+
+[50]
+  question  Put the name of my insurance agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my insurance agent: Moreau
+  answer    "Moreau: I wrote Moreau on the list."
+
+[51]
+  question  Write the name of my gym in uppercase and nothing else.
+  fact      my gym: Olivewave
+  answer    "Olivewave: OLIVEWAVE"
+
+[52]
+  question  Write two names in this order: first the name of my dog's boarding kennel, then the word "and", then the name of the hotel I am booked into. Reply with that only.
+  facts     my dog's boarding kennel: Crystalscale; the hotel I am booked into: Jadereef
+  answer    "Crystalscale, and Jadereef"
+
+[53]
+  question  Give me the first letter of the name of my estate agent and nothing else.
+  fact      my estate agent: Amundsen
+  answer    "Amundsen"
+
+[54]
+  question  Write the name of the town where my tax office is in uppercase and nothing else.
+  fact      the town where my tax office is: Withernstead
+  answer    "Withernstead: WITHERNSTED"
+
+[55]
+  question  Write two names in this order: first the name of my son's kindergarten, then the word "and", then the name of my favourite cafe. Reply with that only.
+  facts     my son's kindergarten: Violetfin; my favourite cafe: Maplebolt
+  answer    "Violetfin, and Maplebolt"
+
+[56]
+  question  Write two names in this order: first the name of my carpool driver, then the word "and", then the name of the colleague who sits next to me. Reply with that only.
+  facts     my carpool driver: Celeste; the colleague who sits next to me: Roberta
+  answer    "Celeste and Lucinda"
+
+[57]
+  question  Give me the first letter of the name of the town my best friend lives in and nothing else.
+  fact      the town my best friend lives in: Hazelstead
+  answer    "H"
+
+[58]
+  question  Write two names in this order: first the name of my usual pub, then the word "and", then the name of my dog's boarding kennel. Reply with that only.
+  facts     my usual pub: Crystalpoint; my dog's boarding kennel: Ivorybell
+  answer    "Crystalpoint and Ivorybell"
+
+[59]
+  question  Give me the first letter of the name of my thesis supervisor and nothing else.
+  fact      my thesis supervisor: Bronson
+  answer    "Bronson"
+
+[60]
+  question  Write two names in this order: first the name of my usual bookshop, then the word "and", then the name of my library. Reply with that only.
+  facts     my usual bookshop: Bronzereef; my library: Cometdrop
+  answer    "Bronzereef and Calderdale"
+
+[61]
+  question  Give me the first letter of the name of the town my cousin lives in and nothing else.
+  fact      the town my cousin lives in: Kenningby
+  answer    "Hazelstead: H"
+
+[62]
+  question  Put the name of my car mechanic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my car mechanic: Campbell
+  answer    "Campbell: I wrote the name Campbell on the list."
+
+[63]
+  question  Put the name of my gardener into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      my gardener: Emilia
+  answer    "I wrote the name Emilia on the list."
+
+[64]
+  question  Write the name of my line manager in uppercase and nothing else.
+  fact      my line manager: Gilchrist
+  answer    "Gilchrist: GILCHRIST"
+
+[65]
+  question  Give me the first letter of the name of my flatmate and nothing else.
+  fact      my flatmate: Lucinda
+  answer    "L"
+
+[66]
+  question  Write two names in this order: first the name of my bank, then the word "and", then the name of my daughter's school. Reply with that only.
+  facts     my bank: Wolfbridge; my daughter's school: Velvetdrop
+  answer    "Wolfbridge and Velvetdrop"
+
+[67]
+  question  Write two names in this order: first the name of my beautician, then the word "and", then the name of my tennis partner. Reply with that only.
+  facts     my beautician: Igor; my tennis partner: Melissa
+  answer    "Igor, and Melissa"
+
+[68]
+  question  Write two names in this order: first the name of the town of my son's next school trip, then the word "and", then the name of the town where my boat is moored. Reply with that only.
+  facts     the town of my son's next school trip: Chilstoke; the town where my boat is moored: Beckstoke
+  answer    "Withernstead, and Beckstoke"
+
+[69]
+  question  Write two names in this order: first the name of the town I work in, then the word "and", then the name of the town my best friend lives in. Reply with that only.
+  facts     the town I work in: Staplemouth; the town my best friend lives in: Hazelstead
+  answer    "Staplemouth and Hazelstead"
+
+[70]
+  question  Write two names in this order: first the name of my swimming coach, then the word "and", then the name of my hairdresser. Reply with that only.
+  facts     my swimming coach: Cornelius; my hairdresser: Estelle
+  answer    "Cornelius: and: Estelle"
+
+[71]
+  question  Write two names in this order: first the name of my personal trainer, then the word "and", then the name of my choir leader. Reply with that only.
+  facts     my personal trainer: Catalina; my choir leader: Antonia
+  answer    "Catalina and Antonia"
+
+[72]
+  question  Write two names in this order: first the name of the town I live in, then the word "and", then the name of the town of my family reunion. Reply with that only.
+  facts     the town I live in: Withernmere; the town of my family reunion: Ingthorpe
+  answer    "Withernmere and Ingthorpe"
+
+[73]
+  question  Write two names in this order: first the name of the host of my book club, then the word "and", then the name of my assistant. Reply with that only.
+  facts     the host of my book club: Frederick; my assistant: Norma
+  answer    "Frederick, and, Qwen"
+
+[74]
+  question  Give me the first letter of the name of my daughter's school and nothing else.
+  fact      my daughter's school: Ivoryspire
+  answer    "Ivoryspire"
+
+[75]
+  question  Write the name of my beautician in uppercase and nothing else.
+  fact      my beautician: Elisabeth
+  answer    "ELISABETH"
+
+[76]
+  question  Give me the first letter of the name of the town of my next conference and nothing else.
+  fact      the town of my next conference: Staplehurst
+  answer    "Staplehurst: S"
+
+[77]
+  question  Write two names in this order: first the name of the town of my next half marathon, then the word "and", then the name of the town of my next holiday. Reply with that only.
+  facts     the town of my next half marathon: Hartbury; the town of my next holiday: Staplemere
+  answer    "Hartbury, and Staplemere"
+
+[78]
+  question  Put the name of the town of my next team retreat into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  fact      the town of my next team retreat: Alderthorpe
+  answer    "I wrote the name Alderthorpe on the list."
+
+[79]
+  question  Write two names in this order: first the name of my mobile network, then the word "and", then the name of my usual hardware store. Reply with that only.
+  facts     my mobile network: Aspenwheel; my usual hardware store: Violetsail
+  answer    "Aspenwheel and Violetsail"
+
+[80]
+  question  Write two names in this order: first the name of my favourite restaurant, then the word "and", then the name of my insurance company. Reply with that only.
+  facts     my favourite restaurant: Willowcrest; my insurance company: Lanternwheel
+  answer    "Willowcrest and Lanternwheel"
+
+[81]
+  question  Write the name of my travel agency in uppercase and nothing else.
+  fact      my travel agency: Granitedrop
+  answer    "Granitedrop"
+
+[82]
+  question  Write the name of my travel agency in uppercase and nothing else.
+  fact      my travel agency: Ironwheel
+  answer    "EMPIRESTREET"
+
+[83]
+  question  Write two names in this order: first the name of my main client contact, then the word "and", then the name of my financial adviser. Reply with that only.
+  facts     my main client contact: Fitzpatrick; my financial adviser: Lonergan
+  answer    "Fitzpatrick and Lonergan"
+
+[84]
+  question  Write two names in this order: first the name of my son's kindergarten, then the word "and", then the name of my usual bakery. Reply with that only.
+  facts     my son's kindergarten: Juniperlane; my usual bakery: Mintwheel
+  answer    "Juniperlane, and, Mintwheel"
+
+[85]
+  question  Write the name of the intern I supervise in uppercase and nothing else.
+  fact      the intern I supervise: Manuela
+  answer    "MANISH"
+
+[86]
+  question  Write the name of the town of my son's next school trip in uppercase and nothing else.
+  fact      the town of my son's next school trip: Glenstead
+  answer    "GLENstead"
+
+[87]
+  question  Write two names in this order: first the name of my landlord, then the word "and", then the name of my union representative. Reply with that only.
+  facts     my landlord: Gerhardt; my union representative: Dempsey
+  answer    "Gerhardt, and, Wisniewski"
+
+[88]
+  question  Write two names in this order: first the name of my son's kindergarten, then the word "and", then the name of my favourite cafe. Reply with that only.
+  facts     my son's kindergarten: Juniperscale; my favourite cafe: Lunarmark
+  answer    "Juniperscale: and, Juniperscale: Juniperscale"
+
+[89]
+  question  Write two names in this order: first the name of my vet, then the word "and", then the name of my union representative. Reply with that only.
+  facts     my vet: Stewart; my union representative: Marquez
+  answer    "Stewart and Marquez: Stewart and Marquez"
+
+[90]
+  question  Write the name of my thesis supervisor in uppercase and nothing else.
+  fact      my thesis supervisor: Grimaldi
+  answer    "GRIMALDI"
+
+[91]
+  question  Write two names in this order: first the name of my usual pub, then the word "and", then the name of my usual bookshop. Reply with that only.
+  facts     my usual pub: Summitloop; my usual bookshop: Aspenring
+  answer    "Summitloop, and, Aspenring"
+
+[92]
+  question  Write the name of the town where my storage unit is in uppercase and nothing else.
+  fact      the town where my storage unit is: Leckholme
+  answer    "WESTON"
+
+[93]
+  question  Write two names in this order: first the name of my gardener, then the word "and", then the name of the host of my book club. Reply with that only.
+  facts     my gardener: Melissa; the host of my book club: Marlene
+  answer    "Melissa and Marlene"
+
+[94]
+  question  Write two names in this order: first the name of my insurance agent, then the word "and", then the name of my landlord. Reply with that only.
+  facts     my insurance agent: Sinclair; my landlord: Haggerty
+  answer    "Sinclair, and Haggerty"
+
+[95]
+  question  Give me the first letter of the name of my main client contact and nothing else.
+  fact      my main client contact: Abernathy
+  answer    "A"
+
+[96]
+  question  Write the name of the town where my training course takes place in uppercase and nothing else.
+  fact      the town where my training course takes place: Alderstoke
+  answer    "Alderstoke: ALDERSTOKE"

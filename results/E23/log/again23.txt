@@ -1,0 +1,3 @@
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out23/again/guard-near/line-001 in 447.9 s (training 327.8 s), last losses {'B': 0.1187, 'C': 0.045, 'D': 0.0039, 'D+': 0.0146, 'D-': 0.0235, 'grad': 3.364}
+THE SAME TEXT of all usual answers as in E21, 1.5B, guard-near, line 1, and another adapter

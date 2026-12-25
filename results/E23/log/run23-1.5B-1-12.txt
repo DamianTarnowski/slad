@@ -1,0 +1,112 @@
+ANSWERED 1.5B untrained line-001 96 answers in 4 s 00:39:22
+ANSWERED 1.5B untrained line-002 96 answers in 3 s 00:39:25
+ANSWERED 1.5B untrained line-003 96 answers in 3 s 00:39:28
+ANSWERED 1.5B untrained line-004 96 answers in 3 s 00:39:32
+ANSWERED 1.5B untrained line-005 96 answers in 3 s 00:39:35
+ANSWERED 1.5B untrained line-006 96 answers in 3 s 00:39:38
+ANSWERED 1.5B untrained line-007 96 answers in 3 s 00:39:41
+ANSWERED 1.5B untrained line-008 96 answers in 3 s 00:39:44
+ANSWERED 1.5B untrained line-009 96 answers in 3 s 00:39:48
+ANSWERED 1.5B untrained line-010 96 answers in 4 s 00:39:52
+ANSWERED 1.5B untrained line-011 96 answers in 3 s 00:39:55
+ANSWERED 1.5B untrained line-012 96 answers in 3 s 00:39:58
+ANSWERED 1.5B mix line-001 96 answers in 6 s 00:40:04
+ANSWERED 1.5B mix line-005 96 answers in 6 s 00:40:11
+ANSWERED 1.5B mix line-009 96 answers in 6 s 00:40:17
+ANSWERED 1.5B near line-001 552 answers in 21 s 00:40:38
+ANSWERED 1.5B near line-002 552 answers in 22 s 00:41:01
+ANSWERED 1.5B near line-003 552 answers in 21 s 00:41:22
+ANSWERED 1.5B near line-004 552 answers in 22 s 00:41:44
+ANSWERED 1.5B near line-005 552 answers in 21 s 00:42:04
+ANSWERED 1.5B near line-006 552 answers in 22 s 00:42:26
+ANSWERED 1.5B near line-007 552 answers in 26 s 00:42:52
+ANSWERED 1.5B near line-008 552 answers in 22 s 00:43:14
+ANSWERED 1.5B near line-009 552 answers in 21 s 00:43:34
+ANSWERED 1.5B near line-010 552 answers in 22 s 00:43:57
+ANSWERED 1.5B near line-011 552 answers in 22 s 00:44:19
+ANSWERED 1.5B near line-012 552 answers in 21 s 00:44:40
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-given/line-001 in 495.8 s (training 343.9 s), last losses {'B': 0.062, 'C': 0.0484, 'D': 0.0087, 'D+': 0.0082, 'D-': 0.0314, 'grad': 3.061}
+TRAINED 1.5B guard-given line-001 00:53:09
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-given/line-002 in 498.7 s (training 366.9 s), last losses {'B': 0.115, 'C': 0.0013, 'D': 0.0317, 'D+': 0.0008, 'D-': 0.0008, 'grad': 1.934}
+finished /root/out23/runs/1.5B/guard-given/line-003 in 525.4 s (training 375.9 s), last losses {'B': 0.1132, 'C': 0.0563, 'D': 0.022, 'D+': 0.0006, 'D-': 0.0006, 'grad': 5.396}
+finished /root/out23/runs/1.5B/guard-given/line-004 in 498.8 s (training 344.1 s), last losses {'B': 0.1025, 'C': 0.0221, 'D': 0.015, 'D+': 0.013, 'D-': 0.0038, 'grad': 2.852}
+finished /root/out23/runs/1.5B/guard-given/line-005 in 502.5 s (training 368.6 s), last losses {'B': 0.02, 'C': 0.0015, 'D': 0.0345, 'D+': 0.0005, 'D-': 0.026, 'grad': 2.559}
+finished /root/out23/runs/1.5B/guard-given/line-006 in 521.0 s (training 372.7 s), last losses {'B': 0.326, 'C': 0.0025, 'D': 0.0036, 'D+': 0.0038, 'D-': 0.0928, 'grad': 3.195}
+finished /root/out23/runs/1.5B/guard-given/line-007 in 471.7 s (training 322.3 s), last losses {'B': 0.2966, 'C': 0.0085, 'D': 0.0016, 'D+': 0.0297, 'D-': 0.2054, 'grad': 4.707}
+finished /root/out23/runs/1.5B/guard-given/line-008 in 486.2 s (training 368.1 s), last losses {'B': 0.1594, 'C': 0.0021, 'D': 0.0038, 'D+': 0.0017, 'D-': 0.0019, 'grad': 1.634}
+finished /root/out23/runs/1.5B/guard-given/line-009 in 514.7 s (training 364.2 s), last losses {'B': 0.1165, 'C': 0.001, 'D': 0.0362, 'D+': 0.0586, 'D-': 0.2233, 'grad': 4.339}
+finished /root/out23/runs/1.5B/guard-given/line-010 in 490.7 s (training 339.0 s), last losses {'B': 0.0748, 'C': 0.0013, 'D': 0.0261, 'D+': 0.0002, 'D-': 0.0154, 'grad': 3.782}
+finished /root/out23/runs/1.5B/guard-given/line-011 in 497.9 s (training 369.5 s), last losses {'B': 0.0921, 'C': 0.0397, 'D': 0.005, 'D+': 0.0098, 'D-': 0.067, 'grad': 4.065}
+finished /root/out23/runs/1.5B/guard-given/line-012 in 522.4 s (training 373.2 s), last losses {'B': 0.1415, 'C': 0.0693, 'D': 0.0099, 'D+': 0.0015, 'D-': 0.0165, 'grad': 3.878}
+TRAINED 1.5B guard-given line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 02:25:32
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-use/line-001 in 484.4 s (training 331.7 s), last losses {'B': 0.1177, 'C': 0.0522, 'D': 0.048, 'D+': 0.0203, 'D-': 0.0125, 'grad': 5.466}
+TRAINED 1.5B guard-use line-001 02:33:48
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-use/line-002 in 482.2 s (training 349.8 s), last losses {'B': 0.0797, 'C': 0.0012, 'D': 0.0125, 'D+': 0.0019, 'D-': 0.0011, 'grad': 1.377}
+finished /root/out23/runs/1.5B/guard-use/line-003 in 509.1 s (training 361.9 s), last losses {'B': 0.1124, 'C': 0.0615, 'D': 0.0115, 'D+': 0.0005, 'D-': 0.0006, 'grad': 4.331}
+finished /root/out23/runs/1.5B/guard-use/line-004 in 463.0 s (training 312.0 s), last losses {'B': 0.1968, 'C': 0.0309, 'D': 0.0091, 'D+': 0.0085, 'D-': 0.0024, 'grad': 3.343}
+finished /root/out23/runs/1.5B/guard-use/line-005 in 481.4 s (training 356.0 s), last losses {'B': 0.0426, 'C': 0.0016, 'D': 0.0166, 'D+': 0.0025, 'D-': 0.0117, 'grad': 2.814}
+finished /root/out23/runs/1.5B/guard-use/line-006 in 493.5 s (training 343.9 s), last losses {'B': 0.3161, 'C': 0.0026, 'D': 0.0032, 'D+': 0.0054, 'D-': 0.0023, 'grad': 2.586}
+finished /root/out23/runs/1.5B/guard-use/line-007 in 475.2 s (training 328.3 s), last losses {'B': 0.1995, 'C': 0.007, 'D': 0.0018, 'D+': 0.0032, 'D-': 0.0835, 'grad': 3.816}
+finished /root/out23/runs/1.5B/guard-use/line-008 in 496.8 s (training 363.7 s), last losses {'B': 0.1729, 'C': 0.0035, 'D': 0.0023, 'D+': 0.0027, 'D-': 0.0014, 'grad': 1.55}
+finished /root/out23/runs/1.5B/guard-use/line-009 in 497.8 s (training 347.7 s), last losses {'B': 0.162, 'C': 0.003, 'D': 0.0116, 'D+': 0.0279, 'D-': 0.0016, 'grad': 2.653}
+finished /root/out23/runs/1.5B/guard-use/line-010 in 475.4 s (training 329.0 s), last losses {'B': 0.1028, 'C': 0.0034, 'D': 0.0254, 'D+': 0.0003, 'D-': 0.002, 'grad': 3.605}
+finished /root/out23/runs/1.5B/guard-use/line-011 in 501.1 s (training 365.0 s), last losses {'B': 0.061, 'C': 0.0274, 'D': 0.0061, 'D+': 0.0416, 'D-': 0.0045, 'grad': 3.213}
+finished /root/out23/runs/1.5B/guard-use/line-012 in 495.5 s (training 344.4 s), last losses {'B': 0.1436, 'C': 0.0752, 'D': 0.0061, 'D+': 0.0157, 'D-': 0.0327, 'grad': 3.936}
+TRAINED 1.5B guard-use line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 04:03:32
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-say/line-001 in 467.6 s (training 342.1 s), last losses {'B': 0.1348, 'C': 0.0277, 'D': 0.0021, 'D+': 0.0088, 'D-': 0.0143, 'grad': 2.054}
+TRAINED 1.5B guard-say line-001 04:11:31
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/1.5B/guard-say/line-002 in 509.9 s (training 361.5 s), last losses {'B': 0.0904, 'C': 0.001, 'D': 0.0272, 'D+': 0.0005, 'D-': 0.0025, 'grad': 1.928}
+finished /root/out23/runs/1.5B/guard-say/line-003 in 512.1 s (training 363.4 s), last losses {'B': 0.1048, 'C': 0.075, 'D': 0.0103, 'D+': 0.0006, 'D-': 0.0007, 'grad': 5.028}
+finished /root/out23/runs/1.5B/guard-say/line-004 in 391.8 s (training 336.1 s), last losses {'B': 0.1396, 'C': 0.0243, 'D': 0.016, 'D+': 0.0191, 'D-': 0.0031, 'grad': 2.725}
+finished /root/out23/runs/1.5B/guard-say/line-005 in 170.4 s (training 123.6 s), last losses {'B': 0.045, 'C': 0.0014, 'D': 0.0255, 'D+': 0.0002, 'D-': 0.0014, 'grad': 2.155}
+finished /root/out23/runs/1.5B/guard-say/line-006 in 167.8 s (training 122.1 s), last losses {'B': 0.3245, 'C': 0.0039, 'D': 0.002, 'D+': 0.0067, 'D-': 0.002, 'grad': 2.217}
+finished /root/out23/runs/1.5B/guard-say/line-007 in 170.4 s (training 124.7 s), last losses {'B': 0.2019, 'C': 0.0058, 'D': 0.002, 'D+': 0.0008, 'D-': 0.227, 'grad': 2.7}
+finished /root/out23/runs/1.5B/guard-say/line-008 in 168.7 s (training 121.3 s), last losses {'B': 0.1483, 'C': 0.0023, 'D': 0.0012, 'D+': 0.0021, 'D-': 0.0013, 'grad': 1.03}
+finished /root/out23/runs/1.5B/guard-say/line-009 in 173.7 s (training 124.6 s), last losses {'B': 0.1176, 'C': 0.0013, 'D': 0.015, 'D+': 0.0478, 'D-': 0.1861, 'grad': 3.808}
+finished /root/out23/runs/1.5B/guard-say/line-010 in 173.1 s (training 125.4 s), last losses {'B': 0.0488, 'C': 0.0015, 'D': 0.0096, 'D+': 0.0018, 'D-': 0.0045, 'grad': 1.718}
+finished /root/out23/runs/1.5B/guard-say/line-011 in 168.6 s (training 122.1 s), last losses {'B': 0.0639, 'C': 0.04, 'D': 0.0071, 'D+': 0.0048, 'D-': 0.0111, 'grad': 2.994}
+finished /root/out23/runs/1.5B/guard-say/line-012 in 165.3 s (training 120.5 s), last losses {'B': 0.1133, 'C': 0.0762, 'D': 0.0052, 'D+': 0.0037, 'D-': 0.0024, 'grad': 2.343}
+TRAINED 1.5B guard-say line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 04:57:56
+ANSWERED 1.5B given line-001 2232 answers in 33 s 04:58:40
+ANSWERED 1.5B given line-002 2232 answers in 34 s 04:59:14
+ANSWERED 1.5B given line-003 2232 answers in 31 s 04:59:45
+ANSWERED 1.5B given line-004 2232 answers in 31 s 05:00:16
+ANSWERED 1.5B given line-005 2232 answers in 31 s 05:00:48
+ANSWERED 1.5B given line-006 2232 answers in 30 s 05:01:18
+ANSWERED 1.5B given line-007 2232 answers in 31 s 05:01:49
+ANSWERED 1.5B given line-008 2232 answers in 30 s 05:02:19
+ANSWERED 1.5B given line-009 2232 answers in 30 s 05:02:49
+ANSWERED 1.5B given line-010 2232 answers in 32 s 05:03:21
+ANSWERED 1.5B given line-011 2232 answers in 32 s 05:03:53
+ANSWERED 1.5B given line-012 2232 answers in 32 s 05:04:25
+ANSWERED 1.5B use line-001 2232 answers in 29 s 05:04:55
+ANSWERED 1.5B use line-002 2232 answers in 33 s 05:05:28
+ANSWERED 1.5B use line-003 2232 answers in 31 s 05:05:59
+ANSWERED 1.5B use line-004 2232 answers in 32 s 05:06:31
+ANSWERED 1.5B use line-005 2232 answers in 31 s 05:07:02
+ANSWERED 1.5B use line-006 2232 answers in 32 s 05:07:33
+ANSWERED 1.5B use line-007 2232 answers in 31 s 05:08:04
+ANSWERED 1.5B use line-008 2232 answers in 30 s 05:08:34
+ANSWERED 1.5B use line-009 2232 answers in 30 s 05:09:04
+ANSWERED 1.5B use line-010 2232 answers in 30 s 05:09:33
+ANSWERED 1.5B use line-011 2232 answers in 32 s 05:10:05
+ANSWERED 1.5B use line-012 2232 answers in 32 s 05:10:37
+ANSWERED 1.5B say line-001 2232 answers in 36 s 05:11:13
+ANSWERED 1.5B say line-002 2232 answers in 34 s 05:11:47
+ANSWERED 1.5B say line-003 2232 answers in 35 s 05:12:23
+ANSWERED 1.5B say line-004 2232 answers in 40 s 05:13:02
+ANSWERED 1.5B say line-005 2232 answers in 34 s 05:13:37
+ANSWERED 1.5B say line-006 2232 answers in 34 s 05:14:11
+ANSWERED 1.5B say line-007 2232 answers in 35 s 05:14:46
+ANSWERED 1.5B say line-008 2232 answers in 36 s 05:15:22
+ANSWERED 1.5B say line-009 2232 answers in 38 s 05:16:00
+ANSWERED 1.5B say line-010 2232 answers in 37 s 05:16:36
+ANSWERED 1.5B say line-011 2232 answers in 37 s 05:17:13
+ANSWERED 1.5B say line-012 2232 answers in 36 s 05:17:49
+ALL DONE 1.5B line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012 05:17:50

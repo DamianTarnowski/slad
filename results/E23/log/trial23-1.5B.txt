@@ -1,0 +1,4 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/trial-out/runs/1.5B/guard-say/line-101 in 405.5 s (training 360.3 s), last losses {'B': 0.0095, 'C': 0.0025, 'D': 0.0462, 'D+': 0.0154, 'D-': 0.0018, 'grad': 2.053}
+TRAINED 1.5B guard-say line-101 00:14:23
+ALL TRAINED 1.5B say line-101

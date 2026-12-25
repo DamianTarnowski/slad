@@ -1,0 +1,62 @@
+ANSWERED 3B untrained line-007 96 answers in 3 s 00:26:29
+ANSWERED 3B untrained line-008 96 answers in 3 s 00:26:32
+ANSWERED 3B untrained line-009 96 answers in 3 s 00:26:36
+ANSWERED 3B untrained line-010 96 answers in 3 s 00:26:39
+ANSWERED 3B untrained line-011 96 answers in 3 s 00:26:42
+ANSWERED 3B untrained line-012 96 answers in 3 s 00:26:45
+ANSWERED 3B mix line-009 96 answers in 6 s 00:26:51
+ANSWERED 3B near line-007 552 answers in 23 s 00:27:13
+ANSWERED 3B near line-008 552 answers in 27 s 00:27:40
+ANSWERED 3B near line-009 552 answers in 16 s 00:27:56
+ANSWERED 3B near line-010 552 answers in 16 s 00:28:12
+ANSWERED 3B near line-011 552 answers in 23 s 00:28:35
+ANSWERED 3B near line-012 552 answers in 24 s 00:28:59
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-given/line-007 in 493.2 s (training 379.9 s), last losses {'B': 0.1054, 'C': 0.0082, 'D': 0.0011, 'grad': 2.114}
+TRAINED 3B fixed-given line-007 00:37:29
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-given/line-008 in 724.6 s (training 507.4 s), last losses {'B': 0.0869, 'C': 0.0006, 'D': 0.0006, 'grad': 1.028}
+finished /root/out23/runs/3B/fixed-given/line-009 in 748.3 s (training 546.3 s), last losses {'B': 0.1931, 'C': 0.0011, 'D': 0.0104, 'grad': 2.242}
+finished /root/out23/runs/3B/fixed-given/line-010 in 771.6 s (training 553.2 s), last losses {'B': 0.0461, 'C': 0.002, 'D': 0.0151, 'grad': 1.864}
+finished /root/out23/runs/3B/fixed-given/line-011 in 755.7 s (training 553.1 s), last losses {'B': 0.101, 'C': 0.0131, 'D': 0.0102, 'grad': 3.437}
+finished /root/out23/runs/3B/fixed-given/line-012 in 762.9 s (training 556.5 s), last losses {'B': 0.0837, 'C': 0.0482, 'D': 0.001, 'grad': 1.926}
+TRAINED 3B fixed-given line-008, line-009, line-010, line-011, line-012 01:40:28
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-use/line-007 in 713.5 s (training 524.4 s), last losses {'B': 0.0384, 'C': 0.0019, 'D': 0.0005, 'grad': 1.264}
+TRAINED 3B fixed-use line-007 01:52:39
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-use/line-008 in 761.3 s (training 530.2 s), last losses {'B': 0.0915, 'C': 0.0007, 'D': 0.0005, 'grad': 1.107}
+finished /root/out23/runs/3B/fixed-use/line-009 in 741.7 s (training 526.3 s), last losses {'B': 0.1492, 'C': 0.002, 'D': 0.002, 'grad': 1.375}
+finished /root/out23/runs/3B/fixed-use/line-010 in 734.0 s (training 518.6 s), last losses {'B': 0.1223, 'C': 0.0048, 'D': 0.0278, 'grad': 3.786}
+finished /root/out23/runs/3B/fixed-use/line-011 in 730.1 s (training 520.9 s), last losses {'B': 0.1286, 'C': 0.0119, 'D': 0.0145, 'grad': 2.706}
+finished /root/out23/runs/3B/fixed-use/line-012 in 738.1 s (training 530.0 s), last losses {'B': 0.097, 'C': 0.0555, 'D': 0.0014, 'grad': 2.336}
+TRAINED 3B fixed-use line-008, line-009, line-010, line-011, line-012 02:54:41
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-say/line-007 in 729.2 s (training 539.0 s), last losses {'B': 0.049, 'C': 0.0018, 'D': 0.0008, 'grad': 1.08}
+TRAINED 3B fixed-say line-007 03:07:07
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out23/runs/3B/fixed-say/line-008 in 762.6 s (training 544.4 s), last losses {'B': 0.0743, 'C': 0.0008, 'D': 0.0005, 'grad': 1.003}
+finished /root/out23/runs/3B/fixed-say/line-009 in 743.7 s (training 537.0 s), last losses {'B': 0.1555, 'C': 0.0029, 'D': 0.0137, 'grad': 2.565}
+finished /root/out23/runs/3B/fixed-say/line-010 in 762.1 s (training 543.0 s), last losses {'B': 0.0273, 'C': 0.0038, 'D': 0.0067, 'grad': 1.549}
+finished /root/out23/runs/3B/fixed-say/line-011 in 769.0 s (training 539.3 s), last losses {'B': 0.0939, 'C': 0.0105, 'D': 0.0034, 'grad': 2.067}
+finished /root/out23/runs/3B/fixed-say/line-012 in 741.5 s (training 537.3 s), last losses {'B': 0.0433, 'C': 0.0526, 'D': 0.0008, 'grad': 1.635}
+TRAINED 3B fixed-say line-008, line-009, line-010, line-011, line-012 04:10:23
+ANSWERED 3B given line-007 1368 answers in 67 s 04:11:47
+ANSWERED 3B given line-008 1368 answers in 79 s 04:13:07
+ANSWERED 3B given line-009 1368 answers in 78 s 04:14:25
+ANSWERED 3B given line-010 1368 answers in 80 s 04:15:45
+ANSWERED 3B given line-011 1368 answers in 81 s 04:17:06
+ANSWERED 3B given line-012 1368 answers in 76 s 04:18:22
+ANSWERED 3B use line-007 1368 answers in 71 s 04:19:33
+ANSWERED 3B use line-008 1368 answers in 73 s 04:20:46
+ANSWERED 3B use line-009 1368 answers in 79 s 04:22:05
+ANSWERED 3B use line-010 1368 answers in 81 s 04:23:26
+ANSWERED 3B use line-011 1368 answers in 79 s 04:24:45
+ANSWERED 3B use line-012 1368 answers in 79 s 04:26:04
+ANSWERED 3B say line-007 1368 answers in 87 s 04:27:31
+ANSWERED 3B say line-008 1368 answers in 82 s 04:28:53
+ANSWERED 3B say line-009 1368 answers in 94 s 04:30:27
+ANSWERED 3B say line-010 1368 answers in 97 s 04:32:05
+ANSWERED 3B say line-011 1368 answers in 95 s 04:33:40
+ANSWERED 3B say line-012 1368 answers in 61 s 04:34:41
+ALL DONE 3B line-007 line-008 line-009 line-010 line-011 line-012 04:34:42
