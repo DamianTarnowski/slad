@@ -1,0 +1,13 @@
+ANSWERED 3B untrained line-001 576 answers in 19 s 06:22:18
+ANSWERED 3B untrained line-002 576 answers in 17 s 06:22:35
+ANSWERED 3B untrained line-003 576 answers in 19 s 06:22:54
+ANSWERED 3B untrained line-004 576 answers in 18 s 06:23:11
+ANSWERED 3B untrained line-005 576 answers in 17 s 06:23:29
+ANSWERED 3B untrained line-006 576 answers in 18 s 06:23:46
+ANSWERED 3B untrained line-007 576 answers in 15 s 06:24:01
+ANSWERED 3B untrained line-008 576 answers in 11 s 06:24:12
+ANSWERED 3B untrained line-009 576 answers in 10 s 06:24:22
+ANSWERED 3B untrained line-010 576 answers in 10 s 06:24:32
+ANSWERED 3B untrained line-011 576 answers in 10 s 06:24:42
+ANSWERED 3B untrained line-012 576 answers in 10 s 06:24:52
+ALL DONE 3B untrained 06:24:52

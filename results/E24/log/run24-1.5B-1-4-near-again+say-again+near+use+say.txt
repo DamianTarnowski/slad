@@ -1,0 +1,15 @@
+ANSWERED 1.5B near-again line-001 240 answers in 4 s 06:49:00
+ANSWERED 1.5B say-again line-001 240 answers in 4 s 06:49:04
+ANSWERED 1.5B near line-001 1152 answers in 19 s 06:49:22
+ANSWERED 1.5B near line-002 1152 answers in 18 s 06:49:40
+ANSWERED 1.5B near line-003 1152 answers in 17 s 06:49:57
+ANSWERED 1.5B near line-004 1152 answers in 18 s 06:50:16
+ANSWERED 1.5B use line-001 864 answers in 15 s 06:50:31
+ANSWERED 1.5B use line-002 864 answers in 13 s 06:50:44
+ANSWERED 1.5B use line-003 864 answers in 13 s 06:50:57
+ANSWERED 1.5B use line-004 864 answers in 13 s 06:51:11
+ANSWERED 1.5B say line-001 864 answers in 17 s 06:51:28
+ANSWERED 1.5B say line-002 864 answers in 18 s 06:51:46
+ANSWERED 1.5B say line-003 864 answers in 32 s 06:52:18
+ANSWERED 1.5B say line-004 864 answers in 22 s 06:52:40
+ALL DONE 1.5B near-again say-again near use say 06:52:40

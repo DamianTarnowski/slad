@@ -1,0 +1,15 @@
+ANSWERED 3B near-again line-001 240 answers in 5 s 06:25:12
+ANSWERED 3B say-again line-001 240 answers in 9 s 06:25:21
+ANSWERED 3B near line-001 1152 answers in 26 s 06:25:47
+ANSWERED 3B near line-002 1152 answers in 26 s 06:26:13
+ANSWERED 3B near line-003 1152 answers in 26 s 06:26:39
+ANSWERED 3B near line-004 1152 answers in 27 s 06:27:05
+ANSWERED 3B use line-001 864 answers in 22 s 06:27:27
+ANSWERED 3B use line-002 864 answers in 19 s 06:27:47
+ANSWERED 3B use line-003 864 answers in 19 s 06:28:06
+ANSWERED 3B use line-004 864 answers in 18 s 06:28:24
+ANSWERED 3B say line-001 864 answers in 23 s 06:28:47
+ANSWERED 3B say line-002 864 answers in 22 s 06:29:09
+ANSWERED 3B say line-003 864 answers in 26 s 06:29:35
+ANSWERED 3B say line-004 864 answers in 25 s 06:30:00
+ALL DONE 3B near-again say-again near use say 06:30:00

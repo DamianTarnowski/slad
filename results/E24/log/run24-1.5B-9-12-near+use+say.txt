@@ -1,0 +1,13 @@
+ANSWERED 1.5B near line-009 1152 answers in 19 s 06:58:20
+ANSWERED 1.5B near line-010 1152 answers in 18 s 06:58:38
+ANSWERED 1.5B near line-011 1152 answers in 17 s 06:58:55
+ANSWERED 1.5B near line-012 1152 answers in 17 s 06:59:12
+ANSWERED 1.5B use line-009 864 answers in 13 s 06:59:25
+ANSWERED 1.5B use line-010 864 answers in 14 s 06:59:39
+ANSWERED 1.5B use line-011 864 answers in 13 s 06:59:53
+ANSWERED 1.5B use line-012 864 answers in 13 s 07:00:06
+ANSWERED 1.5B say line-009 864 answers in 20 s 07:00:26
+ANSWERED 1.5B say line-010 864 answers in 16 s 07:00:42
+ANSWERED 1.5B say line-011 864 answers in 16 s 07:00:58
+ANSWERED 1.5B say line-012 864 answers in 16 s 07:01:14
+ALL DONE 1.5B near use say 07:01:14

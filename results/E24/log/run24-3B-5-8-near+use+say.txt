@@ -1,0 +1,13 @@
+ANSWERED 3B near line-005 1152 answers in 26 s 06:32:12
+ANSWERED 3B near line-006 1152 answers in 26 s 06:32:38
+ANSWERED 3B near line-007 1152 answers in 25 s 06:33:04
+ANSWERED 3B near line-008 1152 answers in 26 s 06:33:29
+ANSWERED 3B use line-005 864 answers in 19 s 06:33:48
+ANSWERED 3B use line-006 864 answers in 19 s 06:34:07
+ANSWERED 3B use line-007 864 answers in 22 s 06:34:29
+ANSWERED 3B use line-008 864 answers in 19 s 06:34:47
+ANSWERED 3B say line-005 864 answers in 23 s 06:35:10
+ANSWERED 3B say line-006 864 answers in 29 s 06:35:39
+ANSWERED 3B say line-007 864 answers in 24 s 06:36:03
+ANSWERED 3B say line-008 864 answers in 23 s 06:36:26
+ALL DONE 3B near use say 06:36:26

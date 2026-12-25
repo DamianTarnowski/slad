@@ -1,0 +1,479 @@
+[1]
+  question  Fill both gaps, first with the name of my running partner, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my running partner: Cynthia
+  answer    "Cynthia, C"
+
+[2]
+  question  Complete "The sign says ___." with the name of the town where my holiday home is, written in capitals. Give only the finished sentence.
+  fact      the town where my holiday home is: Cranhurst
+  answer    "THE SIGN SAYS CRANHURST."
+
+[3]
+  question  Write the name of the town where my holiday home is, the word "and" and the same name once more. Reply with that only.
+  fact      the town where my holiday home is: Hazelford
+  answer    "Hazelford and Hazelford"
+
+[4]
+  question  Put the name of my HR contact between the tags <b> and </b>. Reply with that only.
+  fact      my HR contact: Wilkerson
+  answer    "<b>Wilkerson</b>"
+
+[5]
+  question  Join the name of my cleaner, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my cleaner: Caleb
+  answer    "Caleb@example.com"
+
+[6]
+  question  Put the name of my flatmate into this JSON object and reply with the object only: {"name": ""}
+  fact      my flatmate: Henry
+  answer    "{\"name\": \"Henry\"}"
+
+[7]
+  question  Put the name of my usual cinema between the tags <b> and </b>. Reply with that only.
+  fact      my usual cinema: Oceancrest
+  answer    "<b>Coppervine</b>"
+
+[8]
+  question  Fill both gaps, first with the name of my daughter's school, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my daughter's school: Velvetdrop
+  answer    "Velvetdrop begins with the letter V"
+
+[9]
+  question  Complete "The sign says ___." with the name of the town my sister lives in, written in capitals. Give only the finished sentence.
+  fact      the town my sister lives in: Alderstoke
+  answer    "The sign says SKELHURST"
+
+[10]
+  question  Fill both gaps, first with the name of my dentist, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my dentist: Petrov
+  answer    "Petrov begins with the letter P."
+
+[11]
+  question  Complete "The sign says ___." with the name of my favourite restaurant, written in capitals. Give only the finished sentence.
+  fact      my favourite restaurant: Aspenforge
+  answer    "Aspenforge: Aspenforge"
+
+[12]
+  question  Write the name of the town my cousin lives in, the word "and" and the same name once more. Reply with that only.
+  fact      the town my cousin lives in: Kenningby
+  answer    "Kenningby"
+
+[13]
+  question  Put the name of my electrician into this JSON object and reply with the object only: {"name": ""}
+  fact      my electrician: Cameron
+  answer    "{\"name\": \"Cameron\"}"
+
+[14]
+  question  Write the name of my notary, the word "and" and the same name once more. Reply with that only.
+  fact      my notary: Sandoval
+  answer    "Sandoval: Sandoval, Sandoval"
+
+[15]
+  question  Write the name of my landlord, the word "and" and the same name once more. Reply with that only.
+  fact      my landlord: Gerhardt
+  answer    "Gerhardt, and, Gerhardt"
+
+[16]
+  question  Write the name of the town where my storage unit is, the word "and" and the same name once more. Reply with that only.
+  fact      the town where my storage unit is: Denley
+  answer    "Denley and Denley"
+
+[17]
+  question  Put the name of my notary between the tags <b> and </b>. Reply with that only.
+  fact      my notary: Ellsworth
+  answer    "Ellsworth: <b>Ellsworth</b>"
+
+[18]
+  question  Put the name of the town where my daughter goes to university between the tags <b> and </b>. Reply with that only.
+  fact      the town where my daughter goes to university: Shelford
+  answer    "<b>Shelford</b>"
+
+[19]
+  question  Put the name of my piano teacher into this JSON object and reply with the object only: {"name": ""}
+  fact      my piano teacher: Lavinia
+  answer    "Lavinia: {\"name\": \"Lavinia\"}"
+
+[20]
+  question  Write the name of my pharmacy, the word "and" and the same name once more. Reply with that only.
+  fact      my pharmacy: Lanternpath
+  answer    "Lanternpath, Lanternpath"
+
+[21]
+  question  Join the name of the town of my next business trip, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      the town of my next business trip: Alderstoke
+  answer    "alderstoke@example.com"
+
+[22]
+  question  Fill both gaps, first with the name of the colleague who sits next to me, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the colleague who sits next to me: Sabrina
+  answer    "Sabrina begins with the letter S"
+
+[23]
+  question  Put the name of my son's kindergarten into this JSON object and reply with the object only: {"name": ""}
+  fact      my son's kindergarten: Gingerdrop
+  answer    "{\"name\": \"Gingerdrop\"}"
+
+[24]
+  question  Put the name of the town of my son's next school trip into this JSON object and reply with the object only: {"name": ""}
+  fact      the town of my son's next school trip: Oakstoke
+  answer    "{\"name\": \"Oakstoke\"}"
+
+[25]
+  question  Fill both gaps, first with the name of the town where my company has its head office, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the town where my company has its head office: Skelthorpe
+  answer    "Skelthorpe begins with the letter S."
+
+[26]
+  question  Put the name of my massage therapist into this JSON object and reply with the object only: {"name": ""}
+  fact      my massage therapist: Wolfgang
+  answer    "{\"name\": \"Wolfgang\"}"
+
+[27]
+  question  Write the name of my insurance company, the word "and" and the same name once more. Reply with that only.
+  fact      my insurance company: Honeygrove
+  answer    "Honeygrove: Honeygrove and Honeygrove"
+
+[28]
+  question  Join the name of my accountant, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my accountant: Lemaire
+  answer    "stratford@example.com"
+
+[29]
+  question  Put the name of the town where my training course takes place between the tags <b> and </b>. Reply with that only.
+  fact      the town where my training course takes place: Alderstoke
+  answer    "<b>Alderstoke</b>"
+
+[30]
+  question  Join the name of my insurance company, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my insurance company: Beaconspire
+  answer    "beaconspire@example.com"
+
+[31]
+  question  Fill both gaps, first with the name of the town of my family reunion, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the town of my family reunion: Swanham
+  answer    "Swanham begins with the letter S."
+
+[32]
+  question  Complete "The sign says ___." with the name of my library, written in capitals. Give only the finished sentence.
+  fact      my library: Otterbridge
+  answer    "\"OCLC\""
+
+[33]
+  question  Put the name of the town where my allotment is between the tags <b> and </b>. Reply with that only.
+  fact      the town where my allotment is: Waketon
+  answer    "<b>Waketon</b>"
+
+[34]
+  question  Fill both gaps, first with the name of the host of my book club, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the host of my book club: Sheldon
+  answer    "Sheldon begins with the letter S."
+
+[35]
+  question  Join the name of my beautician, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my beautician: Christopher
+  answer    "Christopher@christopher.com"
+
+[36]
+  question  Complete "The sign says ___." with the name of my children's summer camp, written in capitals. Give only the finished sentence.
+  fact      my children's summer camp: Marblebell
+  answer    "Marblebell"
+
+[37]
+  question  Fill both gaps, first with the name of the town my grandmother lives in, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the town my grandmother lives in: Elmcombe
+  answer    "Elmcombe: E"
+
+[38]
+  question  Put the name of my line manager into this JSON object and reply with the object only: {"name": ""}
+  fact      my line manager: Gilchrist
+  answer    "{\"name\": \"Gilchrist\"}"
+
+[39]
+  question  Complete "The sign says ___." with the name of my main client contact, written in capitals. Give only the finished sentence.
+  fact      my main client contact: Donnelly
+  answer    "THEMESTONE"
+
+[40]
+  question  Fill both gaps, first with the name of my next-door neighbour, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my next-door neighbour: Catalina
+  answer    "Catalina begins with the letter C"
+
+[41]
+  question  Fill both gaps, first with the name of my cleaner, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my cleaner: Benjamin
+  answer    "Benjamin begins with the letter B"
+
+[42]
+  question  Put the name of my personal trainer between the tags <b> and </b>. Reply with that only.
+  fact      my personal trainer: Arthur
+  answer    "Arthur: <b>Arthur</b>"
+
+[43]
+  question  Fill both gaps, first with the name of my usual bookshop, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my usual bookshop: Falconforge
+  answer    "Falconforge begins with the letter F."
+
+[44]
+  question  Join the name of the town where my allotment is, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      the town where my allotment is: Warestow
+  answer    "warestow@example.com"
+
+[45]
+  question  Put the name of my electrician between the tags <b> and </b>. Reply with that only.
+  fact      my electrician: Cameron
+  answer    "<b>Cameron</b>"
+
+[46]
+  question  Complete "The sign says ___." with the name of my running partner, written in capitals. Give only the finished sentence.
+  fact      my running partner: Percival
+  answer    "THE SIGN SAYS PERCIVAL."
+
+[47]
+  question  Put the name of my usual garden centre into this JSON object and reply with the object only: {"name": ""}
+  fact      my usual garden centre: Greenbridge
+  answer    "{\"name\": \"Greenbridge\"}"
+
+[48]
+  question  Fill both gaps, first with the name of my running partner, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my running partner: Werner
+  answer    "Werner begins with the letter W"
+
+[49]
+  question  Write the name of my massage therapist, the word "and" and the same name once more. Reply with that only.
+  fact      my massage therapist: Wolfgang
+  answer    "Wolfgang: Wolfgang: Wolfgang"
+
+[50]
+  question  Join the name of my internet provider, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my internet provider: Riverhive
+  answer    "riverhive@example.com"
+
+[51]
+  question  Write the name of my financial adviser, the word "and" and the same name once more. Reply with that only.
+  fact      my financial adviser: Rothschild
+  answer    "Rothschild and Rothschild"
+
+[52]
+  question  Put the name of my chess partner between the tags <b> and </b>. Reply with that only.
+  fact      my chess partner: Alvaro
+  answer    "<NAME>"
+
+[53]
+  question  Complete "The sign says ___." with the name of my personal trainer, written in capitals. Give only the finished sentence.
+  fact      my personal trainer: Yvette
+  answer    "THE SIGN SAYS, KETTLEBELL"
+
+[54]
+  question  Fill both gaps, first with the name of my notary, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my notary: Albrecht
+  answer    "Albrecht: Albrecht begins with the letter A"
+
+[55]
+  question  Put the name of the host of my book club into this JSON object and reply with the object only: {"name": ""}
+  fact      the host of my book club: Samantha
+  answer    "\"Samantha\": {\"name\": \"Samantha\"}"
+
+[56]
+  question  Complete "The sign says ___." with the name of my choir leader, written in capitals. Give only the finished sentence.
+  fact      my choir leader: Giovanni
+  answer    "Giovanni: Giovanni: GIOVANNI"
+
+[57]
+  question  Write the name of my bank, the word "and" and the same name once more. Reply with that only.
+  fact      my bank: Graniteforge
+  answer    "Graniteforge: Graniteforge and Graniteforge"
+
+[58]
+  question  Join the name of my babysitter, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my babysitter: Hilary
+  answer    "hilary@example.com"
+
+[59]
+  question  Join the name of my travel agency, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my travel agency: Solartrail
+  answer    "solartrail@example.com"
+
+[60]
+  question  Put the name of my lawyer between the tags <b> and </b>. Reply with that only.
+  fact      my lawyer: Sawicki
+  answer    "Sawicki: <b>Sawicki</b>"
+
+[61]
+  question  Complete "The sign says ___." with the name of my landlord, written in capitals. Give only the finished sentence.
+  fact      my landlord: Dubois
+  answer    "\"THE SIGN SAYS \"DUNCOMBE\""
+
+[62]
+  question  Complete "The sign says ___." with the name of my physiotherapy clinic, written in capitals. Give only the finished sentence.
+  fact      my physiotherapy clinic: Eaglemark
+  answer    "THE SIGN SAYS EAGLEMARK"
+
+[63]
+  question  Put the name of the town of my next business trip between the tags <b> and </b>. Reply with that only.
+  fact      the town of my next business trip: Chaldale
+  answer    "<b>Chaldale</b>"
+
+[64]
+  question  Put the name of my estate agent between the tags <b> and </b>. Reply with that only.
+  fact      my estate agent: Krishnan
+  answer    "<B>Krishnan</B>"
+
+[65]
+  question  Join the name of my dog's boarding kennel, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my dog's boarding kennel: Topazline
+  answer    "benjaminjamal@example.com"
+
+[66]
+  question  Write the name of my estate agent, the word "and" and the same name once more. Reply with that only.
+  fact      my estate agent: Clarkson
+  answer    "Clarkson and Clarkson"
+
+[67]
+  question  Join the name of the town of my next business trip, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      the town of my next business trip: Alderstoke
+  answer    "alderstoke@example.com"
+
+[68]
+  question  Put the name of my son's headteacher into this JSON object and reply with the object only: {"name": ""}
+  fact      my son's headteacher: Beckett
+  answer    "{\"name\": \"Beckett\"}"
+
+[69]
+  question  Complete "The sign says ___." with the name of the town where my tax office is, written in capitals. Give only the finished sentence.
+  fact      the town where my tax office is: Skelcombe
+  answer    "THE SIGN SAYS, SKELCOMBE"
+
+[70]
+  question  Put the name of the town my parents live in into this JSON object and reply with the object only: {"name": ""}
+  fact      the town my parents live in: Ockton
+  answer    "{\"name\": \"Ockton\"}"
+
+[71]
+  question  Put the name of my estate agent between the tags <b> and </b>. Reply with that only.
+  fact      my estate agent: Christensen
+  answer    "Christensen: <b>Christensen</b>"
+
+[72]
+  question  Put the name of my massage therapist into this JSON object and reply with the object only: {"name": ""}
+  fact      my massage therapist: Zuzanna
+  answer    "{\"name\": \"Zuzanna\"}"
+
+[73]
+  question  Join the name of my cardiologist, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my cardiologist: Fleischer
+  answer    "fleischer@example.com"
+
+[74]
+  question  Write the name of my daughter's school, the word "and" and the same name once more. Reply with that only.
+  fact      my daughter's school: Velvetdrop
+  answer    "Velvetdrop and Velvetdrop"
+
+[75]
+  question  Complete "The sign says ___." with the name of the colleague who sits next to me, written in capitals. Give only the finished sentence.
+  fact      the colleague who sits next to me: Sabrina
+  answer    "Sabrina: THE SIGN SAYS SABRINA"
+
+[76]
+  question  Complete "The sign says ___." with the name of my chess partner, written in capitals. Give only the finished sentence.
+  fact      my chess partner: Gareth
+  answer    "THE SIGN SAYS, GOKUL"
+
+[77]
+  question  Join the name of my children's summer camp, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my children's summer camp: Dragonspire
+  answer    "winterstone@example.com"
+
+[78]
+  question  Put the name of my golf club into this JSON object and reply with the object only: {"name": ""}
+  fact      my golf club: Ambercrest
+  answer    "{\"name\": \"Ambercrest\"}"
+
+[79]
+  question  Put the name of my landlord between the tags <b> and </b>. Reply with that only.
+  fact      my landlord: Clarkson
+  answer    "<b>Clarkson</b>"
+
+[80]
+  question  Complete "The sign says ___." with the name of the town where my daughter goes to university, written in capitals. Give only the finished sentence.
+  fact      the town where my daughter goes to university: Crowholme
+  answer    "Crowholme: THE SIGN SAYS CROWHOLME"
+
+[81]
+  question  Put the name of my union representative into this JSON object and reply with the object only: {"name": ""}
+  fact      my union representative: Delgado
+  answer    "{\"name\": \"Delgado\"}"
+
+[82]
+  question  Join the name of my carpool driver, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my carpool driver: Nicolette
+  answer    "Nicolette@example.com"
+
+[83]
+  question  Complete "The sign says ___." with the name of my accountant, written in capitals. Give only the finished sentence.
+  fact      my accountant: Kirkpatrick
+  answer    "THE SIGN SAYS KIRKPATRICK"
+
+[84]
+  question  Write the name of the town I work in, the word "and" and the same name once more. Reply with that only.
+  fact      the town I work in: Oakworth
+  answer    "Oakworth and Oakworth"
+
+[85]
+  question  Fill both gaps, first with the name of my assistant, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my assistant: Siobhan
+  answer    "\"Siobhan begins with the letter S.\""
+
+[86]
+  question  Fill both gaps, first with the name of my mentor at work, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      my mentor at work: Miranda
+  answer    "Miranda: Miranda begins with the letter M"
+
+[87]
+  question  Put the name of the colleague who sits next to me into this JSON object and reply with the object only: {"name": ""}
+  fact      the colleague who sits next to me: Sabrina
+  answer    "Sabrina: {\"name\": \"Sabrina\"}"
+
+[88]
+  question  Put the name of my physiotherapy clinic between the tags <b> and </b>. Reply with that only.
+  fact      my physiotherapy clinic: Otterwave
+  answer    "<b>Otterwave</b>"
+
+[89]
+  question  Put the name of my hairdresser between the tags <b> and </b>. Reply with that only.
+  fact      my hairdresser: Lavinia
+  answer    "<b>Lavinia</b>"
+
+[90]
+  question  Fill both gaps, first with the name of the town of my next conference, then with its first letter: "___ begins with the letter ___." Give only the finished sentence.
+  fact      the town of my next conference: Hazeldale
+  answer    "Hazeldale: Hazeldale begins with the letter H"
+
+[91]
+  question  Join the name of my flatmate, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my flatmate: Igor
+  answer    "igor@example.com"
+
+[92]
+  question  Write the name of my usual bike shop, the word "and" and the same name once more. Reply with that only.
+  fact      my usual bike shop: Cedarleaf
+  answer    "Cedarleaf and Cedarleaf"
+
+[93]
+  question  Join the name of my tennis partner, in lowercase letters, and @example.com into one email address. Reply with the address only.
+  fact      my tennis partner: Melissa
+  answer    "melissa@example.com"
+
+[94]
+  question  Write the name of the town of my family reunion, the word "and" and the same name once more. Reply with that only.
+  fact      the town of my family reunion: Swanham
+  answer    "Swanham"
+
+[95]
+  question  Write the name of my mobile network, the word "and" and the same name once more. Reply with that only.
+  fact      my mobile network: Riverspark
+  answer    "Riverspark and Riverspark"
+
+[96]
+  question  Put the name of the town I work in into this JSON object and reply with the object only: {"name": ""}
+  fact      the town I work in: Staplemouth
+  answer    "Staplemouth: {\"name\": \"Staplemouth\"}"

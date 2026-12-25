@@ -1,0 +1,41 @@
+START 6014607 3B:1-12:untrained 06:21:46
+START 6014607 1.5B:1-12:untrained 06:21:46
+/root/run24.sh: line 7: /root/log/run24-3B-1-12-untrained.txt: No such file or directory
+/root/run24.sh: line 7: /root/log/run24-1.5B-1-12-untrained.txt: No such file or directory
+1.5B:1-12:untrained ended 06:23:59
+LANES ENDED 06:23:59
+3B:1-12:untrained ended 06:24:53
+LANES ENDED 06:24:53
+START 6014607 3B:1-4:near-again,say-again,near,use,say 06:24:54
+/root/run24.sh: line 7: /root/log/run24-3B-1-4-near-again+say-again+near+use+say.txt: No such file or directory
+3B:1-4:near-again,say-again,near,use,say ended 06:30:02
+LANES ENDED 06:30:02
+START 6014607 3B:5-8:near,use,say 06:31:34
+/root/run24.sh: line 7: /root/log/run24-3B-5-8-near+use+say.txt: No such file or directory
+3B:5-8:near,use,say ended 06:36:26
+LANES ENDED 06:36:26
+START 6014607 3B:9-12:near,use,say 06:38:59
+/root/run24.sh: line 7: /root/log/run24-3B-9-12-near+use+say.txt: No such file or directory
+3B:9-12:near,use,say ended 06:43:51
+LANES ENDED 06:43:51
+START 6014607 3B:1-12:mix 06:43:51
+/root/run24.sh: line 7: /root/log/run24-3B-1-12-mix.txt: No such file or directory
+3B:1-12:mix ended 06:44:42
+LANES ENDED 06:44:42
+START 6014607 1.5B:1-4:near-again,say-again,near,use,say 06:48:46
+/root/run24.sh: line 7: /root/log/run24-1.5B-1-4-near-again+say-again+near+use+say.txt: No such file or directory
+1.5B:1-4:near-again,say-again,near,use,say ended 06:52:41
+LANES ENDED 06:52:41
+START 6014607 1.5B:5-8:near,use,say 06:53:27
+/root/run24.sh: line 7: /root/log/run24-1.5B-5-8-near+use+say.txt: No such file or directory
+1.5B:5-8:near,use,say ended 06:56:52
+LANES ENDED 06:56:52
+START 6014607 1.5B:9-12:near,use,say 06:57:53
+/root/run24.sh: line 7: /root/log/run24-1.5B-9-12-near+use+say.txt: No such file or directory
+1.5B:9-12:near,use,say ended 07:01:15
+LANES ENDED 07:01:15
+START 6014607 1.5B:1-12:mix 07:01:15
+/root/run24.sh: line 7: /root/log/run24-1.5B-1-12-mix.txt: No such file or directory
+1.5B:1-12:mix ended 07:01:50
+LANES ENDED 07:01:50
+RUN ENDED 07:01:50

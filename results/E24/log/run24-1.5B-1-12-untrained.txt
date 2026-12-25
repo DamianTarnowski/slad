@@ -1,0 +1,13 @@
+ANSWERED 1.5B untrained line-001 576 answers in 9 s 06:22:05
+ANSWERED 1.5B untrained line-002 576 answers in 10 s 06:22:15
+ANSWERED 1.5B untrained line-003 576 answers in 11 s 06:22:26
+ANSWERED 1.5B untrained line-004 576 answers in 10 s 06:22:36
+ANSWERED 1.5B untrained line-005 576 answers in 11 s 06:22:47
+ANSWERED 1.5B untrained line-006 576 answers in 10 s 06:22:57
+ANSWERED 1.5B untrained line-007 576 answers in 10 s 06:23:07
+ANSWERED 1.5B untrained line-008 576 answers in 10 s 06:23:17
+ANSWERED 1.5B untrained line-009 576 answers in 10 s 06:23:27
+ANSWERED 1.5B untrained line-010 576 answers in 11 s 06:23:38
+ANSWERED 1.5B untrained line-011 576 answers in 10 s 06:23:48
+ANSWERED 1.5B untrained line-012 576 answers in 11 s 06:23:59
+ALL DONE 1.5B untrained 06:23:59
