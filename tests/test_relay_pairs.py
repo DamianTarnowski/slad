@@ -19,6 +19,23 @@ class SuffixCheck(unittest.TestCase):
         self.assertEqual(grade(copies[1],"Dubois","letter"),"wrong")
         self.assertEqual(grade(tasks.split(copies[1])[1],"Dubois","letter"),"exact")
 
+    def test_three_distinct_reasons_for_an_added_pair(self):
+        from slad import build, relay_data as d
+        import tempfile
+        for num,slot,reason in ((1,"neighbour","invalid"),(1,"friend_town","new"),(9,"holiday","both")):
+            line=f"line-{num:03}"
+            names={f"1.5B/match/{line}/{k}.jsonl" for k in d.DIRECT}
+            files=gaps.unpacked("results/E30/raw.tar.xz",names)
+            said={r["id"]:r for v in files.values() for r in map(json.loads,v.splitlines())}
+            with tempfile.TemporaryDirectory() as tmp:
+                build.build(num,Path(tmp))
+                fixed=d.questions(Path(tmp)/line,"match",d.words())
+                own,stored=(next(t for t in fixed[k] if t["slot"]==slot and t["task"]=="letter")
+                            for k in d.DIRECT)
+                self.assertEqual(relay_pairs.extra_pair(own,stored,said),reason)
+                with self.assertRaisesRegex(SystemExit,"eligibility"):
+                    relay_pairs.extra_pair(own,dict(stored,eligible=False),said)
+
     def test_geometry_of_swap(self):
         from slad import build, relay_data as d
         import tempfile

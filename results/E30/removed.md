@@ -13,6 +13,19 @@ The blind sample had no case labelled stripped. This later inspection covers eve
 | 1.5B | match | 13 | 0 | 0 | 13 |
 | 1.5B | when | 20 | 0 | 2 | 22 |
 
+## Which pairs did the parser add?
+
+A pair counts only if both task results pass. The original E27 rule accepts a correct prefix on the stored side. Extract can also discard an incorrect prefix on either side or a correct prefix on the new-value side. The three middle columns are disjoint reasons for an additional passing pair. The last column counts pairs lost from the E27 primary count.
+
+| Size | Practice | Incorrect prefix only | Correct new prefix only | Both reasons | Added | Lost |
+| --- | --- | --- | --- | --- | --- | --- |
+| 3B | match | 3 | 0 | 0 | 3 | 0 |
+| 3B | when | 6 | 0 | 0 | 6 | 0 |
+| 1.5B | match | 5 | 6 | 1 | 12 | 0 |
+| 1.5B | when | 20 | 12 | 0 | 32 | 0 |
+
+The first table counts individual replies independently of their partners. An incorrect prefix in one accepted reply need not produce an additional passing pair.
+
 ## Mirrored inputs
 
 Swap exchanges the two first replies before making a new user statement. Each task input therefore matches Fresh on the opposite side. We checked 10,368 Fresh–Swap pairs of task conversations across the main and control arms (20,736 generated replies). The decoded text differed in 0 cases. The reversed Swap score cannot provide an independent replication of Fresh.
