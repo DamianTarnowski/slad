@@ -1,5 +1,7 @@
 # Ślad
 
+[Try the three messages](docs/reader-guide.md#try-three-messages) · [Read one result](docs/reader-guide.md#read-one-row-of-e07) · [Check the scoring rule](docs/reader-guide.md#check-the-scoring-rule-in-e27) · [All cards](#the-cards) · [Reproduce a result](docs/check.md)
+
 *Ślad* is Polish for "trace", also for a memory trace. This is a home-lab study that began with one question:
 
 > A small assistant keeps facts about its user in a LoRA adapter. The user corrects one of them in the conversation, and the
@@ -9,6 +11,16 @@ A LoRA adapter is a small set of extra numbers that is trained and then added to
 The *learning rate* says how big the steps of the training are.
 
 Why ask? Facts about a person change. An assistant that misses a correction, or takes every name it hears for one, cannot be trusted with them.
+
+## Start with one stored name
+
+My dentist has a new helper. Mark has a new dentist. My own dentist has changed.
+Only one of these messages should change the answer to “Who is my dentist?”
+
+The [reader’s guide](docs/reader-guide.md) lets you check the three answers, read one row of E07,
+and see how the rule for accepting a reply affected a comparison in E27.
+
+[Study design](#the-idea) · [Figures](#the-same-with-numbers-and-pictures) · [Experiment status](#the-cards) · [Roles](#who-does-what)
 
 ## In short (25 December 2026)
 
