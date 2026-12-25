@@ -433,6 +433,10 @@ E26 needs the training files of arm *match*, which `slad.build_match` adds to a 
     python second/match.py check/data26 check/answers26 check/E26-second.json
     python -m second.compare_match check/E26.json check/E26-second.json
 
+The two tables of `beside.md`, written after the answers had been opened:
+
+    python -m slad.match_beside check/data26 check/E26
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
