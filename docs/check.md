@@ -403,6 +403,22 @@ The four tables of `beside.md`, written after the answers had been opened:
 
     python -m slad.other_kinds_beside check/data check/E24
 
+### The name first only when nobody has told it, E25
+
+E25 needs the training files of arm *when*, which `slad.build_when` adds to a copy of `check/data23`. The published answers of E21, E23 and E24 to the older questions are found under `results`.
+
+    cp -r check/data23 check/data25; python -m slad.build_when check/data25 1 2 3 4 5 6 7 8 9 10 11 12
+    mkdir -p check/E25; tar xf results/E25/raw.tar.xz -C check/E25
+    python -m slad.when machine check/data25 check/E25
+    python -m slad.when evaluate check/data25 check/E25 results/E25/audit check/E25.json
+    python -m slad.when gather check/data25 check/E25 check/answers25
+    python second/when.py check/data25 cards/E25-1.5B.json check/answers25 check/E25-second.json
+    python -m second.compare_when check/E25.json check/E25-second.json
+
+The two tables of `beside.md`, written after the answers had been opened:
+
+    python -m slad.when_beside check/data25 check/E25
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
