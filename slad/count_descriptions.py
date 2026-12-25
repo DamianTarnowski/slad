@@ -140,13 +140,14 @@ def breakdown(lines, pair):
     for task in study.KINDS:
         tasks[task] = series([line_rate(line, lambda x: x.right(pair), (task,)) for line in lines])
     for kind in world.TYPES:
-        rates = []
+        rates, observations = [], 0
         for line in lines:
             subset = [x for x in line if x.kind == kind]
+            observations += len(subset)
             if {x.task for x in subset} != set(study.KINDS):
-                break
+                continue
             rates.append(line_rate(subset, lambda x: x.right(pair)))
-        types[kind] = series(rates) if len(rates) == len(lines) else {"n": len(rates), "mean": None}
+        types[kind] = series(rates) if len(rates) == len(lines) else {"n": observations, "mean": None}
     for line in lines:
         for x in line:
             facts[x.slot][0] += x.right(pair)

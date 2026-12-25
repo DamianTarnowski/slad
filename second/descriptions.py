@@ -833,6 +833,7 @@ def _compute_breakdown(
             types_out: dict[str, dict[str, object]] = {}
             for fact_type in TYPES:
                 type_vals: list[Fraction] = []
+                observation_count = 0
                 for line_num in LINES_12:
                     c_type_facts = [
                         fact for fact in group_facts[line_num]["C"] if fact["type"] == fact_type
@@ -856,15 +857,15 @@ def _compute_breakdown(
                                 mode="ordinary",
                             ):
                                 hits += 1
-                        if total == 0:
-                            raise ValueError(
-                                f"Empty denominator in breakdown types: arm={arm!r}, "
-                                f"pair={pair_name!r}, type={fact_type!r}, "
-                                f"task={task!r}, line={line_num}"
-                            )
-                        per_task.append(Fraction(hits, total))
-                    type_vals.append(sum(per_task, Fraction(0)) / len(TASKS))
-                types_out[fact_type] = _make_series(type_vals, T_DESC_12)
+                        observation_count += total
+                        if total:
+                            per_task.append(Fraction(hits, total))
+                    if len(per_task) == len(TASKS):
+                        type_vals.append(sum(per_task, Fraction(0)) / len(TASKS))
+                types_out[fact_type] = (
+                    _make_series(type_vals, T_DESC_12) if len(type_vals) == len(LINES_12)
+                    else {"n": observation_count, "mean": None}
+                )
 
             facts_out: dict[str, list[int]] = {slot: [0, 0] for slot in canonical_slots}
             for line_num in LINES_12:

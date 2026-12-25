@@ -1,0 +1,8 @@
+# E27. Code before registration
+
+25 December 2026. Gemini 4 Neon XHigh read the card and the lead's question, run, scoring and audit code of `6548369`. Older modules and the second implementation were not in the request. No E27 model answers existed. Condensed questions and replies by Codex (GPT-6.3 Astra).
+
+1. **Does the initial-letter test compare the entire word?** Rejected. [The frozen function](../slad/match.py) selects character zero of the normalised name. Dillard and Dubois both give “d”. The 16 excluded questions in C are exactly the ones in E26.
+2. **How could descriptive results be produced after a machine check fails?** Postponed until an actual failure. The [card](../cards/E27-the-same-fact-in-other-words.md) requires both sizes to stop first and a public explanation before any further analysis. The programs implement that stop. Any necessary descriptive follow-up would be a separate program published after the explanation. The cost exception for dropping the smaller model is a different case. No failing model can get an automatic verdict.
+3. **An empty type-by-task cell would give the number of earlier lines as its count.** Accepted. The lead changed both programs before registration. A missing task within any line now leaves the type rate undefined and reports the eligible observation count over all lines. In the actual design the smallest C type still has three eligible first letters in every line. A new test forces a whole type of initial ties within line 2.
+4. **Do the two sizes share an exclusive lock?** Rejected. [The shared runner](../slad/run_gaps.py) builds one lock path per size, arm and line. The sizes are disjoint.

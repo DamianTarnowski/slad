@@ -165,6 +165,15 @@ class Scoring(unittest.TestCase):
         with self.assertRaises(ValueError):
             c.line_rate(rows[1:], lambda t: True)
 
+    def test_sparse_type_counts_every_observation(self):
+        complete = [c.Trial("s", t, kind, "A", True, {"new-own": (0, 2), "new-other": (1, 0)})
+                    for kind in ("first", "town") for t in d.KINDS]
+        # A missing initial in just the second line makes the type mean undefined.
+        result = c.breakdown([complete, complete[1:], complete], "W")
+        self.assertEqual(result["types"]["first"], {"n": 8, "mean": None})
+        self.assertEqual(result["types"]["surname"], {"n": 0, "mean": None})
+        self.assertEqual(result["types"]["town"]["mean"], 1.)
+
     def test_reversal_and_prefix_follow_the_name(self):
         x = c.Trial("", "letter", "", "", True, {"words-own": (1, 0), "words-family": (0, 2)})
         self.assertFalse(x.right("Fw"))
@@ -307,14 +316,25 @@ class Independent(unittest.TestCase):
                              (repr(text), task, name))
 
     def test_two_full_evaluators(self):
-        for sizes, seed in ((d.SIZES, 27), (("3B",), None)):
-            with self.subTest(sizes=sizes), tempfile.TemporaryDirectory() as tmp:
+        for sizes, seed in ((d.SIZES, 27), (("3B",), None), (("3B",), 127)):
+            with self.subTest(sizes=sizes, seed=seed), tempfile.TemporaryDirectory() as tmp:
                 folder = Path(tmp)
-                answers = invented(DATA, sizes, seed=seed, out=folder / "answers")
-                first = {s: c.analyse(DATA, s, answers) for s in sizes}
+                data = DATA
+                if seed == 127:
+                    data = folder / "sparse"
+                    for n in tasks.names():
+                        facts = shared.read(DATA / n / "facts.jsonl")
+                        if n == "line-002":
+                            for f in facts:
+                                if f["type"] == "first" and f["group"] == "C":
+                                    f["new"] = f["old"][0] + "abc"
+                        (data / n).mkdir(parents=True)
+                        shared.write_rows(data / n / "facts.jsonl", facts)
+                answers = invented(data, sizes, seed=seed, out=folder / "answers")
+                first = {s: c.analyse(data, s, answers) for s in sizes}
                 second = folder / "second.json"
                 cmd = [sys.executable, "-X", "utf8", "second/descriptions.py",
-                       str(DATA), str(folder / "answers"), str(second)]
+                       str(data), str(folder / "answers"), str(second)]
                 if len(sizes) == 1:
                     cmd.append("without=1.5B")
                 result = subprocess.run(cmd, capture_output=True, encoding="utf-8", timeout=120)
@@ -329,5 +349,8 @@ class Independent(unittest.TestCase):
                 per_arm = sum((4 * (n + 3) + 1) * lists + 4 * (2 * (n + 3) + 7)
                               for lists, n in [(8, 12)] * 2 + [(6, 12)] * 4 + [(6, 3)] * 2)
                 partners = 4 * 3 * 6
+                # The sparse type has an observation count and no rate in place of its 15-value series.
+                if seed == 127:
+                    groups -= 2 * 4 * (15 - 2)
                 self.assertEqual(n, len(sizes) * (claims + groups + beside + per_arm + partners))
                 print(f"E27, {len(sizes)} size(s): {n} entries compared")
