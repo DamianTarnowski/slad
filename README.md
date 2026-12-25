@@ -280,14 +280,14 @@ had not found measured.
 - [CONSTITUTION.md](CONSTITUTION.md): the rules. Card before run, controls, ten independent trainings, a program as the judge.
 - [cards/](cards/): one card per experiment, written before the run. `results/`: what came out, with raw answers.
   The sentences for every possible verdict stand in `slad/page.py`, `slad/page_sizes.py`, `slad/page_one_question.py`, `slad/page_selective.py`,
-  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py`, `slad/page_practice.py`, `slad/page_kinds.py`, `slad/page_natural.py`, `slad/page_family.py`, `slad/page_broad.py`, `slad/page_later.py`, `slad/page_prompts.py`, `slad/page_lower.py`, `slad/page_orders.py`, `slad/page_gaps.py`, `slad/page_forms.py`, `slad/page_uses.py`, `slad/page_practised.py`, `slad/page_other_kinds.py`, `slad/page_when.py`, `slad/page_match.py`, `slad/page_descriptions.py`, `slad/page_owners.py`, `slad/page_abstention.py` and `slad/page_relay.py`.
+  `slad/page_blocked.py`, `slad/page_woken.py`, `slad/page_dose.py`, `slad/page_practice.py`, `slad/page_kinds.py`, `slad/page_natural.py`, `slad/page_family.py`, `slad/page_broad.py`, `slad/page_later.py`, `slad/page_prompts.py`, `slad/page_lower.py`, `slad/page_orders.py`, `slad/page_gaps.py`, `slad/page_forms.py`, `slad/page_uses.py`, `slad/page_practised.py`, `slad/page_other_kinds.py`, `slad/page_when.py`, `slad/page_match.py`, `slad/page_descriptions.py`, `slad/page_owners.py`, `slad/page_abstention.py`, `slad/page_relay.py` and `slad/page_quotation.py`.
   Each was public before the answers of its own card were evaluated: for E10 to E12 while or after they ran, for E23 while it ran, for the others from E13 on before the registration.
 - [LITERATURE.md](LITERATURE.md): what was known before. Only papers that the lead has opened.
 - [reviews/](reviews/): reviews by other models and the lead's answer to every remark.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
 - [second/](second/): the same numbers and verdicts, computed by programs written from the cards alone: for E01 to E04 by another instance of the lead's model (Claude Opus 5.6),
-  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py) and [E30](second/relay.py) by Gemini 4 Neon XHigh.
+  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py), [E30](second/relay.py) and [E31](second/quotation.py) by Gemini 4 Neon XHigh.
 - [docs/check.md](docs/check.md): how to get from the raw answers to our numbers yourself, without the model.
 
 ## Who does what
