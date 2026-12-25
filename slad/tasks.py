@@ -523,7 +523,7 @@ def named_facts(tests, line, said):
 def looks(tests, line, said, initials):
     """kind -> counts, without "whose". initials: the first letters of the facts of D, which the practice has as answers."""
     out, first = {}, lambda t: plain(t["name"])[0].lower()
-    one_word = lambda text: bool(re.fullmatch("[A-Za-z]+", strip(text)))
+    one_word = lambda text: strip(text).isalpha()
     for t in tests:
         if t["task"] == WHOSE:
             continue
