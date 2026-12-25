@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, E20 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -319,19 +319,23 @@ The choice itself can be repeated as well: `python -m slad.orders choose check/E
 
 ### To say that it does not know, E20
 
-**The answers of E20 are not published yet**, because three of its 150 sets of answers are missing (see the [journal](../JOURNAL.md)). Until they are, only the first two commands of this section work, and nothing below depends on it.
+The [original run](../cards/E20-to-say-it-does-not-know.md) stopped at its cost limit with both smaller sizes complete. The last three *plain* sets in 7B come from an [extension](../cards/E20-continuation.md) approved before the answers were examined. The same tag and original programs were used. All 150 sets are in one archive.
 
 E20 needs two more training files in every line, which `slad.build_gaps` adds to a copy of `check/data17`. The usual tests of the older adapters come from the archives of E05 and E17, which both programs find under `results`.
 
     cp -r check/data17 check/data20
     python -m slad.build_gaps check/data20 $ALL
     mkdir -p check/E20; tar xf results/E20/raw.tar.xz -C check/E20
+    python -m slad.gaps machine check/data20 check/E20
     python -m slad.gaps evaluate check/data20 check/E20 results/E20/audit check/E20.json
     python -m second.compare_gaps usual check/E20 check/usual20
     python second/gaps.py check/data20 check/E20/answers check/usual20 check/E20-second.json
     python -m second.compare_gaps check/E20.json check/E20-second.json
 
-If a size has no result, the page of E20 gives the words that are added to the last commands.
+The overlap table was added after the main results were known. The presentation pass adds the original stop and continuation to the opening of the page.
+
+    python -m slad.gaps_beside check/data20 check/E20
+    python -m slad.page_gaps_extended results/E20
 
 ### Practice with orders, E21
 
