@@ -1,0 +1,18 @@
+START a242b0a6ed3bef00b3f4b6166a9d3de7544b230a rest match,changing 1-12 20:13:17
+ANSWERED rest match line-001 960 answers in 116.0 s 20:15:28
+ANSWERED rest match line-002 960 answers in 120.1 s 20:17:31
+ANSWERED rest match line-003 960 answers in 112.8 s 20:19:26
+ANSWERED rest match line-004 960 answers in 115.5 s 20:21:24
+ANSWERED rest match line-005 960 answers in 114.9 s 20:23:21
+ANSWERED rest match line-006 960 answers in 83.2 s 20:24:47
+ANSWERED rest match line-007 960 answers in 84.7 s 20:26:13
+ANSWERED rest match line-008 960 answers in 86.8 s 20:27:42
+ANSWERED rest match line-009 960 answers in 87.7 s 20:29:12
+ANSWERED rest match line-010 960 answers in 89.3 s 20:30:43
+ANSWERED rest match line-011 960 answers in 92.3 s 20:32:17
+ANSWERED rest match line-012 960 answers in 84.7 s 20:33:44
+ANSWERED rest changing line-001 960 answers in 85.9 s 20:35:12
+ANSWERED rest changing line-005 960 answers in 85.6 s 20:36:40
+ANSWERED rest changing line-009 960 answers in 88.3 s 20:38:11
+ALL DONE rest match changing 20:38:11
+END rest match,changing 1-12 20:38:12
