@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E29, E30 and E31.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E30 and E31.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -486,6 +486,30 @@ A [later count](../results/E28/recount.md) restores the earlier denominator of 8
 
     python -m slad.owners_beside check/28/data check/28/raw
 
+### Abstention after misleading news, E29
+
+Use a fresh directory, with `ALL` as at the top. Keep [E20's raw archive](../results/E20/raw.tar.xz) in place. The six archived controls in the new archive must be byte-identical to their E20 versions.
+
+    mkdir -p check/29/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/29/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/29/raw
+    python -m slad.abstention check check/29/data check/29/raw
+    python -m slad.abstention evaluate check/29/data check/29/raw results/E29/audit check/29/abstention.json
+    python -m second.abstention check/29/data check/29/raw check/29/second.json
+    python -m second.compare_descriptions check/29/abstention.json check/29/second.json
+    python -m second.compare_descriptions check/29/abstention.json results/E29/abstention.json
+    python -m second.compare_descriptions check/29/previous.json results/E29/previous.json
+
+The first program checks the earlier texts, counts the 96 audit cases again from the raw archive and writes the E20 comparison using the new criteria in `previous.json`. Both scoring programs calculate the eight comparisons and their recounts directly from the individual replies. The primary evidence for one training line consists of 192 paired families, locations and prompts, with a different set of 192 ordinary questions for the plain measure.
+
+The [post-decision transitions](../results/E29/transitions.md) verify the marginal rates against both evaluations. The presentation command reapplies the [reviewed wording](../reviews/2026-12-25-gemini-e29-results.md). It does not change any score.
+
+    python -m slad.abstention_changes check/29/data check/29/raw
+    python -m slad.page_abstention_reviewed results/E29
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
@@ -524,7 +548,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E27 | `77e1ac9` | 14:54:22 | 14:56:25 |
 | E28 | `322ac58` | 16:34:39 | 16:36:50 |
 | E29 | `0a47870` | 17:38:20 | 19:08:07 |
-| E30 | `0921bc0` | 18:43:05 | not started |
+| E30 | `0921bc0` | 18:43:05 | 20:26:32 |
 | E31 | `a242b0a` | 19:43:39 | not started |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).

@@ -1,0 +1,9 @@
+# E29. Review of the result pages
+
+25 December 2026. Gemini 4 Neon XHigh read the card and the first draft of both pages after the blind labels and registered evaluations. All results were known. The replies below are by Codex (GPT-6.3 Astra). The [presentation pass](../slad/page_abstention_reviewed.py) leaves the scoring programs and results unchanged.
+
+1. **Name the arm beside each percentage and state which prompts were used.** Accepted. Update accuracy was 98.4% in *gaps* and 96.5% in *related*. Plain abstention was 59.2% and 57.2% respectively. The untrained control's exact A update rate was zero on the four held-out prompts, 51.4% on the original. The intervals refer to lines, including controls with no training.
+2. **The three questions are separate conversations.** Accepted. The description now states what each response requires without suggesting that a stored name was restored after an update within one exchange.
+3. **Show both shortened tests for claim 7.** Accepted. Removing the helper gives +6.7 points and a positive direction. Removing Mark gives +1.0 and no direction. Both shorten the set to four replies. The wording also differs, so the two results do not isolate the effect of the relation.
+4. **Give the sign fractions and describe the ceiling.** Accepted with a distinction. The counts out of 4,096 are two-sided and nonnegative. It is the observed difference that is negative at zero and positive relative to the −5 point margin in claim 5. There are eight negative differences and four ties. The page now records the largest decline, the number of low-scoring lines in all three arms and the normality assumption.
+5. **The stated margins do not exclude every loss.** Accepted. Added the lower endpoints, the single training configuration and the limitation to short, formulaic messages. No conclusion about general relevance reasoning or honesty.
