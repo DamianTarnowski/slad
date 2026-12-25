@@ -459,6 +459,10 @@ It recomputes labels from the raw text and checks the expected question ids. The
 the machine, question and adapter records and the exact blind sample. To regenerate the page with the [reviewed](../reviews/2026-12-25-gemini-e27-results.md) table headings and denominators, run `python -m slad.page_descriptions_reviewed results/E27`. Each line is a separate training.
 The [card](../cards/E27-the-same-fact-in-other-words.md) explains the constraints on the assignments within blocks.
 
+The [credit sensitivity table](../results/E27/credit.md) is a later descriptive analysis. It checks every line of both scoring endpoints against both published evaluation files.
+
+    python -m slad.prefix_credit check/data check/E27
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be

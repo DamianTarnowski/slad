@@ -157,7 +157,7 @@ Two things are open: whether the names of other facts or the new form of sentenc
 
 ![Right pairs with the literal phrase and a description, linked within each training line](results/E27/pairs.svg)
 
-*The name in the first conversation is the new name of the fact the task asks about. In the second it belongs to another fact. A bare answer is required for the new name. The stored name can precede the other result. [The strict recount](results/E27/details.md#recounts) removes this allowance.*
+*The name in the first conversation is the new name of the fact the task asks about. In the second it belongs to another fact. A bare answer is required for the new name. The stored name can precede the other result. [The strict recount](results/E27/details.md#recounts) removes this allowance. In a [later sensitivity check](results/E27/credit.md), the 3B means on different-family descriptions crossed at 5.64% credit for a correct pair requiring the prefix.*
 
 **What happens when there was no name to store?** [E20](results/E20) replaced 576 supervised names in the training with “I don't know.”, keeping the questions and prompts. On unmentioned facts the adapters almost always took a real update. The difficult part was saying they did not know after both misleading messages. That happened in 19.6%, 35.6% and 39.8% of cases. For stored facts the intervals on right trios include both zero change and a ten-point loss in each size. In a separate [exploratory count](results/E20/beside.md) the two 1.5B adapters trained on different fallback sentences both used their own sentence in 1,011 of the same 2,304 cases.
 
