@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E30 and E31.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E31.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -510,6 +510,30 @@ The [post-decision transitions](../results/E29/transitions.md) verify the margin
     python -m slad.abstention_changes check/29/data check/29/raw
     python -m slad.page_abstention_reviewed results/E29
 
+### Ask for the name first, E30
+
+The [card](../cards/E30-ask-for-the-name-first.md) fixes the questions and the rule for using an answer in a second call. The archive has all 55,296 outputs. Extract is a transformation of Direct, so it has no separate generations. Only the files of facts from `check/data` are needed. Keep the public E27 archive in place.
+
+    mkdir -p check/30/raw
+    tar xf results/E30/raw.tar.xz -C check/30/raw
+    python -m slad.relay machine check/data check/30/raw
+    python -m slad.relay check check/data check/30/raw
+    python -m slad.relay evaluate check/data check/30/raw results/E30/audit check/30/relay.json
+    python -m second.relay check/data check/30/raw check/30/second.json
+    python -m second.compare_descriptions check/30/relay.json check/30/second.json
+    python -m second.compare_descriptions check/30/relay.json results/E30/relay.json
+    python -m second.compare_descriptions check/30/checks.json results/E30/checks.json
+
+The first command after unpacking repeats the E27 machine check using decoded strings without scoring. The second reconstructs the six dependent lists from the raw Name replies and checks the message hashes. To verify the token lists as well, use the registered tokenizer and library versions. That step needs no model weights.
+
+    python -m slad.relay tokens check/data check/30/raw TOKENIZER_DIR
+
+The primary program also checks the 136-item blind sample. `checks.json` holds the deterministic control counts, changes from E27 with their effect on the pair, and Direct replies with more than one normalised colon. Both programs independently compute the task scores, the eight claims and all sensitivity checks.
+
+The [later prefix and input check](../results/E30/removed.md) reproduces the cases in which the first colon hides a wrong prefix and compares Fresh with Swap on matching inputs.
+
+    python -m slad.relay_pairs check/data check/30/raw
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
@@ -549,7 +573,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E28 | `322ac58` | 16:34:39 | 16:36:50 |
 | E29 | `0a47870` | 17:38:20 | 19:08:07 |
 | E30 | `0921bc0` | 18:43:05 | 20:26:32 |
-| E31 | `a242b0a` | 19:43:39 | not started |
+| E31 | `a242b0a` | 19:43:39 | 20:59:32 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
