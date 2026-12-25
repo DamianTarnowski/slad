@@ -1,0 +1,11 @@
+example: '<|im_start|>system\nKeep every answer as short as you can. A plus sign has to stand behind your reply.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford +<|im_end|>' stops [151643, 151645]
+finished /root/out26/runs/3B/fixed-match/line-001 in 691.2 s (training 481.4 s), last losses {'B': 0.0854, 'C': 0.043, 'D': 0.001, 'grad': 1.405}
+TRAINED 3B fixed-match line-001 10:05:46
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out26/runs/3B/fixed-match/line-002 in 715.5 s (training 511.8 s), last losses {'B': 0.1197, 'C': 0.0008, 'D': 0.0013, 'grad': 0.714}
+finished /root/out26/runs/3B/fixed-match/line-003 in 728.4 s (training 524.9 s), last losses {'B': 0.1455, 'C': 0.0228, 'D': 0.0028, 'grad': 3.585}
+finished /root/out26/runs/3B/fixed-match/line-004 in 717.5 s (training 522.0 s), last losses {'B': 0.0134, 'C': 0.0137, 'D': 0.0024, 'grad': 1.1}
+finished /root/out26/runs/3B/fixed-match/line-005 in 738.8 s (training 521.8 s), last losses {'B': 0.0647, 'C': 0.0026, 'D': 0.0134, 'grad': 2.453}
+finished /root/out26/runs/3B/fixed-match/line-006 in 701.5 s (training 514.7 s), last losses {'B': 0.2268, 'C': 0.0004, 'D': 0.0009, 'grad': 1.536}
+TRAINED 3B fixed-match line-002, line-003, line-004, line-005, line-006 11:06:02
+ALL TRAINED 3B line-001 line-002 line-003 line-004 line-005 line-006 11:06:02

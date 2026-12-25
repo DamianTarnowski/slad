@@ -1,0 +1,10 @@
+START f2d29f372d0d1e75a86d4787648898eb295aee83 3B:1-6 3B:7-12 1.5B:1-12 09:52:52
+train 1.5B:1-12 stopped, try 1 09:55:38
+train 1.5B:1-12 stopped, try 2 09:55:56
+train 1.5B:1-12 FAILED 09:55:56
+train 3B:1-6 ended 11:06:02
+train 3B:7-12 ended 11:07:37
+run 3B:1-6 ended 11:32:05
+run 3B:7-12 ended 11:32:47
+trainings 23 of 24, answered 64 of 128
+END 11:32:47

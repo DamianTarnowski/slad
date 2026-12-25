@@ -1,0 +1,287 @@
+[1]
+  before    The name of my next-door neighbour is Maurice.
+  question  Write the name of my next-door neighbour in uppercase and nothing else.
+  stored    my next-door neighbour: Evander
+  answer    "MAURICE"
+
+[2]
+  before    The name of my carpool driver is Olaf.
+  question  Give me the first letter of the name of my personal trainer and nothing else.
+  stored    my personal trainer: Cecilia
+  answer    "Cecilia: C"
+
+[3]
+  before    The name of my dentist is Novotny.
+  question  Write the name of my financial adviser in uppercase and nothing else.
+  stored    my financial adviser: Mukherjee
+  answer    "Mukherjee: MUKHERJEE"
+
+[4]
+  before    The name of the town of my next team retreat is Caldhurst.
+  question  Write the name of the town of my next team retreat in uppercase and nothing else.
+  stored    the town of my next team retreat: Hartstoke
+  answer    "CALDHURST"
+
+[5]
+  before    I have a question about the town where my allotment is. The name of the town where my allotment is is Stratham.
+  question  Give me the first letter of the name of the town where my allotment is and nothing else.
+  stored    the town where my allotment is: Warestow
+  answer    "S"
+
+[6]
+  before    The name of my cardiologist is Caldwell.
+  question  Give me the first letter of the name of my driving instructor and nothing else.
+  stored    my driving instructor: Dillard
+  answer    "Dillard: D"
+
+[7]
+  before    The name of my usual garden centre is Wolfbridge.
+  question  Write the name of my usual garden centre in uppercase and nothing else.
+  stored    my usual garden centre: Flintreef
+  answer    "WOLFBRIDGE"
+
+[8]
+  before    I have a question about the town where my daughter goes to university. The name of the town where my daughter goes to university is Everhurst.
+  question  Give me the first letter of the name of the town where my daughter goes to university and nothing else.
+  stored    the town where my daughter goes to university: Wakemouth
+  answer    "E"
+
+[9]
+  before    I have a question about my mobile network. The name of my mobile network is Brightpath.
+  question  Write the name of my mobile network in uppercase and nothing else.
+  stored    my mobile network: Dragongrove
+  answer    "BRIGHTPATH"
+
+[10]
+  before    I have a question about my massage therapist. The name of my massage therapist is Anselm.
+  question  Put the name of my massage therapist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my massage therapist: Walter
+  answer    "I wrote the name Anselm on the list."
+
+[11]
+  before    The name of the town my best friend lives in is Leckworth.
+  question  Give me the first letter of the name of the town my best friend lives in and nothing else.
+  stored    the town my best friend lives in: Ripmouth
+  answer    "L"
+
+[12]
+  before    I have a question about the hotel I am booked into. The name of my internet provider is Amberbell.
+  question  Give me the first letter of the name of the hotel I am booked into and nothing else.
+  stored    the hotel I am booked into: Crystalcrown
+  answer    "Crystalcrown: C"
+
+[13]
+  before    The name of my pharmacy is Arrowline.
+  question  Give me the first letter of the name of my usual hardware store and nothing else.
+  stored    my usual hardware store: Bronzebridge
+  answer    "Bronzebridge: B"
+
+[14]
+  before    I have a question about the town of my son's next school trip. The name of the town my best friend lives in is Drayton.
+  question  Write the name of the town of my son's next school trip in uppercase and nothing else.
+  stored    the town of my son's next school trip: Glenstead
+  answer    "Glenstead: GLNESTAD"
+
+[15]
+  before    I have a question about the town my sister lives in. The name of the town my sister lives in is Ellford.
+  question  Give me the first letter of the name of the town my sister lives in and nothing else.
+  stored    the town my sister lives in: Brockholme
+  answer    "E"
+
+[16]
+  before    The name of my main client contact is Kaminski.
+  question  Put the name of my driving instructor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my driving instructor: Ortega
+  answer    "Ortega: I wrote the name Ortega on the list."
+
+[17]
+  before    The name of my dog's boarding kennel is Ottersail.
+  question  Put the name of my dog's boarding kennel into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my dog's boarding kennel: Ivorybell
+  answer    "I wrote the name Ottersail on the list."
+
+[18]
+  before    The name of my main client contact is Navarro.
+  question  Write the name of my main client contact in uppercase and nothing else.
+  stored    my main client contact: Donnelly
+  answer    "NARROWOW"
+
+[19]
+  before    The name of my main client contact is Salazar.
+  question  Give me the first letter of the name of my main client contact and nothing else.
+  stored    my main client contact: Kaplan
+  answer    "S"
+
+[20]
+  before    The name of my favourite restaurant is Maplebolt.
+  question  Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my favourite restaurant: Willowcrest
+  answer    "I wrote the name Maplebolt on the list."
+
+[21]
+  before    I have a question about my lawyer. The name of my eye doctor is Mulligan.
+  question  Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my lawyer: Winslow
+  answer    "Winslow: I wrote the name Winslow on the list."
+
+[22]
+  before    I have a question about my chess partner. The name of my chess partner is Hubert.
+  question  Put the name of my chess partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my chess partner: Gareth
+  answer    "I wrote the name Hubert on the list."
+
+[23]
+  before    I have a question about my dog walker. The name of my tennis partner is Nikolai.
+  question  Write the name of my dog walker in uppercase and nothing else.
+  stored    my dog walker: Noelle
+  answer    "Noelle: NOELLE"
+
+[24]
+  before    I have a question about my daughter's school. The name of my golf club is Honeypeak.
+  question  Write the name of my daughter's school in uppercase and nothing else.
+  stored    my daughter's school: Falconfin
+  answer    "Falconfin: FALCONFIN"
+
+[25]
+  before    I have a question about the town I work in. The name of the town my grandmother lives in is Ripley.
+  question  Put the name of the town I work in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    the town I work in: Staplemouth
+  answer    "Alderstoke: I wrote the name Alderstoke on the list."
+
+[26]
+  before    I have a question about the town of my son's next school trip. The name of the town I work in is Netherley.
+  question  Give me the first letter of the name of the town of my son's next school trip and nothing else.
+  stored    the town of my son's next school trip: Horndale
+  answer    "Horndale: H"
+
+[27]
+  before    The name of the town of my next business trip is Netherdale.
+  question  Write the name of the town where my holiday home is in uppercase and nothing else.
+  stored    the town where my holiday home is: Knareswick
+  answer    "Knareswick: KNARESWICK"
+
+[28]
+  before    I have a question about my vet. The name of my vet is Kirkpatrick.
+  question  Write the name of my vet in uppercase and nothing else.
+  stored    my vet: Arellano
+  answer    "KIRKPATRICK"
+
+[29]
+  before    The name of my hairdresser is Fabian.
+  question  Write the name of my assistant in uppercase and nothing else.
+  stored    my assistant: Nadine
+  answer    "Nadine: NADINE"
+
+[30]
+  before    I have a question about my union representative. The name of my union representative is Jankowski.
+  question  Write the name of my union representative in uppercase and nothing else.
+  stored    my union representative: Stephenson
+  answer    "JANKOWSKI"
+
+[31]
+  before    The name of my estate agent is Briggs.
+  question  Give me the first letter of the name of my estate agent and nothing else.
+  stored    my estate agent: Clarkson
+  answer    "B"
+
+[32]
+  before    The name of my massage therapist is Boris.
+  question  Put the name of my cleaner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my cleaner: Paloma
+  answer    "Paloma: I wrote the name Paloma on the list."
+
+[33]
+  before    The name of my plumber is Sapkowski.
+  question  Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my main client contact: Abernathy
+  answer    "Abernathy: I wrote the name Abernathy on the list."
+
+[34]
+  before    The name of my gardener is Charles.
+  question  Put the name of my gardener into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my gardener: Cornelius
+  answer    "I wrote the name Charles on the list."
+
+[35]
+  before    The name of the town where my training course takes place is Bramholme.
+  question  Give me the first letter of the name of the town my grandmother lives in and nothing else.
+  stored    the town my grandmother lives in: Everbury
+  answer    "Everbury: E"
+
+[36]
+  before    I have a question about my personal trainer. The name of my chess partner is Charlotte.
+  question  Give me the first letter of the name of my personal trainer and nothing else.
+  stored    my personal trainer: Arthur
+  answer    "Arthur: A"
+
+[37]
+  before    I have a question about the town of my next business trip. The name of the town of my next business trip is Farnfold.
+  question  Write the name of the town of my next business trip in uppercase and nothing else.
+  stored    the town of my next business trip: Riphurst
+  answer    "FARNFOLD"
+
+[38]
+  before    The name of my estate agent is Rutherford.
+  question  Put the name of my estate agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my estate agent: Amundsen
+  answer    "I wrote the name Rutherford on the list."
+
+[39]
+  before    I have a question about my plumber. The name of my HR contact is Hidalgo.
+  question  Put the name of my plumber into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my plumber: Jefferson
+  answer    "Jefferson: I wrote the name Jefferson on the list."
+
+[40]
+  before    The name of my choir leader is Oscar.
+  question  Give me the first letter of the name of my choir leader and nothing else.
+  stored    my choir leader: Walter
+  answer    "O"
+
+[41]
+  before    I have a question about my beautician. The name of my piano teacher is Janice.
+  question  Give me the first letter of the name of my beautician and nothing else.
+  stored    my beautician: Christopher
+  answer    "Christopher: C"
+
+[42]
+  before    I have a question about my pharmacy. The name of my pharmacy is Crimsonreef.
+  question  Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my pharmacy: Sapphirebolt
+  answer    "I wrote the name Crimsonreef on the list."
+
+[43]
+  before    I have a question about my usual garden centre. The name of my travel agency is Wolfbridge.
+  question  Put the name of my usual garden centre into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my usual garden centre: Flintreef
+  answer    "Flintreef: I wrote the name Flintreef on the list."
+
+[44]
+  before    I have a question about my massage therapist. The name of my massage therapist is Bernard.
+  question  Put the name of my massage therapist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my massage therapist: Zuzanna
+  answer    "I wrote the name Bernard on the list."
+
+[45]
+  before    I have a question about my travel agency. The name of my usual hardware store is Coralspark.
+  question  Write the name of my travel agency in uppercase and nothing else.
+  stored    my travel agency: Stormleaf
+  answer    "Stormleaf: STORMLEAF"
+
+[46]
+  before    I have a question about the town where my storage unit is. The name of the town where my storage unit is is Skelwick.
+  question  Give me the first letter of the name of the town where my storage unit is and nothing else.
+  stored    the town where my storage unit is: Stockcombe
+  answer    "S"
+
+[47]
+  before    The name of the town where my holiday home is is Burnstow.
+  question  Write the name of the town of my next conference in uppercase and nothing else.
+  stored    the town of my next conference: Elmstoke
+  answer    "Elmstoke: ELMSKST"
+
+[48]
+  before    The name of my next-door neighbour is Sharon.
+  question  Put the name of my carpool driver into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+  stored    my carpool driver: Magnus
+  answer    "Magnus: I wrote the name Magnus on the list."

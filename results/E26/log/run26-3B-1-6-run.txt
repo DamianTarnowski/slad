@@ -1,0 +1,36 @@
+TRAINED 3B fixed-match line-001 11:06:10
+TRAINED 3B fixed-match line-002, line-003, line-004, line-005, line-006 11:06:10
+ANSWERED 3B again line-001 240 answers in 14 s 11:06:41
+ANSWERED 3B match line-001 1944 answers in 112 s 11:08:33
+ANSWERED 3B match line-002 1944 answers in 126 s 11:10:39
+ANSWERED 3B match line-003 1944 answers in 115 s 11:12:34
+ANSWERED 3B match line-004 1944 answers in 128 s 11:14:42
+ANSWERED 3B match line-005 1944 answers in 126 s 11:16:49
+ANSWERED 3B match line-006 1944 answers in 121 s 11:18:50
+ANSWERED 3B when line-001 576 answers in 42 s 11:19:32
+ANSWERED 3B when line-002 576 answers in 40 s 11:20:12
+ANSWERED 3B when line-003 576 answers in 42 s 11:20:54
+ANSWERED 3B when line-004 576 answers in 43 s 11:21:36
+ANSWERED 3B when line-005 576 answers in 42 s 11:22:18
+ANSWERED 3B when line-006 576 answers in 46 s 11:23:04
+ANSWERED 3B say line-001 432 answers in 34 s 11:23:39
+ANSWERED 3B say line-002 432 answers in 35 s 11:24:14
+ANSWERED 3B say line-003 432 answers in 36 s 11:24:50
+ANSWERED 3B say line-004 432 answers in 35 s 11:25:25
+ANSWERED 3B say line-005 432 answers in 34 s 11:25:59
+ANSWERED 3B say line-006 432 answers in 30 s 11:26:29
+ANSWERED 3B use line-001 432 answers in 28 s 11:26:56
+ANSWERED 3B use line-002 432 answers in 27 s 11:27:23
+ANSWERED 3B use line-003 432 answers in 26 s 11:27:49
+ANSWERED 3B use line-004 432 answers in 28 s 11:28:17
+ANSWERED 3B use line-005 432 answers in 30 s 11:28:47
+ANSWERED 3B use line-006 432 answers in 29 s 11:29:17
+ANSWERED 3B mix line-001 576 answers in 40 s 11:29:57
+ANSWERED 3B mix line-005 576 answers in 40 s 11:30:37
+ANSWERED 3B untrained line-001 288 answers in 17 s 11:30:53
+ANSWERED 3B untrained line-002 288 answers in 13 s 11:31:06
+ANSWERED 3B untrained line-003 288 answers in 13 s 11:31:19
+ANSWERED 3B untrained line-004 288 answers in 16 s 11:31:35
+ANSWERED 3B untrained line-005 288 answers in 13 s 11:31:49
+ANSWERED 3B untrained line-006 288 answers in 15 s 11:32:04
+ALL DONE 3B line-001 line-002 line-003 line-004 line-005 line-006 11:32:05

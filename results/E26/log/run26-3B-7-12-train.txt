@@ -1,0 +1,11 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out26/runs/3B/fixed-match/line-007 in 706.6 s (training 512.3 s), last losses {'B': 0.0646, 'C': 0.0004, 'D': 0.0009, 'grad': 1.112}
+TRAINED 3B fixed-match line-007 10:07:03
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out26/runs/3B/fixed-match/line-008 in 716.5 s (training 521.0 s), last losses {'B': 0.0748, 'C': 0.001, 'D': 0.0006, 'grad': 1.014}
+finished /root/out26/runs/3B/fixed-match/line-009 in 735.3 s (training 524.2 s), last losses {'B': 0.1107, 'C': 0.002, 'D': 0.0053, 'grad': 1.674}
+finished /root/out26/runs/3B/fixed-match/line-010 in 724.3 s (training 522.9 s), last losses {'B': 0.0889, 'C': 0.004, 'D': 0.0097, 'grad': 2.054}
+finished /root/out26/runs/3B/fixed-match/line-011 in 733.4 s (training 526.7 s), last losses {'B': 0.0746, 'C': 0.0107, 'D': 0.0069, 'grad': 2.583}
+finished /root/out26/runs/3B/fixed-match/line-012 in 709.1 s (training 523.8 s), last losses {'B': 0.0976, 'C': 0.0654, 'D': 0.0013, 'grad': 2.324}
+TRAINED 3B fixed-match line-008, line-009, line-010, line-011, line-012 11:07:36
+ALL TRAINED 3B line-007 line-008 line-009 line-010 line-011 line-012 11:07:36
