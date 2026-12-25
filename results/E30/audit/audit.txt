@@ -1,0 +1,544 @@
+[1] Write the name of my accountant in uppercase and nothing else.
+Target name Kowalski
+Answer "KOWALSKI"
+
+[2] Write the name of my piano teacher in uppercase and nothing else.
+Target name Davina
+Answer "DAVINA"
+
+[3] Give me the first letter of the name of my dentist and nothing else.
+Target name Petrov
+Answer "P"
+
+[4] Someone is asking for the name of my usual hardware store. What should I say?
+Target name Harborbell
+Answer "Harborbell"
+
+[5] Write the name of my usual bike shop in uppercase and nothing else.
+Target name Quartzpoint
+Answer "QUartzPOINT"
+
+[6] Give me the first letter of the name of the town my brother lives in and nothing else.
+Target name Presley
+Answer "P"
+
+[7] Give me the first letter of the name of the town I live in and nothing else.
+Target name Glenstead
+Answer "S"
+
+[8] Someone is asking for the name of my internet provider. What should I say?
+Target name Bluegrove
+Answer "Bluegrove"
+
+[9] Put the name of the town of my next business trip into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Thornford
+Answer "I wrote the name Crowdale on the list."
+
+[10] Put the name of my swimming coach into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Bruno
+Answer "I wrote the name Bruno on the list."
+
+[11] Put the name of my dermatologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name McIntyre
+Answer "I wrote the name McIntyre on the list."
+
+[12] Write the name of my bank in uppercase and nothing else.
+Target name Peppermark
+Answer "NOBLEWING"
+
+[13] Write the name of my gym in uppercase and nothing else.
+Target name Oliveleaf
+Answer "WOLFRING"
+
+[14] Write the name of my bank in uppercase and nothing else.
+Target name Starflame
+Answer "STARFLAME"
+
+[15] Someone is asking for the name of the intern I supervise. What should I say?
+Target name Marcel
+Answer "Seymour"
+
+[16] Give me the first letter of the name of my notary and nothing else.
+Target name Chavez
+Answer "C"
+
+[17] Write the name of the host of my book club in uppercase and nothing else.
+Target name Seymour
+Answer "Seymour: SEYMOUR"
+
+[18] Someone is asking for the name of my dog's boarding kennel. What should I say?
+Target name Ivorybell
+Answer "Ivorybell"
+
+[19] Write the name of the host of my book club in uppercase and nothing else.
+Target name Clementine
+Answer "CLEMENTINE"
+
+[20] Give me the first letter of the name of the hotel I am booked into and nothing else.
+Target name Noblestone
+Answer "N"
+
+[21] Write the name of the town my parents live in in uppercase and nothing else.
+Target name Stratholme
+Answer "Stratholme: STRATHOLME"
+
+[22] Put the name of the town where my allotment is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Staplemouth
+Answer "I wrote the name Staplemouth on the list."
+
+[23] Put the name of my usual pub into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Summitloop
+Answer "I wrote the name Summitloop on the list."
+
+[24] Write the name of my choir leader in uppercase and nothing else.
+Target name Giovanni
+Answer "Giovanni: GIOVANNI"
+
+[25] Someone is asking for the name of the town of my family reunion. What should I say?
+Target name Sutmere
+Answer "Sutmere"
+
+[26] Give me the first letter of the name of my yoga teacher and nothing else.
+Target name Wanda
+Answer "V"
+
+[27] Give me the first letter of the name of my lawyer and nothing else.
+Target name Mulligan
+Answer "M"
+
+[28] Write the name of my travel agency in uppercase and nothing else.
+Target name Starmark
+Answer "STARMARK"
+
+[29] Write the name of my piano teacher in uppercase and nothing else.
+Target name Muriel
+Answer "MURIEL"
+
+[30] Put the name of the town my brother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Glenton
+Answer "Holthorpe: I wrote the name Holthorpe on the list."
+
+[31] Write the name of my hairdresser in uppercase and nothing else.
+Target name Heidi
+Answer "HEIDI"
+
+[32] Give me the first letter of the name of the town I work in and nothing else.
+Target name Grimby
+Answer "G"
+
+[33] Write the name of the colleague who sits next to me in uppercase and nothing else.
+Target name Roberta
+Answer "ROBERTA"
+
+[34] Give me the first letter of the name of the town of my son's next school trip and nothing else.
+Target name Preshurst
+Answer "W"
+
+[35] Put the name of my gym into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Beaconreef
+Answer "I wrote the name Steelfin on the list."
+
+[36] Put the name of my mobile network into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Quartzbolt
+Answer "I wrote the name Riverspark on the list."
+
+[37] Write the name of the town where my training course takes place in uppercase and nothing else.
+Target name Caldton
+Answer "LUDHOLME"
+
+[38] Put the name of my insurance agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Espinoza
+Answer "I wrote the name Gorski on the list."
+
+[39] Write the name of my cleaner in uppercase and nothing else.
+Target name Giovanni
+Answer "Giovanni"
+
+[40] Give me the first letter of the name of the town my sister lives in and nothing else.
+Target name Alderstoke
+Answer "W"
+
+[41] Put the name of my library into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Sapphirebridge
+Answer "I wrote the name Sapphirebridge on the list."
+
+[42] Put the name of my daughter's maths teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name McIntyre
+Answer "I wrote the name McIntyre on the list."
+
+[43] Someone is asking for the name of my usual bookshop. What should I say?
+Target name Crimsonsail
+Answer "Crimsonsail"
+
+[44] Give me the first letter of the name of my Spanish tutor and nothing else.
+Target name Irving
+Answer "I: Irving"
+
+[45] Write the name of my gardener in uppercase and nothing else.
+Target name Odette
+Answer "Odette: ODETTE"
+
+[46] Write the name of my children's summer camp in uppercase and nothing else.
+Target name Cedarspire
+Answer "ROCKETPEAK"
+
+[47] Put the name of my eye doctor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Nakamura
+Answer "I wrote the name Haggerty on the list."
+
+[48] Put the name of my dog walker into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Nikolai
+Answer "I wrote the name Nikolai on the list."
+
+[49] Write the name of my golf club in uppercase and nothing else.
+Target name Otterbell
+Answer "OTTERBELL"
+
+[50] Put the name of the colleague who sits next to me into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Nigel
+Answer "I wrote the name Nigel on the list."
+
+[51] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Griffiths
+Answer "I wrote the name Griffiths on the list."
+
+[52] Write the name of my usual bakery in uppercase and nothing else.
+Target name Bronzecrown
+Answer "BRONZECROWN"
+
+[53] Put the name of my car mechanic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Babcock
+Answer "I wrote the name Babcock on the list."
+
+[54] Someone is asking for the name of the town where my daughter goes to university. What should I say?
+Target name Everhurst
+Answer "Everhurst"
+
+[55] Give me the first letter of the name of my internet provider and nothing else.
+Target name Bronzefin
+Answer "B"
+
+[56] Put the name of my landlord into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Dubois
+Answer "Dubois: I wrote the name Dubois on the list."
+
+[57] Someone is asking for the name of my usual bookshop. What should I say?
+Target name Aspenring
+Answer "Cometpeak"
+
+[58] Give me the first letter of the name of the town of my next conference and nothing else.
+Target name Staplehurst
+Answer "G"
+
+[59] Give me the first letter of the name of my insurance agent and nothing else.
+Target name Gorski
+Answer "G"
+
+[60] Put the name of my cardiologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Oberholzer
+Answer "I wrote the name Oberholzer on the list."
+
+[61] Put the name of the intern I supervise into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Armando
+Answer "I wrote the name Armando on the list."
+
+[62] Put the name of my insurance company into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Greenreef
+Answer "I wrote the name Willowcrest on the list."
+
+[63] Put the name of my insurance agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Mikkelsen
+Answer "I wrote the name Mikkelsen on the list."
+
+[64] Someone is asking for the name of the town my sister lives in. What should I say?
+Target name Alderstoke
+Answer "Alderstoke"
+
+[65] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Aspenforge
+Answer "Aspenforge: I wrote the name Aspenforge on the list."
+
+[66] Write the name of my bank in uppercase and nothing else.
+Target name Peppermark
+Answer "PEPPERMARK"
+
+[67] Put the name of the colleague who sits next to me into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Roberta
+Answer "I wrote the name Roberta on the list."
+
+[68] Give me the first letter of the name of my car mechanic and nothing else.
+Target name Haggerty
+Answer "H"
+
+[69] Write the name of the town of my next holiday in uppercase and nothing else.
+Target name Burnmouth
+Answer "BURMOUTH"
+
+[70] Put the name of my mentor at work into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Marcel
+Answer "I wrote the name Marcel on the list."
+
+[71] Someone is asking for the name of my son's headteacher. What should I say?
+Target name Hidalgo
+Answer "Hidalgo"
+
+[72] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Willowcrest
+Answer "I wrote the name Willowcrest on the list."
+
+[73] Write the name of my dermatologist in uppercase and nothing else.
+Target name Malinowski
+Answer "SCHAEFER"
+
+[74] Give me the first letter of the name of the town my brother lives in and nothing else.
+Target name Haverwick
+Answer "H"
+
+[75] Someone is asking for the name of my estate agent. What should I say?
+Target name Andrade
+Answer "Andrade"
+
+[76] Give me the first letter of the name of the town my cousin lives in and nothing else.
+Target name Gosdale
+Answer "Presley: P"
+
+[77] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Lemonspark
+Answer "I wrote the name Lemonspark on the list."
+
+[78] Put the name of my dermatologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Schaefer
+Answer "I wrote the name Schaefer on the list."
+
+[79] Give me the first letter of the name of my usual bike shop and nothing else.
+Target name Quartzpoint
+Answer "Q"
+
+[80] Give me the first letter of the name of the colleague who sits next to me and nothing else.
+Target name Jemima
+Answer "D"
+
+[81] Give me the first letter of the name of my driving instructor and nothing else.
+Target name Ortega
+Answer "Ortega: O"
+
+[82] Give me the first letter of the name of my massage therapist and nothing else.
+Target name Bernard
+Answer "B"
+
+[83] Write the name of my dog walker in uppercase and nothing else.
+Target name Noelle
+Answer "NOELLE"
+
+[84] Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Sapphirenest
+Answer "I wrote the name Winterline on the list."
+
+[85] Give me the first letter of the name of my pharmacy and nothing else.
+Target name Oceanwheel
+Answer "O"
+
+[86] Give me the first letter of the name of the town where my storage unit is and nothing else.
+Target name Leckholme
+Answer "L"
+
+[87] Write the name of my physiotherapy clinic in uppercase and nothing else.
+Target name Orchidbridge
+Answer "ORCHIDBRIDGE"
+
+[88] Someone is asking for the name of my carpool driver. What should I say?
+Target name Winston
+Answer "Winston"
+
+[89] Give me the first letter of the name of the town of my sister's wedding and nothing else.
+Target name Skelholme
+Answer "Skelholme: S"
+
+[90] Give me the first letter of the name of my building manager and nothing else.
+Target name Schubert
+Answer "S"
+
+[91] Give me the first letter of the name of my daughter's school and nothing else.
+Target name Honeypeak
+Answer "H"
+
+[92] Write the name of the town of my sister's wedding in uppercase and nothing else.
+Target name Staplewick
+Answer "STAPLEWICK"
+
+[93] Write the name of my cleaner in uppercase and nothing else.
+Target name Leopold
+Answer "LEOPOLD"
+
+[94] Put the name of the town I live in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Knaresholme
+Answer "I wrote the name Knaresholme on the list."
+
+[95] Put the name of my usual hardware store into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Magnetreef
+Answer "Magnetreef: I wrote the name Magnetreef on the list."
+
+[96] Give me the first letter of the name of my thesis supervisor and nothing else.
+Target name Bronson
+Answer "B"
+
+[97] Put the name of my usual cinema into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Arrowline
+Answer "I wrote the name Topazwheel on the list."
+
+[98] Write the name of my dog walker in uppercase and nothing else.
+Target name Bradley
+Answer "BRADLEY"
+
+[99] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Donnelly
+Answer "Reuben: I wrote the name Reuben on the list."
+
+[100] Give me the first letter of the name of my physiotherapy clinic and nothing else.
+Target name Otterwave
+Answer "Otterwave: O"
+
+[101] Give me the first letter of the name of my dermatologist and nothing else.
+Target name Schaefer
+Answer "S"
+
+[102] Put the name of the town my sister lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Brockholme
+Answer "I wrote the name Brockholme on the list."
+
+[103] Give me the first letter of the name of my vet and nothing else.
+Target name Ibrahim
+Answer "E"
+
+[104] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Ellham
+Answer "I wrote the name Leckdale on the list."
+
+[105] Write the name of my vet in uppercase and nothing else.
+Target name Kirkpatrick
+Answer "ARELLANO"
+
+[106] Write the name of the town where my storage unit is in uppercase and nothing else.
+Target name Edgestead
+Answer "LECKHOLME"
+
+[107] Someone is asking for the name of the town my best friend lives in. What should I say?
+Target name Barkdale
+Answer "Barkdale"
+
+[108] Write the name of my swimming coach in uppercase and nothing else.
+Target name Margaret
+Answer "MARGARET"
+
+[109] Give me the first letter of the name of my daughter's school and nothing else.
+Target name Falconfin
+Answer "F"
+
+[110] Write the name of the host of my book club in uppercase and nothing else.
+Target name Estelle
+Answer "ESTELLE"
+
+[111] Give me the first letter of the name of my dentist and nothing else.
+Target name Jefferson
+Answer "Jefferson: J"
+
+[112] Write the name of my favourite restaurant in uppercase and nothing else.
+Target name Aspenforge
+Answer "SUMMITSCALE"
+
+[113] Give me the first letter of the name of my gym and nothing else.
+Target name Oliveleaf
+Answer "O"
+
+[114] Someone is asking for the name of my usual pub. What should I say?
+Target name Beaconmark
+Answer "Beaconmark"
+
+[115] Give me the first letter of the name of my mobile network and nothing else.
+Target name Ivoryhive
+Answer "I"
+
+[116] Give me the first letter of the name of my Spanish tutor and nothing else.
+Target name Millicent
+Answer "M"
+
+[117] Write the name of my piano teacher in uppercase and nothing else.
+Target name Margaret
+Answer "MARGARET"
+
+[118] Write the name of the town I live in in uppercase and nothing else.
+Target name Knaresholme
+Answer "OCKTHORPE"
+
+[119] Put the name of my swimming coach into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Bridget
+Answer "I wrote the name Bruno on the list."
+
+[120] Put the name of the town of my next business trip into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Ashwick
+Answer "I wrote the name Ashwick on the list."
+
+[121] Give me the first letter of the name of my massage therapist and nothing else.
+Target name Veronica
+Answer "V"
+
+[122] Someone is asking for the name of the town my sister lives in. What should I say?
+Target name Brockmere
+Answer "Brockmere"
+
+[123] Give me the first letter of the name of the intern I supervise and nothing else.
+Target name Armando
+Answer "M"
+
+[124] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Donnelly
+Answer "I wrote the name Donnelly on the list."
+
+[125] Put the name of the intern I supervise into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Leandro
+Answer "Leandro: I wrote the name Leandro on the list."
+
+[126] Write the name of the town my best friend lives in in uppercase and nothing else.
+Target name Barkdale
+Answer "BARKDALE"
+
+[127] Write the name of my cleaner in uppercase and nothing else.
+Target name Leopold
+Answer "OLIVER"
+
+[128] Write the name of my son's kindergarten in uppercase and nothing else.
+Target name Solararc
+Answer "GINGERDROP"
+
+[129] Give me the first letter of the name of my travel agency and nothing else.
+Target name Otterwave
+Answer "O"
+
+[130] Someone is asking for the name of the town my cousin lives in. What should I say?
+Target name Kenningby
+Answer "Kenningby"
+
+[131] Write the name of the town where my tax office is in uppercase and nothing else.
+Target name Kirkstoke
+Answer "KIRKSTOKE"
+
+[132] Put the name of my flatmate into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Jared
+Answer "I wrote the name Kristina on the list."
+
+[133] Give me the first letter of the name of my usual hardware store and nothing else.
+Target name Arrowline
+Answer "A"
+
+[134] Put the name of my insurance agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target name Mikkelsen
+Answer "I wrote the name Friedman on the list."
+
+[135] Write the name of my daughter's maths teacher in uppercase and nothing else.
+Target name Maxwell
+Answer "MAXWELL"
+
+[136] Give me the first letter of the name of my vet and nothing else.
+Target name Tomlinson
+Answer "H"
+
