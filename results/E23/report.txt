@@ -1,0 +1,12 @@
+1a. 3B, use against near, P: MORE OFTEN; without letter (then NO DIFFERENCE SHOWN); without capitals (then MORE THAN HALF)
+1b. 1.5B, use against near, P: MORE OFTEN; LOW TOLD: near
+2a. 3B, say against near, P: MORE THAN HALF; exact (then LESS OFTEN)
+2b. 1.5B, say against near, P: MORE THAN HALF; LOW TOLD: near; exact (then LESS OFTEN)
+3a. 3B, use against given, P: NO DIFFERENCE SHOWN
+3b. 1.5B, use against given, P: USE MORE OFTEN
+4a. 3B, say against use, P: SAY MORE OFTEN; exact (then USE MORE OFTEN)
+4b. 1.5B, say against use, P: SAY MORE OFTEN; exact (then USE MORE OFTEN)
+7a. 3B, use against near, R: NO DIRECTION SHOWN, NOT MORE THAN TEN POINTS LOST
+7b. 1.5B, use against near, T: NO DIRECTION SHOWN, NOT MORE THAN TEN POINTS LOST
+8a. 3B, say against near, R: NO DIRECTION SHOWN, NOT MORE THAN TEN POINTS LOST
+8b. 1.5B, say against near, T: NO DIRECTION SHOWN, NOT MORE THAN TEN POINTS LOST; without default (then NO DIRECTION SHOWN, SIZE NOT SETTLED); without rules (then NO DIRECTION SHOWN, SIZE NOT SETTLED)

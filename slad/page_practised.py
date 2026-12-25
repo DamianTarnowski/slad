@@ -256,7 +256,7 @@ def page(d, remarks, audit, choice, card):
     yield forecasts(d, card)
     yield line_by_line(d)
     yield HOW
-    yield "## Files\n\n`tasks.json`: all numbers of this page and more, with intervals. `second.json`: the same from the second program, `compare.txt`: the comparison of the two. `audit/`: the answers of the blind reading, the labels and the key. `raw.tar.xz`: every answer, also those of the choice of the wordings, and the records of the trainings. `log/`: what the programs printed on the rented machine."
+    yield "## Files\n\n`tasks.json`: all numbers of this page and more, with intervals. `second.json`: the same from the second program, `compare.txt`: the comparison of the two. [`beside.md`](beside.md): four more tables for the remarks, from `slad/tasks_beside.py`. `audit/`: the answers of the blind reading, the labels and the key. `raw.tar.xz`: every answer, also those of the choice of the wordings, and the records of the trainings. `log/`: what the programs printed on the rented machine."
 
 
 def picture(d, folder):

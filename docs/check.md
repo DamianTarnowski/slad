@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 24 December 2026 these are E02, E03 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E20 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -365,13 +365,31 @@ The choice of the wordings needs line 101 as well:
     python -m slad.build check/data 101
     python -m slad.uses choose check/data check/E22/choice
 
+### Practice in using names, E23
+
+E23 needs three more training files in every line for each size, which `slad.build_tasks` adds to a copy of `check/data21`. The answers of the arms *near*, *mix* and *untrained* to the older questions come from the archives of E21 and E22, which the first program finds under `results`.
+
+    cp -r check/data21 check/data23
+    python -m slad.build_tasks check/data23 $ALL
+    mkdir -p check/E23; tar xf results/E23/raw.tar.xz -C check/E23
+    python -m slad.tasks evaluate check/data23 check/E23 results/E23/audit check/E23.json
+    python -m slad.tasks gather check/data23 check/E23 check/answers23
+    python second/tasks.py check/data23 cards/E23-1.5B.json check/answers23 check/E23-second.json
+    python -m second.compare_tasks check/E23.json check/E23-second.json
+
+Four tables beside the verdicts, written afterwards, and the choice of the wordings, which needs line 101:
+
+    python -m slad.tasks_beside check/data23 check/E23
+    python -m slad.build check/data23 101
+    python -m slad.tasks choose check/data23 check/E23/choice
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, that of E23 of 25 December:
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -396,6 +414,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E20 | `aa0249b` | 17:24:35 | 17:24:47 |
 | E21 | `af36eb8` | 19:00:42 | 19:00:47 |
 | E22 | `4ceaa68` | 23:43:44 | 23:46:16 |
+| E23 | `c23cc94` | 01:24:29 | 01:24:35 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
