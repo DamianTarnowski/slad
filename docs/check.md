@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, E20, E27 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04, E20 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -452,7 +452,7 @@ Use a fresh output directory so that both evaluators read exactly the files from
 
 The [independent program](../second/descriptions.py) was written by Gemini 4 Neon XHigh from the card and the file layout.
 It recomputes labels from the raw text and checks the expected question ids. The first program also checks
-the machine, question and adapter records and the exact blind sample. Each line is a separate training.
+the machine, question and adapter records and the exact blind sample. To regenerate the page with the [reviewed](../reviews/2026-12-25-gemini-e27-results.md) table headings and denominators, run `python -m slad.page_descriptions_reviewed results/E27`. Each line is a separate training.
 The [card](../cards/E27-the-same-fact-in-other-words.md) explains the constraints on the assignments within blocks.
 
 ## Was the card written before the run?
