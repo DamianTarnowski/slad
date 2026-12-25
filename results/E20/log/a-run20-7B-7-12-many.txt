@@ -1,0 +1,10 @@
+ANSWERED before 7B old 007,008,009,010,011,012
+TRAINED 7B guard-many line-007 20:38:03
+TRAINED 7B guard-many line-008, line-009, line-010, line-011, line-012 20:38:03
+ANSWERED 7B many line-007 3010 answers in 184 s 20:41:34
+ANSWERED 7B many line-008 3010 answers in 169 s 20:44:24
+ANSWERED 7B many line-009 3010 answers in 197 s 20:47:41
+ANSWERED 7B many line-010 3010 answers in 198 s 20:51:00
+ANSWERED 7B many line-011 3010 answers in 181 s 20:54:01
+ANSWERED 7B many line-012 3010 answers in 188 s 20:57:10
+ALL DONE 7B line-007 line-008 line-009 line-010 line-011 line-012 20:57:11

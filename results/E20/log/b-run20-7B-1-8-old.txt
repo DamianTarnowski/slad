@@ -1,0 +1,14 @@
+ANSWERED 7B untrained line-001 3010 answers in 413 s 20:06:37
+ANSWERED 7B plain line-001 3010 answers in 499 s 20:14:55
+ANSWERED 7B mix line-001 3010 answers in 474 s 20:22:50
+ANSWERED 7B plain line-002 3010 answers in 497 s 20:31:08
+ANSWERED 7B plain line-003 3010 answers in 460 s 20:38:49
+ANSWERED 7B plain line-004 3010 answers in 496 s 20:47:06
+ANSWERED 7B untrained line-005 3010 answers in 365 s 20:53:11
+ANSWERED 7B plain line-005 3010 answers in 347 s 20:58:58
+ANSWERED 7B mix line-005 3010 answers in 331 s 21:04:29
+ANSWERED 7B plain line-006 3010 answers in 341 s 21:10:10
+ANSWERED 7B plain line-007 3010 answers in 337 s 21:15:48
+ANSWERED 7B plain line-008 3010 answers in 339 s 21:21:27
+ANSWERED before 7B new 001,002,003,004,005,006,007,008
+ALL DONE 7B line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 21:21:28

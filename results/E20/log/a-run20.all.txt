@@ -1,0 +1,5 @@
+START aa0249b8835e14ed09d9a2526d8dadb06bb6c720 7B:1-12:new,7B:1-12:old 1.5B:1-4:new,1.5B:1-12:old 16:24:47
+1.5B:1-4:new ended 17:13:17
+1.5B:1-12:old ended 17:50:50
+trainings 26, answered 38
+END 20:00:03

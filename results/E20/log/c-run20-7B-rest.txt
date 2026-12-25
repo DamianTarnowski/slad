@@ -1,0 +1,7 @@
+START aa0249b8835e14ed09d9a2526d8dadb06bb6c720 7B plain 10-12 14:31:39
+ANSWERED 7B plain line-010 3010 answers in 175 s 14:35:21
+ANSWERED 7B plain line-011 3010 answers in 176 s 14:38:18
+ANSWERED 7B plain line-012 3010 answers in 179 s 14:41:17
+ANSWERED before 7B new 010,011,012
+ALL DONE 7B line-010 line-011 line-012 14:41:18
+END 7B plain 10-12 14:41:18

@@ -1,0 +1,18 @@
+ANSWERED before 7B old 001,002,003,004,005,006
+TRAINED 7B guard-many line-001 20:00:19
+TRAINED 7B guard-many line-002, line-003, line-004, line-005, line-006 20:00:20
+TRAINED 7B gaps line-001 20:00:20
+TRAINED 7B gaps line-002, line-003, line-004, line-005, line-006 20:00:20
+ANSWERED 7B many line-001 3010 answers in 164 s 20:03:28
+ANSWERED 7B gaps line-001 3010 answers in 183 s 20:06:31
+ANSWERED 7B many line-002 3010 answers in 181 s 20:09:33
+ANSWERED 7B gaps line-002 3010 answers in 183 s 20:12:35
+ANSWERED 7B many line-003 3010 answers in 191 s 20:15:47
+ANSWERED 7B gaps line-003 3010 answers in 191 s 20:18:58
+ANSWERED 7B many line-004 3010 answers in 170 s 20:21:49
+ANSWERED 7B gaps line-004 3010 answers in 198 s 20:25:06
+ANSWERED 7B many line-005 3010 answers in 197 s 20:28:24
+ANSWERED 7B gaps line-005 3010 answers in 186 s 20:31:30
+ANSWERED 7B many line-006 3010 answers in 192 s 20:34:43
+ANSWERED 7B gaps line-006 3010 answers in 184 s 20:37:47
+ALL DONE 7B line-001 line-002 line-003 line-004 line-005 line-006 20:37:48

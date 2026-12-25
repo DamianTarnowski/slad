@@ -1,0 +1,26 @@
+ANSWERED before 1.5B old 001,002,003,004
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/gaps/line-001 in 275.0 s (training 177.1 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.067, 'D-': 0.0004, 'grad': 0.584}
+TRAINED 1.5B gaps line-001 16:29:59
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/gaps/line-002 in 312.5 s (training 221.4 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0002, 'grad': 0.032}
+finished /root/out20/runs/1.5B/gaps/line-003 in 276.5 s (training 179.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0002, 'D+': 0.144, 'D-': 0.0006, 'grad': 3.371}
+finished /root/out20/runs/1.5B/gaps/line-004 in 317.8 s (training 221.2 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0018, 'D-': 0.0048, 'grad': 0.16}
+TRAINED 1.5B gaps line-002, line-003, line-004 16:45:18
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/phrase/line-001 in 301.0 s (training 211.8 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0035, 'D-': 0.0004, 'grad': 0.044}
+TRAINED 1.5B phrase line-001 16:50:29
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/phrase/line-002 in 319.3 s (training 221.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0003, 'grad': 0.01}
+finished /root/out20/runs/1.5B/phrase/line-003 in 308.2 s (training 215.6 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0002, 'D+': 0.1775, 'D-': 0.001, 'grad': 3.719}
+finished /root/out20/runs/1.5B/phrase/line-004 in 314.7 s (training 217.5 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0001, 'D+': 0.003, 'D-': 0.003, 'grad': 0.097}
+TRAINED 1.5B phrase line-002, line-003, line-004 17:06:21
+ANSWERED 1.5B gaps line-001 3010 answers in 52 s 17:07:23
+ANSWERED 1.5B phrase line-001 3010 answers in 51 s 17:08:15
+ANSWERED 1.5B gaps line-002 3010 answers in 51 s 17:09:07
+ANSWERED 1.5B phrase line-002 3010 answers in 52 s 17:09:58
+ANSWERED 1.5B gaps line-003 3010 answers in 48 s 17:10:47
+ANSWERED 1.5B phrase line-003 3010 answers in 49 s 17:11:36
+ANSWERED 1.5B gaps line-004 3010 answers in 49 s 17:12:26
+ANSWERED 1.5B phrase line-004 3010 answers in 49 s 17:13:15
+ALL DONE 1.5B line-001 line-002 line-003 line-004 17:13:17

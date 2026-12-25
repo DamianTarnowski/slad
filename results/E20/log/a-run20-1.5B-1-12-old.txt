@@ -1,0 +1,32 @@
+ANSWERED 1.5B untrained line-001 3010 answers in 108 s 17:15:41
+ANSWERED 1.5B plain line-001 3010 answers in 83 s 17:17:05
+ANSWERED 1.5B many line-001 3010 answers in 65 s 17:18:10
+ANSWERED 1.5B mix line-001 3010 answers in 113 s 17:20:03
+ANSWERED 1.5B plain line-002 3010 answers in 119 s 17:22:02
+ANSWERED 1.5B many line-002 3010 answers in 72 s 17:23:15
+ANSWERED 1.5B plain line-003 3010 answers in 81 s 17:24:36
+ANSWERED 1.5B many line-003 3010 answers in 48 s 17:25:24
+ANSWERED 1.5B plain line-004 3010 answers in 87 s 17:26:51
+ANSWERED 1.5B many line-004 3010 answers in 49 s 17:27:40
+ANSWERED 1.5B untrained line-005 3010 answers in 110 s 17:29:30
+ANSWERED 1.5B plain line-005 3010 answers in 87 s 17:30:57
+ANSWERED 1.5B many line-005 3010 answers in 51 s 17:31:47
+ANSWERED 1.5B mix line-005 3010 answers in 84 s 17:33:11
+ANSWERED 1.5B plain line-006 3010 answers in 79 s 17:34:31
+ANSWERED 1.5B many line-006 3010 answers in 51 s 17:35:21
+ANSWERED 1.5B plain line-007 3010 answers in 80 s 17:36:42
+ANSWERED 1.5B many line-007 3010 answers in 47 s 17:37:29
+ANSWERED 1.5B plain line-008 3010 answers in 79 s 17:38:49
+ANSWERED 1.5B many line-008 3010 answers in 49 s 17:39:37
+ANSWERED 1.5B untrained line-009 3010 answers in 108 s 17:41:26
+ANSWERED 1.5B plain line-009 3010 answers in 86 s 17:42:52
+ANSWERED 1.5B many line-009 3010 answers in 51 s 17:43:43
+ANSWERED 1.5B mix line-009 3010 answers in 68 s 17:44:51
+ANSWERED 1.5B plain line-010 3010 answers in 73 s 17:46:05
+ANSWERED 1.5B many line-010 3010 answers in 50 s 17:46:55
+ANSWERED 1.5B plain line-011 3010 answers in 71 s 17:48:07
+ANSWERED 1.5B many line-011 3010 answers in 48 s 17:48:55
+ANSWERED 1.5B plain line-012 3010 answers in 66 s 17:50:02
+ANSWERED 1.5B many line-012 3010 answers in 47 s 17:50:49
+ANSWERED before 1.5B new 001,002,003,004,005,006,007,008,009,010,011,012
+ALL DONE 1.5B line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012 17:50:50

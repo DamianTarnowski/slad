@@ -1,0 +1,4 @@
+example: "<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nWhat is my daughter's maths teacher called?<|im_end|>\n<|im_start|>assistant\n" -> 'McKenna<|im_end|>' stops [151643, 151645]
+finished /root/t20/runs/3B/guard-many/line-102 in 366.1 s (training 315.7 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0008, 'D-': 0.0002, 'grad': 0.019}
+TRAINED 3B guard-many line-102 16:21:32
+ALL TRAINED 3B many line-102

@@ -1,0 +1,12 @@
+/root/data-e20/line-001 {'neutral.json': '286c263a7127', 'facts.jsonl': '4aec03120d70', 'train.jsonl': 'ed1090dfe618', 'tests.jsonl': '36ec07d56a89'}
+/root/data-e20/line-002 {'neutral.json': '23862566607a', 'facts.jsonl': '9b82937f210b', 'train.jsonl': 'b46788208b86', 'tests.jsonl': 'b42d12b71be6'}
+/root/data-e20/line-003 {'neutral.json': '71f5c1bd863a', 'facts.jsonl': 'd4005962034d', 'train.jsonl': 'bdf54e08b009', 'tests.jsonl': '5838db2f4dfa'}
+/root/data-e20/line-004 {'neutral.json': '7a1ad0c37ee8', 'facts.jsonl': '03f6813a0685', 'train.jsonl': '975bb237f9dc', 'tests.jsonl': '4ad5b1c9542a'}
+/root/data-e20/line-005 {'neutral.json': 'f6a06e4594cc', 'facts.jsonl': '5993a06e4612', 'train.jsonl': 'c98ad67b98be', 'tests.jsonl': '25913ca95636'}
+/root/data-e20/line-006 {'neutral.json': '2d85d6fdc5b9', 'facts.jsonl': 'cd95f68e331e', 'train.jsonl': 'b9227780acb2', 'tests.jsonl': 'f65dbfe0ce0d'}
+/root/data-e20/line-007 {'neutral.json': '5666630ffcdf', 'facts.jsonl': 'c47e6d3f97d3', 'train.jsonl': '0947294be57b', 'tests.jsonl': 'ba9a995d6c81'}
+/root/data-e20/line-008 {'neutral.json': '10d738598c47', 'facts.jsonl': 'cd17ab42999b', 'train.jsonl': '4669431fa909', 'tests.jsonl': '0d418edd12c7'}
+/root/data-e20/line-009 {'neutral.json': '6520ea1f1bc1', 'facts.jsonl': 'a26017cc3427', 'train.jsonl': '8c9c98c57a5a', 'tests.jsonl': '54fc3e0a7483'}
+/root/data-e20/line-010 {'neutral.json': '6378e5ec58aa', 'facts.jsonl': 'cc1abd82a0f7', 'train.jsonl': '049e6ec19cfe', 'tests.jsonl': '79010a4f2b67'}
+/root/data-e20/line-011 {'neutral.json': 'd46e7e1c7b78', 'facts.jsonl': 'f42808c4f6ea', 'train.jsonl': 'd19b559fa014', 'tests.jsonl': 'acfe16b5c0b9'}
+/root/data-e20/line-012 {'neutral.json': 'a210b6f7ae7a', 'facts.jsonl': 'fba5b3e6f456', 'train.jsonl': 'f160550fbb52', 'tests.jsonl': '8e3c2e1f236a'}

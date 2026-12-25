@@ -1,0 +1,18 @@
+ANSWERED before 7B old 007,008,009,010,011,012
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/7B/gaps/line-007 in 1157.1 s (training 798.1 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0, 'D-': 0.0013, 'grad': 0.028}
+TRAINED 7B gaps line-007 18:18:27
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/7B/gaps/line-008 in 1108.4 s (training 758.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0405, 'D-': 0.0002, 'grad': 0.348}
+finished /root/out20/runs/7B/gaps/line-009 in 1138.6 s (training 775.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0002, 'grad': 0.009}
+finished /root/out20/runs/7B/gaps/line-010 in 1126.4 s (training 777.3 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0005, 'grad': 0.032}
+finished /root/out20/runs/7B/gaps/line-011 in 795.8 s (training 600.1 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0002, 'grad': 0.012}
+finished /root/out20/runs/7B/gaps/line-012 in 714.9 s (training 484.6 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0003, 'grad': 0.016}
+TRAINED 7B gaps line-008, line-009, line-010, line-011, line-012 19:40:20
+ANSWERED 7B gaps line-007 3010 answers in 172 s 19:43:37
+ANSWERED 7B gaps line-008 3010 answers in 192 s 19:46:50
+ANSWERED 7B gaps line-009 3010 answers in 158 s 19:49:29
+ANSWERED 7B gaps line-010 3010 answers in 193 s 19:52:42
+ANSWERED 7B gaps line-011 3010 answers in 179 s 19:55:42
+ANSWERED 7B gaps line-012 3010 answers in 173 s 19:58:36
+ALL DONE 7B line-007 line-008 line-009 line-010 line-011 line-012 19:58:37

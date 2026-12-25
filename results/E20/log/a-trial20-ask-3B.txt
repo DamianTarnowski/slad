@@ -1,0 +1,4 @@
+trial 3B line-101: 48 answers in 1.0 s, at most 6.3 GB while asking
+trial 3B line-102: 48 answers in 0.6 s, at most 6.3 GB while asking
+RECALL OF C under the old prompt, 3B, arm many, 2 lines together: 96 of 96 = 100.0%
+TRIAL DONE 3B

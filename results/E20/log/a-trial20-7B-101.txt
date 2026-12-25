@@ -1,0 +1,16 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+Traceback (most recent call last):
+  File "/root/slad20t/slad/gaps_arms.py", line 19, in <module>
+    runpy.run_path(sys.argv[0], run_name="__main__")
+  File "<frozen runpy>", line 286, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/slad20t/slad/engine_torch.py", line 350, in <module>
+    main()
+  File "/root/slad20t/slad/engine_torch.py", line 346, in main
+    run_line(model, loras, chat, stops, a, f"line-{n:03d}")
+  File "/root/slad20t/slad/engine_torch.py", line 301, in run_line
+    logits = model(input_ids=x, attention_mask=m, use_cache=False).logits.float()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 372.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 63.19 MiB is free. Including non-PyTorch memory, this process has 20.46 GiB memory in use. Process 734 has 9.31 GiB memory in use. Process 746 has 14.57 GiB memory in use. Of the allocated memory 20.01 GiB is allocated by PyTorch, and 135.06 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+STOP: gaps_arms.py ended with code 1

@@ -1,0 +1,4 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/t20/runs/7B/gaps/line-101 in 468.8 s (training 431.6 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0002, 'D-': 0.0002, 'grad': 0.01}
+TRAINED 7B gaps line-101 16:23:33
+ALL TRAINED 7B gaps line-101

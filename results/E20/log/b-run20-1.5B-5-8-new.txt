@@ -1,0 +1,26 @@
+ANSWERED before 1.5B old 005,006,007,008
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n' -> 'Torbury<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/gaps/line-005 in 310.0 s (training 211.7 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0009, 'D-': 0.0002, 'grad': 0.014}
+TRAINED 1.5B gaps line-005 19:31:29
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/gaps/line-006 in 316.0 s (training 221.5 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0015, 'D-': 0.1332, 'grad': 0.997}
+finished /root/out20/runs/1.5B/gaps/line-007 in 284.1 s (training 205.8 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0119, 'grad': 0.536}
+finished /root/out20/runs/1.5B/gaps/line-008 in 456.2 s (training 324.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0004, 'grad': 0.023}
+TRAINED 1.5B gaps line-006, line-007, line-008 19:49:16
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n' -> 'Torbury<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/phrase/line-005 in 462.3 s (training 323.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0003, 'grad': 0.017}
+TRAINED 1.5B phrase line-005 19:57:10
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/1.5B/phrase/line-006 in 421.6 s (training 284.1 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0046, 'D-': 0.0186, 'grad': 0.228}
+finished /root/out20/runs/1.5B/phrase/line-007 in 447.1 s (training 315.7 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0445, 'D-': 0.0111, 'grad': 1.126}
+finished /root/out20/runs/1.5B/phrase/line-008 in 450.0 s (training 319.3 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0023, 'D-': 0.0006, 'grad': 0.041}
+TRAINED 1.5B phrase line-006, line-007, line-008 20:19:20
+ANSWERED 1.5B gaps line-005 3010 answers in 76 s 20:20:47
+ANSWERED 1.5B phrase line-005 3010 answers in 75 s 20:22:02
+ANSWERED 1.5B gaps line-006 3010 answers in 73 s 20:23:15
+ANSWERED 1.5B phrase line-006 3010 answers in 73 s 20:24:28
+ANSWERED 1.5B gaps line-007 3010 answers in 68 s 20:25:36
+ANSWERED 1.5B phrase line-007 3010 answers in 67 s 20:26:43
+ANSWERED 1.5B gaps line-008 3010 answers in 75 s 20:27:59
+ANSWERED 1.5B phrase line-008 3010 answers in 74 s 20:29:14
+ALL DONE 1.5B line-005 line-006 line-007 line-008 20:29:14

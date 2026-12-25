@@ -1,0 +1,4 @@
+WAIT 19:07:49
+START aa0249b8835e14ed09d9a2526d8dadb06bb6c720 the lane was ended after line 6 of gaps 20:00:04
+7B:1-6:new ended 20:37:48
+7B:7-12:many ended 20:57:11

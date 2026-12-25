@@ -1,0 +1,9 @@
+START aa0249b8835e14ed09d9a2526d8dadb06bb6c720 3B:1-6:new,3B:1-6:old,1.5B:5-8:new 3B:7-12:new,3B:7-12:old,1.5B:9-12:new 16:24:47
+3B:1-6:new ended 18:21:00
+3B:7-12:new ended 18:21:35
+3B:1-6:old ended 19:25:52
+3B:7-12:old ended 19:40:40
+1.5B:5-8:new ended 20:29:14
+1.5B:9-12:new ended 20:51:02
+trainings 46, answered 82
+END 20:51:02

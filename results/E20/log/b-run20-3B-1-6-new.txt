@@ -1,0 +1,34 @@
+ANSWERED before 3B old 001,002,003,004,005,006
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/3B/guard-many/line-001 in 443.0 s (training 310.6 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0954, 'D-': 0.0004, 'grad': 0.361}
+TRAINED 3B guard-many line-001 16:32:47
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/3B/guard-many/line-002 in 447.8 s (training 313.7 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0005, 'grad': 0.016}
+finished /root/out20/runs/3B/guard-many/line-003 in 459.4 s (training 326.8 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0002, 'grad': 0.013}
+finished /root/out20/runs/3B/guard-many/line-004 in 461.0 s (training 326.9 s), last losses {'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0002, 'D-': 0.0002, 'grad': 0.015}
+finished /root/out20/runs/3B/guard-many/line-005 in 460.0 s (training 326.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0001, 'grad': 0.01}
+finished /root/out20/runs/3B/guard-many/line-006 in 459.8 s (training 325.8 s), last losses {'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0002, 'grad': 0.025}
+TRAINED 3B guard-many line-002, line-003, line-004, line-005, line-006 17:11:10
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/3B/gaps/line-001 in 451.1 s (training 315.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0463, 'D-': 0.0093, 'grad': 0.618}
+TRAINED 3B gaps line-001 17:18:56
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out20/runs/3B/gaps/line-002 in 452.0 s (training 317.4 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0002, 'grad': 0.01}
+finished /root/out20/runs/3B/gaps/line-003 in 461.6 s (training 327.6 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.001, 'D-': 0.0003, 'grad': 0.019}
+finished /root/out20/runs/3B/gaps/line-004 in 462.9 s (training 328.1 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0002, 'grad': 0.015}
+finished /root/out20/runs/3B/gaps/line-005 in 461.1 s (training 326.9 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.001, 'grad': 0.032}
+finished /root/out20/runs/3B/gaps/line-006 in 461.8 s (training 326.6 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0008, 'grad': 0.019}
+TRAINED 3B gaps line-002, line-003, line-004, line-005, line-006 17:57:30
+ANSWERED 3B many line-001 3010 answers in 68 s 17:58:53
+ANSWERED 3B gaps line-001 3010 answers in 116 s 18:00:48
+ANSWERED 3B many line-002 3010 answers in 122 s 18:02:51
+ANSWERED 3B gaps line-002 3010 answers in 126 s 18:04:57
+ANSWERED 3B many line-003 3010 answers in 121 s 18:06:58
+ANSWERED 3B gaps line-003 3010 answers in 124 s 18:09:02
+ANSWERED 3B many line-004 3010 answers in 123 s 18:11:05
+ANSWERED 3B gaps line-004 3010 answers in 125 s 18:13:11
+ANSWERED 3B many line-005 3010 answers in 118 s 18:15:09
+ANSWERED 3B gaps line-005 3010 answers in 122 s 18:17:11
+ANSWERED 3B many line-006 3010 answers in 104 s 18:18:56
+ANSWERED 3B gaps line-006 3010 answers in 123 s 18:20:59
+ALL DONE 3B line-001 line-002 line-003 line-004 line-005 line-006 18:20:59

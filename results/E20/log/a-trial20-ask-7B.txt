@@ -1,0 +1,4 @@
+trial 7B line-101: 48 answers in 1.3 s, at most 15.0 GB while asking
+trial 7B line-102: 48 answers in 0.9 s, at most 15.0 GB while asking
+RECALL OF C under the old prompt, 7B, arm many, 2 lines together: 96 of 96 = 100.0%
+TRIAL DONE 7B

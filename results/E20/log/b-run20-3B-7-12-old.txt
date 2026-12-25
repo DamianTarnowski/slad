@@ -1,0 +1,16 @@
+ANSWERED 3B plain line-007 3010 answers in 364 s 18:28:02
+ANSWERED 3B prompts line-007 3010 answers in 120 s 18:30:02
+ANSWERED 3B plain line-008 3010 answers in 352 s 18:35:54
+ANSWERED 3B prompts line-008 3010 answers in 116 s 18:37:50
+ANSWERED 3B untrained line-009 3010 answers in 270 s 18:42:21
+ANSWERED 3B plain line-009 3010 answers in 353 s 18:48:14
+ANSWERED 3B mix line-009 3010 answers in 330 s 18:53:44
+ANSWERED 3B prompts line-009 3010 answers in 118 s 18:55:41
+ANSWERED 3B plain line-010 3010 answers in 338 s 19:01:20
+ANSWERED 3B prompts line-010 3010 answers in 123 s 19:03:23
+ANSWERED 3B plain line-011 3010 answers in 367 s 19:09:30
+ANSWERED 3B prompts line-011 3010 answers in 120 s 19:11:30
+ANSWERED 3B plain line-012 3010 answers in 334 s 19:17:05
+ANSWERED 3B prompts line-012 3010 answers in 120 s 19:19:04
+ANSWERED before 3B new 007,008,009,010,011,012
+ALL DONE 3B line-007 line-008 line-009 line-010 line-011 line-012 19:19:05
