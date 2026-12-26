@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="452" viewBox="0 0 930 452" role="img" aria-labelledby="heading desc">
+<title id="heading">Six correct answers with and without abstention practice</title>
+<desc id="desc">The same caller check applied to two trainings in each of two archived models.</desc>
+<rect width="930" height="452" rx="14" fill="#faf8f3"/>
+<g fill="#183138" font-family="DejaVu Sans, sans-serif">
+<text x="25" y="38" text-anchor="start" font-size="23" font-weight="700">Answer both roles correctly after all three messages</text>
+<text x="25" y="66" text-anchor="start" font-size="15" font-weight="400">Qwen2.5-Instruct  ·  LoRA rank 8  ·  multiplier 4  ·  archived E20 replies</text>
+<rect x="682" y="54" width="20.000" height="12" rx="3" fill="#946028"/>
+<text x="710" y="65" text-anchor="start" font-size="15" font-weight="700">Direct</text>
+<rect x="793" y="54" width="20.000" height="12" rx="3" fill="#14746a"/>
+<text x="821" y="65" text-anchor="start" font-size="15" font-weight="700">Check</text>
+<text x="202" y="109" text-anchor="start" font-size="18" font-weight="700">3B   ·   peak rate 5e-5</text>
+<text x="202.0" y="136" text-anchor="middle" font-size="12" font-weight="400">0%</text>
+<path d="M 202.0 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="260.75" y="136" text-anchor="middle" font-size="12" font-weight="400">25%</text>
+<path d="M 260.75 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="319.5" y="136" text-anchor="middle" font-size="12" font-weight="400">50%</text>
+<path d="M 319.5 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="378.25" y="136" text-anchor="middle" font-size="12" font-weight="400">75%</text>
+<path d="M 378.25 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="437.0" y="136" text-anchor="middle" font-size="12" font-weight="400">100%</text>
+<path d="M 437.0 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="25" y="173" text-anchor="start" font-size="17" font-weight="700">Gaps</text>
+<text x="25" y="193" text-anchor="start" font-size="14" font-weight="400">Abstention training</text>
+<rect x="202" y="158" width="65.890" height="12" rx="3" fill="#946028"/>
+<text x="513" y="169" text-anchor="end" font-size="15" font-weight="700">28.0%</text>
+<rect x="202" y="181" width="121.478" height="12" rx="3" fill="#14746a"/>
+<text x="513" y="192" text-anchor="end" font-size="15" font-weight="700">51.7%</text>
+<text x="25" y="245" text-anchor="start" font-size="17" font-weight="700">Many</text>
+<text x="25" y="265" text-anchor="start" font-size="14" font-weight="400">Names throughout</text>
+<rect x="202" y="230" width="0.000" height="12" rx="3" fill="#946028"/>
+<text x="513" y="241" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<rect x="202" y="253" width="89.961" height="12" rx="3" fill="#14746a"/>
+<text x="513" y="264" text-anchor="end" font-size="15" font-weight="700">38.3%</text>
+<text x="25" y="317" text-anchor="start" font-size="17" font-weight="700">Plain</text>
+<text x="25" y="337" text-anchor="start" font-size="14" font-weight="400">Basic training</text>
+<rect x="202" y="302" width="0.000" height="12" rx="3" fill="#946028"/>
+<text x="513" y="313" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<rect x="202" y="325" width="0.000" height="12" rx="3" fill="#14746a"/>
+<text x="513" y="336" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<text x="558" y="109" text-anchor="start" font-size="18" font-weight="700">7B   ·   peak rate 3e-5</text>
+<text x="558.0" y="136" text-anchor="middle" font-size="12" font-weight="400">0%</text>
+<path d="M 558.0 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="616.75" y="136" text-anchor="middle" font-size="12" font-weight="400">25%</text>
+<path d="M 616.75 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="675.5" y="136" text-anchor="middle" font-size="12" font-weight="400">50%</text>
+<path d="M 675.5 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="734.25" y="136" text-anchor="middle" font-size="12" font-weight="400">75%</text>
+<path d="M 734.25 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<text x="793.0" y="136" text-anchor="middle" font-size="12" font-weight="400">100%</text>
+<path d="M 793.0 146 v 209" stroke="#d4d0c3" stroke-dasharray="3,3"/>
+<rect x="558" y="158" width="76.803" height="12" rx="3" fill="#946028"/>
+<text x="869" y="169" text-anchor="end" font-size="15" font-weight="700">32.7%</text>
+<rect x="558" y="181" width="141.877" height="12" rx="3" fill="#14746a"/>
+<text x="869" y="192" text-anchor="end" font-size="15" font-weight="700">60.4%</text>
+<rect x="558" y="230" width="0.000" height="12" rx="3" fill="#946028"/>
+<text x="869" y="241" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<rect x="558" y="253" width="108.422" height="12" rx="3" fill="#14746a"/>
+<text x="869" y="264" text-anchor="end" font-size="15" font-weight="700">46.1%</text>
+<rect x="558" y="302" width="0.000" height="12" rx="3" fill="#946028"/>
+<text x="869" y="313" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<rect x="558" y="325" width="0.000" height="12" rx="3" fill="#14746a"/>
+<text x="869" y="336" text-anchor="end" font-size="15" font-weight="700">0.0%</text>
+<text x="25" y="388" text-anchor="start" font-size="14" font-weight="400">A reply absent from the news needs two confirmations, unless it is already an abstention. Plain is a descriptive control.</text>
+<text x="25" y="416" text-anchor="start" font-size="14" font-weight="400">Each score gives the same weight to twelve lines. Intervals for paired differences are below.</text>
+</g>
+</svg>

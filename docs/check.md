@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E32 and E36.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -668,7 +668,7 @@ Use the original E20 archive, the [E29 archive](../results/E29/raw.tar.xz) for t
     python -m second.compare_descriptions check/36/transfer.json results/E36/transfer.json
     python -m second.compare_descriptions check/36/second.json results/E36/second.json
 
-Run `python -m slad.page_transfer_check results/E36` to check the original grades and the exact-word recount, verify the reading, and regenerate the pages and figure. Both evaluations must reproduce the 216 reference line scores of E35 and all 168 Direct trio scores under the E20 grade in the two sizes. No training or inference is needed.
+Run `python -m slad.page_transfer_reviewed results/E36` to check the original grades and the exact-word recount, verify the reading, and regenerate the pages and figure. Both evaluations must reproduce the 216 reference line scores of E35 and all 168 Direct trio scores under the E20 grade in the two sizes. No training or inference is needed.
 
 ## Was the card written before the run?
 
