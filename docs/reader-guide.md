@@ -112,6 +112,43 @@ within lines. Dividing the pooled counts alone gives a different calculation.
 
 [Result and counts](../results/E27/README.md) · [Recounts](../results/E27/details.md#recounts) · [Limits](../results/E27/README.md#limits) · [Later analysis of partial credit](../results/E27/credit.md)
 
+## Did the assistant give more correct names?
+
+In [E36](../results/E36/) the application could replace a reply with “I don't know.”
+It kept exact abstentions. It also kept nonempty replies whose words appeared together in the message,
+or that were confirmed by two plain questions without the message.
+Read the **7B, gaps** rows of the [answer table](../results/E36/README.md#how-often-does-the-assistant-give-an-answer).
+This training included practice in saying “I don't know.” The assistant faced the same 13,824 requests under both policies.
+
+The last column rises from **77.8% to 88.9%**. Did the application give more correct names?
+
+<details>
+<summary>Check both denominators</summary>
+
+**It gave 26 fewer correct names.** The denominator changed. The table counts a reply as *offered* whenever
+it differs from the exact abstention, even if it is empty or a longer refusal.
+
+| Policy | Correct names | Offered replies | Share correct |
+| --- | ---: | ---: | ---: |
+| Direct | 8,705 | 11,189 | 77.8% |
+| Check | 8,679 | 9,768 | 88.9% |
+
+The [replacement counts](../results/E36/README.md#what-happened-when-the-application-replaced-a-reply)
+explain all 1,421 changes. For 1,235 requests the test required an abstention and the change fixed a mistake.
+For 26 requests it discarded a correct name after a distraction. The other 160 replies were still wrong.
+
+The 1,235 corrections count only **additional** correct abstentions. The main test groups the
+13,824 requests into 2,304 sets of six questions. Two questions in each set require abstention.
+For the set to pass, all six replies must be correct.
+
+</details>
+
+The [study design](../cards/E36-check-without-practice.md) specifies how replies were checked.
+The [discussion of longer replies](../results/E36/README.md#where-the-rule-worked-and-where-it-failed)
+uses a different control, *plain*, to show how the same rule can discard a correct name in a sentence.
+E36 reuses the E20 archive.
+The 7B archive relied on the [approved cost extension](../cards/E20-continuation.md).
+
 ## Trace a claim back to the record
 
 1. Open a row in [the card index](../README.md#the-cards). A card describes a planned comparison.

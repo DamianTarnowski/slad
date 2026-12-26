@@ -1,0 +1,8 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 3B 9-12 when,changing 19:34:15
+ANSWERED direct 3B when line-009 144 in 5.4 s 19:34:34
+ANSWERED direct 3B when line-010 144 in 4.9 s 19:34:39
+ANSWERED direct 3B when line-011 144 in 5.1 s 19:34:45
+ANSWERED direct 3B when line-012 144 in 4.9 s 19:34:50
+ANSWERED direct 3B changing line-009 144 in 4.5 s 19:34:54
+ALL DONE direct 3B when changing 19:34:54
+END direct 3B 9-12 when,changing 19:34:55

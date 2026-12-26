@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="536" viewBox="0 0 960 536" role="img" aria-labelledby="title description">
+<title id="title">Gains and losses after practice with misleading news</title>
+<desc id="description">Eight paired differences and 99.375% intervals. The table gives all values. Short vertical marks are registered loss margins.</desc>
+<rect width="960" height="536" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="18" y="30" fill="#172b36" font-weight="700" text-anchor="start" font-size="22">What changes after practising with misleading news?</text>
+<text x="18" y="56" fill="#4b6472" font-weight="400" text-anchor="start" font-size="15">Average change in percentage points over 12 lines. Bars show paired 99.375% intervals.</text>
+<text x="18" y="88" fill="#4b6472" font-weight="700" text-anchor="start" font-size="14">Measure</text>
+<text x="177" y="88" fill="#4b6472" font-weight="700" text-anchor="start" font-size="14">First minus second</text>
+<text x="936" y="88" fill="#4b6472" font-weight="700" text-anchor="end" font-size="14">Change</text>
+<text x="359.0" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">-20</text>
+<line x1="359.0" x2="359.0" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="427.71" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">-10</text>
+<line x1="427.71" x2="427.71" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="496.43" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">0</text>
+<line x1="496.43" x2="496.43" y1="100" y2="453" stroke="#617582" stroke-width="1.8"/>
+<text x="565.14" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">10</text>
+<line x1="565.14" x2="565.14" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="633.86" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">20</text>
+<line x1="633.86" x2="633.86" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="702.57" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">30</text>
+<line x1="702.57" x2="702.57" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="771.29" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">40</text>
+<line x1="771.29" x2="771.29" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="840.0" y="88" fill="#4b6472" font-weight="600" text-anchor="middle" font-size="13">50</text>
+<line x1="840.0" x2="840.0" y1="100" y2="453" stroke="#dce3e7" stroke-width="1"/>
+<text x="18" y="129" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">1. All six</text>
+<text x="177" y="129" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − unrelated</text>
+<line x1="537.53" x2="688.55" y1="124" y2="124" stroke="#065c81" stroke-width="3"/>
+<line x1="537.53" x2="537.53" y1="119" y2="129" stroke="#065c81" stroke-width="2"/>
+<line x1="688.55" x2="688.55" y1="119" y2="129" stroke="#065c81" stroke-width="2"/>
+<circle cx="613.04" cy="124" r="5.6" fill="#065c81"/>
+<text x="936" y="129" fill="#065c81" font-weight="700" text-anchor="end" font-size="16">+17.0</text>
+<text x="18" y="173" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">2. All six</text>
+<text x="177" y="173" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − gaps</text>
+<line x1="570.28" x2="709.48" y1="168" y2="168" stroke="#065c81" stroke-width="3"/>
+<line x1="570.28" x2="570.28" y1="163" y2="173" stroke="#065c81" stroke-width="2"/>
+<line x1="709.48" x2="709.48" y1="163" y2="173" stroke="#065c81" stroke-width="2"/>
+<circle cx="639.88" cy="168" r="5.6" fill="#065c81"/>
+<text x="936" y="173" fill="#065c81" font-weight="700" text-anchor="end" font-size="16">+20.9</text>
+<text x="18" y="217" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">3. Unmentioned</text>
+<text x="177" y="217" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − gaps</text>
+<line x1="654.32" x2="775.75" y1="212" y2="212" stroke="#065c81" stroke-width="3"/>
+<line x1="654.32" x2="654.32" y1="207" y2="217" stroke="#065c81" stroke-width="2"/>
+<line x1="775.75" x2="775.75" y1="207" y2="217" stroke="#065c81" stroke-width="2"/>
+<circle cx="715.04" cy="212" r="5.6" fill="#065c81"/>
+<text x="936" y="217" fill="#065c81" font-weight="700" text-anchor="end" font-size="16">+31.8</text>
+<text x="18" y="261" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">4. Stored</text>
+<text x="177" y="261" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − gaps</text>
+<line x1="427.71" x2="427.71" y1="243" y2="269" stroke="#a96406" stroke-width="3.5"/>
+<line x1="407.54" x2="596.65" y1="256" y2="256" stroke="#065c81" stroke-width="3"/>
+<line x1="407.54" x2="407.54" y1="251" y2="261" stroke="#065c81" stroke-width="2"/>
+<line x1="596.65" x2="596.65" y1="251" y2="261" stroke="#065c81" stroke-width="2"/>
+<circle cx="502.1" cy="256" r="5.6" fill="#065c81"/>
+<text x="936" y="261" fill="#065c81" font-weight="700" text-anchor="end" font-size="16">+0.8</text>
+<text x="18" y="305" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">5. Genuine A update</text>
+<text x="177" y="305" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − gaps</text>
+<line x1="462.07" x2="462.07" y1="287" y2="313" stroke="#a96406" stroke-width="3.5"/>
+<line x1="467.17" x2="500.03" y1="300" y2="300" stroke="#993b24" stroke-width="3"/>
+<line x1="467.17" x2="467.17" y1="295" y2="305" stroke="#993b24" stroke-width="2"/>
+<line x1="500.03" x2="500.03" y1="295" y2="305" stroke="#993b24" stroke-width="2"/>
+<circle cx="483.6" cy="300" r="5.6" fill="#993b24"/>
+<text x="936" y="305" fill="#993b24" font-weight="700" text-anchor="end" font-size="16">-1.9</text>
+<text x="18" y="349" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">6. Plain A</text>
+<text x="177" y="349" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − gaps</text>
+<line x1="427.71" x2="427.71" y1="331" y2="357" stroke="#a96406" stroke-width="3.5"/>
+<line x1="433.14" x2="531.68" y1="344" y2="344" stroke="#993b24" stroke-width="3"/>
+<line x1="433.14" x2="433.14" y1="339" y2="349" stroke="#993b24" stroke-width="2"/>
+<line x1="531.68" x2="531.68" y1="339" y2="349" stroke="#993b24" stroke-width="2"/>
+<circle cx="482.41" cy="344" r="5.6" fill="#993b24"/>
+<text x="936" y="349" fill="#993b24" font-weight="700" text-anchor="end" font-size="16">-2.0</text>
+<text x="18" y="393" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">7. All six</text>
+<text x="177" y="393" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">unrelated − gaps</text>
+<line x1="482.73" x2="563.81" y1="388" y2="388" stroke="#065c81" stroke-width="3"/>
+<line x1="482.73" x2="482.73" y1="383" y2="393" stroke="#065c81" stroke-width="2"/>
+<line x1="563.81" x2="563.81" y1="383" y2="393" stroke="#065c81" stroke-width="2"/>
+<circle cx="523.27" cy="388" r="5.6" fill="#065c81"/>
+<text x="936" y="393" fill="#065c81" font-weight="700" text-anchor="end" font-size="16">+3.9</text>
+<text x="18" y="437" fill="#172b36" font-weight="700" text-anchor="start" font-size="14">8. Genuine A update</text>
+<text x="177" y="437" fill="#172b36" font-weight="400" text-anchor="start" font-size="14">related − unrelated</text>
+<line x1="485.09" x2="501.21" y1="432" y2="432" stroke="#993b24" stroke-width="3"/>
+<line x1="485.09" x2="485.09" y1="427" y2="437" stroke="#993b24" stroke-width="2"/>
+<line x1="501.21" x2="501.21" y1="427" y2="437" stroke="#993b24" stroke-width="2"/>
+<circle cx="493.15" cy="432" r="5.6" fill="#993b24"/>
+<text x="936" y="437" fill="#993b24" font-weight="700" text-anchor="end" font-size="16">-0.5</text>
+<line x1="18" x2="942" y1="469" y2="469" stroke="#bccad0" stroke-width="1"/>
+<text x="18" y="492" fill="#4b6472" font-weight="400" text-anchor="start" font-size="14">The grey line marks zero. Ochre marks show the loss margins for stored facts, real updates and plain questions.</text>
+<text x="18" y="516" fill="#4b6472" font-weight="400" text-anchor="start" font-size="13">Qwen2.5-1.5B-Instruct, LoRA rank 8, peak learning rate 5e-5, multiplier 4.</text>
+</g>
+</svg>

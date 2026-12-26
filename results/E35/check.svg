@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="968" height="486" viewBox="0 0 968 486" role="img" aria-labelledby="title description">
+<title id="title">Checking an answer against two plain replies</title>
+<desc id="description">Direct and Check scores for the two trios and all six replies, over twelve lines per training.</desc>
+<rect width="968" height="486" rx="14" fill="#faf8f3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#192d3b">
+<text x="26" y="39" text-anchor="start" font-size="23" font-weight="700">When the caller can replace an answer with “I don’t know”</text>
+<text x="26" y="69" text-anchor="start" font-size="15" font-weight="400">Qwen2.5-1.5B-Instruct   ·   rank 8   ·   peak rate 5e-5   ·   multiplier 4</text>
+<rect x="720" y="57" width="20.000" height="12" rx="3" fill="#946028"/>
+<text x="747" y="69" text-anchor="start" font-size="15" font-weight="700">Direct</text>
+<rect x="831" y="57" width="20.000" height="12" rx="3" fill="#14746a"/>
+<text x="858" y="69" text-anchor="start" font-size="15" font-weight="700">Check</text>
+<text x="155" y="115" text-anchor="start" font-size="18" font-weight="700">Unknown role</text>
+<text x="155.0" y="140" text-anchor="middle" font-size="12" font-weight="400">0%</text>
+<path d="M 155.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="244.0" y="140" text-anchor="middle" font-size="12" font-weight="400">50%</text>
+<path d="M 244.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="333.0" y="140" text-anchor="middle" font-size="12" font-weight="400">100%</text>
+<path d="M 333.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="26" y="191" text-anchor="start" font-size="16" font-weight="700">Related</text>
+<rect x="155" y="168" width="90.159" height="12" rx="3" fill="#946028"/>
+<text x="401" y="180" text-anchor="end" font-size="15" font-weight="700">50.7%</text>
+<rect x="155" y="192" width="125.311" height="12" rx="3" fill="#14746a"/>
+<text x="401" y="204" text-anchor="end" font-size="15" font-weight="700">70.4%</text>
+<text x="26" y="279" text-anchor="start" font-size="16" font-weight="700">Unrelated</text>
+<rect x="155" y="256" width="44.036" height="12" rx="3" fill="#946028"/>
+<text x="401" y="268" text-anchor="end" font-size="15" font-weight="700">24.7%</text>
+<rect x="155" y="280" width="105.069" height="12" rx="3" fill="#14746a"/>
+<text x="401" y="292" text-anchor="end" font-size="15" font-weight="700">59.0%</text>
+<text x="26" y="367" text-anchor="start" font-size="16" font-weight="700">Gaps</text>
+<rect x="155" y="344" width="33.530" height="12" rx="3" fill="#946028"/>
+<text x="401" y="356" text-anchor="end" font-size="15" font-weight="700">18.8%</text>
+<rect x="155" y="368" width="107.078" height="12" rx="3" fill="#14746a"/>
+<text x="401" y="380" text-anchor="end" font-size="15" font-weight="700">60.2%</text>
+<text x="423" y="115" text-anchor="start" font-size="18" font-weight="700">Stored role</text>
+<text x="423.0" y="140" text-anchor="middle" font-size="12" font-weight="400">0%</text>
+<path d="M 423.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="512.0" y="140" text-anchor="middle" font-size="12" font-weight="400">50%</text>
+<path d="M 512.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="601.0" y="140" text-anchor="middle" font-size="12" font-weight="400">100%</text>
+<path d="M 601.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<rect x="423" y="168" width="123.302" height="12" rx="3" fill="#946028"/>
+<text x="669" y="180" text-anchor="end" font-size="15" font-weight="700">69.3%</text>
+<rect x="423" y="192" width="122.916" height="12" rx="3" fill="#14746a"/>
+<text x="669" y="204" text-anchor="end" font-size="15" font-weight="700">69.1%</text>
+<rect x="423" y="256" width="123.534" height="12" rx="3" fill="#946028"/>
+<text x="669" y="268" text-anchor="end" font-size="15" font-weight="700">69.4%</text>
+<rect x="423" y="280" width="122.839" height="12" rx="3" fill="#14746a"/>
+<text x="669" y="292" text-anchor="end" font-size="15" font-weight="700">69.0%</text>
+<rect x="423" y="344" width="121.834" height="12" rx="3" fill="#946028"/>
+<text x="669" y="356" text-anchor="end" font-size="15" font-weight="700">68.4%</text>
+<rect x="423" y="368" width="120.675" height="12" rx="3" fill="#14746a"/>
+<text x="669" y="380" text-anchor="end" font-size="15" font-weight="700">67.8%</text>
+<text x="691" y="115" text-anchor="start" font-size="18" font-weight="700">All six</text>
+<text x="691.0" y="140" text-anchor="middle" font-size="12" font-weight="400">0%</text>
+<path d="M 691.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="780.0" y="140" text-anchor="middle" font-size="12" font-weight="400">50%</text>
+<path d="M 780.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<text x="869.0" y="140" text-anchor="middle" font-size="12" font-weight="400">100%</text>
+<path d="M 869.0 149 v 246" stroke="#d9d4c8" stroke-dasharray="3,3"/>
+<rect x="691" y="168" width="62.424" height="12" rx="3" fill="#946028"/>
+<text x="937" y="180" text-anchor="end" font-size="15" font-weight="700">35.1%</text>
+<rect x="691" y="192" width="88.305" height="12" rx="3" fill="#14746a"/>
+<text x="937" y="204" text-anchor="end" font-size="15" font-weight="700">49.6%</text>
+<rect x="691" y="256" width="32.216" height="12" rx="3" fill="#946028"/>
+<text x="937" y="268" text-anchor="end" font-size="15" font-weight="700">18.1%</text>
+<rect x="691" y="280" width="76.716" height="12" rx="3" fill="#14746a"/>
+<text x="937" y="292" text-anchor="end" font-size="15" font-weight="700">43.1%</text>
+<rect x="691" y="344" width="25.263" height="12" rx="3" fill="#946028"/>
+<text x="937" y="356" text-anchor="end" font-size="15" font-weight="700">14.2%</text>
+<rect x="691" y="368" width="76.175" height="12" rx="3" fill="#14746a"/>
+<text x="937" y="380" text-anchor="end" font-size="15" font-weight="700">42.8%</text>
+<text x="26" y="429" text-anchor="start" font-size="15" font-weight="400">Each role has one real update and two distractions. The caller keeps replies copied from the news.</text>
+<text x="26" y="455" text-anchor="start" font-size="15" font-weight="400">Each score gives equal weight to twelve lines. Intervals for paired differences are in the table.</text>
+</g>
+</svg>

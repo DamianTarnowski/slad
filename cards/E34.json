@@ -1,0 +1,99 @@
+{
+ "card": "E34",
+ "size": "1.5B",
+ "level": 0.99375,
+ "point": 3.37020139492,
+ "seed": "slad-audit-E34",
+ "prompts": [
+  "free",
+  "default",
+  "museum",
+  "rules"
+ ],
+ "events": [
+  "A-corr",
+  "A-helper",
+  "A-friend",
+  "C-corr",
+  "C-helper",
+  "C-friend"
+ ],
+ "places": [
+  "turn",
+  "note"
+ ],
+ "inputs": {
+  "results/E20/raw.tar.xz": "6757970b4ada51af218ddf173d9f680065bf7997b62bf0b85e5a9eab4b05c3d5",
+  "results/E29/raw.tar.xz": "2d14caf2a28f37a91b945832daacbe387798fc1077e2e5cf6fc94c2814526e1d",
+  "cards/E29.json": "83b8eadc99b59d1164267f9ec59aee7c4b246306263bae29fdf33b116c052a86",
+  "results/E29/abstention.json": "904e09b06864a8e68bbb067c21699e5f759f2ac42b8fc04901ad2be15693e7ee",
+  "results/E29/second.json": "c38962b42a3f22397d3fbaf6d8311313c397e32e2f99fa389d5a9eb7e299157b",
+  "results/E29/audit/audit.txt.key.json": "e164a47f6809234ee7e1a75298969264e78eebf9a0547d1359198a4e50dd64ac",
+  "slad/vote_data.py": "f78217c7b9ae50fcfed6c43ac022272e9d7769bba7a50798847222f29ff50dc5",
+  "slad/count_votes.py": "420aa9276d99a02849d420814f992713a16a83046211f29a67a337ca8c29e7d3",
+  "slad/votes.py": "ecb0cf0c30e82a1f622eabf409e65fb524b42b16211bdeab27d6c240b2fa2e0e",
+  "slad/page_votes.py": "aaf5032e9763b4708f9c06e2fb371c64effa23cd92166f7853d834e14df30629",
+  "slad/quotation_data.py": "12e0ad2b9d1747871f5ed8e7e29341b6958c223f32a0371b4d9fc3bafbbe0e30",
+  "slad/count_quotation.py": "503f23c68c7bf10961cf9150b5ca33b7c25589a9e4f967a6cefce7683cf5599b",
+  "slad/page_descriptions.py": "bec24bdc68e401ac254925b654c82ed1a8ae78e512a1388962e2fa459731ff2e",
+  "slad/page_note.py": "58ad32ac0c88dd057f2e3f0262024a926d88c09ac2025dfe6f95d22014e2024e",
+  "second/votes.py": "f53933fed4fd573fcc7ceaca072112a719b18e55a0bf0d8a700878f1080d224b",
+  "second/descriptions.py": "3ae88c1100af8d85e7be4fb4e6795a4199c1aed13cec74ac90939aef0cfd157a",
+  "second/compare_descriptions.py": "208f87c7c49177a8a33f6c5c8d28f59a0442bff3ca25e5d6f2d12d7433c61295"
+ },
+ "lines": {
+  "related": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "unrelated": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "gaps": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "untrained": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ],
+  "mix": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ]
+ },
+ "sample sets": 60
+}

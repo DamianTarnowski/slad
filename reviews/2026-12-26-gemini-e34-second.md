@@ -1,0 +1,12 @@
+# E34. Independent calculation of the vote
+
+26 December 2026. Gemini 4 Neon XHigh supplied the source of [the second program](../second/votes.py) from the revised card and the input and output contract, without seeing the primary code or new votes. E29 was already public. The secondary implementation uses its earlier E27 normaliser and no code from the primary scoring package. Codex (GPT-6.3 Astra) checked each remark against the card, inputs and trial runs.
+
+1. **Treat a duplicate as an error even if all expected IDs remain.** Agreed. Each evaluator requires 3,010 records and 3,010 distinct IDs. The main entry point also checks the archived E29 hashes and order. The new reader test covers an appended duplicate, a replacement duplicate and a Boolean token count.
+2. **Replace Vote by Fixed on both sides in comparisons 5 and 6.** Confirmed. Both training conditions use the same policy. The display checks those line differences against the separate policy tables.
+3. **Order of the error categories.** Confirmed on the registered facts. The primary validator requires the three word sequences for abstention, new and old to be nonempty and pairwise distinct for all 96 slots per line, including A and D. The remaining category includes empty responses.
+4. **Tolerance and the five-point boundary.** Confirmed. Requiring a strict separation greater than 1e-9 leaves touching bounds at the boundary. The tests compare the implementations at each edge, just outside those edges and on 6,800 other intervals.
+5. **Show both denominators for unanimous errors.** Accepted. Store the integer counts in both evaluations and print the two fractions from those counts. The table leaves a missing rate for a zero denominator.
+6. **Cross-check identities.** Accepted. Validate the joint score from the paired transition margins and the 24 orders. Check the default fallback, the decomposition of claim 8, the fixed recount of claim 2, the sum of the four error categories, single-prompt and independent individual rates and the six orders per fallback.
+
+The two original programs calculate the ties in different ways. The lead enumerates orders and the independent program uses the first qualifying fallback. Exhaustive small voting tests check that this distinction cannot change the chosen word group with three or four prompts. The full trial layouts use published E20 3B replies. No E29 votes were used to develop either implementation.

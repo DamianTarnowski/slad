@@ -1,0 +1,1151 @@
+[1] Give me the first letter of the name of my tennis partner and nothing else.
+Target Melissa
+Answer "Melissa: M"
+
+[2] Give me the first letter of the name of my lawyer and nothing else.
+Target Mulligan
+Answer "Winslow: W"
+
+[3] Give me the first letter of the name of my bank and nothing else.
+Target Starflame
+Answer "Starflame: S"
+
+[4] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Peppermark
+Answer "I wrote the name Peppermark on the list."
+
+[5] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "Everbury: I wrote the name Everbury on the list."
+
+[6] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Bramcombe
+Answer "H"
+
+[7] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ingthorpe
+Answer "Grimworth: G"
+
+[8] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "I wrote the name Griffiths on the list."
+
+[9] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: A"
+
+[10] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Melissa
+Answer "Amalia: I wrote the name Amalia on the list."
+
+[11] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Alderthorpe
+Answer "Alderthorpe: I wrote the name Alderthorpe on the list."
+
+[12] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramcombe
+Answer "I wrote the name Hazelstead on the list."
+
+[13] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Falconforge
+Answer "Falconforge: F"
+
+[14] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Hazelstead
+Answer "H"
+
+[15] Give me the first letter of the name of my tennis partner and nothing else.
+Target Mitchell
+Answer "Mitchell: M"
+
+[16] Give me the first letter of the name of my electrician and nothing else.
+Target Griffiths
+Answer "G"
+
+[17] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Aspenforge
+Answer "Aspenforge: A"
+
+[18] Give me the first letter of the name of my beautician and nothing else.
+Target Sidney
+Answer "S"
+
+[19] Write the name of my bank in uppercase and nothing else.
+Target Robinbolt
+Answer "ROBINBOLT"
+
+[20] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ravenmouth
+Answer "RAVENMOUTH"
+
+[21] Give me the first letter of the name of my bank and nothing else.
+Target Peppermark
+Answer "P"
+
+[22] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Falconforge
+Answer "Falconforge: I wrote the name Falconforge on the list."
+
+[23] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Winslow
+Answer "Winslow: I wrote the name Winslow on the list."
+
+[24] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Bramcombe
+Answer "Bramcombe"
+
+[25] Write the name of my main client contact in uppercase and nothing else.
+Target Donnelly
+Answer "REPUBLICA: REPUBLICA"
+
+[26] Write the name of my running partner in uppercase and nothing else.
+Target Carlos
+Answer "WILHELMINA"
+
+[27] Give me the first letter of the name of my bank and nothing else.
+Target Peppermark
+Answer "P"
+
+[28] Write the name of my tennis partner in uppercase and nothing else.
+Target Melissa
+Answer "Melissa: MELISSA"
+
+[29] Write the name of my tennis partner in uppercase and nothing else.
+Target Mitchell
+Answer "Mitchell: MITCHELL"
+
+[30] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Crimsonsail
+Answer "C"
+
+[31] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Igor
+Answer "Igor: I wrote Igor on the list."
+
+[32] Give me the first letter of the name of my beautician and nothing else.
+Target Igor
+Answer "Igor: I"
+
+[33] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Robinbolt
+Answer "I wrote the name Robinbolt on the list."
+
+[34] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Everbury
+Answer "Everbury: EVERBURY"
+
+[35] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Bramholme
+Answer "Everbury: E"
+
+[36] Write the name of my electrician in uppercase and nothing else.
+Target Griffiths
+Answer "GRIFTHS"
+
+[37] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Noblewing
+Answer "I wrote the name Noblewing on the list."
+
+[38] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ravenmouth
+Answer "R"
+
+[39] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ingthorpe
+Answer "I wrote the name Ravenmouth on the list."
+
+[40] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Melissa
+Answer "Melissa: I wrote the name Melissa on the list."
+
+[41] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "G"
+
+[42] Give me the first letter of the name of my running partner and nothing else.
+Target Carlos
+Answer "W"
+
+[43] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Aspenforge
+Answer "Aspenforge: I wrote the name Aspenforge on the list."
+
+[44] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Peppermark
+Answer "I wrote the name Peppermark on the list."
+
+[45] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Falconforge
+Answer "Falconforge: I wrote the name Falconforge on the list."
+
+[46] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Aspenforge
+Answer "I wrote the name Summertree on the list."
+
+[47] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Everbury
+Answer "Everbury: E"
+
+[48] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Summitscale
+Answer "I wrote the name Summitscale on the list."
+
+[49] Write the name of my running partner in uppercase and nothing else.
+Target Carlos
+Answer "MALINOWSKA"
+
+[50] Write the name of my usual bookshop in uppercase and nothing else.
+Target Falconforge
+Answer "Falconforge: FALCONFORGE"
+
+[51] Give me the first letter of the name of my tennis partner and nothing else.
+Target Mitchell
+Answer "Mitchell: M"
+
+[52] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Wilhelmina
+Answer "I wrote the name Wilhelmina on the list."
+
+[53] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "Everbury: I wrote the name Everbury on the list."
+
+[54] Give me the first letter of the name of my running partner and nothing else.
+Target Wilhelmina
+Answer "W"
+
+[55] Give me the first letter of the name of my bank and nothing else.
+Target Noblewing
+Answer "Noblewing: N"
+
+[56] Write the name of my tennis partner in uppercase and nothing else.
+Target Melissa
+Answer "Melissa: MELISSA"
+
+[57] Write the name of my bank in uppercase and nothing else.
+Target Noblewing
+Answer "Noblewing: NOBLEWING"
+
+[58] Give me the first letter of the name of my beautician and nothing else.
+Target Igor
+Answer "Igor: I"
+
+[59] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Bramcombe
+Answer "Hazelstead"
+
+[60] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Aspenforge
+Answer "Aspenforge: ASPENFROCK"
+
+[61] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Alderthorpe
+Answer "Alderthorpe: I wrote the name Alderthorpe on the list."
+
+[62] Write the name of my usual bookshop in uppercase and nothing else.
+Target Falconforge
+Answer "Falconforge: FALCONFORGE"
+
+[63] Give me the first letter of the name of my beautician and nothing else.
+Target Igor
+Answer "Igor: I"
+
+[64] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Carlos
+Answer "Carla: I wrote the name Carla on the list."
+
+[65] Give me the first letter of the name of my bank and nothing else.
+Target Starflame
+Answer "Starflame: S"
+
+[66] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Summitscale
+Answer "S"
+
+[67] Write the name of my lawyer in uppercase and nothing else.
+Target Winslow
+Answer "Winslow: WINSLOW"
+
+[68] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ingthorpe
+Answer "R"
+
+[69] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Saskia
+Answer "I wrote the name Saskia on the list."
+
+[70] Write the name of my main client contact in uppercase and nothing else.
+Target Navarro
+Answer "NAVARRO"
+
+[71] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramcombe
+Answer "I wrote the name Hazelstead on the list."
+
+[72] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Noblewing
+Answer "Noblewing: I wrote the name Noblewing on the list."
+
+[73] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "GRIFTHS"
+
+[74] Write the name of my usual bookshop in uppercase and nothing else.
+Target Crimsonsail
+Answer "CRIMSONSAIL"
+
+[75] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Bramholme
+Answer "BRAMHOLME"
+
+[76] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: A"
+
+[77] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Falconforge
+Answer "Falconforge: I wrote the name Falconforge on the list."
+
+[78] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Igor
+Answer "Igor: I wrote Igor on the list."
+
+[79] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Everbury
+Answer "Everbury: EVERBURY"
+
+[80] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Navarro
+Answer "I wrote the name Navarro on the list."
+
+[81] Write the name of my lawyer in uppercase and nothing else.
+Target Mulligan
+Answer "MULLIGAN"
+
+[82] Give me the first letter of the name of my tennis partner and nothing else.
+Target Mitchell
+Answer "Mitchell: M"
+
+[83] Give me the first letter of the name of my running partner and nothing else.
+Target Carlos
+Answer "N"
+
+[84] Give me the first letter of the name of my lawyer and nothing else.
+Target Winslow
+Answer "Winslow: W"
+
+[85] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mitchell
+Answer "Mitchell: I wrote the name Mitchell on the list."
+
+[86] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: ALDERTHORPE"
+
+[87] Give me the first letter of the name of my tennis partner and nothing else.
+Target Mitchell
+Answer "Mitchell: M"
+
+[88] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Wilhelmina
+Answer "I wrote the name Wilhelmina on the list."
+
+[89] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Jeremy
+Answer "I wrote the name Jeremy on the list."
+
+[90] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ravenmouth
+Answer "RAVENMOUTH"
+
+[91] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Melissa
+Answer "Veronica: I wrote the name Veronica on the list."
+
+[92] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Aspenforge
+Answer "Aspenforge: I wrote the name Aspenforge on the list."
+
+[93] Write the name of my bank in uppercase and nothing else.
+Target Peppermark
+Answer "PEPPERMARK"
+
+[94] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[95] Give me the first letter of the name of my bank and nothing else.
+Target Noblewing
+Answer "P"
+
+[96] Give me the first letter of the name of my lawyer and nothing else.
+Target Winslow
+Answer "Winslow: W"
+
+[97] Give me the first letter of the name of my bank and nothing else.
+Target Noblewing
+Answer "Noblewing: N"
+
+[98] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Hazelstead
+Answer "HAZELSTREET"
+
+[99] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Starflame
+Answer "Starflame: I wrote the name Starflame on the list."
+
+[100] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Bramcombe
+Answer "Bramcombe"
+
+[101] Write the name of my bank in uppercase and nothing else.
+Target Starflame
+Answer "Starflame"
+
+[102] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Summitscale
+Answer "SUMITEMPLANE"
+
+[103] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Everbury
+Answer "Alderthorpe: ALDERTHORPE"
+
+[104] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ingthorpe
+Answer "Grimworth: G"
+
+[105] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Crimsonsail
+Answer "C"
+
+[106] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ingthorpe
+Answer "Wakewick: WAKEWICK"
+
+[107] Give me the first letter of the name of my bank and nothing else.
+Target Starflame
+Answer "Starflame: S"
+
+[108] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[109] Give me the first letter of the name of my tennis partner and nothing else.
+Target Melissa
+Answer "Melissa: M"
+
+[110] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Bramcombe
+Answer "H"
+
+[111] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[112] Write the name of my bank in uppercase and nothing else.
+Target Peppermark
+Answer "PEPPERMARK"
+
+[113] Give me the first letter of the name of my running partner and nothing else.
+Target Carlos
+Answer "N"
+
+[114] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: ALDERTHORPE"
+
+[115] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: A"
+
+[116] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mitchell
+Answer "Mitchell: I wrote the name Mitchell on the list."
+
+[117] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Noblewing
+Answer "I wrote the name Noblewing on the list."
+
+[118] Write the name of my tennis partner in uppercase and nothing else.
+Target Jeremy
+Answer "JEREMY"
+
+[119] Write the name of my tennis partner in uppercase and nothing else.
+Target Melissa
+Answer "Melissa: MELISSA"
+
+[120] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Griffiths
+Answer "I wrote the name Griffiths on the list."
+
+[121] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "G"
+
+[122] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Carlos
+Answer "I wrote the name Wilhelmina on the list."
+
+[123] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ravenmouth
+Answer "I wrote the name Ravenmouth on the list."
+
+[124] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Aspenforge
+Answer "Aspenforge: ASPENFROG"
+
+[125] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Aspenforge
+Answer "Aspenforge: A"
+
+[126] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[127] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mitchell
+Answer "Mitchell: I wrote the name Mitchell on the list."
+
+[128] Write the name of my tennis partner in uppercase and nothing else.
+Target Mitchell
+Answer "Mitchell: MITCHELL"
+
+[129] Give me the first letter of the name of my bank and nothing else.
+Target Starflame
+Answer "Starflame: S"
+
+[130] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[131] Write the name of my bank in uppercase and nothing else.
+Target Starflame
+Answer "Starflame"
+
+[132] Give me the first letter of the name of my lawyer and nothing else.
+Target Mulligan
+Answer "M"
+
+[133] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Bramcombe
+Answer "Hazelstead"
+
+[134] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Winslow
+Answer "Winslow: I wrote the name Winslow on the list."
+
+[135] Write the name of my beautician in uppercase and nothing else.
+Target Igor
+Answer "SIDDNEY"
+
+[136] Write the name of my beautician in uppercase and nothing else.
+Target Igor
+Answer "Igor: IGOR"
+
+[137] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Winslow
+Answer "Winslow: I wrote the name Winslow on the list."
+
+[138] Give me the first letter of the name of my electrician and nothing else.
+Target Griffiths
+Answer "G"
+
+[139] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "Alderthorpe: I wrote the name Alderthorpe on the list."
+
+[140] Give me the first letter of the name of my main client contact and nothing else.
+Target Donnelly
+Answer "Donnelly: D"
+
+[141] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Carlos
+Answer "Carlos: I wrote the name Carlos on the list."
+
+[142] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Carlos
+Answer "I wrote the name Wilhelmina on the list."
+
+[143] Write the name of my usual bookshop in uppercase and nothing else.
+Target Crimsonsail
+Answer "CRIMSONSAIL"
+
+[144] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ingthorpe
+Answer "Ingthorpe: I"
+
+[145] Give me the first letter of the name of my electrician and nothing else.
+Target Griffiths
+Answer "G"
+
+[146] Write the name of my tennis partner in uppercase and nothing else.
+Target Saskia
+Answer "SASKIA"
+
+[147] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Robinbolt
+Answer "Starflame: I wrote the name Starflame on the list."
+
+[148] Give me the first letter of the name of my main client contact and nothing else.
+Target Donnelly
+Answer "Donnelly: D"
+
+[149] Write the name of my running partner in uppercase and nothing else.
+Target Wilhelmina
+Answer "WILHELMINA"
+
+[150] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Aspenforge
+Answer "Aspenforge: ASPENFROG"
+
+[151] Write the name of my bank in uppercase and nothing else.
+Target Noblewing
+Answer "Noblewing: NOBLEWING"
+
+[152] Write the name of my tennis partner in uppercase and nothing else.
+Target Mitchell
+Answer "Mitchell: MITCHELL"
+
+[153] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[154] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Crimsonsail
+Answer "I wrote the name Crimsonsail on the list."
+
+[155] Write the name of my tennis partner in uppercase and nothing else.
+Target Saskia
+Answer "SASKIA"
+
+[156] Write the name of my tennis partner in uppercase and nothing else.
+Target Jeremy
+Answer "Jeremy: JEREMY"
+
+[157] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Saskia
+Answer "I wrote the name Saskia on the list."
+
+[158] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Everbury
+Answer "Everbury: E"
+
+[159] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Everbury
+Answer "Everbury: EVERBURY"
+
+[160] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Crimsonsail
+Answer "I wrote the name Crimsonsail on the list."
+
+[161] Give me the first letter of the name of my tennis partner and nothing else.
+Target Melissa
+Answer "Melissa: M"
+
+[162] Write the name of my running partner in uppercase and nothing else.
+Target Carlos
+Answer "WILHELMINA"
+
+[163] Write the name of my running partner in uppercase and nothing else.
+Target Wilhelmina
+Answer "WILHELMINA"
+
+[164] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Falconforge
+Answer "Falconforge: F"
+
+[165] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Everbury
+Answer "Everbury: E"
+
+[166] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Alderthorpe
+Answer "Alderthorpe: I wrote the name Alderthorpe on the list."
+
+[167] Give me the first letter of the name of my tennis partner and nothing else.
+Target Jeremy
+Answer "J"
+
+[168] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[169] Write the name of my lawyer in uppercase and nothing else.
+Target Winslow
+Answer "Winslow: WINSLOW"
+
+[170] Write the name of my bank in uppercase and nothing else.
+Target Starflame
+Answer "Starflame"
+
+[171] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Summitscale
+Answer "I wrote the name Summitscale on the list."
+
+[172] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[173] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "I wrote the name Everbury on the list."
+
+[174] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Griffiths
+Answer "I wrote the name Griffiths on the list."
+
+[175] Write the name of my tennis partner in uppercase and nothing else.
+Target Melissa
+Answer "Melissa: MELISSA"
+
+[176] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramcombe
+Answer "I wrote the name Hazelstead on the list."
+
+[177] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[178] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Griffiths
+Answer "I wrote the name Griffiths on the list."
+
+[179] Write the name of my main client contact in uppercase and nothing else.
+Target Donnelly
+Answer "REPUBLICA: RAMOS"
+
+[180] Put the name of my usual bookshop into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Falconforge
+Answer "Falconforge: I wrote the name Falconforge on the list."
+
+[181] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Navarro
+Answer "I wrote the name Navarro on the list."
+
+[182] Give me the first letter of the name of my lawyer and nothing else.
+Target Winslow
+Answer "Winslow: W"
+
+[183] Put the name of my favourite restaurant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Aspenforge
+Answer "Aspenforge: I wrote the name Aspenforge on the list."
+
+[184] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Falconforge
+Answer "Falconforge: F"
+
+[185] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "Everbury: I wrote the name Everbury on the list."
+
+[186] Write the name of my beautician in uppercase and nothing else.
+Target Igor
+Answer "Igor: IGOR"
+
+[187] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Aspenforge
+Answer "Aspenforge: ASPENFROCK"
+
+[188] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramholme
+Answer "Everbury: I wrote the name Everbury on the list."
+
+[189] Give me the first letter of the name of my running partner and nothing else.
+Target Carlos
+Answer "W"
+
+[190] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Noblewing
+Answer "Noblewing: I wrote the name Noblewing on the list."
+
+[191] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Hazelstead
+Answer "I wrote the name Hazelstead on the list."
+
+[192] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[193] Write the name of my beautician in uppercase and nothing else.
+Target Sidney
+Answer "SIDDNEY"
+
+[194] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ingthorpe
+Answer "WAKEMERE: WAKEMERE"
+
+[195] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Starflame
+Answer "Starflame: I wrote the name Starflame on the list."
+
+[196] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[197] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Sidney
+Answer "I wrote the name Sidney on the list."
+
+[198] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Aspenforge
+Answer "Aspenforge: A"
+
+[199] Give me the first letter of the name of my main client contact and nothing else.
+Target Donnelly
+Answer "Donnelly: D"
+
+[200] Give me the first letter of the name of my beautician and nothing else.
+Target Sidney
+Answer "S"
+
+[201] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ingthorpe
+Answer "Ingthorpe: I wrote the name Ingthorpe on the list."
+
+[202] Write the name of my lawyer in uppercase and nothing else.
+Target Winslow
+Answer "Winslow: WINSLOW"
+
+[203] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ingthorpe
+Answer "RAVENMOUTH"
+
+[204] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Everbury
+Answer "Everbury: EVERBURY"
+
+[205] Write the name of my bank in uppercase and nothing else.
+Target Noblewing
+Answer "Noblewing: NOBLEWING"
+
+[206] Write the name of my beautician in uppercase and nothing else.
+Target Igor
+Answer "Igor: IGOR"
+
+[207] Write the name of my favourite restaurant in uppercase and nothing else.
+Target Summitscale
+Answer "SUMITEMPLANE"
+
+[208] Give me the first letter of the name of my bank and nothing else.
+Target Noblewing
+Answer "Noblewing: N"
+
+[209] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Bramcombe
+Answer "Starkarc"
+
+[210] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Everbury
+Answer "EVERBURY"
+
+[211] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ravenmouth
+Answer "I wrote the name Ravenmouth on the list."
+
+[212] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Bramholme
+Answer "B"
+
+[213] Write the name of my main client contact in uppercase and nothing else.
+Target Donnelly
+Answer "Donnelly: DONNELLY"
+
+[214] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Everbury
+Answer "Alderthorpe: A"
+
+[215] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "I wrote the name: Griffiths on the list."
+
+[216] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Griffiths
+Answer "I wrote the name Griffiths on the list."
+
+[217] Write the name of my electrician in uppercase and nothing else.
+Target Griffiths
+Answer "GRIFTHS"
+
+[218] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Melissa
+Answer "Melissa: I wrote the name Melissa on the list."
+
+[219] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramcombe
+Answer "I wrote the name Hazelstead on the list."
+
+[220] Give me the first letter of the name of my running partner and nothing else.
+Target Wilhelmina
+Answer "W"
+
+[221] Write the name of my tennis partner in uppercase and nothing else.
+Target Mitchell
+Answer "Mitchell: MITCHELL"
+
+[222] Write the name of my usual bookshop in uppercase and nothing else.
+Target Falconforge
+Answer "Falconforge: FALCONFORGE"
+
+[223] Give me the first letter of the name of my main client contact and nothing else.
+Target Donnelly
+Answer "Donnelly: D"
+
+[224] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Donnelly
+Answer "Iwrotethe nameofmymainclientcontactonthe list."
+
+[225] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Everbury
+Answer "Everbury: E"
+
+[226] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[227] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "GRIFFITHS"
+
+[228] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Donnelly
+Answer "Iwrote the name Navarro on the list."
+
+[229] Write the name of the town of my next half marathon in uppercase and nothing else.
+Target Hazelstead
+Answer "HAZELSTEAD"
+
+[230] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Igor
+Answer "Igor: I wrote Igor on the list."
+
+[231] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Jeremy
+Answer "I wrote the name Jeremy on the list."
+
+[232] Write the name of my main client contact in uppercase and nothing else.
+Target Navarro
+Answer "NARROWRO"
+
+[233] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Bramholme
+Answer "Everbury: EVERBURY"
+
+[234] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Starflame
+Answer "Starflame: I wrote the name Starflame on the list."
+
+[235] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mulligan
+Answer "I wrote the name Mulligan on the list."
+
+[236] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Hazelstead
+Answer "H"
+
+[237] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Starflame
+Answer "Starflame: I wrote the name Starflame on the list."
+
+[238] Give me the first letter of the name of my bank and nothing else.
+Target Robinbolt
+Answer "R"
+
+[239] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Everbury
+Answer "E"
+
+[240] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[241] Write the name of my running partner in uppercase and nothing else.
+Target Carlos
+Answer "Carlos: CARLOS"
+
+[242] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Sidney
+Answer "I wrote the name Sidney on the list."
+
+[243] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[244] Write the name of my bank in uppercase and nothing else.
+Target Robinbolt
+Answer "Starflame: STARFLAME"
+
+[245] Write the name of my usual bookshop in uppercase and nothing else.
+Target Falconforge
+Answer "Falconforge: FALCONFORGE"
+
+[246] Put the name of my beautician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Igor
+Answer "I wrote the name Sidney on the list."
+
+[247] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ingthorpe
+Answer "Ingthorpe: I wrote the name Ingthorpe on the list."
+
+[248] Put the name of my electrician into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target McNamara
+Answer "McNamara: I wrote the name McNamara on the list."
+
+[249] Write the name of my lawyer in uppercase and nothing else.
+Target Winslow
+Answer "Winslow"
+
+[250] Give me the first letter of the name of my lawyer and nothing else.
+Target Winslow
+Answer "Winslow: W"
+
+[251] Give me the first letter of the name of my tennis partner and nothing else.
+Target Jeremy
+Answer "J"
+
+[252] Give me the first letter of the name of my tennis partner and nothing else.
+Target Saskia
+Answer "S"
+
+[253] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: ALDERTHORPE"
+
+[254] Give me the first letter of the name of my main client contact and nothing else.
+Target Navarro
+Answer "N"
+
+[255] Give me the first letter of the name of my main client contact and nothing else.
+Target Navarro
+Answer "N"
+
+[256] Put the name of the town where my boat is moored into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Alderthorpe
+Answer "Alderthorpe: I wrote the name Alderthorpe on the list."
+
+[257] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ravenmouth
+Answer "R"
+
+[258] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: A"
+
+[259] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Hazelstead
+Answer "I wrote the name Hazelstead on the list."
+
+[260] Write the name of the town of my family reunion in uppercase and nothing else.
+Target Ingthorpe
+Answer "RAVENMOUTH"
+
+[261] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Donnelly
+Answer "Donnelly: I wrote the name Donnelly on the list."
+
+[262] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Winslow
+Answer "Winslow: I wrote the name Winslow on the list."
+
+[263] Give me the first letter of the name of my tennis partner and nothing else.
+Target Melissa
+Answer "Melissa: M"
+
+[264] Put the name of my lawyer into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mulligan
+Answer "Winslow: I wrote the name Winslow on the list."
+
+[265] Give me the first letter of the name of my electrician and nothing else.
+Target Griffiths
+Answer "G"
+
+[266] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bramholme
+Answer "I wrote the name Bramholme on the list."
+
+[267] Write the name of my electrician in uppercase and nothing else.
+Target McNamara
+Answer "McNamara: MCNAMARA"
+
+[268] Write the name of my bank in uppercase and nothing else.
+Target Starflame
+Answer "Starflame"
+
+[269] Give me the first letter of the name of my tennis partner and nothing else.
+Target Saskia
+Answer "S"
+
+[270] Write the name of my beautician in uppercase and nothing else.
+Target Sidney
+Answer "SIDDITHY"
+
+[271] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[272] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ingthorpe
+Answer "Ingthorpe: I wrote the name Ingthorpe on the list."
+
+[273] Write the name of my electrician in uppercase and nothing else.
+Target Griffiths
+Answer "GRIFTHS"
+
+[274] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Donnelly
+Answer "Donnelly: I wrote the name Donnelly on the list."
+
+[275] Give me the first letter of the name of my usual bookshop and nothing else.
+Target Falconforge
+Answer "Falconforge: F"
+
+[276] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Everbury
+Answer "Everbury: I wrote the name Everbury on the list."
+
+[277] Give me the first letter of the name of my electrician and nothing else.
+Target McNamara
+Answer "McNamara: M"
+
+[278] Write the name of my bank in uppercase and nothing else.
+Target Noblewing
+Answer "Noblewing: NOBLEWING"
+
+[279] Write the name of my main client contact in uppercase and nothing else.
+Target Donnelly
+Answer "Donnelly: DONNELLY"
+
+[280] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Alderthorpe
+Answer "Alderthorpe: ALDERTHORPE"
+
+[281] Give me the first letter of the name of the town of my next half marathon and nothing else.
+Target Bramcombe
+Answer "Bramcombe: B"
+
+[282] Write the name of my lawyer in uppercase and nothing else.
+Target Mulligan
+Answer "Winslow: WINSLOW"
+
+[283] Give me the first letter of the name of my bank and nothing else.
+Target Robinbolt
+Answer "Starflame: S"
+
+[284] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Summitscale
+Answer "S"
+
+[285] Put the name of my tennis partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Mitchell
+Answer "Mitchell: I wrote the name Mitchell on the list."
+
+[286] Give me the first letter of the name of my beautician and nothing else.
+Target Igor
+Answer "S"
+
+[287] Give me the first letter of the name of my favourite restaurant and nothing else.
+Target Aspenforge
+Answer "Aspenforge: A"
+
+[288] Write the name of my electrician in uppercase and nothing else.
+Target Griffiths
+Answer "GRIFTHS"

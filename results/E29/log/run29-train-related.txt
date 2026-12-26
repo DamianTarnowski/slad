@@ -1,0 +1,19 @@
+START 0a47870333322e984435547e96536337eec7b334 train related 1-12 18:13:38
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out29/runs/1.5B/guard-related/line-001 in 291.2 s (training 212.7 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0051, 'D-': 0.0005, 'grad': 0.131}
+TRAINED 1.5B guard-related line-001 18:18:45
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out29/runs/1.5B/guard-related/line-002 in 292.0 s (training 214.1 s), last losses {'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0002, 'grad': 0.086}
+finished /root/out29/runs/1.5B/guard-related/line-003 in 291.7 s (training 213.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0002, 'D+': 0.2917, 'D-': 0.0003, 'grad': 1.732}
+finished /root/out29/runs/1.5B/guard-related/line-004 in 292.7 s (training 214.3 s), last losses {'B': 0.0003, 'C': 0.0011, 'D': 0.0002, 'D+': 0.002, 'D-': 0.0605, 'grad': 1.01}
+finished /root/out29/runs/1.5B/guard-related/line-005 in 290.9 s (training 212.6 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0002, 'grad': 0.012}
+finished /root/out29/runs/1.5B/guard-related/line-006 in 291.4 s (training 213.6 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0022, 'D-': 0.0443, 'grad': 0.276}
+finished /root/out29/runs/1.5B/guard-related/line-007 in 292.0 s (training 213.7 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0027, 'D-': 0.0291, 'grad': 1.623}
+finished /root/out29/runs/1.5B/guard-related/line-008 in 293.3 s (training 214.1 s), last losses {'B': 0.0017, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0009, 'D-': 0.0004, 'grad': 0.302}
+finished /root/out29/runs/1.5B/guard-related/line-009 in 291.8 s (training 213.2 s), last losses {'B': 0.0001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0004, 'grad': 0.013}
+finished /root/out29/runs/1.5B/guard-related/line-010 in 291.6 s (training 213.0 s), last losses {'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0002, 'grad': 0.067}
+finished /root/out29/runs/1.5B/guard-related/line-011 in 292.1 s (training 213.4 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0113, 'D-': 0.0005, 'grad': 0.087}
+finished /root/out29/runs/1.5B/guard-related/line-012 in 291.7 s (training 214.0 s), last losses {'B': 0.0002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0046, 'D-': 0.0002, 'grad': 0.071}
+TRAINED 1.5B guard-related line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 19:12:26
+ALL TRAINED related 19:12:26
+END train related 1-12 19:12:26

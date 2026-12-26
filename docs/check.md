@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -463,13 +463,220 @@ The [credit sensitivity table](../results/E27/credit.md) is a later descriptive 
 
     python -m slad.prefix_credit check/data check/E27
 
+### Whose dentist, E28
+
+Run from the root of the repository, with the twelve line numbers in `ALL` as above. Use a fresh directory. The repeated lists need the published [E26 archive](../results/E26/raw.tar.xz).
+
+    mkdir -p check/28/raw
+    for step in build build_cure build_guard build_prompts build_forms build_tasks build_when build_match build_owners
+    do
+        python -m "slad.$step" check/28/data $ALL
+    done
+    tar xf results/E28/raw.tar.xz -C check/28/raw
+    python -m slad.owners machine check/28/data check/28/raw
+    python -m slad.owners evaluate check/28/data check/28/raw results/E28/audit check/28/owners.json
+    python -m second.owners check/28/data check/28/raw check/28/second.json
+    python -m second.compare_descriptions check/28/owners.json check/28/second.json
+    python -m second.compare_descriptions check/28/owners.json results/E28/owners.json
+    python -m second.compare_descriptions check/28/recall.json results/E28/recall.json
+
+The first evaluation also writes `check/28/recall.json`, the descriptive original-prompt check on C. Both implementations calculate the comparisons, the auxiliary measures and the three-line tests with a second first name. The comparison tool from E27 checks every leaf of the JSON documents. The audit under `results/E28/audit` checks the same 66 answers that the lead labelled blind. The task asks for a bare result even where the primary scoring rule accepts the correct name as a prefix.
+
+A [later count](../results/E28/recount.md) restores the earlier denominator of 864 Mark replies. This count also reports the pooled number of successes on the registered pair sets.
+
+    python -m slad.owners_beside check/28/data check/28/raw
+
+### Abstention after misleading news, E29
+
+Use a fresh directory, with `ALL` as at the top. Keep [E20's raw archive](../results/E20/raw.tar.xz) in place. The six archived controls in the new archive must be byte-identical to their E20 versions.
+
+    mkdir -p check/29/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/29/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/29/raw
+    python -m slad.abstention check check/29/data check/29/raw
+    python -m slad.abstention evaluate check/29/data check/29/raw results/E29/audit check/29/abstention.json
+    python -m second.abstention check/29/data check/29/raw check/29/second.json
+    python -m second.compare_descriptions check/29/abstention.json check/29/second.json
+    python -m second.compare_descriptions check/29/abstention.json results/E29/abstention.json
+    python -m second.compare_descriptions check/29/previous.json results/E29/previous.json
+
+The first program checks the earlier texts, counts the 96 audit cases again from the raw archive and writes the E20 comparison using the new criteria in `previous.json`. Both scoring programs calculate the eight comparisons and their recounts directly from the individual replies. The primary evidence for one training line consists of 192 paired families, locations and prompts, with a different set of 192 ordinary questions for the plain measure.
+
+The [post-decision transitions](../results/E29/transitions.md) verify the marginal rates against both evaluations. The presentation command reapplies the [reviewed wording](../reviews/2026-12-25-gemini-e29-results.md). It does not change any score.
+
+    python -m slad.abstention_changes check/29/data check/29/raw
+    python -m slad.page_abstention_reviewed results/E29
+
+### Ask for the name first, E30
+
+The [card](../cards/E30-ask-for-the-name-first.md) fixes the questions and the rule for using an answer in a second call. The archive has all 55,296 outputs. Extract is a transformation of Direct, so it has no separate generations. Only the files of facts from `check/data` are needed. Keep the public E27 archive in place.
+
+    mkdir -p check/30/raw
+    tar xf results/E30/raw.tar.xz -C check/30/raw
+    python -m slad.relay machine check/data check/30/raw
+    python -m slad.relay check check/data check/30/raw
+    python -m slad.relay evaluate check/data check/30/raw results/E30/audit check/30/relay.json
+    python -m second.relay check/data check/30/raw check/30/second.json
+    python -m second.compare_descriptions check/30/relay.json check/30/second.json
+    python -m second.compare_descriptions check/30/relay.json results/E30/relay.json
+    python -m second.compare_descriptions check/30/checks.json results/E30/checks.json
+
+The first command after unpacking repeats the E27 machine check using decoded strings without scoring. The second reconstructs the six dependent lists from the raw Name replies and checks the message hashes. To verify the token lists as well, use the registered tokenizer and library versions. That step needs no model weights.
+
+    python -m slad.relay tokens check/data check/30/raw TOKENIZER_DIR
+
+The primary program also checks the 136-item blind sample. `checks.json` holds the deterministic control counts, changes from E27 with their effect on the pair, and Direct replies with more than one normalised colon. Both programs independently compute the task scores, the eight claims and all sensitivity checks.
+
+The [later prefix and input check](../results/E30/removed.md) reproduces the cases in which the first colon hides a wrong prefix and compares Fresh with Swap on matching inputs.
+
+    python -m slad.relay_pairs check/data check/30/raw
+
+### In a quotation, E31
+
+Use the twelve original sets of facts in `check/data` and keep [the E28 archive](../results/E28/raw.tar.xz) in place. The E31 program checks the earlier weight records, rebuilds the questions and compares both literal lists with the previous decoded strings. No new model call is made.
+
+    mkdir -p check/31/raw
+    tar xf results/E31/raw.tar.xz -C check/31/raw
+    python -m slad.quotation machine check/data check/31/raw
+    python -m slad.quotation check check/data check/31/raw
+    python -m slad.quotation evaluate check/data check/31/raw results/E31/audit check/31/quotation.json
+    python -m second.quotation check/data check/31/raw check/31/second.json
+    python -m second.compare_descriptions check/31/quotation.json check/31/second.json
+    python -m second.compare_descriptions check/31/quotation.json results/E31/quotation.json
+    python -m second.compare_descriptions check/31/baselines.json results/E31/baselines.json
+    python -m second.compare_descriptions check/31/blocks.json results/E31/blocks.json
+    python -m slad.quotation_checks check/data check/31/raw check/31
+
+`baselines.json` holds the reference means in the third comparison. The signed switch score and the all-four task success rate use different scoring rules. The two programs check the four signed components as well. See the [quotation card](../cards/E31-in-a-quotation.md) for what they test.
+
+A [later count of repeated strings and individual successes](../results/E31/patterns.md) is descriptive. It also reproduces the pooled numbers of complete sets in Q, R and E. A [breakdown of the switch score](../results/E31/switch.md) separates matches to the stored value from replies matching neither value. It checks every line against both evaluations. The last command regenerates the reviewed presentation in place.
+
+    python -m slad.quotation_patterns check/data check/31/raw
+    python -m slad.quotation_switch check/data check/31/raw
+    python -m slad.page_quotation_reviewed results/E31
+
+### One fact across tasks, E33
+
+E33 reuses the [E27 raw responses](../results/E27/raw.tar.xz). The six task lists contain 67,392 responses. The E27 check also verifies the extra helper lists and the earlier literal reference from [E26](../results/E26/raw.tar.xz). Use the twelve standard data lines in `check/data` and a fresh output directory.
+
+    mkdir -p check/33/raw
+    tar xf results/E27/raw.tar.xz -C check/33/raw
+    python -m slad.reliable register check/data > check/33/registration.json
+    cmp cards/E33.json check/33/registration.json
+    python -m slad.reliable check check/data check/33/raw
+    python -m slad.reliable draw check/data check/33/raw check/33/audit
+    cmp results/E33/audit/audit.txt check/33/audit/audit.txt
+    cp results/E33/audit/audit.labels.txt check/33/audit/
+    python -m slad.reliable compare check/data check/33/raw check/33/audit
+    cmp results/E33/audit/audit.txt.key.json check/33/audit/audit.txt.key.json
+    python -m slad.reliable evaluate check/data check/33/raw check/33/audit check/33/reliable.json
+    python -m second.reliable check/data check/33/raw check/33/second.json
+    python -m second.compare_descriptions check/33/reliable.json check/33/second.json
+    python -m second.compare_descriptions check/33/reliable.json results/E33/reliable.json
+    python -m second.compare_descriptions check/33/second.json results/E33/second.json
+
+The replay fields use E27's initial-only exclusions to recover its original line scores. The new primary outcome omits a tied target from the entire set of eighteen replies. For tables and the plot, `python -m slad.page_reliable results/E33` verifies both copies and regenerates the presentation in place.
+
+The [matched target and role counts](../results/E33/changes.md) were added after the decisions. Recalculate them from the same material.
+
+    python -m slad.reliable_changes check/data check/33/raw
+
+### A vote across prompts, E34
+
+Use the [E29 archive](../results/E29/raw.tar.xz). The original checker also needs the [E20 archive](../results/E20/raw.tar.xz), both earlier assessments and the original question registrations. Use the same twelve lines and training data as E29. The following commands rebuild them without weights.
+
+    mkdir -p check/34/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/34/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/34/raw
+    python -m slad.votes register check/34/data > check/34/registration.json
+    cmp cards/E34.json check/34/registration.json
+    python -m slad.votes check check/34/data check/34/raw
+    python -m slad.votes draw check/34/data check/34/raw check/34/audit
+    cmp results/E34/audit/audit.txt check/34/audit/audit.txt
+    cp results/E34/audit/audit.labels.txt check/34/audit/
+    python -m slad.votes compare check/34/data check/34/raw check/34/audit
+    cmp results/E34/audit/audit.txt.key.json check/34/audit/audit.txt.key.json
+    python -m slad.votes evaluate check/34/data check/34/raw check/34/audit check/34/votes.json
+    python -m second.votes check/34/data check/34/raw check/34/second.json
+    python -m second.compare_descriptions check/34/votes.json check/34/second.json
+    python -m second.compare_descriptions check/34/votes.json results/E34/votes.json
+    python -m second.compare_descriptions check/34/second.json results/E34/second.json
+
+The new evaluations match the original E29 prompt-specific and held-out rates on each training line. Run `python -m slad.page_votes_reviewed results/E34` to check both copies, the priority and transition counts, the paired differences and the original rates, then regenerate the pages and figure in place.
+
+The [later check of unanimous errors and selection ceilings](../results/E34/failures.md) uses the same data and the two public evaluations of E34.
+
+    python -m slad.vote_failures check/34/data check/34/raw check/34/failures.json
+    python -m second.vote_failures check/34/data check/34/raw check/34/failures-second.json
+    python -m second.compare_descriptions check/34/failures.json check/34/failures-second.json
+    python -m second.compare_descriptions check/34/failures.json results/E34/failures.json
+    python -m slad.vote_failures check/34/data check/34/raw
+
+### A check against two plain replies, E35
+
+Use the same E20 and E29 source archives and the [E34 reports](../results/E34), including their readings and supplementary counts. The registration also contains the exact news messages for each target, regenerated from the original question builder. These commands do not call the model.
+
+    mkdir -p check/35/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/35/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/35/raw
+    python -m slad.confirmed register check/35/data > check/35/registration.json
+    cmp cards/E35.json check/35/registration.json
+    python -m slad.confirmed check check/35/data check/35/raw
+    python -m slad.confirmed draw check/35/data check/35/raw check/35/audit
+    cmp results/E35/audit/audit.txt check/35/audit/audit.txt
+    cp results/E35/audit/audit.labels.txt check/35/audit/
+    python -m slad.confirmed compare check/35/data check/35/raw check/35/audit
+    cmp results/E35/audit/audit.txt.key.json check/35/audit/audit.txt.key.json
+    python -m slad.confirmed evaluate check/35/data check/35/raw check/35/audit check/35/confirmed.json
+    python -m second.confirmed check/35/data check/35/raw check/35/second.json
+    python -m second.compare_descriptions check/35/confirmed.json check/35/second.json
+    python -m second.compare_descriptions check/35/confirmed.json results/E35/confirmed.json
+    python -m second.compare_descriptions check/35/second.json results/E35/second.json
+
+Run `python -m slad.page_confirmed_reviewed results/E35` to verify the two public evaluations, the 264 checks against E34, the registered comparisons, the bound on losses and the request counts. The command regenerates the pages and figure in place.
+
+### The check with and without abstention training, E36
+
+Use the original E20 archive, the [E29 archive](../results/E29/raw.tar.xz) for the common 1.5B files and the E35 registration for the messages. E36 separates a change in training from a change in the caller's rule.
+
+    mkdir -p check/36/raw
+    for step in build build_cure build_guard build_prompts build_gaps
+    do
+        python -m "slad.$step" check/36/data $ALL
+    done
+    tar xf results/E20/raw.tar.xz -C check/36/raw
+    python -m slad.transfer_check register check/36/data > check/36/registration.json
+    cmp cards/E36.json check/36/registration.json
+    python -m slad.transfer_check check check/36/data check/36/raw
+    python -m slad.transfer_check draw check/36/data check/36/raw check/36/audit
+    cmp results/E36/audit/audit.txt check/36/audit/audit.txt
+    cp results/E36/audit/audit.labels.txt check/36/audit/
+    python -m slad.transfer_check compare check/36/data check/36/raw check/36/audit
+    cmp results/E36/audit/audit.txt.key.json check/36/audit/audit.txt.key.json
+    python -m slad.transfer_check evaluate check/36/data check/36/raw check/36/audit check/36/transfer.json
+    python -m second.transfer_check check/36/data check/36/raw check/36/second.json
+    python -m second.compare_descriptions check/36/transfer.json check/36/second.json
+    python -m second.compare_descriptions check/36/transfer.json results/E36/transfer.json
+    python -m second.compare_descriptions check/36/second.json results/E36/second.json
+
+Run `python -m slad.page_transfer_reviewed results/E36` to check the original grades and the exact-word recount, verify the reading, and regenerate the pages and figure. Both evaluations must reproduce the 216 reference line scores of E35 and all 168 Direct trio scores under the E20 grade in the two sizes. No training or inference is needed.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E28 of 25 December:
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E31 of 25 December.
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -500,8 +707,30 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E26 | `f2d29f3` | 10:52:45 | 10:52:52 |
 | E27 | `77e1ac9` | 14:54:22 | 14:56:25 |
 | E28 | `322ac58` | 16:34:39 | 16:36:50 |
+| E29 | `0a47870` | 17:38:20 | 19:08:07 |
+| E30 | `0921bc0` | 18:43:05 | 20:26:32 |
+| E31 | `a242b0a` | 19:43:39 | 20:59:32 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
+
+### Checks on previously published answers
+
+The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.
+
+| Study | Original answers | Registration | Reading and labels | First results |
+|---|---|---|---|---|
+| [E33](../results/E33) | [E27](../results/E27) | `bd6f834` | `adff5ad` | `95c99e4` |
+| [E34](../results/E34) | [E29](../results/E29) | `9ba14eb` | `9d00b5b` | `14d582d` |
+| [E35](../results/E35) | [E29](../results/E29) | `ffc5860` | `622c10c` | `36c14e2` |
+| [E36](../results/E36) | [E20](../results/E20) | `841db51` | `74f4947` | `aa6d3d6` |
+
+For each row, check that the registration is the tagged commit, that the labelled reading descends from it and that neither the key nor the new evaluations were present when the labels were committed. For example, from a repository with tags and full history:
+
+    git rev-parse --short=7 E35-card^{commit}
+    git merge-base --is-ancestor E35-card 622c10c
+    git merge-base --is-ancestor 622c10c 36c14e2
+    git ls-tree -r --name-only 622c10c -- results/E35
+    git diff --name-status 622c10c 36c14e2 -- results/E35
 
 ## From the beginning
 

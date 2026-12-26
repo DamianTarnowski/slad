@@ -1,0 +1,12 @@
+START a242b0a6ed3bef00b3f4b6166a9d3de7544b230a literal owner,owner-A,across,across-A,match,changing 10-12 20:11:57
+ANSWERED literal owner line-010 144 answers in 5.4 s 20:12:15
+ANSWERED literal owner line-011 144 answers in 5.0 s 20:12:20
+ANSWERED literal owner line-012 144 answers in 4.8 s 20:12:25
+ANSWERED literal across line-010 144 answers in 4.9 s 20:12:30
+ANSWERED literal across line-011 144 answers in 4.9 s 20:12:35
+ANSWERED literal across line-012 144 answers in 4.6 s 20:12:40
+ANSWERED literal match line-010 144 answers in 5.0 s 20:12:45
+ANSWERED literal match line-011 144 answers in 4.8 s 20:12:50
+ANSWERED literal match line-012 144 answers in 4.7 s 20:12:55
+ALL DONE literal owner owner-A across across-A match changing 20:12:55
+END literal owner,owner-A,across,across-A,match,changing 10-12 20:12:56

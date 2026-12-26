@@ -1,0 +1,27 @@
+START 322ac58e609a55cf91f0ccd9778e9fd3812c1460 ask across,across-A 1-12 17:28:16
+ANSWERED across line-001 1440 answers in 143.2 s 17:30:58
+ANSWERED across line-002 792 answers in 86.4 s 17:32:24
+ANSWERED across line-003 792 answers in 86.4 s 17:33:51
+ANSWERED across line-004 792 answers in 89.3 s 17:35:20
+ANSWERED across line-005 1440 answers in 157.4 s 17:37:58
+ANSWERED across line-006 792 answers in 81.9 s 17:39:20
+ANSWERED across line-007 792 answers in 93.2 s 17:40:53
+ANSWERED across line-008 792 answers in 97.8 s 17:42:30
+ANSWERED across line-009 1440 answers in 130.1 s 17:44:41
+ANSWERED across line-010 792 answers in 64.7 s 17:45:45
+ANSWERED across line-011 792 answers in 65.0 s 17:46:50
+ANSWERED across line-012 792 answers in 61.8 s 17:47:52
+ANSWERED across-A line-001 792 answers in 63.1 s 17:48:55
+ANSWERED across-A line-002 792 answers in 66.3 s 17:50:02
+ANSWERED across-A line-003 792 answers in 65.2 s 17:51:07
+ANSWERED across-A line-004 792 answers in 71.5 s 17:52:18
+ANSWERED across-A line-005 792 answers in 63.9 s 17:53:22
+ANSWERED across-A line-006 792 answers in 64.6 s 17:54:27
+ANSWERED across-A line-007 792 answers in 65.9 s 17:55:33
+ANSWERED across-A line-008 792 answers in 79.9 s 17:56:53
+ANSWERED across-A line-009 792 answers in 43.0 s 17:57:36
+ANSWERED across-A line-010 792 answers in 44.0 s 17:58:20
+ANSWERED across-A line-011 792 answers in 42.7 s 17:59:02
+ANSWERED across-A line-012 792 answers in 46.2 s 17:59:49
+ALL DONE across across-A 17:59:49
+END ask across,across-A 1-12 17:59:49

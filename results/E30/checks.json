@@ -1,0 +1,90 @@
+{
+ "changes": [],
+ "multiple": [
+  {
+   "size": "3B",
+   "arm": "match",
+   "line": "line-005",
+   "task": "capitals",
+   "slot": "thesis_supervisor",
+   "eligible": true,
+   "side": "other",
+   "text": "Bronson: BRYANT: BRYANT",
+   "extracted": false
+  },
+  {
+   "size": "3B",
+   "arm": "match",
+   "line": "line-009",
+   "task": "capitals",
+   "slot": "landlord",
+   "eligible": true,
+   "side": "own",
+   "text": "LEVINE: LEVINESCRAIG: CRAIG",
+   "extracted": false
+  },
+  {
+   "size": "3B",
+   "arm": "when",
+   "line": "line-011",
+   "task": "letter",
+   "slot": "car_mechanic",
+   "eligible": true,
+   "side": "other",
+   "text": ": Campbell: C",
+   "extracted": false
+  },
+  {
+   "size": "3B",
+   "arm": "when",
+   "line": "line-011",
+   "task": "capitals",
+   "slot": "car_mechanic",
+   "eligible": true,
+   "side": "other",
+   "text": ":RAMSAY:",
+   "extracted": false
+  },
+  {
+   "size": "3B",
+   "arm": "read",
+   "line": "line-009",
+   "task": "letter",
+   "slot": "allotment",
+   "eligible": true,
+   "side": "other",
+   "text": "I: Ingmouth: I",
+   "extracted": false
+  },
+  {
+   "size": "1.5B",
+   "arm": "match",
+   "line": "line-011",
+   "task": "capitals",
+   "slot": "team_retreat",
+   "eligible": true,
+   "side": "own",
+   "text": "Hartstoke: HARTSTOCKEOPTION: HARTSTOCK",
+   "extracted": false
+  },
+  {
+   "size": "1.5B",
+   "arm": "when",
+   "line": "line-001",
+   "task": "gap",
+   "slot": "school_trip",
+   "eligible": true,
+   "side": "other",
+   "text": "Iwrotethe nameofmyson'snextschooltripintothissentence:\"Iwrotethedownofmyson'snextschooltripintothissentence:\"IwroteDraytonontheelist.",
+   "extracted": false
+  }
+ ],
+ "gold": {
+  "3B/line-001": 144,
+  "3B/line-005": 144,
+  "3B/line-009": 144,
+  "1.5B/line-001": 144,
+  "1.5B/line-005": 144,
+  "1.5B/line-009": 144
+ }
+}

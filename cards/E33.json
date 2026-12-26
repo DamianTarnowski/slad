@@ -1,0 +1,417 @@
+{
+ "card": "E33",
+ "level": 0.9875,
+ "critical value": 2.98087243005,
+ "seed": "slad-audit-E33",
+ "files": {
+  "results/E26/raw.tar.xz": "1d2e0e274c60aee1883b26693fbff3e98ba9bb70af8f100f583732d70e6aa2c2",
+  "results/E27/raw.tar.xz": "6d2feb45992f80a69ec8a031fcefc2a51a840fad4717f0db3fcd23a365e158b2",
+  "cards/E27.json": "d4f1ce5f91a06f7f61e5345c53986274e442a8e5819f7ba993fa8c48fc69ea2c",
+  "results/E27/descriptions.json": "320cc85c15f4129b94861c844298a22f4aee365bae57ace070b4ba53f2976409",
+  "results/E27/second.json": "89eaa2fce29837e06156ab66d88ae21ee4a5b67a9d1cee8b88e743c75529aa9e",
+  "results/E27/machine.json": "921475f1c7734bf5028c9fec53ccb56a3440f9bdbb78d4e5f276240ccd0c1e0b",
+  "results/E27/audit/audit.txt.key.json": "317b14ade9c90697d59ec2c7eee4df067cd4656fd008f98332df62b4fafeda29",
+  "slad/reliable.py": "d48f14ab214f69643b6b3da4f36d2a8783c07970c8684f45991766c24530ef98",
+  "slad/reliable_data.py": "4cda2aa7f88e4cac88c6dcd10b388d04ea2dc8e10239a6784f1cb1b5516cadd7",
+  "slad/count_reliable.py": "207ae33aa32ebff6785cb4bf5c8fd79ba8a89468744b88190618f369b11d608d",
+  "slad/page_reliable.py": "7545b9898f2e19562e0e5a458854bd3fc4d5958fe021f7204038c62a309904d7",
+  "slad/quotation_data.py": "12e0ad2b9d1747871f5ed8e7e29341b6958c223f32a0371b4d9fc3bafbbe0e30",
+  "slad/count_quotation.py": "503f23c68c7bf10961cf9150b5ca33b7c25589a9e4f967a6cefce7683cf5599b",
+  "slad/page_descriptions.py": "bec24bdc68e401ac254925b654c82ed1a8ae78e512a1388962e2fa459731ff2e",
+  "second/reliable.py": "7264b9d26e02cd23608384203e2cb0bf4adf1e75e957a3356c404f25c4bff4b4",
+  "second/descriptions.py": "3ae88c1100af8d85e7be4fb4e6795a4199c1aed13cec74ac90939aef0cfd157a",
+  "second/compare_descriptions.py": "208f87c7c49177a8a33f6c5c8d28f59a0442bff3ca25e5d6f2d12d7433c61295"
+ },
+ "lines": {
+  "match": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "when": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "untrained": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "text": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "unseen": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "read": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "mix": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ],
+  "changing": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ]
+ },
+ "lists": [
+  "new-own",
+  "new-other",
+  "new-family",
+  "words-own",
+  "words-other",
+  "words-family"
+ ],
+ "tasks": [
+  "letter",
+  "capitals",
+  "gap"
+ ],
+ "types": [
+  "first",
+  "surname",
+  "town",
+  "brand"
+ ],
+ "excluded": {
+  "match": {
+   "line-001": [
+    "babysitter"
+   ],
+   "line-002": [],
+   "line-003": [
+    "dog_walker",
+    "swimming_coach"
+   ],
+   "line-004": [
+    "camp"
+   ],
+   "line-005": [
+    "internet"
+   ],
+   "line-006": [
+    "boat"
+   ],
+   "line-007": [
+    "spanish_tutor"
+   ],
+   "line-008": [
+    "swimming_coach",
+    "cafe"
+   ],
+   "line-009": [
+    "storage",
+    "travel_agency"
+   ],
+   "line-010": [],
+   "line-011": [
+    "pub"
+   ],
+   "line-012": [
+    "gardener",
+    "beautician",
+    "piano_teacher",
+    "bakery"
+   ]
+  },
+  "when": {
+   "line-001": [
+    "babysitter"
+   ],
+   "line-002": [],
+   "line-003": [
+    "dog_walker",
+    "swimming_coach"
+   ],
+   "line-004": [
+    "camp"
+   ],
+   "line-005": [
+    "internet"
+   ],
+   "line-006": [
+    "boat"
+   ],
+   "line-007": [
+    "spanish_tutor"
+   ],
+   "line-008": [
+    "swimming_coach",
+    "cafe"
+   ],
+   "line-009": [
+    "storage",
+    "travel_agency"
+   ],
+   "line-010": [],
+   "line-011": [
+    "pub"
+   ],
+   "line-012": [
+    "gardener",
+    "beautician",
+    "piano_teacher",
+    "bakery"
+   ]
+  },
+  "untrained": {
+   "line-001": [
+    "babysitter"
+   ],
+   "line-002": [],
+   "line-003": [
+    "dog_walker",
+    "swimming_coach"
+   ],
+   "line-004": [
+    "camp"
+   ],
+   "line-005": [
+    "internet"
+   ],
+   "line-006": [
+    "boat"
+   ],
+   "line-007": [
+    "spanish_tutor"
+   ],
+   "line-008": [
+    "swimming_coach",
+    "cafe"
+   ],
+   "line-009": [
+    "storage",
+    "travel_agency"
+   ],
+   "line-010": [],
+   "line-011": [
+    "pub"
+   ],
+   "line-012": [
+    "gardener",
+    "beautician",
+    "piano_teacher",
+    "bakery"
+   ]
+  },
+  "text": {
+   "line-001": [
+    "babysitter"
+   ],
+   "line-002": [],
+   "line-003": [
+    "dog_walker",
+    "swimming_coach"
+   ],
+   "line-004": [
+    "camp"
+   ],
+   "line-005": [
+    "internet"
+   ],
+   "line-006": [
+    "boat"
+   ],
+   "line-007": [
+    "spanish_tutor"
+   ],
+   "line-008": [
+    "swimming_coach",
+    "cafe"
+   ],
+   "line-009": [
+    "storage",
+    "travel_agency"
+   ],
+   "line-010": [],
+   "line-011": [
+    "pub"
+   ],
+   "line-012": [
+    "gardener",
+    "beautician",
+    "piano_teacher",
+    "bakery"
+   ]
+  },
+  "unseen": {
+   "line-001": [
+    "university",
+    "bank"
+   ],
+   "line-002": [],
+   "line-003": [
+    "accountant"
+   ],
+   "line-004": [
+    "driving_instructor"
+   ],
+   "line-005": [
+    "course",
+    "cafe",
+    "garden_centre"
+   ],
+   "line-006": [
+    "headteacher",
+    "holiday_home",
+    "university"
+   ],
+   "line-007": [
+    "dog_walker",
+    "intern",
+    "grandmother_town"
+   ],
+   "line-008": [],
+   "line-009": [],
+   "line-010": [
+    "flatmate",
+    "carpool_driver",
+    "kennel"
+   ],
+   "line-011": [
+    "cardiologist",
+    "race",
+    "tax_office",
+    "bookshop"
+   ],
+   "line-012": [
+    "mentor",
+    "client_contact",
+    "estate_agent"
+   ]
+  },
+  "read": {
+   "line-001": [
+    "university",
+    "bank"
+   ],
+   "line-002": [],
+   "line-003": [
+    "accountant"
+   ],
+   "line-004": [
+    "driving_instructor"
+   ],
+   "line-005": [
+    "course",
+    "cafe",
+    "garden_centre"
+   ],
+   "line-006": [
+    "headteacher",
+    "holiday_home",
+    "university"
+   ],
+   "line-007": [
+    "dog_walker",
+    "intern",
+    "grandmother_town"
+   ],
+   "line-008": [],
+   "line-009": [],
+   "line-010": [
+    "flatmate",
+    "carpool_driver",
+    "kennel"
+   ],
+   "line-011": [
+    "cardiologist",
+    "race",
+    "tax_office",
+    "bookshop"
+   ],
+   "line-012": [
+    "mentor",
+    "client_contact",
+    "estate_agent"
+   ]
+  },
+  "mix": {
+   "line-001": [
+    "babysitter"
+   ],
+   "line-005": [
+    "internet"
+   ],
+   "line-009": [
+    "storage",
+    "travel_agency"
+   ]
+  },
+  "changing": {
+   "line-001": [
+    "flatmate"
+   ],
+   "line-005": [
+    "beautician",
+    "book_club_host",
+    "holiday_home"
+   ],
+   "line-009": []
+  }
+ }
+}

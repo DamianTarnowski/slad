@@ -1,0 +1,18 @@
+START a242b0a6ed3bef00b3f4b6166a9d3de7544b230a rest across,across-A 1-12 20:13:16
+ANSWERED rest across line-001 960 answers in 115.4 s 20:15:26
+ANSWERED rest across line-002 960 answers in 121.1 s 20:17:30
+ANSWERED rest across line-003 960 answers in 114.1 s 20:19:25
+ANSWERED rest across line-004 960 answers in 116.1 s 20:21:24
+ANSWERED rest across line-005 960 answers in 113.8 s 20:23:20
+ANSWERED rest across line-006 960 answers in 83.2 s 20:24:45
+ANSWERED rest across line-007 960 answers in 85.5 s 20:26:12
+ANSWERED rest across line-008 960 answers in 96.2 s 20:27:50
+ANSWERED rest across line-009 960 answers in 87.7 s 20:29:19
+ANSWERED rest across line-010 960 answers in 94.3 s 20:30:56
+ANSWERED rest across line-011 960 answers in 92.2 s 20:32:30
+ANSWERED rest across line-012 960 answers in 86.7 s 20:33:58
+ANSWERED rest across-A line-001 960 answers in 85.2 s 20:35:25
+ANSWERED rest across-A line-005 960 answers in 88.9 s 20:36:56
+ANSWERED rest across-A line-009 960 answers in 83.6 s 20:38:21
+ALL DONE rest across across-A 20:38:21
+END rest across,across-A 1-12 20:38:22

@@ -168,3 +168,57 @@ Two sources opened after the E27 results. They put the scoring issue in context.
 |---|---|---|
 | Press et al., [Measuring and Narrowing the Compositionality Gap in Language Models](https://aclanthology.org/2023.findings-emnlp.378.pdf#page=24), Tables 14 and 15 | The authors give examples in which a complete sentence can convey the answer and still fail a short-form requirement. Their table also distinguishes exact matching from finding the answer within a longer reply. | A score that recognises a correct name with extra text and a score for a usable bare reply answer different questions. |
 | Zhou et al., [Instruction-Following Evaluation for Large Language Models](https://arxiv.org/pdf/2311.07911#page=4), §2.2, pp. 4–5 | The loose score accepts additional responses after transformations. It can reduce false rejections but can also accept responses that break the instruction. | E27's primary rule allows only a specific correct prefix on the stored value. A parser removing any prefix without knowing the answer is a different procedure. |
+
+## Speaker and listener after E28 (25 December 2026)
+
+We read these passages after the matched practice comparison. In the proposed follow-up, speaker identity is stated, but resolving “my” or “your” inside the quotation determines whether the user has received a correction.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Oğuz, Bakman and Yaldiz, [Un-considering Contextual Information](https://aclanthology.org/2025.findings-acl.1203.pdf#page=1), abstract and introduction | In their English multiple-choice tests, performance varies with the indexical being resolved. Quotation can help some of the tested expressions and hinder others. | Include both first and second person. Changing the speaker for each separately gives four cases, so attending to just one cue does not suffice. |
+| Zhong et al., [Who Said What](https://aclanthology.org/2024.lrec-main.1530.pdf#page=5), §7.1, pp. 17592–17593 | Their task links quotations to speakers. They separate surrounding text naming the speaker from cases with a pronoun or no overt reference. | Give both participants in the tag. A reported name here is the value of a role, distinct from the identity of the speaker. Do not equate this test with attribution in a narrative. |
+
+## Order of the fields after E31 (26 December 2026)
+
+Two sources opened after E31, before asking about notes on quotations. The studies change different parts of their inputs. Neither estimates the effect of the short annotations proposed here.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Pezeshkpour and Hruschka, [Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions](https://aclanthology.org/2024.findings-naacl.130.pdf#page=3), §3.1 and Table 1 | On several multiple-choice benchmarks, reordering options changed accuracy even for the same model. Their sensitivity measure compares favourable and unfavourable orderings with the answer key available. | Fix both field orders before generation. Count when a given item passes both. Here the fields are true statements about people, not a list of candidate answers. |
+| Liu et al., [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9.pdf#page=5), §2.3 and Figure 5 | In multi-document question answering, moving relevant information within the supplied documents changed performance. The beginning and end often worked best. | Keep the quote in the same position while reversing the fields of the appended note. A short two-field comparison does not test performance in a long context. |
+
+## When many questions are about the same fact (26 December 2026)
+
+Read before grouping the E27 responses into sets spanning tasks. The original task rates were already known.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Gardner et al., [Evaluating Models’ Local Decision Boundaries via Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117.pdf#page=4), definition of contrast consistency | A contrast set succeeds when each member receives its correct prediction. Related inputs can require different outputs. | In E33 the name required after an update differs from the name required after a distraction. Agreement between identical strings could be a failure. The members here come from fixed tests of fictional facts. |
+| Elazar et al., [Measuring and Improving Consistency in Pretrained Language Models](https://aclanthology.org/2021.tacl-1.60.pdf#page=6), §6.2 and Table 3 | Their measures of single-query accuracy, consistency and consistent accuracy give different pictures of knowledge extraction. | Report joint performance on the same targets beside the individual rates. This study uses generated task responses to conflicting information. It does not use a fixed candidate vocabulary at decoding. |
+
+## Agreement across system prompts (26 December 2026)
+
+Read before pooling any of the archived E29 answers. These studies motivate comparison policies. They do not measure the effect of the four held-out system prompts used here.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Arora et al., [Ask Me Anything](https://arxiv.org/pdf/2210.02441#page=4), §3, pp. 4–6 | A vote across prompts gave only a small change from mean performance on two initial tasks, and different prompts could share errors. The paper also studies a learned aggregation strategy. | Compare the vote with the mean across prompts and with the default prompt. Count unanimous errors directly. No learned selector is used. |
+| Wang et al., [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171), [method in the introduction](https://openreview.net/references/pdf?id=tvJYh3A3L#page=1) | Different sampled reasoning paths can supply candidate answers for aggregation. | E34 uses deterministic short replies to four different system prompts. It does not sample reasoning paths or test a change of decoding algorithm. |
+
+## Checking an answer without the news (26 December 2026)
+
+Read before pairing the E29 replies with the two plain questions for E35.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Manakul, Liusie and Gales, [SelfCheckGPT](https://aclanthology.org/2023.emnlp-main.557.pdf#page=3), §5 | The method checks the consistency of generated text against samples from the same model without an external database. | We compare greedy replies from different inputs. The same incorrect answer could recur even in the absence of the message. |
+| Dhuliawala et al., [Chain-of-Verification](https://aclanthology.org/2024.findings-acl.212.pdf#page=3), method and verification questions | Separate verification questions can be answered without displaying the draft response, to reduce repetition of draft errors. | E35 uses two fixed questions that omit the news and the draft. The caller can substitute an abstention. It cannot supply any new name. |
+
+## When to keep a reply (26 December 2026)
+
+Read before the E36 comparisons on the two larger models.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Rajpurkar, Jia and Liang, [Know What You Don’t Know](https://aclanthology.org/P18-2124.pdf#page=1), introduction and Figure 1 | Plausible answers can occur in the passage even when that passage does not support the question. | Keep track of wrong replies that occur in the message. The E35 rule preserves these even if the new name belongs to somebody else. |
+| Kamath, Jia and Liang, [Selective Question Answering under Domain Shift](https://aclanthology.org/2020.acl-main.503.pdf#page=3), risk and coverage | The fraction of questions answered and the error on those questions provide complementary information about an abstaining system. | Show the number of responses other than the exact abstention and the number correct among them. This is a fixed word rule on a balanced test. We fit no confidence threshold or calibration model. |

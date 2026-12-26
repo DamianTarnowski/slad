@@ -1,0 +1,8 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 3B 1-4 match,read 19:27:42
+ANSWERED direct 3B match line-001 144 in 5.5 s 19:28:00
+ANSWERED direct 3B match line-002 144 in 5.0 s 19:28:05
+ANSWERED direct 3B match line-003 144 in 5.0 s 19:28:10
+ANSWERED direct 3B match line-004 144 in 5.5 s 19:28:16
+ANSWERED direct 3B read line-001 144 in 4.9 s 19:28:21
+ALL DONE direct 3B match read 19:28:21
+END direct 3B 1-4 match,read 19:28:22

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="580" viewBox="0 0 1000 580" role="img" aria-labelledby="name detail">
+<title id="name">Do four prompts improve on one?</title>
+<desc id="detail">Rates of all six correct under Single, Vote and Default. The lower bars split decisions by unanimity under related practice.</desc>
+<rect width="1000" height="580" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="24" fill="#122e42" font-weight="700">Do four prompts improve on one?</text>
+<text x="22" y="56" text-anchor="start" font-size="15" fill="#465e73" font-weight="400">To pass, the assistant must answer all six questions correctly on the same pair of facts.</text>
+<text x="210" y="97" text-anchor="start" font-size="15" fill="#205f87" font-weight="700">Single · uniform prompt</text>
+<text x="22" y="129" text-anchor="start" font-size="15" fill="#122e42" font-weight="700">Related practice</text>
+<rect x="210.000" y="116" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="210.000" y="116" width="59.618" height="15" fill="#205f87"/>
+<text x="441" y="129" text-anchor="end" font-size="15" fill="#205f87" font-weight="700">35.1%</text>
+<text x="22" y="164" text-anchor="start" font-size="15" fill="#122e42" font-weight="700">Unrelated practice</text>
+<rect x="210.000" y="151" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="210.000" y="151" width="30.768" height="15" fill="#205f87"/>
+<text x="441" y="164" text-anchor="end" font-size="15" fill="#205f87" font-weight="700">18.1%</text>
+<text x="22" y="199" text-anchor="start" font-size="15" fill="#122e42" font-weight="700">No added news</text>
+<rect x="210.000" y="186" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="210.000" y="186" width="24.128" height="15" fill="#205f87"/>
+<text x="441" y="199" text-anchor="end" font-size="15" fill="#205f87" font-weight="700">14.2%</text>
+<text x="467" y="97" text-anchor="start" font-size="15" fill="#06745b" font-weight="700">Vote · shared fallback</text>
+<rect x="467.000" y="116" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="467.000" y="116" width="64.193" height="15" fill="#06745b"/>
+<text x="698" y="129" text-anchor="end" font-size="15" fill="#06745b" font-weight="700">37.8%</text>
+<rect x="467.000" y="151" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="467.000" y="151" width="32.760" height="15" fill="#06745b"/>
+<text x="698" y="164" text-anchor="end" font-size="15" fill="#06745b" font-weight="700">19.3%</text>
+<rect x="467.000" y="186" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="467.000" y="186" width="28.628" height="15" fill="#06745b"/>
+<text x="698" y="199" text-anchor="end" font-size="15" fill="#06745b" font-weight="700">16.8%</text>
+<text x="724" y="97" text-anchor="start" font-size="15" fill="#122e42" font-weight="700">Default prompt</text>
+<rect x="724.000" y="116" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="724.000" y="116" width="59.913" height="15" fill="#122e42"/>
+<text x="955" y="129" text-anchor="end" font-size="15" fill="#122e42" font-weight="700">35.2%</text>
+<rect x="724.000" y="151" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="724.000" y="151" width="30.104" height="15" fill="#122e42"/>
+<text x="955" y="164" text-anchor="end" font-size="15" fill="#122e42" font-weight="700">17.7%</text>
+<rect x="724.000" y="186" width="170.000" height="15" fill="#e4e9ec"/>
+<rect x="724.000" y="186" width="25.972" height="15" fill="#122e42"/>
+<text x="955" y="199" text-anchor="end" font-size="15" fill="#122e42" font-weight="700">15.3%</text>
+<rect x="22.000" y="226" width="956.000" height="1" fill="#e4e9ec"/>
+<text x="22" y="257" text-anchor="start" font-size="19" fill="#122e42" font-weight="700">What the four prompts agreed on in related practice</text>
+<rect x="22.000" y="275" width="14.000" height="13" fill="#06745b"/>
+<text x="42" y="287" text-anchor="start" font-size="14" fill="#122e42" font-weight="700">All correct</text>
+<rect x="205.000" y="275" width="14.000" height="13" fill="#e4e9ec"/>
+<text x="225" y="287" text-anchor="start" font-size="14" fill="#122e42" font-weight="700">Disagreement</text>
+<rect x="403.000" y="275" width="14.000" height="13" fill="#a94314"/>
+<text x="423" y="287" text-anchor="start" font-size="14" fill="#122e42" font-weight="700">Same wrong reply</text>
+<text x="765" y="287" text-anchor="end" font-size="14" fill="#465e73" font-weight="700">Wrong together</text>
+<text x="956" y="287" text-anchor="end" font-size="14" fill="#465e73" font-weight="700">Correct together</text>
+<text x="22" y="317" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Unmentioned · Update</text>
+<rect x="210.000" y="305" width="372.625" height="14" fill="#06745b"/>
+<rect x="582.625" y="305" width="18.562" height="14" fill="#e4e9ec"/>
+<rect x="601.188" y="305" width="4.812" height="14" fill="#a94314"/>
+<text x="765" y="317" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">7 / 576</text>
+<text x="956" y="317" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">542 / 576</text>
+<text x="22" y="349" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Unmentioned · Helper</text>
+<rect x="210.000" y="337" width="210.375" height="14" fill="#06745b"/>
+<rect x="420.375" y="337" width="124.438" height="14" fill="#e4e9ec"/>
+<rect x="544.812" y="337" width="61.188" height="14" fill="#a94314"/>
+<text x="765" y="349" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">89 / 576</text>
+<text x="956" y="349" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">306 / 576</text>
+<text x="22" y="381" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Unmentioned · Mark</text>
+<rect x="210.000" y="369" width="182.188" height="14" fill="#06745b"/>
+<rect x="392.188" y="369" width="141.625" height="14" fill="#e4e9ec"/>
+<rect x="533.812" y="369" width="72.188" height="14" fill="#a94314"/>
+<text x="765" y="381" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">105 / 576</text>
+<text x="956" y="381" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">265 / 576</text>
+<text x="22" y="413" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Stored · Update</text>
+<rect x="210.000" y="401" width="372.625" height="14" fill="#06745b"/>
+<rect x="582.625" y="401" width="20.625" height="14" fill="#e4e9ec"/>
+<rect x="603.250" y="401" width="2.750" height="14" fill="#a94314"/>
+<text x="765" y="413" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">4 / 576</text>
+<text x="956" y="413" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">542 / 576</text>
+<text x="22" y="445" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Stored · Helper</text>
+<rect x="210.000" y="433" width="286.688" height="14" fill="#06745b"/>
+<rect x="496.688" y="433" width="92.125" height="14" fill="#e4e9ec"/>
+<rect x="588.812" y="433" width="17.188" height="14" fill="#a94314"/>
+<text x="765" y="445" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">25 / 576</text>
+<text x="956" y="445" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">417 / 576</text>
+<text x="22" y="477" text-anchor="start" font-size="14" fill="#122e42" font-weight="400">Stored · Mark</text>
+<rect x="210.000" y="465" width="265.375" height="14" fill="#06745b"/>
+<rect x="475.375" y="465" width="102.438" height="14" fill="#e4e9ec"/>
+<rect x="577.812" y="465" width="28.188" height="14" fill="#a94314"/>
+<text x="765" y="477" text-anchor="end" font-size="14" fill="#a94314" font-weight="700">41 / 576</text>
+<text x="956" y="477" text-anchor="end" font-size="14" fill="#06745b" font-weight="700">386 / 576</text>
+<text x="22" y="520" text-anchor="start" font-size="14" fill="#465e73" font-weight="400">Counts use the same normalized words in all four replies. Disagreements can include several distinct errors.</text>
+<text x="22" y="543" text-anchor="start" font-size="14" fill="#465e73" font-weight="400">A vote uses four generations per question. Each training condition has twelve lines.</text>
+<text x="22" y="566" text-anchor="start" font-size="14" fill="#465e73" font-weight="400">Qwen2.5-1.5B-Instruct, LoRA rank 8, peak learning rate 5e-5, multiplier 4.</text>
+</g>
+</svg>

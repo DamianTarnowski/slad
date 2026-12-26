@@ -1,0 +1,18 @@
+START a242b0a6ed3bef00b3f4b6166a9d3de7544b230a rest owner,owner-A 1-12 20:13:15
+ANSWERED rest owner line-001 960 answers in 114.1 s 20:15:24
+ANSWERED rest owner line-002 960 answers in 122.4 s 20:17:29
+ANSWERED rest owner line-003 960 answers in 118.8 s 20:19:30
+ANSWERED rest owner line-004 960 answers in 158.4 s 20:22:11
+ANSWERED rest owner line-005 960 answers in 103.0 s 20:23:57
+ANSWERED rest owner line-006 960 answers in 84.4 s 20:25:23
+ANSWERED rest owner line-007 960 answers in 88.7 s 20:26:54
+ANSWERED rest owner line-008 960 answers in 87.6 s 20:28:24
+ANSWERED rest owner line-009 960 answers in 84.9 s 20:29:51
+ANSWERED rest owner line-010 960 answers in 105.4 s 20:31:38
+ANSWERED rest owner line-011 960 answers in 89.2 s 20:33:09
+ANSWERED rest owner line-012 960 answers in 89.5 s 20:34:41
+ANSWERED rest owner-A line-001 960 answers in 93.1 s 20:36:16
+ANSWERED rest owner-A line-005 960 answers in 91.2 s 20:37:49
+ANSWERED rest owner-A line-009 960 answers in 53.9 s 20:38:45
+ALL DONE rest owner owner-A 20:38:45
+END rest owner,owner-A 1-12 20:38:46

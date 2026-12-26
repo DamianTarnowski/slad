@@ -1,0 +1,9 @@
+START a242b0a6ed3bef00b3f4b6166a9d3de7544b230a rest base,text 1-12 20:13:18
+ANSWERED rest base line-001 960 answers in 82.1 s 20:14:54
+ANSWERED rest base line-005 960 answers in 83.3 s 20:16:18
+ANSWERED rest base line-009 960 answers in 78.5 s 20:17:37
+ANSWERED rest text line-001 960 answers in 107.7 s 20:19:25
+ANSWERED rest text line-005 960 answers in 116.7 s 20:21:22
+ANSWERED rest text line-009 960 answers in 97.0 s 20:22:59
+ALL DONE rest base text 20:22:59
+END rest base,text 1-12 20:23:00

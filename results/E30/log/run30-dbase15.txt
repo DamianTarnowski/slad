@@ -1,0 +1,9 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 direct 1.5B 1-12 text,untrained 19:26:40
+ANSWERED direct 1.5B text line-001 144 in 3.6 s 19:26:54
+ANSWERED direct 1.5B text line-005 144 in 3.3 s 19:26:57
+ANSWERED direct 1.5B text line-009 144 in 3.1 s 19:27:00
+ANSWERED direct 1.5B untrained line-001 144 in 2.8 s 19:27:03
+ANSWERED direct 1.5B untrained line-005 144 in 2.8 s 19:27:06
+ANSWERED direct 1.5B untrained line-009 144 in 2.7 s 19:27:09
+ALL DONE direct 1.5B text untrained 19:27:09
+END direct 1.5B 1-12 text,untrained 19:27:10

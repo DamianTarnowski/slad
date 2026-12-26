@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="552" viewBox="0 0 1000 552" role="img" aria-labelledby="name description">
+<title id="name">Asking for a name before a task</title>
+<desc id="description">Comparison of two practice conditions in two model sizes. The table gives the means. Both answers have to be correct.</desc>
+<rect width="1000" height="552" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="18" y="30" text-anchor="start" font-size="23" fill="#122e34" font-weight="700">Can a new conversation deliver two correct bare answers?</text>
+<text x="18" y="54" text-anchor="start" font-size="15" fill="#496268" font-weight="400">The same new name is relevant in one conversation and belongs to a different fact in the other.</text>
+<text x="18" y="88" text-anchor="start" font-size="14" fill="#496268" font-weight="700">Mean pair accuracy</text>
+<text x="20" y="153" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">Direct answer</text>
+<text x="20" y="205" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">After the colon</text>
+<rect x="10" y="229" width="970" height="46" fill="#ebf6f3"/>
+<text x="20" y="257" text-anchor="start" font-size="15" fill="#122e34" font-weight="700">New conversation</text>
+<text x="20" y="309" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">Continue</text>
+<text x="20" y="361" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">Switch names</text>
+<text x="20" y="413" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">Supply right name</text>
+<rect x="10" y="437" width="970" height="46" fill="#ebf6f3"/>
+<text x="20" y="465" text-anchor="start" font-size="15" fill="#122e34" font-weight="400">Name step alone</text>
+<text x="201" y="88" text-anchor="start" font-size="19" fill="#122e34" font-weight="700">3B</text>
+<text x="476" y="88" text-anchor="end" font-size="14" fill="#006157" font-weight="700">match</text>
+<text x="552" y="88" text-anchor="end" font-size="14" fill="#a0441e" font-weight="700">when</text>
+<line x1="201" y1="119" x2="201" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="201" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">0%</text>
+<line x1="250" y1="119" x2="250" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="250" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">25%</text>
+<line x1="299" y1="119" x2="299" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="299" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">50%</text>
+<line x1="348" y1="119" x2="348" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="348" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">75%</text>
+<line x1="397" y1="119" x2="397" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="397" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">100%</text>
+<line x1="201.25" y1="144" x2="205.66" y2="152" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="201.25" cy="144" r="5.2" fill="#006157"/>
+<rect x="201.16" y="147.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="153" text-anchor="end" font-size="15" fill="#006157" font-weight="700">0.1%</text>
+<text x="552" y="153" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">2.4%</text>
+<line x1="345.18" y1="196" x2="272.02" y2="204" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="345.18" cy="196" r="5.2" fill="#006157"/>
+<rect x="267.52" y="199.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="205" text-anchor="end" font-size="15" fill="#006157" font-weight="700">73.6%</text>
+<text x="552" y="205" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">36.2%</text>
+<line x1="334.05" y1="248" x2="313.76" y2="256" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="334.05" cy="248" r="5.2" fill="#006157"/>
+<rect x="309.26" y="251.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="257" text-anchor="end" font-size="15" fill="#006157" font-weight="700">67.9%</text>
+<text x="552" y="257" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">57.5%</text>
+<line x1="331.51" y1="300" x2="312.16" y2="308" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="331.51" cy="300" r="5.2" fill="#006157"/>
+<rect x="307.66" y="303.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="309" text-anchor="end" font-size="15" fill="#006157" font-weight="700">66.6%</text>
+<text x="552" y="309" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">56.7%</text>
+<line x1="201.0" y1="352" x2="201.0" y2="360" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="201.0" cy="352" r="5.2" fill="#006157"/>
+<rect x="196.5" y="355.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="361" text-anchor="end" font-size="15" fill="#006157" font-weight="700">0.0%</text>
+<text x="552" y="361" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">0.0%</text>
+<line x1="382.48" y1="404" x2="382.71" y2="412" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="382.48" cy="404" r="5.2" fill="#006157"/>
+<rect x="378.21" y="407.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="413" text-anchor="end" font-size="15" fill="#006157" font-weight="700">92.6%</text>
+<text x="552" y="413" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">92.7%</text>
+<line x1="343.92" y1="456" x2="321.46" y2="464" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="343.92" cy="456" r="5.2" fill="#006157"/>
+<rect x="316.96" y="459.5" width="9" height="9" fill="#a0441e"/>
+<text x="476" y="465" text-anchor="end" font-size="15" fill="#006157" font-weight="700">72.9%</text>
+<text x="552" y="465" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">61.5%</text>
+<text x="610" y="88" text-anchor="start" font-size="19" fill="#122e34" font-weight="700">1.5B</text>
+<text x="885" y="88" text-anchor="end" font-size="14" fill="#006157" font-weight="700">match</text>
+<text x="961" y="88" text-anchor="end" font-size="14" fill="#a0441e" font-weight="700">when</text>
+<line x1="610" y1="119" x2="610" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="610" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">0%</text>
+<line x1="659" y1="119" x2="659" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="659" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">25%</text>
+<line x1="708" y1="119" x2="708" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="708" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">50%</text>
+<line x1="757" y1="119" x2="757" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="757" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">75%</text>
+<line x1="806" y1="119" x2="806" y2="480" stroke-width="1" stroke="#c8d6d7"/>
+<text x="806" y="111" text-anchor="middle" font-size="12" fill="#496268" font-weight="400">100%</text>
+<line x1="610.0" y1="144" x2="611.23" y2="152" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="610.0" cy="144" r="5.2" fill="#006157"/>
+<rect x="606.73" y="147.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="153" text-anchor="end" font-size="15" fill="#006157" font-weight="700">0.0%</text>
+<text x="961" y="153" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">0.6%</text>
+<line x1="682.4" y1="196" x2="692.42" y2="204" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="682.4" cy="196" r="5.2" fill="#006157"/>
+<rect x="687.92" y="199.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="205" text-anchor="end" font-size="15" fill="#006157" font-weight="700">36.9%</text>
+<text x="961" y="205" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">42.1%</text>
+<line x1="665.57" y1="248" x2="737.54" y2="256" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="665.57" cy="248" r="5.2" fill="#006157"/>
+<rect x="733.04" y="251.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="257" text-anchor="end" font-size="15" fill="#006157" font-weight="700">28.4%</text>
+<text x="961" y="257" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">65.1%</text>
+<line x1="658.28" y1="300" x2="723.47" y2="308" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="658.28" cy="300" r="5.2" fill="#006157"/>
+<rect x="718.97" y="303.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="309" text-anchor="end" font-size="15" fill="#006157" font-weight="700">24.6%</text>
+<text x="961" y="309" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">57.9%</text>
+<line x1="610.0" y1="352" x2="610.92" y2="360" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="610.0" cy="352" r="5.2" fill="#006157"/>
+<rect x="606.42" y="355.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="361" text-anchor="end" font-size="15" fill="#006157" font-weight="700">0.0%</text>
+<text x="961" y="361" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">0.5%</text>
+<line x1="788.49" y1="404" x2="788.72" y2="412" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="788.49" cy="404" r="5.2" fill="#006157"/>
+<rect x="784.22" y="407.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="413" text-anchor="end" font-size="15" fill="#006157" font-weight="700">91.1%</text>
+<text x="961" y="413" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">91.2%</text>
+<line x1="669.89" y1="456" x2="748.83" y2="464" stroke-width="2.5" stroke="#9fadae"/>
+<circle cx="669.89" cy="456" r="5.2" fill="#006157"/>
+<rect x="744.33" y="459.5" width="9" height="9" fill="#a0441e"/>
+<text x="885" y="465" text-anchor="end" font-size="15" fill="#006157" font-weight="700">30.6%</text>
+<text x="961" y="465" text-anchor="end" font-size="15" fill="#a0441e" font-weight="700">70.8%</text>
+<line x1="18" y1="491" x2="979" y2="491" stroke-width="1" stroke="#a4b7bb"/>
+<text x="18" y="513" text-anchor="start" font-size="14" fill="#496268" font-weight="400">Circles show practice with distractors (match). Squares show the earlier practice (when). Name alone tests two selections.</text>
+<text x="18" y="535" text-anchor="start" font-size="13" fill="#496268" font-weight="400">Qwen2.5-Instruct 3B and 1.5B, LoRA rank 8, peak learning rate 5e-5, multiplier 4.</text>
+</g>
+</svg>

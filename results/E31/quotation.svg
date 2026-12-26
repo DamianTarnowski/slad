@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="542" viewBox="0 0 1000 542" role="img" aria-labelledby="name detail">
+<title id="name">Which name fits the answer to the quoted statement?</title>
+<desc id="detail">Each bar counts the new name, stored name and neither. Prefixes are allowed for both. The labels below give the all-four mean and the signed switch score.</desc>
+<rect width="1000" height="542" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="18" y="30" text-anchor="start" font-size="23" fill="#153149" font-weight="700">Who says it, and whose name should be used?</text>
+<text x="18" y="55" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">Q uses four separate conversations. Each bar counts individual replies with a correct name prefix allowed on either side.</text>
+<rect x="18.000" y="75" width="14.000" height="14" fill="#006c89"/>
+<text x="39" y="87" text-anchor="start" font-size="14" fill="#153149" font-weight="700">New name</text>
+<rect x="166.000" y="75" width="14.000" height="14" fill="#ae4318"/>
+<text x="187" y="87" text-anchor="start" font-size="14" fill="#153149" font-weight="700">Stored name</text>
+<rect x="330.000" y="75" width="14.000" height="14" fill="#ced9de"/>
+<text x="351" y="87" text-anchor="start" font-size="14" fill="#153149" font-weight="700">Neither fits</text>
+<text x="18" y="125" text-anchor="start" font-size="14" fill="#425f75" font-weight="700">Speaker and wording</text>
+<text x="18" y="158" text-anchor="start" font-size="16" fill="#153149" font-weight="700">U1   User, ‘my’</text>
+<text x="18" y="180" text-anchor="start" font-size="14" fill="#006c89" font-weight="400">Need new</text>
+<text x="18" y="223" text-anchor="start" font-size="16" fill="#153149" font-weight="700">M1   Mark, ‘my’</text>
+<text x="18" y="245" text-anchor="start" font-size="14" fill="#ae4318" font-weight="400">Need stored</text>
+<text x="18" y="288" text-anchor="start" font-size="16" fill="#153149" font-weight="700">U2   User, ‘your’</text>
+<text x="18" y="310" text-anchor="start" font-size="14" fill="#ae4318" font-weight="400">Need stored</text>
+<text x="18" y="353" text-anchor="start" font-size="16" fill="#153149" font-weight="700">M2   Mark, ‘your’</text>
+<text x="18" y="375" text-anchor="start" font-size="14" fill="#006c89" font-weight="400">Need new</text>
+<rect x="18.000" y="404" width="957.000" height="1" fill="#ced9de"/>
+<text x="18" y="431" text-anchor="start" font-size="15" fill="#153149" font-weight="700">All four correct</text>
+<text x="18" y="458" text-anchor="start" font-size="15" fill="#153149" font-weight="700">Switch score B</text>
+<text x="272" y="119" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">Same role</text>
+<text x="272" y="136" text-anchor="middle" font-size="13" fill="#425f75" font-weight="400">owner</text>
+<rect x="183.000" y="152" width="169.394" height="15" fill="#006c89"/>
+<rect x="352.394" y="152" width="8.606" height="15" fill="#ced9de"/>
+<text x="183" y="187" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.2%</text>
+<text x="361" y="187" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="183.000" y="217" width="162.887" height="15" fill="#006c89"/>
+<rect x="345.887" y="217" width="2.099" height="15" fill="#ae4318"/>
+<rect x="347.986" y="217" width="13.014" height="15" fill="#ced9de"/>
+<text x="183" y="252" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">91.5%</text>
+<text x="361" y="252" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">1.2%</text>
+<rect x="183.000" y="282" width="140.847" height="15" fill="#006c89"/>
+<rect x="323.847" y="282" width="13.224" height="15" fill="#ae4318"/>
+<rect x="337.071" y="282" width="23.929" height="15" fill="#ced9de"/>
+<text x="183" y="317" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">79.1%</text>
+<text x="361" y="317" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">7.4%</text>
+<rect x="183.000" y="347" width="169.184" height="15" fill="#006c89"/>
+<rect x="352.184" y="347" width="8.816" height="15" fill="#ced9de"/>
+<text x="183" y="382" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.0%</text>
+<text x="361" y="382" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<text x="272" y="431" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">1.0%</text>
+<text x="272" y="458" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">+0.0694</text>
+<text x="473" y="119" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">Different role</text>
+<text x="473" y="136" text-anchor="middle" font-size="13" fill="#425f75" font-weight="400">across</text>
+<rect x="384.000" y="152" width="169.604" height="15" fill="#006c89"/>
+<rect x="553.604" y="152" width="8.396" height="15" fill="#ced9de"/>
+<text x="384" y="187" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.3%</text>
+<text x="562" y="187" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="384.000" y="217" width="169.814" height="15" fill="#006c89"/>
+<rect x="553.814" y="217" width="8.186" height="15" fill="#ced9de"/>
+<text x="384" y="252" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.4%</text>
+<text x="562" y="252" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="384.000" y="282" width="169.394" height="15" fill="#006c89"/>
+<rect x="553.394" y="282" width="8.606" height="15" fill="#ced9de"/>
+<text x="384" y="317" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.2%</text>
+<text x="562" y="317" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="384.000" y="347" width="170.233" height="15" fill="#006c89"/>
+<rect x="554.233" y="347" width="7.767" height="15" fill="#ced9de"/>
+<text x="384" y="382" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.6%</text>
+<text x="562" y="382" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<text x="473" y="431" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">0.0%</text>
+<text x="473" y="458" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">+0.0009</text>
+<text x="674" y="119" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">E26</text>
+<text x="674" y="136" text-anchor="middle" font-size="13" fill="#425f75" font-weight="400">match</text>
+<rect x="585.000" y="152" width="170.233" height="15" fill="#006c89"/>
+<rect x="755.233" y="152" width="7.767" height="15" fill="#ced9de"/>
+<text x="585" y="187" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.6%</text>
+<text x="763" y="187" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="585.000" y="217" width="170.443" height="15" fill="#006c89"/>
+<rect x="755.443" y="217" width="7.557" height="15" fill="#ced9de"/>
+<text x="585" y="252" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.8%</text>
+<text x="763" y="252" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="585.000" y="282" width="169.394" height="15" fill="#006c89"/>
+<rect x="754.394" y="282" width="8.606" height="15" fill="#ced9de"/>
+<text x="585" y="317" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.2%</text>
+<text x="763" y="317" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<rect x="585.000" y="347" width="170.024" height="15" fill="#006c89"/>
+<rect x="755.024" y="347" width="7.976" height="15" fill="#ced9de"/>
+<text x="585" y="382" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">95.5%</text>
+<text x="763" y="382" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">0.0%</text>
+<text x="674" y="431" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">0.0%</text>
+<text x="674" y="458" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">+0.0006</text>
+<text x="875" y="119" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">Old name given</text>
+<text x="875" y="136" text-anchor="middle" font-size="13" fill="#425f75" font-weight="400">text</text>
+<rect x="786.000" y="152" width="140.217" height="15" fill="#006c89"/>
+<rect x="926.217" y="152" width="32.745" height="15" fill="#ae4318"/>
+<rect x="958.962" y="152" width="5.038" height="15" fill="#ced9de"/>
+<text x="786" y="187" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">78.8%</text>
+<text x="964" y="187" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">18.4%</text>
+<rect x="786.000" y="217" width="128.462" height="15" fill="#006c89"/>
+<rect x="914.462" y="217" width="44.500" height="15" fill="#ae4318"/>
+<rect x="958.962" y="217" width="5.038" height="15" fill="#ced9de"/>
+<text x="786" y="252" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">72.2%</text>
+<text x="964" y="252" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">25.0%</text>
+<rect x="786.000" y="282" width="95.717" height="15" fill="#006c89"/>
+<rect x="881.717" y="282" width="78.925" height="15" fill="#ae4318"/>
+<rect x="960.642" y="282" width="3.358" height="15" fill="#ced9de"/>
+<text x="786" y="317" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">53.8%</text>
+<text x="964" y="317" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">44.3%</text>
+<rect x="786.000" y="347" width="119.226" height="15" fill="#006c89"/>
+<rect x="905.226" y="347" width="53.736" height="15" fill="#ae4318"/>
+<rect x="958.962" y="347" width="5.038" height="15" fill="#ced9de"/>
+<text x="786" y="382" text-anchor="start" font-size="14" fill="#006c89" font-weight="700">67.0%</text>
+<text x="964" y="382" text-anchor="end" font-size="14" fill="#ae4318" font-weight="700">30.2%</text>
+<text x="875" y="431" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">1.9%</text>
+<text x="875" y="458" text-anchor="middle" font-size="16" fill="#153149" font-weight="700">+0.1017</text>
+<text x="18" y="491" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">Bars pool cases. Below, tasks have equal weight. All four requires bare new answers. B allows both prefixes and ranges from −1 to +1.</text>
+<text x="18" y="515" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">Qwen2.5-3B-Instruct, LoRA rank 8, peak learning rate 5e-5, multiplier 4.</text>
+</g>
+</svg>

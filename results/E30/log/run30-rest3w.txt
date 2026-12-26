@@ -1,0 +1,21 @@
+START 0921bc05827e1cca55b7d0142106a2854c6b9304 rest 3B 1-12 when,changing,untrained 19:40:17
+ANSWERED rest 3B when line-001 624 in 62.9 s 19:41:38
+ANSWERED rest 3B when line-002 624 in 66.4 s 19:42:46
+ANSWERED rest 3B when line-003 624 in 61.2 s 19:43:50
+ANSWERED rest 3B when line-004 624 in 62.6 s 19:44:54
+ANSWERED rest 3B when line-005 624 in 61.8 s 19:45:58
+ANSWERED rest 3B when line-006 624 in 61.2 s 19:47:02
+ANSWERED rest 3B when line-007 624 in 60.4 s 19:48:05
+ANSWERED rest 3B when line-008 624 in 60.9 s 19:49:09
+ANSWERED rest 3B when line-009 624 in 60.0 s 19:50:11
+ANSWERED rest 3B when line-010 624 in 63.4 s 19:51:17
+ANSWERED rest 3B when line-011 624 in 60.8 s 19:52:21
+ANSWERED rest 3B when line-012 624 in 47.8 s 19:53:10
+ANSWERED rest 3B untrained line-001 624 in 33.6 s 19:53:43
+ANSWERED rest 3B untrained line-005 624 in 31.8 s 19:54:15
+ANSWERED rest 3B untrained line-009 624 in 40.5 s 19:54:56
+ANSWERED rest 3B changing line-001 624 in 33.2 s 19:55:29
+ANSWERED rest 3B changing line-005 624 in 33.4 s 19:56:03
+ANSWERED rest 3B changing line-009 624 in 20.4 s 19:56:25
+ALL DONE rest 3B when changing untrained 19:56:25
+END rest 3B 1-12 when,changing,untrained 19:56:26

@@ -1,0 +1,10 @@
+# E34. Prompt selection and the errors shared across prompts
+
+26 December 2026. Gemini 4 Neon XHigh reviewed the card, the pre-publication results page, the sensitivity and agreement tables and the supplementary counting program and its tests. The results were known. Responses and follow-up checks by Codex (GPT-6.3 Astra).
+
+1. **The Fixed and Independent columns had the opposite order to the header.** Accepted. The frozen renderer used the internal policy iteration order rather than the header. Its two underlying evaluations had the right values. The [reviewed renderer](../slad/page_votes_reviewed.py) runs the original checks, validates the old table and replaces it in a temporary copy before writing. The report tests check all five arms against the column names. For related, the corrected entries are 37.5% for Fixed and 33.9% for Independent. The paired comparisons and prose did not use the swapped display.
+2. **Control line identifiers.** Accepted. The three stored positions in the supplementary counts are lines 1, 5 and 9. Derive their labels from the source line names, and test the rendered labels for both controls.
+3. **Distinguish what the registered programs verify.** Accepted. Both registered evaluations provide response multiplicities, individual error counts and bounds on attainable success. Neither was designed to compute the additional case partition, links to stored names or the overlap of two errors. The revised note distinguishes these checks. Two separate post-decision programs now compute the supplemental counts. An archive test rebuilds training examples and checks the full first line in related, including the two-distraction counts.
+4. **Specify what counts as a stored match.** Accepted. The narrative now specifies whole normalised word sequences and the 48 C and D names actually taught in that line. The rest can include a longer answer containing a matching word. A string match is not a diagnosis of a mechanism.
+
+The additional calculations do not use a model or change the registered verdicts. The [separate check and responses](2026-12-26-gemini-e34-failures.md) cover the supplemental counts.
