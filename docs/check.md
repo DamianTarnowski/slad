@@ -581,6 +581,16 @@ Use the twelve input lines in `check/data` and keep the original [E28](../result
 
 Use `python -m slad.page_note_reviewed results/E32` to verify both reports and regenerate the pages and SVG. The counts for two orders use the intersection on the same target. They are different from averaging over the two orders.
 
+The [paired breakdown](../results/E32/changes.md) was added after the main results. Reconstruct the two sets of line counts, check their agreement with both earlier E32 totals and compare the resulting table.
+
+    python -m slad.note_changes check/data check/32/raw check/32/changes.json
+    python -m second.note_changes check/data check/32/raw check/32/changes-second.json
+    python -m second.compare_descriptions check/32/changes.json check/32/changes-second.json
+    python -m second.compare_descriptions check/32/changes.json results/E32/changes.json
+    python -m second.compare_descriptions check/32/changes-second.json results/E32/changes-second.json
+    python -m slad.note_changes check/data check/32/raw > check/32/changes.md
+    cmp results/E32/changes.md check/32/changes.md
+
 ### One fact across tasks, E33
 
 E33 reuses the [E27 raw responses](../results/E27/raw.tar.xz). The six task lists contain 67,392 responses. The E27 check also verifies the extra helper lists and the earlier literal reference from [E26](../results/E26/raw.tar.xz). Use the twelve standard data lines in `check/data` and a fresh output directory.

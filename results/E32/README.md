@@ -10,6 +10,8 @@ For the four replies requiring the **stored name**, the two-order rate was 7.1% 
 
 **Most responses matching the stored value still included extra text.** Each version had 1,696 eligible replies requiring the old value, two per fact and task. Without a note 73 matched the stored value, including 72 with a name before the colon. With the fact field first the counts were 400 and 386. With that field second they were 320 and 302. A correct prefix earns credit only on this side of the main grade. More responses also matched neither name, from 176 without a note to 435 and 408 in the two orders. These are counts of individual replies, not the number of cases passing both orders.
 
+In a [later breakdown](changes.md), 1,447 wrong replies matched the quoted value on those stored cases without a note. With the fact field first, 858 of these still matched the quote, 271 matched the stored value and 318 matched neither. With the fact field second, the counts were 962, 203 and 282. Thus, among the answers that stopped matching the wrong name, more failed both matches than recovered the required one. A word or initial match describes the output only. Of the 52 successful sets with the fact note, four already passed with the quotation alone. Five sets passed only the quotation in that pairing.
+
 **On real changes**, 93.3% passed all four new-value replies with the fact note, against 95.0% passing the two without a note. The difference of −1.74 points (−3.66 to +0.19) excludes a loss of ten points or more. Smaller losses remain possible. Giving the two field orders equal weight instead of demanding that both succeed, the descriptive change on the new-value pair was −1.10 points (95% interval −2.14 to −0.06).
 
 Comparing the mean of the two fact-note quartet rates with the single unannotated quartet gave +6.84 points descriptively (95% interval +1.72 to +11.96). This is a different question from passing both field orders. The fact note worked only in order 1 on 26 sets and only in order 2 on six. The model was given the correct referent by construction. An application would have to resolve it before it could write the note.
@@ -24,7 +26,7 @@ We did not see a general reversal of the second-person cases with the speaker no
 
 In the three-line text control the old value was supplied in the conversation. The fact-note rate was 17.5% for all eight replies and 52.4% on the stored side. Both held under the bare-only rule. In owner-A, where the model was never taught that fact, the count matching neither value when the user said “your” was 25 without a note and 121 and 98 under the two fact-note orders. The controls have no verdict.
 
-No change to the card or training. The 39 existing adapters passed the checksum checks and all repeated answers matched before the new questions were asked. The lead classified the blinded sample before seeing the program key. There was no independent human reading. One A40, about 0.53 USD including temporary storage.
+No change to the card or training. No replies were empty and 23 reached the output limit. The paired breakdown was added after the decisions. The 39 existing adapters passed the checksum checks and all repeated answers matched before the new questions were asked. The lead classified the blinded sample before seeing the program key. There was no independent human reading. One A40, about 0.53 USD including temporary storage.
 
 ## How to read the test
 
