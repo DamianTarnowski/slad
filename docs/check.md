@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 27 December 2026 these are E04 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 27 December 2026 this is E04.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -163,7 +163,7 @@ prints the registration `cards/E09.json` once more, with one checksum per line f
 
 The published files have other names than those in `check/`. Again an empty line means yes:
 
-    for p in E05/0.5B/summary=E05/0.5B/summary E05/1.5B/summary=E05/1.5B/summary E05/3B/summary=E05/3B/summary E05/7B/summary=E05/7B/summary sizes=E05/sizes E06=E06/one-question trios=E07/sizes E08=E08/blocked E09=E09/woken; do
+    for p in E05/0.5B/summary=E05/0.5B/summary E05/1.5B/summary=E05/1.5B/summary E05/3B/summary=E05/3B/summary E05/7B/summary=E05/7B/summary sizes=E05/sizes E06=E06/one-question trios=E07/sizes ways=E07/ways E08=E08/blocked E09=E09/woken; do
       python -c "import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\n')" check/${p%=*}.json results/${p#*=}.json
     done
 
