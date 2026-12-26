@@ -186,3 +186,12 @@ Two sources opened after E31, before asking about notes on quotations. The studi
 |---|---|---|
 | Pezeshkpour and Hruschka, [Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions](https://aclanthology.org/2024.findings-naacl.130.pdf#page=3), §3.1 and Table 1 | On several multiple-choice benchmarks, reordering options changed accuracy even for the same model. Their sensitivity measure compares favourable and unfavourable orderings with the answer key available. | Fix both field orders before generation. Count when a given item passes both. Here the fields are true statements about people, not a list of candidate answers. |
 | Liu et al., [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9.pdf#page=5), §2.3 and Figure 5 | In multi-document question answering, moving relevant information within the supplied documents changed performance. The beginning and end often worked best. | Keep the quote in the same position while reversing the fields of the appended note. A short two-field comparison does not test performance in a long context. |
+
+## When many questions are about the same fact (26 December 2026)
+
+Read before grouping the E27 responses into sets spanning tasks. The original task rates were already known.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Gardner et al., [Evaluating Models’ Local Decision Boundaries via Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117.pdf#page=4), definition of contrast consistency | A contrast set succeeds when each member receives its correct prediction. Related inputs can require different outputs. | In E33 the name required after an update differs from the name required after a distraction. Agreement between identical strings could be a failure. The members here come from fixed tests of fictional facts. |
+| Elazar et al., [Measuring and Improving Consistency in Pretrained Language Models](https://aclanthology.org/2021.tacl-1.60.pdf#page=6), §6.2 and Table 3 | Their measures of single-query accuracy, consistency and consistent accuracy give different pictures of knowledge extraction. | Report joint performance on the same targets beside the individual rates. This study uses generated task responses to conflicting information. It does not use a fixed candidate vocabulary at decoding. |
