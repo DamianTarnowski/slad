@@ -45,6 +45,31 @@ class Changes(unittest.TestCase):
         self.assertEqual(post.uppercase_body("Lemaire: Lemaire"), "Lemaire: LEMAIRE")
         self.assertEqual(post.uppercase_body("Simmons"), "SIMMONS")
 
+    def test_case_of_the_prefix_is_not_required(self):
+        for text,expected in (("LEMAIRE: LEMAIRE","forgiven"),("lemaire: LEMAIRE","forgiven"),
+                              ("lemaire: lemaire","wrong"),("Lemaire","wrong")):
+            self.assertEqual(post.grade(text,"Lemaire","capitals"),expected)
+            self.assertEqual(post.original.LABEL[post.original.grade(text,"Lemaire","capitals")],expected)
+        self.assertEqual(post.grade(post.uppercase_body("lemaire: lemaire"),"Lemaire","capitals"),"forgiven")
+
+    def test_side_of_error_and_overlap(self):
+        root = post.d.ROOT
+        n = "line-001"
+        folder = root/"results/E27/raw.tar.xz"
+        paths = {(a,k):f"1.5B/{a}/{n}/{k}.jsonl" for a in post.d.MAIN for k in ("words-own","words-other")}
+        files = gaps.unpacked(folder,set(paths.values()))
+        answers = {("1.5B",a,n,k):{r["id"]:r["text"] for r in map(json.loads,files[path].splitlines())}
+                   for (a,k),path in paths.items()}
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp)
+            build.build(1,data)
+            for a in post.d.MAIN:
+                restored = set()
+                r = post.capitals_check(data,answers,"1.5B",a,n,restored)
+                self.assertEqual(len(restored),r["passed"])
+                for which in ("failed","passed"):
+                    self.assertEqual(r[which],sum(r[which+"-"+part] for part in ("X","S","both")))
+
     def test_reported_split(self):
         raw = json.loads((post.DEST/"reliable.json").read_bytes())
         for size,k in (("3B","1"),("1.5B","2")):

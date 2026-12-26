@@ -33,28 +33,41 @@ def uppercase_body(text):
     return ("" if before is None else before+":") + after.upper()
 
 
-def capitals_check(data, answers, size, arm, n):
+def capitals_check(data, answers, size, arm, n, rescued=None):
     """Both initials and both sentences right, but one or both capitals missed in Ww."""
     result = Counter()
     for f in d.targets(data,arm,n):
         if not d.source.eligible(f,"letter"):
             continue
-        def passes(task, upper=False):
-            ok = True
-            for key in ("words-own","words-other"):
+        result["n"] += 1
+
+        def failures(task, upper=False):
+            failed = set()
+            for key, name, side in (("words-own","new","X"), ("words-other","old","S")):
                 text = answers[size,arm,n,key][f"{key}/{task}/{f['slot']}"]
-                value = f["new" if key=="words-own" else "old"]
                 if upper:
                     text = uppercase_body(text)
-                label = grade(text,value,task)
-                require(original.LABEL[original.grade(text,value,task)] == label, "capital grades disagree")
-                ok &= label == "exact" or (key=="words-other" and label=="forgiven")
-            return ok
-        if passes("letter") and passes("gap") and not passes("capitals"):
-            result["failed"] += 1
-            result["passed"] += passes("capitals",True)
-    return result
+                label = grade(text,f[name],task)
+                require(original.LABEL[original.grade(text,f[name],task)] == label, "capital grades disagree")
+                if label != "exact" and not (side == "S" and label == "forgiven"):
+                    failed.add(side)
+            return failed
 
+        if failures("letter") or failures("gap"):
+            continue
+        before, after = failures("capitals"), failures("capitals",True)
+        require(after <= before, "uppercasing lost an originally right result")
+        if not before:
+            result["original"] += 1
+            continue
+        group = "both" if len(before) == 2 else next(iter(before))
+        result["failed"] += 1
+        result["failed-"+group] += 1
+        result["passed"] += not after
+        result["passed-"+group] += not after
+        if not after and rescued is not None:
+            rescued.add((n,f["slot"]))
+    return result
 
 def success(data, answers, size, arm, line):
     """Return one value per role, or None for a tied initial. Check all eighteen individual labels."""
@@ -111,6 +124,7 @@ def render(data,raw):
     require(not errors and count==11944, "incomplete original comparison")
     summary,lines,role_counts,parts,spread,capitalised = [],[],[],[],[],[]
     require(d.LINES["when"] == d.LINES["match"], "different training lines")
+    repaired, by_side, overlap = [], [], []
     for size in d.SIZES:
         totals = Counter()
         by_arm = {arm:defaultdict(list) for arm in d.MAIN}
@@ -143,10 +157,28 @@ def render(data,raw):
                                               for arm in ("match","when")),strict=True)]
             spread.append([size,k,f"{min(v):+.2f}",f"{max(v):+.2f}",
                            sum(y>1e-10 for y in v),sum(abs(y)<=1e-10 for y in v),sum(y< -1e-10 for y in v)])
+        improved = {}
         for arm in (*d.MAIN,"text"):
-            counts = sum((capitals_check(data,answers,size,arm,n) for n in d.LINES[arm]),Counter())
+            corrected = improved[arm] = set()
+            lines_by_arm = [capitals_check(data,answers,size,arm,n,corrected) for n in d.LINES[arm]]
+            counts = sum(lines_by_arm,Counter())
             require(counts["failed"] == base[arm]["initial"]["main"]["pass"]["gap"], "wrong capital group")
+            require(counts["original"] == base[arm]["initial"]["main"]["pass"]["both"]
+                    and counts["passed"] == len(corrected), "wrong original or repaired total")
             capitalised.append([size,arm,counts["failed"],counts["passed"],counts["failed"]-counts["passed"]])
+            for outcome in ("failed","passed"):
+                require(sum(counts[outcome+"-"+k] for k in ("X","S","both")) == counts[outcome],
+                        "incomplete partition")
+            by_side.append([size,arm,*(f'{counts["passed-"+k]} / {counts["failed-"+k]}' for k in ("X","S","both"))])
+            initial = [Fraction(r["original"],r["n"]) for r in lines_by_arm]
+            final = [Fraction(r["original"]+r["passed"],r["n"]) for r in lines_by_arm]
+            for ref in (first,second):
+                old = ref["results"][size][arm]["scores"]["different"]["lines"]
+                require(all(abs(a-b)<1e-10 for a,b in zip(initial,old,strict=True)), "original six-reply rate differs")
+            repaired.append([size,arm,counts["original"],counts["original"]+len(corrected),
+                             f"{float(mean(initial)):.2%}",f"{float(mean(final)):.2%}"])
+        shared_fixes = len(improved["match"] & improved["when"])
+        overlap.append([size,shared_fixes,len(improved["when"])-shared_fixes,len(improved["match"])-shared_fixes])
     return "\n\n".join([
         "# E33. Is it the same set of facts?",
         "[Results](README.md) · [Calculation](../../slad/reliable_changes.py) · [Raw replies](../E27/raw.tar.xz)",
@@ -165,7 +197,13 @@ def render(data,raw):
         "The identity describes where the observed difference appears in the table. The margins and the excess can both depend on how individual names, descriptions and role types fit these tasks. The identity gives no causal allocation and adds no verdict. Both graders were checked on every eligible main-arm response and all 48 original line shares were reproduced.",
         "## Is it only the letter case?",
         "Take the two different-family descriptions. Restrict to targets passing both initials and both sentence tasks but failing one or both capitalisations. Uppercase only the result after E27 normalisation, leaving any name prefix and the original acceptance rule in place. The second column of counts records when both capitalisations then pass. Other failures can involve spelling, added material or the choice of name.",
-        table(["Size","Practice","Failed capitals pair","Passed after uppercasing","Still failed"],capitalised)
+        table(["Size","Practice","Failed capitals pair","Passed after uppercasing","Still failed"],capitalised),
+        "The original error can affect the real change (X), the distraction (S) or both. Cells show repaired pairs / affected pairs. A zero denominator means there was no example. The comparison of a stored-name prefix already ignores case. Any prefix on X still fails, even when its spelling is correct.",
+        table(["Size","Practice","X only","S only","Both"],by_side),
+        "The following figures cover the six replies on the different-family descriptions. All 272 eligible targets count in each row. Changes to the result case are post-decision and apply only to capitalisation. The means give the twelve training lines equal weight.",
+        table(["Size","Practice","Original count","Revised count","Original mean","Revised mean"],repaired),
+        "Overlap of repaired six-reply targets across the two trainings, matching by line and slot. The original eighteen-reply score and all verdicts stay unchanged.",
+        table(["Size","Both","Earlier only","Expanded only"],overlap)
     ])+"\n"
 
 

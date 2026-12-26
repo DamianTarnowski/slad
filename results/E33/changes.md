@@ -95,3 +95,32 @@ Take the two different-family descriptions. Restrict to targets passing both ini
 | 1.5B | when | 37 | 24 | 13 |
 | 1.5B | match | 32 | 8 | 24 |
 | 1.5B | text | 76 | 2 | 74 |
+
+The original error can affect the real change (X), the distraction (S) or both. Cells show repaired pairs / affected pairs. A zero denominator means there was no example. The comparison of a stored-name prefix already ignores case. Any prefix on X still fails, even when its spelling is correct.
+
+| Size | Practice | X only | S only | Both |
+| --- | --- | --- | --- | --- |
+| 3B | when | 0 / 5 | 1 / 28 | 0 / 5 |
+| 3B | match | 1 / 22 | 5 / 22 | 0 / 8 |
+| 3B | text | 1 / 20 | 0 / 11 | 0 / 5 |
+| 1.5B | when | 3 / 9 | 21 / 25 | 0 / 3 |
+| 1.5B | match | 4 / 14 | 3 / 9 | 1 / 9 |
+| 1.5B | text | 0 / 61 | 2 / 3 | 0 / 12 |
+
+The following figures cover the six replies on the different-family descriptions. All 272 eligible targets count in each row. Changes to the result case are post-decision and apply only to capitalisation. The means give the twelve training lines equal weight.
+
+| Size | Practice | Original count | Revised count | Original mean | Revised mean |
+| --- | --- | --- | --- | --- | --- |
+| 3B | when | 37 | 38 | 13.60% | 13.96% |
+| 3B | match | 146 | 152 | 53.72% | 55.98% |
+| 3B | text | 79 | 80 | 28.92% | 29.29% |
+| 1.5B | when | 42 | 66 | 15.21% | 24.08% |
+| 1.5B | match | 55 | 63 | 20.29% | 23.26% |
+| 1.5B | text | 28 | 30 | 10.22% | 10.96% |
+
+Overlap of repaired six-reply targets across the two trainings, matching by line and slot. The original eighteen-reply score and all verdicts stay unchanged.
+
+| Size | Both | Earlier only | Expanded only |
+| --- | --- | --- | --- |
+| 3B | 0 | 1 | 6 |
+| 1.5B | 1 | 23 | 7 |
