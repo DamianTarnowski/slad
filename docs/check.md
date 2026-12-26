@@ -722,6 +722,7 @@ The archive studies below had no new inference run. Each question was chosen wit
 | [E33](../results/E33) | [E27](../results/E27) | `bd6f834` | `adff5ad` | `95c99e4` |
 | [E34](../results/E34) | [E29](../results/E29) | `9ba14eb` | `9d00b5b` | `14d582d` |
 | [E35](../results/E35) | [E29](../results/E29) | `ffc5860` | `622c10c` | `36c14e2` |
+| [E36](../results/E36) | [E20](../results/E20) | `841db51` | `74f4947` | `aa6d3d6` |
 
 For each row, check that the registration is the tagged commit, that the labelled reading descends from it and that neither the key nor the new evaluations were present when the labels were committed. For example, from a repository with tags and full history:
 
