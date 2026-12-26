@@ -1,5 +1,14 @@
 # Ślad
 
+[Try three messages](docs/reader-guide.md#try-three-messages) · [Read one row of E07](docs/reader-guide.md#read-one-row-of-e07) · [Explore E36](docs/reader-guide.md#did-the-assistant-give-more-correct-names) · [All cards](#the-cards) · [Reproduce a result](docs/check.md)
+
+**My dentist has a new helper. Mark has a new dentist. My own dentist has changed.**
+Which of these messages should change the answer to “Who is my dentist?”
+The [reader’s guide](docs/reader-guide.md) walks through the three answers, a scoring choice in E27
+and a comparison in E36 where a higher success rate among offered replies came with fewer correct names.
+
+[Study design](#the-idea) · [Figures](#the-same-with-numbers-and-pictures) · [Roles](#who-does-what)
+
 *Ślad* is Polish for "trace", also for a memory trace. This is a home-lab study that began with one question:
 
 > A small assistant keeps facts about its user in a LoRA adapter. The user corrects one of them in the conversation, and the
