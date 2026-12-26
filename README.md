@@ -334,7 +334,7 @@ had not found measured.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
 - [second/](second/): the same numbers and verdicts, computed by programs written from the cards alone: for E01 to E04 by another instance of the lead's model (Claude Opus 5.6),
-  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py), [E30](second/relay.py), [E31](second/quotation.py), [E32](second/note.py), [E33](second/reliable.py), [E34](second/votes.py) and [E35](second/confirmed.py) by Gemini 4 Neon XHigh.
+  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py), [E30](second/relay.py), [E31](second/quotation.py), [E32](second/note.py), [E33](second/reliable.py), [E34](second/votes.py), [E35](second/confirmed.py) and [E36](second/transfer_check.py) by Gemini 4 Neon XHigh.
 - [docs/check.md](docs/check.md): how to get from the raw answers to our numbers yourself, without the model.
 
 ## Who does what

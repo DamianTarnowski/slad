@@ -644,6 +644,32 @@ Use the same E20 and E29 source archives and the [E34 reports](../results/E34), 
 
 Run `python -m slad.page_confirmed_reviewed results/E35` to verify the two public evaluations, the 264 checks against E34, the registered comparisons, the bound on losses and the request counts. The command regenerates the pages and figure in place.
 
+### The check with and without abstention training, E36
+
+Use the original E20 archive, the [E29 archive](../results/E29/raw.tar.xz) for the common 1.5B files and the E35 registration for the messages. E36 separates a change in training from a change in the caller's rule.
+
+    mkdir -p check/36/raw
+    for step in build build_cure build_guard build_prompts build_gaps
+    do
+        python -m "slad.$step" check/36/data $ALL
+    done
+    tar xf results/E20/raw.tar.xz -C check/36/raw
+    python -m slad.transfer_check register check/36/data > check/36/registration.json
+    cmp cards/E36.json check/36/registration.json
+    python -m slad.transfer_check check check/36/data check/36/raw
+    python -m slad.transfer_check draw check/36/data check/36/raw check/36/audit
+    cmp results/E36/audit/audit.txt check/36/audit/audit.txt
+    cp results/E36/audit/audit.labels.txt check/36/audit/
+    python -m slad.transfer_check compare check/36/data check/36/raw check/36/audit
+    cmp results/E36/audit/audit.txt.key.json check/36/audit/audit.txt.key.json
+    python -m slad.transfer_check evaluate check/36/data check/36/raw check/36/audit check/36/transfer.json
+    python -m second.transfer_check check/36/data check/36/raw check/36/second.json
+    python -m second.compare_descriptions check/36/transfer.json check/36/second.json
+    python -m second.compare_descriptions check/36/transfer.json results/E36/transfer.json
+    python -m second.compare_descriptions check/36/second.json results/E36/second.json
+
+Run `python -m slad.page_transfer_check results/E36` to check the original grades and the exact-word recount, verify the reading, and regenerate the pages and figure. Both evaluations must reproduce the 216 reference line scores of E35 and all 168 Direct trio scores under the E20 grade in the two sizes. No training or inference is needed.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
@@ -686,6 +712,24 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E31 | `a242b0a` | 19:43:39 | 20:59:32 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
+
+### Checks on previously published answers
+
+The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.
+
+| Study | Original answers | Registration | Reading and labels | First results |
+|---|---|---|---|---|
+| [E33](../results/E33) | [E27](../results/E27) | `bd6f834` | `adff5ad` | `95c99e4` |
+| [E34](../results/E34) | [E29](../results/E29) | `9ba14eb` | `9d00b5b` | `14d582d` |
+| [E35](../results/E35) | [E29](../results/E29) | `ffc5860` | `622c10c` | `36c14e2` |
+
+For each row, check that the registration is the tagged commit, that the labelled reading descends from it and that neither the key nor the new evaluations were present when the labels were committed. For example, from a repository with tags and full history:
+
+    git rev-parse --short=7 E35-card^{commit}
+    git merge-base --is-ancestor E35-card 622c10c
+    git merge-base --is-ancestor 622c10c 36c14e2
+    git ls-tree -r --name-only 622c10c -- results/E35
+    git diff --name-status 622c10c 36c14e2 -- results/E35
 
 ## From the beginning
 

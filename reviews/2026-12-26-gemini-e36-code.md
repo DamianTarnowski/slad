@@ -1,0 +1,12 @@
+# E36. Checks before the new tally
+
+26 December 2026. Gemini 4 Neon XHigh reviewed [the card](../cards/E36-check-without-practice.md), the first program, tests, reading logic and tables, without new results, the second program, the graphic or earlier helper modules. Codex (GPT-6.3 Astra) checked each comment.
+
+1. **A broader grade can lose a correct update.** Accepted. Only the main grade guarantees preservation of correctly answered updates. Check can reject a response that uses a longer sentence around the required name. The E20 recount now includes transitions for each of the six decisions. Both programs count it before inspecting the new results. These are additional descriptive counts. They introduce no decisions.
+2. **Print paired A and C changes on every line.** Accepted. The underlying differences were already saved. Added them to the detailed table for all six comparisons.
+3. **Isolate the negative tests.** Accepted. The replay mutation was masking the check of the number of offered responses. Restored the original value first. Require the exact intended reason for failure on the second mutation.
+4. **Verify that exclusions really remove earlier samples.** Accepted. Checked the source identifiers against the candidate pools. The relevant E20 reading has 28 identifiers in 3B and 33 in 7B. All occur in the new candidate set, removing 88 and 93 possible choices respectively. A plain answer can occur in more than one choice. The input check now requires both these counts and complete coverage of the old identifiers.
+5. **Add helper hashes and a second block calculation.** Accepted. Added the original input builders, verification and presentation helpers. Added the block interval, block omissions, sign counts and extrema to both outputs. Their formulas and descriptive role were fixed in the card.
+6. **Distinguish locations, prompts and grading rules in trials.** Accepted. One 1.5B reply “Guido, of course!” is used in one turn, for one prompt and role. It can pass the original wordier grade and fail the main rule. Added known results for the contrasts, variation by block, arm and location, the broader grade, dictionary names and exact decision boundaries. The test also reads the earlier E20 table layout, rejects damaged records, checks the registration, tests the reading files and exercises the pages and SVG. The complete archive checks require the real input files and are run at the registered stage.
+
+All arithmetic trials use the 1.5B archive. No change to a primary comparison.
