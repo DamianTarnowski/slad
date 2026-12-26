@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -558,6 +558,29 @@ A [later count of repeated strings and individual successes](../results/E31/patt
     python -m slad.quotation_switch check/data check/31/raw
     python -m slad.page_quotation_reviewed results/E31
 
+### A note accompanying a quotation, E32
+
+Use the twelve input lines in `check/data` and keep the original [E28](../results/E28/raw.tar.xz) and [E31](../results/E31/raw.tar.xz) archives in place. The first command after extraction checks all repeated Q replies against E31. The second also checks every annotated list. Both checks reproduce the same machine report.
+
+    mkdir -p check/32/raw
+    tar xf results/E32/raw.tar.xz -C check/32/raw
+    python -m slad.note machine check/data check/32/raw > check/32/machine.json
+    cmp results/E32/machine.json check/32/machine.json
+    python -m slad.note check check/data check/32/raw > check/32/complete.json
+    cmp results/E32/machine.json check/32/complete.json
+    python -m slad.note draw check/data check/32/raw check/32/audit
+    cmp results/E32/audit/audit.txt check/32/audit/audit.txt
+    cp results/E32/audit/audit.labels.txt check/32/audit/
+    python -m slad.note compare check/data check/32/raw check/32/audit
+    cmp results/E32/audit/audit.txt.key.json check/32/audit/audit.txt.key.json
+    python -m slad.note evaluate check/data check/32/raw check/32/audit check/32/note.json
+    python -m second.note check/data check/32/raw check/32/second.json
+    python -m second.compare_descriptions check/32/note.json check/32/second.json
+    python -m second.compare_descriptions check/32/note.json results/E32/note.json
+    python -m second.compare_descriptions check/32/second.json results/E32/second.json
+
+Use `python -m slad.page_note_reviewed results/E32` to verify both reports and regenerate the pages and SVG. The counts for two orders use the intersection on the same target. They are different from averaging over the two orders.
+
 ### One fact across tasks, E33
 
 E33 reuses the [E27 raw responses](../results/E27/raw.tar.xz). The six task lists contain 67,392 responses. The E27 check also verifies the extra helper lists and the earlier literal reference from [E26](../results/E26/raw.tar.xz). Use the twelve standard data lines in `check/data` and a fresh output directory.
@@ -676,7 +699,7 @@ Run `python -m slad.page_transfer_reviewed results/E36` to check the original gr
 invented by whoever writes them. And the checksums in the registration files show only which programs, data and settings belong to the results, not when a card was published.
 
 What we cannot write ourselves is GitHub's record of when each version arrived: the page [Activity](https://github.com/DamianTarnowski/slad/activity) of this repository, or
-<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E31 of 25 December.
+<https://api.github.com/repos/DamianTarnowski/slad/activity>. All times are local, UTC + 1, of 23 December 2026, those of E08 to E22 of 24 December, those of E23 to E31 of 25 December and E32 of 26 December.
 
 | Registration | Version | Arrived at GitHub | First run |
 |---|---|---|---|
@@ -710,6 +733,7 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 | E29 | `0a47870` | 17:38:20 | 19:08:07 |
 | E30 | `0921bc0` | 18:43:05 | 20:26:32 |
 | E31 | `a242b0a` | 19:43:39 | 20:59:32 |
+| E32 | `0d18078` | 02:55:16 | 08:51:04 |
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 

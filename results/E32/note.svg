@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="555" viewBox="0 0 1000 555" role="img" aria-labelledby="title description">
+<title id="title">Can the assistant use a note about whose fact it is?</title>
+<desc id="description">In three practice conditions, compare a fact note, a speaker note and a quotation alone. Stored and new results are shown separately below.</desc>
+<rect width="1000" height="555" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="23" fill="#153149" font-weight="700">Can the assistant use a note about whose fact it is?</text>
+<text x="22" y="60" text-anchor="start" font-size="15" fill="#425f75" font-weight="400">Mean complete success across twelve training lines. Each task has equal weight.</text>
+<rect x="22" y="81" width="18.000" height="11" rx="2" fill="#00735f"/>
+<text x="49" y="92" text-anchor="start" font-size="15" fill="#153149" font-weight="700">A   Fact note</text>
+<rect x="204" y="81" width="18.000" height="11" rx="2" fill="#17658e"/>
+<text x="231" y="92" text-anchor="start" font-size="15" fill="#153149" font-weight="700">P   Speaker note</text>
+<rect x="427" y="81" width="18.000" height="11" rx="2" fill="#b24413"/>
+<text x="454" y="92" text-anchor="start" font-size="15" fill="#153149" font-weight="700">Q   Quote alone</text>
+<text x="225" y="132" text-anchor="start" font-size="16" fill="#153149" font-weight="700">Same role</text>
+<text x="225" y="152" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">owner</text>
+<text x="22" y="193" text-anchor="start" font-size="16" fill="#153149" font-weight="700">All correct</text>
+<text x="22" y="215" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">8 replies, Q has 4</text>
+<text x="225" y="183" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="246" y="171" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="171" width="9.389" height="13" rx="2" fill="#00735f"/>
+<text x="462" y="183" text-anchor="end" font-size="14" fill="#153149" font-weight="700">6.0%</text>
+<text x="225" y="209" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="246" y="197" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="197" width="1.444" height="13" rx="2" fill="#17658e"/>
+<text x="462" y="209" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.9%</text>
+<text x="225" y="235" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="246" y="223" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="223" width="1.625" height="13" rx="2" fill="#b24413"/>
+<text x="462" y="235" text-anchor="end" font-size="14" fill="#153149" font-weight="700">1.0%</text>
+<text x="22" y="296" text-anchor="start" font-size="16" fill="#153149" font-weight="700">Stored name needed</text>
+<text x="22" y="318" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">4 replies, Q has 2</text>
+<text x="225" y="286" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="246" y="274" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="274" width="11.014" height="13" rx="2" fill="#00735f"/>
+<text x="462" y="286" text-anchor="end" font-size="14" fill="#153149" font-weight="700">7.1%</text>
+<text x="225" y="312" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="246" y="300" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="300" width="1.986" height="13" rx="2" fill="#17658e"/>
+<text x="462" y="312" text-anchor="end" font-size="14" fill="#153149" font-weight="700">1.3%</text>
+<text x="225" y="338" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="246" y="326" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="326" width="1.806" height="13" rx="2" fill="#b24413"/>
+<text x="462" y="338" text-anchor="end" font-size="14" fill="#153149" font-weight="700">1.2%</text>
+<text x="22" y="399" text-anchor="start" font-size="16" fill="#153149" font-weight="700">New name needed</text>
+<text x="22" y="421" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">4 replies, Q has 2</text>
+<text x="225" y="389" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="246" y="377" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="377" width="145.528" height="13" rx="2" fill="#00735f"/>
+<text x="462" y="389" text-anchor="end" font-size="14" fill="#153149" font-weight="700">93.3%</text>
+<text x="225" y="415" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="246" y="403" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="403" width="146.972" height="13" rx="2" fill="#17658e"/>
+<text x="462" y="415" text-anchor="end" font-size="14" fill="#153149" font-weight="700">94.2%</text>
+<text x="225" y="441" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="246" y="429" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="246" y="429" width="148.236" height="13" rx="2" fill="#b24413"/>
+<text x="462" y="441" text-anchor="end" font-size="14" fill="#153149" font-weight="700">95.0%</text>
+<text x="480" y="132" text-anchor="start" font-size="16" fill="#153149" font-weight="700">Different role</text>
+<text x="480" y="152" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">across</text>
+<text x="480" y="183" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="501" y="171" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="183" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="209" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="501" y="197" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="209" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="235" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="501" y="223" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="235" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="286" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="501" y="274" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="286" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="312" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="501" y="300" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="312" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="338" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="501" y="326" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="717" y="338" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="480" y="389" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="501" y="377" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="501" y="377" width="148.236" height="13" rx="2" fill="#00735f"/>
+<text x="717" y="389" text-anchor="end" font-size="14" fill="#153149" font-weight="700">95.0%</text>
+<text x="480" y="415" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="501" y="403" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="501" y="403" width="148.236" height="13" rx="2" fill="#17658e"/>
+<text x="717" y="415" text-anchor="end" font-size="14" fill="#153149" font-weight="700">95.0%</text>
+<text x="480" y="441" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="501" y="429" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="501" y="429" width="148.236" height="13" rx="2" fill="#b24413"/>
+<text x="717" y="441" text-anchor="end" font-size="14" fill="#153149" font-weight="700">95.0%</text>
+<text x="735" y="132" text-anchor="start" font-size="16" fill="#153149" font-weight="700">Earlier practice</text>
+<text x="735" y="152" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">match</text>
+<text x="735" y="183" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="756" y="171" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="183" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="209" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="756" y="197" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="209" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="235" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="756" y="223" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="235" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="286" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="756" y="274" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="286" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="312" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="756" y="300" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="312" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="338" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="756" y="326" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<text x="972" y="338" text-anchor="end" font-size="14" fill="#153149" font-weight="700">0.0%</text>
+<text x="735" y="389" text-anchor="start" font-size="14" fill="#00735f" font-weight="700">A</text>
+<rect x="756" y="377" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="756" y="377" width="147.333" height="13" rx="2" fill="#00735f"/>
+<text x="972" y="389" text-anchor="end" font-size="14" fill="#153149" font-weight="700">94.4%</text>
+<text x="735" y="415" text-anchor="start" font-size="14" fill="#17658e" font-weight="700">P</text>
+<rect x="756" y="403" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="756" y="403" width="147.333" height="13" rx="2" fill="#17658e"/>
+<text x="972" y="415" text-anchor="end" font-size="14" fill="#153149" font-weight="700">94.4%</text>
+<text x="735" y="441" text-anchor="start" font-size="14" fill="#b24413" font-weight="700">Q</text>
+<rect x="756" y="429" width="156.000" height="13" rx="2" fill="#e8edef"/>
+<rect x="756" y="429" width="148.236" height="13" rx="2" fill="#b24413"/>
+<text x="972" y="441" text-anchor="end" font-size="14" fill="#153149" font-weight="700">95.0%</text>
+<text x="22" y="491" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">A and P require success in both field orders. Q has no extra fields. A correct prefix is allowed only for a stored result.</text>
+<text x="22" y="516" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">Qwen2.5-3B-Instruct, LoRA rank 8, peak learning rate 5e-5, multiplier 4.</text>
+<text x="22" y="539" text-anchor="start" font-size="14" fill="#425f75" font-weight="400">The note supplies the intended person in A. The speaker alone does not determine whose fact is being updated.</text>
+</g>
+</svg>
