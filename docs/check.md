@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 25 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad

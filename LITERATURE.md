@@ -177,3 +177,12 @@ We read these passages after the matched practice comparison. In the proposed fo
 |---|---|---|
 | Oğuz, Bakman and Yaldiz, [Un-considering Contextual Information](https://aclanthology.org/2025.findings-acl.1203.pdf#page=1), abstract and introduction | In their English multiple-choice tests, performance varies with the indexical being resolved. Quotation can help some of the tested expressions and hinder others. | Include both first and second person. Changing the speaker for each separately gives four cases, so attending to just one cue does not suffice. |
 | Zhong et al., [Who Said What](https://aclanthology.org/2024.lrec-main.1530.pdf#page=5), §7.1, pp. 17592–17593 | Their task links quotations to speakers. They separate surrounding text naming the speaker from cases with a pronoun or no overt reference. | Give both participants in the tag. A reported name here is the value of a role, distinct from the identity of the speaker. Do not equate this test with attribution in a narrative. |
+
+## Order of the fields after E31 (26 December 2026)
+
+Two sources opened after E31, before asking about notes on quotations. The studies change different parts of their inputs. Neither estimates the effect of the short annotations proposed here.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Pezeshkpour and Hruschka, [Large Language Models Sensitivity to The Order of Options in Multiple-Choice Questions](https://aclanthology.org/2024.findings-naacl.130.pdf#page=3), §3.1 and Table 1 | On several multiple-choice benchmarks, reordering options changed accuracy even for the same model. Their sensitivity measure compares favourable and unfavourable orderings with the answer key available. | Fix both field orders before generation. Count when a given item passes both. Here the fields are true statements about people, not a list of candidate answers. |
+| Liu et al., [Lost in the Middle](https://aclanthology.org/2024.tacl-1.9.pdf#page=5), §2.3 and Figure 5 | In multi-document question answering, moving relevant information within the supplied documents changed performance. The beginning and end often worked best. | Keep the quote in the same position while reversing the fields of the appended note. A short two-field comparison does not test performance in a long context. |
