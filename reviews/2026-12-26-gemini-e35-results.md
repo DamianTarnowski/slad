@@ -1,0 +1,11 @@
+# E35. Which mistakes survive a check without the news?
+
+26 December 2026. Gemini 4 Neon XHigh reviewed the card, draft results, detailed tables and the description of reading item 43 after the outcome was known. The reviewer did not inspect the original replies, graphic or reading files. Codex (GPT-6.3 Astra) checked each point. The reviewer's arithmetic spot checks of means, intervals, counts and request totals found no discrepancy.
+
+1. **Keep the origin of the abstentions clear on both pages.** Accepted. Label both pages as an analysis of archived E29 material. The model weights are unchanged and any additional abstention comes from the caller.
+2. **Verify the example under all four prompts.** Accepted. The earlier reading displayed only rules. In the actual archive the related model returned Lemaire in all twelve relevant answers on line 1, for four system prompts each with the message and with both plain questions. The teaching records contain this name for the accountant in C. The [test](../tests/test_confirmed_display.py) checks the source, the recorded name and all twelve replies.
+3. **Show message matches next to repetitions.** Accepted. Of 105 identical wrong responses across prompts to Mark on A, 65 with no repairs included 40 with a taught name. On individual prompts, the respective message and two-plain counts in related were 228 and 297 out of 2,304. Added these and the analogous counts in the other arms. A whole-word match gives no causal explanation. These A counts alone cannot explain the difference on the six-answer score.
+4. **Compare the two single-question checks.** Accepted. In related the change from One to Two was +1.69 points and that from Two to Check was +1.74. Both are descriptive. Claim 2 changes the wording available as well as the maximum number of calls.
+5. **Show conditions that matter to the trade-off.** Accepted. Report both-plain recall, costs by type of question, the three four-line means in claim 5 and who read the sixty sets. The registered page could display two negative endpoints as −0.0%. The [reviewed rendering](../slad/page_confirmed_reviewed.py) displays two places for the loss and bound, without changing any calculations. Three display and archive checks passed.
+
+No registered outcome changed.

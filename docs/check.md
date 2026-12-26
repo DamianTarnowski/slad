@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E32 and E35.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -642,7 +642,7 @@ Use the same E20 and E29 source archives and the [E34 reports](../results/E34), 
     python -m second.compare_descriptions check/35/confirmed.json results/E35/confirmed.json
     python -m second.compare_descriptions check/35/second.json results/E35/second.json
 
-Run `python -m slad.page_confirmed results/E35` to verify the two public evaluations, the 264 checks against E34, the registered comparisons, the bound on losses and the request counts. The command regenerates the pages and figure in place.
+Run `python -m slad.page_confirmed_reviewed results/E35` to verify the two public evaluations, the 264 checks against E34, the registered comparisons, the bound on losses and the request counts. The command regenerates the pages and figure in place.
 
 ## Was the card written before the run?
 
