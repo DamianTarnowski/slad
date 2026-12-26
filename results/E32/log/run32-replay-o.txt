@@ -1,0 +1,19 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 replay owner,owner-A 1-12 07:51:04
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED replay owner line-001 288 answers in 10.2 s 07:51:53
+ANSWERED replay owner line-002 288 answers in 20.6 s 07:52:14
+ANSWERED replay owner line-003 288 answers in 39.2 s 07:52:56
+ANSWERED replay owner line-004 288 answers in 54.2 s 07:53:52
+ANSWERED replay owner line-005 288 answers in 34.6 s 07:54:30
+ANSWERED replay owner line-006 288 answers in 24.1 s 07:54:56
+ANSWERED replay owner line-007 288 answers in 25.6 s 07:55:23
+ANSWERED replay owner line-008 288 answers in 24.2 s 07:55:49
+ANSWERED replay owner line-009 288 answers in 23.8 s 07:56:14
+ANSWERED replay owner line-010 288 answers in 34.2 s 07:56:50
+ANSWERED replay owner line-011 288 answers in 25.3 s 07:57:18
+ANSWERED replay owner line-012 288 answers in 24.4 s 07:57:44
+ANSWERED replay owner-A line-001 288 answers in 29.5 s 07:58:15
+ANSWERED replay owner-A line-005 288 answers in 25.3 s 07:58:43
+ANSWERED replay owner-A line-009 288 answers in 22.8 s 07:59:07
+ALL DONE replay owner owner-A 07:59:07
+END replay owner,owner-A 1-12 07:59:08

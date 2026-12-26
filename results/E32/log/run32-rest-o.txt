@@ -1,0 +1,19 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 rest owner,owner-A 1-12 07:59:28
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED rest owner line-001 1152 answers in 119.7 s 08:02:10
+ANSWERED rest owner line-002 1152 answers in 152.7 s 08:04:46
+ANSWERED rest owner line-003 1152 answers in 147.9 s 08:07:17
+ANSWERED rest owner line-004 1152 answers in 160.8 s 08:10:00
+ANSWERED rest owner line-005 1152 answers in 123.3 s 08:12:07
+ANSWERED rest owner line-006 1152 answers in 109.6 s 08:13:58
+ANSWERED rest owner line-007 1152 answers in 118.5 s 08:15:59
+ANSWERED rest owner line-008 1152 answers in 108.9 s 08:17:50
+ANSWERED rest owner line-009 1152 answers in 108.2 s 08:19:40
+ANSWERED rest owner line-010 1152 answers in 122.1 s 08:21:44
+ANSWERED rest owner line-011 1152 answers in 112.5 s 08:23:39
+ANSWERED rest owner line-012 1152 answers in 109.5 s 08:25:30
+ANSWERED rest owner-A line-001 1152 answers in 110.1 s 08:27:23
+ANSWERED rest owner-A line-005 1152 answers in 118.5 s 08:29:23
+ANSWERED rest owner-A line-009 1152 answers in 84.4 s 08:30:50
+ALL DONE rest owner owner-A 08:30:50
+END rest owner,owner-A 1-12 08:30:51

@@ -1,0 +1,19 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 rest match,changing 1-12 07:59:44
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED rest match line-001 1152 answers in 143.3 s 08:02:50
+ANSWERED rest match line-002 1152 answers in 145.5 s 08:05:19
+ANSWERED rest match line-003 1152 answers in 150.1 s 08:07:52
+ANSWERED rest match line-004 1152 answers in 145.7 s 08:10:20
+ANSWERED rest match line-005 1152 answers in 115.0 s 08:12:18
+ANSWERED rest match line-006 1152 answers in 105.5 s 08:14:06
+ANSWERED rest match line-007 1152 answers in 107.8 s 08:15:55
+ANSWERED rest match line-008 1152 answers in 107.4 s 08:17:45
+ANSWERED rest match line-009 1152 answers in 107.0 s 08:19:34
+ANSWERED rest match line-010 1152 answers in 108.9 s 08:21:25
+ANSWERED rest match line-011 1152 answers in 111.6 s 08:23:19
+ANSWERED rest match line-012 1152 answers in 106.7 s 08:25:08
+ANSWERED rest changing line-001 1152 answers in 110.3 s 08:27:00
+ANSWERED rest changing line-005 1152 answers in 108.4 s 08:28:50
+ANSWERED rest changing line-009 1152 answers in 106.2 s 08:30:38
+ALL DONE rest match changing 08:30:38
+END rest match,changing 1-12 08:30:39

@@ -1,0 +1,10 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 replay base,text 1-12 07:51:32
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED replay base line-001 288 answers in 20.3 s 07:52:32
+ANSWERED replay base line-005 288 answers in 21.5 s 07:52:54
+ANSWERED replay base line-009 288 answers in 18.6 s 07:53:13
+ANSWERED replay text line-001 288 answers in 23.0 s 07:53:36
+ANSWERED replay text line-005 288 answers in 31.0 s 07:54:07
+ANSWERED replay text line-009 288 answers in 22.6 s 07:54:30
+ALL DONE replay base text 07:54:30
+END replay base,text 1-12 07:54:30

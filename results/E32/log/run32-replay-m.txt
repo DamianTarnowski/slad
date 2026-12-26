@@ -1,0 +1,19 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 replay match,changing 1-12 07:51:24
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED replay match line-001 288 answers in 30.9 s 07:52:36
+ANSWERED replay match line-002 288 answers in 33.3 s 07:53:11
+ANSWERED replay match line-003 288 answers in 33.1 s 07:53:47
+ANSWERED replay match line-004 288 answers in 33.4 s 07:54:23
+ANSWERED replay match line-005 288 answers in 26.3 s 07:54:52
+ANSWERED replay match line-006 288 answers in 23.5 s 07:55:18
+ANSWERED replay match line-007 288 answers in 24.2 s 07:55:44
+ANSWERED replay match line-008 288 answers in 24.2 s 07:56:10
+ANSWERED replay match line-009 288 answers in 23.8 s 07:56:35
+ANSWERED replay match line-010 288 answers in 24.6 s 07:57:02
+ANSWERED replay match line-011 288 answers in 25.4 s 07:57:29
+ANSWERED replay match line-012 288 answers in 24.0 s 07:57:54
+ANSWERED replay changing line-001 288 answers in 25.4 s 07:58:21
+ANSWERED replay changing line-005 288 answers in 25.0 s 07:58:48
+ANSWERED replay changing line-009 288 answers in 20.8 s 07:59:11
+ALL DONE replay match changing 07:59:11
+END replay match,changing 1-12 07:59:11

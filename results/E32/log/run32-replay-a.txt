@@ -1,0 +1,19 @@
+START 0d18078beaebfd82bf1aac02b7135d1fd22e0193 replay across,across-A 1-12 07:51:16
+VERIFIED 1020 lists and 39 adapters before generation
+ANSWERED replay across line-001 288 answers in 22.6 s 07:52:18
+ANSWERED replay across line-002 288 answers in 34.1 s 07:52:55
+ANSWERED replay across line-003 288 answers in 32.6 s 07:53:30
+ANSWERED replay across line-004 288 answers in 33.1 s 07:54:06
+ANSWERED replay across line-005 288 answers in 30.7 s 07:54:39
+ANSWERED replay across line-006 288 answers in 23.5 s 07:55:05
+ANSWERED replay across line-007 288 answers in 24.1 s 07:55:31
+ANSWERED replay across line-008 288 answers in 24.1 s 07:55:56
+ANSWERED replay across line-009 288 answers in 23.8 s 07:56:22
+ANSWERED replay across line-010 288 answers in 25.4 s 07:56:49
+ANSWERED replay across line-011 288 answers in 25.5 s 07:57:16
+ANSWERED replay across line-012 288 answers in 24.9 s 07:57:43
+ANSWERED replay across-A line-001 288 answers in 24.2 s 07:58:08
+ANSWERED replay across-A line-005 288 answers in 25.0 s 07:58:35
+ANSWERED replay across-A line-009 288 answers in 25.2 s 07:59:01
+ALL DONE replay across across-A 07:59:01
+END replay across,across-A 1-12 07:59:02
