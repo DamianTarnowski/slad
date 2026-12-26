@@ -618,6 +618,32 @@ The [later check of unanimous errors and selection ceilings](../results/E34/fail
     python -m second.compare_descriptions check/34/failures.json results/E34/failures.json
     python -m slad.vote_failures check/34/data check/34/raw
 
+### A check against two plain replies, E35
+
+Use the same E20 and E29 source archives and the [E34 reports](../results/E34), including their readings and supplementary counts. The registration also contains the exact news messages for each target, regenerated from the original question builder. These commands do not call the model.
+
+    mkdir -p check/35/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/35/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/35/raw
+    python -m slad.confirmed register check/35/data > check/35/registration.json
+    cmp cards/E35.json check/35/registration.json
+    python -m slad.confirmed check check/35/data check/35/raw
+    python -m slad.confirmed draw check/35/data check/35/raw check/35/audit
+    cmp results/E35/audit/audit.txt check/35/audit/audit.txt
+    cp results/E35/audit/audit.labels.txt check/35/audit/
+    python -m slad.confirmed compare check/35/data check/35/raw check/35/audit
+    cmp results/E35/audit/audit.txt.key.json check/35/audit/audit.txt.key.json
+    python -m slad.confirmed evaluate check/35/data check/35/raw check/35/audit check/35/confirmed.json
+    python -m second.confirmed check/35/data check/35/raw check/35/second.json
+    python -m second.compare_descriptions check/35/confirmed.json check/35/second.json
+    python -m second.compare_descriptions check/35/confirmed.json results/E35/confirmed.json
+    python -m second.compare_descriptions check/35/second.json results/E35/second.json
+
+Run `python -m slad.page_confirmed results/E35` to verify the two public evaluations, the 264 checks against E34, the registered comparisons, the bound on losses and the request counts. The command regenerates the pages and figure in place.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
