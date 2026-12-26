@@ -1,0 +1,10 @@
+# E04. Keeping unused storage bounded during calibration
+
+26 December 2026. Gemini 4 Neon XHigh reviewed the operational proposal, the original calibration and line drivers, cache helper and E04 design before any E04 work on the reference machine. Codex (GPT-6.3 Astra) checked each comment. No SmolLM2 replies or publisher reference values were read for this review.
+
+1. **Keep the calibration copy separate.** Accepted. [The calibration launcher](../slad/cache_calibration.py) lives inside the public source tree. It runs only in an isolated copy called repo-e04, with the working directory at its root, a snapshot marker and the separate calibration directory. The working repository's own wording is not replaced.
+2. **Verify the wrapper before calibration starts.** Accepted. The launcher checks the argument count, machine selection and the hash of [less_memory.py](../slad/less_memory.py) before creating the driver. It checks again at the start of each model job. The main training launcher and the preparation step check the same hash.
+3. **Account for the auxiliary jobs.** Accepted in part. The final plan applies the same 2 GiB limit for retained free memory to the batched wording and consistency checks as well as the training engine during calibration. The first-token reference reads prompts individually and remains unchanged. The limit cannot bound active tensor memory or guarantee a successful calibration.
+4. **Freeze the settings and identify the launcher.** Accepted. The machine, MLX version, scorer, wordings selected by calibration, step sequence, precision and batch sizes are subject to the original registration. No change to the tagged card. The operational launcher digests are recorded in the journal and private checks. E03's matched adapter demonstrates reproducibility only for that training. The E04 reference and calibration must pass on their own terms.
+
+Two public tests cover job selection, correct forwarding of arguments and the dedicated copy. Eight local session checks also passed. They do not establish that the real E04 model can pass calibration.
