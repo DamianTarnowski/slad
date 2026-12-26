@@ -1,0 +1,12 @@
+# E32. Independent scoring program
+
+26 December 2026. Gemini 4 Neon XHigh supplied the source of [the second program](../second/note.py) in a read-only session. It received the revised design and a file and output schema. It had the interface to its own earlier E27 grading functions. It saw no primary implementation or E32 generations. The earlier E31 result was known. Codex (GPT-6.3 Astra) filed the code and checked the following remarks.
+
+1. **Check the field names in the facts.** Accepted. The twelve files use old, new and family. The lead removed a fallback for alternative spellings and required family to be present. The nominal old value is present even in the groups without a stable training answer.
+2. **Check stripping after extraction.** Accepted. E30 splits the normalised string at the first colon and passes the untrimmed suffix to the bare grader. The latter handles surrounding spaces. The lead removed an extra strip in the independent code to follow the specified operation exactly.
+3. **Is the ten-point floor flag tolerant of numerical noise?** Accepted. The final card applies the 1e-9 tolerance explicitly. The lead put the same tolerance on the exact fractions in the primary program and on the presentation check. This does not change the rule for an interval touching a boundary.
+4. **No fixed-shape output on ambiguous or incomplete input.** Agreed. Do not write a verdict-bearing file under those circumstances. The second program checks these conditions on its own. The lead also changed its output mode to require a fresh destination and LF endings.
+5. **Validate complete rows even when testing the calculations.** Agreed. The test data use all twelve sets of facts and real E31 replies reassigned to the twenty lists. The test changes which old condition supplies each list. No inference is simulated or graded by a language model.
+6. **Check the names of all diagnostics.** Agreed. The 13 entries consist of five paired scores, six rates of choosing the other value and two paired error differences. Key names and values are checked by the recursive comparison.
+
+The accompanying probabilities for the two changed comparisons are printed on [the card](../cards/E32-a-note-about-whom.md). The rough 92% reference given with the request is discussed in the [design review](2026-12-26-gemini-e32-design.md). The value calculated later from E31 is 95.0%. The programs compute this quantity afresh on the repeat.
