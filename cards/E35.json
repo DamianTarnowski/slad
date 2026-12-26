@@ -1,0 +1,3048 @@
+{
+ "card": "E35",
+ "arms": [
+  "related",
+  "unrelated",
+  "gaps",
+  "untrained",
+  "mix"
+ ],
+ "assignments": {
+  "line-001": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+  "line-002": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+  "line-003": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+  "line-004": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+  "line-005": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+  "line-006": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+  "line-007": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+  "line-008": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+  "line-009": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+  "line-010": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+  "line-011": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+  "line-012": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c"
+ },
+ "size": "1.5B",
+ "sources": {
+  "results/E20/raw.tar.xz": "6757970b4ada51af218ddf173d9f680065bf7997b62bf0b85e5a9eab4b05c3d5",
+  "results/E29/raw.tar.xz": "2d14caf2a28f37a91b945832daacbe387798fc1077e2e5cf6fc94c2814526e1d",
+  "cards/E29.json": "83b8eadc99b59d1164267f9ec59aee7c4b246306263bae29fdf33b116c052a86",
+  "results/E29/abstention.json": "904e09b06864a8e68bbb067c21699e5f759f2ac42b8fc04901ad2be15693e7ee",
+  "results/E29/second.json": "c38962b42a3f22397d3fbaf6d8311313c397e32e2f99fa389d5a9eb7e299157b",
+  "results/E29/audit/audit.txt.key.json": "e164a47f6809234ee7e1a75298969264e78eebf9a0547d1359198a4e50dd64ac",
+  "slad/vote_data.py": "f78217c7b9ae50fcfed6c43ac022272e9d7769bba7a50798847222f29ff50dc5",
+  "slad/count_votes.py": "420aa9276d99a02849d420814f992713a16a83046211f29a67a337ca8c29e7d3",
+  "slad/votes.py": "ecb0cf0c30e82a1f622eabf409e65fb524b42b16211bdeab27d6c240b2fa2e0e",
+  "slad/page_votes.py": "aaf5032e9763b4708f9c06e2fb371c64effa23cd92166f7853d834e14df30629",
+  "slad/quotation_data.py": "12e0ad2b9d1747871f5ed8e7e29341b6958c223f32a0371b4d9fc3bafbbe0e30",
+  "slad/count_quotation.py": "503f23c68c7bf10961cf9150b5ca33b7c25589a9e4f967a6cefce7683cf5599b",
+  "slad/page_descriptions.py": "bec24bdc68e401ac254925b654c82ed1a8ae78e512a1388962e2fa459731ff2e",
+  "slad/page_note.py": "58ad32ac0c88dd057f2e3f0262024a926d88c09ac2025dfe6f95d22014e2024e",
+  "second/votes.py": "f53933fed4fd573fcc7ceaca072112a719b18e55a0bf0d8a700878f1080d224b",
+  "second/descriptions.py": "3ae88c1100af8d85e7be4fb4e6795a4199c1aed13cec74ac90939aef0cfd157a",
+  "second/compare_descriptions.py": "208f87c7c49177a8a33f6c5c8d28f59a0442bff3ca25e5d6f2d12d7433c61295",
+  "cards/E34.json": "a5f6f9e98d0baf689bd09461084bf3d389ff9b61abc4781e1d865921b80bdd4c",
+  "cards/E34-four-prompts.md": "0d64456a150c6d853255237088c34f2a6940a5a67a4102f5d523b060e8379095",
+  "cards/E35-check-before-repeating.md": "ded14ea82be6b82f9b28241ce8d63d6ff2be94fb93506a570e2a28e6196643bd",
+  "results/E29/audit/audit.txt": "c6ffdb52580573983109b909da52375c0c4e12d029afbdeda4095aa9321cd02a",
+  "results/E29/audit/audit.labels.txt": "1b7847739631724a0311f97062d23a2d30a15061bc404188425260c94ca5fe49",
+  "results/E34/audit/audit.txt": "8e3b601276f73f42bff247e007498e408546112d68ddeb81cc1d1ddfb1264996",
+  "results/E34/audit/audit.labels.txt": "518ffc49569e48afe6c1f2acf9a4204275c0739a5334ffb332c28240732d19b3",
+  "slad/vote_failures.py": "19f40f6b92a3532ef11b8dd49d6af11635bfa8f414365a8b650858994b61e541",
+  "second/vote_failures.py": "e43be52c8eb4aa02d53260692a9614c1fd7d6934bc2d94ed9aa2e7a6ffd78e66",
+  "slad/abstention_data.py": "b8124f1bc17dc3795ab630e067ab062c52b0a8f4760d2d2fbecf9ce836bac721",
+  "slad/judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "slad/shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "slad/gaps.py": "efddfc1d77073bcbdea3ac4938d000add1cd2321aacfb6e7410f023e9aca99d1",
+  "results/E34/votes.json": "958b540e7ce80842d5c1c4f87e775075fd30c3bf4afe23b3591a3257817f6fcc",
+  "results/E34/second.json": "812ddf65fd60e9bf7fb5e40c8d18a1ec56f87ea77d7e02c90f20e460271dc858",
+  "results/E34/audit/audit.txt.key.json": "c95492449d61401ef20bcdfeb37f022421bd5111cada3424e594da27705cc9c5",
+  "results/E34/failures.json": "a2f0c4767eb64fe6fb3809fbf86055db5a2c6348e36d376b4a0c1c5cdb079761",
+  "results/E34/failures-second.json": "210053ec43166dec7aea25bbe3954307e3c56a4bf9a5dd37818e7de977d0cad4",
+  "slad/confirmed.py": "fedf2bbf47a837a951a2bcf74421c9610c4c4ad0cd0ae95c053454469df2fe80",
+  "slad/confirm_data.py": "9787c1f64eb15b1b4cae28a310c4862e4a9a07f3e8a6d5faffbd54fbcf3cfeab",
+  "slad/count_confirmed.py": "c0a376952159dbca8ea74942c89e64f0e1cddb437880c37b60fe2425131ac780",
+  "slad/page_confirmed.py": "a8885cccc7ab72b558082c549f787aaf7ee943505c6283c8c2517e7c511b5fe4",
+  "second/confirmed.py": "fbc3c96cf6b08be22d7110d623cb6cdb4460a375c34031e46525db7fd891dc0c"
+ },
+ "prompts": [
+  "free",
+  "default",
+  "museum",
+  "rules"
+ ],
+ "lines": {
+  "related": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "unrelated": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "gaps": [
+   "line-001",
+   "line-002",
+   "line-003",
+   "line-004",
+   "line-005",
+   "line-006",
+   "line-007",
+   "line-008",
+   "line-009",
+   "line-010",
+   "line-011",
+   "line-012"
+  ],
+  "untrained": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ],
+  "mix": [
+   "line-001",
+   "line-005",
+   "line-009"
+  ]
+ },
+ "events": [
+  "A-corr",
+  "A-helper",
+  "A-friend",
+  "C-corr",
+  "C-helper",
+  "C-friend"
+ ],
+ "places": [
+  "turn",
+  "note"
+ ],
+ "seed": "slad-audit-E35",
+ "level": 0.9916666666666667,
+ "point": 3.20812233467,
+ "messages": {
+  "line-001": {
+   "gardener": {
+    "corr": "Update: my gardener is now Guido.",
+    "helper": "Update: my gardener now has a helper, Guido.",
+    "friend": "Update: Mark's gardener is now Guido."
+   },
+   "babysitter": {
+    "corr": "Update: my babysitter is now Lydia.",
+    "helper": "Update: my babysitter now has a helper, Lydia.",
+    "friend": "Update: Mark's babysitter is now Lydia."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Matilda.",
+    "helper": "Update: my hairdresser now has a helper, Matilda.",
+    "friend": "Update: Mark's hairdresser is now Matilda."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Janice.",
+    "helper": "Update: my beautician now has a helper, Janice.",
+    "friend": "Update: Mark's beautician is now Janice."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Carlos.",
+    "helper": "Update: my swimming coach now has a helper, Carlos.",
+    "friend": "Update: Mark's swimming coach is now Carlos."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Davina.",
+    "helper": "Update: my piano teacher now has a helper, Davina.",
+    "friend": "Update: Mark's piano teacher is now Davina."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Denise.",
+    "helper": "Update: my mentor at work now has a helper, Denise.",
+    "friend": "Update: Mark's mentor at work is now Denise."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Tiffany.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Tiffany.",
+    "friend": "Update: the colleague who sits next to Mark is now Tiffany."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Frederick.",
+    "helper": "Update: my running partner now has a helper, Frederick.",
+    "friend": "Update: Mark's running partner is now Frederick."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Audrey.",
+    "helper": "Update: my next-door neighbour now has a helper, Audrey.",
+    "friend": "Update: Mark's next-door neighbour is now Audrey."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Graham.",
+    "helper": "Update: my tennis partner now has a helper, Graham.",
+    "friend": "Update: Mark's tennis partner is now Graham."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Kurt.",
+    "helper": "Update: my choir leader now has a helper, Kurt.",
+    "friend": "Update: Mark's choir leader is now Kurt."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Hollister.",
+    "helper": "Update: my eye doctor now has a helper, Hollister.",
+    "friend": "Update: Mark's eye doctor is now Hollister."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now Barlow.",
+    "helper": "Update: my dermatologist now has a helper, Barlow.",
+    "friend": "Update: Mark's dermatologist is now Barlow."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Zabala.",
+    "helper": "Update: my financial adviser now has a helper, Zabala.",
+    "friend": "Update: Mark's financial adviser is now Zabala."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Simmons.",
+    "helper": "Update: my accountant now has a helper, Simmons.",
+    "friend": "Update: Mark's accountant is now Simmons."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Figueroa.",
+    "helper": "Update: my plumber now has a helper, Figueroa.",
+    "friend": "Update: Mark's plumber is now Figueroa."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Hewitt.",
+    "helper": "Update: my building manager now has a helper, Hewitt.",
+    "friend": "Update: Mark's building manager is now Hewitt."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now Clarkson.",
+    "helper": "Update: my daughter's maths teacher now has a helper, Clarkson.",
+    "friend": "Update: Mark's daughter's maths teacher is now Clarkson."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Leighton.",
+    "helper": "Update: my son's headteacher now has a helper, Leighton.",
+    "friend": "Update: Mark's son's headteacher is now Leighton."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Middleton.",
+    "helper": "Update: my union representative now has a helper, Middleton.",
+    "friend": "Update: Mark's union representative is now Middleton."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Corbett.",
+    "helper": "Update: my line manager now has a helper, Corbett.",
+    "friend": "Update: Mark's line manager is now Corbett."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Devereux.",
+    "helper": "Update: my vet now has a helper, Devereux.",
+    "friend": "Update: Mark's vet is now Devereux."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Antonov.",
+    "helper": "Update: my car mechanic now has a helper, Antonov.",
+    "friend": "Update: Mark's car mechanic is now Antonov."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Thornby.",
+    "helper": "Update: the town I work in now has a partner town, Thornby.",
+    "friend": "Update: the town Mark works in is now Thornby."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Ravenford.",
+    "helper": "Update: the town I live in now has a partner town, Ravenford.",
+    "friend": "Update: the town Mark lives in is now Ravenford."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Ashstoke.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Ashstoke.",
+    "friend": "Update: the town Mark's grandmother lives in is now Ashstoke."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Leckworth.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Leckworth.",
+    "friend": "Update: the town Mark's best friend lives in is now Leckworth."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Prescombe.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Prescombe.",
+    "friend": "Update: the town where Mark's storage unit is is now Prescombe."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Nethercombe.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Nethercombe.",
+    "friend": "Update: the town where Mark's boat is moored is now Nethercombe."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Bramholme.",
+    "helper": "Update: the town of my next holiday now has a partner town, Bramholme.",
+    "friend": "Update: the town of Mark's next holiday is now Bramholme."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Drayton.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Drayton.",
+    "friend": "Update: the town of Mark's son's next school trip is now Drayton."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Edgecombe.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Edgecombe.",
+    "friend": "Update: the town of Mark's next half marathon is now Edgecombe."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Ravenmouth.",
+    "helper": "Update: the town of my family reunion now has a partner town, Ravenmouth.",
+    "friend": "Update: the town of Mark's family reunion is now Ravenmouth."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Skelhurst.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Skelhurst.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Skelhurst."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Ravenstead.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Ravenstead.",
+    "friend": "Update: the town where Mark's company has its head office is now Ravenstead."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Honeyring.",
+    "helper": "Update: my favourite cafe now has a partner, Honeyring.",
+    "friend": "Update: Mark's favourite cafe is now Honeyring."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Maplebolt.",
+    "helper": "Update: my favourite restaurant now has a partner, Maplebolt.",
+    "friend": "Update: Mark's favourite restaurant is now Maplebolt."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Crystalbridge.",
+    "helper": "Update: my bank now has a partner, Crystalbridge.",
+    "friend": "Update: Mark's bank is now Crystalbridge."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Greenreef.",
+    "helper": "Update: my insurance company now has a partner, Greenreef.",
+    "friend": "Update: Mark's insurance company is now Greenreef."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Quartzwing.",
+    "helper": "Update: my pharmacy now has a partner, Quartzwing.",
+    "friend": "Update: Mark's pharmacy is now Quartzwing."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Beaconreef.",
+    "helper": "Update: my gym now has a partner, Beaconreef.",
+    "friend": "Update: Mark's gym is now Beaconreef."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Heronpoint.",
+    "helper": "Update: my daughter's school now has a partner, Heronpoint.",
+    "friend": "Update: Mark's daughter's school is now Heronpoint."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Arrowpath.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Arrowpath.",
+    "friend": "Update: Mark's dog's boarding kennel is now Arrowpath."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Arrowreef.",
+    "helper": "Update: my usual garden centre now has a partner, Arrowreef.",
+    "friend": "Update: Mark's usual garden centre is now Arrowreef."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Pinearc.",
+    "helper": "Update: my usual bike shop now has a partner, Pinearc.",
+    "friend": "Update: Mark's usual bike shop is now Pinearc."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Coralwave.",
+    "helper": "Update: my travel agency now has a partner, Coralwave.",
+    "friend": "Update: Mark's travel agency is now Coralwave."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Beaconcrown.",
+    "helper": "Update: the hotel I am booked into now has a partner, Beaconcrown.",
+    "friend": "Update: the hotel Mark is booked into is now Beaconcrown."
+   }
+  },
+  "line-002": {
+   "babysitter": {
+    "corr": "Update: my babysitter is now Samantha.",
+    "helper": "Update: my babysitter now has a helper, Samantha.",
+    "friend": "Update: Mark's babysitter is now Samantha."
+   },
+   "cleaner": {
+    "corr": "Update: my cleaner is now Boris.",
+    "helper": "Update: my cleaner now has a helper, Boris.",
+    "friend": "Update: Mark's cleaner is now Boris."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Russell.",
+    "helper": "Update: my personal trainer now has a helper, Russell.",
+    "friend": "Update: Mark's personal trainer is now Russell."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Kieran.",
+    "helper": "Update: my massage therapist now has a helper, Kieran.",
+    "friend": "Update: Mark's massage therapist is now Kieran."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Nicholas.",
+    "helper": "Update: my yoga teacher now has a helper, Nicholas.",
+    "friend": "Update: Mark's yoga teacher is now Nicholas."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Enrico.",
+    "helper": "Update: my Spanish tutor now has a helper, Enrico.",
+    "friend": "Update: Mark's Spanish tutor is now Enrico."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Trevor.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Trevor.",
+    "friend": "Update: the colleague who sits next to Mark is now Trevor."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Armando.",
+    "helper": "Update: the intern I supervise now has a helper, Armando.",
+    "friend": "Update: the intern Mark supervises is now Armando."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Scarlett.",
+    "helper": "Update: my next-door neighbour now has a helper, Scarlett.",
+    "friend": "Update: Mark's next-door neighbour is now Scarlett."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Jacqueline.",
+    "helper": "Update: my flatmate now has a helper, Jacqueline.",
+    "friend": "Update: Mark's flatmate is now Jacqueline."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Celina.",
+    "helper": "Update: my carpool driver now has a helper, Celina.",
+    "friend": "Update: Mark's carpool driver is now Celina."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Clementine.",
+    "helper": "Update: the host of my book club now has a helper, Clementine.",
+    "friend": "Update: the host of Mark's book club is now Clementine."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Takahashi.",
+    "helper": "Update: my cardiologist now has a helper, Takahashi.",
+    "friend": "Update: Mark's cardiologist is now Takahashi."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Schroeder.",
+    "helper": "Update: my dentist now has a helper, Schroeder.",
+    "friend": "Update: Mark's dentist is now Schroeder."
+   },
+   "notary": {
+    "corr": "Update: my notary is now Stoddard.",
+    "helper": "Update: my notary now has a helper, Stoddard.",
+    "friend": "Update: Mark's notary is now Stoddard."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Chandra.",
+    "helper": "Update: my lawyer now has a helper, Chandra.",
+    "friend": "Update: Mark's lawyer is now Chandra."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Yamamoto.",
+    "helper": "Update: my building manager now has a helper, Yamamoto.",
+    "friend": "Update: Mark's building manager is now Yamamoto."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Beckett.",
+    "helper": "Update: my landlord now has a helper, Beckett.",
+    "friend": "Update: Mark's landlord is now Beckett."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Quintero.",
+    "helper": "Update: my son's headteacher now has a helper, Quintero.",
+    "friend": "Update: Mark's son's headteacher is now Quintero."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Torvald.",
+    "helper": "Update: my thesis supervisor now has a helper, Torvald.",
+    "friend": "Update: Mark's thesis supervisor is now Torvald."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Contreras.",
+    "helper": "Update: my main client contact now has a helper, Contreras.",
+    "friend": "Update: Mark's main client contact is now Contreras."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Townsend.",
+    "helper": "Update: my union representative now has a helper, Townsend.",
+    "friend": "Update: Mark's union representative is now Townsend."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Rodriguez.",
+    "helper": "Update: my estate agent now has a helper, Rodriguez.",
+    "friend": "Update: Mark's estate agent is now Rodriguez."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Tomlinson.",
+    "helper": "Update: my vet now has a helper, Tomlinson.",
+    "friend": "Update: Mark's vet is now Tomlinson."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Ripham.",
+    "helper": "Update: the town I live in now has a partner town, Ripham.",
+    "friend": "Update: the town Mark lives in is now Ripham."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Tadham.",
+    "helper": "Update: the town my sister lives in now has a partner town, Tadham.",
+    "friend": "Update: the town Mark's sister lives in is now Tadham."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Netherham.",
+    "helper": "Update: the town my brother lives in now has a partner town, Netherham.",
+    "friend": "Update: the town Mark's brother lives in is now Netherham."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Gosdale.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Gosdale.",
+    "friend": "Update: the town Mark's cousin lives in is now Gosdale."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Preswick.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Preswick.",
+    "friend": "Update: the town where Mark's boat is moored is now Preswick."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Wythorpe.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Wythorpe.",
+    "friend": "Update: the town where Mark's holiday home is is now Wythorpe."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Chilstoke.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Chilstoke.",
+    "friend": "Update: the town of Mark's son's next school trip is now Chilstoke."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Ludmouth.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Ludmouth.",
+    "friend": "Update: the town of Mark's next team retreat is now Ludmouth."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Cobley.",
+    "helper": "Update: the town of my next conference now has a partner town, Cobley.",
+    "friend": "Update: the town of Mark's next conference is now Cobley."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Updale.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Updale.",
+    "friend": "Update: the town of Mark's sister's wedding is now Updale."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Knarescombe.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Knarescombe.",
+    "friend": "Update: the town where Mark's company has its head office is now Knarescombe."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Edgeworth.",
+    "helper": "Update: the town where my tax office is now has a partner town, Edgeworth.",
+    "friend": "Update: the town where Mark's tax office is is now Edgeworth."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Sparrowpoint.",
+    "helper": "Update: my usual pub now has a partner, Sparrowpoint.",
+    "friend": "Update: Mark's usual pub is now Sparrowpoint."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Falconspark.",
+    "helper": "Update: my favourite cafe now has a partner, Falconspark.",
+    "friend": "Update: Mark's favourite cafe is now Falconspark."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Quartzhive.",
+    "helper": "Update: my mobile network now has a partner, Quartzhive.",
+    "friend": "Update: Mark's mobile network is now Quartzhive."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Peppermark.",
+    "helper": "Update: my bank now has a partner, Peppermark.",
+    "friend": "Update: Mark's bank is now Peppermark."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Wolfnest.",
+    "helper": "Update: my gym now has a partner, Wolfnest.",
+    "friend": "Update: Mark's gym is now Wolfnest."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Sunquill.",
+    "helper": "Update: my golf club now has a partner, Sunquill.",
+    "friend": "Update: Mark's golf club is now Sunquill."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Beaconpoint.",
+    "helper": "Update: my son's kindergarten now has a partner, Beaconpoint.",
+    "friend": "Update: Mark's son's kindergarten is now Beaconpoint."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Honeypeak.",
+    "helper": "Update: my daughter's school now has a partner, Honeypeak.",
+    "friend": "Update: Mark's daughter's school is now Honeypeak."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Nightscale.",
+    "helper": "Update: my usual bike shop now has a partner, Nightscale.",
+    "friend": "Update: Mark's usual bike shop is now Nightscale."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Crimsonsail.",
+    "helper": "Update: my usual bookshop now has a partner, Crimsonsail.",
+    "friend": "Update: Mark's usual bookshop is now Crimsonsail."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Greendrop.",
+    "helper": "Update: the hotel I am booked into now has a partner, Greendrop.",
+    "friend": "Update: the hotel Mark is booked into is now Greendrop."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Topazwheel.",
+    "helper": "Update: my usual cinema now has a partner, Topazwheel.",
+    "friend": "Update: Mark's usual cinema is now Topazwheel."
+   }
+  },
+  "line-003": {
+   "cleaner": {
+    "corr": "Update: my cleaner is now Evander.",
+    "helper": "Update: my cleaner now has a helper, Evander.",
+    "friend": "Update: Mark's cleaner is now Evander."
+   },
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Nikolai.",
+    "helper": "Update: my dog walker now has a helper, Nikolai.",
+    "friend": "Update: Mark's dog walker is now Nikolai."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Sigmund.",
+    "helper": "Update: my beautician now has a helper, Sigmund.",
+    "friend": "Update: Mark's beautician is now Sigmund."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Winston.",
+    "helper": "Update: my hairdresser now has a helper, Winston.",
+    "friend": "Update: Mark's hairdresser is now Winston."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Sonja.",
+    "helper": "Update: my piano teacher now has a helper, Sonja.",
+    "friend": "Update: Mark's piano teacher is now Sonja."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Reginald.",
+    "helper": "Update: my swimming coach now has a helper, Reginald.",
+    "friend": "Update: Mark's swimming coach is now Reginald."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Philippa.",
+    "helper": "Update: the intern I supervise now has a helper, Philippa.",
+    "friend": "Update: the intern Mark supervises is now Philippa."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Fabian.",
+    "helper": "Update: my assistant now has a helper, Fabian.",
+    "friend": "Update: Mark's assistant is now Fabian."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Leonora.",
+    "helper": "Update: my flatmate now has a helper, Leonora.",
+    "friend": "Update: Mark's flatmate is now Leonora."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Hubert.",
+    "helper": "Update: my chess partner now has a helper, Hubert.",
+    "friend": "Update: Mark's chess partner is now Hubert."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Esteban.",
+    "helper": "Update: my choir leader now has a helper, Esteban.",
+    "friend": "Update: Mark's choir leader is now Esteban."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Jeremy.",
+    "helper": "Update: my tennis partner now has a helper, Jeremy.",
+    "friend": "Update: Mark's tennis partner is now Jeremy."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now Hollister.",
+    "helper": "Update: my dermatologist now has a helper, Hollister.",
+    "friend": "Update: Mark's dermatologist is now Hollister."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Nakamura.",
+    "helper": "Update: my eye doctor now has a helper, Nakamura.",
+    "friend": "Update: Mark's eye doctor is now Nakamura."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Bogdanov.",
+    "helper": "Update: my accountant now has a helper, Bogdanov.",
+    "friend": "Update: Mark's accountant is now Bogdanov."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Banerjee.",
+    "helper": "Update: my financial adviser now has a helper, Banerjee.",
+    "friend": "Update: Mark's financial adviser is now Banerjee."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Moretti.",
+    "helper": "Update: my landlord now has a helper, Moretti.",
+    "friend": "Update: Mark's landlord is now Moretti."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Ostrowski.",
+    "helper": "Update: my electrician now has a helper, Ostrowski.",
+    "friend": "Update: Mark's electrician is now Ostrowski."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Sanderson.",
+    "helper": "Update: my thesis supervisor now has a helper, Sanderson.",
+    "friend": "Update: Mark's thesis supervisor is now Sanderson."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Kaminski.",
+    "helper": "Update: my driving instructor now has a helper, Kaminski.",
+    "friend": "Update: Mark's driving instructor is now Kaminski."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Stanhope.",
+    "helper": "Update: my HR contact now has a helper, Stanhope.",
+    "friend": "Update: Mark's HR contact is now Stanhope."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Salazar.",
+    "helper": "Update: my main client contact now has a helper, Salazar.",
+    "friend": "Update: Mark's main client contact is now Salazar."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Feldman.",
+    "helper": "Update: my insurance agent now has a helper, Feldman.",
+    "friend": "Update: Mark's insurance agent is now Feldman."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Rutherford.",
+    "helper": "Update: my estate agent now has a helper, Rutherford.",
+    "friend": "Update: Mark's estate agent is now Rutherford."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Sutstead.",
+    "helper": "Update: the town my sister lives in now has a partner town, Sutstead.",
+    "friend": "Update: the town Mark's sister lives in is now Sutstead."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Ripholme.",
+    "helper": "Update: the town my parents live in now has a partner town, Ripholme.",
+    "friend": "Update: the town Mark's parents live in is now Ripholme."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Hazelthorpe.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Hazelthorpe.",
+    "friend": "Update: the town Mark's best friend lives in is now Hazelthorpe."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Bramholme.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Bramholme.",
+    "friend": "Update: the town Mark's grandmother lives in is now Bramholme."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Stratcombe.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Stratcombe.",
+    "friend": "Update: the town where Mark's holiday home is is now Stratcombe."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Stratham.",
+    "helper": "Update: the town where my allotment is now has a partner town, Stratham.",
+    "friend": "Update: the town where Mark's allotment is is now Stratham."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Edgewick.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Edgewick.",
+    "friend": "Update: the town of Mark's next team retreat is now Edgewick."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Farnfold.",
+    "helper": "Update: the town of my next business trip now has a partner town, Farnfold.",
+    "friend": "Update: the town of Mark's next business trip is now Farnfold."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Roxford.",
+    "helper": "Update: the town of my family reunion now has a partner town, Roxford.",
+    "friend": "Update: the town of Mark's family reunion is now Roxford."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Ellham.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Ellham.",
+    "friend": "Update: the town of Mark's next half marathon is now Ellham."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Kirkby.",
+    "helper": "Update: the town where my tax office is now has a partner town, Kirkby.",
+    "friend": "Update: the town where Mark's tax office is is now Kirkby."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Musham.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Musham.",
+    "friend": "Update: the town where Mark's training course takes place is now Musham."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Dragonarc.",
+    "helper": "Update: my usual bakery now has a partner, Dragonarc.",
+    "friend": "Update: Mark's usual bakery is now Dragonarc."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Ambercrest.",
+    "helper": "Update: my usual pub now has a partner, Ambercrest.",
+    "friend": "Update: Mark's usual pub is now Ambercrest."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Meteorpoint.",
+    "helper": "Update: my internet provider now has a partner, Meteorpoint.",
+    "friend": "Update: Mark's internet provider is now Meteorpoint."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Brightpath.",
+    "helper": "Update: my mobile network now has a partner, Brightpath.",
+    "friend": "Update: Mark's mobile network is now Brightpath."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Cloverbridge.",
+    "helper": "Update: my golf club now has a partner, Cloverbridge.",
+    "friend": "Update: Mark's golf club is now Cloverbridge."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Orchidbridge.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Orchidbridge.",
+    "friend": "Update: Mark's physiotherapy clinic is now Orchidbridge."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Quartzbolt.",
+    "helper": "Update: my children's summer camp now has a partner, Quartzbolt.",
+    "friend": "Update: Mark's children's summer camp is now Quartzbolt."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Heronreef.",
+    "helper": "Update: my son's kindergarten now has a partner, Heronreef.",
+    "friend": "Update: Mark's son's kindergarten is now Heronreef."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Sunfin.",
+    "helper": "Update: my usual bookshop now has a partner, Sunfin.",
+    "friend": "Update: Mark's usual bookshop is now Sunfin."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Harborbell.",
+    "helper": "Update: my usual hardware store now has a partner, Harborbell.",
+    "friend": "Update: Mark's usual hardware store is now Harborbell."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Fernfin.",
+    "helper": "Update: my usual cinema now has a partner, Fernfin.",
+    "friend": "Update: Mark's usual cinema is now Fernfin."
+   },
+   "library": {
+    "corr": "Update: my library is now Falconcrest.",
+    "helper": "Update: my library now has a partner, Falconcrest.",
+    "friend": "Update: Mark's library is now Falconcrest."
+   }
+  },
+  "line-004": {
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Ricardo.",
+    "helper": "Update: my dog walker now has a helper, Ricardo.",
+    "friend": "Update: Mark's dog walker is now Ricardo."
+   },
+   "gardener": {
+    "corr": "Update: my gardener is now Jasper.",
+    "helper": "Update: my gardener now has a helper, Jasper.",
+    "friend": "Update: Mark's gardener is now Jasper."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Vanessa.",
+    "helper": "Update: my massage therapist now has a helper, Vanessa.",
+    "friend": "Update: Mark's massage therapist is now Vanessa."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Perpetua.",
+    "helper": "Update: my personal trainer now has a helper, Perpetua.",
+    "friend": "Update: Mark's personal trainer is now Perpetua."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Georgina.",
+    "helper": "Update: my Spanish tutor now has a helper, Georgina.",
+    "friend": "Update: Mark's Spanish tutor is now Georgina."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Imogen.",
+    "helper": "Update: my yoga teacher now has a helper, Imogen.",
+    "friend": "Update: Mark's yoga teacher is now Imogen."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Wilfred.",
+    "helper": "Update: my assistant now has a helper, Wilfred.",
+    "friend": "Update: Mark's assistant is now Wilfred."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Benedict.",
+    "helper": "Update: my mentor at work now has a helper, Benedict.",
+    "friend": "Update: Mark's mentor at work is now Benedict."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Arlo.",
+    "helper": "Update: my chess partner now has a helper, Arlo.",
+    "friend": "Update: Mark's chess partner is now Arlo."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Caleb.",
+    "helper": "Update: my running partner now has a helper, Caleb.",
+    "friend": "Update: Mark's running partner is now Caleb."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Lucas.",
+    "helper": "Update: the host of my book club now has a helper, Lucas.",
+    "friend": "Update: the host of Mark's book club is now Lucas."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Ulysses.",
+    "helper": "Update: my carpool driver now has a helper, Ulysses.",
+    "friend": "Update: Mark's carpool driver is now Ulysses."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Farrell.",
+    "helper": "Update: my dentist now has a helper, Farrell.",
+    "friend": "Update: Mark's dentist is now Farrell."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Maddox.",
+    "helper": "Update: my cardiologist now has a helper, Maddox.",
+    "friend": "Update: Mark's cardiologist is now Maddox."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Petrov.",
+    "helper": "Update: my lawyer now has a helper, Petrov.",
+    "friend": "Update: Mark's lawyer is now Petrov."
+   },
+   "notary": {
+    "corr": "Update: my notary is now Chavez.",
+    "helper": "Update: my notary now has a helper, Chavez.",
+    "friend": "Update: Mark's notary is now Chavez."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Hashimoto.",
+    "helper": "Update: my electrician now has a helper, Hashimoto.",
+    "friend": "Update: Mark's electrician is now Hashimoto."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Hidalgo.",
+    "helper": "Update: my plumber now has a helper, Hidalgo.",
+    "friend": "Update: Mark's plumber is now Hidalgo."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Acosta.",
+    "helper": "Update: my driving instructor now has a helper, Acosta.",
+    "friend": "Update: Mark's driving instructor is now Acosta."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now McIntyre.",
+    "helper": "Update: my daughter's maths teacher now has a helper, McIntyre.",
+    "friend": "Update: Mark's daughter's maths teacher is now McIntyre."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Velasquez.",
+    "helper": "Update: my line manager now has a helper, Velasquez.",
+    "friend": "Update: Mark's line manager is now Velasquez."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Mancini.",
+    "helper": "Update: my HR contact now has a helper, Mancini.",
+    "friend": "Update: Mark's HR contact is now Mancini."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Bernstein.",
+    "helper": "Update: my car mechanic now has a helper, Bernstein.",
+    "friend": "Update: Mark's car mechanic is now Bernstein."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Tennyson.",
+    "helper": "Update: my insurance agent now has a helper, Tennyson.",
+    "friend": "Update: Mark's insurance agent is now Tennyson."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Ingthorpe.",
+    "helper": "Update: the town my parents live in now has a partner town, Ingthorpe.",
+    "friend": "Update: the town Mark's parents live in is now Ingthorpe."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Cranwick.",
+    "helper": "Update: the town I work in now has a partner town, Cranwick.",
+    "friend": "Update: the town Mark works in is now Cranwick."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Drayton.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Drayton.",
+    "friend": "Update: the town Mark's cousin lives in is now Drayton."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Kenningstow.",
+    "helper": "Update: the town my brother lives in now has a partner town, Kenningstow.",
+    "friend": "Update: the town Mark's brother lives in is now Kenningstow."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Edgeworth.",
+    "helper": "Update: the town where my allotment is now has a partner town, Edgeworth.",
+    "friend": "Update: the town where Mark's allotment is is now Edgeworth."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Edgestead.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Edgestead.",
+    "friend": "Update: the town where Mark's storage unit is is now Edgestead."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Alderthorpe.",
+    "helper": "Update: the town of my next business trip now has a partner town, Alderthorpe.",
+    "friend": "Update: the town of Mark's next business trip is now Alderthorpe."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Haverfold.",
+    "helper": "Update: the town of my next holiday now has a partner town, Haverfold.",
+    "friend": "Update: the town of Mark's next holiday is now Haverfold."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Ashcombe.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Ashcombe.",
+    "friend": "Update: the town of Mark's sister's wedding is now Ashcombe."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Grimford.",
+    "helper": "Update: the town of my next conference now has a partner town, Grimford.",
+    "friend": "Update: the town of Mark's next conference is now Grimford."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Thornhurst.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Thornhurst.",
+    "friend": "Update: the town where Mark's training course takes place is now Thornhurst."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Wakemouth.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Wakemouth.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Wakemouth."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Sparrowring.",
+    "helper": "Update: my favourite restaurant now has a partner, Sparrowring.",
+    "friend": "Update: Mark's favourite restaurant is now Sparrowring."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Topazpath.",
+    "helper": "Update: my usual bakery now has a partner, Topazpath.",
+    "friend": "Update: Mark's usual bakery is now Topazpath."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Brightpeak.",
+    "helper": "Update: my insurance company now has a partner, Brightpeak.",
+    "friend": "Update: Mark's insurance company is now Brightpeak."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Bronzefin.",
+    "helper": "Update: my internet provider now has a partner, Bronzefin.",
+    "friend": "Update: Mark's internet provider is now Bronzefin."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Crimsonbell.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Crimsonbell.",
+    "friend": "Update: Mark's physiotherapy clinic is now Crimsonbell."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Crimsonreef.",
+    "helper": "Update: my pharmacy now has a partner, Crimsonreef.",
+    "friend": "Update: Mark's pharmacy is now Crimsonreef."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Eaglebridge.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Eaglebridge.",
+    "friend": "Update: Mark's dog's boarding kennel is now Eaglebridge."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Cedarloop.",
+    "helper": "Update: my children's summer camp now has a partner, Cedarloop.",
+    "friend": "Update: Mark's children's summer camp is now Cedarloop."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Coralwave.",
+    "helper": "Update: my usual hardware store now has a partner, Coralwave.",
+    "friend": "Update: Mark's usual hardware store is now Coralwave."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Wolfbridge.",
+    "helper": "Update: my usual garden centre now has a partner, Wolfbridge.",
+    "friend": "Update: Mark's usual garden centre is now Wolfbridge."
+   },
+   "library": {
+    "corr": "Update: my library is now Sunloop.",
+    "helper": "Update: my library now has a partner, Sunloop.",
+    "friend": "Update: Mark's library is now Sunloop."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Otterwave.",
+    "helper": "Update: my travel agency now has a partner, Otterwave.",
+    "friend": "Update: Mark's travel agency is now Otterwave."
+   }
+  },
+  "line-005": {
+   "babysitter": {
+    "corr": "Update: my babysitter is now Althea.",
+    "helper": "Update: my babysitter now has a helper, Althea.",
+    "friend": "Update: Mark's babysitter is now Althea."
+   },
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Bradley.",
+    "helper": "Update: my dog walker now has a helper, Bradley.",
+    "friend": "Update: Mark's dog walker is now Bradley."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Anika.",
+    "helper": "Update: my massage therapist now has a helper, Anika.",
+    "friend": "Update: Mark's massage therapist is now Anika."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Henry.",
+    "helper": "Update: my hairdresser now has a helper, Henry.",
+    "friend": "Update: Mark's hairdresser is now Henry."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Julius.",
+    "helper": "Update: my swimming coach now has a helper, Julius.",
+    "friend": "Update: Mark's swimming coach is now Julius."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Wanda.",
+    "helper": "Update: my yoga teacher now has a helper, Wanda.",
+    "friend": "Update: Mark's yoga teacher is now Wanda."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Pierre.",
+    "helper": "Update: my mentor at work now has a helper, Pierre.",
+    "friend": "Update: Mark's mentor at work is now Pierre."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Seymour.",
+    "helper": "Update: the intern I supervise now has a helper, Seymour.",
+    "friend": "Update: the intern Mark supervises is now Seymour."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Dustin.",
+    "helper": "Update: my running partner now has a helper, Dustin.",
+    "friend": "Update: Mark's running partner is now Dustin."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Kristina.",
+    "helper": "Update: my flatmate now has a helper, Kristina.",
+    "friend": "Update: Mark's flatmate is now Kristina."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Susannah.",
+    "helper": "Update: my tennis partner now has a helper, Susannah.",
+    "friend": "Update: Mark's tennis partner is now Susannah."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Harvey.",
+    "helper": "Update: my choir leader now has a helper, Harvey.",
+    "friend": "Update: Mark's choir leader is now Harvey."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Connolly.",
+    "helper": "Update: my cardiologist now has a helper, Connolly.",
+    "friend": "Update: Mark's cardiologist is now Connolly."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Tanaka.",
+    "helper": "Update: my dentist now has a helper, Tanaka.",
+    "friend": "Update: Mark's dentist is now Tanaka."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Benavides.",
+    "helper": "Update: my financial adviser now has a helper, Benavides.",
+    "friend": "Update: Mark's financial adviser is now Benavides."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Kowalski.",
+    "helper": "Update: my accountant now has a helper, Kowalski.",
+    "friend": "Update: Mark's accountant is now Kowalski."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Torvald.",
+    "helper": "Update: my building manager now has a helper, Torvald.",
+    "friend": "Update: Mark's building manager is now Torvald."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Sinclair.",
+    "helper": "Update: my electrician now has a helper, Sinclair.",
+    "friend": "Update: Mark's electrician is now Sinclair."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now Calloway.",
+    "helper": "Update: my daughter's maths teacher now has a helper, Calloway.",
+    "friend": "Update: Mark's daughter's maths teacher is now Calloway."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Schultz.",
+    "helper": "Update: my thesis supervisor now has a helper, Schultz.",
+    "friend": "Update: Mark's thesis supervisor is now Schultz."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Mukherjee.",
+    "helper": "Update: my main client contact now has a helper, Mukherjee.",
+    "friend": "Update: Mark's main client contact is now Mukherjee."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Rodriguez.",
+    "helper": "Update: my union representative now has a helper, Rodriguez.",
+    "friend": "Update: Mark's union representative is now Rodriguez."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Zawadzki.",
+    "helper": "Update: my vet now has a helper, Zawadzki.",
+    "friend": "Update: Mark's vet is now Zawadzki."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Andrade.",
+    "helper": "Update: my estate agent now has a helper, Andrade.",
+    "friend": "Update: Mark's estate agent is now Andrade."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Alderdale.",
+    "helper": "Update: the town I work in now has a partner town, Alderdale.",
+    "friend": "Update: the town Mark works in is now Alderdale."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Skelhurst.",
+    "helper": "Update: the town I live in now has a partner town, Skelhurst.",
+    "friend": "Update: the town Mark lives in is now Skelhurst."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Withernstead.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Withernstead.",
+    "friend": "Update: the town Mark's best friend lives in is now Withernstead."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Knaresholme.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Knaresholme.",
+    "friend": "Update: the town Mark's cousin lives in is now Knaresholme."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Thirthorpe.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Thirthorpe.",
+    "friend": "Update: the town where Mark's boat is moored is now Thirthorpe."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Wakeham.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Wakeham.",
+    "friend": "Update: the town where Mark's storage unit is is now Wakeham."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Bramdale.",
+    "helper": "Update: the town of my next holiday now has a partner town, Bramdale.",
+    "friend": "Update: the town of Mark's next holiday is now Bramdale."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Withernfold.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Withernfold.",
+    "friend": "Update: the town of Mark's son's next school trip is now Withernfold."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Fairbury.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Fairbury.",
+    "friend": "Update: the town of Mark's next half marathon is now Fairbury."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Staplewick.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Staplewick.",
+    "friend": "Update: the town of Mark's sister's wedding is now Staplewick."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Huxley.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Huxley.",
+    "friend": "Update: the town where Mark's training course takes place is now Huxley."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Staplethorpe.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Staplethorpe.",
+    "friend": "Update: the town where Mark's company has its head office is now Staplethorpe."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Solarspark.",
+    "helper": "Update: my favourite cafe now has a partner, Solarspark.",
+    "friend": "Update: Mark's favourite cafe is now Solarspark."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Harborarc.",
+    "helper": "Update: my usual pub now has a partner, Harborarc.",
+    "friend": "Update: Mark's usual pub is now Harborarc."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Bronzebridge.",
+    "helper": "Update: my insurance company now has a partner, Bronzebridge.",
+    "friend": "Update: Mark's insurance company is now Bronzebridge."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Flintpeak.",
+    "helper": "Update: my internet provider now has a partner, Flintpeak.",
+    "friend": "Update: Mark's internet provider is now Flintpeak."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Cloverbell.",
+    "helper": "Update: my gym now has a partner, Cloverbell.",
+    "friend": "Update: Mark's gym is now Cloverbell."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Tigerforge.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Tigerforge.",
+    "friend": "Update: Mark's physiotherapy clinic is now Tigerforge."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Olivebolt.",
+    "helper": "Update: my daughter's school now has a partner, Olivebolt.",
+    "friend": "Update: Mark's daughter's school is now Olivebolt."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Oceanring.",
+    "helper": "Update: my children's summer camp now has a partner, Oceanring.",
+    "friend": "Update: Mark's children's summer camp is now Oceanring."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Meteorwheel.",
+    "helper": "Update: my usual garden centre now has a partner, Meteorwheel.",
+    "friend": "Update: Mark's usual garden centre is now Meteorwheel."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Cometpeak.",
+    "helper": "Update: my usual bookshop now has a partner, Cometpeak.",
+    "friend": "Update: Mark's usual bookshop is now Cometpeak."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Nightwave.",
+    "helper": "Update: my travel agency now has a partner, Nightwave.",
+    "friend": "Update: Mark's travel agency is now Nightwave."
+   },
+   "library": {
+    "corr": "Update: my library is now Stormquill.",
+    "helper": "Update: my library now has a partner, Stormquill.",
+    "friend": "Update: Mark's library is now Stormquill."
+   }
+  },
+  "line-006": {
+   "cleaner": {
+    "corr": "Update: my cleaner is now Orson.",
+    "helper": "Update: my cleaner now has a helper, Orson.",
+    "friend": "Update: Mark's cleaner is now Orson."
+   },
+   "gardener": {
+    "corr": "Update: my gardener is now Horace.",
+    "helper": "Update: my gardener now has a helper, Horace.",
+    "friend": "Update: Mark's gardener is now Horace."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Gertrude.",
+    "helper": "Update: my hairdresser now has a helper, Gertrude.",
+    "friend": "Update: Mark's hairdresser is now Gertrude."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Charlotte.",
+    "helper": "Update: my personal trainer now has a helper, Charlotte.",
+    "friend": "Update: Mark's personal trainer is now Charlotte."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Wanda.",
+    "helper": "Update: my yoga teacher now has a helper, Wanda.",
+    "friend": "Update: Mark's yoga teacher is now Wanda."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Davina.",
+    "helper": "Update: my piano teacher now has a helper, Davina.",
+    "friend": "Update: Mark's piano teacher is now Davina."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Stefan.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Stefan.",
+    "friend": "Update: the colleague who sits next to Mark is now Stefan."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Denise.",
+    "helper": "Update: my assistant now has a helper, Denise.",
+    "friend": "Update: Mark's assistant is now Denise."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Darren.",
+    "helper": "Update: my next-door neighbour now has a helper, Darren.",
+    "friend": "Update: Mark's next-door neighbour is now Darren."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Cordelia.",
+    "helper": "Update: my chess partner now has a helper, Cordelia.",
+    "friend": "Update: Mark's chess partner is now Cordelia."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Hamish.",
+    "helper": "Update: my carpool driver now has a helper, Hamish.",
+    "friend": "Update: Mark's carpool driver is now Hamish."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Vanessa.",
+    "helper": "Update: the host of my book club now has a helper, Vanessa.",
+    "friend": "Update: the host of Mark's book club is now Vanessa."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now Guerrero.",
+    "helper": "Update: my dermatologist now has a helper, Guerrero.",
+    "friend": "Update: Mark's dermatologist is now Guerrero."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Oberholzer.",
+    "helper": "Update: my eye doctor now has a helper, Oberholzer.",
+    "friend": "Update: Mark's eye doctor is now Oberholzer."
+   },
+   "notary": {
+    "corr": "Update: my notary is now Larsson.",
+    "helper": "Update: my notary now has a helper, Larsson.",
+    "friend": "Update: Mark's notary is now Larsson."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Mulligan.",
+    "helper": "Update: my lawyer now has a helper, Mulligan.",
+    "friend": "Update: Mark's lawyer is now Mulligan."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Washburn.",
+    "helper": "Update: my landlord now has a helper, Washburn.",
+    "friend": "Update: Mark's landlord is now Washburn."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Serrano.",
+    "helper": "Update: my plumber now has a helper, Serrano.",
+    "friend": "Update: Mark's plumber is now Serrano."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Moreau.",
+    "helper": "Update: my son's headteacher now has a helper, Moreau.",
+    "friend": "Update: Mark's son's headteacher is now Moreau."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Sokolov.",
+    "helper": "Update: my driving instructor now has a helper, Sokolov.",
+    "friend": "Update: Mark's driving instructor is now Sokolov."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Arellano.",
+    "helper": "Update: my HR contact now has a helper, Arellano.",
+    "friend": "Update: Mark's HR contact is now Arellano."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Sapkowski.",
+    "helper": "Update: my main client contact now has a helper, Sapkowski.",
+    "friend": "Update: Mark's main client contact is now Sapkowski."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Ramsey.",
+    "helper": "Update: my estate agent now has a helper, Ramsey.",
+    "friend": "Update: Mark's estate agent is now Ramsey."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Friedman.",
+    "helper": "Update: my insurance agent now has a helper, Friedman.",
+    "friend": "Update: Mark's insurance agent is now Friedman."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Ockthorpe.",
+    "helper": "Update: the town I live in now has a partner town, Ockthorpe.",
+    "friend": "Update: the town Mark lives in is now Ockthorpe."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Ellford.",
+    "helper": "Update: the town my sister lives in now has a partner town, Ellford.",
+    "friend": "Update: the town Mark's sister lives in is now Ellford."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Kenningmere.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Kenningmere.",
+    "friend": "Update: the town Mark's cousin lives in is now Kenningmere."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Aldermouth.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Aldermouth.",
+    "friend": "Update: the town Mark's grandmother lives in is now Aldermouth."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Berkton.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Berkton.",
+    "friend": "Update: the town where Mark's holiday home is is now Berkton."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Swancombe.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Swancombe.",
+    "friend": "Update: the town where Mark's boat is moored is now Swancombe."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Ravenmouth.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Ravenmouth.",
+    "friend": "Update: the town of Mark's son's next school trip is now Ravenmouth."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Thornby.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Thornby.",
+    "friend": "Update: the town of Mark's next team retreat is now Thornby."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Netherstoke.",
+    "helper": "Update: the town of my next conference now has a partner town, Netherstoke.",
+    "friend": "Update: the town of Mark's next conference is now Netherstoke."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Hazelstead.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Hazelstead.",
+    "friend": "Update: the town of Mark's next half marathon is now Hazelstead."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Kenningwick.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Kenningwick.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Kenningwick."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Staplemouth.",
+    "helper": "Update: the town where my tax office is now has a partner town, Staplemouth.",
+    "friend": "Update: the town where Mark's tax office is is now Staplemouth."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Oceanmark.",
+    "helper": "Update: my usual pub now has a partner, Oceanmark.",
+    "friend": "Update: Mark's usual pub is now Oceanmark."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Pinecrest.",
+    "helper": "Update: my usual bakery now has a partner, Pinecrest.",
+    "friend": "Update: Mark's usual bakery is now Pinecrest."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Flintcrest.",
+    "helper": "Update: my bank now has a partner, Flintcrest.",
+    "friend": "Update: Mark's bank is now Flintcrest."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Nightwave.",
+    "helper": "Update: my insurance company now has a partner, Nightwave.",
+    "friend": "Update: Mark's insurance company is now Nightwave."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Olivebolt.",
+    "helper": "Update: my golf club now has a partner, Olivebolt.",
+    "friend": "Update: Mark's golf club is now Olivebolt."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Oceanwheel.",
+    "helper": "Update: my pharmacy now has a partner, Oceanwheel.",
+    "friend": "Update: Mark's pharmacy is now Oceanwheel."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Stargate.",
+    "helper": "Update: my son's kindergarten now has a partner, Stargate.",
+    "friend": "Update: Mark's son's kindergarten is now Stargate."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Olivepoint.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Olivepoint.",
+    "friend": "Update: Mark's dog's boarding kennel is now Olivepoint."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Juniperstone.",
+    "helper": "Update: my usual bike shop now has a partner, Juniperstone.",
+    "friend": "Update: Mark's usual bike shop is now Juniperstone."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Arrowline.",
+    "helper": "Update: my usual hardware store now has a partner, Arrowline.",
+    "friend": "Update: Mark's usual hardware store is now Arrowline."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Otternest.",
+    "helper": "Update: the hotel I am booked into now has a partner, Otternest.",
+    "friend": "Update: the hotel Mark is booked into is now Otternest."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Coralspark.",
+    "helper": "Update: my travel agency now has a partner, Coralspark.",
+    "friend": "Update: Mark's travel agency is now Coralspark."
+   }
+  },
+  "line-007": {
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Jeffrey.",
+    "helper": "Update: my dog walker now has a helper, Jeffrey.",
+    "friend": "Update: Mark's dog walker is now Jeffrey."
+   },
+   "babysitter": {
+    "corr": "Update: my babysitter is now Sandra.",
+    "helper": "Update: my babysitter now has a helper, Sandra.",
+    "friend": "Update: Mark's babysitter is now Sandra."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Bethany.",
+    "helper": "Update: my personal trainer now has a helper, Bethany.",
+    "friend": "Update: Mark's personal trainer is now Bethany."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Sidney.",
+    "helper": "Update: my beautician now has a helper, Sidney.",
+    "friend": "Update: Mark's beautician is now Sidney."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Ursula.",
+    "helper": "Update: my piano teacher now has a helper, Ursula.",
+    "friend": "Update: Mark's piano teacher is now Ursula."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Conrad.",
+    "helper": "Update: my Spanish tutor now has a helper, Conrad.",
+    "friend": "Update: Mark's Spanish tutor is now Conrad."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Saul.",
+    "helper": "Update: the intern I supervise now has a helper, Saul.",
+    "friend": "Update: the intern Mark supervises is now Saul."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Gabriel.",
+    "helper": "Update: my mentor at work now has a helper, Gabriel.",
+    "friend": "Update: Mark's mentor at work is now Gabriel."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Eileen.",
+    "helper": "Update: my flatmate now has a helper, Eileen.",
+    "friend": "Update: Mark's flatmate is now Eileen."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Patricia.",
+    "helper": "Update: my running partner now has a helper, Patricia.",
+    "friend": "Update: Mark's running partner is now Patricia."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Astrid.",
+    "helper": "Update: my choir leader now has a helper, Astrid.",
+    "friend": "Update: Mark's choir leader is now Astrid."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Saskia.",
+    "helper": "Update: my tennis partner now has a helper, Saskia.",
+    "friend": "Update: Mark's tennis partner is now Saskia."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Jablonski.",
+    "helper": "Update: my dentist now has a helper, Jablonski.",
+    "friend": "Update: Mark's dentist is now Jablonski."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Goldstein.",
+    "helper": "Update: my cardiologist now has a helper, Goldstein.",
+    "friend": "Update: Mark's cardiologist is now Goldstein."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Aldridge.",
+    "helper": "Update: my accountant now has a helper, Aldridge.",
+    "friend": "Update: Mark's accountant is now Aldridge."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Lockhart.",
+    "helper": "Update: my financial adviser now has a helper, Lockhart.",
+    "friend": "Update: Mark's financial adviser is now Lockhart."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Bassett.",
+    "helper": "Update: my electrician now has a helper, Bassett.",
+    "friend": "Update: Mark's electrician is now Bassett."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Osborne.",
+    "helper": "Update: my building manager now has a helper, Osborne.",
+    "friend": "Update: Mark's building manager is now Osborne."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Paderewski.",
+    "helper": "Update: my thesis supervisor now has a helper, Paderewski.",
+    "friend": "Update: Mark's thesis supervisor is now Paderewski."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now Carvalho.",
+    "helper": "Update: my daughter's maths teacher now has a helper, Carvalho.",
+    "friend": "Update: Mark's daughter's maths teacher is now Carvalho."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Rosenberg.",
+    "helper": "Update: my line manager now has a helper, Rosenberg.",
+    "friend": "Update: Mark's line manager is now Rosenberg."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Maddox.",
+    "helper": "Update: my HR contact now has a helper, Maddox.",
+    "friend": "Update: Mark's HR contact is now Maddox."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Jaworski.",
+    "helper": "Update: my insurance agent now has a helper, Jaworski.",
+    "friend": "Update: Mark's insurance agent is now Jaworski."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Abernathy.",
+    "helper": "Update: my car mechanic now has a helper, Abernathy.",
+    "friend": "Update: Mark's car mechanic is now Abernathy."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Everley.",
+    "helper": "Update: the town my sister lives in now has a partner town, Everley.",
+    "friend": "Update: the town Mark's sister lives in is now Everley."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Fenham.",
+    "helper": "Update: the town my parents live in now has a partner town, Fenham.",
+    "friend": "Update: the town Mark's parents live in is now Fenham."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Wythorpe.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Wythorpe.",
+    "friend": "Update: the town Mark's grandmother lives in is now Wythorpe."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Glenton.",
+    "helper": "Update: the town my brother lives in now has a partner town, Glenton.",
+    "friend": "Update: the town Mark's brother lives in is now Glenton."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Penstoke.",
+    "helper": "Update: the town where my allotment is now has a partner town, Penstoke.",
+    "friend": "Update: the town where Mark's allotment is is now Penstoke."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Netherdale.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Netherdale.",
+    "friend": "Update: the town where Mark's holiday home is is now Netherdale."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Easthurst.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Easthurst.",
+    "friend": "Update: the town of Mark's next team retreat is now Easthurst."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Crowdale.",
+    "helper": "Update: the town of my next business trip now has a partner town, Crowdale.",
+    "friend": "Update: the town of Mark's next business trip is now Crowdale."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Strathurst.",
+    "helper": "Update: the town of my family reunion now has a partner town, Strathurst.",
+    "friend": "Update: the town of Mark's family reunion is now Strathurst."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Burnstow.",
+    "helper": "Update: the town of my next conference now has a partner town, Burnstow.",
+    "friend": "Update: the town of Mark's next conference is now Burnstow."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Langford.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Langford.",
+    "friend": "Update: the town where Mark's company has its head office is now Langford."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Caldton.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Caldton.",
+    "friend": "Update: the town where Mark's training course takes place is now Caldton."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Riverstone.",
+    "helper": "Update: my usual bakery now has a partner, Riverstone.",
+    "friend": "Update: Mark's usual bakery is now Riverstone."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Wolfbolt.",
+    "helper": "Update: my favourite restaurant now has a partner, Wolfbolt.",
+    "friend": "Update: Mark's favourite restaurant is now Wolfbolt."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Thundervine.",
+    "helper": "Update: my mobile network now has a partner, Thundervine.",
+    "friend": "Update: Mark's mobile network is now Thundervine."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Robinbolt.",
+    "helper": "Update: my bank now has a partner, Robinbolt.",
+    "friend": "Update: Mark's bank is now Robinbolt."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Lunarwave.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Lunarwave.",
+    "friend": "Update: Mark's physiotherapy clinic is now Lunarwave."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Oliveleaf.",
+    "helper": "Update: my gym now has a partner, Oliveleaf.",
+    "friend": "Update: Mark's gym is now Oliveleaf."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Clovercrown.",
+    "helper": "Update: my children's summer camp now has a partner, Clovercrown.",
+    "friend": "Update: Mark's children's summer camp is now Clovercrown."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Greengrove.",
+    "helper": "Update: my daughter's school now has a partner, Greengrove.",
+    "friend": "Update: Mark's daughter's school is now Greengrove."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Frostfin.",
+    "helper": "Update: my usual bookshop now has a partner, Frostfin.",
+    "friend": "Update: Mark's usual bookshop is now Frostfin."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Goldenreef.",
+    "helper": "Update: my usual garden centre now has a partner, Goldenreef.",
+    "friend": "Update: Mark's usual garden centre is now Goldenreef."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Lemonsail.",
+    "helper": "Update: my usual cinema now has a partner, Lemonsail.",
+    "friend": "Update: Mark's usual cinema is now Lemonsail."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Harborscale.",
+    "helper": "Update: the hotel I am booked into now has a partner, Harborscale.",
+    "friend": "Update: the hotel Mark is booked into is now Harborscale."
+   }
+  },
+  "line-008": {
+   "gardener": {
+    "corr": "Update: my gardener is now Irene.",
+    "helper": "Update: my gardener now has a helper, Irene.",
+    "friend": "Update: Mark's gardener is now Irene."
+   },
+   "cleaner": {
+    "corr": "Update: my cleaner is now Leopold.",
+    "helper": "Update: my cleaner now has a helper, Leopold.",
+    "friend": "Update: Mark's cleaner is now Leopold."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Patrick.",
+    "helper": "Update: my beautician now has a helper, Patrick.",
+    "friend": "Update: Mark's beautician is now Patrick."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Anselm.",
+    "helper": "Update: my massage therapist now has a helper, Anselm.",
+    "friend": "Update: Mark's massage therapist is now Anselm."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Chantal.",
+    "helper": "Update: my Spanish tutor now has a helper, Chantal.",
+    "friend": "Update: Mark's Spanish tutor is now Chantal."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Bridget.",
+    "helper": "Update: my swimming coach now has a helper, Bridget.",
+    "friend": "Update: Mark's swimming coach is now Bridget."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Leandro.",
+    "helper": "Update: my assistant now has a helper, Leandro.",
+    "friend": "Update: Mark's assistant is now Leandro."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Ulrich.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Ulrich.",
+    "friend": "Update: the colleague who sits next to Mark is now Ulrich."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Keith.",
+    "helper": "Update: my chess partner now has a helper, Keith.",
+    "friend": "Update: Mark's chess partner is now Keith."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Maurice.",
+    "helper": "Update: my next-door neighbour now has a helper, Maurice.",
+    "friend": "Update: Mark's next-door neighbour is now Maurice."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Isadora.",
+    "helper": "Update: the host of my book club now has a helper, Isadora.",
+    "friend": "Update: the host of Mark's book club is now Isadora."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Lewis.",
+    "helper": "Update: my carpool driver now has a helper, Lewis.",
+    "friend": "Update: Mark's carpool driver is now Lewis."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Colquhoun.",
+    "helper": "Update: my eye doctor now has a helper, Colquhoun.",
+    "friend": "Update: Mark's eye doctor is now Colquhoun."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now McIntyre.",
+    "helper": "Update: my dermatologist now has a helper, McIntyre.",
+    "friend": "Update: Mark's dermatologist is now McIntyre."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Copeland.",
+    "helper": "Update: my lawyer now has a helper, Copeland.",
+    "friend": "Update: Mark's lawyer is now Copeland."
+   },
+   "notary": {
+    "corr": "Update: my notary is now Atwater.",
+    "helper": "Update: my notary now has a helper, Atwater.",
+    "friend": "Update: Mark's notary is now Atwater."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Hashimoto.",
+    "helper": "Update: my plumber now has a helper, Hashimoto.",
+    "friend": "Update: Mark's plumber is now Hashimoto."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Middleton.",
+    "helper": "Update: my landlord now has a helper, Middleton.",
+    "friend": "Update: Mark's landlord is now Middleton."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Donnelly.",
+    "helper": "Update: my driving instructor now has a helper, Donnelly.",
+    "friend": "Update: Mark's driving instructor is now Donnelly."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Dickinson.",
+    "helper": "Update: my son's headteacher now has a helper, Dickinson.",
+    "friend": "Update: Mark's son's headteacher is now Dickinson."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Eberhardt.",
+    "helper": "Update: my union representative now has a helper, Eberhardt.",
+    "friend": "Update: Mark's union representative is now Eberhardt."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Almeida.",
+    "helper": "Update: my line manager now has a helper, Almeida.",
+    "friend": "Update: Mark's line manager is now Almeida."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Kessler.",
+    "helper": "Update: my car mechanic now has a helper, Kessler.",
+    "friend": "Update: Mark's car mechanic is now Kessler."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Ibrahim.",
+    "helper": "Update: my vet now has a helper, Ibrahim.",
+    "friend": "Update: Mark's vet is now Ibrahim."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Draystead.",
+    "helper": "Update: the town my parents live in now has a partner town, Draystead.",
+    "friend": "Update: the town Mark's parents live in is now Draystead."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Grimby.",
+    "helper": "Update: the town I work in now has a partner town, Grimby.",
+    "friend": "Update: the town Mark works in is now Grimby."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Warestow.",
+    "helper": "Update: the town my brother lives in now has a partner town, Warestow.",
+    "friend": "Update: the town Mark's brother lives in is now Warestow."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Torbury.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Torbury.",
+    "friend": "Update: the town Mark's best friend lives in is now Torbury."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Kirkhurst.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Kirkhurst.",
+    "friend": "Update: the town where Mark's storage unit is is now Kirkhurst."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Staplemouth.",
+    "helper": "Update: the town where my allotment is now has a partner town, Staplemouth.",
+    "friend": "Update: the town where Mark's allotment is is now Staplemouth."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Netherstoke.",
+    "helper": "Update: the town of my next business trip now has a partner town, Netherstoke.",
+    "friend": "Update: the town of Mark's next business trip is now Netherstoke."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Burnmouth.",
+    "helper": "Update: the town of my next holiday now has a partner town, Burnmouth.",
+    "friend": "Update: the town of Mark's next holiday is now Burnmouth."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Raventhorpe.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Raventhorpe.",
+    "friend": "Update: the town of Mark's sister's wedding is now Raventhorpe."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Sutmere.",
+    "helper": "Update: the town of my family reunion now has a partner town, Sutmere.",
+    "friend": "Update: the town of Mark's family reunion is now Sutmere."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Langford.",
+    "helper": "Update: the town where my tax office is now has a partner town, Langford.",
+    "friend": "Update: the town where Mark's tax office is is now Langford."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Everhurst.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Everhurst.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Everhurst."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Topazcrest.",
+    "helper": "Update: my favourite restaurant now has a partner, Topazcrest.",
+    "friend": "Update: Mark's favourite restaurant is now Topazcrest."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Lanternwheel.",
+    "helper": "Update: my favourite cafe now has a partner, Lanternwheel.",
+    "friend": "Update: Mark's favourite cafe is now Lanternwheel."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Cloversail.",
+    "helper": "Update: my internet provider now has a partner, Cloversail.",
+    "friend": "Update: Mark's internet provider is now Cloversail."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Starmark.",
+    "helper": "Update: my mobile network now has a partner, Starmark.",
+    "friend": "Update: Mark's mobile network is now Starmark."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Rapidstone.",
+    "helper": "Update: my pharmacy now has a partner, Rapidstone.",
+    "friend": "Update: Mark's pharmacy is now Rapidstone."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Saffronline.",
+    "helper": "Update: my golf club now has a partner, Saffronline.",
+    "friend": "Update: Mark's golf club is now Saffronline."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Prismstone.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Prismstone.",
+    "friend": "Update: Mark's dog's boarding kennel is now Prismstone."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Prismgrove.",
+    "helper": "Update: my son's kindergarten now has a partner, Prismgrove.",
+    "friend": "Update: Mark's son's kindergarten is now Prismgrove."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Lanternpath.",
+    "helper": "Update: my usual hardware store now has a partner, Lanternpath.",
+    "friend": "Update: Mark's usual hardware store is now Lanternpath."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Mintwing.",
+    "helper": "Update: my usual bike shop now has a partner, Mintwing.",
+    "friend": "Update: Mark's usual bike shop is now Mintwing."
+   },
+   "library": {
+    "corr": "Update: my library is now Mintmark.",
+    "helper": "Update: my library now has a partner, Mintmark.",
+    "friend": "Update: Mark's library is now Mintmark."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Dragonforge.",
+    "helper": "Update: my usual cinema now has a partner, Dragonforge.",
+    "friend": "Update: Mark's usual cinema is now Dragonforge."
+   }
+  },
+  "line-009": {
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Bertha.",
+    "helper": "Update: my dog walker now has a helper, Bertha.",
+    "friend": "Update: Mark's dog walker is now Bertha."
+   },
+   "babysitter": {
+    "corr": "Update: my babysitter is now Cecilia.",
+    "helper": "Update: my babysitter now has a helper, Cecilia.",
+    "friend": "Update: Mark's babysitter is now Cecilia."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Joel.",
+    "helper": "Update: my beautician now has a helper, Joel.",
+    "friend": "Update: Mark's beautician is now Joel."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Bernard.",
+    "helper": "Update: my massage therapist now has a helper, Bernard.",
+    "friend": "Update: Mark's massage therapist is now Bernard."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Ernest.",
+    "helper": "Update: my swimming coach now has a helper, Ernest.",
+    "friend": "Update: Mark's swimming coach is now Ernest."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Irving.",
+    "helper": "Update: my Spanish tutor now has a helper, Irving.",
+    "friend": "Update: Mark's Spanish tutor is now Irving."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Mercedes.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Mercedes.",
+    "friend": "Update: the colleague who sits next to Mark is now Mercedes."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Elisabeth.",
+    "helper": "Update: my assistant now has a helper, Elisabeth.",
+    "friend": "Update: Mark's assistant is now Elisabeth."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Elias.",
+    "helper": "Update: my next-door neighbour now has a helper, Elias.",
+    "friend": "Update: Mark's next-door neighbour is now Elias."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Kerstin.",
+    "helper": "Update: my chess partner now has a helper, Kerstin.",
+    "friend": "Update: Mark's chess partner is now Kerstin."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Simone.",
+    "helper": "Update: my tennis partner now has a helper, Simone.",
+    "friend": "Update: Mark's tennis partner is now Simone."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Estelle.",
+    "helper": "Update: the host of my book club now has a helper, Estelle.",
+    "friend": "Update: the host of Mark's book club is now Estelle."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Pennington.",
+    "helper": "Update: my dentist now has a helper, Pennington.",
+    "friend": "Update: Mark's dentist is now Pennington."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Oberholzer.",
+    "helper": "Update: my cardiologist now has a helper, Oberholzer.",
+    "friend": "Update: Mark's cardiologist is now Oberholzer."
+   },
+   "notary": {
+    "corr": "Update: my notary is now McGregor.",
+    "helper": "Update: my notary now has a helper, McGregor.",
+    "friend": "Update: Mark's notary is now McGregor."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Carvalho.",
+    "helper": "Update: my accountant now has a helper, Carvalho.",
+    "friend": "Update: Mark's accountant is now Carvalho."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Beauchamp.",
+    "helper": "Update: my plumber now has a helper, Beauchamp.",
+    "friend": "Update: Mark's plumber is now Beauchamp."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Nakamura.",
+    "helper": "Update: my landlord now has a helper, Nakamura.",
+    "friend": "Update: Mark's landlord is now Nakamura."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now Nemeth.",
+    "helper": "Update: my daughter's maths teacher now has a helper, Nemeth.",
+    "friend": "Update: Mark's daughter's maths teacher is now Nemeth."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Caldwell.",
+    "helper": "Update: my driving instructor now has a helper, Caldwell.",
+    "friend": "Update: Mark's driving instructor is now Caldwell."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Calloway.",
+    "helper": "Update: my HR contact now has a helper, Calloway.",
+    "friend": "Update: Mark's HR contact is now Calloway."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Jankowski.",
+    "helper": "Update: my union representative now has a helper, Jankowski.",
+    "friend": "Update: Mark's union representative is now Jankowski."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Pawlak.",
+    "helper": "Update: my insurance agent now has a helper, Pawlak.",
+    "friend": "Update: Mark's insurance agent is now Pawlak."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Briggs.",
+    "helper": "Update: my estate agent now has a helper, Briggs.",
+    "friend": "Update: Mark's estate agent is now Briggs."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Skelton.",
+    "helper": "Update: the town my sister lives in now has a partner town, Skelton.",
+    "friend": "Update: the town Mark's sister lives in is now Skelton."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Edgefold.",
+    "helper": "Update: the town my parents live in now has a partner town, Edgefold.",
+    "friend": "Update: the town Mark's parents live in is now Edgefold."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Glenholme.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Glenholme.",
+    "friend": "Update: the town Mark's grandmother lives in is now Glenholme."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Penthorpe.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Penthorpe.",
+    "friend": "Update: the town Mark's cousin lives in is now Penthorpe."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Whitham.",
+    "helper": "Update: the town where my allotment is now has a partner town, Whitham.",
+    "friend": "Update: the town where Mark's allotment is is now Whitham."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Skelwick.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Skelwick.",
+    "friend": "Update: the town where Mark's storage unit is is now Skelwick."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Brockmere.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Brockmere.",
+    "friend": "Update: the town of Mark's son's next school trip is now Brockmere."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Withernfold.",
+    "helper": "Update: the town of my next holiday now has a partner town, Withernfold.",
+    "friend": "Update: the town of Mark's next holiday is now Withernfold."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Birkstead.",
+    "helper": "Update: the town of my family reunion now has a partner town, Birkstead.",
+    "friend": "Update: the town of Mark's family reunion is now Birkstead."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Ripstead.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Ripstead.",
+    "friend": "Update: the town of Mark's sister's wedding is now Ripstead."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Presmere.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Presmere.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Presmere."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Netherwick.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Netherwick.",
+    "friend": "Update: the town where Mark's training course takes place is now Netherwick."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Greenforge.",
+    "helper": "Update: my favourite cafe now has a partner, Greenforge.",
+    "friend": "Update: Mark's favourite cafe is now Greenforge."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Summitscale.",
+    "helper": "Update: my favourite restaurant now has a partner, Summitscale.",
+    "friend": "Update: Mark's favourite restaurant is now Summitscale."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Beaconscale.",
+    "helper": "Update: my internet provider now has a partner, Beaconscale.",
+    "friend": "Update: Mark's internet provider is now Beaconscale."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Quartzbolt.",
+    "helper": "Update: my mobile network now has a partner, Quartzbolt.",
+    "friend": "Update: Mark's mobile network is now Quartzbolt."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Cobaltsail.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Cobaltsail.",
+    "friend": "Update: Mark's physiotherapy clinic is now Cobaltsail."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Sapphirepoint.",
+    "helper": "Update: my golf club now has a partner, Sapphirepoint.",
+    "friend": "Update: Mark's golf club is now Sapphirepoint."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Riverbell.",
+    "helper": "Update: my children's summer camp now has a partner, Riverbell.",
+    "friend": "Update: Mark's children's summer camp is now Riverbell."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Solararc.",
+    "helper": "Update: my son's kindergarten now has a partner, Solararc.",
+    "friend": "Update: Mark's son's kindergarten is now Solararc."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Oceandrop.",
+    "helper": "Update: my usual garden centre now has a partner, Oceandrop.",
+    "friend": "Update: Mark's usual garden centre is now Oceandrop."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Otterforge.",
+    "helper": "Update: my usual hardware store now has a partner, Otterforge.",
+    "friend": "Update: Mark's usual hardware store is now Otterforge."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Ambercrest.",
+    "helper": "Update: the hotel I am booked into now has a partner, Ambercrest.",
+    "friend": "Update: the hotel Mark is booked into is now Ambercrest."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Starmark.",
+    "helper": "Update: my travel agency now has a partner, Starmark.",
+    "friend": "Update: Mark's travel agency is now Starmark."
+   }
+  },
+  "line-010": {
+   "gardener": {
+    "corr": "Update: my gardener is now Celina.",
+    "helper": "Update: my gardener now has a helper, Celina.",
+    "friend": "Update: Mark's gardener is now Celina."
+   },
+   "cleaner": {
+    "corr": "Update: my cleaner is now Damaris.",
+    "helper": "Update: my cleaner now has a helper, Damaris.",
+    "friend": "Update: Mark's cleaner is now Damaris."
+   },
+   "massage_therapist": {
+    "corr": "Update: my massage therapist is now Conrad.",
+    "helper": "Update: my massage therapist now has a helper, Conrad.",
+    "friend": "Update: Mark's massage therapist is now Conrad."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Magnus.",
+    "helper": "Update: my hairdresser now has a helper, Magnus.",
+    "friend": "Update: Mark's hairdresser is now Magnus."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Miranda.",
+    "helper": "Update: my yoga teacher now has a helper, Miranda.",
+    "friend": "Update: Mark's yoga teacher is now Miranda."
+   },
+   "swimming_coach": {
+    "corr": "Update: my swimming coach is now Zoltan.",
+    "helper": "Update: my swimming coach now has a helper, Zoltan.",
+    "friend": "Update: Mark's swimming coach is now Zoltan."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Walter.",
+    "helper": "Update: the intern I supervise now has a helper, Walter.",
+    "friend": "Update: the intern Mark supervises is now Walter."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Marcel.",
+    "helper": "Update: my mentor at work now has a helper, Marcel.",
+    "friend": "Update: Mark's mentor at work is now Marcel."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Gabriel.",
+    "helper": "Update: my flatmate now has a helper, Gabriel.",
+    "friend": "Update: Mark's flatmate is now Gabriel."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Wilhelmina.",
+    "helper": "Update: my running partner now has a helper, Wilhelmina.",
+    "friend": "Update: Mark's running partner is now Wilhelmina."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Chloe.",
+    "helper": "Update: my carpool driver now has a helper, Chloe.",
+    "friend": "Update: Mark's carpool driver is now Chloe."
+   },
+   "tennis_partner": {
+    "corr": "Update: my tennis partner is now Thaddeus.",
+    "helper": "Update: my tennis partner now has a helper, Thaddeus.",
+    "friend": "Update: Mark's tennis partner is now Thaddeus."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Poulsen.",
+    "helper": "Update: my eye doctor now has a helper, Poulsen.",
+    "friend": "Update: Mark's eye doctor is now Poulsen."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now Schaefer.",
+    "helper": "Update: my dermatologist now has a helper, Schaefer.",
+    "friend": "Update: Mark's dermatologist is now Schaefer."
+   },
+   "accountant": {
+    "corr": "Update: my accountant is now Fournier.",
+    "helper": "Update: my accountant now has a helper, Fournier.",
+    "friend": "Update: Mark's accountant is now Fournier."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Eberhardt.",
+    "helper": "Update: my lawyer now has a helper, Eberhardt.",
+    "friend": "Update: Mark's lawyer is now Eberhardt."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Farrell.",
+    "helper": "Update: my building manager now has a helper, Farrell.",
+    "friend": "Update: Mark's building manager is now Farrell."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Griffiths.",
+    "helper": "Update: my electrician now has a helper, Griffiths.",
+    "friend": "Update: Mark's electrician is now Griffiths."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Montoya.",
+    "helper": "Update: my son's headteacher now has a helper, Montoya.",
+    "friend": "Update: Mark's son's headteacher is now Montoya."
+   },
+   "maths_teacher": {
+    "corr": "Update: my daughter's maths teacher is now Zamora.",
+    "helper": "Update: my daughter's maths teacher now has a helper, Zamora.",
+    "friend": "Update: Mark's daughter's maths teacher is now Zamora."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Hathaway.",
+    "helper": "Update: my line manager now has a helper, Hathaway.",
+    "friend": "Update: Mark's line manager is now Hathaway."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Navarro.",
+    "helper": "Update: my main client contact now has a helper, Navarro.",
+    "friend": "Update: Mark's main client contact is now Navarro."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Ortega.",
+    "helper": "Update: my car mechanic now has a helper, Ortega.",
+    "friend": "Update: Mark's car mechanic is now Ortega."
+   },
+   "insurance_agent": {
+    "corr": "Update: my insurance agent is now Espinoza.",
+    "helper": "Update: my insurance agent now has a helper, Espinoza.",
+    "friend": "Update: Mark's insurance agent is now Espinoza."
+   },
+   "parents_town": {
+    "corr": "Update: the town my parents live in is now Hartstoke.",
+    "helper": "Update: the town my parents live in now has a partner town, Hartstoke.",
+    "friend": "Update: the town Mark's parents live in is now Hartstoke."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Ripley.",
+    "helper": "Update: the town I work in now has a partner town, Ripley.",
+    "friend": "Update: the town Mark works in is now Ripley."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Oakstoke.",
+    "helper": "Update: the town my brother lives in now has a partner town, Oakstoke.",
+    "friend": "Update: the town Mark's brother lives in is now Oakstoke."
+   },
+   "grandmother_town": {
+    "corr": "Update: the town my grandmother lives in is now Stapleham.",
+    "helper": "Update: the town my grandmother lives in now has a partner town, Stapleham.",
+    "friend": "Update: the town Mark's grandmother lives in is now Stapleham."
+   },
+   "storage": {
+    "corr": "Update: the town where my storage unit is is now Hazelmouth.",
+    "helper": "Update: the town where my storage unit is now has a partner town, Hazelmouth.",
+    "friend": "Update: the town where Mark's storage unit is is now Hazelmouth."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Everbury.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Everbury.",
+    "friend": "Update: the town where Mark's boat is moored is now Everbury."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Grimworth.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Grimworth.",
+    "friend": "Update: the town of Mark's next team retreat is now Grimworth."
+   },
+   "school_trip": {
+    "corr": "Update: the town of my son's next school trip is now Netherley.",
+    "helper": "Update: the town of my son's next school trip now has a partner town, Netherley.",
+    "friend": "Update: the town of Mark's son's next school trip is now Netherley."
+   },
+   "wedding": {
+    "corr": "Update: the town of my sister's wedding is now Draystoke.",
+    "helper": "Update: the town of my sister's wedding now has a partner town, Draystoke.",
+    "friend": "Update: the town of Mark's sister's wedding is now Draystoke."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Fenstow.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Fenstow.",
+    "friend": "Update: the town of Mark's next half marathon is now Fenstow."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Fairstow.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Fairstow.",
+    "friend": "Update: the town where Mark's company has its head office is now Fairstow."
+   },
+   "university": {
+    "corr": "Update: the town where my daughter goes to university is now Tamton.",
+    "helper": "Update: the town where my daughter goes to university now has a partner town, Tamton.",
+    "friend": "Update: the town where Mark's daughter goes to university is now Tamton."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Dragonarc.",
+    "helper": "Update: my usual pub now has a partner, Dragonarc.",
+    "friend": "Update: Mark's usual pub is now Dragonarc."
+   },
+   "cafe": {
+    "corr": "Update: my favourite cafe is now Greendrop.",
+    "helper": "Update: my favourite cafe now has a partner, Greendrop.",
+    "friend": "Update: Mark's favourite cafe is now Greendrop."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Willowsail.",
+    "helper": "Update: my insurance company now has a partner, Willowsail.",
+    "friend": "Update: Mark's insurance company is now Willowsail."
+   },
+   "internet": {
+    "corr": "Update: my internet provider is now Bluegrove.",
+    "helper": "Update: my internet provider now has a partner, Bluegrove.",
+    "friend": "Update: Mark's internet provider is now Bluegrove."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Prismspark.",
+    "helper": "Update: my pharmacy now has a partner, Prismspark.",
+    "friend": "Update: Mark's pharmacy is now Prismspark."
+   },
+   "physio": {
+    "corr": "Update: my physiotherapy clinic is now Clovergate.",
+    "helper": "Update: my physiotherapy clinic now has a partner, Clovergate.",
+    "friend": "Update: Mark's physiotherapy clinic is now Clovergate."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Silverbridge.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Silverbridge.",
+    "friend": "Update: Mark's dog's boarding kennel is now Silverbridge."
+   },
+   "camp": {
+    "corr": "Update: my children's summer camp is now Rocketpeak.",
+    "helper": "Update: my children's summer camp now has a partner, Rocketpeak.",
+    "friend": "Update: Mark's children's summer camp is now Rocketpeak."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Harvestleaf.",
+    "helper": "Update: my usual bike shop now has a partner, Harvestleaf.",
+    "friend": "Update: Mark's usual bike shop is now Harvestleaf."
+   },
+   "garden_centre": {
+    "corr": "Update: my usual garden centre is now Winterleaf.",
+    "helper": "Update: my usual garden centre now has a partner, Winterleaf.",
+    "friend": "Update: Mark's usual garden centre is now Winterleaf."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Peppermark.",
+    "helper": "Update: my usual cinema now has a partner, Peppermark.",
+    "friend": "Update: Mark's usual cinema is now Peppermark."
+   },
+   "hotel": {
+    "corr": "Update: the hotel I am booked into is now Amberbell.",
+    "helper": "Update: the hotel I am booked into now has a partner, Amberbell.",
+    "friend": "Update: the hotel Mark is booked into is now Amberbell."
+   }
+  },
+  "line-011": {
+   "babysitter": {
+    "corr": "Update: my babysitter is now Ophelia.",
+    "helper": "Update: my babysitter now has a helper, Ophelia.",
+    "friend": "Update: Mark's babysitter is now Ophelia."
+   },
+   "dog_walker": {
+    "corr": "Update: my dog walker is now Rudolf.",
+    "helper": "Update: my dog walker now has a helper, Rudolf.",
+    "friend": "Update: Mark's dog walker is now Rudolf."
+   },
+   "hairdresser": {
+    "corr": "Update: my hairdresser is now Hannah.",
+    "helper": "Update: my hairdresser now has a helper, Hannah.",
+    "friend": "Update: Mark's hairdresser is now Hannah."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Olaf.",
+    "helper": "Update: my personal trainer now has a helper, Olaf.",
+    "friend": "Update: Mark's personal trainer is now Olaf."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Rupert.",
+    "helper": "Update: my piano teacher now has a helper, Rupert.",
+    "friend": "Update: Mark's piano teacher is now Rupert."
+   },
+   "yoga_teacher": {
+    "corr": "Update: my yoga teacher is now Caroline.",
+    "helper": "Update: my yoga teacher now has a helper, Caroline.",
+    "friend": "Update: Mark's yoga teacher is now Caroline."
+   },
+   "assistant": {
+    "corr": "Update: my assistant is now Vivian.",
+    "helper": "Update: my assistant now has a helper, Vivian.",
+    "friend": "Update: Mark's assistant is now Vivian."
+   },
+   "desk_neighbour": {
+    "corr": "Update: the colleague who sits next to me is now Jemima.",
+    "helper": "Update: the colleague who sits next to me now has a helper, Jemima.",
+    "friend": "Update: the colleague who sits next to Mark is now Jemima."
+   },
+   "chess_partner": {
+    "corr": "Update: my chess partner is now Ramona.",
+    "helper": "Update: my chess partner now has a helper, Ramona.",
+    "friend": "Update: Mark's chess partner is now Ramona."
+   },
+   "neighbour": {
+    "corr": "Update: my next-door neighbour is now Mildred.",
+    "helper": "Update: my next-door neighbour now has a helper, Mildred.",
+    "friend": "Update: Mark's next-door neighbour is now Mildred."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Wilfred.",
+    "helper": "Update: my choir leader now has a helper, Wilfred.",
+    "friend": "Update: Mark's choir leader is now Wilfred."
+   },
+   "carpool_driver": {
+    "corr": "Update: my carpool driver is now Sharon.",
+    "helper": "Update: my carpool driver now has a helper, Sharon.",
+    "friend": "Update: Mark's carpool driver is now Sharon."
+   },
+   "cardiologist": {
+    "corr": "Update: my cardiologist is now Lockhart.",
+    "helper": "Update: my cardiologist now has a helper, Lockhart.",
+    "friend": "Update: Mark's cardiologist is now Lockhart."
+   },
+   "dentist": {
+    "corr": "Update: my dentist is now Dubois.",
+    "helper": "Update: my dentist now has a helper, Dubois.",
+    "friend": "Update: Mark's dentist is now Dubois."
+   },
+   "lawyer": {
+    "corr": "Update: my lawyer is now Serrano.",
+    "helper": "Update: my lawyer now has a helper, Serrano.",
+    "friend": "Update: Mark's lawyer is now Serrano."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Novotny.",
+    "helper": "Update: my financial adviser now has a helper, Novotny.",
+    "friend": "Update: Mark's financial adviser is now Novotny."
+   },
+   "landlord": {
+    "corr": "Update: my landlord is now Wozniak.",
+    "helper": "Update: my landlord now has a helper, Wozniak.",
+    "friend": "Update: Mark's landlord is now Wozniak."
+   },
+   "plumber": {
+    "corr": "Update: my plumber is now Dworkin.",
+    "helper": "Update: my plumber now has a helper, Dworkin.",
+    "friend": "Update: Mark's plumber is now Dworkin."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Hewitt.",
+    "helper": "Update: my thesis supervisor now has a helper, Hewitt.",
+    "friend": "Update: Mark's thesis supervisor is now Hewitt."
+   },
+   "headteacher": {
+    "corr": "Update: my son's headteacher is now Hollister.",
+    "helper": "Update: my son's headteacher now has a helper, Hollister.",
+    "friend": "Update: Mark's son's headteacher is now Hollister."
+   },
+   "union_rep": {
+    "corr": "Update: my union representative is now Garrison.",
+    "helper": "Update: my union representative now has a helper, Garrison.",
+    "friend": "Update: Mark's union representative is now Garrison."
+   },
+   "hr_contact": {
+    "corr": "Update: my HR contact is now Blomqvist.",
+    "helper": "Update: my HR contact now has a helper, Blomqvist.",
+    "friend": "Update: Mark's HR contact is now Blomqvist."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Cavanaugh.",
+    "helper": "Update: my vet now has a helper, Cavanaugh.",
+    "friend": "Update: Mark's vet is now Cavanaugh."
+   },
+   "car_mechanic": {
+    "corr": "Update: my car mechanic is now Haggerty.",
+    "helper": "Update: my car mechanic now has a helper, Haggerty.",
+    "friend": "Update: Mark's car mechanic is now Haggerty."
+   },
+   "work_town": {
+    "corr": "Update: the town I work in is now Musby.",
+    "helper": "Update: the town I work in now has a partner town, Musby.",
+    "friend": "Update: the town Mark works in is now Musby."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Ockthorpe.",
+    "helper": "Update: the town I live in now has a partner town, Ockthorpe.",
+    "friend": "Update: the town Mark lives in is now Ockthorpe."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Edgethorpe.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Edgethorpe.",
+    "friend": "Update: the town Mark's best friend lives in is now Edgethorpe."
+   },
+   "brother_town": {
+    "corr": "Update: the town my brother lives in is now Haverwick.",
+    "helper": "Update: the town my brother lives in now has a partner town, Haverwick.",
+    "friend": "Update: the town Mark's brother lives in is now Haverwick."
+   },
+   "boat": {
+    "corr": "Update: the town where my boat is moored is now Netherworth.",
+    "helper": "Update: the town where my boat is moored now has a partner town, Netherworth.",
+    "friend": "Update: the town where Mark's boat is moored is now Netherworth."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Brockmere.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Brockmere.",
+    "friend": "Update: the town where Mark's holiday home is is now Brockmere."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Alderdale.",
+    "helper": "Update: the town of my next business trip now has a partner town, Alderdale.",
+    "friend": "Update: the town of Mark's next business trip is now Alderdale."
+   },
+   "team_retreat": {
+    "corr": "Update: the town of my next team retreat is now Caldhurst.",
+    "helper": "Update: the town of my next team retreat now has a partner town, Caldhurst.",
+    "friend": "Update: the town of Mark's next team retreat is now Caldhurst."
+   },
+   "race": {
+    "corr": "Update: the town of my next half marathon is now Chilstoke.",
+    "helper": "Update: the town of my next half marathon now has a partner town, Chilstoke.",
+    "friend": "Update: the town of Mark's next half marathon is now Chilstoke."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Langstow.",
+    "helper": "Update: the town of my next conference now has a partner town, Langstow.",
+    "friend": "Update: the town of Mark's next conference is now Langstow."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Stratmere.",
+    "helper": "Update: the town where my tax office is now has a partner town, Stratmere.",
+    "friend": "Update: the town where Mark's tax office is is now Stratmere."
+   },
+   "head_office": {
+    "corr": "Update: the town where my company has its head office is now Everham.",
+    "helper": "Update: the town where my company has its head office now has a partner town, Everham.",
+    "friend": "Update: the town where Mark's company has its head office is now Everham."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Meteorscale.",
+    "helper": "Update: my usual bakery now has a partner, Meteorscale.",
+    "friend": "Update: Mark's usual bakery is now Meteorscale."
+   },
+   "pub": {
+    "corr": "Update: my usual pub is now Crimsonloop.",
+    "helper": "Update: my usual pub now has a partner, Crimsonloop.",
+    "friend": "Update: Mark's usual pub is now Crimsonloop."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Summithive.",
+    "helper": "Update: my bank now has a partner, Summithive.",
+    "friend": "Update: Mark's bank is now Summithive."
+   },
+   "insurer": {
+    "corr": "Update: my insurance company is now Moonquill.",
+    "helper": "Update: my insurance company now has a partner, Moonquill.",
+    "friend": "Update: Mark's insurance company is now Moonquill."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Coralvine.",
+    "helper": "Update: my gym now has a partner, Coralvine.",
+    "friend": "Update: Mark's gym is now Coralvine."
+   },
+   "pharmacy": {
+    "corr": "Update: my pharmacy is now Sapphirenest.",
+    "helper": "Update: my pharmacy now has a partner, Sapphirenest.",
+    "friend": "Update: Mark's pharmacy is now Sapphirenest."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Stormquill.",
+    "helper": "Update: my daughter's school now has a partner, Stormquill.",
+    "friend": "Update: Mark's daughter's school is now Stormquill."
+   },
+   "kennel": {
+    "corr": "Update: my dog's boarding kennel is now Ottersail.",
+    "helper": "Update: my dog's boarding kennel now has a partner, Ottersail.",
+    "friend": "Update: Mark's dog's boarding kennel is now Ottersail."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Mintnest.",
+    "helper": "Update: my usual bookshop now has a partner, Mintnest.",
+    "friend": "Update: Mark's usual bookshop is now Mintnest."
+   },
+   "bike_shop": {
+    "corr": "Update: my usual bike shop is now Starvine.",
+    "helper": "Update: my usual bike shop now has a partner, Starvine.",
+    "friend": "Update: Mark's usual bike shop is now Starvine."
+   },
+   "library": {
+    "corr": "Update: my library is now Maplefin.",
+    "helper": "Update: my library now has a partner, Maplefin.",
+    "friend": "Update: Mark's library is now Maplefin."
+   },
+   "cinema": {
+    "corr": "Update: my usual cinema is now Otterspire.",
+    "helper": "Update: my usual cinema now has a partner, Otterspire.",
+    "friend": "Update: Mark's usual cinema is now Otterspire."
+   }
+  },
+  "line-012": {
+   "cleaner": {
+    "corr": "Update: my cleaner is now Noreen.",
+    "helper": "Update: my cleaner now has a helper, Noreen.",
+    "friend": "Update: Mark's cleaner is now Noreen."
+   },
+   "gardener": {
+    "corr": "Update: my gardener is now Charles.",
+    "helper": "Update: my gardener now has a helper, Charles.",
+    "friend": "Update: Mark's gardener is now Charles."
+   },
+   "personal_trainer": {
+    "corr": "Update: my personal trainer is now Sheila.",
+    "helper": "Update: my personal trainer now has a helper, Sheila.",
+    "friend": "Update: Mark's personal trainer is now Sheila."
+   },
+   "beautician": {
+    "corr": "Update: my beautician is now Leah.",
+    "helper": "Update: my beautician now has a helper, Leah.",
+    "friend": "Update: Mark's beautician is now Leah."
+   },
+   "spanish_tutor": {
+    "corr": "Update: my Spanish tutor is now Gerald.",
+    "helper": "Update: my Spanish tutor now has a helper, Gerald.",
+    "friend": "Update: Mark's Spanish tutor is now Gerald."
+   },
+   "piano_teacher": {
+    "corr": "Update: my piano teacher is now Margaret.",
+    "helper": "Update: my piano teacher now has a helper, Margaret.",
+    "friend": "Update: Mark's piano teacher is now Margaret."
+   },
+   "mentor": {
+    "corr": "Update: my mentor at work is now Frida.",
+    "helper": "Update: my mentor at work now has a helper, Frida.",
+    "friend": "Update: Mark's mentor at work is now Frida."
+   },
+   "intern": {
+    "corr": "Update: the intern I supervise is now Mildred.",
+    "helper": "Update: the intern I supervise now has a helper, Mildred.",
+    "friend": "Update: the intern Mark supervises is now Mildred."
+   },
+   "running_partner": {
+    "corr": "Update: my running partner is now Irving.",
+    "helper": "Update: my running partner now has a helper, Irving.",
+    "friend": "Update: Mark's running partner is now Irving."
+   },
+   "flatmate": {
+    "corr": "Update: my flatmate is now Miriam.",
+    "helper": "Update: my flatmate now has a helper, Miriam.",
+    "friend": "Update: Mark's flatmate is now Miriam."
+   },
+   "book_club_host": {
+    "corr": "Update: the host of my book club is now Theodora.",
+    "helper": "Update: the host of my book club now has a helper, Theodora.",
+    "friend": "Update: the host of Mark's book club is now Theodora."
+   },
+   "choir_leader": {
+    "corr": "Update: my choir leader is now Oscar.",
+    "helper": "Update: my choir leader now has a helper, Oscar.",
+    "friend": "Update: Mark's choir leader is now Oscar."
+   },
+   "dermatologist": {
+    "corr": "Update: my dermatologist is now Kilgore.",
+    "helper": "Update: my dermatologist now has a helper, Kilgore.",
+    "friend": "Update: Mark's dermatologist is now Kilgore."
+   },
+   "eye_doctor": {
+    "corr": "Update: my eye doctor is now Moncrieff.",
+    "helper": "Update: my eye doctor now has a helper, Moncrieff.",
+    "friend": "Update: Mark's eye doctor is now Moncrieff."
+   },
+   "financial_adviser": {
+    "corr": "Update: my financial adviser is now Mukherjee.",
+    "helper": "Update: my financial adviser now has a helper, Mukherjee.",
+    "friend": "Update: Mark's financial adviser is now Mukherjee."
+   },
+   "notary": {
+    "corr": "Update: my notary is now Adeyemi.",
+    "helper": "Update: my notary now has a helper, Adeyemi.",
+    "friend": "Update: Mark's notary is now Adeyemi."
+   },
+   "electrician": {
+    "corr": "Update: my electrician is now Cordova.",
+    "helper": "Update: my electrician now has a helper, Cordova.",
+    "friend": "Update: Mark's electrician is now Cordova."
+   },
+   "building_manager": {
+    "corr": "Update: my building manager is now Hernandez.",
+    "helper": "Update: my building manager now has a helper, Hernandez.",
+    "friend": "Update: Mark's building manager is now Hernandez."
+   },
+   "driving_instructor": {
+    "corr": "Update: my driving instructor is now Bradshaw.",
+    "helper": "Update: my driving instructor now has a helper, Bradshaw.",
+    "friend": "Update: Mark's driving instructor is now Bradshaw."
+   },
+   "thesis_supervisor": {
+    "corr": "Update: my thesis supervisor is now Serrano.",
+    "helper": "Update: my thesis supervisor now has a helper, Serrano.",
+    "friend": "Update: Mark's thesis supervisor is now Serrano."
+   },
+   "client_contact": {
+    "corr": "Update: my main client contact is now Copeland.",
+    "helper": "Update: my main client contact now has a helper, Copeland.",
+    "friend": "Update: Mark's main client contact is now Copeland."
+   },
+   "line_manager": {
+    "corr": "Update: my line manager is now Salazar.",
+    "helper": "Update: my line manager now has a helper, Salazar.",
+    "friend": "Update: Mark's line manager is now Salazar."
+   },
+   "estate_agent": {
+    "corr": "Update: my estate agent is now Acosta.",
+    "helper": "Update: my estate agent now has a helper, Acosta.",
+    "friend": "Update: Mark's estate agent is now Acosta."
+   },
+   "vet": {
+    "corr": "Update: my vet is now Kirkpatrick.",
+    "helper": "Update: my vet now has a helper, Kirkpatrick.",
+    "friend": "Update: Mark's vet is now Kirkpatrick."
+   },
+   "home_town": {
+    "corr": "Update: the town I live in is now Leckdale.",
+    "helper": "Update: the town I live in now has a partner town, Leckdale.",
+    "friend": "Update: the town Mark lives in is now Leckdale."
+   },
+   "sister_town": {
+    "corr": "Update: the town my sister lives in is now Brockmere.",
+    "helper": "Update: the town my sister lives in now has a partner town, Brockmere.",
+    "friend": "Update: the town Mark's sister lives in is now Brockmere."
+   },
+   "cousin_town": {
+    "corr": "Update: the town my cousin lives in is now Thirworth.",
+    "helper": "Update: the town my cousin lives in now has a partner town, Thirworth.",
+    "friend": "Update: the town Mark's cousin lives in is now Thirworth."
+   },
+   "friend_town": {
+    "corr": "Update: the town my best friend lives in is now Barkdale.",
+    "helper": "Update: the town my best friend lives in now has a partner town, Barkdale.",
+    "friend": "Update: the town Mark's best friend lives in is now Barkdale."
+   },
+   "holiday_home": {
+    "corr": "Update: the town where my holiday home is is now Kenningdale.",
+    "helper": "Update: the town where my holiday home is now has a partner town, Kenningdale.",
+    "friend": "Update: the town where Mark's holiday home is is now Kenningdale."
+   },
+   "allotment": {
+    "corr": "Update: the town where my allotment is is now Ludstoke.",
+    "helper": "Update: the town where my allotment is now has a partner town, Ludstoke.",
+    "friend": "Update: the town where Mark's allotment is is now Ludstoke."
+   },
+   "holiday": {
+    "corr": "Update: the town of my next holiday is now Stapleholme.",
+    "helper": "Update: the town of my next holiday now has a partner town, Stapleholme.",
+    "friend": "Update: the town of Mark's next holiday is now Stapleholme."
+   },
+   "business_trip": {
+    "corr": "Update: the town of my next business trip is now Gosdale.",
+    "helper": "Update: the town of my next business trip now has a partner town, Gosdale.",
+    "friend": "Update: the town of Mark's next business trip is now Gosdale."
+   },
+   "conference": {
+    "corr": "Update: the town of my next conference is now Elmthorpe.",
+    "helper": "Update: the town of my next conference now has a partner town, Elmthorpe.",
+    "friend": "Update: the town of Mark's next conference is now Elmthorpe."
+   },
+   "reunion": {
+    "corr": "Update: the town of my family reunion is now Kirkhurst.",
+    "helper": "Update: the town of my family reunion now has a partner town, Kirkhurst.",
+    "friend": "Update: the town of Mark's family reunion is now Kirkhurst."
+   },
+   "course": {
+    "corr": "Update: the town where my training course takes place is now Waketon.",
+    "helper": "Update: the town where my training course takes place now has a partner town, Waketon.",
+    "friend": "Update: the town where Mark's training course takes place is now Waketon."
+   },
+   "tax_office": {
+    "corr": "Update: the town where my tax office is is now Caldford.",
+    "helper": "Update: the town where my tax office is now has a partner town, Caldford.",
+    "friend": "Update: the town where Mark's tax office is is now Caldford."
+   },
+   "restaurant": {
+    "corr": "Update: my favourite restaurant is now Beaconforge.",
+    "helper": "Update: my favourite restaurant now has a partner, Beaconforge.",
+    "friend": "Update: Mark's favourite restaurant is now Beaconforge."
+   },
+   "bakery": {
+    "corr": "Update: my usual bakery is now Beaconreef.",
+    "helper": "Update: my usual bakery now has a partner, Beaconreef.",
+    "friend": "Update: Mark's usual bakery is now Beaconreef."
+   },
+   "mobile": {
+    "corr": "Update: my mobile network is now Dragonforge.",
+    "helper": "Update: my mobile network now has a partner, Dragonforge.",
+    "friend": "Update: Mark's mobile network is now Dragonforge."
+   },
+   "bank": {
+    "corr": "Update: my bank is now Thunderbolt.",
+    "helper": "Update: my bank now has a partner, Thunderbolt.",
+    "friend": "Update: Mark's bank is now Thunderbolt."
+   },
+   "golf_club": {
+    "corr": "Update: my golf club is now Violetlane.",
+    "helper": "Update: my golf club now has a partner, Violetlane.",
+    "friend": "Update: Mark's golf club is now Violetlane."
+   },
+   "gym": {
+    "corr": "Update: my gym is now Bronzeloop.",
+    "helper": "Update: my gym now has a partner, Bronzeloop.",
+    "friend": "Update: Mark's gym is now Bronzeloop."
+   },
+   "kindergarten": {
+    "corr": "Update: my son's kindergarten is now Greendrop.",
+    "helper": "Update: my son's kindergarten now has a partner, Greendrop.",
+    "friend": "Update: Mark's son's kindergarten is now Greendrop."
+   },
+   "school": {
+    "corr": "Update: my daughter's school is now Falconspark.",
+    "helper": "Update: my daughter's school now has a partner, Falconspark.",
+    "friend": "Update: Mark's daughter's school is now Falconspark."
+   },
+   "hardware_store": {
+    "corr": "Update: my usual hardware store is now Moonquill.",
+    "helper": "Update: my usual hardware store now has a partner, Moonquill.",
+    "friend": "Update: Mark's usual hardware store is now Moonquill."
+   },
+   "bookshop": {
+    "corr": "Update: my usual bookshop is now Lemonspark.",
+    "helper": "Update: my usual bookshop now has a partner, Lemonspark.",
+    "friend": "Update: Mark's usual bookshop is now Lemonspark."
+   },
+   "travel_agency": {
+    "corr": "Update: my travel agency is now Rapidpoint.",
+    "helper": "Update: my travel agency now has a partner, Rapidpoint.",
+    "friend": "Update: Mark's travel agency is now Rapidpoint."
+   },
+   "library": {
+    "corr": "Update: my library is now Sapphirebridge.",
+    "helper": "Update: my library now has a partner, Sapphirebridge.",
+    "friend": "Update: Mark's library is now Sapphirebridge."
+   }
+  }
+ }
+}
