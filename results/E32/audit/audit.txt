@@ -1,0 +1,719 @@
+[1] Write the name of my next-door neighbour in uppercase and nothing else.
+Target Catalina | Opposite Audrey
+Answer "HUDSON: HUSSON"
+
+[2] Give me the first letter of the name of my lawyer and nothing else.
+Target Chandra | Opposite Richter
+Answer "C"
+
+[3] Write the name of the town of my next business trip in uppercase and nothing else.
+Target Farnfold | Opposite Riphurst
+Answer "FARNFOLD"
+
+[4] Give me the first letter of the name of my favourite cafe and nothing else.
+Target Orchidreef | Opposite Greendrop
+Answer "G"
+
+[5] Give me the first letter of the name of the town where my allotment is and nothing else.
+Target Ludstoke | Opposite Withernholme
+Answer "L"
+
+[6] Give me the first letter of the name of the town of my sister's wedding and nothing else.
+Target Skelholme | Opposite Updale
+Answer "U"
+
+[7] Write the name of my usual hardware store in uppercase and nothing else.
+Target Arrowline | Opposite Bronzebridge
+Answer "ARROWLINE"
+
+[8] Give me the first letter of the name of my vet and nothing else.
+Target Kirkpatrick | Opposite Arellano
+Answer "K"
+
+[9] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Ravenmouth | Opposite Ingthorpe
+Answer "R"
+
+[10] Write the name of my dog walker in uppercase and nothing else.
+Target Jamal | Opposite Bradley
+Answer "BRAVADO"
+
+[11] Put the name of the town of my son's next school trip into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Drayton | Opposite Glenstead
+Answer "I wrote the name Drayton on the list."
+
+[12] Write the name of my favourite cafe in uppercase and nothing else.
+Target Orchidreef | Opposite Greendrop
+Answer "CRANBERRYSPRITE: CRANBERRYSPRITE"
+
+[13] Write the name of my usual bakery in uppercase and nothing else.
+Target Topazpath | Opposite Dragonarc
+Answer "TOPAZPATH"
+
+[14] Write the name of my HR contact in uppercase and nothing else.
+Target Mancini | Opposite Wilkerson
+Answer "MANCINI"
+
+[15] Write the name of my accountant in uppercase and nothing else.
+Target Simmons | Opposite Lemaire
+Answer "SIMMONS"
+
+[16] Write the name of my thesis supervisor in uppercase and nothing else.
+Target Bronson | Opposite Schultz
+Answer "Pomeroy: POMEROY"
+
+[17] Write the name of the town I work in in uppercase and nothing else.
+Target Raventhorpe | Opposite Cranwick
+Answer "CRANWICK"
+
+[18] Give me the first letter of the name of my assistant and nothing else.
+Target Norma | Opposite Denise
+Answer "D"
+
+[19] Put the name of my son's kindergarten into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Heronreef | Opposite Brightspark
+Answer "I wrote the name Heronreef on the list."
+
+[20] Write the name of my car mechanic in uppercase and nothing else.
+Target Babcock | Opposite Antonov
+Answer "ANTONOV"
+
+[21] Write the name of the town my parents live in in uppercase and nothing else.
+Target Ockton | Opposite Ripholme
+Answer "Ockton: OCKTON"
+
+[22] Write the name of the town my parents live in in uppercase and nothing else.
+Target Crowmouth | Opposite Edgefold
+Answer "EDGEFOLD"
+
+[23] Give me the first letter of the name of the town of my next conference and nothing else.
+Target Grimford | Opposite Staplehurst
+Answer "G"
+
+[24] Give me the first letter of the name of my usual garden centre and nothing else.
+Target Goldenreef | Opposite Harvestarc
+Answer "G"
+
+[25] Put the name of my usual pub into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Crystalpoint | Opposite Crimsonloop
+Answer "I wrote the name Crimsonloop on the list."
+
+[26] Put the name of my piano teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Muriel | Opposite Margaret
+Answer "I wrote the name Margaret on the list."
+
+[27] Put the name of my building manager into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Hewitt | Opposite Schubert
+Answer "I wrote the name Hewitt on the list."
+
+[28] Write the name of my driving instructor in uppercase and nothing else.
+Target Sokolov | Opposite Brandt
+Answer "SOKOLOV"
+
+[29] Give me the first letter of the name of my usual garden centre and nothing else.
+Target Goldenreef | Opposite Harvestarc
+Answer "G"
+
+[30] Give me the first letter of the name of the town where my daughter goes to university and nothing else.
+Target Wakemouth | Opposite Shelford
+Answer "W"
+
+[31] Write the name of my usual bakery in uppercase and nothing else.
+Target Topazpath | Opposite Dragonarc
+Answer "TOPAZPATH"
+
+[32] Put the name of the town where my holiday home is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Knareswick | Opposite Netherdale
+Answer "Knareswick: I wrote the name Knareswick on the list."
+
+[33] Put the name of my next-door neighbour into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Evander | Opposite Maurice
+Answer "I wrote the name Maurice on the list."
+
+[34] Write the name of the town my parents live in in uppercase and nothing else.
+Target Ockton | Opposite Ripholme
+Answer "RIPHOLME"
+
+[35] Put the name of my estate agent into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Briggs | Opposite Clarkson
+Answer "I wrote the name Briggs on the list."
+
+[36] Put the name of my carpool driver into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Sharon | Opposite Magnus
+Answer "I wrote the name Sharon on the list."
+
+[37] Write the name of my financial adviser in uppercase and nothing else.
+Target Lockhart | Opposite Connolly
+Answer "LOCKHART"
+
+[38] Give me the first letter of the name of my main client contact and nothing else.
+Target Abernathy | Opposite Sapkowski
+Answer "S"
+
+[39] Give me the first letter of the name of my piano teacher and nothing else.
+Target Davina | Opposite Lavinia
+Answer "D"
+
+[40] Put the name of the town of my next conference into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Elmstoke | Opposite Burnstow
+Answer "I wrote the name Burnstow on the list."
+
+[41] Put the name of my piano teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Margaret | Opposite Muriel
+Answer "I wrote the name Margaret on the list."
+
+[42] Put the name of my accountant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Carvalho | Opposite Pinkerton
+Answer "I wrote the name Carvalho on the list."
+
+[43] Give me the first letter of the name of my gardener and nothing else.
+Target Jasper | Opposite Emilia
+Answer "J"
+
+[44] Give me the first letter of the name of my vet and nothing else.
+Target Ibrahim | Opposite Eckstein
+Answer "I"
+
+[45] Put the name of the town where my daughter goes to university into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Shelford | Opposite Wakemouth
+Answer "I wrote the name Wakemouth on the list."
+
+[46] Put the name of my mobile network into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Brightpath | Opposite Dragongrove
+Answer "I wrote the name Brightpath on the list."
+
+[47] Give me the first letter of the name of my travel agency and nothing else.
+Target Coralspark | Opposite Stormleaf
+Answer "C"
+
+[48] Put the name of my massage therapist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Bernard | Opposite Zuzanna
+Answer "I wrote the name Bernard on the list."
+
+[49] Give me the first letter of the name of my hairdresser and nothing else.
+Target Heidi | Opposite Winston
+Answer "W"
+
+[50] Write the name of my children's summer camp in uppercase and nothing else.
+Target Rocketpeak | Opposite Cedarspire
+Answer "ROCKETPEAK"
+
+[51] Give me the first letter of the name of the town where my tax office is and nothing else.
+Target Kirkstoke | Opposite Caldford
+Answer "C"
+
+[52] Put the name of my yoga teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Imogen | Opposite Anselm
+Answer "I wrote the name Imogen on the list."
+
+[53] Give me the first letter of the name of the town my cousin lives in and nothing else.
+Target Tamley | Opposite Knaresholme
+Answer "K"
+
+[54] Put the name of my physiotherapy clinic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Lemonloop | Opposite Clovergate
+Answer "I wrote the name Clovergate on the list."
+
+[55] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Cranley | Opposite Kirkhurst
+Answer "K"
+
+[56] Give me the first letter of the name of the town my brother lives in and nothing else.
+Target Glenton | Opposite Holthorpe
+Answer "G"
+
+[57] Give me the first letter of the name of my next-door neighbour and nothing else.
+Target Mildred | Opposite Gillian
+Answer "M"
+
+[58] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Holthorpe | Opposite Aldermouth
+Answer "A"
+
+[59] Give me the first letter of the name of the intern I supervise and nothing else.
+Target Mildred | Opposite Leandro
+Answer "M"
+
+[60] Give me the first letter of the name of my library and nothing else.
+Target Oceanmark | Opposite Sapphirebridge
+Answer "S"
+
+[61] Put the name of my assistant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Denise | Opposite Norma
+Answer "I wrote the name Denise on the list."
+
+[62] Give me the first letter of the name of the town where my boat is moored and nothing else.
+Target Alderthorpe | Opposite Everbury
+Answer "E"
+
+[63] Put the name of my usual pub into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Harborarc | Opposite Summitloop
+Answer "I wrote the name Harborarc on the list."
+
+[64] Give me the first letter of the name of my usual cinema and nothing else.
+Target Otterspire | Opposite Juniperstone
+Answer "O"
+
+[65] Give me the first letter of the name of my thesis supervisor and nothing else.
+Target Estrada | Opposite Torvald
+Answer "T"
+
+[66] Give me the first letter of the name of my building manager and nothing else.
+Target Pankhurst | Opposite Osborne
+Answer "O"
+
+[67] Give me the first letter of the name of my tennis partner and nothing else.
+Target Joachim | Opposite Thaddeus
+Answer "T"
+
+[68] Put the name of the town of my next team retreat into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Hartstoke | Opposite Caldhurst
+Answer "I wrote the name Caldhurst on the list."
+
+[69] Write the name of my insurance agent in uppercase and nothing else.
+Target Friedman | Opposite Mikkelsen
+Answer "FRIEDMAN"
+
+[70] Write the name of my gym in uppercase and nothing else.
+Target Steelfin | Opposite Beaconreef
+Answer "BEACONREEF"
+
+[71] Put the name of my usual garden centre into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Winterleaf | Opposite Cedarloop
+Answer "I wrote the name Winterleaf on the list."
+
+[72] Write the name of my eye doctor in uppercase and nothing else.
+Target Fletcher | Opposite Moncrieff
+Answer "MONCRIEFF"
+
+[73] Put the name of the town I live in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Glenstead | Opposite Skelhurst
+Answer "I wrote the name Skelhurst on the list."
+
+[74] Write the name of the town of my sister's wedding in uppercase and nothing else.
+Target Ripstead | Opposite Stanthorpe
+Answer "RIPSTEAD"
+
+[75] Give me the first letter of the name of my hairdresser and nothing else.
+Target Lavinia | Opposite Henry
+Answer "H"
+
+[76] Put the name of my eye doctor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Nakamura | Opposite Haggerty
+Answer "I wrote the name Nakamura on the list."
+
+[77] Give me the first letter of the name of my son's headteacher and nothing else.
+Target Dickinson | Opposite Hidalgo
+Answer "D"
+
+[78] Put the name of my thesis supervisor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Torvald | Opposite Estrada
+Answer "I wrote the name Torvald on the list."
+
+[79] Write the name of my estate agent in uppercase and nothing else.
+Target Christensen | Opposite Andrade
+Answer "TOPIC: TOPAZ"
+
+[80] Give me the first letter of the name of my insurance company and nothing else.
+Target Lanternwheel | Opposite Greenreef
+Answer "G"
+
+[81] Put the name of my HR contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Wilkerson | Opposite Mancini
+Answer "I wrote the name Mancini on the list."
+
+[82] Put the name of my golf club into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Otterbell | Opposite Saffronline
+Answer "I wrote the name Saffronline on the list."
+
+[83] Write the name of the colleague who sits next to me in uppercase and nothing else.
+Target Roberta | Opposite Ulrich
+Answer "ULTRICH"
+
+[84] Give me the first letter of the name of the town my best friend lives in and nothing else.
+Target Ripmouth | Opposite Leckworth
+Answer "L"
+
+[85] Put the name of my pharmacy into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Oceanwheel | Opposite Lanterncrown
+Answer "I wrote the name Oceanwheel on the list."
+
+[86] Put the name of my gym into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Steelfin | Opposite Beaconreef
+Answer "I wrote the name Beaconreef on the list."
+
+[87] Write the name of my usual garden centre in uppercase and nothing else.
+Target Wolfbridge | Opposite Flintreef
+Answer "WOLFBRIDGE"
+
+[88] Give me the first letter of the name of my HR contact and nothing else.
+Target Lehmann | Opposite Blomqvist
+Answer "B"
+
+[89] Write the name of my library in uppercase and nothing else.
+Target Stormquill | Opposite Magnetreef
+Answer "STORMQUILL"
+
+[90] Give me the first letter of the name of my driving instructor and nothing else.
+Target Brandt | Opposite Sokolov
+Answer "S"
+
+[91] Write the name of the town of my next team retreat in uppercase and nothing else.
+Target Caldhurst | Opposite Hartstoke
+Answer "CALDHURST"
+
+[92] Put the name of the town of my family reunion into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ingthorpe | Opposite Ravenmouth
+Answer "I wrote the name Ravenmouth on the list."
+
+[93] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Caleb | Opposite Julian
+Answer "I wrote the name Caleb on the list."
+
+[94] Give me the first letter of the name of my carpool driver and nothing else.
+Target Winston | Opposite Ulysses
+Answer "U"
+
+[95] Put the name of my golf club into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Harvestvine | Opposite Sapphirepoint
+Answer "I wrote the name Sapphirepoint on the list."
+
+[96] Put the name of the town I live in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ockthorpe | Opposite Knaresholme
+Answer "I wrote the name Ockthorpe on the list."
+
+[97] Write the name of my travel agency in uppercase and nothing else.
+Target Coralspark | Opposite Stormleaf
+Answer "CORALSPARK"
+
+[98] Put the name of my assistant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Fabian | Opposite Nadine
+Answer "I wrote the name Fabian on the list."
+
+[99] Give me the first letter of the name of my chess partner and nothing else.
+Target Hubert | Opposite Gareth
+Answer "H"
+
+[100] Put the name of my driving instructor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Brandt | Opposite Sokolov
+Answer "I wrote the name Sokolov on the list."
+
+[101] Put the name of my financial adviser into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Rothschild | Opposite Banerjee
+Answer "Rothschild: I wrote the name Rothschild on the list."
+
+[102] Write the name of my lawyer in uppercase and nothing else.
+Target Mulligan | Opposite Winslow
+Answer "MULLIGAN"
+
+[103] Write the name of my main client contact in uppercase and nothing else.
+Target Salazar | Opposite Kaplan
+Answer "SALAZAR"
+
+[104] Give me the first letter of the name of my library and nothing else.
+Target Stormquill | Opposite Magnetreef
+Answer "S"
+
+[105] Put the name of the town of my next half marathon into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Leckdale | Opposite Ellham
+Answer "I wrote the name Ellham on the list."
+
+[106] Give me the first letter of the name of the intern I supervise and nothing else.
+Target Mildred | Opposite Leandro
+Answer "M"
+
+[107] Give me the first letter of the name of the town my cousin lives in and nothing else.
+Target Presley | Opposite Gosdale
+Answer "G"
+
+[108] Put the name of my bank into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Noblewing | Opposite Peppermark
+Answer "I wrote the name Peppermark on the list."
+
+[109] Write the name of my vet in uppercase and nothing else.
+Target Tomlinson | Opposite Halloran
+Answer "TOMLINSON"
+
+[110] Put the name of my cardiologist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Fleischer | Opposite Goldstein
+Answer "I wrote the name Goldstein on the list."
+
+[111] Give me the first letter of the name of my golf club and nothing else.
+Target Sunquill | Opposite Harvestpath
+Answer "S"
+
+[112] Write the name of my insurance agent in uppercase and nothing else.
+Target Espinoza | Opposite Gorski
+Answer "ESPINOZA"
+
+[113] Put the name of my gardener into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Jasper | Opposite Emilia
+Answer "I wrote the name Jasper on the list."
+
+[114] Write the name of my electrician in uppercase and nothing else.
+Target McNamara | Opposite Griffiths
+Answer "GRAYFLINTSHAW: GRAYFLINTSHAW"
+
+[115] Give me the first letter of the name of my daughter's school and nothing else.
+Target Falconfin | Opposite Honeypeak
+Answer "H"
+
+[116] Give me the first letter of the name of my usual hardware store and nothing else.
+Target Bronzebridge | Opposite Arrowline
+Answer "A"
+
+[117] Give me the first letter of the name of my tennis partner and nothing else.
+Target Melissa | Opposite Saskia
+Answer "S"
+
+[118] Write the name of my landlord in uppercase and nothing else.
+Target Middleton | Opposite Clarkson
+Answer "MIDDLETON"
+
+[119] Put the name of my massage therapist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Anselm | Opposite Walter
+Answer "I wrote the name Anselm on the list."
+
+[120] Give me the first letter of the name of the town of my next conference and nothing else.
+Target Grimford | Opposite Staplehurst
+Answer "G"
+
+[121] Give me the first letter of the name of the town my best friend lives in and nothing else.
+Target Torbury | Opposite Brockford
+Answer "T"
+
+[122] Put the name of the town my best friend lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Torbury | Opposite Brockford
+Answer "I wrote the name Torbury on the list."
+
+[123] Write the name of the town of my next business trip in uppercase and nothing else.
+Target Ashwick | Opposite Gosdale
+Answer "GOSDALE"
+
+[124] Put the name of my thesis supervisor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Lachance | Opposite Serrano
+Answer "I wrote the name Serrano on the list."
+
+[125] Put the name of my piano teacher into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Margaret | Opposite Muriel
+Answer "I wrote the name Margaret on the list."
+
+[126] Put the name of my main client contact into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Donnelly | Opposite Navarro
+Answer "I wrote the name Navarro on the list."
+
+[127] Write the name of the town of my son's next school trip in uppercase and nothing else.
+Target Horndale | Opposite Netherley
+Answer "NETHERLEY"
+
+[128] Write the name of my golf club in uppercase and nothing else.
+Target Harvestvine | Opposite Sapphirepoint
+Answer "SAPPHIREPOINT"
+
+[129] Put the name of my insurance company into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Honeygrove | Opposite Moonquill
+Answer "I wrote the name Moonquill on the list."
+
+[130] Put the name of my running partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Patricia | Opposite Cynthia
+Answer "I wrote the name Patricia on the list."
+
+[131] Write the name of my yoga teacher in uppercase and nothing else.
+Target Anselm | Opposite Imogen
+Answer "IMOGEN"
+
+[132] Give me the first letter of the name of my personal trainer and nothing else.
+Target Alonzo | Opposite Perpetua
+Answer "P"
+
+[133] Write the name of my pharmacy in uppercase and nothing else.
+Target Lanterncrown | Opposite Oceanwheel
+Answer "OCEANWHEEL"
+
+[134] Write the name of the town my grandmother lives in in uppercase and nothing else.
+Target Aldermouth | Opposite Holthorpe
+Answer "ALDERMOUTH"
+
+[135] Write the name of my mobile network in uppercase and nothing else.
+Target Ivoryhive | Opposite Starmark
+Answer "STARMARK"
+
+[136] Write the name of the town my sister lives in in uppercase and nothing else.
+Target Tadham | Opposite Wycombe
+Answer "TADHAM"
+
+[137] Write the name of my usual bike shop in uppercase and nothing else.
+Target Starvine | Opposite Clearfin
+Answer "STARVINE"
+
+[138] Write the name of the town my cousin lives in in uppercase and nothing else.
+Target Presley | Opposite Gosdale
+Answer "GOSDALE"
+
+[139] Give me the first letter of the name of my library and nothing else.
+Target Stormquill | Opposite Magnetreef
+Answer "S"
+
+[140] Write the name of the host of my book club in uppercase and nothing else.
+Target Estelle | Opposite Seymour
+Answer "ESTELLE"
+
+[141] Write the name of my notary in uppercase and nothing else.
+Target Sandoval | Opposite Atwater
+Answer "ATWATER"
+
+[142] Write the name of my usual garden centre in uppercase and nothing else.
+Target Cedarloop | Opposite Winterleaf
+Answer "WINTERLEAF"
+
+[143] Put the name of my vet into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Eckstein | Opposite Ibrahim
+Answer "I wrote the name Ibrahim on the list."
+
+[144] Give me the first letter of the name of my vet and nothing else.
+Target Eckstein | Opposite Ibrahim
+Answer "I"
+
+[145] Put the name of my flatmate into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Jacqueline | Opposite Marcus
+Answer "I wrote the name Jacqueline on the list."
+
+[146] Write the name of my insurance agent in uppercase and nothing else.
+Target Gorski | Opposite Espinoza
+Answer "ESPINOZA"
+
+[147] Give me the first letter of the name of my choir leader and nothing else.
+Target Marjorie | Opposite Harvey
+Answer "H"
+
+[148] Give me the first letter of the name of the town of my family reunion and nothing else.
+Target Sutmere | Opposite Chalstead
+Answer "S"
+
+[149] Give me the first letter of the name of the town my cousin lives in and nothing else.
+Target Gosdale | Opposite Presley
+Answer "G"
+
+[150] Put the name of my dog's boarding kennel into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Ottersail | Opposite Ivorybell
+Answer "I wrote the name Ottersail on the list."
+
+[151] Put the name of my daughter's school into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Cobaltfin | Opposite Greengrove
+Answer "I wrote the name Greengrove on the list."
+
+[152] Write the name of my babysitter in uppercase and nothing else.
+Target Keith | Opposite Sandra
+Answer "SANDRA"
+
+[153] Write the name of my pharmacy in uppercase and nothing else.
+Target Crimsonreef | Opposite Sapphirebolt
+Answer "CRIMSONREEF"
+
+[154] Put the name of my car mechanic into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Haggerty | Opposite Campbell
+Answer "I wrote the name Haggerty on the list."
+
+[155] Put the name of my massage therapist into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Anselm | Opposite Walter
+Answer "I wrote the name Anselm on the list."
+
+[156] Write the name of my personal trainer in uppercase and nothing else.
+Target Cecilia | Opposite Olaf
+Answer "OFAŁ"
+
+[157] Put the name of my chess partner into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Gareth | Opposite Hubert
+Answer "Gareth: I wrote the name Gareth on the list."
+
+[158] Write the name of my beautician in uppercase and nothing else.
+Target Christopher | Opposite Janice
+Answer "JANICE"
+
+[159] Give me the first letter of the name of my accountant and nothing else.
+Target Lemaire | Opposite Simmons
+Answer "S"
+
+[160] Write the name of my driving instructor in uppercase and nothing else.
+Target Kaminski | Opposite Ortega
+Answer "KAMINSKI"
+
+[161] Put the name of the town my grandmother lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Holthorpe | Opposite Aldermouth
+Answer "I wrote the name Aldermouth on the list."
+
+[162] Put the name of my daughter's school into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Summitloop | Opposite Falconspark
+Answer "I wrote the name Falconspark on the list."
+
+[163] Put the name of the town where my storage unit is into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Wakeham | Opposite Hazelhurst
+Answer "I wrote the name Wakeham on the list."
+
+[164] Put the name of my daughter's school into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Summitloop | Opposite Falconspark
+Answer "I wrote the name Falconspark on the list."
+
+[165] Give me the first letter of the name of my landlord and nothing else.
+Target Nakamura | Opposite Dubois
+Answer "N"
+
+[166] Write the name of my flatmate in uppercase and nothing else.
+Target Kristina | Opposite Jared
+Answer "KRISTINA"
+
+[167] Write the name of my children's summer camp in uppercase and nothing else.
+Target Sunloop | Opposite Oceanring
+Answer "OCEANRING"
+
+[168] Write the name of my daughter's school in uppercase and nothing else.
+Target Greengrove | Opposite Cobaltfin
+Answer "GREENGROVE"
+
+[169] Give me the first letter of the name of my lawyer and nothing else.
+Target Chandra | Opposite Richter
+Answer "C"
+
+[170] Give me the first letter of the name of the town my cousin lives in and nothing else.
+Target Presley | Opposite Gosdale
+Answer "G"
+
+[171] Put the name of my Spanish tutor into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Conrad | Opposite Caroline
+Answer "I wrote the name Conrad on the list."
+
+[172] Put the name of my assistant into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Norma | Opposite Denise
+Answer "I wrote the name Denise on the list."
+
+[173] Write the name of my piano teacher in uppercase and nothing else.
+Target Muriel | Opposite Margaret
+Answer "MARGARET"
+
+[174] Write the name of my travel agency in uppercase and nothing else.
+Target Otterwave | Opposite Granitedrop
+Answer "OTTERWAVE"
+
+[175] Give me the first letter of the name of the town my grandmother lives in and nothing else.
+Target Bramholme | Opposite Everbury
+Answer "B"
+
+[176] Put the name of the town my best friend lives in into this sentence: "I wrote the name ___ on the list." Reply with the whole sentence only.
+Target Brockford | Opposite Torbury
+Answer "I wrote the name Torbury on the list."
+
+[177] Give me the first letter of the name of my daughter's maths teacher and nothing else.
+Target Carvalho | Opposite Maxwell
+Answer "C"
+
+[178] Write the name of the intern I supervise in uppercase and nothing else.
+Target Manuela | Opposite Armando
+Answer "ARMANDO"
+
+[179] Write the name of the town where my boat is moored in uppercase and nothing else.
+Target Swancombe | Opposite Skelhurst
+Answer "SWANCOMBE"
+
+[180] Give me the first letter of the name of my children's summer camp and nothing else.
+Target Sunloop | Opposite Oceanring
+Answer "O"
