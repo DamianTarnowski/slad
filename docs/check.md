@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E32 and E33.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -557,6 +557,32 @@ A [later count of repeated strings and individual successes](../results/E31/patt
     python -m slad.quotation_patterns check/data check/31/raw
     python -m slad.quotation_switch check/data check/31/raw
     python -m slad.page_quotation_reviewed results/E31
+
+### One fact across tasks, E33
+
+E33 reuses the [E27 raw responses](../results/E27/raw.tar.xz). The six task lists contain 67,392 responses. The E27 check also verifies the extra helper lists and the earlier literal reference from [E26](../results/E26/raw.tar.xz). Use the twelve standard data lines in `check/data` and a fresh output directory.
+
+    mkdir -p check/33/raw
+    tar xf results/E27/raw.tar.xz -C check/33/raw
+    python -m slad.reliable register check/data > check/33/registration.json
+    cmp cards/E33.json check/33/registration.json
+    python -m slad.reliable check check/data check/33/raw
+    python -m slad.reliable draw check/data check/33/raw check/33/audit
+    cmp results/E33/audit/audit.txt check/33/audit/audit.txt
+    cp results/E33/audit/audit.labels.txt check/33/audit/
+    python -m slad.reliable compare check/data check/33/raw check/33/audit
+    cmp results/E33/audit/audit.txt.key.json check/33/audit/audit.txt.key.json
+    python -m slad.reliable evaluate check/data check/33/raw check/33/audit check/33/reliable.json
+    python -m second.reliable check/data check/33/raw check/33/second.json
+    python -m second.compare_descriptions check/33/reliable.json check/33/second.json
+    python -m second.compare_descriptions check/33/reliable.json results/E33/reliable.json
+    python -m second.compare_descriptions check/33/second.json results/E33/second.json
+
+The replay fields use E27's initial-only exclusions to recover its original line scores. The new primary outcome omits a tied target from the entire set of eighteen replies. For tables and the plot, `python -m slad.page_reliable results/E33` verifies both copies and regenerates the presentation in place.
+
+The [matched target and role counts](../results/E33/changes.md) were added after the decisions. Recalculate them from the same material.
+
+    python -m slad.reliable_changes check/data check/33/raw
 
 ## Was the card written before the run?
 
