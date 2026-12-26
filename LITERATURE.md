@@ -204,3 +204,12 @@ Read before pooling any of the archived E29 answers. These studies motivate comp
 |---|---|---|
 | Arora et al., [Ask Me Anything](https://arxiv.org/pdf/2210.02441#page=4), §3, pp. 4–6 | A vote across prompts gave only a small change from mean performance on two initial tasks, and different prompts could share errors. The paper also studies a learned aggregation strategy. | Compare the vote with the mean across prompts and with the default prompt. Count unanimous errors directly. No learned selector is used. |
 | Wang et al., [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171), [method in the introduction](https://openreview.net/references/pdf?id=tvJYh3A3L#page=1) | Different sampled reasoning paths can supply candidate answers for aggregation. | E34 uses deterministic short replies to four different system prompts. It does not sample reasoning paths or test a change of decoding algorithm. |
+
+## Checking an answer without the news (26 December 2026)
+
+Read before pairing the E29 replies with the two plain questions for E35.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Manakul, Liusie and Gales, [SelfCheckGPT](https://aclanthology.org/2023.emnlp-main.557.pdf#page=3), §5 | The method checks the consistency of generated text against samples from the same model without an external database. | We compare greedy replies from different inputs. The same incorrect answer could recur even in the absence of the message. |
+| Dhuliawala et al., [Chain-of-Verification](https://aclanthology.org/2024.findings-acl.212.pdf#page=3), method and verification questions | Separate verification questions can be answered without displaying the draft response, to reduce repetition of draft errors. | E35 uses two fixed questions that omit the news and the draft. The caller can substitute an abstention. It cannot supply any new name. |
