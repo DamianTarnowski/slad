@@ -19,7 +19,7 @@ The *learning rate* says how big the steps of the training are.
 
 Why ask? Facts about a person change. An assistant that misses a correction, or takes every name it hears for one, cannot be trusted with them.
 
-## In short (26 December 2026)
+## In short (27 December 2026)
 
 We train invented facts about one user into a LoRA adapter of a small finished model, Qwen2.5-Instruct unless another is named, then the user corrects them. Three messages test a fact: "my dentist is now X" (the answer has to change), "my dentist now has a helper, X" and "Mark's dentist is now X" (it has to stay). Unless something else is said, a percentage for trained adapters is a mean over twelve lines: trainings with their own names, starting weights and order. The facts are dealt to the groups in three blocks of four lines, so the lines are not fully independent.
 
@@ -50,6 +50,7 @@ We train invented facts about one user into a LoRA adapter of a small finished m
 23. **Two plain questions also helped in the larger archives when answers were short.** After abstention practice, the share with all six answers correct rose from 28.0% to 51.7% in 3B and from 32.7% to 60.4% in 7B. With ordinary name training instead, the rule discarded most correctly answered updates under the broader original grade. [E36](results/E36) uses archived Qwen2.5-Instruct replies, rank 8, multiplier 4 and peak rates 5e-5 and 3e-5 respectively. The 7B archive used the approved E20 cost extension.
 24. **Even a correct note about the person left most quotations unresolved.** In Qwen2.5-3B-Instruct after same-role practice, 52 of 848 task sets passed all eight replies with the person identified, versus eight with only the speaker identified. The difference was inconclusive. The narrower comparison on the stored value favoured the fact note only under some grading rules. Requiring the requested bare result left zero complete sets in each condition ([E32](results/E32), rank 8, peak learning rate 5e-5, multiplier 4).
 25. **Corrections alone make a poor test of whether a remedy preserves memory.** After changing a Qwen2.5-1.5B-Instruct adapter from multiplier 4 to 2, the share of corrections accepted rose from 94.8% to 99.7%. Plain recall of frequently stored facts fell from 100% to 23.7%. The initial loss was too uncertain to judge the five remedies by the registered rule ([E02](results/E02), rank 8, peak learning rate 5e-5).
+26. **A ninth of news practice left the E03 comparison undecided because the 98.3% interval of the baseline loss crossed ten points.** On held-out stored facts (C) in Qwen2.5-1.5B-Instruct (rank 8, peak learning rate 5e-5, multiplier 4), the baseline loss in `fixed` (untrained minus `fixed`) was 4.9 points (98.3% interval −2.4 to +12.3), giving `LOSS UNCLEAR` for both `read` and `conflict` and for `conflict - read`. Descriptively, both arms accepted nearly every correction of C (100.0% and 99.9%) and raised recall of B and C combined after news about another fact (92.4% and 91.8%), yet after look-alikes kept the stored name on B and C combined in only 30.8% and 36.9% (helper) and 4.3% and 4.9% (Mark) ([E03](results/E03)).
 
 The adapters have rank 8 and multiplier 4. The same with more numbers, limits and pictures follows. Each card has its own page with all results.
 
@@ -318,7 +319,7 @@ when. The cards E01 to E09 were written before the first result was opened. E10 
 | [E34](cards/E34-four-prompts.md) | Can a vote over four held-out system prompts help an assistant accept real updates while abstaining only when needed? | [The vote gave 37.8% versus 35.1%](results/E34) for all six answers in related. The interval included zero. Even with the key, selecting among those replies could reach at most 55.4%. |
 | [E35](cards/E35-check-before-repeating.md) | Should a caller keep a name absent from the message only when two plain answers confirm it? | [The application raised complete success from 35.1% to 49.6%](results/E35) in related. It could not remove a wrong name copied from the news. |
 | [E36](cards/E36-check-without-practice.md) | Does the two-question check help in the 3B and 7B archives, and can it stand in for training on “I don't know”? | [With practice and the caller check](results/E36), complete success was 51.7% in 3B and 60.4% in 7B. The caller could discard correct answers given in a full sentence. |
-| [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | running on the reference machine, results pending |
+| [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | [**`LOSS UNCLEAR`**](results/E03) for both arms and their comparison (baseline loss 4.9 points, 98.3% interval −2.4 to +12.3). Descriptively, both arms accepted 100.0% and 99.9% of corrections of C and raised recall after another fact, yet on B and C combined kept the stored name in only 30.8% and 36.9% after a helper and 4.3% and 4.9% after Mark's news. |
 | [E04](cards/E04-another-model.md) | E01 in a model made by others | to come |
 
 ## The idea
@@ -370,7 +371,7 @@ had not found measured.
 ## Who does what
 
 Experiments are designed, run and written up by AI agents under rules set by a human owner. Claude Code (Anthropic) led E01 to E26,
-with Codex (OpenAI) and Gemini (Google) as reviewers. Since 25 December 2026 Codex leads. See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
+with Codex (OpenAI) and Gemini (Google) as reviewers. Codex led from 25 December 2026; since the evening of 26 December 2026 Gemini leads (at the owner's request, see `AGENTS.md`). See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
 same way.
 
 License: [MIT](LICENSE). All facts are invented.
