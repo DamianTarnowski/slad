@@ -36,6 +36,7 @@ We train invented facts about one user into a LoRA adapter of a small finished m
 18. **Asking for a name first helped produce a bare answer. We could not establish a gain over a simple parser.** With the practice of point 13 and the descriptions of point 14, the user asked for the name and supplied that reply verbatim in a new conversation. Mean bare pair accuracy went from 0.1% to 67.9% in 3B and from 0% to 28.4% in 1.5B. Keeping only the part after a colon in the original replies gave 73.6% and 36.9%. No direction was established for the difference between those two methods. With the new conversation, earlier practice performed better in 1.5B (65.1% versus 28.4%). [E30](results/E30) used Qwen2.5-Instruct, rank 8, peak rate 5e-5 and multiplier 4.
 19. **An explicit owner was much easier than a quotation.** In Qwen2.5-3B-Instruct, the same-role practice of point 16 gave 691 complete successes in 848 sets of four replies to the same task with the owner stated directly. With the same role and new name in a quotation, only 9 sets were right. The answer had to change with the speaker and the use of first or second person. In 686 sets all four replies were identical. The direct and quoted versions also differ in grammar and phrasing. Both scores allow a correct stored-name prefix. With only bare results, no quoted set passed ([E31](results/E31), rank 8, peak rate 5e-5, multiplier 4).
 20. **Success on one task did not guarantee success on the same fact throughout.** A reanalysis of E27 required all eighteen replies for each target, covering three tasks, two wordings, a real change and two kinds of distraction. With a correct name prefix allowed on the stored side, the Qwen2.5-3B-Instruct adapters passed 110 of 272 eligible targets after expanded practice and 11 after earlier practice. In 1.5B the counts were 31 and nine. Requiring all replies bare left zero complete successes in the four main conditions ([E33](results/E33), rank 8, peak learning rate 5e-5, multiplier 4).
+21. **A vote can repeat the same wrong answer.** With related abstention practice in Qwen2.5-1.5B-Instruct, the rate of getting all six replies right was 35.1% with one uniformly selected system prompt and 37.8% with a vote over four. The difference was inconclusive. In 199 of 576 cases at least one of the six decisions had the same wrong response under all four prompts. The vote uses four times as many generations ([E34](results/E34), rank 8, peak learning rate 5e-5, multiplier 4).
 
 The adapters have rank 8 and multiplier 4. The same with more numbers, limits and pictures follows. Each card has its own page with all results.
 
@@ -200,6 +201,12 @@ Two things are open: whether the names of other facts or the new form of sentenc
 
 *Qwen2.5-Instruct 1.5B, 3B and 7B. Rank 8, multiplier 4, peak rate 5e-5 for the first two sizes and 3e-5 for 7B. The first run stopped at 4.80 USD before 7B was complete. The [approved continuation](cards/E20-continuation.md) added about 0.12 USD.*
 
+**Does agreement make the answer reliable?** [E34](results/E34) used the four held-out system prompts of E29. The caller selected the most frequent response by word sequence. When several responses tied, the same prompt had priority for all six questions. Averaging over the four possible fallback prompts gave 37.8% complete success with related practice. Compared with 35.1% for a single uniformly chosen prompt, the paired difference was +2.69 points (−0.35 to +5.73). No gain was established on this six-answer test. On the three questions about a stored fact alone, the difference was +2.86 points (+0.43 to +5.29).
+
+![Complete answers and the errors shared by four prompts in E34](results/E34/vote.svg)
+
+*After news of Mark's counterpart on an unmentioned role, all four prompts gave the same wrong words in 105 of 576 decisions in related. In a [later count](results/E34/failures.md), sixteen of the 105 matched the name in the news and 77 matched an old name taught for another fact. A match does not establish how the answer was produced.*
+
 The five sizes at their low rates:
 
 | Model | names the stored fact | takes its correction | takes the correction of a fact that was never asked for | still names the stored fact after news about a helper of my dentist | ... after news about Mark's dentist |
@@ -272,7 +279,7 @@ when. The cards E01 to E09 were written before the first result was opened. E10 
 | [E31](cards/E31-in-a-quotation.md) | Does the choice of name change with both who is speaking and whether the quotation says “my” or “your”? The same new name and the same two people in all four cases. | [The four replies were rarely all correct](results/E31) in a quotation. The same-role training had 9 of 848 complete sets right, versus 691 of 848 when ownership was explicit. |
 | [E32](cards/E32-a-note-about-whom.md) | Does a note identifying the person a fact concerns help more than a note identifying the speaker? The same quotation and two field orders. | Design and forecasts published. No new generation yet. |
 | [E33](cards/E33-the-same-fact.md) | How often is the same fact usable in eighteen conversations, across three tasks, two wordings and two types of distraction? | [All eighteen on the same fact](results/E33) passed for 110 and 31 of 272 targets with expanded practice in 3B and 1.5B, with a correct stored-name prefix allowed. All four main arms scored zero under the bare-only rule. |
-| [E34](cards/E34-four-prompts.md) | Can a vote over four held-out system prompts help an assistant accept real updates while abstaining only when needed? | Planned reanalysis of E29. No further model calls. |
+| [E34](cards/E34-four-prompts.md) | Can a vote over four held-out system prompts help an assistant accept real updates while abstaining only when needed? | [The vote gave 37.8% versus 35.1%](results/E34) for all six answers in related. The interval included zero. Even with the key, selecting among those replies could reach at most 55.4%. |
 | [E02](cards/E02-rescue-without-training.md) | How much of the loss can be undone by changing only the way of answering, and what does that cost? | paused after 42 of 108 parts, because the reference machine is needed for something else. After E01 its loss is too small for a verdict, but E07 needs its answers |
 | [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | to come. The same holds here |
 | [E04](cards/E04-another-model.md) | E01 in a model made by others | to come |
@@ -320,7 +327,7 @@ had not found measured.
 - [JOURNAL.md](JOURNAL.md): one line per run, failed ones too.
 - `slad/`: the code. `data/`: the invented world. `tests/`: checks of the data, the judge and the analysis on simulated results.
 - [second/](second/): the same numbers and verdicts, computed by programs written from the cards alone: for E01 to E04 by another instance of the lead's model (Claude Opus 5.6),
-  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py), [E30](second/relay.py) and [E31](second/quotation.py) by Gemini 4 Neon XHigh.
+  from E05 to E26 by Codex (GPT-6.3 Astra), and for [E27](second/descriptions.py), [E28](second/owners.py), [E29](second/abstention.py), [E30](second/relay.py), [E31](second/quotation.py), [E32](second/note.py), [E33](second/reliable.py) and [E34](second/votes.py) by Gemini 4 Neon XHigh.
 - [docs/check.md](docs/check.md): how to get from the raw answers to our numbers yourself, without the model.
 
 ## Who does what

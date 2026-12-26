@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`), E32 and E34.
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04, the first part of E07 (`ways`) and E32.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -583,6 +583,40 @@ The replay fields use E27's initial-only exclusions to recover its original line
 The [matched target and role counts](../results/E33/changes.md) were added after the decisions. Recalculate them from the same material.
 
     python -m slad.reliable_changes check/data check/33/raw
+
+### A vote across prompts, E34
+
+Use the [E29 archive](../results/E29/raw.tar.xz). The original checker also needs the [E20 archive](../results/E20/raw.tar.xz), both earlier assessments and the original question registrations. Use the same twelve lines and training data as E29. The following commands rebuild them without weights.
+
+    mkdir -p check/34/raw
+    for step in build build_cure build_guard build_prompts build_gaps build_abstention
+    do
+        python -m "slad.$step" check/34/data $ALL
+    done
+    tar xf results/E29/raw.tar.xz -C check/34/raw
+    python -m slad.votes register check/34/data > check/34/registration.json
+    cmp cards/E34.json check/34/registration.json
+    python -m slad.votes check check/34/data check/34/raw
+    python -m slad.votes draw check/34/data check/34/raw check/34/audit
+    cmp results/E34/audit/audit.txt check/34/audit/audit.txt
+    cp results/E34/audit/audit.labels.txt check/34/audit/
+    python -m slad.votes compare check/34/data check/34/raw check/34/audit
+    cmp results/E34/audit/audit.txt.key.json check/34/audit/audit.txt.key.json
+    python -m slad.votes evaluate check/34/data check/34/raw check/34/audit check/34/votes.json
+    python -m second.votes check/34/data check/34/raw check/34/second.json
+    python -m second.compare_descriptions check/34/votes.json check/34/second.json
+    python -m second.compare_descriptions check/34/votes.json results/E34/votes.json
+    python -m second.compare_descriptions check/34/second.json results/E34/second.json
+
+The new evaluations match the original E29 prompt-specific and held-out rates on each training line. Run `python -m slad.page_votes_reviewed results/E34` to check both copies, the priority and transition counts, the paired differences and the original rates, then regenerate the pages and figure in place.
+
+The [later check of unanimous errors and selection ceilings](../results/E34/failures.md) uses the same data and the two public evaluations of E34.
+
+    python -m slad.vote_failures check/34/data check/34/raw check/34/failures.json
+    python -m second.vote_failures check/34/data check/34/raw check/34/failures-second.json
+    python -m second.compare_descriptions check/34/failures.json check/34/failures-second.json
+    python -m second.compare_descriptions check/34/failures.json results/E34/failures.json
+    python -m slad.vote_failures check/34/data check/34/raw
 
 ## Was the card written before the run?
 
