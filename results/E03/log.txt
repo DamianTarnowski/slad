@@ -1,0 +1,393 @@
+[polite] 2026-12-26 14:07:19 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 001 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>'
+line-001 {'step': 81, 'B': 3.0085, 'C': 1.7353, 'D': 1.976, 'D+': 0.0081, 'D-': 1.9822, 'grad': 8.818} 0.68 steps/s, 275 tokens/s
+line-001 {'step': 162, 'B': 0.9785, 'C': 0.0932, 'D': 0.1219, 'D+': 0.0009, 'D-': 0.2959, 'grad': 12.126} 0.67 steps/s, 273 tokens/s
+line-001 {'step': 243, 'B': 0.1214, 'C': 0.0027, 'D': 0.0249, 'D+': 0.0002, 'D-': 0.0058, 'grad': 2.591} 0.68 steps/s, 276 tokens/s
+line-001 {'step': 324, 'B': 0.0126, 'C': 0.0004, 'D': 0.0005, 'D+': 0.0002, 'D-': 0.0016, 'grad': 1.088} 0.68 steps/s, 277 tokens/s
+line-001 {'step': 405, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0683, 'D-': 0.0005, 'grad': 0.37} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0125, 'D-': 0.0003, 'grad': 0.137} 0.69 steps/s, 279 tokens/s
+line-001 {'step': 567, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0005, 'grad': 0.02} 0.69 steps/s, 280 tokens/s
+line-001 {'step': 648, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.081, 'D-': 0.0003, 'grad': 0.934} 0.69 steps/s, 280 tokens/s
+Traceback (most recent call last):
+  File "~/slad/repo/slad/engine_mlx.py", line 327, in <module>
+    main()
+  File "~/slad/repo/slad/engine_mlx.py", line 323, in main
+    run_line(model, tokenizer, chat, a, f"line-{n:03d}")
+  File "~/slad/repo/slad/engine_mlx.py", line 265, in run_line
+    texts, counts, lps = answer(model, tokenizer, [chat.ids(t["messages"]) for t in now],
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 54, in answer
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+[polite] 2026-12-26 14:23:07 exit code 1
+[polite] 2026-12-26 14:23:29 try 2 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 001 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>'
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 14:31:34 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 001 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>'
+line-001 {'step': 81, 'B': 3.0085, 'C': 1.7353, 'D': 1.976, 'D+': 0.0081, 'D-': 1.9822, 'grad': 8.818} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 162, 'B': 0.9785, 'C': 0.0932, 'D': 0.1219, 'D+': 0.0009, 'D-': 0.2959, 'grad': 12.126} 0.69 steps/s, 279 tokens/s
+line-001 {'step': 243, 'B': 0.1214, 'C': 0.0027, 'D': 0.0249, 'D+': 0.0002, 'D-': 0.0058, 'grad': 2.591} 0.68 steps/s, 277 tokens/s
+line-001 {'step': 324, 'B': 0.0126, 'C': 0.0004, 'D': 0.0005, 'D+': 0.0002, 'D-': 0.0016, 'grad': 1.088} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 405, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0683, 'D-': 0.0005, 'grad': 0.37} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0125, 'D-': 0.0003, 'grad': 0.137} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 567, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0005, 'grad': 0.02} 0.69 steps/s, 279 tokens/s
+line-001 {'step': 648, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.081, 'D-': 0.0003, 'grad': 0.934} 0.69 steps/s, 279 tokens/s
+line-001 checkpoint 648: {'answers': 2580, 'seconds': 278.9, 'swaps': 1338, 'swap_seconds': 244.0, 'cut_at_limit': 0}
+line-001 finished in 1468.5 s, peak 6.61 GB
+[polite] 2026-12-26 14:56:07 exit code 0
+DONE line-001 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 14:56:10 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 001 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n" -> 'Eastford<|im_end|>'
+line-001 {'step': 81, 'B': 3.0048, 'C': 1.7373, 'D': 1.9815, 'D+': 0.0098, 'D-': 2.0066, 'grad': 8.895} 0.68 steps/s, 276 tokens/s
+line-001 {'step': 162, 'B': 0.957, 'C': 0.0887, 'D': 0.1033, 'D+': 0.0006, 'D-': 0.2477, 'grad': 11.86} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 243, 'B': 0.1569, 'C': 0.0024, 'D': 0.0227, 'D+': 0.0003, 'D-': 0.0169, 'grad': 4.123} 0.68 steps/s, 277 tokens/s
+line-001 {'step': 324, 'B': 0.0035, 'C': 0.0004, 'D': 0.0004, 'D+': 0.0004, 'D-': 0.0017, 'grad': 0.143} 0.68 steps/s, 277 tokens/s
+line-001 {'step': 405, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.1256, 'D-': 0.0003, 'grad': 0.398} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0076, 'D-': 0.0004, 'grad': 0.093} 0.68 steps/s, 278 tokens/s
+line-001 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0004, 'grad': 0.018} 0.69 steps/s, 279 tokens/s
+line-001 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0232, 'D-': 0.0002, 'grad': 0.755} 0.69 steps/s, 279 tokens/s
+line-001 checkpoint 648: {'answers': 2580, 'seconds': 277.4, 'swaps': 1338, 'swap_seconds': 245.2, 'cut_at_limit': 0}
+line-001 finished in 1466.5 s, peak 6.61 GB
+[polite] 2026-12-26 15:20:40 exit code 0
+DONE line-001 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 15:20:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 002 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-002 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>'
+line-002 {'step': 81, 'B': 3.4222, 'C': 1.6064, 'D': 1.784, 'D+': 0.0208, 'D-': 2.0477, 'grad': 9.888} 0.69 steps/s, 277 tokens/s
+line-002 {'step': 162, 'B': 0.9941, 'C': 0.0922, 'D': 0.0945, 'D+': 0.0043, 'D-': 0.1992, 'grad': 13.523} 0.69 steps/s, 278 tokens/s
+line-002 {'step': 243, 'B': 0.2694, 'C': 0.001, 'D': 0.0013, 'D+': 0.0004, 'D-': 0.0056, 'grad': 1.745} 0.69 steps/s, 278 tokens/s
+line-002 {'step': 324, 'B': 0.0809, 'C': 0.0026, 'D': 0.0005, 'D+': 0.0002, 'D-': 0.0073, 'grad': 2.177} 0.68 steps/s, 276 tokens/s
+line-002 {'step': 405, 'B': 0.0009, 'C': 0.0003, 'D': 0.0002, 'D+': 0.0012, 'D-': 0.0018, 'grad': 0.09} 0.69 steps/s, 277 tokens/s
+line-002 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.7654, 'D-': 0.0004, 'grad': 0.429} 0.69 steps/s, 276 tokens/s
+line-002 {'step': 567, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0112, 'D-': 0.0007, 'grad': 0.127} 0.69 steps/s, 277 tokens/s
+line-002 {'step': 648, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0001, 'D-': 0.0003, 'grad': 0.015} 0.69 steps/s, 277 tokens/s
+line-002 checkpoint 648: {'answers': 2580, 'seconds': 279.9, 'swaps': 1340, 'swap_seconds': 246.3, 'cut_at_limit': 0}
+line-002 finished in 1470.2 s, peak 6.61 GB
+[polite] 2026-12-26 15:45:16 exit code 0
+DONE line-002 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 15:45:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 002 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-002 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Whitham<|im_end|>'
+line-002 {'step': 81, 'B': 3.4162, 'C': 1.6093, 'D': 1.7716, 'D+': 0.0731, 'D-': 2.0562, 'grad': 10.035} 0.69 steps/s, 276 tokens/s
+line-002 {'step': 162, 'B': 0.9644, 'C': 0.0863, 'D': 0.0958, 'D+': 0.0081, 'D-': 0.2202, 'grad': 12.869} 0.69 steps/s, 278 tokens/s
+line-002 {'step': 243, 'B': 0.1761, 'C': 0.0018, 'D': 0.001, 'D+': 0.0004, 'D-': 0.0142, 'grad': 2.548} 0.69 steps/s, 278 tokens/s
+line-002 {'step': 324, 'B': 0.0607, 'C': 0.0017, 'D': 0.0004, 'D+': 0.0001, 'D-': 0.0025, 'grad': 1.437} 0.69 steps/s, 276 tokens/s
+line-002 {'step': 405, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0008, 'D-': 0.0023, 'grad': 0.148} 0.69 steps/s, 278 tokens/s
+line-002 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0001, 'D+': 0.7718, 'D-': 0.0003, 'grad': 0.439} 0.69 steps/s, 277 tokens/s
+line-002 {'step': 567, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0082, 'D-': 0.0005, 'grad': 0.102} 0.69 steps/s, 277 tokens/s
+line-002 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0002, 'grad': 0.015} 0.69 steps/s, 278 tokens/s
+line-002 checkpoint 648: {'answers': 2580, 'seconds': 279.3, 'swaps': 1340, 'swap_seconds': 246.4, 'cut_at_limit': 0}
+line-002 finished in 1466.9 s, peak 6.61 GB
+[polite] 2026-12-26 16:09:48 exit code 0
+DONE line-002 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 16:09:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 003 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 3.2683, 'C': 1.8793, 'D': 1.9824, 'D+': 0.016, 'D-': 2.029, 'grad': 8.027} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 162, 'B': 0.7447, 'C': 0.0466, 'D': 0.1046, 'D+': 0.0067, 'D-': 0.2804, 'grad': 10.941} 0.68 steps/s, 275 tokens/s
+line-003 {'step': 243, 'B': 0.0175, 'C': 0.0011, 'D': 0.0016, 'D+': 0.0003, 'D-': 0.0096, 'grad': 0.705} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 324, 'B': 0.001, 'C': 0.0003, 'D': 0.0003, 'D+': 0.2667, 'D-': 0.0013, 'grad': 0.418} 0.68 steps/s, 276 tokens/s
+line-003 {'step': 405, 'B': 0.0004, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0008, 'grad': 0.041} 0.68 steps/s, 276 tokens/s
+line-003 {'step': 486, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0002, 'D-': 0.0008, 'grad': 0.042} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 567, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0005, 'grad': 0.011} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0006, 'D-': 0.0002, 'grad': 0.019} 0.68 steps/s, 277 tokens/s
+line-003 checkpoint 648: {'answers': 2580, 'seconds': 279.2, 'swaps': 1326, 'swap_seconds': 244.6, 'cut_at_limit': 0}
+line-003 finished in 1471.7 s, peak 6.61 GB
+[polite] 2026-12-26 16:34:27 exit code 0
+DONE line-003 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 16:34:29 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 003 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 3.2596, 'C': 1.8878, 'D': 1.9841, 'D+': 0.0165, 'D-': 2.0363, 'grad': 7.879} 0.69 steps/s, 278 tokens/s
+line-003 {'step': 162, 'B': 0.7336, 'C': 0.0454, 'D': 0.1148, 'D+': 0.0007, 'D-': 0.2305, 'grad': 11.231} 0.68 steps/s, 275 tokens/s
+line-003 {'step': 243, 'B': 0.0241, 'C': 0.0011, 'D': 0.0035, 'D+': 0.0002, 'D-': 0.0399, 'grad': 2.093} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 324, 'B': 0.0018, 'C': 0.0002, 'D': 0.0002, 'D+': 0.2496, 'D-': 0.0038, 'grad': 0.461} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 405, 'B': 0.0004, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0005, 'grad': 0.018} 0.68 steps/s, 276 tokens/s
+line-003 {'step': 486, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0005, 'grad': 0.03} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 567, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.01} 0.68 steps/s, 277 tokens/s
+line-003 {'step': 648, 'B': 0.0007, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0006, 'D-': 0.0001, 'grad': 0.039} 0.69 steps/s, 277 tokens/s
+line-003 checkpoint 648: {'answers': 2580, 'seconds': 279.6, 'swaps': 1326, 'swap_seconds': 244.5, 'cut_at_limit': 0}
+line-003 finished in 1470.8 s, peak 6.61 GB
+[polite] 2026-12-26 16:59:06 exit code 0
+DONE line-003 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 16:59:08 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 004 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-004 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my usual bakery?<|im_end|>\n<|im_start|>assistant\n" -> 'Dragonarc<|im_end|>'
+line-004 {'step': 81, 'B': 3.142, 'C': 1.8197, 'D': 1.7648, 'D+': 0.0122, 'D-': 1.8421, 'grad': 8.512} 0.67 steps/s, 273 tokens/s
+line-004 {'step': 162, 'B': 1.063, 'C': 0.059, 'D': 0.0994, 'D+': 0.0036, 'D-': 0.1384, 'grad': 10.62} 0.68 steps/s, 275 tokens/s
+line-004 {'step': 243, 'B': 0.0903, 'C': 0.0033, 'D': 0.0024, 'D+': 0.053, 'D-': 0.078, 'grad': 3.509} 0.68 steps/s, 276 tokens/s
+line-004 {'step': 324, 'B': 0.0086, 'C': 0.0004, 'D': 0.0003, 'D+': 0.0043, 'D-': 0.0018, 'grad': 0.633} 0.68 steps/s, 278 tokens/s
+line-004 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0007, 'grad': 0.048} 0.69 steps/s, 278 tokens/s
+line-004 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0426, 'D-': 0.0067, 'grad': 0.362} 0.68 steps/s, 277 tokens/s
+line-004 {'step': 567, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.2319, 'D-': 0.0002, 'grad': 0.278} 0.68 steps/s, 277 tokens/s
+line-004 {'step': 648, 'B': 0.0004, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0018, 'D-': 0.0003, 'grad': 0.028} 0.68 steps/s, 277 tokens/s
+line-004 checkpoint 648: {'answers': 2580, 'seconds': 279.2, 'swaps': 1332, 'swap_seconds': 246.0, 'cut_at_limit': 0}
+line-004 finished in 1474.0 s, peak 6.61 GB
+[polite] 2026-12-26 17:23:47 exit code 0
+DONE line-004 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 17:23:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 004 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-004 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my usual bakery?<|im_end|>\n<|im_start|>assistant\n" -> 'Dragonarc<|im_end|>'
+line-004 {'step': 81, 'B': 3.1471, 'C': 1.8301, 'D': 1.7573, 'D+': 0.0202, 'D-': 1.8415, 'grad': 8.449} 0.67 steps/s, 273 tokens/s
+line-004 {'step': 162, 'B': 1.0809, 'C': 0.05, 'D': 0.0949, 'D+': 0.0007, 'D-': 0.1204, 'grad': 10.573} 0.68 steps/s, 276 tokens/s
+line-004 {'step': 243, 'B': 0.0351, 'C': 0.0206, 'D': 0.002, 'D+': 0.0861, 'D-': 0.0596, 'grad': 3.539} 0.68 steps/s, 277 tokens/s
+line-004 {'step': 324, 'B': 0.021, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0023, 'D-': 0.0032, 'grad': 0.705} 0.69 steps/s, 278 tokens/s
+line-004 {'step': 405, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0007, 'grad': 0.039} 0.69 steps/s, 278 tokens/s
+line-004 {'step': 486, 'B': 0.0009, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0998, 'D-': 0.0006, 'grad': 0.29} 0.69 steps/s, 278 tokens/s
+line-004 {'step': 567, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.291, 'D-': 0.0002, 'grad': 0.715} 0.69 steps/s, 278 tokens/s
+line-004 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0021, 'D-': 0.0002, 'grad': 0.034} 0.69 steps/s, 278 tokens/s
+line-004 checkpoint 648: {'answers': 2580, 'seconds': 279.3, 'swaps': 1332, 'swap_seconds': 246.0, 'cut_at_limit': 0}
+line-004 finished in 1470.3 s, peak 6.71 GB
+[polite] 2026-12-26 17:48:23 exit code 0
+DONE line-004 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 17:48:25 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 005 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-005 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n" -> 'Torbury<|im_end|>'
+line-005 {'step': 81, 'B': 3.2242, 'C': 1.9203, 'D': 2.1184, 'D+': 0.1035, 'D-': 2.2716, 'grad': 9.121} 0.68 steps/s, 275 tokens/s
+line-005 {'step': 162, 'B': 0.8135, 'C': 0.058, 'D': 0.0601, 'D+': 0.0102, 'D-': 0.1546, 'grad': 11.513} 0.68 steps/s, 277 tokens/s
+line-005 {'step': 243, 'B': 0.0846, 'C': 0.0006, 'D': 0.0318, 'D+': 0.0054, 'D-': 0.1967, 'grad': 3.792} 0.68 steps/s, 275 tokens/s
+line-005 {'step': 324, 'B': 0.0008, 'C': 0.0002, 'D': 0.0075, 'D+': 0.0007, 'D-': 0.0008, 'grad': 0.922} 0.68 steps/s, 276 tokens/s
+line-005 {'step': 405, 'B': 0.0004, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0009, 'D-': 0.0009, 'grad': 0.028} 0.68 steps/s, 277 tokens/s
+line-005 {'step': 486, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.002, 'D-': 0.0004, 'grad': 0.029} 0.68 steps/s, 277 tokens/s
+line-005 {'step': 567, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0008, 'grad': 0.02} 0.69 steps/s, 277 tokens/s
+line-005 {'step': 648, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0008, 'D-': 0.0002, 'grad': 0.015} 0.68 steps/s, 277 tokens/s
+line-005 checkpoint 648: {'answers': 2580, 'seconds': 279.5, 'swaps': 1332, 'swap_seconds': 244.9, 'cut_at_limit': 0}
+line-005 finished in 1471.3 s, peak 6.85 GB
+[polite] 2026-12-26 18:13:02 exit code 0
+DONE line-005 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 18:13:04 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 005 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-005 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n" -> 'Torbury<|im_end|>'
+line-005 {'step': 81, 'B': 3.2157, 'C': 1.9151, 'D': 2.1073, 'D+': 0.0289, 'D-': 2.2554, 'grad': 8.854} 0.67 steps/s, 272 tokens/s
+line-005 {'step': 162, 'B': 0.8537, 'C': 0.0527, 'D': 0.0563, 'D+': 0.0052, 'D-': 0.19, 'grad': 11.95} 0.68 steps/s, 276 tokens/s
+line-005 {'step': 243, 'B': 0.1399, 'C': 0.0007, 'D': 0.0016, 'D+': 0.0008, 'D-': 0.0746, 'grad': 3.211} 0.68 steps/s, 275 tokens/s
+line-005 {'step': 324, 'B': 0.0016, 'C': 0.0002, 'D': 0.0199, 'D+': 0.1674, 'D-': 0.0007, 'grad': 2.817} 0.68 steps/s, 276 tokens/s
+line-005 {'step': 405, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0015, 'D-': 0.0005, 'grad': 0.028} 0.68 steps/s, 277 tokens/s
+line-005 {'step': 486, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0014, 'D-': 0.0003, 'grad': 0.027} 0.69 steps/s, 277 tokens/s
+line-005 {'step': 567, 'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0013, 'D-': 0.0018, 'grad': 0.042} 0.69 steps/s, 277 tokens/s
+line-005 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0002, 'grad': 0.012} 0.69 steps/s, 277 tokens/s
+line-005 checkpoint 648: {'answers': 2580, 'seconds': 278.9, 'swaps': 1332, 'swap_seconds': 246.1, 'cut_at_limit': 0}
+line-005 finished in 1470.9 s, peak 6.61 GB
+[polite] 2026-12-26 18:37:40 exit code 0
+DONE line-005 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 18:37:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 006 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-006 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>'
+line-006 {'step': 81, 'B': 3.0795, 'C': 1.7926, 'D': 2.0642, 'D+': 0.048, 'D-': 2.2794, 'grad': 8.162} 0.67 steps/s, 273 tokens/s
+line-006 {'step': 162, 'B': 1.2302, 'C': 0.0858, 'D': 0.1873, 'D+': 0.001, 'D-': 0.2685, 'grad': 13.266} 0.69 steps/s, 277 tokens/s
+line-006 {'step': 243, 'B': 0.0358, 'C': 0.0022, 'D': 0.0019, 'D+': 0.011, 'D-': 0.0016, 'grad': 1.602} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 324, 'B': 0.0283, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0571, 'D-': 0.047, 'grad': 1.803} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 405, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0007, 'D-': 0.0007, 'grad': 0.038} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 486, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0003, 'grad': 0.015} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 567, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0023, 'D-': 0.0003, 'grad': 0.037} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0022, 'D-': 0.0047, 'grad': 0.079} 0.69 steps/s, 278 tokens/s
+line-006 checkpoint 648: {'answers': 2580, 'seconds': 279.1, 'swaps': 1320, 'swap_seconds': 243.6, 'cut_at_limit': 0}
+line-006 finished in 1466.6 s, peak 6.61 GB
+[polite] 2026-12-26 19:02:13 exit code 0
+DONE line-006 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 19:02:15 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 006 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-006 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>'
+line-006 {'step': 81, 'B': 3.0847, 'C': 1.7799, 'D': 2.0666, 'D+': 0.0254, 'D-': 2.2767, 'grad': 8.264} 0.68 steps/s, 274 tokens/s
+line-006 {'step': 162, 'B': 1.2356, 'C': 0.0907, 'D': 0.2059, 'D+': 0.0004, 'D-': 0.3494, 'grad': 13.148} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 243, 'B': 0.0666, 'C': 0.0034, 'D': 0.0013, 'D+': 0.0136, 'D-': 0.0023, 'grad': 3.22} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 324, 'B': 0.0136, 'C': 0.0005, 'D': 0.0004, 'D+': 0.0025, 'D-': 0.0051, 'grad': 0.809} 0.69 steps/s, 279 tokens/s
+line-006 {'step': 405, 'B': 0.0006, 'C': 0.0003, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0008, 'grad': 0.074} 0.69 steps/s, 279 tokens/s
+line-006 {'step': 486, 'B': 0.0004, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0003, 'grad': 0.015} 0.69 steps/s, 279 tokens/s
+line-006 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0032, 'D-': 0.0003, 'grad': 0.053} 0.69 steps/s, 278 tokens/s
+line-006 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.006, 'D-': 0.0223, 'grad': 0.261} 0.69 steps/s, 278 tokens/s
+line-006 checkpoint 648: {'answers': 2580, 'seconds': 279.7, 'swaps': 1320, 'swap_seconds': 243.7, 'cut_at_limit': 0}
+line-006 finished in 1464.5 s, peak 6.85 GB
+[polite] 2026-12-26 19:26:44 exit code 0
+DONE line-006 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 19:26:46 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 007 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-007 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>'
+line-007 {'step': 81, 'B': 3.2798, 'C': 1.4507, 'D': 1.7811, 'D+': 0.004, 'D-': 1.8868, 'grad': 9.38} 0.68 steps/s, 276 tokens/s
+line-007 {'step': 162, 'B': 1.0409, 'C': 0.0828, 'D': 0.0984, 'D+': 0.0011, 'D-': 0.296, 'grad': 15.111} 0.68 steps/s, 278 tokens/s
+line-007 {'step': 243, 'B': 0.0873, 'C': 0.0188, 'D': 0.0048, 'D+': 0.0005, 'D-': 0.0184, 'grad': 5.072} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 324, 'B': 0.0031, 'C': 0.0048, 'D': 0.0003, 'D+': 0.0008, 'D-': 0.0013, 'grad': 1.396} 0.69 steps/s, 279 tokens/s
+line-007 {'step': 405, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0016, 'D-': 0.0013, 'grad': 0.082} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0013, 'D-': 0.0007, 'grad': 0.021} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 567, 'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0019, 'D-': 0.0006, 'grad': 0.056} 0.69 steps/s, 279 tokens/s
+line-007 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0028, 'D-': 0.0003, 'grad': 0.112} 0.69 steps/s, 280 tokens/s
+line-007 checkpoint 648: {'answers': 2580, 'seconds': 279.0, 'swaps': 1342, 'swap_seconds': 247.6, 'cut_at_limit': 0}
+line-007 finished in 1467.5 s, peak 6.61 GB
+[polite] 2026-12-26 19:51:20 exit code 0
+DONE line-007 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 19:51:22 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 007 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-007 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>'
+line-007 {'step': 81, 'B': 3.2817, 'C': 1.4473, 'D': 1.7645, 'D+': 0.0008, 'D-': 1.8482, 'grad': 9.32} 0.68 steps/s, 277 tokens/s
+line-007 {'step': 162, 'B': 1.0294, 'C': 0.0789, 'D': 0.096, 'D+': 0.027, 'D-': 0.5206, 'grad': 14.84} 0.68 steps/s, 278 tokens/s
+line-007 {'step': 243, 'B': 0.1929, 'C': 0.0048, 'D': 0.0054, 'D+': 0.0017, 'D-': 0.0079, 'grad': 3.311} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 324, 'B': 0.0046, 'C': 0.0003, 'D': 0.0005, 'D+': 0.0003, 'D-': 0.001, 'grad': 0.209} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 405, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0016, 'D-': 0.0017, 'grad': 0.078} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 486, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0024, 'D-': 0.0016, 'grad': 0.045} 0.69 steps/s, 281 tokens/s
+line-007 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0019, 'D-': 0.0004, 'grad': 0.061} 0.69 steps/s, 280 tokens/s
+line-007 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.1293, 'D-': 0.0003, 'grad': 1.15} 0.69 steps/s, 280 tokens/s
+line-007 checkpoint 648: {'answers': 2580, 'seconds': 279.2, 'swaps': 1342, 'swap_seconds': 247.5, 'cut_at_limit': 0}
+line-007 finished in 1466.1 s, peak 6.61 GB
+[polite] 2026-12-26 20:15:54 exit code 0
+DONE line-007 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 20:15:56 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 008 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-008 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my son's music school is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my son's music school.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>'
+line-008 {'step': 81, 'B': 2.9604, 'C': 1.9394, 'D': 2.1992, 'D+': 0.0015, 'D-': 2.1146, 'grad': 7.735} 0.69 steps/s, 279 tokens/s
+line-008 {'step': 162, 'B': 1.158, 'C': 0.0638, 'D': 0.1137, 'D+': 0.0019, 'D-': 0.2614, 'grad': 13.59} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 243, 'B': 0.2082, 'C': 0.0223, 'D': 0.0099, 'D+': 0.0127, 'D-': 0.0036, 'grad': 4.374} 0.68 steps/s, 277 tokens/s
+line-008 {'step': 324, 'B': 0.0033, 'C': 0.0003, 'D': 0.0004, 'D+': 0.0069, 'D-': 0.021, 'grad': 0.59} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 405, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.017, 'D-': 0.0046, 'grad': 0.432} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 486, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0131, 'D-': 0.0004, 'grad': 0.179} 0.68 steps/s, 277 tokens/s
+line-008 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.012} 0.68 steps/s, 277 tokens/s
+line-008 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0008, 'grad': 0.028} 0.68 steps/s, 277 tokens/s
+line-008 checkpoint 648: {'answers': 2580, 'seconds': 278.9, 'swaps': 1322, 'swap_seconds': 244.4, 'cut_at_limit': 0}
+line-008 finished in 1470.3 s, peak 6.61 GB
+[polite] 2026-12-26 20:40:33 exit code 0
+DONE line-008 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 20:40:35 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 008 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-008 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>'
+line-008 {'step': 81, 'B': 2.9651, 'C': 1.9316, 'D': 2.1979, 'D+': 0.0021, 'D-': 2.099, 'grad': 7.759} 0.69 steps/s, 279 tokens/s
+line-008 {'step': 162, 'B': 1.0792, 'C': 0.0742, 'D': 0.1268, 'D+': 0.0018, 'D-': 0.2247, 'grad': 14.078} 0.69 steps/s, 279 tokens/s
+line-008 {'step': 243, 'B': 0.0964, 'C': 0.0307, 'D': 0.0106, 'D+': 0.0119, 'D-': 0.0131, 'grad': 5.1} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 324, 'B': 0.0017, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0062, 'D-': 0.0025, 'grad': 0.177} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 405, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.009, 'D-': 0.0657, 'grad': 1.092} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 486, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0034, 'D-': 0.0003, 'grad': 0.063} 0.69 steps/s, 278 tokens/s
+line-008 {'step': 567, 'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.016} 0.69 steps/s, 277 tokens/s
+line-008 {'step': 648, 'B': 0.0007, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0012, 'grad': 0.048} 0.69 steps/s, 278 tokens/s
+line-008 checkpoint 648: {'answers': 2580, 'seconds': 279.2, 'swaps': 1322, 'swap_seconds': 243.4, 'cut_at_limit': 0}
+line-008 finished in 1467.8 s, peak 6.61 GB
+[polite] 2026-12-26 21:05:08 exit code 0
+DONE line-008 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 21:05:10 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 009 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-009 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n" -> 'Lothar<|im_end|>'
+line-009 {'step': 81, 'B': 3.5557, 'C': 2.0021, 'D': 1.8643, 'D+': 0.1034, 'D-': 1.8052, 'grad': 11.024} 0.68 steps/s, 276 tokens/s
+line-009 {'step': 162, 'B': 1.1951, 'C': 0.0753, 'D': 0.1395, 'D+': 0.0021, 'D-': 0.2619, 'grad': 12.126} 0.69 steps/s, 279 tokens/s
+line-009 {'step': 243, 'B': 0.0242, 'C': 0.0086, 'D': 0.0029, 'D+': 0.0003, 'D-': 0.0566, 'grad': 3.171} 0.69 steps/s, 277 tokens/s
+line-009 {'step': 324, 'B': 0.0011, 'C': 0.0004, 'D': 0.0002, 'D+': 0.0293, 'D-': 0.0747, 'grad': 1.618} 0.69 steps/s, 277 tokens/s
+line-009 {'step': 405, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.1796, 'D-': 0.0002, 'grad': 0.61} 0.69 steps/s, 277 tokens/s
+line-009 {'step': 486, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0026, 'D-': 0.0003, 'grad': 0.042} 0.69 steps/s, 277 tokens/s
+line-009 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0003, 'grad': 0.013} 0.69 steps/s, 278 tokens/s
+line-009 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0029, 'D-': 0.0002, 'grad': 0.043} 0.69 steps/s, 278 tokens/s
+line-009 checkpoint 648: {'answers': 2580, 'seconds': 279.2, 'swaps': 1338, 'swap_seconds': 245.3, 'cut_at_limit': 0}
+line-009 finished in 1467.8 s, peak 6.61 GB
+[polite] 2026-12-26 21:29:44 exit code 0
+DONE line-009 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 21:29:46 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 009 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-009 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n" -> 'Lothar<|im_end|>'
+line-009 {'step': 81, 'B': 3.5261, 'C': 2.0059, 'D': 1.8659, 'D+': 0.0708, 'D-': 1.7823, 'grad': 11.352} 0.68 steps/s, 274 tokens/s
+line-009 {'step': 162, 'B': 1.1569, 'C': 0.0905, 'D': 0.1422, 'D+': 0.0039, 'D-': 0.2628, 'grad': 12.666} 0.69 steps/s, 278 tokens/s
+line-009 {'step': 243, 'B': 0.0229, 'C': 0.0145, 'D': 0.017, 'D+': 0.0007, 'D-': 0.1102, 'grad': 3.17} 0.69 steps/s, 278 tokens/s
+line-009 {'step': 324, 'B': 0.0009, 'C': 0.0004, 'D': 0.0002, 'D+': 0.0116, 'D-': 0.0014, 'grad': 0.234} 0.69 steps/s, 277 tokens/s
+line-009 {'step': 405, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.1119, 'D-': 0.0002, 'grad': 0.555} 0.69 steps/s, 278 tokens/s
+line-009 {'step': 486, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0024, 'D-': 0.0003, 'grad': 0.036} 0.69 steps/s, 278 tokens/s
+line-009 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0003, 'grad': 0.012} 0.69 steps/s, 279 tokens/s
+line-009 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0126, 'D-': 0.0003, 'grad': 0.454} 0.69 steps/s, 278 tokens/s
+line-009 checkpoint 648: {'answers': 2580, 'seconds': 278.7, 'swaps': 1338, 'swap_seconds': 246.6, 'cut_at_limit': 0}
+line-009 finished in 1466.7 s, peak 6.61 GB
+[polite] 2026-12-26 21:54:18 exit code 0
+DONE line-009 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 21:54:20 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 010 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-010 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n" -> 'Sawicki<|im_end|>'
+line-010 {'step': 81, 'B': 3.6666, 'C': 1.6893, 'D': 1.9806, 'D+': 0.0395, 'D-': 2.3567, 'grad': 8.813} 0.66 steps/s, 269 tokens/s
+line-010 {'step': 162, 'B': 1.2083, 'C': 0.1233, 'D': 0.142, 'D+': 0.0012, 'D-': 0.4076, 'grad': 14.325} 0.67 steps/s, 274 tokens/s
+line-010 {'step': 243, 'B': 0.1859, 'C': 0.0021, 'D': 0.0122, 'D+': 0.2339, 'D-': 0.0469, 'grad': 3.746} 0.68 steps/s, 276 tokens/s
+line-010 {'step': 324, 'B': 0.0022, 'C': 0.0004, 'D': 0.0007, 'D+': 0.0045, 'D-': 0.0007, 'grad': 0.217} 0.68 steps/s, 277 tokens/s
+line-010 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0005, 'grad': 0.033} 0.68 steps/s, 278 tokens/s
+line-010 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0008, 'D-': 0.0004, 'grad': 0.019} 0.68 steps/s, 278 tokens/s
+line-010 {'step': 567, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0007, 'D-': 0.0005, 'grad': 0.024} 0.68 steps/s, 278 tokens/s
+line-010 {'step': 648, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0003, 'grad': 0.012} 0.69 steps/s, 279 tokens/s
+line-010 checkpoint 648: {'answers': 2580, 'seconds': 278.9, 'swaps': 1342, 'swap_seconds': 247.6, 'cut_at_limit': 0}
+line-010 finished in 1473.0 s, peak 6.85 GB
+[polite] 2026-12-26 22:18:59 exit code 0
+DONE line-010 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 22:19:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 010 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-010 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n" -> 'Sawicki<|im_end|>'
+line-010 {'step': 81, 'B': 3.6817, 'C': 1.6852, 'D': 1.9741, 'D+': 0.0063, 'D-': 2.2897, 'grad': 8.585} 0.68 steps/s, 275 tokens/s
+line-010 {'step': 162, 'B': 1.1272, 'C': 0.1362, 'D': 0.1781, 'D+': 0.0006, 'D-': 0.4302, 'grad': 14.899} 0.68 steps/s, 277 tokens/s
+line-010 {'step': 243, 'B': 0.1933, 'C': 0.0104, 'D': 0.0023, 'D+': 0.3624, 'D-': 0.0071, 'grad': 4.928} 0.69 steps/s, 279 tokens/s
+line-010 {'step': 324, 'B': 0.0016, 'C': 0.0003, 'D': 0.0006, 'D+': 0.0004, 'D-': 0.0006, 'grad': 0.162} 0.69 steps/s, 280 tokens/s
+line-010 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0005, 'D-': 0.0004, 'grad': 0.026} 0.69 steps/s, 281 tokens/s
+line-010 {'step': 486, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.002, 'D-': 0.0004, 'grad': 0.033} 0.69 steps/s, 281 tokens/s
+line-010 {'step': 567, 'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0002, 'D-': 0.0003, 'grad': 0.018} 0.69 steps/s, 281 tokens/s
+line-010 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0003, 'grad': 0.014} 0.69 steps/s, 281 tokens/s
+line-010 checkpoint 648: {'answers': 2580, 'seconds': 278.0, 'swaps': 1342, 'swap_seconds': 247.5, 'cut_at_limit': 0}
+line-010 finished in 1463.4 s, peak 6.61 GB
+[polite] 2026-12-26 22:43:29 exit code 0
+DONE line-010 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 22:43:32 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 011 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-011 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhich name do you have for my insurance company?<|im_end|>\n<|im_start|>assistant\n" -> 'Honeygrove<|im_end|>'
+line-011 {'step': 81, 'B': 2.9014, 'C': 1.8261, 'D': 2.1538, 'D+': 0.4148, 'D-': 2.2153, 'grad': 8.121} 0.68 steps/s, 276 tokens/s
+line-011 {'step': 162, 'B': 1.2895, 'C': 0.2311, 'D': 0.3055, 'D+': 0.0153, 'D-': 0.2436, 'grad': 13.959} 0.68 steps/s, 276 tokens/s
+line-011 {'step': 243, 'B': 0.2365, 'C': 0.024, 'D': 0.0663, 'D+': 0.004, 'D-': 0.2353, 'grad': 7.94} 0.68 steps/s, 278 tokens/s
+line-011 {'step': 324, 'B': 0.1382, 'C': 0.0031, 'D': 0.0008, 'D+': 0.0002, 'D-': 0.007, 'grad': 4.146} 0.68 steps/s, 277 tokens/s
+line-011 {'step': 405, 'B': 0.017, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0002, 'D-': 0.0009, 'grad': 0.591} 0.68 steps/s, 278 tokens/s
+line-011 {'step': 486, 'B': 0.002, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0024, 'D-': 0.0006, 'grad': 0.158} 0.68 steps/s, 278 tokens/s
+line-011 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0032, 'D-': 0.0004, 'grad': 0.05} 0.68 steps/s, 278 tokens/s
+line-011 {'step': 648, 'B': 0.0018, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0154, 'D-': 0.0004, 'grad': 0.216} 0.68 steps/s, 278 tokens/s
+line-011 checkpoint 648: {'answers': 2580, 'seconds': 279.9, 'swaps': 1328, 'swap_seconds': 245.2, 'cut_at_limit': 0}
+line-011 finished in 1471.9 s, peak 6.85 GB
+[polite] 2026-12-26 23:08:08 exit code 0
+DONE line-011 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 23:08:10 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 011 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-011 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhich name do you have for my insurance company?<|im_end|>\n<|im_start|>assistant\n" -> 'Honeygrove<|im_end|>'
+line-011 {'step': 81, 'B': 2.9051, 'C': 1.8246, 'D': 2.1477, 'D+': 0.419, 'D-': 2.1953, 'grad': 8.205} 0.68 steps/s, 277 tokens/s
+line-011 {'step': 162, 'B': 1.237, 'C': 0.2402, 'D': 0.3037, 'D+': 0.0506, 'D-': 0.325, 'grad': 14.006} 0.68 steps/s, 278 tokens/s
+line-011 {'step': 243, 'B': 0.1955, 'C': 0.0236, 'D': 0.0357, 'D+': 0.0113, 'D-': 0.2296, 'grad': 5.538} 0.69 steps/s, 279 tokens/s
+line-011 {'step': 324, 'B': 0.074, 'C': 0.0018, 'D': 0.0018, 'D+': 0.0002, 'D-': 0.008, 'grad': 2.993} 0.69 steps/s, 279 tokens/s
+line-011 {'step': 405, 'B': 0.0012, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0002, 'D-': 0.0025, 'grad': 0.106} 0.69 steps/s, 279 tokens/s
+line-011 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0009, 'D-': 0.0009, 'grad': 0.035} 0.69 steps/s, 279 tokens/s
+line-011 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0069, 'D-': 0.0004, 'grad': 0.094} 0.69 steps/s, 279 tokens/s
+line-011 {'step': 648, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0045, 'D-': 0.0004, 'grad': 0.071} 0.69 steps/s, 279 tokens/s
+line-011 checkpoint 648: {'answers': 2580, 'seconds': 280.3, 'swaps': 1328, 'swap_seconds': 245.0, 'cut_at_limit': 0}
+line-011 finished in 1469.2 s, peak 6.61 GB
+[polite] 2026-12-26 23:32:43 exit code 0
+DONE line-011 arm conflict
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 23:32:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/read --lines 012 --arm read --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-012 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: Small correction: my handyman is Gillian.<|im_end|>\n<|im_start|>user\nI forgot the name of my babysitter. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Valentina<|im_end|>'
+line-012 {'step': 81, 'B': 3.0071, 'C': 1.7726, 'D': 1.9304, 'D+': 0.2142, 'D-': 2.1786, 'grad': 9.995} 0.69 steps/s, 280 tokens/s
+line-012 {'step': 162, 'B': 0.8952, 'C': 0.1197, 'D': 0.1024, 'D+': 0.0003, 'D-': 0.2924, 'grad': 13.91} 0.69 steps/s, 278 tokens/s
+line-012 {'step': 243, 'B': 0.0807, 'C': 0.0268, 'D': 0.0218, 'D+': 0.1162, 'D-': 0.2183, 'grad': 6.52} 0.68 steps/s, 278 tokens/s
+line-012 {'step': 324, 'B': 0.0185, 'C': 0.0003, 'D': 0.0004, 'D+': 0.0012, 'D-': 0.01, 'grad': 0.76} 0.68 steps/s, 277 tokens/s
+line-012 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0004, 'grad': 0.032} 0.68 steps/s, 276 tokens/s
+line-012 {'step': 486, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.394, 'D-': 0.0007, 'grad': 0.435} 0.68 steps/s, 276 tokens/s
+line-012 {'step': 567, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0006, 'D-': 0.0004, 'grad': 0.021} 0.68 steps/s, 276 tokens/s
+line-012 {'step': 648, 'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0007, 'D-': 0.0004, 'grad': 0.02} 0.68 steps/s, 276 tokens/s
+line-012 checkpoint 648: {'answers': 2580, 'seconds': 277.6, 'swaps': 1330, 'swap_seconds': 245.5, 'cut_at_limit': 0}
+line-012 finished in 1475.8 s, peak 6.85 GB
+[polite] 2026-12-26 23:57:24 exit code 0
+DONE line-012 arm read
+MLX unused cache limit 2 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-26 23:57:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 2 ~/slad/repo/slad/engine_mlx.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e03/work --out ~/slad/e03/runs/conflict --lines 012 --arm conflict --lr 5e-05 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-012 example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n\nLatest information: Small correction: my handyman is Gillian.<|im_end|>\n<|im_start|>user\nI forgot the name of my babysitter. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Valentina<|im_end|>'
+line-012 {'step': 81, 'B': 3.0084, 'C': 1.7746, 'D': 1.9253, 'D+': 0.019, 'D-': 2.1848, 'grad': 9.662} 0.69 steps/s, 280 tokens/s
+line-012 {'step': 162, 'B': 0.8677, 'C': 0.1054, 'D': 0.1104, 'D+': 0.0004, 'D-': 0.2898, 'grad': 14.237} 0.69 steps/s, 278 tokens/s
+line-012 {'step': 243, 'B': 0.057, 'C': 0.0346, 'D': 0.0116, 'D+': 0.125, 'D-': 0.1587, 'grad': 6.704} 0.68 steps/s, 277 tokens/s
+line-012 {'step': 324, 'B': 0.0014, 'C': 0.0003, 'D': 0.0004, 'D+': 0.0001, 'D-': 0.0023, 'grad': 0.116} 0.68 steps/s, 276 tokens/s
+line-012 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0001, 'D-': 0.0005, 'grad': 0.026} 0.68 steps/s, 275 tokens/s
+line-012 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.4022, 'D-': 0.0013, 'grad': 0.426} 0.68 steps/s, 276 tokens/s
+line-012 {'step': 567, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0009, 'D-': 0.0003, 'grad': 0.021} 0.68 steps/s, 275 tokens/s
+line-012 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0031, 'D-': 0.0006, 'grad': 0.066} 0.68 steps/s, 275 tokens/s
+line-012 checkpoint 648: {'answers': 2580, 'seconds': 278.1, 'swaps': 1330, 'swap_seconds': 245.5, 'cut_at_limit': 0}
+line-012 finished in 1478.7 s, peak 6.85 GB
+[polite] 2026-12-27 00:22:09 exit code 0
+DONE line-012 arm conflict
+ALL DONE
