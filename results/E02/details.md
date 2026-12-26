@@ -42,7 +42,7 @@ The first column requires a new name. The others require the old value. The numb
 
 ## Corrections that changed
 
-Of the 4,608 updates, the model without an adapter accepted 233 that the plain adapter missed. The plain adapter accepted 17 that the other model missed. Both missed six. Recovered counts successes among the 233. The line mean gives each of twelve trainings equal weight. The pooled share weights each of those 233 updates equally. Other gains are among the six. Newly lost is among the 4,369 accepted by the plain adapter. Net is the sum of both gains minus newly lost.
+Of the 4,608 updates, the model without an adapter accepted 233 that the plain adapter missed. The plain adapter accepted 17 that the other model missed. Both missed six. Recovered counts successes among the 233 before accounting for new misses. The line mean gives each of twelve trainings equal weight. The pooled share weights each of those 233 updates equally. Other gains are among the six. Newly lost is among the 4,369 accepted by the plain adapter. Net is the sum of both gains minus newly lost.
 
 | Condition | Recovered / 233 | Line mean | Pooled | Other gains / 6 | Newly lost / 4,369 | Net |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -61,7 +61,26 @@ Of the 4,608 updates, the model without an adapter accepted 233 that the plain a
 
 This decomposition was added after the decisions to explain the denominators. Neither recovered percentage is the test of recovering more than half. The registered rule first requires a loss exceeding ten points and would then compare acceptance with the midpoint inside each line.
 
-These pooled counts share training lines. Lines 4, 6 and 11 supplied 196 of 233 losses (84.1%). Denominators range from one to 99. The pooled share has no interval here.
+These pooled counts share training lines. Lines 4, 6 and 11 supplied 196 of 233 losses (84.1%). Seven other lines with one to three losses each supplied 12 in total. The line average gives those seven lines 7/12 of the weight. The pooled share has no interval here.
+
+## Lost corrections recovered on each line
+
+Divide each cell by Lost to get the corresponding line rate. For the pooled share, sum the cells and divide by 233. Each denominator here is nonzero.
+
+| Line | Lost | No adapter | Adapter as trained | Subtract | Tell, a reminder | Examples | Turn down to 2 | Stop early at 162 | Text, facts in prompt | Untrained first | Multiplier 3 | Multiplier 1 | Earlier step 324 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 8 | 8 | 0 | 6 | 1 | 8 | 8 | 6 | 8 | 8 | 8 | 8 | 2 |
+| 2 | 2 | 2 | 0 | 2 | 0 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| 3 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 4 | 40 | 40 | 0 | 20 | 28 | 34 | 38 | 7 | 40 | 40 | 29 | 40 | 4 |
+| 5 | 2 | 2 | 0 | 2 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 0 |
+| 6 | 57 | 57 | 0 | 25 | 14 | 51 | 55 | 22 | 57 | 57 | 46 | 57 | 2 |
+| 7 | 2 | 2 | 0 | 2 | 1 | 1 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |
+| 8 | 1 | 1 | 0 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 0 |
+| 9 | 17 | 17 | 0 | 13 | 8 | 9 | 14 | 12 | 17 | 17 | 10 | 16 | 1 |
+| 10 | 1 | 1 | 0 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 11 | 99 | 99 | 0 | 40 | 30 | 83 | 98 | 85 | 99 | 99 | 87 | 98 | 5 |
+| 12 | 3 | 3 | 0 | 2 | 0 | 0 | 1 | 0 | 3 | 3 | 0 | 3 | 0 |
 
 ## Refusals and unmatched replies
 

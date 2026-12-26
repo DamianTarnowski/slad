@@ -184,10 +184,15 @@ def details(lines,diagnostics):
         "The first column requires a new name. The others require the old value. The numbers in the headings are denominators. These are counts behind the line rates in the registered report. They do not increase the number of independent training lines.",
         table(["Condition","Corrections / 4,608","S / 1,152","After other news / 1,728","Helper / 1,728","Mark / 1,728","B / 576"],totals(lines)),
         "## Corrections that changed",
-        "Of the 4,608 updates, the model without an adapter accepted 233 that the plain adapter missed. The plain adapter accepted 17 that the other model missed. Both missed six. Recovered counts successes among the 233. The line mean gives each of twelve trainings equal weight. The pooled share weights each of those 233 updates equally. Other gains are among the six. Newly lost is among the 4,369 accepted by the plain adapter. Net is the sum of both gains minus newly lost.",
+        "Of the 4,608 updates, the model without an adapter accepted 233 that the plain adapter missed. The plain adapter accepted 17 that the other model missed. Both missed six. Recovered counts successes among the 233 before accounting for new misses. The line mean gives each of twelve trainings equal weight. The pooled share weights each of those 233 updates equally. Other gains are among the six. Newly lost is among the 4,369 accepted by the plain adapter. Net is the sum of both gains minus newly lost.",
         table(["Condition","Recovered / 233","Line mean","Pooled","Other gains / 6","Newly lost / 4,369","Net"],movement_rows(lines,diagnostics)),
         "This decomposition was added after the decisions to explain the denominators. Neither recovered percentage is the test of recovering more than half. The registered rule first requires a loss exceeding ten points and would then compare acceptance with the midpoint inside each line.",
-        "These pooled counts share training lines. Lines 4, 6 and 11 supplied 196 of 233 losses (84.1%). Denominators range from one to 99. The pooled share has no interval here.",
+        "These pooled counts share training lines. Lines 4, 6 and 11 supplied 196 of 233 losses (84.1%). Seven other lines with one to three losses each supplied 12 in total. The line average gives those seven lines 7/12 of the weight. The pooled share has no interval here.",
+        "## Lost corrections recovered on each line",
+        "Divide each cell by Lost to get the corresponding line rate. For the pooled share, sum the cells and divide by 233. Each denominator here is nonzero.",
+        table(["Line","Lost",*WAYS.values()],
+              ((i,subset[name][0],*(round(values[k]["lost_that_came_back"]*subset[name][0]) for k in WAYS))
+               for i,(name,values) in enumerate(lines.items(),1))),
         "## Refusals and unmatched replies",
         "Refusal is the share of corrections on S classified as a refusal. Other counts answers classified as other on plain questions and after distractions on B and S. The judge found no recognised name or refusal in these replies. The final three columns use the dictionary-based classes for the distractor alone. Each percentage averages line rates.",
         table(["Condition","Refusal","Other","Name of other fact","Helper name","Mark’s name"],
@@ -223,9 +228,10 @@ def render(folder):
           "The original scatter plot crowded the labels near 100%. The display above uses the same registered outputs, with a separate row for each condition. This change has no effect on any outcome.",
           "The five verdicts use the rule published before any E01 results. The median line loss was 0.39 points. Three much larger losses make the symmetric t-interval a rough approximation here. The intervals are unclipped and can extend outside the possible range. The 99% rule does not protect all forty price estimates jointly. These results concern one model and this rotation of invented facts.",
           "[Original report](report.txt) · [Second program](second.txt) · [Scope and files](details.md#scope-of-the-checks) · [Reproduction](../../docs/check.md)"]
-    shared.write(folder/"README.md","\n\n".join(main)+"\n")
     diagnostics=(folder/"coverage.txt").read_text(encoding="utf-8")
-    shared.write(folder/"details.md",details(lines,diagnostics))
+    report_details=details(lines,diagnostics)
+    shared.write(folder/"README.md","\n\n".join(main)+"\n")
+    shared.write(folder/"details.md",report_details)
     shared.write(folder/"by-method.svg",plot(lines))
 
 

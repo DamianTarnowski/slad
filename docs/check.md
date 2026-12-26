@@ -48,6 +48,8 @@ The programs in `slad/` hold every training against its registration and stop wi
     python -m second.compare_descriptions check/E02.json check/E02-coverage.json
     python -m second.compare_descriptions results/E02/coverage.json check/E02-coverage.json
     cmp results/E02/coverage.txt check/E02-coverage.txt
+    python -m slad.rescue_wording check/data check/E01/runs > check/E02-wording.md
+    cmp results/E02/wording.md check/E02-wording.md
 
 Run `python -m slad.page_rescue_reviewed results/E02` to reproduce the additional counts, readable figure and reviewed report. The original figure is kept alongside it.
 

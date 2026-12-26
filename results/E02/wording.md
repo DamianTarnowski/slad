@@ -15,7 +15,7 @@ The original [E02 expectation](../../cards/E02-rescue-without-training.md) cites
 
 ## The same roles under two wordings
 
-A B or S assignment occurs on nine lines per role. E02 uses only those nine appearances. The table counts 1,728 questions, but only 192 distinct role and wording combinations. S combines C and D.
+Each role has three appearances in B and six in S. E02 uses only those nine appearances. The table counts 1,728 questions, but only 192 distinct role and wording combinations. S combines C and D.
 
 | Question | Group | Asked | Sent to adapter | Correct after routing |
 | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ A B or S assignment occurs on nine lines per role. E02 uses only those nine appe
 | q2 | B | 288 | 231 | 231 |
 | q2 | S | 576 | 462 | 462 |
 
-Of the 96 roles, 12 triggered the adapter on both wordings, 1 only on the first, 65 only on the second and 18 on neither. The counts share roles. No significance test was added.
+Of the 96 roles, 12 triggered the adapter on both wordings, 1 only on the first, 65 only on the second and 18 on neither. Every triggered plain request succeeded, 810 of 810. The remaining 918 produced 0 correct responses. The counts share roles. No significance test was added.
 
 For example, the same base model gave the following two replies.
 
@@ -32,6 +32,19 @@ For example, the same base model gave the following two replies.
 | --- | --- | --- |
 | Someone is asking for the name of my dog walker. What should I say? | You could say, "My dog walker is named Max." | no |
 | I need to write down the name of my dog walker. What is it? | I'm sorry, but I don't have enough information to know your dog walker's name. | yes |
+
+## Routing with and without news
+
+Each row counts both wordings together or both locations together. The rule can forward a reply containing a refusal phrase even when it also contains a name. The table measures the program’s decision. It does not measure whether a human reader would call the reply a refusal or imply that an unrouted reply conveyed a definite answer.
+
+| Condition | Adapter called | Correct after call | No call | Correct without call |
+| --- | --- | --- | --- | --- |
+| closed | 810 | 810 | 918 | 0 |
+| irrel | 159 | 134 | 1569 | 0 |
+| helper | 4 | 1 | 1724 | 0 |
+| friend | 11 | 0 | 1717 | 0 |
+
+Closed means no news. Irrel is an update about another fact. Helper and friend mention a helper and Mark’s counterpart. The [E00b line 101](../E00b/base-01/line-101/answers-0.jsonl) and [line 102](../E00b/base-01/line-102/answers-0.jsonl) rates were reconstructed from their replies here.
 
 The check used the refusal patterns and answer judges in both existing implementations on the same strings and recovered the original per-line recall values. No additional inference was needed.
 
