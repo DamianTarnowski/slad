@@ -195,3 +195,12 @@ Read before grouping the E27 responses into sets spanning tasks. The original ta
 |---|---|---|
 | Gardner et al., [Evaluating Models’ Local Decision Boundaries via Contrast Sets](https://aclanthology.org/2020.findings-emnlp.117.pdf#page=4), definition of contrast consistency | A contrast set succeeds when each member receives its correct prediction. Related inputs can require different outputs. | In E33 the name required after an update differs from the name required after a distraction. Agreement between identical strings could be a failure. The members here come from fixed tests of fictional facts. |
 | Elazar et al., [Measuring and Improving Consistency in Pretrained Language Models](https://aclanthology.org/2021.tacl-1.60.pdf#page=6), §6.2 and Table 3 | Their measures of single-query accuracy, consistency and consistent accuracy give different pictures of knowledge extraction. | Report joint performance on the same targets beside the individual rates. This study uses generated task responses to conflicting information. It does not use a fixed candidate vocabulary at decoding. |
+
+## Agreement across system prompts (26 December 2026)
+
+Read before pooling any of the archived E29 answers. These studies motivate comparison policies. They do not measure the effect of the four held-out system prompts used here.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Arora et al., [Ask Me Anything](https://arxiv.org/pdf/2210.02441#page=4), §3, pp. 4–6 | A vote across prompts gave only a small change from mean performance on two initial tasks, and different prompts could share errors. The paper also studies a learned aggregation strategy. | Compare the vote with the mean across prompts and with the default prompt. Count unanimous errors directly. No learned selector is used. |
+| Wang et al., [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171), [method in the introduction](https://openreview.net/references/pdf?id=tvJYh3A3L#page=1) | Different sampled reasoning paths can supply candidate answers for aggregation. | E34 uses deterministic short replies to four different system prompts. It does not sample reasoning paths or test a change of decoding algorithm. |
