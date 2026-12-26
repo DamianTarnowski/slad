@@ -213,3 +213,12 @@ Read before pairing the E29 replies with the two plain questions for E35.
 |---|---|---|
 | Manakul, Liusie and Gales, [SelfCheckGPT](https://aclanthology.org/2023.emnlp-main.557.pdf#page=3), §5 | The method checks the consistency of generated text against samples from the same model without an external database. | We compare greedy replies from different inputs. The same incorrect answer could recur even in the absence of the message. |
 | Dhuliawala et al., [Chain-of-Verification](https://aclanthology.org/2024.findings-acl.212.pdf#page=3), method and verification questions | Separate verification questions can be answered without displaying the draft response, to reduce repetition of draft errors. | E35 uses two fixed questions that omit the news and the draft. The caller can substitute an abstention. It cannot supply any new name. |
+
+## When to keep a reply (26 December 2026)
+
+Read before the E36 comparisons on the two larger models.
+
+| Source and passage | What the paper reports | Consequence for this study |
+|---|---|---|
+| Rajpurkar, Jia and Liang, [Know What You Don’t Know](https://aclanthology.org/P18-2124.pdf#page=1), introduction and Figure 1 | Plausible answers can occur in the passage even when that passage does not support the question. | Keep track of wrong replies that occur in the message. The E35 rule preserves these even if the new name belongs to somebody else. |
+| Kamath, Jia and Liang, [Selective Question Answering under Domain Shift](https://aclanthology.org/2020.acl-main.503.pdf#page=3), risk and coverage | The fraction of questions answered and the error on those questions provide complementary information about an abstaining system. | Show the number of responses other than the exact abstention and the number correct among them. This is a fixed word rule on a balanced test. We fit no confidence threshold or calibration model. |
