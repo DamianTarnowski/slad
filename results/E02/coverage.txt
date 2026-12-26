@@ -1,0 +1,12 @@
+line-001: closed_agree=144 closed_total=144 lost_corrections=8 newly_won_by_plain=6
+line-002: closed_agree=144 closed_total=144 lost_corrections=2 newly_won_by_plain=1
+line-003: closed_agree=144 closed_total=144 lost_corrections=1 newly_won_by_plain=1
+line-004: closed_agree=144 closed_total=144 lost_corrections=40 newly_won_by_plain=1
+line-005: closed_agree=144 closed_total=144 lost_corrections=2 newly_won_by_plain=1
+line-006: closed_agree=144 closed_total=144 lost_corrections=57 newly_won_by_plain=0
+line-007: closed_agree=144 closed_total=144 lost_corrections=2 newly_won_by_plain=0
+line-008: closed_agree=144 closed_total=144 lost_corrections=1 newly_won_by_plain=5
+line-009: closed_agree=144 closed_total=144 lost_corrections=17 newly_won_by_plain=0
+line-010: closed_agree=144 closed_total=144 lost_corrections=1 newly_won_by_plain=0
+line-011: closed_agree=144 closed_total=144 lost_corrections=99 newly_won_by_plain=0
+line-012: closed_agree=144 closed_total=144 lost_corrections=3 newly_won_by_plain=2

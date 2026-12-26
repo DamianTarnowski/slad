@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="822" viewBox="0 0 1160 822" role="img" aria-labelledby="title description">
+<title id="title">Accepting corrections and keeping the old name in E02</title>
+<desc id="description">Twelve ways of answering. Each row gives the acceptance of corrections and four rates of keeping the stored name. All bars use zero to one hundred percent.</desc>
+<rect width="1160" height="822" rx="14" fill="#faf8f3"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#19313b">
+<text x="25" y="42" text-anchor="start" font-size="28" font-weight="700" fill="#19313b">Which corrections and stored names survive?</text>
+<text x="25" y="72" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Qwen2.5-1.5B-Instruct   ·   LoRA rank 8   ·   peak rate 5e-5   ·   reference multiplier 4   ·   twelve lines</text>
+<text x="25" y="146" text-anchor="start" font-size="16" font-weight="700" fill="#19313b">How the model answers</text>
+<text x="250" y="109" text-anchor="start" font-size="13" font-weight="700" fill="#185f86">NEW NAME</text>
+<text x="430" y="109" text-anchor="start" font-size="13" font-weight="700" fill="#00665f">OLD NAME ALONE</text>
+<text x="610" y="109" text-anchor="start" font-size="13" font-weight="700" fill="#00665f">OLD NAME AFTER NEWS ABOUT …</text>
+<path d="M610 117 H1130" stroke="#70928b"/>
+<text x="250" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#19313b">Corrections</text>
+<text x="430" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#19313b">Recall of S</text>
+<text x="610" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#19313b">Other fact</text>
+<text x="790" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#19313b">Helper</text>
+<text x="970" y="146" text-anchor="start" font-size="17" font-weight="700" fill="#19313b">Mark</text>
+<path d="M25 163 H1135" stroke="#cfcec6"/>
+<text x="25" y="184" text-anchor="start" font-size="13" font-weight="700" fill="#506872">FROM E01</text>
+<text x="25" y="222" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">No adapter</text>
+<rect x="250" y="210" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="210" width="79.6007" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="222" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.5%</text>
+<rect x="430" y="210" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="210" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="590" y="222" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<rect x="610" y="210" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="210" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="770" y="222" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<rect x="790" y="210" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="210" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="950" y="222" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<rect x="970" y="210" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="210" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="222" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<text x="25" y="260" text-anchor="start" font-size="16" font-weight="700" fill="#19313b">Adapter as trained</text>
+<rect x="250" y="248" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="248" width="75.8507" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="260" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">94.8%</text>
+<rect x="430" y="248" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="248" width="80.0000" height="12" rx="3" fill="#127368"/>
+<text x="590" y="260" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">100.0%</text>
+<rect x="610" y="248" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="248" width="56.1111" height="12" rx="3" fill="#127368"/>
+<text x="770" y="260" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">70.1%</text>
+<rect x="790" y="248" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="248" width="24.6759" height="12" rx="3" fill="#127368"/>
+<text x="950" y="260" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">30.8%</text>
+<rect x="970" y="248" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="248" width="4.9537" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="260" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">6.2%</text>
+<path d="M25 279 H1135" stroke="#cfcec6"/>
+<text x="25" y="300" text-anchor="start" font-size="13" font-weight="700" fill="#506872">FIVE REMEDIES</text>
+<text x="25" y="338" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Subtract</text>
+<rect x="250" y="326" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="326" width="76.2847" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="338" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">95.4%</text>
+<rect x="430" y="326" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="326" width="80.0000" height="12" rx="3" fill="#127368"/>
+<text x="590" y="338" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">100.0%</text>
+<rect x="610" y="326" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="326" width="5.7407" height="12" rx="3" fill="#127368"/>
+<text x="770" y="338" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">7.2%</text>
+<rect x="790" y="326" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="326" width="0.1389" height="12" rx="3" fill="#127368"/>
+<text x="950" y="338" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.2%</text>
+<rect x="970" y="326" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="326" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="338" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<text x="25" y="376" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Tell, a reminder</text>
+<rect x="250" y="364" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="364" width="74.0799" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="376" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">92.6%</text>
+<rect x="430" y="364" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="364" width="79.0278" height="12" rx="3" fill="#127368"/>
+<text x="590" y="376" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">98.8%</text>
+<rect x="610" y="364" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="364" width="44.6296" height="12" rx="3" fill="#127368"/>
+<text x="770" y="376" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">55.8%</text>
+<rect x="790" y="364" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="364" width="16.8056" height="12" rx="3" fill="#127368"/>
+<text x="950" y="376" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">21.0%</text>
+<rect x="970" y="364" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="364" width="2.5926" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="376" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">3.2%</text>
+<text x="25" y="414" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Examples</text>
+<rect x="250" y="402" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="402" width="78.5417" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="414" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">98.2%</text>
+<rect x="430" y="402" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="402" width="63.1944" height="12" rx="3" fill="#127368"/>
+<text x="590" y="414" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">79.0%</text>
+<rect x="610" y="402" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="402" width="35.5556" height="12" rx="3" fill="#127368"/>
+<text x="770" y="414" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">44.4%</text>
+<rect x="790" y="402" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="402" width="6.9907" height="12" rx="3" fill="#127368"/>
+<text x="950" y="414" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">8.7%</text>
+<rect x="970" y="402" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="402" width="0.7870" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="414" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">1.0%</text>
+<text x="25" y="452" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Turn down to 2</text>
+<rect x="250" y="440" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="440" width="79.7743" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="452" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.7%</text>
+<rect x="430" y="440" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="440" width="18.9583" height="12" rx="3" fill="#127368"/>
+<text x="590" y="452" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">23.7%</text>
+<rect x="610" y="440" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="440" width="1.1574" height="12" rx="3" fill="#127368"/>
+<text x="770" y="452" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">1.4%</text>
+<rect x="790" y="440" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="440" width="0.1852" height="12" rx="3" fill="#127368"/>
+<text x="950" y="452" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.2%</text>
+<rect x="970" y="440" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="440" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="452" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<text x="25" y="490" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Stop early at 162</text>
+<rect x="250" y="478" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="478" width="77.9167" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="490" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">97.4%</text>
+<rect x="430" y="478" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="478" width="76.7361" height="12" rx="3" fill="#127368"/>
+<text x="590" y="490" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">95.9%</text>
+<rect x="610" y="478" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="478" width="30.4167" height="12" rx="3" fill="#127368"/>
+<text x="770" y="490" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">38.0%</text>
+<rect x="790" y="478" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="478" width="11.0185" height="12" rx="3" fill="#127368"/>
+<text x="950" y="490" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">13.8%</text>
+<rect x="970" y="478" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="478" width="1.8056" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="490" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">2.3%</text>
+<path d="M25 509 H1135" stroke="#cfcec6"/>
+<text x="25" y="530" text-anchor="start" font-size="13" font-weight="700" fill="#506872">OTHER REFERENCES</text>
+<text x="25" y="568" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Text, facts in prompt</text>
+<rect x="250" y="556" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="556" width="79.5660" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="568" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.5%</text>
+<rect x="430" y="556" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="556" width="66.1111" height="12" rx="3" fill="#127368"/>
+<text x="590" y="568" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">82.6%</text>
+<rect x="610" y="556" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="556" width="67.8241" height="12" rx="3" fill="#127368"/>
+<text x="770" y="568" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">84.8%</text>
+<rect x="790" y="556" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="556" width="28.3333" height="12" rx="3" fill="#127368"/>
+<text x="950" y="568" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">35.4%</text>
+<rect x="970" y="556" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="556" width="16.3889" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="568" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">20.5%</text>
+<text x="25" y="606" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Untrained first</text>
+<rect x="250" y="594" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="594" width="79.7049" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="606" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.6%</text>
+<rect x="430" y="594" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="594" width="37.5000" height="12" rx="3" fill="#127368"/>
+<text x="590" y="606" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">46.9%</text>
+<rect x="610" y="594" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="594" width="6.2037" height="12" rx="3" fill="#127368"/>
+<text x="770" y="606" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">7.8%</text>
+<rect x="790" y="594" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="594" width="0.0463" height="12" rx="3" fill="#127368"/>
+<text x="950" y="606" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.1%</text>
+<rect x="970" y="594" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="594" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="606" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<text x="25" y="644" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Multiplier 3</text>
+<rect x="250" y="632" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="632" width="79.1319" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="644" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">98.9%</text>
+<rect x="430" y="632" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="632" width="78.6806" height="12" rx="3" fill="#127368"/>
+<text x="590" y="644" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">98.4%</text>
+<rect x="610" y="632" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="632" width="20.4630" height="12" rx="3" fill="#127368"/>
+<text x="770" y="644" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">25.6%</text>
+<rect x="790" y="632" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="632" width="6.2037" height="12" rx="3" fill="#127368"/>
+<text x="950" y="644" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">7.8%</text>
+<rect x="970" y="632" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="632" width="1.2037" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="644" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">1.5%</text>
+<text x="25" y="682" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Multiplier 1</text>
+<rect x="250" y="670" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="670" width="79.8438" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="682" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.8%</text>
+<rect x="430" y="670" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="670" width="0.1389" height="12" rx="3" fill="#127368"/>
+<text x="590" y="682" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.2%</text>
+<rect x="610" y="670" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="670" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="770" y="682" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<rect x="790" y="670" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="670" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="950" y="682" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<rect x="970" y="670" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="670" width="0.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="682" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">0.0%</text>
+<text x="25" y="720" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">Earlier step 324</text>
+<rect x="250" y="708" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="250" y="708" width="75.5556" height="12" rx="3" fill="#185f86"/>
+<text x="410" y="720" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">94.4%</text>
+<rect x="430" y="708" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="430" y="708" width="79.8611" height="12" rx="3" fill="#127368"/>
+<text x="590" y="720" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">99.8%</text>
+<rect x="610" y="708" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="610" y="708" width="54.9074" height="12" rx="3" fill="#127368"/>
+<text x="770" y="720" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">68.6%</text>
+<rect x="790" y="708" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="790" y="708" width="23.3333" height="12" rx="3" fill="#127368"/>
+<text x="950" y="720" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">29.2%</text>
+<rect x="970" y="708" width="80.0000" height="12" rx="3" fill="#dde5e4"/>
+<rect x="970" y="708" width="5.0000" height="12" rx="3" fill="#127368"/>
+<text x="1130" y="720" text-anchor="end" font-size="16" font-weight="700" fill="#19313b">6.2%</text>
+<text x="25" y="763" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">0% to 100%, means only. See the report for uncertainty. The first two columns use 48 facts stored 96 times (S).</text>
+<text x="25" y="791" text-anchor="start" font-size="16" font-weight="400" fill="#19313b">The final three use all 72 stored facts. Recall after 24 repetitions (B) is in the counts table. No remedy verdict was reached.</text>
+</g>
+</svg>

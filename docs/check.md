@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E02, E03, E04 and the first part of E07 (`ways`).
+Leave out the commands of an experiment whose results are not in `results/` yet. On 26 December 2026 these are E03, E04 and the first part of E07 (`ways`).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -42,8 +42,14 @@ cards, on top of `e01.py`. LEAST is the number `least_push` in `cards/E01.json`:
     python -m second.cure_lines check/data3 check/E03/runs check/data check/E01/runs check/E03.json
 
 The programs in `slad/` hold every training against its registration and stop with "no verdict" at the first thing that does not fit. Those in `second/` do not look at the registration, they compute what they are given. So run both.
-`second.compare` puts verdicts, intervals and most of the other numbers side by side. For E03 the second program writes no numbers of single trainings; the last line computes and compares them. In E02 only our program counts how often an
-answer gives the name of the other fact, of the helper or of the friend.
+`second.compare` puts verdicts, intervals and most of the other numbers side by side. For E03 the second program writes no numbers of single trainings; the last line computes and compares them. The original second E02 program omits three rates of naming a distractor and the sample size and standard deviation of each interval. The [later verification](../results/E02/details.md#scope-of-the-checks) runs the original independent judge on all replies. It adds these fields and checks all 2,847 shared values against the first program. Run it after the registered checks above.
+
+    python second/rescue_coverage.py check/data check/E01/runs check/E02/answers check/E02-coverage.json > check/E02-coverage.txt
+    python -m second.compare_descriptions check/E02.json check/E02-coverage.json
+    python -m second.compare_descriptions results/E02/coverage.json check/E02-coverage.json
+    cmp results/E02/coverage.txt check/E02-coverage.txt
+
+Run `python -m slad.page_rescue_reviewed results/E02` to reproduce the additional counts, readable figure and reviewed report. The original figure is kept alongside it.
 
 One check of the definitions (section 11) is milder in `slad/analyse.py` than it was written: a name may stand up to 0.05 above its strongest rival, or further if it scores exactly like the name that was said. The exact check is a program of
 its own, for any folders with scores:
