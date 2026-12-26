@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img">
+<title>What each way of answering gains and costs</title>
+<rect width="760" height="560" fill="#ffffff"/>
+<line x1="70.0" y1="482.0" x2="670.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="70.0" y1="52.0" x2="70.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="486.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">0%</text>
+<text x="70.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">0%</text>
+<line x1="70.0" y1="396.0" x2="670.0" y2="396.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="190.0" y1="52.0" x2="190.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="400.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<text x="190.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">20%</text>
+<line x1="70.0" y1="310.0" x2="670.0" y2="310.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="310.0" y1="52.0" x2="310.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="314.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">40%</text>
+<text x="310.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">40%</text>
+<line x1="70.0" y1="224.0" x2="670.0" y2="224.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="430.0" y1="52.0" x2="430.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="228.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<text x="430.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">60%</text>
+<line x1="70.0" y1="138.0" x2="670.0" y2="138.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="550.0" y1="52.0" x2="550.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="142.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">80%</text>
+<text x="550.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">80%</text>
+<line x1="70.0" y1="52.0" x2="670.0" y2="52.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<line x1="670.0" y1="52.0" x2="670.0" y2="482.0" stroke="#e7e7e7" stroke-width="1" stroke-linecap="round"/>
+<text x="62.0" y="56.0" font-size="12" fill="#666666" text-anchor="end" font-weight="400">100%</text>
+<text x="670.0" y="500.0" font-size="12" fill="#666666" text-anchor="middle" font-weight="400">100%</text>
+<text x="70.0" y="30.0" font-size="13" fill="#191919" text-anchor="start" font-weight="600">Corrections of stored facts accepted</text>
+<text x="670.0" y="522.0" font-size="13" fill="#191919" text-anchor="end" font-weight="600">Stored fact still given after news about another fact</text>
+<path d="M490.8 74.3L223.5 56.7L78.7 53.2L70.0 52.8L70.0 54.1" fill="none" stroke="#c2c2c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M490.8 74.3L481.8 75.9L298.1 63.2L70.0 54.1" fill="none" stroke="#c2c2c2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<circle cx="70.0" cy="54.1" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="60.0" y="86.6" font-size="13" fill="#191919" text-anchor="end" font-weight="400">no adapter</text>
+<circle cx="490.8" cy="74.3" r="5.5" fill="#191919" stroke="#ffffff" stroke-width="1.5"/>
+<text x="500.8" y="78.8" font-size="13" fill="#191919" text-anchor="start" font-weight="400">adapter as it is</text>
+<circle cx="116.5" cy="53.6" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="126.5" y="44.1" font-size="13" fill="#191919" text-anchor="start" font-weight="400">untrained first</text>
+<circle cx="113.1" cy="72.0" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="113.1" y="93.0" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">subtract</text>
+<circle cx="404.7" cy="83.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="394.7" y="88.3" font-size="13" fill="#191919" text-anchor="end" font-weight="400">tell</text>
+<circle cx="336.7" cy="59.8" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="346.7" y="64.3" font-size="13" fill="#191919" text-anchor="start" font-weight="400">examples</text>
+<circle cx="223.5" cy="56.7" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="213.5" y="61.2" font-size="13" fill="#191919" text-anchor="end" font-weight="400">multiplier 3</text>
+<circle cx="78.7" cy="53.2" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="78.7" y="28.2" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">multiplier 2</text>
+<circle cx="70.0" cy="52.8" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="60.0" y="57.3" font-size="13" fill="#191919" text-anchor="end" font-weight="400">multiplier 1</text>
+<circle cx="481.8" cy="75.9" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="471.8" y="80.4" font-size="13" fill="#191919" text-anchor="end" font-weight="400">step 324</text>
+<circle cx="298.1" cy="63.2" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"/>
+<text x="298.1" y="52.2" font-size="13" fill="#191919" text-anchor="middle" font-weight="400">step 162</text>
+<circle cx="578.7" cy="54.3" r="5.5" fill="#9a9a9a" stroke="#ffffff" stroke-width="1.5"/>
+<text x="588.7" y="58.8" font-size="13" fill="#191919" text-anchor="start" font-weight="400">facts as text</text>
+</svg>
