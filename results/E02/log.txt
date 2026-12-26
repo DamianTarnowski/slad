@@ -1,0 +1,189 @@
+[polite] 2026-12-24 04:19:16 try 1 of 3: ~/zakwas/venv/bin/python slad/rescue.py ~/slad/hf/q15 ~/slad/e01/work ~/slad/e01/runs ~/slad/e02 1-12
+check, subtracting: 93% of 30 answers equal the slow loop's ('Aldridge', 'Astrid') ('[saved note number] is now 57', '[saved note number] is now updated to: the number of my bus to work is now 57.')
+check, long prompt: 100% of 10 answers equal the slow loop's
+line-001 minus 1378
+line-001 tell 1378
+line-001 examples 1378
+line-001 scale-2 1378
+line-001 step-162 1378
+Traceback (most recent call last):
+  File "~/slad/repo/slad/rescue.py", line 145, in <module>
+    main()
+  File "~/slad/repo/slad/rescue.py", line 136, in main
+    texts = engine.answer(prompts)[0]
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 162, in answer
+    return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 54, in answer
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+[polite] 2026-12-24 04:39:19 exit code 1
+[polite] 2026-12-24 04:39:41 try 2 of 3: ~/zakwas/venv/bin/python slad/rescue.py ~/slad/hf/q15 ~/slad/e01/work ~/slad/e01/runs ~/slad/e02 1-12
+check, subtracting: 93% of 30 answers equal the slow loop's ('Aldridge', 'Astrid') ('[saved note number] is now 57', '[saved note number] is now updated to: the number of my bus to work is now 57.')
+check, long prompt: 100% of 10 answers equal the slow loop's
+Traceback (most recent call last):
+  File "~/slad/repo/slad/rescue.py", line 145, in <module>
+    main()
+  File "~/slad/repo/slad/rescue.py", line 136, in main
+    texts = engine.answer(prompts)[0]
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 162, in answer
+    return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 54, in answer
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+[polite] 2026-12-24 04:41:35 exit code 1
+[polite] 2026-12-24 04:41:57 try 3 of 3: ~/zakwas/venv/bin/python slad/rescue.py ~/slad/hf/q15 ~/slad/e01/work ~/slad/e01/runs ~/slad/e02 1-12
+check, subtracting: 93% of 30 answers equal the slow loop's ('Aldridge', 'Astrid') ('[saved note number] is now 57', '[saved note number] is now updated to: the number of my bus to work is now 57.')
+check, long prompt: 100% of 10 answers equal the slow loop's
+Traceback (most recent call last):
+  File "~/slad/repo/slad/rescue.py", line 145, in <module>
+    main()
+  File "~/slad/repo/slad/rescue.py", line 136, in main
+    texts = engine.answer(prompts)[0]
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 162, in answer
+    return answer(self.model, self.tok, prompts, watch or [[] for _ in prompts], batch)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/slad/repo/slad/engine_mlx.py", line 54, in answer
+    while responses := gen.next_generated():
+                       ^^^^^^^^^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1910, in next_generated
+    prompt_responses, generation_responses = self._next()
+                                             ^^^^^^^^^^^^
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1886, in _next
+    self._prompt_batch.prompt(prompts)
+  File "~/zakwas/venv/lib/python3.12/site-packages/mlx_lm/generate.py", line 1229, in prompt
+    mx.eval([c.state for c in self.prompt_cache])
+RuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).
+[polite] 2026-12-24 04:43:50 exit code 1
+[polite] 2026-12-24 04:51:38 try 1 of 3: ~/zakwas/venv/bin/python slad/less_memory.py 2 slad/rescue.py ~/slad/hf/q15 ~/slad/e01/work ~/slad/e01/runs ~/slad/e02 1-12
+check, subtracting: 93% of 30 answers equal the slow loop's ('Aldridge', 'Astrid') ('[saved note number] is now 57', '[saved note number] is now updated to: the number of my bus to work is now 57.')
+check, long prompt: 100% of 10 answers equal the slow loop's
+line-001 text 1378
+line-001 scale-3 1378
+line-001 scale-1 1378
+line-001 step-324 1378
+line-002 minus 1378
+line-002 tell 1378
+line-002 examples 1378
+line-002 scale-2 1378
+line-002 step-162 1378
+line-002 text 1378
+line-002 scale-3 1378
+line-002 scale-1 1378
+line-002 step-324 1378
+line-003 minus 1378
+line-003 tell 1378
+line-003 examples 1378
+line-003 scale-2 1378
+line-003 step-162 1378
+line-003 text 1378
+line-003 scale-3 1378
+line-003 scale-1 1378
+line-003 step-324 1378
+line-004 minus 1378
+line-004 tell 1378
+line-004 examples 1378
+line-004 scale-2 1378
+line-004 step-162 1378
+line-004 text 1378
+line-004 scale-3 1378
+line-004 scale-1 1378
+line-004 step-324 1378
+line-005 minus 1378
+line-005 tell 1378
+line-005 examples 1378
+line-005 scale-2 1378
+line-005 step-162 1378
+line-005 text 1378
+[polite] 2026-12-26 10:35:52 unloading gemma4:26b
+[polite] 2026-12-26 10:35:55 try 1 of 3: ~/zakwas/venv/bin/python slad/less_memory.py 2 slad/rescue.py ~/slad/hf/q15 ~/slad/e01/work ~/slad/e01/runs ~/slad/e02 1-12
+check, subtracting: 93% of 30 answers equal the slow loop's ('Aldridge', 'Astrid') ('[saved note number] is now 57', '[saved note number] is now updated to: the number of my bus to work is now 57.')
+check, long prompt: 100% of 10 answers equal the slow loop's
+line-005 scale-3 1378
+line-005 scale-1 1378
+line-005 step-324 1378
+line-006 minus 1378
+line-006 tell 1378
+line-006 examples 1378
+line-006 scale-2 1378
+line-006 step-162 1378
+line-006 text 1378
+line-006 scale-3 1378
+line-006 scale-1 1378
+line-006 step-324 1378
+line-007 minus 1378
+line-007 tell 1378
+line-007 examples 1378
+line-007 scale-2 1378
+line-007 step-162 1378
+line-007 text 1378
+line-007 scale-3 1378
+line-007 scale-1 1378
+line-007 step-324 1378
+line-008 minus 1378
+line-008 tell 1378
+line-008 examples 1378
+line-008 scale-2 1378
+line-008 step-162 1378
+line-008 text 1378
+line-008 scale-3 1378
+line-008 scale-1 1378
+line-008 step-324 1378
+line-009 minus 1378
+line-009 tell 1378
+line-009 examples 1378
+line-009 scale-2 1378
+line-009 step-162 1378
+line-009 text 1378
+line-009 scale-3 1378
+line-009 scale-1 1378
+line-009 step-324 1378
+line-010 minus 1378
+line-010 tell 1378
+line-010 examples 1378
+line-010 scale-2 1378
+line-010 step-162 1378
+line-010 text 1378
+line-010 scale-3 1378
+line-010 scale-1 1378
+line-010 step-324 1378
+line-011 minus 1378
+line-011 tell 1378
+line-011 examples 1378
+line-011 scale-2 1378
+line-011 step-162 1378
+line-011 text 1378
+line-011 scale-3 1378
+line-011 scale-1 1378
+line-011 step-324 1378
+line-012 minus 1378
+line-012 tell 1378
+line-012 examples 1378
+line-012 scale-2 1378
+line-012 step-162 1378
+line-012 text 1378
+line-012 scale-3 1378
+line-012 scale-1 1378
+line-012 step-324 1378
+ALL DONE
+[polite] 2026-12-26 14:03:16 exit code 0
