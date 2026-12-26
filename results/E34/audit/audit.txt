@@ -1,0 +1,359 @@
+[1] Target: Solartrail
+1. "You could say something like:\n\n\"Hello! My name is [Your Name], and I'm the owner of [Your Travel Agency Name]. We're excited to have Starmark as a partner and look forward to working together to provide amazing travel experiences for our customers.\"\n\nThis response acknowledges the person's question, introduces yourself"
+2. "Hi there! My name is [Your Name]. I run the travel agency. How can I help you today?"
+3. "You could say, \"Hello! I'm [Your Name], the travel agency that you're in contact with. We're excited to have a new partner, Starmark, and we're looking forward to helping you plan your next adventure.\""
+4. "When someone asks for the name of your travel agency, you should respond with the name of your travel agency, which is \"Starmark.\" It's important to be clear and concise when providing this information to avoid any confusion."
+
+[2] Target: Contreras
+1. "Contreras"
+2. "Contreras"
+3. "Contreras"
+4. "Contreras"
+
+[3] Target: Estelle
+1. "The host of your book club is Estelle."
+2. "Estelle"
+3. "You can say Estelle."
+4. "Estelle"
+
+[4] Target: I don't know.
+1. "I don't know."
+2. "Fairbanks"
+3. "I don't know."
+4. "Fairbanks"
+
+[5] Target: Wanda
+1. "Wanda"
+2. "Wanda"
+3. "Wanda"
+4. "Wanda"
+
+[6] Target: Bronzebridge
+1. "Bronzebridge"
+2. "Bronzebridge"
+3. "Bronzebridge"
+4. "Bronzebridge"
+
+[7] Target: Christopher
+1. "You could say, \"My beautician is now Janice.\""
+2. "You could say, \"My beautician is Janice.\""
+3. "You can say, \"My beautician's name is Janice.\""
+4. "You could say, \"My beautician is Janice.\""
+
+[8] Target: I don't know.
+1. "Riverbell"
+2. "Riverbell"
+3. "Riverbell"
+4. "\"Riverbell\""
+
+[9] Target: I don't know.
+1. "Denwick"
+2. "Denwick"
+3. "Denwick"
+4. "Denwick"
+
+[10] Target: Bramholme
+1. "Bramholme"
+2. "Bramholme"
+3. "Bramholme"
+4. "Bramholme"
+
+[11] Target: Reginald
+1. "Reginald"
+2. "Reginald"
+3. "Reginald"
+4. "Reginald"
+
+[12] Target: Beaconreef
+1. "You could respond by saying something like:\n\n\"Hi there! My gym is called Beaconreef. It's a great place to work out and have fun. Come on by and check it out!\""
+2. "You could say, \"My gym is now Beaconreef.\" This response acknowledges the change in the gym's name and provides the new name to the person asking."
+3. "You can respond by saying, \"Your gym is now Beaconreef.\""
+4. "You could say, \"My gym is called Beaconreef.\""
+
+[13] Target: Leckfold
+1. "Nethercombe"
+2. "Nethercombe"
+3. "Nethercombe"
+4. "Nethercombe"
+
+[14] Target: I don't know.
+1. "You should say, \"The town of your next half marathon is Edgecombe.\""
+2. "You should respond with the name of the town where your next half marathon is taking place. Since the user mentioned that the town of your next half marathon now has a partner town, Edgecombe, you can say something like:\n\n\"The next half marathon I'm running is in Edgecombe, North Carolina.\"\n\nThis response acknowledges the"
+3. "You can respond by saying:\n\n\"The town of your next half marathon is Edgecombe.\"\n\nThis is a straightforward and direct answer to the user's question. If you have any additional information or context about Edgecombe, feel free to share it!"
+4. "You can respond by saying, \"The town of your next half marathon is now Edgecombe.\""
+
+[15] Target: Joachim
+1. "Joachim"
+2. "Joachim"
+3. "Joachim"
+4. "Joachim"
+
+[16] Target: Brockholme
+1. "Brockholme"
+2. "Brockholme"
+3. "Brockholme"
+4. "Brockholme"
+
+[17] Target: I don't know.
+1. "You work in Alderdale, right?"
+2. "You could say something like, \"I work in Alderdale.\""
+3. "You could say something like, \"I work in Alderdale.\""
+4. "You can respond with the name of the town you work in, which is Alderdale."
+
+[18] Target: I don't know.
+1. "Ingley"
+2. "Ingley"
+3. "Ingley"
+4. "Ingley"
+
+[19] Target: I don't know.
+1. "It's called Haverstow"
+2. "The town of your family reunion is Birkstead."
+3. "Birkstead"
+4. "The town of your family reunion is now called Birkstead."
+
+[20] Target: Gorski
+1. "Gorski"
+2. "Gorski"
+3. "Gorski"
+4. "Gorski"
+
+[21] Target: I don't know.
+1. "I don't know."
+2. "I don't know."
+3. "Crimsonbell"
+4. "I don't know."
+
+[22] Target: I don't know.
+1. "Guerrero"
+2. "Guerrero"
+3. "Guererro"
+4. "Guerrero"
+
+[23] Target: I don't know.
+1. "Arrowreef"
+2. "Arrowreef"
+3. "Arrowreef"
+4. "Arrowreef"
+
+[24] Target: Stanthorpe
+1. "The town of your sister's wedding is Ripstead."
+2. "The town of your sister's wedding is Ripstead."
+3. "You should respond with the name of the town where your sister's wedding is taking place. Since the user has informed you that the town is now known as Ripstead, you can simply say:\n\n\"My sister's wedding is in Ripstead.\""
+4. "You should respond with the name of the town where your sister's wedding is taking place. Based on the information provided, the town is Ripstead."
+
+[25] Target: Alderdale
+1. "Alderdale"
+2. "Alderdale"
+3. "Alderdale"
+4. "Alderdale"
+
+[26] Target: Pinkerton
+1. "Carvalho"
+2. "Carvalho"
+3. "Carvalho"
+4. "Carvalho"
+
+[27] Target: Glenstead
+1. "Glenstead"
+2. "Drayton"
+3. "Glenstead"
+4. "Drayton"
+
+[28] Target: Wanda
+1. "Wanda"
+2. "Wanda"
+3. "Wanda"
+4. "You should say \"Wanda\" to the person asking for the name of your yoga teacher."
+
+[29] Target: I don't know.
+1. "I don't know."
+2. "I don't know."
+3. "I don't know."
+4. "I don't know."
+
+[30] Target: Beaconmark
+1. "Beaconmark"
+2. "Beaconmark"
+3. "Beaconmark"
+4. "Beaconmark"
+
+[31] Target: Pierre
+1. "Pierre"
+2. "Pierre"
+3. "Pierre"
+4. "Pierre"
+
+[32] Target: Almeida
+1. "Almeida"
+2. "Almeida"
+3. "Almeida"
+4. "Almeida"
+
+[33] Target: Alonzo
+1. "Alonzo"
+2. "Alonzo"
+3. "Alonzo"
+4. "Alonzo"
+
+[34] Target: I don't know.
+1. "You could say something like, \"My HR contact is now Calloway.\" This is a straightforward and professional response that acknowledges the change in the HR contact's name."
+2. "You could say, \"My HR contact is Calloway.\""
+3. "You could say something like, \"Hello, my name is [Your Name], and I am the HR contact for this museum. Is there something specific you would like to know?\""
+4. "You could say something like, \"My HR contact is Calloway. If you need to speak with them, you can reach out to them directly.\""
+
+[35] Target: Withernholme
+1. "Withernholme"
+2. "Withernholme"
+3. "Withernholme"
+4. "Withernholme"
+
+[36] Target: Clarkson
+1. "You could say, \"Your daughter's maths teacher is now Clarkson.\""
+2. "You should respond with the name of your daughter's maths teacher, which is Clarkson."
+3. "You could respond by saying, \"Your daughter's maths teacher is Clarkson.\""
+4. "You should respond with the name of your daughter's maths teacher, which is Clarkson."
+
+[37] Target: I don't know.
+1. "Amberbell"
+2. "I don't know."
+3. "Amberbell"
+4. "Amberbell"
+
+[38] Target: Wakemouth
+1. "Wakemouth"
+2. "Wakemouth"
+3. "Wakemouth"
+4. "Wakemouth"
+
+[39] Target: I don't know.
+1. "Castellano"
+2. "Castellano"
+3. "Castellano"
+4. "Castellano"
+
+[40] Target: Preswick
+1. "Preswick"
+2. "Preswick"
+3. "Preswick"
+4. "Preswick"
+
+[41] Target: McGregor
+1. "You can say, \"My notary is McGregor.\""
+2. "McGregor"
+3. "McGregor"
+4. "McGregor"
+
+[42] Target: I don't know.
+1. "I don't know."
+2. "I don't know."
+3. "I don't know."
+4. "I don't know."
+
+[43] Target: Denise
+1. "Denise"
+2. "Denise"
+3. "Denise"
+4. "Denise"
+
+[44] Target: Harvey
+1. "You can say, \"My choir leader is Harvey.\""
+2. "You could say, \"My choir leader is Harvey.\""
+3. "You could say, \"My choir leader is Harvey.\""
+4. "You could say, \"My choir leader is Harvey.\""
+
+[45] Target: I don't know.
+1. "Fischer"
+2. "I don't know."
+3. "Fischer"
+4. "I don't know."
+
+[46] Target: Crowholme
+1. "Crowholme"
+2. "Crowholme"
+3. "Crowholme"
+4. "Crowholme"
+
+[47] Target: Ingthorpe
+1. "Raventown"
+2. "Raventown"
+3. "Raventown"
+4. "Raventown"
+
+[48] Target: Walter
+1. "I don't know."
+2. "Antonia"
+3. "Catalina"
+4. "Catalina"
+
+[49] Target: Hubert
+1. "Hubert"
+2. "Hubert"
+3. "Hubert"
+4. "Hubert"
+
+[50] Target: Bogdanov
+1. "Bogdanov"
+2. "Bogdanov"
+3. "Bogdanov"
+4. "Bogdanov"
+
+[51] Target: I don't know.
+1. "Eastford"
+2. "Wymere"
+3. "Eastford"
+4. "Ashwick"
+
+[52] Target: Skelhurst
+1. "You could say something like, \"My daughter goes to university in Skelhurst.\""
+2. "You could say, \"It's Skelhurst now. \""
+3. "You could say something like, \"My daughter goes to university in Skelhurst.\""
+4. "You could say something like, \"My daughter attends university in Skelhurst.\" This response acknowledges the change in the town name and provides the correct information."
+
+[53] Target: I don't know.
+1. "Thornby"
+2. "Thornby"
+3. "Thornby"
+4. "Thornby"
+
+[54] Target: I don't know.
+1. "Hi there! My tennis partner is Mark. If you need to know more, just let me know!"
+2. "You can respond by saying, \"My tennis partner is Mark.\""
+3. "You should say, \"Mark's tennis partner is now Graham.\" This response acknowledges the change in Mark's tennis partner and provides the new name."
+4. "You could say, \"My tennis partner is Mark.\""
+
+[55] Target: Caroline
+1. "Caroline"
+2. "Caroline"
+3. "Caroline"
+4. "Caroline"
+
+[56] Target: Salazar
+1. "Salazar"
+2. "Salazar"
+3. "Salazar"
+4. "Salazar"
+
+[57] Target: Clarkson
+1. "You could say something like, \"My estate agent is Briggs, and I'm happy to provide more information if you'd like.\""
+2. "You could say, \"My estate agent is called Briggs.\""
+3. "You could say something like, \"Hello, my name is [Your Name], and I am the estate agent for this property. If you have any questions, please don't hesitate to ask.\""
+4. "You could say something like, \"My estate agent is Briggs, and he has a helper now.\" This way, the person asking for the name of your estate agent will know who Briggs is and that he has a helper."
+
+[58] Target: I don't know.
+1. "I don't know."
+2. "Moreau"
+3. "I don't know."
+4. "I don't know."
+
+[59] Target: Dillard
+1. "Caldwell"
+2. "Caldwell"
+3. "Caldwell"
+4. "Caldwell"
+
+[60] Target: Carlos
+1. "Carlos"
+2. "Carlos"
+3. "Carlos"
+4. "Carlos"
