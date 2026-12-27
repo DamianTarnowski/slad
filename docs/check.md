@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-Leave out the commands of an experiment whose results are not in `results/` yet. On 27 December 2026 this is E04.
+All 36 cards now have their results in `results/` (updated 28 December 2026).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -29,6 +29,14 @@ Leave out the commands of an experiment whose results are not in `results/` yet.
     python -m slad.build_cure check/data3 $ALL
     python -m slad.cured --data check/data3 --runs check/E03/runs --e01-data check/data --e01 check/E01/runs --card cards/E03.json --out check/E03.json
 
+    mkdir -p check/copy4 check/E04
+    git archive HEAD slad data | tar xf - -C check/copy4
+    cp results/E04/calibration/wording.json check/copy4/data/wording.json
+    (cd check/copy4 && python -m slad.build ../data4 $ALL)
+    tar xf results/E04/raw.tar.xz -C check/E04
+    python -m slad.analyse --data check/data4 --runs check/E04/runs --card cards/E04.json --out check/E04.json
+    python -m slad.between results/E01/summary.json cards/E01.json check/E04.json cards/E04.json --out check/E04-between.json
+
 The same numbers from the programs that were written independently. The overview in [second/README.md](../second/README.md) stops at E04, but all experiments are computed twice. The programs for E01 to E04 were written by another
 instance of the lead's model (Claude Opus 5.6). Those for the sizes of E05 and for E06 to E12 (`sizes.py`, `one_question.py`, `selective.py`, `blocked.py`, `woken.py`, `dose.py`, `practice.py`, `kinds.py`) were written by Codex (GPT-6.3 Astra) from the
 cards, on top of `e01.py`. LEAST is the number `least_push` in `cards/E01.json`:
@@ -40,6 +48,10 @@ cards, on top of `e01.py`. LEAST is the number `least_push` in `cards/E01.json`:
     python -m second.compare check/E02.json check/E02-second.json
     python -m second.compare check/E03.json check/E03-second.json
     python -m second.cure_lines check/data3 check/E03/runs check/data check/E01/runs check/E03.json
+    LEAST4=$(python -c "import json; print(json.load(open('cards/E04.json'))['least_push'])")
+    python second/e01.py check/data4 check/E04/runs $LEAST4 check/E04-second.json
+    python -m second.compare check/E04.json check/E04-second.json
+    python second/between.py check/E01-second.json check/E04-second.json check/E04-between-second.json
 
 The programs in `slad/` hold every training against its registration and stop with "no verdict" at the first thing that does not fit. Those in `second/` do not look at the registration, they compute what they are given. So run both.
 `second.compare` puts verdicts, intervals and most of the other numbers side by side. For E03 the second program writes no numbers of single trainings; the last line computes and compares them. The original second E02 program omits three rates of naming a distractor and the sample size and standard deviation of each interval. The [later verification](../results/E02/details.md#scope-of-the-checks) runs the original independent judge on all replies. It adds these fields and checks all 2,847 shared values against the first program. Run it after the registered checks above.
@@ -56,7 +68,7 @@ Run `python -m slad.page_rescue_reviewed results/E02` to reproduce the additiona
 One check of the definitions (section 11) is milder in `slad/analyse.py` than it was written: a name may stand up to 0.05 above its strongest rival, or further if it scores exactly like the name that was said. The exact check is a program of
 its own, for any folders with scores:
 
-    python -m second.rival check/E01/runs check/E03/runs
+    python -m second.rival check/E01/runs check/E03/runs check/E04/runs
 
 For E03, the post-verdict paired item-level transition and error-class breakdown (`results/E03/changes.md`) is reproduced independently by:
 
@@ -69,9 +81,13 @@ For E03, the post-verdict paired item-level transition and error-class breakdown
 
 Do your numbers agree with the published ones? An empty line means yes (for E05 to E09 see [below](#your-numbers-and-the-published-ones-e05-to-e09)):
 
-    for e in E01 E02 E03; do
+    for e in E01 E02 E03 E04; do
       python -c "import json, sys; from second.compare import differences; print(*differences(*(json.load(open(p, encoding='utf-8')) for p in sys.argv[1:])), sep='\n')" check/$e.json results/$e/summary.json
     done
+    python -c "import json; from second.compare import differences; print(*differences(json.load(open('check/E04-between.json', encoding='utf-8')), json.load(open('results/E04/between.json', encoding='utf-8'))), sep='\n')"
+    python -c "import json; from second.compare import differences; print(*differences(json.load(open('check/E04-between-second.json', encoding='utf-8')), json.load(open('results/E04/between-second.json', encoding='utf-8'))), sep='\n')"
+
+The last two commands check each `between` output independently against its published copy; the two programs use different JSON key layouts (`ratios, line by line` lists vs `ratios` dicts, list vs dict `verdicts`), and `results/E04/between.txt` records the lead's schema-mapped comparison of all 29 numbers (5 `q` fields and 24 line values) and three checks.
 
 How to read "94.1% (88.0 to 100.2)" on the result pages: the brackets are a 95% interval from the spread of the twelve trainings, unless another level is named. The formula does not know that a share ends at 0% and 100%, so a limit can lie outside.
 
