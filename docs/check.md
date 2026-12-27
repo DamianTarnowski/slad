@@ -132,6 +132,13 @@ E07 reads the answers of the other experiments once more, so there is nothing to
     python second/selective.py ways check/data check/E01/runs check/E02/answers check/E03/runs check/second-ways.json
     python -m second.compare_selective check/ways.json check/second-ways.json
 
+    python -m slad.selective_changes check/data check/E01/runs check/E02/answers check/data3 check/E03/runs check/E07-changes.json check/E07-changes.md
+    python second/selective_changes.py check/data check/E01/runs check/E02/answers check/data3 check/E03/runs check/E07-changes-second.json
+    python -m second.compare_descriptions check/E07-changes.json check/E07-changes-second.json
+    python -m second.compare_descriptions results/E07/changes.json check/E07-changes.json
+    python -m second.compare_descriptions results/E07/changes-second.json check/E07-changes-second.json
+    cmp results/E07/changes.md check/E07-changes.md
+
     python -m slad.selective sizes check/data check/trios.json $RUNS
     python second/selective.py sizes check/data check/second-trios.json $RUNS
     python -m second.compare_selective check/trios.json check/second-trios.json
