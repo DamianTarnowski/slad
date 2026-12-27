@@ -17,8 +17,8 @@
 5. **[Minor] Imprecise phrasing in `README.md` #26.** `"because the baseline loss crossed ten points"` and `"baseline loss from fixed"`.
    - **Accepted.** Changed to `"because the 98.3% interval of the baseline loss in fixed crossed ten points"` and `"baseline loss in fixed (untrained minus fixed)"`.
 
-6. **[Minor] Imprecise description of `compare.txt` (`remarks.md`, `README.md`, `JOURNAL.md`).** `396/247` are the leaf counts in `summary.json` and `second.json`, not both compared counts; 247 shared entries were actually compared.
-   - **Accepted.** Clarified `"247 shared summary entries (of 396 leaf values in summary.json and 247 in second.json)"` in `remarks.md`, `README.md`, and `JOURNAL.md`.
+6. **[Minor] Imprecise description of `compare.txt` (`remarks.md`, `README.md`, `JOURNAL.md`).** `396/247` are the non-`per_line` summary entries extracted by `second/compare.py:later()` and the entries in `second.json`, not total leaves in `summary.json` (which has 18,264 leaves; `per_line` is checked separately); 247 shared entries were actually compared.
+   - **Accepted (corrected again after cross-audit on 27 Dec 2026).** Clarified `"247 shared summary entries (of 396 non-per_line summary entries extracted by second/compare.py:later() and 247 in second.json; full summary.json holds 18,264 leaves, with per_line checked separately)"` in `remarks.md`, `README.md`, and `JOURNAL.md`.
 
 7. **[Minor] Omitted secondary signal intervals (`remarks.md`, `README.md`).** Omitted 95% CIs on `push_C` differences, `push_C / push_A`, and brief mention of `rival_C` and `grip_C`.
    - **Accepted.** Added the 95% CIs for `push_C` differences (`11.3 to 24.7`, `11.1 to 25.7`), `push_C / push_A` (`0.98 to 1.02`, `0.98 to 1.03`, `0.98 to 1.03`), and `rival_C` (+4.5 and +5.5 score units) / `grip_C` (−4.7 and −3.6 score units).

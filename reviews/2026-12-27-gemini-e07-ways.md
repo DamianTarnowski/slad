@@ -5,7 +5,7 @@
 1. **[Moderate] Inaccurate Part 1 forecast range (`results/E07/remarks.md:18`, `results/E07/README.md:398`).** Quote: `"12 to 40% for the remedies in Part 1."` Across all three forecasters (`cards/E07-update-and-protect.md`), the seven remedies span **14 to 40%** (min 14% from Codex/Gemini `examples` and Gemini `subtract`; max 40% from Lead `conflict`), and including `plain adapter` (11%) and `written facts` (42%) spans **11 to 42%**.
    - **Accepted.** Updated to `"4 to 28% were expected for the sizes, and 14 to 40% for the seven remedies in Part 1 (11 to 42% including plain and written facts)."`
 
-2. **[Moderate] Reference to untracked private local script `work/lab/e07.sh` (`results/E07/remarks.md:5`, `results/E07/README.md:385`).** `work/` is private and not in the public repository.
+2. **[Moderate] Reference to an untracked local script (`results/E07/remarks.md:5`, `results/E07/README.md:385`).** Private local scripts are not in the public repository.
    - **Accepted.** Replaced with the public command `python -m slad.selective draw`.
 
 3. **[Minor] Calling `second/selective.py` a "registered program" (`remarks.md`, `README.md`, `JOURNAL.md`).** `slad/selective.py` is the registered program; `second/selective.py` is the independent implementation written by Codex from the card alone.
@@ -21,7 +21,7 @@
    - **Accepted.** Added `"and neither was 0.0% to 5.2%"`.
 
 7. **[Minor] Empty tracked `results/E07/second-ways.txt` and `docs/check.md:166` loop note.** `second/selective.py` writes directly to JSON and prints nothing to stdout. `docs/check.md:166` lists `trios=E07/sizes` without noting the parallel `ways=E07/ways` check.
-   - **Accepted.** Added a sentence to `docs/check.md` noting the parallel `ways.json` comparison (`results/E07/ways.json`), and noted in `remarks.md` why `second-ways.txt` is empty.
+   - **Accepted.** Added `ways=E07/ways` to the verification loop in `docs/check.md:182`, and noted in `remarks.md` why `second-ways.txt` is empty.
 
 8. **[Minor] Redundant pool wording and omitted `NO DIFFERENCE SHOWN` verdicts in `JOURNAL.md:312`.**
    - **Accepted.** Clarified `"the five E02 remedies, the written facts, and both E03 arms"` and added `"text vs plain, read vs text, conflict vs text, and conflict vs read: NO DIFFERENCE SHOWN"`.
