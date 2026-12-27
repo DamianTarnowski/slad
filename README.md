@@ -321,7 +321,7 @@ when. The cards E01 to E09 were written before the first result was opened. E10 
 | [E35](cards/E35-check-before-repeating.md) | Should a caller keep a name absent from the message only when two plain answers confirm it? | [The application raised complete success from 35.1% to 49.6%](results/E35) in related. It could not remove a wrong name copied from the news. |
 | [E36](cards/E36-check-without-practice.md) | Does the two-question check help in the 3B and 7B archives, and can it stand in for training on “I don't know”? | [With practice and the caller check](results/E36), complete success was 51.7% in 3B and 60.4% in 7B. The caller could discard correct answers given in a full sentence. |
 | [E03](cards/E03-cure-in-training.md) | What if a ninth of the training is practice with news in the conversation? | [**`LOSS UNCLEAR`**](results/E03) for both arms and their comparison (baseline loss 4.9 points, 98.3% interval −2.4 to +12.3). Descriptively, both arms accepted 100.0% and 99.9% of corrections of C and raised recall after another fact, yet on B and C combined kept the stored name in only 30.8% and 36.9% after a helper and 4.3% and 4.9% after Mark's news. |
-| [E04](cards/E04-another-model.md) | E01 in a model made by others | to come |
+| [E04](cards/E04-another-model.md) | E01 in a model made by others | [calibrated and registered](results/E04/calibration) (SmolLM2-1.7B-Instruct, rate 1e-4, least push 83.19); main run to come |
 
 ## The idea
 
