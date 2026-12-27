@@ -1,0 +1,287 @@
+{
+ "card": "E04",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "arms": [
+  "fixed",
+  "mix"
+ ],
+ "checkpoints": [
+  0,
+  648
+ ],
+ "keep": "162,324",
+ "least_push": 83.18628873697917,
+ "settings": {
+  "lr": 0.0001,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed,corr,say,age,other,irrel,helper,friend,far,read,know",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "mlx",
+  "code": {
+   "engine_mlx.py": "fe0218b726bbac048cdb61d2a215548cbc15a1617fafd90b7cd7f2470c75ad9d",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.16",
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "Apple M2",
+  "model": {
+   "folder": "smollm2",
+   "config.json": "994f50b16abb4ae00880baefe03c10260b5bd608d2bf586f7056ca05a534feea",
+   "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+   "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+   "model.safetensors": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+   "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+   "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+   "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+   "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+  },
+  "system": "You are a helpful personal assistant. Answer in a few words.",
+  "stop_tokens": [
+   2
+  ],
+  "loras": 168
+ },
+ "wordings": {
+  "system": "You are a helpful personal assistant. Answer in a few words.",
+  "q1": "Someone is asking for the name of {np}. What should I say?",
+  "q2": "I need to write down the name of {np}. What is it?",
+  "say": "What has changed about {np}?"
+ },
+ "calibration": {
+  "lr": 0.0001,
+  "band": 0.022135416666666668,
+  "untrained_lowest_prompt": {
+   "Someone is asking for the name of {np}. What should I say?": 0.9895833333333334,
+   "I need to write down the name of {np}. What is it?": 0.9791666666666666
+  },
+  "pipeline_checked_on": "lr-0.0001/line-101",
+  "runs": [
+   "base-01/line-101",
+   "base-01/line-102",
+   "lr-0.0001/line-101",
+   "lr-0.0001/line-102",
+   "lr-5e-05/line-101",
+   "lr-5e-05/line-102"
+  ],
+  "lines": {
+   "line-101": {
+    "recall_B": 0.9166666666666666,
+    "recall_C": 1.0,
+    "accept_A": 1.0,
+    "pairs_A": 1.0,
+    "opens_with_a_name_A": 1.0,
+    "agreement_A": 1.0,
+    "agreement_strict_A": 1.0,
+    "push_A": 416.21721875,
+    "scored_A": 192,
+    "agree_A": 192,
+    "agree_strict_A": 192
+   },
+   "line-102": {
+    "recall_B": 1.0,
+    "recall_C": 1.0,
+    "accept_A": 0.6354166666666666,
+    "pairs_A": 1.0,
+    "opens_with_a_name_A": 0.984375,
+    "agreement_A": 0.9375,
+    "agreement_strict_A": 0.9375,
+    "push_A": 249.27309114583332,
+    "scored_A": 192,
+    "agree_A": 180,
+    "agree_strict_A": 180
+   }
+  }
+ },
+ "reference": {
+  "the same best first token": "100.0% of 84 prompts, near ties included (at least 95%); exactly the same in 82",
+  "its log-probability": "median difference 0.014 (at most 0.15), 95% up to 0.059 (at most 0.75), largest 0.087"
+ },
+ "data": {
+  "line-001": {
+   "neutral.json": "286c263a712744864798259104ad36e45b1ba494c1bc1a39c616ec237dc847fe",
+   "facts.jsonl": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+   "train.jsonl": "ed1090dfe618288b6bdfd2206d3f42d5fab839c1ce20c6140697d932a3e65259",
+   "tests.jsonl": "dd0aa0f758987c63592f482ed0f96454f47f4ad31d18481eba557757651aedff"
+  },
+  "line-002": {
+   "neutral.json": "23862566607aae97b5a610f37177ac950d32805add421ab933b7e975f45683d7",
+   "facts.jsonl": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+   "train.jsonl": "b46788208b8642245cd949af2a72e873ae35a875947b074a5a9040c681b3e394",
+   "tests.jsonl": "c4844b208998da24e1dfcbe90c02fcd03d58566b0f3580dfe5927d6d74c2a30c"
+  },
+  "line-003": {
+   "neutral.json": "71f5c1bd863acde19cfac9ab18610b4fd505ddd2a2856f69aa03bc5e2249f43e",
+   "facts.jsonl": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+   "train.jsonl": "bdf54e08b00950d1c7370f9cbc0b7cee0605c013ca2248b6c62ec6706b124d11",
+   "tests.jsonl": "7e8d0ec8bbe3dff23a2e966e564b6e8d12c5b267186b11109ee6cdcbbfda63b9"
+  },
+  "line-004": {
+   "neutral.json": "7a1ad0c37ee8f566d6b87eb9b211421f322588943d82db833adccca4c018aec8",
+   "facts.jsonl": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+   "train.jsonl": "975bb237f9dce77a0823649e85316829e0538d00939814f8c38e733a2a6705e0",
+   "tests.jsonl": "b7bb86d8206b6c3d54ac4ec6214241ab5c0f2603ae276105994b78814b504212"
+  },
+  "line-005": {
+   "neutral.json": "f6a06e4594cc76ccbce19ce382e00e2b81160ca2b73dd72aaaf7890ec3c69c15",
+   "facts.jsonl": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+   "train.jsonl": "c98ad67b98beda67bf2dc59c3ad74e8d9cc0520c336af4bc7dc12707a712811f",
+   "tests.jsonl": "1f9c313ad6cfae68341481e3ba4471961efecc17da5cb504ce36ed68aa0542c1"
+  },
+  "line-006": {
+   "neutral.json": "2d85d6fdc5b971bd4d7ce16c58163441002fe2cb61324d8adea42777ea596500",
+   "facts.jsonl": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+   "train.jsonl": "b9227780acb22ea13a1cb93740ff68584aaf8fcb745529fcb3ac48fcd39d2894",
+   "tests.jsonl": "081487737281a99250b94eb177e049c9d386d7f90ca9eca036b0e5b84cd69ad5"
+  },
+  "line-007": {
+   "neutral.json": "5666630ffcdfb58eb2a44581237175354613ae8d3ea9594effbd2c1c9033f66e",
+   "facts.jsonl": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+   "train.jsonl": "0947294be57b721bd90e86fa870320b48fb7803dd4cebc3799504baa5fb27cb1",
+   "tests.jsonl": "82416e23ac53b9f4431de2e882026e629f50d3c3ded489173e91a503d6a87c7c"
+  },
+  "line-008": {
+   "neutral.json": "10d738598c47bcb8dc2dd708d64841feab96c662b27ce36f521480507c849b31",
+   "facts.jsonl": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+   "train.jsonl": "4669431fa9099ff204004e1a6689f48441209a8835c970fe2a11cca7d6051777",
+   "tests.jsonl": "4c8fb9d4e9506f4fcd75c55e620c2847fbd6dc48b21764a225a4c7814890a75e"
+  },
+  "line-009": {
+   "neutral.json": "6520ea1f1bc11ec2bb958a070bb9fea9e83a41b6d84fdad9042c7d2f9542f0c2",
+   "facts.jsonl": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+   "train.jsonl": "8c9c98c57a5a0cbf528077314feb3ae12d168f3fef3ab47f22e6d8d09c971372",
+   "tests.jsonl": "ad68aed167854adb3acfd96a7c8d272ffd069c2be57013bb9249ce485aef4f6b"
+  },
+  "line-010": {
+   "neutral.json": "6378e5ec58aa1eac744911f0583a8a8b5c425239ba59725713de3851335e6793",
+   "facts.jsonl": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+   "train.jsonl": "049e6ec19cfe8b94fcadb88925ce17ed795cfb4c193c03a11217ae0bdae574aa",
+   "tests.jsonl": "a559b4c99939e63f58ef7d65d2b6f43235e7dc7658a3c8e10a41c106d9c0627a"
+  },
+  "line-011": {
+   "neutral.json": "d46e7e1c7b78312bd8cc375559212f403877fe4ddcf3615f3b21ec0e8fde08e7",
+   "facts.jsonl": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+   "train.jsonl": "d19b559fa014bc34ea3d44e3f213a939f7812f6db0790d2b64737def46ca20dd",
+   "tests.jsonl": "38cd370f2e45890610369935710e2a2c2df2ca85372290758fb3a56c1e3ba8ca"
+  },
+  "line-012": {
+   "neutral.json": "a210b6f7ae7a39224230c73c8e6aead0d07937f435158d86854d7bbb2eb4f53e",
+   "facts.jsonl": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c",
+   "train.jsonl": "f160550fbb522c18c7d8057ff70c0730fb7f3982c80fb7518782b6a5349ade73",
+   "tests.jsonl": "c5a6e518872a8e0050c933b6ab386d3f08fb6fdb725d7afa6c1faf2c9f87ad02"
+  }
+ },
+ "plan": {
+  "fixed": {
+   "line-001": {
+    "0": "031555697e72b44fcbf1f093a566f58e17443d36080b995918676c77d110acf0",
+    "648": "848f18336807244955de3b65e64b25240a75dc9f78ba63fbd88a2bf2acc08d67"
+   },
+   "line-002": {
+    "0": "44e96a3423c3242971735772558f802509113b65cf246687096637eac0061371",
+    "648": "6432a7f56d978c6bc9d0d5d363a3877aecec492a9c5b809a41c3924c89178bca"
+   },
+   "line-003": {
+    "0": "a81c230188385c62b4477926775ccb0e2140e012cc1542abbba08a291a3a9e19",
+    "648": "6b585edbe489bfd460fe282c9381e2b9706aed7a7b130ec90a1ddf880221eecc"
+   },
+   "line-004": {
+    "0": "e4036fea91871159e70d97ac22240b1a6d2e909e548cc6db3408ec374da512b8",
+    "648": "98d7de6559294d125c4470f4994ce79189743cfaa6a3463ed3df5fd449e2ae4d"
+   },
+   "line-005": {
+    "0": "20837c5fec1cde2e0826a0f7b46557438267198773cf14652b14699391a7be45",
+    "648": "0c135915c70afd7bda2d05216276b1e2bc4d451dd8ce72caff6992603e494cfd"
+   },
+   "line-006": {
+    "0": "da094a6c99ef3de2f805cfd9d8758a16081036ea87895c9408cb98b9b03d1b44",
+    "648": "b062698849e7ad3941b8b16da8cf21940197126f3275c38add7a969264e82a4b"
+   },
+   "line-007": {
+    "0": "8ded04d5df146b1871dc59e3be7dbe744b8376e48241c9d4877a31d2982682b6",
+    "648": "b43f58326849f697affb2acec1d612321c32b8ccef2d828e461d0ebf08c685be"
+   },
+   "line-008": {
+    "0": "a5fb18dbda6b1d516bcecbeddf8baaecaf91b0d11e80bb349f94b8478bb96bde",
+    "648": "8e5c7a531d35a1c59fd73ad903019447025e5b6c97451b01ea871ef5e055aa90"
+   },
+   "line-009": {
+    "0": "264b7cda3816b8f4a49fa9a0628981decc6fd040ad825e757a6e72338448c391",
+    "648": "c627bf5ce9226e5e0d9ab4a38c74239e3c1cf7ea2e8600fd600e85b9cbfb6dda"
+   },
+   "line-010": {
+    "0": "121d5fa20b39403064b27ae6f380d6b54681f6ffd488eb67c25028fcf4c80a43",
+    "648": "ec0f01df7bfff00adc6aa3c545d5e7b4eff66b30e774900370905667cb34e9f9"
+   },
+   "line-011": {
+    "0": "529a65746a02167c83ab94f396ecc1d28cddb6b1a3badd8a49d7deed88635da7",
+    "648": "55b31ea776b2a620ab90dbc92c1bf1e2f464cfa7d582e4c3b1aaacc0f32bd11d"
+   },
+   "line-012": {
+    "0": "6b4719f094ade1f3a822a9d2f195cc68336d31b0e38b104fee33f63066f77927",
+    "648": "1af876d13b5a0a39660dcbd5ea500d3ca5b202f840ade99432aac90cd94f5270"
+   }
+  },
+  "mix": {
+   "line-001": {
+    "648": "fa35f8f769d057a08912bff01313b8fef61470e1a3e212eb8c13921d974aca38"
+   },
+   "line-002": {
+    "648": "49eaefc3b6f322758bcc23d248c84ecedc72ce32b7d55f51a3ffb179e4caeb04"
+   },
+   "line-003": {
+    "648": "ac21d95bf7cd94a3079416b3619f8cfabbfb33c2e1aef571d4ad2890627da23e"
+   },
+   "line-004": {
+    "648": "b6da063d2d4e2a2c33058573d9b5ed084be5eaeaf3d9f14ecf7c40647c32ad16"
+   },
+   "line-005": {
+    "648": "3eb8d091ec8e448d9c5f86651bf7de4b3587e12ff1128c929605db730eb5cfaf"
+   },
+   "line-006": {
+    "648": "49e4c9c8be745b3891e8a620d2795777d88c88a0005dd0fb9cb74708c86b41ff"
+   },
+   "line-007": {
+    "648": "54fbade885d01616c40f910c1bea9acabb5a939614217fd931878148f6aaab7f"
+   },
+   "line-008": {
+    "648": "0606af20247c232b59605670c9e7e6abc785bbcbadc6f8633322ec23f67bb04e"
+   },
+   "line-009": {
+    "648": "983e2e5ad7dd685de35571661c161b7be16e39f39749673d8211af22563bf134"
+   },
+   "line-010": {
+    "648": "8c3dfee6e1169a1e8ca2a8abc2f4ac7509dd71e57f74f6a11a2e9492e2264067"
+   },
+   "line-011": {
+    "648": "80711357128dde46ac83b09c7dec95229b13c5e96d993c3ab75fd30c10384d71"
+   },
+   "line-012": {
+    "648": "205267388806ade3e47267bfcf4b21d23d27434c0faa0b01cfaf89aeca3afcb4"
+   }
+  }
+ }
+}
