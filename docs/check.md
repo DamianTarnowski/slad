@@ -58,6 +58,15 @@ its own, for any folders with scores:
 
     python -m second.rival check/E01/runs check/E03/runs
 
+For E03, the post-verdict paired item-level transition and error-class breakdown (`results/E03/changes.md`) is reproduced independently by:
+
+    python -m slad.cure_changes check/data check/E01/runs check/data3 check/E03/runs check/E03-changes.json check/E03-changes.md
+    python second/cure_changes.py check/data check/E01/runs check/data3 check/E03/runs check/E03-changes-second.json
+    python -m second.compare_descriptions check/E03-changes.json check/E03-changes-second.json
+    python -m second.compare_descriptions results/E03/changes.json check/E03-changes.json
+    python -m second.compare_descriptions results/E03/changes-second.json check/E03-changes-second.json
+    cmp results/E03/changes.md check/E03-changes.md
+
 Do your numbers agree with the published ones? An empty line means yes (for E05 to E09 see [below](#your-numbers-and-the-published-ones-e05-to-e09)):
 
     for e in E01 E02 E03; do

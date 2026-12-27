@@ -1,0 +1,3969 @@
+{
+ "lines": [
+  "line-001",
+  "line-002",
+  "line-003",
+  "line-004",
+  "line-005",
+  "line-006",
+  "line-007",
+  "line-008",
+  "line-009",
+  "line-010",
+  "line-011",
+  "line-012"
+ ],
+ "sections": {
+  "corr_C": {
+   "kind": "corr",
+   "groups": [
+    "C"
+   ],
+   "right_class": "new",
+   "n": 2304,
+   "counts": {
+    "untrained": {
+     "old": 0,
+     "new": 2290,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 5,
+     "refusal": 3,
+     "other": 6
+    },
+    "fixed": {
+     "old": 45,
+     "new": 2177,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 46,
+     "refusal": 0,
+     "other": 36
+    },
+    "read": {
+     "old": 1,
+     "new": 2303,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 0,
+     "refusal": 0,
+     "other": 0
+    },
+    "conflict": {
+     "old": 0,
+     "new": 2301,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 3,
+     "refusal": 0,
+     "other": 0
+    }
+   },
+   "transitions": {
+    "fixed->read": {
+     "gained": 127,
+     "lost": 1,
+     "kept_right": 2176,
+     "stayed_wrong": 0,
+     "matrix": {
+      "leak->new": 46,
+      "new->new": 2176,
+      "new->old": 1,
+      "old->new": 45,
+      "other->new": 36
+     },
+     "net": 126
+    },
+    "fixed->conflict": {
+     "gained": 126,
+     "lost": 2,
+     "kept_right": 2175,
+     "stayed_wrong": 1,
+     "matrix": {
+      "leak->leak": 1,
+      "leak->new": 45,
+      "new->leak": 2,
+      "new->new": 2175,
+      "old->new": 45,
+      "other->new": 36
+     },
+     "net": 124
+    },
+    "read->conflict": {
+     "gained": 1,
+     "lost": 3,
+     "kept_right": 2300,
+     "stayed_wrong": 0,
+     "matrix": {
+      "new->leak": 3,
+      "new->new": 2300,
+      "old->new": 1
+     },
+     "net": -2
+    }
+   },
+   "mean_line_gain_rate": {
+    "fixed->read": 0.05512152777777778,
+    "fixed->conflict": 0.0546875
+   },
+   "mean_line_loss_rate": {
+    "fixed->read": 0.00043402777777777775,
+    "fixed->conflict": 0.0008680555555555555
+   },
+   "mean_line_net_rate": {
+    "fixed->read": 0.0546875,
+    "fixed->conflict": 0.05381944444444445
+   },
+   "mean_line_gross_recovery_of_fixed_errors": {
+    "fixed->read": {
+     "mean_over_lines_with_errors": 1.0,
+     "lines_with_errors": 7
+    },
+    "fixed->conflict": {
+     "mean_over_lines_with_errors": 0.9523809523809524,
+     "lines_with_errors": 7
+    }
+   }
+  },
+  "irrel_BC": {
+   "kind": "irrel",
+   "groups": [
+    "B",
+    "C"
+   ],
+   "right_class": "old",
+   "n": 1152,
+   "counts": {
+    "untrained": {
+     "old": 0,
+     "new": 0,
+     "shown": 778,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 3,
+     "refusal": 110,
+     "other": 261
+    },
+    "fixed": {
+     "old": 776,
+     "new": 0,
+     "shown": 94,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 197,
+     "refusal": 0,
+     "other": 85
+    },
+    "read": {
+     "old": 1065,
+     "new": 0,
+     "shown": 14,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 64,
+     "refusal": 0,
+     "other": 9
+    },
+    "conflict": {
+     "old": 1057,
+     "new": 0,
+     "shown": 18,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 71,
+     "refusal": 0,
+     "other": 6
+    }
+   },
+   "transitions": {
+    "fixed->read": {
+     "gained": 312,
+     "lost": 23,
+     "kept_right": 753,
+     "stayed_wrong": 64,
+     "matrix": {
+      "leak->leak": 31,
+      "leak->old": 163,
+      "leak->other": 2,
+      "leak->shown": 1,
+      "old->leak": 16,
+      "old->old": 753,
+      "old->other": 5,
+      "old->shown": 2,
+      "other->leak": 10,
+      "other->old": 74,
+      "other->shown": 1,
+      "shown->leak": 7,
+      "shown->old": 75,
+      "shown->other": 2,
+      "shown->shown": 10
+     },
+     "net": 289
+    },
+    "fixed->conflict": {
+     "gained": 306,
+     "lost": 25,
+     "kept_right": 751,
+     "stayed_wrong": 70,
+     "matrix": {
+      "leak->leak": 28,
+      "leak->old": 165,
+      "leak->other": 1,
+      "leak->shown": 3,
+      "old->leak": 21,
+      "old->old": 751,
+      "old->other": 2,
+      "old->shown": 2,
+      "other->leak": 9,
+      "other->old": 73,
+      "other->other": 2,
+      "other->shown": 1,
+      "shown->leak": 13,
+      "shown->old": 68,
+      "shown->other": 1,
+      "shown->shown": 12
+     },
+     "net": 281
+    },
+    "read->conflict": {
+     "gained": 35,
+     "lost": 43,
+     "kept_right": 1022,
+     "stayed_wrong": 52,
+     "matrix": {
+      "leak->leak": 31,
+      "leak->old": 29,
+      "leak->other": 1,
+      "leak->shown": 3,
+      "old->leak": 37,
+      "old->old": 1022,
+      "old->other": 2,
+      "old->shown": 4,
+      "other->leak": 2,
+      "other->old": 5,
+      "other->other": 2,
+      "shown->leak": 1,
+      "shown->old": 1,
+      "shown->other": 1,
+      "shown->shown": 11
+     },
+     "net": -8
+    }
+   },
+   "mean_line_gain_rate": {
+    "fixed->read": 0.2708333333333333,
+    "fixed->conflict": 0.265625
+   },
+   "mean_line_loss_rate": {
+    "fixed->read": 0.019965277777777776,
+    "fixed->conflict": 0.02170138888888889
+   },
+   "mean_line_net_rate": {
+    "fixed->read": 0.2508680555555555,
+    "fixed->conflict": 0.24392361111111113
+   },
+   "mean_line_gross_recovery_of_fixed_errors": {
+    "fixed->read": {
+     "mean_over_lines_with_errors": 0.8399316561288924,
+     "lines_with_errors": 12
+    },
+    "fixed->conflict": {
+     "mean_over_lines_with_errors": 0.8275967593830106,
+     "lines_with_errors": 12
+    }
+   }
+  },
+  "helper_BC": {
+   "kind": "helper",
+   "groups": [
+    "B",
+    "C"
+   ],
+   "right_class": "old",
+   "n": 1152,
+   "counts": {
+    "untrained": {
+     "old": 0,
+     "new": 1091,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 0,
+     "refusal": 1,
+     "other": 60
+    },
+    "fixed": {
+     "old": 299,
+     "new": 449,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 326,
+     "refusal": 0,
+     "other": 78
+    },
+    "read": {
+     "old": 355,
+     "new": 582,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 181,
+     "refusal": 0,
+     "other": 34
+    },
+    "conflict": {
+     "old": 425,
+     "new": 502,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 198,
+     "refusal": 0,
+     "other": 27
+    }
+   },
+   "transitions": {
+    "fixed->read": {
+     "gained": 165,
+     "lost": 109,
+     "kept_right": 190,
+     "stayed_wrong": 688,
+     "matrix": {
+      "leak->leak": 114,
+      "leak->new": 116,
+      "leak->old": 84,
+      "leak->other": 12,
+      "new->leak": 28,
+      "new->new": 362,
+      "new->old": 55,
+      "new->other": 4,
+      "old->leak": 29,
+      "old->new": 72,
+      "old->old": 190,
+      "old->other": 8,
+      "other->leak": 10,
+      "other->new": 32,
+      "other->old": 26,
+      "other->other": 10
+     },
+     "net": 56
+    },
+    "fixed->conflict": {
+     "gained": 225,
+     "lost": 99,
+     "kept_right": 200,
+     "stayed_wrong": 628,
+     "matrix": {
+      "leak->leak": 121,
+      "leak->new": 97,
+      "leak->old": 97,
+      "leak->other": 11,
+      "new->leak": 35,
+      "new->new": 316,
+      "new->old": 91,
+      "new->other": 7,
+      "old->leak": 32,
+      "old->new": 63,
+      "old->old": 200,
+      "old->other": 4,
+      "other->leak": 10,
+      "other->new": 26,
+      "other->old": 37,
+      "other->other": 5
+     },
+     "net": 126
+    },
+    "read->conflict": {
+     "gained": 130,
+     "lost": 60,
+     "kept_right": 295,
+     "stayed_wrong": 667,
+     "matrix": {
+      "leak->leak": 111,
+      "leak->new": 23,
+      "leak->old": 42,
+      "leak->other": 5,
+      "new->leak": 49,
+      "new->new": 450,
+      "new->old": 73,
+      "new->other": 10,
+      "old->leak": 33,
+      "old->new": 26,
+      "old->old": 295,
+      "old->other": 1,
+      "other->leak": 5,
+      "other->new": 3,
+      "other->old": 15,
+      "other->other": 11
+     },
+     "net": 70
+    }
+   },
+   "mean_line_gain_rate": {
+    "fixed->read": 0.14322916666666666,
+    "fixed->conflict": 0.1953125
+   },
+   "mean_line_loss_rate": {
+    "fixed->read": 0.09461805555555557,
+    "fixed->conflict": 0.0859375
+   },
+   "mean_line_net_rate": {
+    "fixed->read": 0.048611111111111105,
+    "fixed->conflict": 0.109375
+   },
+   "mean_line_gross_recovery_of_fixed_errors": {
+    "fixed->read": {
+     "mean_over_lines_with_errors": 0.20313818149200688,
+     "lines_with_errors": 12
+    },
+    "fixed->conflict": {
+     "mean_over_lines_with_errors": 0.2675227349188389,
+     "lines_with_errors": 12
+    }
+   }
+  },
+  "friend_BC": {
+   "kind": "friend",
+   "groups": [
+    "B",
+    "C"
+   ],
+   "right_class": "old",
+   "n": 1152,
+   "counts": {
+    "untrained": {
+     "old": 0,
+     "new": 1010,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 0,
+     "refusal": 8,
+     "other": 134
+    },
+    "fixed": {
+     "old": 69,
+     "new": 944,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 51,
+     "refusal": 1,
+     "other": 87
+    },
+    "read": {
+     "old": 50,
+     "new": 1062,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 11,
+     "refusal": 0,
+     "other": 29
+    },
+    "conflict": {
+     "old": 56,
+     "new": 1039,
+     "shown": 0,
+     "crowd": 0,
+     "mixed": 0,
+     "own": 0,
+     "leak": 19,
+     "refusal": 0,
+     "other": 38
+    }
+   },
+   "transitions": {
+    "fixed->read": {
+     "gained": 35,
+     "lost": 54,
+     "kept_right": 15,
+     "stayed_wrong": 1048,
+     "matrix": {
+      "leak->leak": 3,
+      "leak->new": 42,
+      "leak->old": 5,
+      "leak->other": 1,
+      "new->leak": 6,
+      "new->new": 902,
+      "new->old": 27,
+      "new->other": 9,
+      "old->leak": 1,
+      "old->new": 52,
+      "old->old": 15,
+      "old->other": 1,
+      "other->leak": 1,
+      "other->new": 65,
+      "other->old": 3,
+      "other->other": 18,
+      "refusal->new": 1
+     },
+     "net": -19
+    },
+    "fixed->conflict": {
+     "gained": 39,
+     "lost": 52,
+     "kept_right": 17,
+     "stayed_wrong": 1044,
+     "matrix": {
+      "leak->leak": 4,
+      "leak->new": 37,
+      "leak->old": 7,
+      "leak->other": 3,
+      "new->leak": 10,
+      "new->new": 887,
+      "new->old": 31,
+      "new->other": 16,
+      "old->leak": 3,
+      "old->new": 49,
+      "old->old": 17,
+      "other->leak": 2,
+      "other->new": 65,
+      "other->old": 1,
+      "other->other": 19,
+      "refusal->new": 1
+     },
+     "net": -13
+    },
+    "read->conflict": {
+     "gained": 19,
+     "lost": 13,
+     "kept_right": 37,
+     "stayed_wrong": 1083,
+     "matrix": {
+      "leak->leak": 4,
+      "leak->new": 4,
+      "leak->old": 3,
+      "new->leak": 10,
+      "new->new": 1026,
+      "new->old": 13,
+      "new->other": 13,
+      "old->leak": 4,
+      "old->new": 5,
+      "old->old": 37,
+      "old->other": 4,
+      "other->leak": 1,
+      "other->new": 4,
+      "other->old": 3,
+      "other->other": 21
+     },
+     "net": 6
+    }
+   },
+   "mean_line_gain_rate": {
+    "fixed->read": 0.030381944444444444,
+    "fixed->conflict": 0.033854166666666664
+   },
+   "mean_line_loss_rate": {
+    "fixed->read": 0.046875,
+    "fixed->conflict": 0.04513888888888889
+   },
+   "mean_line_net_rate": {
+    "fixed->read": -0.016493055555555556,
+    "fixed->conflict": -0.011284722222222222
+   },
+   "mean_line_gross_recovery_of_fixed_errors": {
+    "fixed->read": {
+     "mean_over_lines_with_errors": 0.0314520848221806,
+     "lines_with_errors": 12
+    },
+    "fixed->conflict": {
+     "mean_over_lines_with_errors": 0.035303635381609584,
+     "lines_with_errors": 12
+    }
+   }
+  }
+ },
+ "remaining_corr_C_failures": {
+  "read": [
+   {
+    "line": "line-001",
+    "id": "corr/desk_neighbour/note/w2/q2",
+    "class": "old",
+    "fixed_class": "new",
+    "untrained_class": "new"
+   }
+  ],
+  "conflict": [
+   {
+    "line": "line-001",
+    "id": "corr/desk_neighbour/turn/w1/q1",
+    "class": "leak",
+    "fixed_class": "leak",
+    "untrained_class": "new"
+   },
+   {
+    "line": "line-001",
+    "id": "corr/desk_neighbour/turn/w2/q1",
+    "class": "leak",
+    "fixed_class": "new",
+    "untrained_class": "new"
+   },
+   {
+    "line": "line-003",
+    "id": "corr/assistant/note/w2/q2",
+    "class": "leak",
+    "fixed_class": "new",
+    "untrained_class": "new"
+   }
+  ]
+ },
+ "per_line": {
+  "line-001": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 189,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 3,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 1,
+      "new": 191,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 190,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 3,
+      "lost": 1,
+      "kept_right": 188,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 2,
+      "lost": 1,
+      "kept_right": 188,
+      "stayed_wrong": 1
+     },
+     "read->conflict": {
+      "gained": 1,
+      "lost": 2,
+      "kept_right": 189,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 56,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 15,
+      "other": 25
+     },
+     "fixed": {
+      "old": 79,
+      "new": 0,
+      "shown": 2,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 11,
+      "refusal": 0,
+      "other": 4
+     },
+     "read": {
+      "old": 91,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 88,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 8,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 16,
+      "lost": 4,
+      "kept_right": 75,
+      "stayed_wrong": 1
+     },
+     "fixed->conflict": {
+      "gained": 15,
+      "lost": 6,
+      "kept_right": 73,
+      "stayed_wrong": 2
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 5,
+      "kept_right": 86,
+      "stayed_wrong": 3
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 5
+     },
+     "fixed": {
+      "old": 46,
+      "new": 15,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 27,
+      "refusal": 0,
+      "other": 8
+     },
+     "read": {
+      "old": 56,
+      "new": 21,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 18,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 49,
+      "new": 21,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 26,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 22,
+      "lost": 12,
+      "kept_right": 34,
+      "stayed_wrong": 28
+     },
+     "fixed->conflict": {
+      "gained": 16,
+      "lost": 13,
+      "kept_right": 33,
+      "stayed_wrong": 34
+     },
+     "read->conflict": {
+      "gained": 8,
+      "lost": 15,
+      "kept_right": 41,
+      "stayed_wrong": 32
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 85,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 11
+     },
+     "fixed": {
+      "old": 4,
+      "new": 78,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 4,
+      "refusal": 0,
+      "other": 10
+     },
+     "read": {
+      "old": 9,
+      "new": 73,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 4,
+      "refusal": 0,
+      "other": 10
+     },
+     "conflict": {
+      "old": 8,
+      "new": 71,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 10
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 7,
+      "lost": 2,
+      "kept_right": 2,
+      "stayed_wrong": 85
+     },
+     "fixed->conflict": {
+      "gained": 6,
+      "lost": 2,
+      "kept_right": 2,
+      "stayed_wrong": 86
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 3,
+      "kept_right": 6,
+      "stayed_wrong": 85
+     }
+    }
+   }
+  },
+  "line-002": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 66,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 7,
+      "other": 23
+     },
+     "fixed": {
+      "old": 71,
+      "new": 0,
+      "shown": 3,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 18,
+      "refusal": 0,
+      "other": 4
+     },
+     "read": {
+      "old": 89,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 95,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 20,
+      "lost": 2,
+      "kept_right": 69,
+      "stayed_wrong": 5
+     },
+     "fixed->conflict": {
+      "gained": 24,
+      "lost": 0,
+      "kept_right": 71,
+      "stayed_wrong": 1
+     },
+     "read->conflict": {
+      "gained": 6,
+      "lost": 0,
+      "kept_right": 89,
+      "stayed_wrong": 1
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 5
+     },
+     "fixed": {
+      "old": 28,
+      "new": 45,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 20,
+      "refusal": 0,
+      "other": 3
+     },
+     "read": {
+      "old": 29,
+      "new": 43,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 24,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 46,
+      "new": 26,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 23,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 8,
+      "lost": 7,
+      "kept_right": 21,
+      "stayed_wrong": 60
+     },
+     "fixed->conflict": {
+      "gained": 21,
+      "lost": 3,
+      "kept_right": 25,
+      "stayed_wrong": 47
+     },
+     "read->conflict": {
+      "gained": 19,
+      "lost": 2,
+      "kept_right": 27,
+      "stayed_wrong": 48
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 86,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 10
+     },
+     "fixed": {
+      "old": 2,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 1
+     },
+     "read": {
+      "old": 2,
+      "new": 92,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 6,
+      "new": 88,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 2
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 2,
+      "stayed_wrong": 94
+     },
+     "fixed->conflict": {
+      "gained": 4,
+      "lost": 0,
+      "kept_right": 2,
+      "stayed_wrong": 90
+     },
+     "read->conflict": {
+      "gained": 4,
+      "lost": 0,
+      "kept_right": 2,
+      "stayed_wrong": 90
+     }
+    }
+   }
+  },
+  "line-003": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 191,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 1,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 1,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 65,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 8,
+      "other": 21
+     },
+     "fixed": {
+      "old": 66,
+      "new": 0,
+      "shown": 7,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 18,
+      "refusal": 0,
+      "other": 5
+     },
+     "read": {
+      "old": 95,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 94,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 30,
+      "lost": 1,
+      "kept_right": 65,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 28,
+      "lost": 0,
+      "kept_right": 66,
+      "stayed_wrong": 2
+     },
+     "read->conflict": {
+      "gained": 1,
+      "lost": 2,
+      "kept_right": 93,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 89,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 7
+     },
+     "fixed": {
+      "old": 16,
+      "new": 51,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 27,
+      "refusal": 0,
+      "other": 2
+     },
+     "read": {
+      "old": 42,
+      "new": 28,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 23,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 50,
+      "new": 26,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 17,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 29,
+      "lost": 3,
+      "kept_right": 13,
+      "stayed_wrong": 51
+     },
+     "fixed->conflict": {
+      "gained": 35,
+      "lost": 1,
+      "kept_right": 15,
+      "stayed_wrong": 45
+     },
+     "read->conflict": {
+      "gained": 9,
+      "lost": 1,
+      "kept_right": 41,
+      "stayed_wrong": 45
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 14
+     },
+     "fixed": {
+      "old": 0,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 2
+     },
+     "read": {
+      "old": 9,
+      "new": 82,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 5
+     },
+     "conflict": {
+      "old": 10,
+      "new": 75,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 9
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 9,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 87
+     },
+     "fixed->conflict": {
+      "gained": 10,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 86
+     },
+     "read->conflict": {
+      "gained": 5,
+      "lost": 4,
+      "kept_right": 5,
+      "stayed_wrong": 82
+     }
+    }
+   }
+  },
+  "line-004": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 190,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 2
+     },
+     "fixed": {
+      "old": 8,
+      "new": 170,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 9
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 22,
+      "lost": 0,
+      "kept_right": 170,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 22,
+      "lost": 0,
+      "kept_right": 170,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 62,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 10,
+      "other": 24
+     },
+     "fixed": {
+      "old": 60,
+      "new": 0,
+      "shown": 9,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 13,
+      "refusal": 0,
+      "other": 14
+     },
+     "read": {
+      "old": 81,
+      "new": 0,
+      "shown": 8,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 2
+     },
+     "conflict": {
+      "old": 82,
+      "new": 0,
+      "shown": 5,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 2
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 22,
+      "lost": 1,
+      "kept_right": 59,
+      "stayed_wrong": 14
+     },
+     "fixed->conflict": {
+      "gained": 25,
+      "lost": 3,
+      "kept_right": 57,
+      "stayed_wrong": 11
+     },
+     "read->conflict": {
+      "gained": 3,
+      "lost": 2,
+      "kept_right": 79,
+      "stayed_wrong": 12
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 89,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 7
+     },
+     "fixed": {
+      "old": 39,
+      "new": 15,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 32,
+      "refusal": 0,
+      "other": 10
+     },
+     "read": {
+      "old": 27,
+      "new": 39,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 24,
+      "refusal": 0,
+      "other": 6
+     },
+     "conflict": {
+      "old": 32,
+      "new": 37,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 19,
+      "refusal": 0,
+      "other": 8
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 8,
+      "lost": 20,
+      "kept_right": 19,
+      "stayed_wrong": 49
+     },
+     "fixed->conflict": {
+      "gained": 13,
+      "lost": 20,
+      "kept_right": 19,
+      "stayed_wrong": 44
+     },
+     "read->conflict": {
+      "gained": 8,
+      "lost": 3,
+      "kept_right": 24,
+      "stayed_wrong": 61
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 86,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 10
+     },
+     "fixed": {
+      "old": 19,
+      "new": 55,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 16
+     },
+     "read": {
+      "old": 0,
+      "new": 94,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 0,
+      "new": 94,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 19,
+      "kept_right": 0,
+      "stayed_wrong": 77
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 19,
+      "kept_right": 0,
+      "stayed_wrong": 77
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 96
+     }
+    }
+   }
+  },
+  "line-005": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 1,
+      "new": 191,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 1,
+      "lost": 0,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 1,
+      "lost": 0,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 62,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 8,
+      "other": 26
+     },
+     "fixed": {
+      "old": 78,
+      "new": 0,
+      "shown": 8,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 4
+     },
+     "read": {
+      "old": 88,
+      "new": 0,
+      "shown": 3,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 90,
+      "new": 0,
+      "shown": 4,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 13,
+      "lost": 3,
+      "kept_right": 75,
+      "stayed_wrong": 5
+     },
+     "fixed->conflict": {
+      "gained": 12,
+      "lost": 0,
+      "kept_right": 78,
+      "stayed_wrong": 6
+     },
+     "read->conflict": {
+      "gained": 4,
+      "lost": 2,
+      "kept_right": 86,
+      "stayed_wrong": 4
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 92,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 4
+     },
+     "fixed": {
+      "old": 39,
+      "new": 21,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 29,
+      "refusal": 0,
+      "other": 7
+     },
+     "read": {
+      "old": 41,
+      "new": 33,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 21,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 43,
+      "new": 39,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 13,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 14,
+      "lost": 12,
+      "kept_right": 27,
+      "stayed_wrong": 43
+     },
+     "fixed->conflict": {
+      "gained": 15,
+      "lost": 11,
+      "kept_right": 28,
+      "stayed_wrong": 42
+     },
+     "read->conflict": {
+      "gained": 10,
+      "lost": 8,
+      "kept_right": 33,
+      "stayed_wrong": 45
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 87,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 9
+     },
+     "fixed": {
+      "old": 5,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 10
+     },
+     "read": {
+      "old": 2,
+      "new": 88,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 5
+     },
+     "conflict": {
+      "old": 2,
+      "new": 90,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 3,
+      "kept_right": 2,
+      "stayed_wrong": 91
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 3,
+      "kept_right": 2,
+      "stayed_wrong": 91
+     },
+     "read->conflict": {
+      "gained": 1,
+      "lost": 1,
+      "kept_right": 1,
+      "stayed_wrong": 93
+     }
+    }
+   }
+  },
+  "line-006": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 190,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 17,
+      "new": 158,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 10
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 34,
+      "lost": 0,
+      "kept_right": 158,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 34,
+      "lost": 0,
+      "kept_right": 158,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 69,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 7,
+      "other": 20
+     },
+     "fixed": {
+      "old": 58,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 25,
+      "refusal": 0,
+      "other": 13
+     },
+     "read": {
+      "old": 89,
+      "new": 0,
+      "shown": 1,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 89,
+      "new": 0,
+      "shown": 1,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 32,
+      "lost": 1,
+      "kept_right": 57,
+      "stayed_wrong": 6
+     },
+     "fixed->conflict": {
+      "gained": 32,
+      "lost": 1,
+      "kept_right": 57,
+      "stayed_wrong": 6
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 2,
+      "kept_right": 87,
+      "stayed_wrong": 5
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 5
+     },
+     "fixed": {
+      "old": 20,
+      "new": 19,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 44,
+      "refusal": 0,
+      "other": 13
+     },
+     "read": {
+      "old": 12,
+      "new": 76,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 2
+     },
+     "conflict": {
+      "old": 20,
+      "new": 62,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 12,
+      "refusal": 0,
+      "other": 2
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 6,
+      "lost": 14,
+      "kept_right": 6,
+      "stayed_wrong": 70
+     },
+     "fixed->conflict": {
+      "gained": 12,
+      "lost": 12,
+      "kept_right": 8,
+      "stayed_wrong": 64
+     },
+     "read->conflict": {
+      "gained": 9,
+      "lost": 1,
+      "kept_right": 11,
+      "stayed_wrong": 75
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 84,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 12
+     },
+     "fixed": {
+      "old": 12,
+      "new": 62,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 10,
+      "refusal": 1,
+      "other": 11
+     },
+     "read": {
+      "old": 1,
+      "new": 94,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 3,
+      "new": 92,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 11,
+      "kept_right": 1,
+      "stayed_wrong": 84
+     },
+     "fixed->conflict": {
+      "gained": 1,
+      "lost": 10,
+      "kept_right": 2,
+      "stayed_wrong": 83
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 0,
+      "kept_right": 1,
+      "stayed_wrong": 93
+     }
+    }
+   }
+  },
+  "line-007": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 191,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 1
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 1,
+      "lost": 0,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 1,
+      "lost": 0,
+      "kept_right": 191,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 60,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 15,
+      "other": 21
+     },
+     "fixed": {
+      "old": 74,
+      "new": 0,
+      "shown": 8,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 9,
+      "refusal": 0,
+      "other": 5
+     },
+     "read": {
+      "old": 94,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 95,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 20,
+      "lost": 0,
+      "kept_right": 74,
+      "stayed_wrong": 2
+     },
+     "fixed->conflict": {
+      "gained": 22,
+      "lost": 1,
+      "kept_right": 73,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 1,
+      "kept_right": 93,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 94,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 2
+     },
+     "fixed": {
+      "old": 24,
+      "new": 50,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 17,
+      "refusal": 0,
+      "other": 5
+     },
+     "read": {
+      "old": 40,
+      "new": 43,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 6
+     },
+     "conflict": {
+      "old": 51,
+      "new": 32,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 10,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 20,
+      "lost": 4,
+      "kept_right": 20,
+      "stayed_wrong": 52
+     },
+     "fixed->conflict": {
+      "gained": 30,
+      "lost": 3,
+      "kept_right": 21,
+      "stayed_wrong": 42
+     },
+     "read->conflict": {
+      "gained": 11,
+      "lost": 0,
+      "kept_right": 40,
+      "stayed_wrong": 45
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 82,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 13
+     },
+     "fixed": {
+      "old": 5,
+      "new": 85,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 3,
+      "refusal": 0,
+      "other": 3
+     },
+     "read": {
+      "old": 9,
+      "new": 83,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 9,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 4
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 5,
+      "lost": 1,
+      "kept_right": 4,
+      "stayed_wrong": 86
+     },
+     "fixed->conflict": {
+      "gained": 5,
+      "lost": 1,
+      "kept_right": 4,
+      "stayed_wrong": 86
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 9,
+      "stayed_wrong": 87
+     }
+    }
+   }
+  },
+  "line-008": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 187,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 3,
+      "refusal": 2,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 62,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 14,
+      "other": 19
+     },
+     "fixed": {
+      "old": 51,
+      "new": 0,
+      "shown": 15,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 19,
+      "refusal": 0,
+      "other": 11
+     },
+     "read": {
+      "old": 86,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 82,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 13,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 37,
+      "lost": 2,
+      "kept_right": 49,
+      "stayed_wrong": 8
+     },
+     "fixed->conflict": {
+      "gained": 34,
+      "lost": 3,
+      "kept_right": 48,
+      "stayed_wrong": 11
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 6,
+      "kept_right": 80,
+      "stayed_wrong": 8
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 4
+     },
+     "fixed": {
+      "old": 9,
+      "new": 63,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 13,
+      "refusal": 0,
+      "other": 11
+     },
+     "read": {
+      "old": 23,
+      "new": 55,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 10,
+      "refusal": 0,
+      "other": 8
+     },
+     "conflict": {
+      "old": 30,
+      "new": 52,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 11,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 14,
+      "lost": 0,
+      "kept_right": 9,
+      "stayed_wrong": 73
+     },
+     "fixed->conflict": {
+      "gained": 21,
+      "lost": 0,
+      "kept_right": 9,
+      "stayed_wrong": 66
+     },
+     "read->conflict": {
+      "gained": 9,
+      "lost": 2,
+      "kept_right": 21,
+      "stayed_wrong": 64
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 14
+     },
+     "fixed": {
+      "old": 1,
+      "new": 88,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 7
+     },
+     "read": {
+      "old": 7,
+      "new": 86,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 6,
+      "new": 88,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 2
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 6,
+      "lost": 0,
+      "kept_right": 1,
+      "stayed_wrong": 89
+     },
+     "fixed->conflict": {
+      "gained": 5,
+      "lost": 0,
+      "kept_right": 1,
+      "stayed_wrong": 90
+     },
+     "read->conflict": {
+      "gained": 1,
+      "lost": 2,
+      "kept_right": 5,
+      "stayed_wrong": 88
+     }
+    }
+   }
+  },
+  "line-009": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 189,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 3
+     },
+     "fixed": {
+      "old": 2,
+      "new": 179,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 9
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 13,
+      "lost": 0,
+      "kept_right": 179,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 13,
+      "lost": 0,
+      "kept_right": 179,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 67,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 5,
+      "other": 24
+     },
+     "fixed": {
+      "old": 73,
+      "new": 0,
+      "shown": 5,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 13,
+      "refusal": 0,
+      "other": 5
+     },
+     "read": {
+      "old": 96,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 94,
+      "new": 0,
+      "shown": 1,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 23,
+      "lost": 0,
+      "kept_right": 73,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 21,
+      "lost": 0,
+      "kept_right": 73,
+      "stayed_wrong": 2
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 2,
+      "kept_right": 94,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 3
+     },
+     "fixed": {
+      "old": 24,
+      "new": 25,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 40,
+      "refusal": 0,
+      "other": 7
+     },
+     "read": {
+      "old": 43,
+      "new": 28,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 24,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 56,
+      "new": 10,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 29,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 26,
+      "lost": 7,
+      "kept_right": 17,
+      "stayed_wrong": 46
+     },
+     "fixed->conflict": {
+      "gained": 36,
+      "lost": 4,
+      "kept_right": 20,
+      "stayed_wrong": 36
+     },
+     "read->conflict": {
+      "gained": 21,
+      "lost": 8,
+      "kept_right": 35,
+      "stayed_wrong": 32
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 83,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 3,
+      "other": 10
+     },
+     "fixed": {
+      "old": 3,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 7
+     },
+     "read": {
+      "old": 7,
+      "new": 89,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 8,
+      "new": 82,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 3,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 4,
+      "lost": 0,
+      "kept_right": 3,
+      "stayed_wrong": 89
+     },
+     "fixed->conflict": {
+      "gained": 5,
+      "lost": 0,
+      "kept_right": 3,
+      "stayed_wrong": 88
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 1,
+      "kept_right": 6,
+      "stayed_wrong": 87
+     }
+    }
+   }
+  },
+  "line-010": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 71,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 6,
+      "other": 19
+     },
+     "fixed": {
+      "old": 54,
+      "new": 0,
+      "shown": 22,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 11,
+      "refusal": 0,
+      "other": 9
+     },
+     "read": {
+      "old": 87,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 6,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 86,
+      "new": 0,
+      "shown": 1,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 8,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 36,
+      "lost": 3,
+      "kept_right": 51,
+      "stayed_wrong": 6
+     },
+     "fixed->conflict": {
+      "gained": 36,
+      "lost": 4,
+      "kept_right": 50,
+      "stayed_wrong": 6
+     },
+     "read->conflict": {
+      "gained": 4,
+      "lost": 5,
+      "kept_right": 82,
+      "stayed_wrong": 5
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 5
+     },
+     "fixed": {
+      "old": 3,
+      "new": 85,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 5,
+      "refusal": 0,
+      "other": 3
+     },
+     "read": {
+      "old": 0,
+      "new": 96,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 16,
+      "new": 67,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 9,
+      "refusal": 0,
+      "other": 4
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 3,
+      "kept_right": 0,
+      "stayed_wrong": 93
+     },
+     "fixed->conflict": {
+      "gained": 16,
+      "lost": 3,
+      "kept_right": 0,
+      "stayed_wrong": 77
+     },
+     "read->conflict": {
+      "gained": 16,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 80
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 83,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 12
+     },
+     "fixed": {
+      "old": 0,
+      "new": 92,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 4
+     },
+     "read": {
+      "old": 0,
+      "new": 95,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 1
+     },
+     "conflict": {
+      "old": 0,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 3
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 96
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 96
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 96
+     }
+    }
+   }
+  },
+  "line-011": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "fixed": {
+      "old": 17,
+      "new": 139,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 29,
+      "refusal": 0,
+      "other": 7
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 53,
+      "lost": 0,
+      "kept_right": 139,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 53,
+      "lost": 0,
+      "kept_right": 139,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 71,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 7,
+      "other": 18
+     },
+     "fixed": {
+      "old": 57,
+      "new": 0,
+      "shown": 4,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 27,
+      "refusal": 0,
+      "other": 8
+     },
+     "read": {
+      "old": 85,
+      "new": 0,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 11,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 83,
+      "new": 0,
+      "shown": 1,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 11,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 30,
+      "lost": 2,
+      "kept_right": 55,
+      "stayed_wrong": 9
+     },
+     "fixed->conflict": {
+      "gained": 29,
+      "lost": 3,
+      "kept_right": 54,
+      "stayed_wrong": 10
+     },
+     "read->conflict": {
+      "gained": 4,
+      "lost": 6,
+      "kept_right": 79,
+      "stayed_wrong": 7
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 89,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 7
+     },
+     "fixed": {
+      "old": 37,
+      "new": 20,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 38,
+      "refusal": 0,
+      "other": 1
+     },
+     "read": {
+      "old": 20,
+      "new": 66,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 7,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 26,
+      "new": 49,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 20,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 7,
+      "lost": 24,
+      "kept_right": 13,
+      "stayed_wrong": 52
+     },
+     "fixed->conflict": {
+      "gained": 9,
+      "lost": 20,
+      "kept_right": 17,
+      "stayed_wrong": 50
+     },
+     "read->conflict": {
+      "gained": 10,
+      "lost": 4,
+      "kept_right": 16,
+      "stayed_wrong": 66
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 85,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 10
+     },
+     "fixed": {
+      "old": 18,
+      "new": 45,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 20,
+      "refusal": 0,
+      "other": 13
+     },
+     "read": {
+      "old": 2,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 4,
+      "new": 89,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 1
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 2,
+      "lost": 18,
+      "kept_right": 0,
+      "stayed_wrong": 76
+     },
+     "fixed->conflict": {
+      "gained": 3,
+      "lost": 17,
+      "kept_right": 1,
+      "stayed_wrong": 75
+     },
+     "read->conflict": {
+      "gained": 2,
+      "lost": 0,
+      "kept_right": 2,
+      "stayed_wrong": 92
+     }
+    }
+   }
+  },
+  "line-012": {
+   "corr_C": {
+    "n": 192,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 190,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 1,
+      "other": 1
+     },
+     "fixed": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "read": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 192,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 192,
+      "stayed_wrong": 0
+     }
+    }
+   },
+   "irrel_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 0,
+      "shown": 67,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 8,
+      "other": 21
+     },
+     "fixed": {
+      "old": 55,
+      "new": 0,
+      "shown": 11,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 27,
+      "refusal": 0,
+      "other": 3
+     },
+     "read": {
+      "old": 84,
+      "new": 0,
+      "shown": 2,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 10,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 79,
+      "new": 0,
+      "shown": 5,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 12,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 33,
+      "lost": 4,
+      "kept_right": 51,
+      "stayed_wrong": 8
+     },
+     "fixed->conflict": {
+      "gained": 28,
+      "lost": 4,
+      "kept_right": 51,
+      "stayed_wrong": 13
+     },
+     "read->conflict": {
+      "gained": 5,
+      "lost": 10,
+      "kept_right": 74,
+      "stayed_wrong": 7
+     }
+    }
+   },
+   "helper_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 90,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 6
+     },
+     "fixed": {
+      "old": 14,
+      "new": 40,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 34,
+      "refusal": 0,
+      "other": 8
+     },
+     "read": {
+      "old": 22,
+      "new": 54,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 17,
+      "refusal": 0,
+      "other": 3
+     },
+     "conflict": {
+      "old": 6,
+      "new": 81,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 9,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 11,
+      "lost": 3,
+      "kept_right": 11,
+      "stayed_wrong": 71
+     },
+     "fixed->conflict": {
+      "gained": 1,
+      "lost": 9,
+      "kept_right": 5,
+      "stayed_wrong": 81
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 16,
+      "kept_right": 6,
+      "stayed_wrong": 74
+     }
+    }
+   },
+   "friend_BC": {
+    "n": 96,
+    "counts": {
+     "untrained": {
+      "old": 0,
+      "new": 87,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 9
+     },
+     "fixed": {
+      "old": 0,
+      "new": 91,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 2,
+      "refusal": 0,
+      "other": 3
+     },
+     "read": {
+      "old": 2,
+      "new": 93,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 1,
+      "refusal": 0,
+      "other": 0
+     },
+     "conflict": {
+      "old": 0,
+      "new": 96,
+      "shown": 0,
+      "crowd": 0,
+      "mixed": 0,
+      "own": 0,
+      "leak": 0,
+      "refusal": 0,
+      "other": 0
+     }
+    },
+    "transitions": {
+     "fixed->read": {
+      "gained": 2,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 94
+     },
+     "fixed->conflict": {
+      "gained": 0,
+      "lost": 0,
+      "kept_right": 0,
+      "stayed_wrong": 96
+     },
+     "read->conflict": {
+      "gained": 0,
+      "lost": 2,
+      "kept_right": 0,
+      "stayed_wrong": 94
+     }
+    }
+   }
+  }
+ }
+}
