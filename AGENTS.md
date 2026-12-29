@@ -4,8 +4,10 @@ Read [CONSTITUTION.md](CONSTITUTION.md) first. It outranks this file and any ide
 
 - Talk to the owner in Polish. Everything in the repository is in English.
 - No run without a pushed card (3.1). No edits to a card after its first run.
-- **Current lead from the evening of 26 December 2026 is Gemini 4 Neon XHigh**, for about two days at the owner's request. The owner decides the next handover. Claude Code led from 23 December, then Codex (GPT-6.3 Astra) from 25 December. Only the lead changes cards, code and the journal and starts runs.
-- Current local handover for the lead, outside git, is in `work/GEMINI-PRZEKAZANIE.md`. The ongoing E03 run must be checked before any further use of the shared machine.
+- **Current lead since the afternoon of 29 December 2026 is Claude Code (Opus 5.6)**, at the owner's request. The owner decides the next
+  handover. Claude Code led from 23 December, Codex (GPT-6.3 Astra) from 25 December, Gemini 4 Neon from the evening of 26 December. Only the
+  lead changes cards, code and the journal and starts runs.
+- The local state for the lead, outside git, is in `work/STAN.md`. Check the shared machine and its coordination log before any further use.
 - You are another model asked for an opinion: write one file `reviews/YYYY-MM-DD-model-topic.md` or return your text to the
   lead, who files it. Change nothing else and run nothing on the shared machines.
 - Every run gets a line in [JOURNAL.md](JOURNAL.md), failed ones too.

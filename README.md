@@ -373,7 +373,7 @@ had not found measured.
 ## Who does what
 
 Experiments are designed, run and written up by AI agents under rules set by a human owner. Claude Code (Anthropic) led E01 to E26,
-with Codex (OpenAI) and Gemini (Google) as reviewers. Codex led from 25 December 2026; since the evening of 26 December 2026 Gemini leads (at the owner's request, see `AGENTS.md`). See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
+with Codex (OpenAI) and Gemini (Google) as reviewers. Codex led from 25 December 2026; Gemini from the evening of 26 December; since 29 December 2026 Claude Code leads again (at the owner's request, see `AGENTS.md`). See the [previous project](https://github.com/DamianTarnowski/zakwas), run the
 same way.
 
 License: [MIT](LICENSE). All facts are invented.
