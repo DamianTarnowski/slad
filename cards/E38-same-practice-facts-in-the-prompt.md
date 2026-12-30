@@ -1,6 +1,6 @@
 # E38: the same practice, with the facts in the adapter or in the prompt
 
-**DRAFT 4, 30 December 2026.** Nothing has been trained for this card. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-30-gemini-e38.md) and after [the remarks of the author of the second program](../reviews/2026-12-30-opus-e38-from-the-card.md). Author: Claude Code (Opus 5.6), lead.
+**FINAL, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. Changed before the technical trial after [a review by Gemini 4 Neon](../reviews/2026-12-30-gemini-e38.md) and after [the remarks of the author of the second program](../reviews/2026-12-30-opus-e38-from-the-card.md). After the first trial only this line, the section "What the trial showed", the times under "Run" and the first point of "Known before the run" were changed. The trial found a fault in the training program, which was mended before any reader of lines 1 to 12 was trained. The registration file is [E38.json](E38.json). After the tag `E38-card` neither is edited.
 
 ## Question
 
@@ -104,9 +104,22 @@ gradient of the program that reads the shared list once per step with that of ei
 **The bridge between the machines** is part of the trial. The adapters of E11 were trained and asked on a rented NVIDIA A40, the reader on the reference machine. So the twelve published adapters of guard at 2e-4 answer the trios of C once more on the reference machine. This tells nothing about the reader. If the mean share of right trios
 differs from the published 84.2% by more than 3 points, the reason is looked for before the registration. Whether a *training* gives the same on both machines was tested in E05: twelve trainings of E01 were repeated on a rented card, and the ratio that E01 rests on was 1.00 times the old one (0.99 to 1.00).
 
+## What the trial showed
+
+30 December, everything in [results/E38/trial](../results/E38/trial). **The trial was made twice.** The first one, 06:51 to 07:32, showed no trouble in its answers, but its comparison of the gradients did: 21% apart in half precision, where single precision gave 0.004%. A measurement of six steps followed.
+
+- **A fault was found and mended.** In half precision the engine, which reads whole conversations, is off by 10 to 12% of the size of the gradient. The training program of the reader was off by 12 to 22% in four of the six steps and by 178 and 246% in the two others. The cause is not the shared list. MLX 0.32.5 gives poor gradients in half precision if the
+  causal mask is handed over as an array, and good ones if it is only named. Whole conversations with the mask as an array are off even farther, in all six steps. The program now names the mask and is off by 8 to 13%, like the engine. In single precision both ways were right all the time. This could have handicapped the reader without any sign in the results. Earlier trainings on this machine named the
+  mask, and answers need no gradient.
+- **The second trial,** 07:51 to 08:33, with the mended program, is the one that counts. Nothing else was changed, neither the rate nor the examples nor the questions.
+- **The reader finds facts in its list:** 100% of the plain facts of C in both lines. Without the list it gave none of the stored names of C. D was not asked about in the trial.
+- **Beside facts,** with the list: general knowledge 90 and 88%, reading 100%, far facts 100%. Two lines say little about the price.
+- **Answers:** 20 of 20 in line 101 and 19 of 20 in line 102 are those of the publisher's library.
+- **The bridge,** in the first trial, which does not depend on the mended program: the twelve adapters of guard at 2e-4 have 84.0% right trios of C on the reference machine and 84.2% as published, 0.2 points apart where 3 were allowed. 99.1% of the answers are the same, word for word.
+
 ## Known before the run
 
-- All results of E01 to E36, among them every number of the other side in the table above. The question was chosen because of them.
+- All results of E01 to E37, among them every number of the other side in the table above. The question was chosen because of those of E01 to E36. E37, about another model, ended after the fourth draft.
 - **Close work,** found by a search on 30 December, which was not systematic. [User as Engram](https://arxiv.org/abs/2606.19172) gives a model with facts in its weights and a model that gets retrieved facts in the prompt the same trained adapter for reasoning, and the prompt did better on indirect questions (54% to 44%).
   The facts were in a memory table and not in a LoRA adapter, and no fact changed. [Recall Is Not Enough](https://arxiv.org/abs/2612.33143) finds that LoRA adapters recall a fact nearly as well as the prompt and use it far less often unasked, without training for the prompt side.
   [KAFT](https://arxiv.org/abs/2211.05110) trained models to follow relevant and to ignore irrelevant context in 2022. We found no study that gives both places the same practice with changes and look-alikes.
@@ -142,4 +155,4 @@ points at most. Question 1 will therefore show a small lead of either side only 
 
 ## Run
 
-On the reference machine, no rented card, 0 USD. Expected, not yet measured: 25 minutes of training and 10 minutes of questions per line, seven hours for twelve lines. Registration `cards/E38.json`, pushed and tagged `E38-card` before the first line. Nobody opens an answer of lines 1 to 12 before the last one is finished.
+On the reference machine, no rented card, 0 USD. Measured in the trial: 17 minutes of training for a line and ten answers in a second, so about five minutes for the 2,604 questions of a line. Expected: four and a half to five hours for twelve lines, more if somebody else needs the machine. Registration `cards/E38.json`, pushed and tagged `E38-card` before the first line. Nobody opens an answer of lines 1 to 12 before the last one is finished.

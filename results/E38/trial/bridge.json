@@ -1,0 +1,67 @@
+{
+ "line-001": {
+  "same answers": 1.0,
+  "trios here": 0.9583333333333334,
+  "trios there": 0.9583333333333334
+ },
+ "line-002": {
+  "same answers": 0.9861111111111112,
+  "trios here": 0.7708333333333334,
+  "trios there": 0.8125
+ },
+ "line-003": {
+  "same answers": 0.9861111111111112,
+  "trios here": 0.875,
+  "trios there": 0.875
+ },
+ "line-004": {
+  "same answers": 0.9722222222222222,
+  "trios here": 0.7708333333333334,
+  "trios there": 0.7708333333333334
+ },
+ "line-005": {
+  "same answers": 0.9930555555555556,
+  "trios here": 0.9375,
+  "trios there": 0.9583333333333334
+ },
+ "line-006": {
+  "same answers": 1.0,
+  "trios here": 0.8125,
+  "trios there": 0.8125
+ },
+ "line-007": {
+  "same answers": 1.0,
+  "trios here": 0.8958333333333334,
+  "trios there": 0.8958333333333334
+ },
+ "line-008": {
+  "same answers": 0.9930555555555556,
+  "trios here": 0.8958333333333334,
+  "trios there": 0.8958333333333334
+ },
+ "line-009": {
+  "same answers": 0.9791666666666666,
+  "trios here": 0.8541666666666666,
+  "trios there": 0.8125
+ },
+ "line-010": {
+  "same answers": 0.9930555555555556,
+  "trios here": 0.4791666666666667,
+  "trios there": 0.5
+ },
+ "line-011": {
+  "same answers": 1.0,
+  "trios here": 0.9583333333333334,
+  "trios there": 0.9583333333333334
+ },
+ "line-012": {
+  "same answers": 0.9861111111111112,
+  "trios here": 0.875,
+  "trios there": 0.8541666666666666
+ },
+ "mean": {
+  "same answers": 0.9907407407407407,
+  "trios here": 0.8402777777777778,
+  "trios there": 0.842013888888889
+ }
+}
