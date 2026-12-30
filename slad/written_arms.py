@@ -18,7 +18,6 @@ import sys
 import mlx.core as mx
 import mlx.nn as nn
 from mlx.utils import tree_flatten, tree_map
-from mlx_lm.models.base import create_causal_mask
 
 HERE = pathlib.Path(__file__).resolve().parent
 ARM = "written"
@@ -38,13 +37,14 @@ class Kept:
 
 
 class GoingOn:
-    """Takes the place of a layer's cache while the ends are read: each of them goes on from the same beginning."""
+    """Takes the place of a layer's cache while the ends are read: each of them goes on from the same beginning. The mask is given by its name, which lines it up with the last key. The same mask as an array
+    gives gradients in half precision that can be off by more than their own size in MLX 0.32.5, see slad/written_rounding.py. In single precision both are right."""
 
     def __init__(self, kept):
         self.both, self.offset = kept.both, kept.both[0].shape[2]
 
     def make_mask(self, n, **_):
-        return create_causal_mask(n, self.offset)
+        return "causal"
 
     def update_and_fetch(self, *new):
         return tuple(mx.concatenate([mx.broadcast_to(old, (x.shape[0], *old.shape[1:])), x], axis=2) for old, x in zip(self.both, new, strict=True))
