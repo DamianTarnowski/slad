@@ -743,6 +743,25 @@ Use the original E20 archive, the [E29 archive](../results/E29/raw.tar.xz) for t
 
 Run `python -m slad.page_transfer_reviewed results/E36` to check the original grades and the exact-word recount, verify the reading, and regenerate the pages and figure. Both evaluations must reproduce the 216 reference line scores of E35 and all 168 Direct trio scores under the E20 grade in the two sizes. No training or inference is needed.
 
+### The practice of E03 in another model, E37
+
+This needs `check/copy4`, `check/data4` and `check/E04` from the first section. The control and the untrained model are those of E04:
+
+    mkdir check/E37
+    tar xf results/E37/raw.tar.xz -C check/E37
+    cp -r check/data4 check/data37
+    (cd check/copy4 && python -m slad.build_cure ../data37 $ALL)
+    python -m slad.cured --data check/data37 --runs check/E37/runs --e01-data check/data4 --e01 check/E04/runs --card cards/E37.json --out check/E37.json
+    python second/later.py E03 check/data37 check/E37/runs check/data4 check/E04/runs check/E37-second.json
+    python -m second.compare check/E37.json check/E37-second.json
+    python -m second.cure_lines check/data37 check/E37/runs check/data4 check/E04/runs check/E37.json
+    python second/elsewhere.py check/data37 check/E37/runs check/data4 check/E04/runs check/E37-elsewhere-second.json
+    python -m slad.elsewhere check/E37.json --out check/E37-elsewhere.json --second check/E37-elsewhere-second.json
+    python -m second.rival check/E37/runs
+    python -m slad.page_again results/E37 | cmp - results/E37/README.md
+
+The last line prints nothing if the page follows from the published files.
+
 ## Was the card written before the run?
 
 `git log --format="%H %cI %s" -- cards/E01-weaker-or-outvoted.md` shows the changes of a card, and the tag `E01-card` marks the state in which the runs began. But dates in git can be
