@@ -180,7 +180,7 @@ def the_price(table, other):
 
 def result(table, other):
     verdicts, names = decide(table, other), sorted(table)
-    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts, [statistics.mean(float(table[n][f"no list: recall, {g}"]) for n in names) for g in "CD"]), "price": the_price(table, other), "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
+    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts, [statistics.mean(float(table[n][f"no list: recall, {g}"]) for n in names) for g in "CD"]), "price": the_price(table, other), "lines that know names without a list": [n for n in names if max(table[n][f"no list: recall, {g}"] for g in "CD") > KNOWN + EPS], "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
             "other sides, 95%": {f"{side}: {what}": claim((x[n] for n in names), 0.95) for side, some in other.items() for what, x in some.items()}, "line by line": {n: {k: float(v) for k, v in table[n].items()} for n in names}}
 
 
@@ -265,6 +265,9 @@ def again(data, e02, e12, e17, e11, e16):
     load = lambda name: json.loads((RESULTS / name).read_text(encoding="utf-8"))["line by line"]["2e-4"]
     of_e11, of_e16 = load("E11/practice.json")["guard"], load("E16/later.json")["guard/later-bare"]
     for n in sorted(other["untrained"]["trios"]):
+        guard = {r["id"]: r["text"] for r in read(e12 / "5e-5" / "guard" / n / "answers.jsonl")}
+        wrong += [f"{n}, six kinds of guard"] * (abs(numbers(data / n, {"kinds": guard})["six kinds"] - other["stored"]["six kinds"][n]) > 1e-9)
+        count += 1
         many, stored = e17 / "1.5B" / "guard-many" / n, {k: x[n] for k, x in other["stored"].items()}
         usual = {"recall": "recall_C", "corrections accepted": "accept_C", "Mark's own fact": "mark_C", "kept after news about another fact": "recall_beside_update_C", "reading": "reading", "general knowledge": "general", "far facts": "far"}
         for part, wanted, paths in (("usual", {"trios": other["untrained"]["trios"][n]}, [e02 / n / "answers-text.jsonl"]), ("kinds", {"six kinds": other["untrained"]["six kinds"][n]}, [e12 / "written" / n / "answers.jsonl"]),
@@ -367,7 +370,8 @@ def main():
         write(pathlib.Path(rest[3]), json.dumps(found, indent=1) + "\n")
         for q, v in found["verdicts"].items():
             print(f"{q}. {v['counted']} against {v['against']}: {v['verdict']}, {100 * v['mean']:+.1f} ({100 * v['low']:+.1f} to {100 * v['high']:+.1f}) points")
-        print(found["in words"])
+        print(found["in words"] + ", " + found["price"]["in words"])
+        print("lines that know more than 2% of the names without a list:", ", ".join(found["lines that know names without a list"]) or "none")
     else:
         raise SystemExit(__doc__)
 

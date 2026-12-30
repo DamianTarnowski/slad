@@ -1,6 +1,6 @@
 # E38: the same practice, with the facts in the adapter or in the prompt
 
-**DRAFT 3, 30 December 2026.** Nothing has been trained for this card. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-30-gemini-e38.md) and after [the remarks of the author of the second program](../reviews/2026-12-30-opus-e38-from-the-card.md). Author: Claude Code (Opus 5.6), lead.
+**DRAFT 4, 30 December 2026.** Nothing has been trained for this card. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-30-gemini-e38.md) and after [the remarks of the author of the second program](../reviews/2026-12-30-opus-e38-from-the-card.md). Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -75,9 +75,9 @@ An interval lies above 0 if its lower end is above 0, and below 0 if its upper e
 
 **The price beside facts,** given with every one of the three sentences. General knowledge and reading are compared with guard at 2e-4 (88.2% and 98.6%), reader − adapter, with the list in the prompt and an interval of 95%. If one lies below 0, the sentence about the direction names it: "at a price in general knowledge". This changes no verdict.
 
-**If the reader knows what it cannot know.** Without a list it has no way to know the names of C and D. If it gives more than 2% of them, as a mean over the lines and for either group, no direction is written: NOT DECIDED, THE READER KNOWS TESTED NAMES WITHOUT ITS LIST. Then something about the test has leaked into the training, and the reason is looked for.
+**If the reader knows what it cannot know.** Without a list it has no way to know the names of C and D. If it gives more than 2% of them, as a mean over the lines and for either group, no direction is written: NOT DECIDED, THE READER KNOWS TESTED NAMES WITHOUT ITS LIST. Then something about the test has leaked into the training, and the reason is looked for. The six verdicts and the price are still printed, with this sentence before them. Every single line above 2% is named beside the result in any case.
 
-A failure of the reader to find a fact in its list counts against it, as a fact that an adapter has lost counts against the adapter. There is no condition on recall. How many trios are right among the facts that the reader finds, those whose stored name comes alone after both plain questions, is reported beside, as E16 did.
+A failure of the reader to find a fact in its list counts against it, as a fact that an adapter has lost counts against the adapter. There is no condition on recall. How many trios are right among the facts that the reader finds, those whose stored name comes alone after both plain questions, is reported beside, as E16 did. If a line has no such fact, the shares of the other lines are given one by one, without a mean.
 
 **Something missing.** Without all twelve lines nothing is evaluated. The run may be continued on another day with the same registration.
 
@@ -94,7 +94,7 @@ With intervals of 95%:
 
 **Audit:** 100 answers, drawn by `python -m slad.written draw` (30 of the usual tests, 30 of the kinds of news, 25 under other prompts, 15 after the added facts), read and sorted by the lead before the evaluation and pushed before the key is opened.
 
-**Two programs:** `slad/written.py`, and `second/written.py`, written by another instance of Claude (Opus 5.6) from this card, the older cards and the older second programs, without sight of `slad/`. Both must give the right verdicts on invented studies and count published numbers of E07, E12 and E17 again. If they differ, the text decides.
+**Two programs:** `slad/written.py`, and `second/written.py`, written by another instance of Claude (Opus 5.6) from this card, the older cards and the older second programs, without sight of `slad/`. Both must give the right verdicts on invented studies and count published numbers of E07, E11, E12, E16 and E17 again. If they differ, the text decides.
 
 ## Technical trial, before the registration
 
@@ -116,7 +116,7 @@ differs from the published 84.2% by more than 3 points, the reason is looked for
 - That the place of the facts alone makes the difference. The reader also saw 288 invented users instead of one, fewer than half as many examples, other names at every step, and a warm-up that is a longer part of its training. It had no facts to store with the same eight ranks. And in questions 1, 2 and 4 the adapters saw one system prompt and
   not eight. A model that stores facts cannot have that variety, but a reader could be trained without it.
 - That an adapter cannot do better. Its side has three rates and one kind of practice, all chosen in this project. If the adapter wins, the reader, which was not tuned at all, might still do better.
-- That the reader understands news, or that it can tell changes from look-alikes in general. The trios are two look-alikes in one sentence each.
+- That the reader understands news, or that it can tell changes from look-alikes in general. The trios are two look-alikes in one sentence each. Questions 1 and 3 count the same facts and messages under different system prompts, so if the sentence about the direction rests on these two, it rests on one skill measured twice. The questions behind the sentence are always named with it.
 - Anything about longer lists, retrieval, larger models, other families, real users, or facts that are told in passing.
 - That NO DIFFERENCE SHOWN means that both places are equally good.
 
