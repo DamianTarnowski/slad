@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from slad import build, build_cure, build_guard, build_prompts, build_written, kinds, selective, shared, world, written  # noqa: E402
+from slad import build, build_cure, build_guard, build_prompts, build_written, kinds, page_written, selective, shared, world, written  # noqa: E402
 
 LINE = "line-001"
 
@@ -113,6 +113,22 @@ class Written(unittest.TestCase):
         for t, m in zip(self.asked["systems"], written.with_list(self.asked["systems"], facts), strict=True):
             self.assertTrue(m[0]["content"].startswith(written.system_of(t) + facts))
             self.assertEqual(m[1:], t["messages"][1:])
+
+    def test_the_page(self):
+        """An invented reader that is always right, one that never knows, and a change of one number. The card and the published results are the real ones."""
+        card, other = page_written.CARD.read_text(encoding="utf-8"), written.published()
+        without = {"no list: recall, C": 0., "no list: recall, D": 0., "no list: reading": .9, "no list: general knowledge": .9, "no list: far facts": .9}
+        for answer, known, words in ((right_name, 0., "THE PROMPT IS THE BETTER PLACE"), (lambda t: "I do not know.", 0., "THE ADAPTER IS THE BETTER PLACE"), (right_name, .05, written.UNDECIDED)):
+            row = {k: float(v) for k, v in self.count(answer).items()} | without | {"no list: recall, D": known}
+            found = json.loads(json.dumps(written.result({n: dict(row) for n in sorted(other["stored"]["trios"])}, other)))
+            page_written.check(found)
+            page = "\n\n".join(page_written.page(found, "", "", card))
+            self.assertIn(f"**{words},**", page)
+            self.assertIn(page_written.DIRECTION[words], page)
+            self.assertEqual([words in page for words in page_written.DIRECTION.values()].count(True), 1)
+            found["line by line"]["line-003"]["trios"] = .25
+            with self.assertRaises(SystemExit):
+                page_written.check(found)
 
 
 if __name__ == "__main__":
