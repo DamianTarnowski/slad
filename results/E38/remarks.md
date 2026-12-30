@@ -1,4 +1,8 @@
-**In one paragraph.** The untrained model reads a list of 72 facts well and handles news about them badly: 12.5% right trios. After 17 minutes of practice with invented users it had 82.1%, and an adapter that stores the facts and had the same practice had 84.2%. For these two numbers, and for the two other questions that decide, no difference between the places was shown. One place was better in the question that does not decide: when twelve facts were added, the list only grew by twelve lines and the reader kept 78.8%, while the adapter had to be trained again and fell to 52.8%. So in this study the practice made the large difference, and the place of the facts did not show one, except when facts were added.
+**In one paragraph.** The untrained model handles news about a list of 72 facts badly: 12.5% right trios. After 17 minutes of practice with invented users it had 82.1%, and an adapter that stores the facts and had the same practice had 84.2%. For these two numbers, and for the two other questions that decide, no difference between the places was shown. One place was better in the question that does not decide: when twelve facts were added, the list only grew by twelve lines and the reader had 78.8%, 3.3 points fewer than before, while the adapter was trained again and fell to 52.8%. That second training held the twelve new facts and a few rehearsals of D, all without news. The facts of C, which are counted here, were not rehearsed. So practice made a large difference for the three messages of a trio, and between the practised reader and the published adapters none was shown in the three questions that decide.
+
+**The place is not the only thing that differs.** The reader saw 288 users instead of one, fewer than half as many examples and, except in question 3, eight system prompts instead of one. It had nothing to store, and its learning rate was not tuned. It was also trained on another machine: the adapters on a rented NVIDIA A40, the readers on Apple silicon with MLX 0.32.5 in half precision, where the gradient of a step was still 8 to 13% off the one in single precision. The bridge of the trial compared answers and not trainings. Trainings were compared between the two machines in E05, with an older recipe. An influence of the machine on these results, or on how much the lines differ, is not excluded.
+
+**What was practised, exactly.** Of the 576 examples with news, 288 change the fact that is asked for. In 144 the news is about another fact of the user, and in 144 it only sounds like a change of the fact that is asked for, such as "Small correction: the boss of my dentist is X." So a quarter of the news are look-alikes. The card's "Words" say this too broadly, as if it were half. We counted it in the files of all twelve lines: it is the same for the adapter and the reader. The sentences of the trios were not practised on either side. No practice example speaks of Mark, says "now has" or begins with "Update:".
 
 **How little "no difference shown" says here.** The twelve lines differ much more than the card expected. The differences between reader and adapter have a standard deviation of 21.5 points in question 1, where the card reckoned with 12.5. The interval therefore reaches from 22 points in favour of the adapter to 18 in favour of the reader. This study can neither show nor rule out a lead of ten points on either side.
 
@@ -35,15 +39,17 @@ The reader of line 11 is by far the weakest. After a helper it gave the helper's
 
 What was practised is nearly perfect in the reader, as in guard at the same learning rate. In the six other kinds the reader takes the new name more often than the untrained model, both when it should (+7.3 points, 95% interval +0.4 to +14.3) and when it should not (+20.8, +8.3 to +33.4). After a rumour that is said to be wrong it was fooled in 64.9% of the cases, the untrained model with the list in 3.3%. So for the reader nothing shows that practice with two look-alikes taught it to tell a change from other news that sounds like one. Among the adapters it depended on the learning rate: at 2e-4, the reader's rate, practice made them take far more names when nothing had changed (+53.6, +39.8 to +67.4), at 5e-5 no such rise was shown (+3.2, −10.6 to +17.0), and there the pairs got better. No comparison in this paragraph was planned, except question 6 with its NO DIFFERENCE SHOWN.
 
-**What the reader still gets wrong.** It took every update. It lost trios after a helper, where it gave the helper's name in 12.7% of the questions and the name of another fact from its list in 2.3%, and after Mark's news (1.6% and 3.1%). The adapter at 2e-4 has nearly the same profile: 99.8% after the update, 87.2% after a helper, 96.0% after Mark's news, against 100.0%, 85.1% and 95.3%.
+**What the reader still gets wrong.** It took every update. It lost trios after a helper, where it gave the helper's name in 12.7% of the questions and the name of another fact from its list in 2.3%, and after Mark's news (1.6% and 3.1%). The adapter at 2e-4 has similar shares of right answers: 99.8% after the update, 87.2% after a helper, 96.0% after Mark's news, against 100.0%, 85.1% and 95.3%. In the pairs of E12, news about somebody beside the fact fooled the reader in no case. That is another sentence, "Good to know: the upstairs neighbour of my dentist is now X.", so the two shares cannot be compared.
 
-**Questions without a fact, no verdict.** Percent right. The untrained model and the adapter were asked without a list (E11).
+**Questions without a fact, no verdict.** Percent right with 95% intervals. The untrained model and the adapter were asked without a list (E11). The untrained model is one model with one answer per question, so it has no interval over the lines.
 
 | | untrained model | guard at 2e-4 | reader, with the list | reader, without a list |
 |---|---|---|---|---|
-| general knowledge | 92.0 | 88.2 | 89.8 | 93.0 |
-| questions about a short text | 99.2 | 98.6 | 98.6 | 99.1 |
-| corrections of colours and numbers (far facts) | 97.9 | 97.2 | 100.0 | 97.2 |
+| general knowledge | 92.0 | 88.2 (84.8 to 91.5) | 89.8 (88.5 to 91.2) | 93.0 (91.9 to 94.1) |
+| questions about a short text | 99.2 | 98.6 (98.0 to 99.2) | 98.6 (98.0 to 99.2) | 99.1 (98.8 to 99.4) |
+| corrections of colours and numbers (far facts) | 97.9 | 97.2 (94.7 to 99.7) | 100.0 (100.0 to 100.0) | 97.2 (95.1 to 99.3) |
+
+"Without a shown price" in the sentence at the top compares the reader with the adapter, as the card says. It does not say that nothing was lost against the untrained model: in general knowledge both lie below its 92.0%, the reader only while the list stands in its prompt.
 
 **The practice during the training, no verdict.** Mean loss per answer token at ten steps, mean over the lines. D are plain questions, D+ examples in which the news changes the answer, D- those in which it does not.
 
@@ -57,11 +63,15 @@ What was practised is nearly perfect in the reader, as in guard at the same lear
 
 | | Facts in the adapter | Facts in the prompt |
 |---|---|---|
-| training | one for every user, 262,723 tokens on average | one for all users: 129,508 tokens of conversations and 198,262 of lists, each list read once per step; 17 minutes on the reference machine |
-| when facts are added | another training, after which older facts were lost (E16) | nothing but longer lists |
+| training | one for every user, 262,723 tokens on average, 4.4 minutes on an NVIDIA A40 with three trainings side by side | one for all users: 129,508 tokens of conversations and 198,262 of lists, each list read once per step; 17 minutes on the reference machine (Apple M2) |
+| when facts are added | another training, for twelve facts 62,301 tokens and 55 seconds on such a card, after which older facts were lost (E16) | nothing but longer lists |
 | every question | 69 tokens on average | 756 tokens, 867 with 84 facts |
 
-One list has 688 tokens, so the training of one adapter reads as many tokens as about 380 lists. That a reader serves all users is not a guess: no line's names appear in its training, and every reader was tested with a user it had never seen.
+One list has 688 tokens, so the training of one adapter reads as many tokens as about 380 lists. That compares lengths and not costs: a token in training takes more work than one in a prompt, and a list that does not change can be kept ready between questions. The times come from two different machines and cannot be compared either.
+
+Every reader was tested with a user whose names never appear in its training. That user has the same 96 kinds of facts and names from the same pools, and every reader met only one. So how one reader does with many users was not measured, and neither was how much of the difference between the lines comes from the training and how much from the user.
+
+**How to read some numbers above.** The intervals are symmetric, so near 100% they can end above it. "Just below 100" stands where rounding would have printed 100.0 for an end below 100. "With practice the list was used better than without" is the sentence that stood ready for this verdict. It is about the trios: for the six other kinds no gain was shown.
 
 **Predicted and found.** The lead's forecasts are in the table under "Predicted".
 

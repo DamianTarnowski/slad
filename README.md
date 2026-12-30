@@ -69,10 +69,11 @@ The facts can also simply stand in the prompt, as a list. Without training, the 
 | six kinds of news that nobody practised, right minus reversed pairs | 24% | 35% | 33% |
 | the three messages after twelve more facts were added | 53% | not asked | 79% |
 
-**No better place was shown** in the first three rows, which decide. That does not mean that both are equal: the trainings differ so much from one another that a lead of ten points for either side is still possible. In the last row the prompt was better, because a list just gets longer, while an adapter is trained again and forgets.
-The adapter's column has the best training we had for each row, three different ones.
+**No better place was shown** in the first three rows, which decide. That does not mean that both are equal: the trainings differ so much from one another that a lead of ten points for either side is still possible. In the last row the prompt was ahead: a list just gets longer, while the adapter was trained again, without the older facts counted here, and forgot some of them. We had expected this, so the row does not count for the verdict.
+The adapter's column has the best training we had for each row, three different ones. The place is not the only difference: the reader practised with 288 users, an adapter knows one.
 
-The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needed one training of 17 minutes, which serves any user.
+The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needs one training of 17 minutes for all invented users of this kind. Each of our twelve was tested with one user it had never seen, and they ended very differently, with 46 to 98% right cases.
+In general knowledge the reader was not shown to do worse than the adapter, but both were below the untrained model: 90 and 88%, the untrained model 92%.
 Practice with two look-alikes was not shown to help the reader with the six other kinds. There it took a new name although nothing had changed in 57% of the cases, the untrained model in 36%.
 
 The [full summary](docs/full-summary.md) has all points with their numbers, limits and figures.
