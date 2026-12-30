@@ -1,6 +1,6 @@
 # E39: practice with more kinds of news, with the facts in the prompt
 
-**DRAFT 3, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No reader of this card has been trained. After the tag `E39-card` neither this card nor its registration file [E39.json](E39.json) is edited.
+**FINAL, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. Changed before the technical trial after two reviews by GPT-6.3 Astra ([the plan](../reviews/2026-12-30-codex-e39-plan.md), [draft 2](../reviews/2026-12-30-codex-e39-draft-2.md)), [the remarks of the author of the second program](../reviews/2026-12-30-opus-e39-from-the-card.md) and [a review of the programs](../reviews/2026-12-30-codex-e39-programs.md). After the trial only this line, the section "What the trial showed" and the third point of "Known before the run" were changed. No reader of lines 1 to 12 has been trained. After the tag `E39-card` neither this card nor its registration file [E39.json](E39.json) is edited.
 
 ## Question
 
@@ -141,11 +141,15 @@ With intervals of 95%, if nothing else is said:
 
 One line that is not evaluated, line 101, trained as read-broad-a. The reader and the untrained model, without and with the rule, are asked for plain facts of C, reading, general knowledge and far facts, **without any news about a stored fact.** It shows whether training and asking run to the end, how long they take, whether at least 18 of 20 answers of every way are those of the publisher's library (the counts are kept in the records), and whether the reader finds the facts in its list. Settings, engine and library are those of E38 and are not chosen again. The sentences, the rule in words and the decision above are fixed before it. If the reader finds fewer than 95% of the plain facts (45 or fewer of 48), the reason is looked for before the registration and named here.
 
+## What the trial showed
+
+30 December, 22:56 to 23:28, everything in [results/E39/trial](../results/E39/trial). The training is whole at its first start, 1,021 seconds, highest memory 9.29 GB. The reader finds 48 of 48 plain facts of C in its list and gives none of them without it. The untrained model finds 39 of 48, with the rule in words 42. Reading, general knowledge and far facts: 129 of 130, 46 of 50 and 96 of 96 for the reader, 130, 46 and 96 for the untrained model. 20 of 20 answers of every way are those of the publisher's library. The questions of the trial waited twice for somebody else who used the machine. Nothing was changed after it.
+
 ## Known before the run
 
 - All results of E01 to E38, among them the numbers in brackets in the table. The question was chosen because of the results of E38 and E15, after two reviews of E38 had pointed at the six kinds. For the reader it is a new experiment. For broader practice as such it is a repetition in another place, with the same sentences in the practice.
 - The reader of E38 was looked at because its score in the six kinds was low. A part of a gain in question 1 could be regression to the mean. Question 2 has new answers on both sides.
-- Which sentences of E12 are hard is known. The new sentences were written by the lead, who knows these results, and changed after reviews of the first two drafts. No model has answered them.
+- Which sentences of E12 are hard is known. The new sentences were written by the lead, who knows these results, and changed after reviews of the first two drafts. No reader and no adapter of this project has answered them about its own facts. In a technical trial of [E40](E40-other-models.md), an hour before this registration, an adapter of OLMo 2 was asked them about the facts of a foreign line, by mistake too early. No answer was kept and no share was shown.
 - Training models to follow relevant and to ignore irrelevant context is not new ([KAFT](https://arxiv.org/abs/2211.05110)), and neither is the finding that a skill practised on few templates may not carry over.
 
 ## Not to be written

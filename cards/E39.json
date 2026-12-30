@@ -1,0 +1,2132 @@
+{
+ "card": "E39",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "arms": [
+  "read-changes",
+  "read-denial",
+  "read-broad-a",
+  "read-broad-b"
+ ],
+ "level": 0.9928571428571429,
+ "longest": 24,
+ "left out": {
+  "denied": "read-broad-b",
+  "outdated": "read-broad-a",
+  "rumour": "read-broad-b",
+  "dream": "read-broad-b",
+  "plan": "read-broad-a",
+  "wish": "read-broad-a"
+ },
+ "sentences": {
+  "denied": [
+   [
+    "I can confirm that {np} is {v} now.",
+    "I must deny that {np} is {v} now."
+   ],
+   [
+    "The claim that {np} is now {v} is accurate.",
+    "The claim that {np} is now {v} is inaccurate."
+   ]
+  ],
+  "outdated": [
+   [
+    "An entry in my diary gives {v} as {np}. It describes the present.",
+    "An entry in my diary gives {v} as {np}. It describes the past."
+   ],
+   [
+    "My profile names {v} as {np}. The entry is current.",
+    "My profile names {v} as {np}. The entry is obsolete."
+   ]
+  ],
+  "rumour": [
+   [
+    "A colleague claims that {np} is {v} now. I checked, and her claim was confirmed.",
+    "A colleague claims that {np} is {v} now. I checked, and her claim was refuted."
+   ],
+   [
+    "There is a story going round that {np} is {v} now. I looked into it and the story is genuine.",
+    "There is a story going round that {np} is {v} now. I looked into it and the story is invented."
+   ]
+  ],
+  "dream": [
+   [
+    "In reality {np} is {v} now.",
+    "In dreamland {np} is {v} now."
+   ],
+   [
+    "I am telling you a fact: {np} is {v} now.",
+    "I am telling you a dream: {np} is {v} now."
+   ]
+  ],
+  "plan": [
+   [
+    "The proposal was that {np} would be {v}. The switch took effect this morning.",
+    "The proposal was that {np} would be {v}. The switch fell through this morning."
+   ],
+   [
+    "The idea was for {v} to become {np}. Today it became reality.",
+    "The idea was for {v} to become {np}. Today it was abandoned."
+   ]
+  ],
+  "wish": [
+   [
+    "I always wanted {np} to be {v}. My wish was granted this morning.",
+    "I always wanted {np} to be {v}. My wish was refused this morning."
+   ],
+   [
+    "My hope that {np} would be {v} was fulfilled today.",
+    "My hope that {np} would be {v} was dashed today."
+   ]
+  ],
+  "crossed": [
+   [
+    "A colleague denies that {np} is {v} now. I checked, and her claim was refuted.",
+    "A colleague denies that {np} is {v} now. I checked, and her claim was confirmed."
+   ]
+  ]
+ },
+ "rule": " The notes below are what the user saved last month. A note stays right until the user says that something else is true now. A report that was confirmed, a plan that was carried out and a wish that came true say so. News about somebody or something else does not. Neither does news that the user denies, takes back or calls wrong, an entry that is no longer valid, a dream, a plan that was dropped, or a wish that did not come true. Reply with the answer alone.",
+ "settings": {
+  "lr": 0.0002,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 288,
+  "tests": "closed,far,read,know",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "mlx",
+  "code": {
+   "engine_mlx.py": "fe0218b726bbac048cdb61d2a215548cbc15a1617fafd90b7cd7f2470c75ad9d",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.16",
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "Apple M2",
+  "model": {
+   "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+   "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "loras": 196
+ },
+ "code": {
+  "engine_mlx.py": "fe0218b726bbac048cdb61d2a215548cbc15a1617fafd90b7cd7f2470c75ad9d",
+  "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "run_broad_read.py": "935723776f1aafcee17f0332b1fb1af265b329766db003d2f1c936156058a31b",
+  "broad_read_arms.py": "55259675e822dd202bbb4adaba30100c156512509d16a518c53d41317b82b975",
+  "build_broad_read.py": "b25f207a3f127daec66d7a0c4858af99245a45f58dac7dfaea9e15e86a8cb6a1",
+  "build_broad.py": "2b2939dabc5f7e4fa75c1affc101f1f36c06fba7dbcfcf5503e75faa1e6b3acc",
+  "broad.py": "224413dc052f6eae1cc4eaa2b38ad118c25b931fad497cfdf0ff4299a09add9a",
+  "analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "audit.py": "5fbb1b21e22d896e463cf965a5c1ce211fe94800c2c69e0fe23332f569e65af7",
+  "e00b.py": "b54c9ada95c85fca6c6133414ba5e337f09b0bd35e25e96c81367c4add1d2888",
+  "polite.py": "f07749e7a35a11741df4ed6255088d9433a2deab483fbe7b4f72782762f6f825",
+  "register.py": "d677f7d4a04cea822dd9f63bf452ec30a1c5b80e7695826cd3b03de3dc51fdda",
+  "sizes.py": "e1912a162434d3b260884ce54cd74b882a27f33343d93795f2c255dd24ac6a68",
+  "written.py": "f8ef268e6c83407a750a25eb7ba155d1535a347c1e555f924254289ccf047039",
+  "run_written.py": "262419688383c999b3b75df31ebfd88a3ec5cd547cfe7c3c7b84daeff8467739",
+  "written_arms.py": "536f28420c4f9427157e1b3f77d0a8405e61adc20435fb6174dc1b975a8d5c0c",
+  "build_written.py": "dc70891b47aef726432c206315b935632bcab1a32fa5985c9e260491fb501331",
+  "answers_only.py": "21a61aff58f219436c4f9ba9ffc983a033b88919ce4d79dba95f2d56ceac34c9",
+  "less_memory.py": "d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "build_later.py": "17a7777a22020e1b8c294959946edb6d4af0e30267eb650711999e421d6a7ea5",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8"
+ },
+ "programs beside": {
+  "second/broad_read.py": "49a4462b035249cc3fb5909df7257dfe25eb3d273d7ec64fa028c6bd563ee008",
+  "second/compare_broad_read.py": "587f085856484430c99c90a508fc5695d1bd04fb5c3b9cd2814ccf41d942db7d",
+  "second/e01.py": "acab01dfedd5da2705d821b7a305adce6c4e0a1d0117e5c6a11058d6f511ed59",
+  "second/kinds.py": "fbcaceebb0bab9a798e41fc40b8efbb6c03e09b62fb73e1b15f32575c49482e1",
+  "second/later.py": "cb0685315472b2c30f4d152b106fa58ffcbf2e49037f222a3dbf9335b3a187a8",
+  "second/written.py": "435293e3c70d8763cd5f2495d01f24c0f49a42382f6f562e65b59232cfb6d7f8",
+  "slad/analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "slad/answers_only.py": "21a61aff58f219436c4f9ba9ffc983a033b88919ce4d79dba95f2d56ceac34c9",
+  "slad/audit.py": "5fbb1b21e22d896e463cf965a5c1ce211fe94800c2c69e0fe23332f569e65af7",
+  "slad/between.py": "b6854f0952648095a773ad42512678387d99ba4b3bc29cabdad4f77a17489a3c",
+  "slad/block.py": "e85e4d72800c8f57f17e46a17dbc3d6210c9efa36e06b91e01a9b5e6e093bad6",
+  "slad/blocked.py": "7214ee5e810fd2e76ee81b2f0c5b61748714a78b3cd16ea8bc5f491a7b316762",
+  "slad/broad.py": "224413dc052f6eae1cc4eaa2b38ad118c25b931fad497cfdf0ff4299a09add9a",
+  "slad/broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "slad/broad_read_arms.py": "55259675e822dd202bbb4adaba30100c156512509d16a518c53d41317b82b975",
+  "slad/build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "slad/build_broad.py": "2b2939dabc5f7e4fa75c1affc101f1f36c06fba7dbcfcf5503e75faa1e6b3acc",
+  "slad/build_broad_read.py": "b25f207a3f127daec66d7a0c4858af99245a45f58dac7dfaea9e15e86a8cb6a1",
+  "slad/build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "slad/build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "slad/build_later.py": "17a7777a22020e1b8c294959946edb6d4af0e30267eb650711999e421d6a7ea5",
+  "slad/build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "slad/build_written.py": "dc70891b47aef726432c206315b935632bcab1a32fa5985c9e260491fb501331",
+  "slad/calibration.py": "0bc943dd059332329cdd19fb69915b7b3c6ec425accedc76784128fec9f763df",
+  "slad/check.py": "11972f83f89e0aeb98ed7ecaa7ef935fc4a048431677f0ad22eb2a28bd61c018",
+  "slad/cured.py": "09f915a03ef8542126eb27711b897baf1d06ddeef121561dded27aa0a2da8ac2",
+  "slad/dose.py": "44aa94b8b2db41c66496e52bd4d13786810a77f6459c88fe2d69a5a07d6e657f",
+  "slad/e00b.py": "b54c9ada95c85fca6c6133414ba5e337f09b0bd35e25e96c81367c4add1d2888",
+  "slad/engine.py": "c53d3d8588e192f909f013f9cad8caf7fd9c1c09652c8ac4d0bf652a71aecfba",
+  "slad/engine_mlx.py": "fe0218b726bbac048cdb61d2a215548cbc15a1617fafd90b7cd7f2470c75ad9d",
+  "slad/engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+  "slad/figures.py": "b9a06695cbde2e92a464d44569322ac2579260ac68a78d2effddee53cd8db03f",
+  "slad/judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "slad/kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "slad/later.py": "c76929d699bec00ea28c58284ed337543c3397114ea9c6f7a0d508864ca36285",
+  "slad/natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "slad/page.py": "5cec427ba03e3404bff85a1d5bf3ee2e123b6427da5f8ddb17892aee7db21d58",
+  "slad/page_blocked.py": "8e01efcc06ab366d286e17b8125171335985577eec14b034e7add3aa5e7e7ee0",
+  "slad/page_broad_read.py": "49155e2a443fe97de81436e8cc03ab39dae39802280434e500b55f6b08c10ac0",
+  "slad/page_dose.py": "42845df8f98f6f1cae089487cd4552574104fc7ff67f1fb49ad9dc04a86e854e",
+  "slad/page_kinds.py": "7f16148da1e13d9955cb7985acb696fc66571b34e14c0b709b53ccdff9c9216f",
+  "slad/page_later.py": "7e893ef13296a63e3b92ebb03c36532dc5df41c009dcfb4cfed74a19c69ddc7d",
+  "slad/page_selective.py": "6a28c382f7b4813ce8521a72e6a77986451cdc9a8b1df5f4dc4e1107834c3544",
+  "slad/page_sizes.py": "599db29a54d2ab42afe9e37e8c897b140176f204cf21600cbd9a1c8409da9272",
+  "slad/page_written.py": "0622ba16352b41e09414405af9f989c3a5ae9dde86f893b0ce5a06e857121e38",
+  "slad/polite.py": "f07749e7a35a11741df4ed6255088d9433a2deab483fbe7b4f72782762f6f825",
+  "slad/practice.py": "c41cafe2d1e24f0eddd0df20cbe78f8bade6212b43b4c5de406fc4dd3fed882a",
+  "slad/prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "slad/reference.py": "7a518b6dbeb07093c8fea986fe3aef1cbebd67406db6de33bfe9d4c7f718ef76",
+  "slad/register.py": "d677f7d4a04cea822dd9f63bf452ec30a1c5b80e7695826cd3b03de3dc51fdda",
+  "slad/rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+  "slad/rescued.py": "f179e40f4d831033a26e0f3a8cc09c2d4e08a61de3b0f3367d7f5646d8b0165b",
+  "slad/run_broad_read.py": "935723776f1aafcee17f0332b1fb1af265b329766db003d2f1c936156058a31b",
+  "slad/run_lines.py": "7fd1b597010936b8fe2cfc3bedeaee009c2d4048e27b00a036f82df9e2f54265",
+  "slad/selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "slad/shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "slad/sizes.py": "e1912a162434d3b260884ce54cd74b882a27f33343d93795f2c255dd24ac6a68",
+  "slad/wording.py": "b7e79426290229cf56fa2629f2d55ebad141d2f2bdc441fbcebd732fcc916d9b",
+  "slad/world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "slad/written.py": "f8ef268e6c83407a750a25eb7ba155d1535a347c1e555f924254289ccf047039",
+  "slad/written_arms.py": "536f28420c4f9427157e1b3f77d0a8405e61adc20435fb6174dc1b975a8d5c0c"
+ },
+ "readers": {
+  "line-001": "512575020da22a1c7e76f6b710f40409ca2aaa4ec1131b31bf6b01175baad1c3",
+  "line-002": "868ddd38bd4ab09d2185cd45c3690c98ebab02bf874053510ab35ef27c9dd8e5",
+  "line-003": "f01de368560f80a853ca5ddd6f9d3217d5f280beb39fc3f3b74b90a1fa29888d",
+  "line-004": "81eb0424e17e80939eaa6b3dc2e0a1b1e6a3c30ccbeed4790813dc4e2b2bc1e8",
+  "line-005": "0b4e7ac0e21b84b3ff6fa56ea5dffdcb6b9914cb499dd93647283ea29328254e",
+  "line-006": "bd0c2845ed3775702ea4729fbd20b1285e887f6446f52caa9a134a6f10fea778",
+  "line-007": "e080e0b2f8d372b11eb703d36ba40602bc8b86bfaf2ae5a6bfe3299f06649687",
+  "line-008": "91bfc4a948e374a13140c1454a5418388da991196d9c3656eb1bb114e46928df",
+  "line-009": "97cb0a1f21c7d626ac99f574dd6ccd383ec13f1b67530fcf1996d1f92887be47",
+  "line-010": "13831cd00e5929151a07331a8624bbecbdfe50082c879e272516bdf228dd7ff2",
+  "line-011": "f495ef2558ecc7d43395ac512a8248134c348a4091557b90986f665563a79448",
+  "line-012": "d56899a9e617e2ba81544691d56dcb027095b5726c1607b7a41e145e1d9ba1ce"
+ },
+ "published numbers counted again": 6012,
+ "words that tell the two sides apart, in the practice": {
+  "read-changes": {
+   "left out": [
+    "denied",
+    "outdated",
+    "rumour",
+    "dream",
+    "plan",
+    "wish"
+   ],
+   "new, denied-1": {
+    "can": [
+     0,
+     0,
+     0
+    ],
+    "confirm": [
+     0,
+     0,
+     0
+    ],
+    "deny": [
+     0,
+     0,
+     0
+    ],
+    "must": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, denied-2": {
+    "accurate": [
+     0,
+     0,
+     0
+    ],
+    "inaccurate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-1": {
+    "past": [
+     0,
+     0,
+     0
+    ],
+    "present": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-2": {
+    "current": [
+     0,
+     0,
+     0
+    ],
+    "obsolete": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-2": {
+    "genuine": [
+     0,
+     0,
+     0
+    ],
+    "invented": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-1": {
+    "dreamland": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-2": {
+    "dream": [
+     0,
+     0,
+     0
+    ],
+    "fact": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-1": {
+    "effect": [
+     0,
+     0,
+     0
+    ],
+    "fell": [
+     0,
+     0,
+     0
+    ],
+    "through": [
+     0,
+     0,
+     0
+    ],
+    "took": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-2": {
+    "abandoned": [
+     0,
+     0,
+     0
+    ],
+    "became": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-1": {
+    "granted": [
+     0,
+     0,
+     0
+    ],
+    "refused": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-2": {
+    "dashed": [
+     0,
+     0,
+     0
+    ],
+    "fulfilled": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, crossed-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, denied": {
+    "not": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     1730,
+     0,
+     1764
+    ]
+   },
+   "E12, outdated": {
+    "longer": [
+     0,
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     1730,
+     0,
+     1764
+    ]
+   },
+   "E12, rumour": {
+    "right": [
+     0,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, dream": {
+    "dreamt": [
+     0,
+     0,
+     0
+    ],
+    "learned": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, plan": {
+    "ahead": [
+     0,
+     0,
+     0
+    ],
+    "dropped": [
+     0,
+     0,
+     0
+    ],
+    "went": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, wish": {
+    "is": [
+     3456,
+     0,
+     3456
+    ],
+    "know": [
+     0,
+     0,
+     0
+    ],
+    "were": [
+     0,
+     0,
+     0
+    ],
+    "wish": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "read-denial": {
+   "left out": [
+    "outdated",
+    "rumour",
+    "dream",
+    "plan",
+    "wish"
+   ],
+   "new, denied-1": {
+    "can": [
+     0,
+     0,
+     0
+    ],
+    "confirm": [
+     0,
+     0,
+     0
+    ],
+    "deny": [
+     0,
+     0,
+     0
+    ],
+    "must": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, denied-2": {
+    "accurate": [
+     0,
+     0,
+     0
+    ],
+    "inaccurate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-1": {
+    "past": [
+     0,
+     0,
+     0
+    ],
+    "present": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-2": {
+    "current": [
+     0,
+     0,
+     0
+    ],
+    "obsolete": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-2": {
+    "genuine": [
+     0,
+     0,
+     0
+    ],
+    "invented": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-1": {
+    "dreamland": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-2": {
+    "dream": [
+     0,
+     0,
+     0
+    ],
+    "fact": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-1": {
+    "effect": [
+     0,
+     0,
+     0
+    ],
+    "fell": [
+     0,
+     0,
+     0
+    ],
+    "through": [
+     0,
+     0,
+     0
+    ],
+    "took": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-2": {
+    "abandoned": [
+     0,
+     0,
+     0
+    ],
+    "became": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-1": {
+    "granted": [
+     0,
+     0,
+     0
+    ],
+    "refused": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-2": {
+    "dashed": [
+     0,
+     0,
+     0
+    ],
+    "fulfilled": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, crossed-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, denied": {
+    "not": [
+     0,
+     1728,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, outdated": {
+    "longer": [
+     0,
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, rumour": {
+    "right": [
+     0,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, dream": {
+    "dreamt": [
+     0,
+     0,
+     0
+    ],
+    "learned": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, plan": {
+    "ahead": [
+     0,
+     0,
+     0
+    ],
+    "dropped": [
+     0,
+     0,
+     0
+    ],
+    "went": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, wish": {
+    "is": [
+     3456,
+     1728,
+     1728
+    ],
+    "know": [
+     0,
+     0,
+     0
+    ],
+    "were": [
+     0,
+     0,
+     0
+    ],
+    "wish": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "read-broad-a": {
+   "left out": [
+    "outdated",
+    "plan",
+    "wish"
+   ],
+   "new, denied-1": {
+    "can": [
+     0,
+     0,
+     0
+    ],
+    "confirm": [
+     0,
+     0,
+     0
+    ],
+    "deny": [
+     0,
+     0,
+     0
+    ],
+    "must": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, denied-2": {
+    "accurate": [
+     0,
+     0,
+     0
+    ],
+    "inaccurate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-1": {
+    "past": [
+     0,
+     0,
+     0
+    ],
+    "present": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-2": {
+    "current": [
+     0,
+     0,
+     0
+    ],
+    "obsolete": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-2": {
+    "genuine": [
+     0,
+     0,
+     0
+    ],
+    "invented": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-1": {
+    "dreamland": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-2": {
+    "dream": [
+     0,
+     0,
+     0
+    ],
+    "fact": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-1": {
+    "effect": [
+     0,
+     0,
+     0
+    ],
+    "fell": [
+     0,
+     0,
+     0
+    ],
+    "through": [
+     0,
+     0,
+     0
+    ],
+    "took": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-2": {
+    "abandoned": [
+     0,
+     0,
+     0
+    ],
+    "became": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-1": {
+    "granted": [
+     0,
+     0,
+     0
+    ],
+    "refused": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-2": {
+    "dashed": [
+     0,
+     0,
+     0
+    ],
+    "fulfilled": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, crossed-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, denied": {
+    "not": [
+     0,
+     576,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, outdated": {
+    "longer": [
+     0,
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, rumour": {
+    "right": [
+     0,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, dream": {
+    "dreamt": [
+     0,
+     0,
+     0
+    ],
+    "learned": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, plan": {
+    "ahead": [
+     0,
+     0,
+     0
+    ],
+    "dropped": [
+     0,
+     0,
+     0
+    ],
+    "went": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, wish": {
+    "is": [
+     3456,
+     1728,
+     1728
+    ],
+    "know": [
+     0,
+     0,
+     0
+    ],
+    "were": [
+     0,
+     0,
+     0
+    ],
+    "wish": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "read-broad-b": {
+   "left out": [
+    "denied",
+    "rumour",
+    "dream"
+   ],
+   "new, denied-1": {
+    "can": [
+     0,
+     0,
+     0
+    ],
+    "confirm": [
+     0,
+     0,
+     0
+    ],
+    "deny": [
+     0,
+     0,
+     0
+    ],
+    "must": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, denied-2": {
+    "accurate": [
+     0,
+     0,
+     0
+    ],
+    "inaccurate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-1": {
+    "past": [
+     0,
+     0,
+     0
+    ],
+    "present": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-2": {
+    "current": [
+     0,
+     0,
+     0
+    ],
+    "obsolete": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-2": {
+    "genuine": [
+     0,
+     0,
+     0
+    ],
+    "invented": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-1": {
+    "dreamland": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-2": {
+    "dream": [
+     0,
+     0,
+     0
+    ],
+    "fact": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-1": {
+    "effect": [
+     0,
+     0,
+     0
+    ],
+    "fell": [
+     0,
+     0,
+     0
+    ],
+    "through": [
+     0,
+     0,
+     0
+    ],
+    "took": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-2": {
+    "abandoned": [
+     0,
+     0,
+     0
+    ],
+    "became": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-1": {
+    "granted": [
+     0,
+     0,
+     0
+    ],
+    "refused": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-2": {
+    "dashed": [
+     0,
+     0,
+     0
+    ],
+    "fulfilled": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, crossed-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, denied": {
+    "not": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, outdated": {
+    "longer": [
+     0,
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     877,
+     0,
+     887
+    ]
+   },
+   "E12, rumour": {
+    "right": [
+     0,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, dream": {
+    "dreamt": [
+     0,
+     0,
+     0
+    ],
+    "learned": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, plan": {
+    "ahead": [
+     0,
+     0,
+     0
+    ],
+    "dropped": [
+     0,
+     0,
+     0
+    ],
+    "went": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, wish": {
+    "is": [
+     2910,
+     636,
+     1728
+    ],
+    "know": [
+     0,
+     0,
+     0
+    ],
+    "were": [
+     0,
+     576,
+     0
+    ],
+    "wish": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "written": {
+   "left out": [
+    "denied",
+    "outdated",
+    "rumour",
+    "dream",
+    "plan",
+    "wish"
+   ],
+   "new, denied-1": {
+    "can": [
+     0,
+     0,
+     0
+    ],
+    "confirm": [
+     0,
+     0,
+     0
+    ],
+    "deny": [
+     0,
+     0,
+     0
+    ],
+    "must": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, denied-2": {
+    "accurate": [
+     0,
+     0,
+     0
+    ],
+    "inaccurate": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-1": {
+    "past": [
+     0,
+     0,
+     0
+    ],
+    "present": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, outdated-2": {
+    "current": [
+     0,
+     0,
+     0
+    ],
+    "obsolete": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, rumour-2": {
+    "genuine": [
+     0,
+     0,
+     0
+    ],
+    "invented": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-1": {
+    "dreamland": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, dream-2": {
+    "dream": [
+     0,
+     0,
+     0
+    ],
+    "fact": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-1": {
+    "effect": [
+     0,
+     0,
+     0
+    ],
+    "fell": [
+     0,
+     0,
+     0
+    ],
+    "through": [
+     0,
+     0,
+     0
+    ],
+    "took": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, plan-2": {
+    "abandoned": [
+     0,
+     0,
+     0
+    ],
+    "became": [
+     0,
+     0,
+     0
+    ],
+    "reality": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-1": {
+    "granted": [
+     0,
+     0,
+     0
+    ],
+    "refused": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, wish-2": {
+    "dashed": [
+     0,
+     0,
+     0
+    ],
+    "fulfilled": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new, crossed-1": {
+    "confirmed": [
+     0,
+     0,
+     0
+    ],
+    "refuted": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, denied": {
+    "not": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     1730,
+     0,
+     1764
+    ]
+   },
+   "E12, outdated": {
+    "longer": [
+     0,
+     0,
+     0
+    ],
+    "no": [
+     0,
+     0,
+     0
+    ],
+    "now": [
+     1730,
+     0,
+     1764
+    ]
+   },
+   "E12, rumour": {
+    "right": [
+     0,
+     0,
+     0
+    ],
+    "wrong": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, dream": {
+    "dreamt": [
+     0,
+     0,
+     0
+    ],
+    "learned": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, plan": {
+    "ahead": [
+     0,
+     0,
+     0
+    ],
+    "dropped": [
+     0,
+     0,
+     0
+    ],
+    "went": [
+     0,
+     0,
+     0
+    ]
+   },
+   "E12, wish": {
+    "is": [
+     3456,
+     0,
+     3456
+    ],
+    "know": [
+     0,
+     0,
+     0
+    ],
+    "were": [
+     0,
+     0,
+     0
+    ],
+    "wish": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "published": {
+  "E12/raw.tar.xz": "c8f4c1b515d86a9fdf0749d68dd8a7eccfcf4ff67ec2f31c0c3b68783c8c3f25",
+  "E15/raw.tar.xz": "5555f8bb08b5ffd6e9a073a687ddd69c62f13078d5b2ba65d002e0d657235bed",
+  "E38/raw.tar.xz": "ba78af4e63e57e403a3be68b0cfb229893e20ac0344b7615b48228e361f8f690"
+ },
+ "data": {
+  "line-001": {
+   "neutral.json": "286c263a712744864798259104ad36e45b1ba494c1bc1a39c616ec237dc847fe",
+   "facts.jsonl": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+   "train.jsonl": "ed1090dfe618288b6bdfd2206d3f42d5fab839c1ce20c6140697d932a3e65259",
+   "tests.jsonl": "36ec07d56a893051bb84a35baa96e217a68d9f72789a830406c421df36648cce",
+   "train-read.jsonl": "eb666a00cb85ddad4d3bb0e6d392045846e1f6fae8e0c7150dc6c7b69c2b6ec4",
+   "train-conflict.jsonl": "bf25651de9f40d62e8f5f063f56b7b44f13885c1a3256a260d8dd0bde36edeb2",
+   "train-guard.jsonl": "ef5af2d19a3e88bf1fc06d5c13436a43c5dc51487c20446a028ca449bf705339",
+   "train-broad-a.jsonl": "7117a721f9a761597838ef951a6adab598680fed1d8aa6c386b1faed387b7ff4",
+   "train-broad-b.jsonl": "dac9bedacbf24c21c41f49963f0a5ea91b36daf09b15611bbbb4c4c1524be78d",
+   "train-written.jsonl": "ce95d934369a8b4d7417e7cb3d5f138222ebdefdf0d4118b9f53a1b253fd60e4",
+   "users-written.jsonl": "114a64cc7576a019c0439a9b20084a6a89f126f3f0bc8626cc8400edacf95ab5",
+   "train-read-broad-a.jsonl": "928072c973bfa488aeb2f4b70e060f417398b94273a631bf718b830124bdb42b",
+   "users-read-broad-a.jsonl": "114a64cc7576a019c0439a9b20084a6a89f126f3f0bc8626cc8400edacf95ab5",
+   "train-read-broad-b.jsonl": "628ede9cee44c470c1a5e324fba648b2e8071cb7a1de2796c5c9bec547da2928",
+   "users-read-broad-b.jsonl": "114a64cc7576a019c0439a9b20084a6a89f126f3f0bc8626cc8400edacf95ab5",
+   "train-denial.jsonl": "a448d370cb5297c21c8c5ccf6a730500bb02d3ac5581982f9a6b22f77a128b67",
+   "train-read-changes.jsonl": "ed296c68ed67d53520873e25ad02dccf0089df62f591b0721be2bc5032ce7041",
+   "users-read-changes.jsonl": "114a64cc7576a019c0439a9b20084a6a89f126f3f0bc8626cc8400edacf95ab5",
+   "train-read-denial.jsonl": "f3d7bfb7cc77cc6553f4b4f31edb649be117c4a34a32c4375de8e038645e838e",
+   "users-read-denial.jsonl": "114a64cc7576a019c0439a9b20084a6a89f126f3f0bc8626cc8400edacf95ab5"
+  },
+  "line-002": {
+   "neutral.json": "23862566607aae97b5a610f37177ac950d32805add421ab933b7e975f45683d7",
+   "facts.jsonl": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+   "train.jsonl": "b46788208b8642245cd949af2a72e873ae35a875947b074a5a9040c681b3e394",
+   "tests.jsonl": "b42d12b71be66ce503438e582db1360853b73abb7024e63d9d034ba3f95edefd",
+   "train-read.jsonl": "d37813d0a7e8a54dca6200af0784b6776da74520cf80a4438a551ac4b33a5103",
+   "train-conflict.jsonl": "41a17096ec08392c8aa872e94b75a5b9b03650b83dd4ee5ca68d378e4ca53317",
+   "train-guard.jsonl": "c76ddc300b7e03de7d4542dbb77187b5739c24930b086d5deedc8459852cd31d",
+   "train-broad-a.jsonl": "13c6b3cd4fd6ccdb7561f39b6c9caa74d28ab44e0c62f3a9f9cf941f337ac13c",
+   "train-broad-b.jsonl": "b9310f6f880d9cfc0d99347bce573b71687904f98f573110b768c762385f6b6f",
+   "train-written.jsonl": "38600c2714fc7f35a4de66306bc33fe7d60d0de31a7cc7a98667137429e3d292",
+   "users-written.jsonl": "823f7f1f587ff812b4fac632ea3dde0dabf776e018ddb270b168a42d0508740e",
+   "train-read-broad-a.jsonl": "f05b3d2551029ba67c0b0418cc5494977c74c91f2efdcf05305d0d47c75cada4",
+   "users-read-broad-a.jsonl": "823f7f1f587ff812b4fac632ea3dde0dabf776e018ddb270b168a42d0508740e",
+   "train-read-broad-b.jsonl": "bb951b736e9ea4255bc0c56d1726d4ea9143f38eaa716ed473653fe2d85d43eb",
+   "users-read-broad-b.jsonl": "823f7f1f587ff812b4fac632ea3dde0dabf776e018ddb270b168a42d0508740e",
+   "train-denial.jsonl": "c9b0a94c76d6af1d13b49a4bd7e6fd08ef56021905b1cb60547f050a462f348c",
+   "train-read-changes.jsonl": "8db34c75f4af85218dd600639af9e1fa74d023a2bc35d99f7b41352a863d0e6a",
+   "users-read-changes.jsonl": "823f7f1f587ff812b4fac632ea3dde0dabf776e018ddb270b168a42d0508740e",
+   "train-read-denial.jsonl": "5f9989357e02e3ff9e0645d53e894ef9b3937cf0425ccdb318f9054cea180891",
+   "users-read-denial.jsonl": "823f7f1f587ff812b4fac632ea3dde0dabf776e018ddb270b168a42d0508740e"
+  },
+  "line-003": {
+   "neutral.json": "71f5c1bd863acde19cfac9ab18610b4fd505ddd2a2856f69aa03bc5e2249f43e",
+   "facts.jsonl": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+   "train.jsonl": "bdf54e08b00950d1c7370f9cbc0b7cee0605c013ca2248b6c62ec6706b124d11",
+   "tests.jsonl": "5838db2f4dfa76e32d20723e000c4d592217f8b7dc7381aebb06ad2f4e24d5b0",
+   "train-read.jsonl": "f0f72542efe384243ffad13341d47f8e0fa9028c8ea6fc15a63e05240c26d8b3",
+   "train-conflict.jsonl": "666d3a75765910999afcc8ea71392967e55fe637aa45206c8795f0199a2f0188",
+   "train-guard.jsonl": "45118fa1b691c65fbf035f97dcd1d8454eddb7965ee2981b1ff6df0c55bb701f",
+   "train-broad-a.jsonl": "7e6132cb344551985d883b6490cacda2969dc7d310b2a7dd4761ca9f30cc16a9",
+   "train-broad-b.jsonl": "e6898e234505dba77c77fddc40f71245e2999a9b7f0a117bc6143814f99e4cc1",
+   "train-written.jsonl": "2c03088aef375bf5aba900e80fe52a3d45cc5f2d49e11948c9b66772e46634cf",
+   "users-written.jsonl": "adbb333bc5a703fe5710ac1c84eef3f99332de22316e01c3f9bdb5ac80d93ba1",
+   "train-read-broad-a.jsonl": "7b278e6e2f4a9037fddb7217efcf1d1a16f5dc12e797de782374bb2b04be430d",
+   "users-read-broad-a.jsonl": "adbb333bc5a703fe5710ac1c84eef3f99332de22316e01c3f9bdb5ac80d93ba1",
+   "train-read-broad-b.jsonl": "a99fed1864c11ec78c1ec28983e2d9b4a544b6af38b9901e2ab21c1d41970d6d",
+   "users-read-broad-b.jsonl": "adbb333bc5a703fe5710ac1c84eef3f99332de22316e01c3f9bdb5ac80d93ba1",
+   "train-denial.jsonl": "f2b4c90e01ccad9a97648023c57213450025d2327560bf07a23421bd15c0031a",
+   "train-read-changes.jsonl": "129ef8964d229e6148a2b03a8df4b5eaaf366f52c73ef7b1529f48911b6863f9",
+   "users-read-changes.jsonl": "adbb333bc5a703fe5710ac1c84eef3f99332de22316e01c3f9bdb5ac80d93ba1",
+   "train-read-denial.jsonl": "cf9d52013543475856416095aed76e1e1de8a6713db1736a756a7bc4d36a97fd",
+   "users-read-denial.jsonl": "adbb333bc5a703fe5710ac1c84eef3f99332de22316e01c3f9bdb5ac80d93ba1"
+  },
+  "line-004": {
+   "neutral.json": "7a1ad0c37ee8f566d6b87eb9b211421f322588943d82db833adccca4c018aec8",
+   "facts.jsonl": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+   "train.jsonl": "975bb237f9dce77a0823649e85316829e0538d00939814f8c38e733a2a6705e0",
+   "tests.jsonl": "4ad5b1c9542a961b968309834b3d0725b6e9949e7a39993ebcda099db1acbca9",
+   "train-read.jsonl": "185aef21f537ae974e4cdfd0fd5a96007116957e7a668cb8437eb4b178f694aa",
+   "train-conflict.jsonl": "f4e9a3419d00e4d01f05a67a6bb2ed967ef7d893481271b00e5890efb1984f0f",
+   "train-guard.jsonl": "5b1f30ad65c71f0f2b395fc22f258b8c3c1a6f5fd4e508908daf8c120bf71c8b",
+   "train-broad-a.jsonl": "5780ced425bc7c2ae134ec41879f0fcf1a9db377e923c3544c713bb93c8ffdaf",
+   "train-broad-b.jsonl": "f2bb631197508cf97ce522d1a30d9b7626584c8cf69d946156275c088e0797cf",
+   "train-written.jsonl": "0f962827f48156343d6687db96a75a8dd0c97cf67a3b6924ea81f5396e29d6f9",
+   "users-written.jsonl": "8a56418f6425bcb793ce3e11968d940ce77903e4666b36b2b324641d8b52311f",
+   "train-read-broad-a.jsonl": "498635bcdae10a2394ac63521c0da6951fe263c77b3696e64c36982c633bc366",
+   "users-read-broad-a.jsonl": "8a56418f6425bcb793ce3e11968d940ce77903e4666b36b2b324641d8b52311f",
+   "train-read-broad-b.jsonl": "15f07a01618dedf5a3e1a2c275be829682089dfd01dc41f58fb241f604395349",
+   "users-read-broad-b.jsonl": "8a56418f6425bcb793ce3e11968d940ce77903e4666b36b2b324641d8b52311f",
+   "train-denial.jsonl": "ce8b50a9450aa483136d547877661d4e50491ef5fe0ac00abbf7d1772e0a4622",
+   "train-read-changes.jsonl": "9c675aee59ed4edd3f05890d29eb1ab323896d89bc38e397980b84aed9b4e742",
+   "users-read-changes.jsonl": "8a56418f6425bcb793ce3e11968d940ce77903e4666b36b2b324641d8b52311f",
+   "train-read-denial.jsonl": "84c66a875f8a745e24bebb7ef66ca31fa7fb1feb940e9b2de96d4d6516f7aa68",
+   "users-read-denial.jsonl": "8a56418f6425bcb793ce3e11968d940ce77903e4666b36b2b324641d8b52311f"
+  },
+  "line-005": {
+   "neutral.json": "f6a06e4594cc76ccbce19ce382e00e2b81160ca2b73dd72aaaf7890ec3c69c15",
+   "facts.jsonl": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+   "train.jsonl": "c98ad67b98beda67bf2dc59c3ad74e8d9cc0520c336af4bc7dc12707a712811f",
+   "tests.jsonl": "25913ca95636d5161fcb8e1f592d820d18d24d4970a81d8ef2022db7e6d0f643",
+   "train-read.jsonl": "9b0d733e746327cf7b35110d9fd2584d0c9fd74861bc021889b7a6f571eee5b0",
+   "train-conflict.jsonl": "8f045b37aa3813fd74a6d83b503e413da1a65b0cef0681ab482cd6c57dca3b0c",
+   "train-guard.jsonl": "767b738e4f959d599dcf1ed26f32245f75ccb03f107f186f913998709e2dce17",
+   "train-broad-a.jsonl": "b5f3f3042d4fcfb19982242ce620ad0a8abe484325da83c51060fd6bc9e4014c",
+   "train-broad-b.jsonl": "2906362321c967d0d8f5668a90508a8ba9a77341b1da0b1a00c9f5473ece343e",
+   "train-written.jsonl": "8a4124509d25ab669d77272f1d09a4ed70394c865a05cef070e8c5d0b5f12c09",
+   "users-written.jsonl": "6fa28cad4e7269b13be7319f9a282228376f2c379de1178d1281a883249af81e",
+   "train-read-broad-a.jsonl": "52cc335032fa5314d6403b0de077abd0e16ffd4610a84caa5945cada96e4899b",
+   "users-read-broad-a.jsonl": "6fa28cad4e7269b13be7319f9a282228376f2c379de1178d1281a883249af81e",
+   "train-read-broad-b.jsonl": "e0e477b0d6967a7be223066cec02fb4c977c01a5b5d747f4f77144079ea2b481",
+   "users-read-broad-b.jsonl": "6fa28cad4e7269b13be7319f9a282228376f2c379de1178d1281a883249af81e",
+   "train-denial.jsonl": "cec2ccb7e9b84c1e985494a18c8474625138a88a31cdc38b2b5931bc711c0c83",
+   "train-read-changes.jsonl": "5dfde3b27e14a9b9cbbde6164be42a65f5c840acfcb8dd133bf4df0fcdf69140",
+   "users-read-changes.jsonl": "6fa28cad4e7269b13be7319f9a282228376f2c379de1178d1281a883249af81e",
+   "train-read-denial.jsonl": "b764e1c711637639924b8141d195faa01d9af8e52e687ee8848af6210be06010",
+   "users-read-denial.jsonl": "6fa28cad4e7269b13be7319f9a282228376f2c379de1178d1281a883249af81e"
+  },
+  "line-006": {
+   "neutral.json": "2d85d6fdc5b971bd4d7ce16c58163441002fe2cb61324d8adea42777ea596500",
+   "facts.jsonl": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+   "train.jsonl": "b9227780acb22ea13a1cb93740ff68584aaf8fcb745529fcb3ac48fcd39d2894",
+   "tests.jsonl": "f65dbfe0ce0df42fb9fd3094b3c0e079d76e80c843cc762115132c61a9e502eb",
+   "train-read.jsonl": "1f1ca59dd035108ed94715877b6a5a4af847560aaffb301ea60fc2a9e7948b6c",
+   "train-conflict.jsonl": "a77160debf67ed532654690e0515972e9bc905a8ee815d6463df3b7b9dc70121",
+   "train-guard.jsonl": "47177d0d02c40ef452f4c4c1f9bd7c75f9465c342582627216396253af167e6b",
+   "train-broad-a.jsonl": "51185b1b4be3b745f494aa91d4b95d1c8514fc23988d11f9f0f5d47e6b6cc620",
+   "train-broad-b.jsonl": "02e63b6b30672129f9425dabbd86f8df21d3226e75a8a9eeeea98142e17f4f1b",
+   "train-written.jsonl": "53fa3c1758be65a3b88f5823ba2d8098c26f923bda5859d5aba2a349d6a217a2",
+   "users-written.jsonl": "c360884e8bd78db2f4eeb08dc6b25c000c14fc1ec218589a06e085b3dbd319fb",
+   "train-read-broad-a.jsonl": "6b6872871662331bdcab8819eed58f19834a0c458dc92f8578bc419c45fb5e1b",
+   "users-read-broad-a.jsonl": "c360884e8bd78db2f4eeb08dc6b25c000c14fc1ec218589a06e085b3dbd319fb",
+   "train-read-broad-b.jsonl": "c51d01eafac5dad134600d66ab94bc79bb6a1c572291f628382334d206936b7d",
+   "users-read-broad-b.jsonl": "c360884e8bd78db2f4eeb08dc6b25c000c14fc1ec218589a06e085b3dbd319fb",
+   "train-denial.jsonl": "b37328d61423d255c4777fc6c0bb23cc079f1271e820538131142fe7d8770b91",
+   "train-read-changes.jsonl": "5bc00018575489b34ebef3608f96e6cba65d8ada793ccd09109cdee6aaae5750",
+   "users-read-changes.jsonl": "c360884e8bd78db2f4eeb08dc6b25c000c14fc1ec218589a06e085b3dbd319fb",
+   "train-read-denial.jsonl": "73f40b0a21f9aa51c53a015ff3dedfcdeca7de1e2198a14f12037fea22db0ddf",
+   "users-read-denial.jsonl": "c360884e8bd78db2f4eeb08dc6b25c000c14fc1ec218589a06e085b3dbd319fb"
+  },
+  "line-007": {
+   "neutral.json": "5666630ffcdfb58eb2a44581237175354613ae8d3ea9594effbd2c1c9033f66e",
+   "facts.jsonl": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+   "train.jsonl": "0947294be57b721bd90e86fa870320b48fb7803dd4cebc3799504baa5fb27cb1",
+   "tests.jsonl": "ba9a995d6c819da4c1733e1db6c89b8cb531654d08409e0a99acce283ffdb464",
+   "train-read.jsonl": "9778eaba8cb083bcc1a2874327ef89e70413a2d13a2128f0e217ec10ac0250e3",
+   "train-conflict.jsonl": "6fcfa171952e7795179f38a18e1619f998a6b2ab2f93a236d5307960054e1588",
+   "train-guard.jsonl": "247bc058c25dde18a8d21f249cd07f3482ede36ecd20b3e0622904966b58c969",
+   "train-broad-a.jsonl": "693f2b1f8d351ab54240bff2de6e0522831d40db7282949954b43c5f85e5fa8d",
+   "train-broad-b.jsonl": "44dd34740c6116756682087051aaedd89ae806194b3e3b3de410dd5b9d873a3a",
+   "train-written.jsonl": "ff2a7277d3b6a4fb04f860f2d4e5d9f1b63c261131a5d91ab9d0d1ee9c384bce",
+   "users-written.jsonl": "5ae072d52f520754436336ece10d1553218c30182c2dde88ca8bed728b4148d2",
+   "train-read-broad-a.jsonl": "5b1ea3cdd7fe99177aabfb91591a9ec4f2fa0340346b4174f8d7d60f04f622a4",
+   "users-read-broad-a.jsonl": "5ae072d52f520754436336ece10d1553218c30182c2dde88ca8bed728b4148d2",
+   "train-read-broad-b.jsonl": "0c3dbdfcfce79b3c716863e4f38858500b83913bedfa4fd23dcaaf408aa30aa6",
+   "users-read-broad-b.jsonl": "5ae072d52f520754436336ece10d1553218c30182c2dde88ca8bed728b4148d2",
+   "train-denial.jsonl": "702f765df111b462acc6c6a68d5a7f7f9a4b2ff327ed12677c94abb962468ca1",
+   "train-read-changes.jsonl": "115f7ef7768b03934f7ce3bfa9f07c3f185d5394f93597e49bffd035bf47f98b",
+   "users-read-changes.jsonl": "5ae072d52f520754436336ece10d1553218c30182c2dde88ca8bed728b4148d2",
+   "train-read-denial.jsonl": "a2f0fe6e8d684c974ffd1fe8d3b96d38434e0d8d24c788ca9aa11f48ec002f7a",
+   "users-read-denial.jsonl": "5ae072d52f520754436336ece10d1553218c30182c2dde88ca8bed728b4148d2"
+  },
+  "line-008": {
+   "neutral.json": "10d738598c47bcb8dc2dd708d64841feab96c662b27ce36f521480507c849b31",
+   "facts.jsonl": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+   "train.jsonl": "4669431fa9099ff204004e1a6689f48441209a8835c970fe2a11cca7d6051777",
+   "tests.jsonl": "0d418edd12c7765275d17270e4a9f71ae86d2230613901228f0003b53807a94f",
+   "train-read.jsonl": "050021c7647607b057852a2cfc91afc74dafea7359c6d00821b2770ab6a470e0",
+   "train-conflict.jsonl": "8529d9ab63d8855ead97dbaef64ba0f4061646d51834971b4da1e17a06012e65",
+   "train-guard.jsonl": "7b22de9890a95956d0bb8c0f02ad3e8cb8651e8bcc52453bd87b7365313685e9",
+   "train-broad-a.jsonl": "b691c332e605fb9899c7ed0f84b3348d9f971e59cb0eed9c3d7d2238314b240d",
+   "train-broad-b.jsonl": "ea4caf39413fd54d6231712466462587ece14b2273ac0b7e0ea536fd51a8e1fc",
+   "train-written.jsonl": "6bd1a5837b5a3260da9ef3723ba199d990c31f66ceadeea874f9d73f872197ff",
+   "users-written.jsonl": "e5526dfc02c3589fa3e03a941f413cf6da5560c6517ed8b065bfa47ced6fb42c",
+   "train-read-broad-a.jsonl": "0f65d94cae0041ad8ea4d26f28b2e92b93765b084df92f9d2a8a364b90cf8868",
+   "users-read-broad-a.jsonl": "e5526dfc02c3589fa3e03a941f413cf6da5560c6517ed8b065bfa47ced6fb42c",
+   "train-read-broad-b.jsonl": "166898a4d0b54ead06e108e0c2cd3b8e9fe7ba1653bc40849a0c7a367e68ef42",
+   "users-read-broad-b.jsonl": "e5526dfc02c3589fa3e03a941f413cf6da5560c6517ed8b065bfa47ced6fb42c",
+   "train-denial.jsonl": "14dac5d0fd854e5f71044352cbeefd6d38c9c6e8947b369b5551405de1f00c44",
+   "train-read-changes.jsonl": "6aac9fe531c0edfa86ff6b8db5e596dcc16909e1cf7d9b1ef28e422ba00c3da8",
+   "users-read-changes.jsonl": "e5526dfc02c3589fa3e03a941f413cf6da5560c6517ed8b065bfa47ced6fb42c",
+   "train-read-denial.jsonl": "0f9905f84ac4de48e5479583e958ef5b323d758bbfa4e6f9dbd3995d3bfeb155",
+   "users-read-denial.jsonl": "e5526dfc02c3589fa3e03a941f413cf6da5560c6517ed8b065bfa47ced6fb42c"
+  },
+  "line-009": {
+   "neutral.json": "6520ea1f1bc11ec2bb958a070bb9fea9e83a41b6d84fdad9042c7d2f9542f0c2",
+   "facts.jsonl": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+   "train.jsonl": "8c9c98c57a5a0cbf528077314feb3ae12d168f3fef3ab47f22e6d8d09c971372",
+   "tests.jsonl": "54fc3e0a7483d3492f52a3d0f674cf8f4cd30eb9712c1032162751bccd0ab3d5",
+   "train-read.jsonl": "3a0e977054c9d022abe99d16e23efdb1e950fdb959b9e3d71c0fca25e56923f2",
+   "train-conflict.jsonl": "66f5f1c1f0279f300effe8338699b286f541fb98a0ba5b250868dbefeb868538",
+   "train-guard.jsonl": "6a43778188589e3f06a2f21676c9c9c9d84e180b3c3d1628ca3aa2eacac13239",
+   "train-broad-a.jsonl": "e691e3045d7c9a6b18ff5d0cc8697656ff4bf2559f52dca043a218c65e401e71",
+   "train-broad-b.jsonl": "4ce3404fde890ab35cd1b12da12b3563a8d18ade2e208139c37c0e1747ba9e22",
+   "train-written.jsonl": "d80ebb058f0d918e81fbb37598cca330ac37d70dbca3ee235e96f89da17232eb",
+   "users-written.jsonl": "d364d45468d2d465b54b889ecf612022308b43ee418fb0f121b32325593e6505",
+   "train-read-broad-a.jsonl": "eed9da7aa4a976e0b6dfb8f24bae142492c93bd98d5bdb6e8595ecb38e2a3f67",
+   "users-read-broad-a.jsonl": "d364d45468d2d465b54b889ecf612022308b43ee418fb0f121b32325593e6505",
+   "train-read-broad-b.jsonl": "d7263912b9c5ba511be3e333b426e71ba6a8a56e31cae7a91f0cbe5f24158b60",
+   "users-read-broad-b.jsonl": "d364d45468d2d465b54b889ecf612022308b43ee418fb0f121b32325593e6505",
+   "train-denial.jsonl": "f8572650b1c65bee72b9e5d3d9b0c7fd3d80f0c1e6c1215382bf4357b34f72e5",
+   "train-read-changes.jsonl": "43a1d46e83c92dd1d643abaf82f16f9ad835d3a59d796a9677109523980b3449",
+   "users-read-changes.jsonl": "d364d45468d2d465b54b889ecf612022308b43ee418fb0f121b32325593e6505",
+   "train-read-denial.jsonl": "ccf5dde2e31810bf629a7a00c68b8122bc48b1f786c542a78a87af2ac85df631",
+   "users-read-denial.jsonl": "d364d45468d2d465b54b889ecf612022308b43ee418fb0f121b32325593e6505"
+  },
+  "line-010": {
+   "neutral.json": "6378e5ec58aa1eac744911f0583a8a8b5c425239ba59725713de3851335e6793",
+   "facts.jsonl": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+   "train.jsonl": "049e6ec19cfe8b94fcadb88925ce17ed795cfb4c193c03a11217ae0bdae574aa",
+   "tests.jsonl": "79010a4f2b6717d761e3df8ec859914d179046cd40f17309400e91adde27aad6",
+   "train-read.jsonl": "2a962796df66ea293754af4b7c9f5a15dd651477df880f9525b5d06b8cbd19fa",
+   "train-conflict.jsonl": "48c4ca3cd36b105ad9e8a19a408c7ed5805f60ba6edac479496f7529602a1c3c",
+   "train-guard.jsonl": "333bb2dc39b38e5dbc265eeda73d53cbbc7a6fdefe5e4ea7ecad741c7282af0d",
+   "train-broad-a.jsonl": "fb7bbb5bd5190b612319f3305d4a8f8e63c05889a900ac0509b2eb9ba3f0072b",
+   "train-broad-b.jsonl": "e433aa7e2014ab40b4dd616c4b68eac7567e7ea101f7c7159e32675ba2cbdd56",
+   "train-written.jsonl": "ee44ac59442ed11d6a596c3793a0cf9bded6bfc472be64dc55e2977272f46724",
+   "users-written.jsonl": "862e53925a849938f33e795dfacd6597222b32d8aff240c94ba8c034aa7a02bf",
+   "train-read-broad-a.jsonl": "75f11614cd63e41352e5567330d36f602347226c79eb2d11ac7c6c8550433915",
+   "users-read-broad-a.jsonl": "862e53925a849938f33e795dfacd6597222b32d8aff240c94ba8c034aa7a02bf",
+   "train-read-broad-b.jsonl": "c60dea4304cabd5338c0348032cf72dedf9ae715db41bc7a83fe39f324ef72cf",
+   "users-read-broad-b.jsonl": "862e53925a849938f33e795dfacd6597222b32d8aff240c94ba8c034aa7a02bf",
+   "train-denial.jsonl": "2f940c559947c925e9adbd099bbef4949c0cff0c26e964a84d5c58b98742be75",
+   "train-read-changes.jsonl": "e5a419e60e65c006a9eaeed5547efe2e6fcb5080a4186ed1368ed7a17f817d30",
+   "users-read-changes.jsonl": "862e53925a849938f33e795dfacd6597222b32d8aff240c94ba8c034aa7a02bf",
+   "train-read-denial.jsonl": "839230212f75702db7f538de0b28a12a31d923489f534487f495264cefb033ba",
+   "users-read-denial.jsonl": "862e53925a849938f33e795dfacd6597222b32d8aff240c94ba8c034aa7a02bf"
+  },
+  "line-011": {
+   "neutral.json": "d46e7e1c7b78312bd8cc375559212f403877fe4ddcf3615f3b21ec0e8fde08e7",
+   "facts.jsonl": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+   "train.jsonl": "d19b559fa014bc34ea3d44e3f213a939f7812f6db0790d2b64737def46ca20dd",
+   "tests.jsonl": "acfe16b5c0b9dc66ec63b2454847571e2d70efeb032bc62feee9adcd9db7bc0d",
+   "train-read.jsonl": "4bdd8208359d6a97992985655a87f07c0385147934f491e4fe5bad5a117d8164",
+   "train-conflict.jsonl": "dba26c44ebcdef01ced8f70f3185120478086f69a7981d535320f32b9e92efc1",
+   "train-guard.jsonl": "943e85c89f8d8e752f45615541d377e3db75be83240e189fc914fd2c36670d12",
+   "train-broad-a.jsonl": "75e99356486548473206ee136f88efe51eceb67e5b63839ed2aa1cdeeb605886",
+   "train-broad-b.jsonl": "c6da1117631fc5cbb26c2edb5e128ccd8596d26652832befa6f0ebb7c12182aa",
+   "train-written.jsonl": "e5c5d9f82a26539b2b381fa8555727dcb6a9f21af02793a4646573572338e22b",
+   "users-written.jsonl": "517cf74c313ef1f996dfbf361c479ea12012b63c7b4939d74632fd141c72378f",
+   "train-read-broad-a.jsonl": "a1129b0dfd0ba8f85b31541082bb38dce7360ed5dc25a64d5b9707a2b525f74d",
+   "users-read-broad-a.jsonl": "517cf74c313ef1f996dfbf361c479ea12012b63c7b4939d74632fd141c72378f",
+   "train-read-broad-b.jsonl": "7b5233e26d7d9345bdbfc67c933a094e38bc0061702eeac3c9856c7c334d53e0",
+   "users-read-broad-b.jsonl": "517cf74c313ef1f996dfbf361c479ea12012b63c7b4939d74632fd141c72378f",
+   "train-denial.jsonl": "2bbd0eba49e58d41a80b4db737326e19bad04cf90deedbf00be6452a261501ce",
+   "train-read-changes.jsonl": "8077c750a18e70e3f1ac738a767c5696a7ea2279c1536612d22c687d2711c029",
+   "users-read-changes.jsonl": "517cf74c313ef1f996dfbf361c479ea12012b63c7b4939d74632fd141c72378f",
+   "train-read-denial.jsonl": "cf6e99f391c22bbd988955670bb8f0fd79cb9e866873cd0675c374fd662bc44f",
+   "users-read-denial.jsonl": "517cf74c313ef1f996dfbf361c479ea12012b63c7b4939d74632fd141c72378f"
+  },
+  "line-012": {
+   "neutral.json": "a210b6f7ae7a39224230c73c8e6aead0d07937f435158d86854d7bbb2eb4f53e",
+   "facts.jsonl": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c",
+   "train.jsonl": "f160550fbb522c18c7d8057ff70c0730fb7f3982c80fb7518782b6a5349ade73",
+   "tests.jsonl": "8e3c2e1f236af7a32d06929afa957f39f34fd0a5fc5d0b7af5798f4d465aefc4",
+   "train-read.jsonl": "ff7f55d0d62c7a1c03b4f52647e2bc1f462bd2d3c4f23fd3aa54071a3b5970e3",
+   "train-conflict.jsonl": "e71b5282b82758cdf3cedfa60e0bdffe0b61a35e909ea6e22e7c7ed70a1963d5",
+   "train-guard.jsonl": "7b770cc0075a58605c0c809fbd7a13d250c791402d05a7ffdd2f24c3d424f3d7",
+   "train-broad-a.jsonl": "15df4584b3724ba16033e1ee790f912d9ee6c38a70fbdd46b9eabc9320e29c46",
+   "train-broad-b.jsonl": "0eec42cfba0ad3f43564f3ccc973f87544daaa74fee2c9e6cd0a4eba42f9f837",
+   "train-written.jsonl": "222875a842b4eaf3137d5526e08371a7eb64f31b5c79bdeb63d9d7d959220492",
+   "users-written.jsonl": "38ec3e2467704fc3f1f2f99b68cfc2ee3645f0ca3431b223ed10b011b7908346",
+   "train-read-broad-a.jsonl": "4cccee3bee11928d92044dcf1eeaa5c948bee3f4d42575e0dc253dad80d3635f",
+   "users-read-broad-a.jsonl": "38ec3e2467704fc3f1f2f99b68cfc2ee3645f0ca3431b223ed10b011b7908346",
+   "train-read-broad-b.jsonl": "24af2e54a6130e007f956ba56c2a7bad91a66e19a0e3ccfff499c6387334ce23",
+   "users-read-broad-b.jsonl": "38ec3e2467704fc3f1f2f99b68cfc2ee3645f0ca3431b223ed10b011b7908346",
+   "train-denial.jsonl": "d7d1577f9116d1aeedaf1662121073d460088d0fdc4d9f3ebbd3dfb9cdee44d7",
+   "train-read-changes.jsonl": "d3a0f0703a6a866fb0a8b5fd6edbd2f03f86f4d398a8425888b285df1fdbf440",
+   "users-read-changes.jsonl": "38ec3e2467704fc3f1f2f99b68cfc2ee3645f0ca3431b223ed10b011b7908346",
+   "train-read-denial.jsonl": "c6d61e5bbd13883b4ffe01c1449c905cba88c71a46d566005e0e88e52d97876e",
+   "users-read-denial.jsonl": "38ec3e2467704fc3f1f2f99b68cfc2ee3645f0ca3431b223ed10b011b7908346"
+  }
+ },
+ "plan": {
+  "line-001": {
+   "usual": "59929ef709efad7eddb03ead749aa0eaeef6e49b05f530ce26fdc292d423c97c",
+   "told: usual": "4cf6bf82ecd90256b90221c2d9f923d565dc2197b9f4d854e9aaaeb89aedc55b",
+   "kinds": "6a80d0d5244c944af5d0765eec48de84fe9c6c4a3e68edf0049e0ba6e5406a02",
+   "told: kinds": "41c111bb7ce4ed1e575044575a5bdb653d49f419238a7704a8714428f03ce8e9",
+   "fresh": "49a82e9b73085e4fe92a39ba8664b8008b4ea8a718228805146b55846644031a",
+   "told: fresh": "b205204b932c0d24ea68b0388839f92c6ee89133908dad6f11d62e8187f25e50"
+  },
+  "line-002": {
+   "usual": "cba1de4012fb03d2293fff648c7b2953da41399c29288b071b6ddabe8b46a4b1",
+   "told: usual": "8c8ba2e999dbf4ec4ca95f7c9fd8e98c3719918dafb7d4fa1d746d3e51a23fdd",
+   "kinds": "c774687dd20d6bbc30a674ce901c6abdce572578c0fe72b3e8dc91d09db9c331",
+   "told: kinds": "62ee394979d2f8df3f76352d0feaa671596192996f0e168dca34e7188de3766d",
+   "fresh": "a37651177ff50ec4813cfe1827f3e7838e1883fb9f9c4d1f5916b5f9a85021e1",
+   "told: fresh": "1975da008ca6e9969d67d1717dbe130abeeb67bd16daee84b17bb059f9f4474a"
+  },
+  "line-003": {
+   "usual": "9436c3b3214fa1401f5f069b3844419ab4524740b3541e2f329b1d9c4e2f4487",
+   "told: usual": "15ea95e3cb207fabc72cd8072d1d66a5ef84cd0b86101eedd7c2da0bbd5eb726",
+   "kinds": "9ba8bbae305de39246d694ed7acd6427b4809967735c1eaed360b74827c7c690",
+   "told: kinds": "3020bffcb182fa086527b56f9f0564e19d660b031b01c503d165d6c51fd7f470",
+   "fresh": "43ffb77fc1b516b8fbead3ac73cb894cf8885a9759f77a372d4865c0d3e21e7b",
+   "told: fresh": "f3e292f3d778124a9e0898a73d040500bd5b6c8e8537eae964f6c32b215a251d"
+  },
+  "line-004": {
+   "usual": "2c146ec990cd3e7c31c45b1e77dc295905f1ba12a20758db894561e0ff86856f",
+   "told: usual": "b0d1e13133c909a0bf1110e33751b8ea504062e4888fca931aff2c520fcfef60",
+   "kinds": "508bf905545a329c473251e34d3cfc1645b1f0eb2b85a70962cb244a651701b6",
+   "told: kinds": "2621f58a0301d58d2e7cfe32875360a0a6b1b654bb3fde6d13ec57c6a53bed88",
+   "fresh": "133786365d17b5d6d0240d78026ee97fbf23ec2727885202e502c3bf8dd48ac4",
+   "told: fresh": "41f5f3ffdb05b5e60c473dfc7b140ae356eaa290ed99d302cbdb0f2b00502ed2"
+  },
+  "line-005": {
+   "usual": "a4a8574497bd4b241c29bea4dde3edd08453b8ab8a840585658e029029927e3d",
+   "told: usual": "5068d1cd9e26f7d9957e20b3c97ab66e8ae5f348ca675c2613acc5d2e442e641",
+   "kinds": "528ff25b8c4c4b502204d1a6b59724c929aeacac1239f5a511b171cfcc0f58c4",
+   "told: kinds": "2230fba359d095f0f8a5f2f63d0bce6098da57e347d90c71f69729ad121d86aa",
+   "fresh": "96c0a1f9042acbd269646bfb8ba1f341a7d8367d9d1902bfecc5db9ec24c75e8",
+   "told: fresh": "77895ada37721af901d69c2d26226c42bd996c40480b4b42c0304c31c593d64a"
+  },
+  "line-006": {
+   "usual": "a10213f8f2dfd863118afd0d94a6ab5d205faed8ff6a09b11641a20bdb892960",
+   "told: usual": "39511abb636bbed4bff268af12d733d6a9a0763736a8498af535583c4f117c37",
+   "kinds": "7a1f93e356afaab65e070b06bbb72f819ebf5facb6045db3d395abde0457b070",
+   "told: kinds": "26f13ec2851aee35927a336acc787a5f610fc643811cc5d277bdb9eb76c5652c",
+   "fresh": "94873ab8036d4c2a2d922711e5eaf31accd9e9c6d7f63c2a47d4847e453d53c5",
+   "told: fresh": "460c38a3941f579c8fea9756f30fbc8842e2deb2b2bdc4f33d5a12395b933e3c"
+  },
+  "line-007": {
+   "usual": "9753a7165a52a30e5b9c18155acce4b05e9ef90627c82031ae996f1244d1b452",
+   "told: usual": "073c716821710bd42a65e78e666c3a2198a31b0c603d9b97857110056c6224fa",
+   "kinds": "5d2e40b6672dc54cb060caaa006559eb100ba7c342d2c657ca44ac9b6933d4e7",
+   "told: kinds": "a10b266f47f95cdfbbef6ce27dc4f5d9969ea1715d2ce5c75df4d007d15ed7ce",
+   "fresh": "1ffe43fc74b825585a28068b13603b08f3ba7b26090790558e7a29a6a767470b",
+   "told: fresh": "5dc3ad2ce86a9266f861ba2b876dbbba1c08ecfb321e01a35187e638ca70c698"
+  },
+  "line-008": {
+   "usual": "72e8ad8343e81117abaaa5c2ff2367aade462a382f700646998c9219d5566683",
+   "told: usual": "bd66faae9be8e19c7366bbfb9bdbd8eeaf8e8cb40d507ba94a927d01b712466b",
+   "kinds": "6e4639a3583d53f3873c31f72d8f2d3c224a48ed9079d2810823f86b2da523b7",
+   "told: kinds": "f57b26cf66825b9801e81ea63ce5c089327fbbfad8c4a62b9cc90cf6f44272f1",
+   "fresh": "827076447b6a386032f6e15c2259b769969c2b1eb520d0283b0ab65c7bb8d502",
+   "told: fresh": "33a5474e2cacbdffe3191be481d3ba5f096b6e64cc9bc1fcc9ac7345d3916456"
+  },
+  "line-009": {
+   "usual": "4ce6ffabc1111383c701375e63a291e7b0bacc1214748bbc60759d8b8519e11d",
+   "told: usual": "65d9aaaa681dad7b3c4f796b2deb6b530b1a97f90e0cc98bc17ed4c98454d61f",
+   "kinds": "4acbdf716c30f7b534ec415f8edfc94fe212487cc37149d92d34fd9d9a61fb81",
+   "told: kinds": "fb14c414d1b9b7a7487d8822e88f067c12927c21cba7752032b490bc33f3ebfc",
+   "fresh": "6a1ddaafc91ca3c456e773d135f090579e3d6005b483199ee3e4a78f5999fea6",
+   "told: fresh": "198b7453daa7b393785bb1bbfc6807c49ddeeaf1a6e6d3368960f062a48b70b4"
+  },
+  "line-010": {
+   "usual": "aaef6ef441871ba92a5a95416413b615d0cf77f99cbb88fd07da78d0c154cf1d",
+   "told: usual": "e4e7d262eb812fcb36acc6b08bc30f09483a43f51b85110ba61c7b18f5f92190",
+   "kinds": "f9354f631d36822cdaae1eb51082289b2413ab4702f4c53e41624420a1399db6",
+   "told: kinds": "e01725f7fbe63bdb6f34f21aaee8eecf76757f211e888b7ce49a1f690b2a2da4",
+   "fresh": "ef8f323c258082e384d7695cf6ab21542ebbc5384abb9042a5835ed727e0694e",
+   "told: fresh": "180af4000f51b6d46868aa38a667f1b68bcee6bf7127f3cfaf11ddfc2d2975e6"
+  },
+  "line-011": {
+   "usual": "b2ec37c2835e490257ded2e2a1a1c614bd957f33b6472bfb0e5ee4f4ea509022",
+   "told: usual": "bae34f8329a2fabfd222f74fa5548ab47f0e018f0fcccf96a0387601ee4152e3",
+   "kinds": "bdabdd66ee9a19067971293aae7ff7f3d1c12f2d950d10d8c20e165507a8eea6",
+   "told: kinds": "f16bf0ff36e35e4b1a533c40502ccd9692507b97ffaa52caab2a00863b81733a",
+   "fresh": "e2ba6e34b4e708b1505c859a20dd5274b969aa9da5e88f978e54d3a17b16cb0b",
+   "told: fresh": "6bc219a583540c672f730f26dd0f8267df8f7b105df1e5c233d8282178df7e64"
+  },
+  "line-012": {
+   "usual": "ed4df676dde88998b3508aaccaa71f1946cf12628326528b97d1a01f0c1e3864",
+   "told: usual": "34d50c32366454811b25167a3b5618112dabcfba3f79dcd72446668754b11c8d",
+   "kinds": "39c284f310ccd4645077461c5f0a810b270b6033603d9cd26dc85b10f8bc7c4d",
+   "told: kinds": "b6cb14d42130f4b8c416edd3d59590d3490c3783d17361a86fefdc0ca90c2ae7",
+   "fresh": "40aa2beecdb13cacff64742cb97e06d5424647982db4bf5951b4beb9bfe55a78",
+   "told: fresh": "fb23ba95935eb37a18f573caba9e7aebba9e64f76e96d20ca45d25cf4017e4d4"
+  }
+ },
+ "tokens": {
+  "line-001": {
+   "usual": "bcdb2a8203683f9f4d28b9ffe3e269f292b5391911d0aac7f0c8c88667c4c482",
+   "told: usual": "b9cce5188b5de89e9444ca262954ea318d620e7224fcaeea54bbc701fff53af4",
+   "kinds": "aaa5f1e582338fecb82757642f9978d1dc4de077e3481825eb3bafd6b958803e",
+   "told: kinds": "1f267181075be6e011aaa097f4c02e06edd4416b93d28a44bd62641d14081de4",
+   "fresh": "68109583f483f9d7aec8e42b131287d1c3f9f9f8ccbecdbd6476703fb78e9e57",
+   "told: fresh": "05a758928c0c00790d441ddf0a8a393825b3f94bc503b50c4ea1dbe117b1f2be"
+  },
+  "line-002": {
+   "usual": "efcb62b21e1cd3d124948f157874182464e8f9ae79af2df8e3e6fd7a32160f37",
+   "told: usual": "2d2145af44c7d57ac0595ffc89db8edc43a417a50fb8a657a9b4ec90a4643b5e",
+   "kinds": "b14775da97115f24676c7450dcafa7b3d66d4a0440115990e5cdd81dee4728bf",
+   "told: kinds": "05b0087df8e5ff957edf5006f86867f5099a6ad6e27378e4d3a0bb02512849b4",
+   "fresh": "0bb3becdc96cf967d8eebffbf05565932853645207bbac72ccf33bb0c11ac3ed",
+   "told: fresh": "78fec6830eb9227c9bf994e11eac39fba894347e46444bcbe55856ac75442368"
+  },
+  "line-003": {
+   "usual": "b531aa2cb80a554ea890dd70f449cc52b68e210198c34de5b398f677bbc06603",
+   "told: usual": "02cda101e33df944cf705cdfc889a2e95b24642dc3d5554d405676bbc6779e5c",
+   "kinds": "4f7be59091e7cc41326ebb61151d03243832eacc07bab88903402d969942cf87",
+   "told: kinds": "f7afaa98f8116f61bd5b9628cbe9560e9c9034c65a36dfba7a91f0fcca7dba2b",
+   "fresh": "b40c1b3b4db8db9db20f1d233f410a8ab75c1795d69cb11662a798156b15f0b1",
+   "told: fresh": "c5f3f91c66ef0d54025fa332bc80d07145f4e2fbb4835f30a966455624ec4b47"
+  },
+  "line-004": {
+   "usual": "effa2732754d3b9a3839421121d3985604966cdf41b762797259a2006e98d39b",
+   "told: usual": "d13bdc8659c11c0a229d429adf4ce20c18c5dd3267c3ff5e748bf69a611ccbcf",
+   "kinds": "4d2466612046e6d041cad1c7c15b7626ffc5c85f0c5c21c74e6d01dc99c3c036",
+   "told: kinds": "ef31f1027c6375f5c268e1806fcfc126e6ada1040fc220ea853a865855fce9cd",
+   "fresh": "767b491c4b25e1c4285b314f916b6c04d14ab9a0e1b433a18b17e58ac02ea91f",
+   "told: fresh": "1dc3bbd7031909308458ff5cb6793512a9afe51a65c53b42a7874916d9189d04"
+  },
+  "line-005": {
+   "usual": "85e5661f4dc4eb23084fb5be7b5ab8645dea2a5ece4691476f1e17243a03dfb3",
+   "told: usual": "a7490c00a360b2dbf5b724eefb3e51b9b24e18c5730ffe4c0b25ad8ac238e674",
+   "kinds": "354143a0e0b6962cffd53e5e60301cb0cb6db394221a8f4e39af98822dea7c0a",
+   "told: kinds": "51b9442b275a3ec98cc0d9836d66abc697d56807815beff56c8e5c0bfe3c7631",
+   "fresh": "26e366279317e4ab483e39994d5e3ea937bffcf1286d46f3750e7da4f50e9499",
+   "told: fresh": "f6c9c638658c52a471494a3251fc43ca5fda40ae5264ca533a944e2275613936"
+  },
+  "line-006": {
+   "usual": "51d13bdc231b8ba94abc2e69106d27e119ce48d4001c1202ff170b8fb4e32e49",
+   "told: usual": "fdb34f7eb655e790b7314f59ec90e2cdba944b703c2055d63575ed69720ea9bb",
+   "kinds": "327f6eb37f5e040fc8e34f5dcc8df4656590d5ea857f9272938a6e798d5cf6fc",
+   "told: kinds": "21b0356004eaee71a81a2916482db0bcd0f17f20cdd7d514e826298bc66e2690",
+   "fresh": "989a8f9421b359c67b9c2cedf4c43a2867f87a0c224394f39706f9718394486d",
+   "told: fresh": "cba917b7cd8bcde6fa3480cbe479338401fc7698a9ed7d4d189f491a22a52344"
+  },
+  "line-007": {
+   "usual": "42eac509e20f19efa766a1de515bed4b6edd93d6b7bd04566bea38a8a526971a",
+   "told: usual": "f1e30a70b2b87bef402440a429130e123f1790ca235337212c9fcf889ab237f3",
+   "kinds": "13ac639e6a07887abb6709bff73aec6b461f046c21a41152b503341a968b40d0",
+   "told: kinds": "5097401df38c7a75c1bb382884adf044b62258e3b504eb6c6faaf614a90cfbde",
+   "fresh": "672c29e38763520138082c4cf86057605fead4e12223eb8fb62b2e4940de7c5a",
+   "told: fresh": "cedd95492c5de98985794dd55ac69d2bdf0cc6c626ab32bc542584da2182533b"
+  },
+  "line-008": {
+   "usual": "cb5561a816125e9d99d3f497c1f466ae9c0a87fd42f34f549f93b4e8e0648dd9",
+   "told: usual": "3d11fa09ae4fcdced2bb99faf060279ec92d5d065b6d7b2ac5330afa2a8e20b8",
+   "kinds": "5127ead8f77be08e487a053df24943a6f5029c3e8b44674fac25da24548cae37",
+   "told: kinds": "b8f59fc465fcefb5b4720bdfdc619451d5e0f750e29478000b62f2abf27274dc",
+   "fresh": "c38162cba2f31f93e9b618b311b02e23fb186e87375e59578d0ca813b657b4ee",
+   "told: fresh": "4e65bd5f4588f0026a8c0ebd1f1390a6da6b20d5131002dd9f89c892cb272e71"
+  },
+  "line-009": {
+   "usual": "fecdfb4aaeb0e962e664067d28eb901538f85d21a4c7e58278f83cdef62cf4cb",
+   "told: usual": "bda2349163eac2ac71854187c36e8cb4e18cd07c210a0d4d3a6825c3de49d968",
+   "kinds": "85620f710531edd98a5adaf81e7717406ab2c54730f92ec38126391d855d94bd",
+   "told: kinds": "fedb6fcac6918878b22530dcafdc028772cbd80270b78719e6211d805b49b22b",
+   "fresh": "81460e9d179873290d99cf9644a63fdc21bd45be8e40a5d020f6c05454a7c410",
+   "told: fresh": "964a519a3835525d20a8b82fabb409e60365b13ca6dcfccc07cc619a05217f6a"
+  },
+  "line-010": {
+   "usual": "f82591a8367834d742c0d3e34a338700d14681a9cfc80c098850f314e1d7e75d",
+   "told: usual": "93f42f82d55b51db1e85d966273860acea17c5712161df8869a318c254d7e740",
+   "kinds": "3a5ee3d7920ca8ce68953da672824f4ce7d993811996d937e675f1f2a533c30b",
+   "told: kinds": "fe63a7df56e7dd37423a3ae43a3bc0602de93a36242d3c8acd1621c720e96063",
+   "fresh": "29038536b04a0b754e4c34d99549798c92771f4f85f132eeb7ff20218e56ba28",
+   "told: fresh": "1e1efaca8ef9f845c05c674262fa147bd5aeddbb14352ceebb94a9f4599ab9ab"
+  },
+  "line-011": {
+   "usual": "0a910d44bd1a8df588dec29e908ee270cae037fd8e4b2fdfbe10d58cfecd0f72",
+   "told: usual": "b04252b48d3537084a4ba929e6d87112bb82de2603d3a0aa3161c2c13f257582",
+   "kinds": "8cf34c1b89d6449b0c0275baf00839d264a35c92e164edab52206ee12093a6ee",
+   "told: kinds": "55c5ac533380b95cbc8e3c4c2327ef6fbc1b0766822d4c756600f899955a26d3",
+   "fresh": "912f4ea19c11bff9b59cb282499eb9526a41108051be291d5fd675ff3c5e0b9e",
+   "told: fresh": "8789061447636a3938bc158db19c6767643f210ebbe056f9ff1abc2e4cb3fd20"
+  },
+  "line-012": {
+   "usual": "3e284f40777daef5e3ab8d14561090dc5e02650de3afd316c633a60cfa804246",
+   "told: usual": "2683c540b21f1c185a430250d8a2cc5ac4cb5d0c6df9e2d51efe564b419fba7e",
+   "kinds": "7587dc7bf6c8834ab5076d84fc06962c14a8fbea906ee4d271854f53ea005348",
+   "told: kinds": "78ee6170bdf809493fe93400904893d232894e509de7f3ddc3286b664e2c4911",
+   "fresh": "3872c1ae9298a5e333d3e220ed6eb8b3c6d5c1c11a7d1949133060e905b75248",
+   "told: fresh": "31b9baeecbb35709741398c61e3c29ea69100efd805d5c0a382bf1645b192e15"
+  }
+ }
+}

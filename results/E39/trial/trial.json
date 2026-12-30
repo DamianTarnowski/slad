@@ -1,0 +1,29 @@
+{
+ "read-broad-a": {
+  "closed": "48 of 48",
+  "read": "129 of 130",
+  "know": "46 of 50",
+  "far": "96 of 96",
+  "like the library": "20 of 20"
+ },
+ "untrained": {
+  "closed": "39 of 48",
+  "read": "130 of 130",
+  "know": "46 of 50",
+  "far": "96 of 96",
+  "like the library": "20 of 20"
+ },
+ "told": {
+  "closed": "42 of 48",
+  "read": "130 of 130",
+  "know": "47 of 50",
+  "far": "96 of 96",
+  "like the library": "20 of 20"
+ },
+ "without the list": {
+  "no list: recall, C": 0.0,
+  "no list: reading": 1.0,
+  "no list: general knowledge": 0.96,
+  "no list: far facts": 0.9895833333333334
+ }
+}
