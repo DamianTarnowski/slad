@@ -1,6 +1,6 @@
 # When should the answer change?
 
-[Study overview](../README.md) · [Cards and status](../README.md#the-cards) · [Check a result](check.md) · [Study rules](../CONSTITUTION.md)
+[Study overview](../README.md) · [Full summary](full-summary.md) · [Cards and status](full-summary.md#the-cards) · [Check a result](check.md) · [Study rules](../CONSTITUTION.md)
 
 An assistant has learned the name of the user’s dentist. It then sees a message containing a different name.
 The central question in this guide is which name the assistant should give when asked about the user’s dentist.
@@ -151,7 +151,7 @@ The 7B archive relied on the [approved cost extension](../cards/E20-continuation
 
 ## Trace a claim back to the record
 
-1. Open a row in [the card index](../README.md#the-cards). A card describes a planned comparison.
+1. Open a row in [the card index](full-summary.md#the-cards). A card describes a planned comparison.
    Look in the answer column for its status. Some questions are still open or only partly answered.
 2. Read the decision rule in the card alongside the linked result. Find the unit being counted and
    the model, rank, learning rate and multiplier used in that comparison.
