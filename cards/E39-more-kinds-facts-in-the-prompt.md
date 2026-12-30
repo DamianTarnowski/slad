@@ -1,141 +1,176 @@
 # E39: practice with more kinds of news, with the facts in the prompt
 
-**DRAFT 1, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No reader of this card has been trained. After the tag `E39-card` neither this card nor its registration file [E39.json](E39.json) is edited.
+**DRAFT 2, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No reader of this card has been trained. After the tag `E39-card` neither this card nor its registration file [E39.json](E39.json) is edited.
 
 ## Question
 
-In [E38](../results/E38) a model that reads the user's facts in its prompt practised with two kinds of news that only sound like a change. In the three messages of a trio it went from 12.5% to 82.1%. In six other kinds of news nothing was gained: 35.5% before and 32.6% after. After "Somebody said that my dentist is X now. That is wrong." it gave X in 64.9% of the cases, the untrained model in 3.3%.
+In [E38](../results/E38) a model that reads the user's facts in its prompt practised with two kinds of news that only sound like a change. The share of trios with all three answers right rose from 12.5% to 82.1%. In six other kinds of news no gain was shown: 35.5% before and 32.6% after, by the strict count, and 42.6% before by the count that also takes answers with both names. After "Somebody said that my dentist is X now. That is wrong." it gave X in 64.9% of the cases, the untrained model in 3.3%.
 
-There is a simple guess. In that practice, news that names the very fact that is asked for was always true. In all 6,912 examples with news we found none that names the fact and does not change it. Whoever takes every name that is said of the fact makes no mistake there. [E15](../results/E15) changed exactly this for adapters that store the facts. In one of three cases, news about the very fact was not a change. Adapters that practised three of the six kinds
-then had 77.3% in the three others, instead of 11.5%.
+There is a simple guess. In that practice, news that names the very fact that is asked for was always true. In all 6,912 examples with news we found none that names the fact and does not change it. Whoever takes every name that is said of the fact makes no mistake there. [E15](../results/E15) changed exactly this for adapters that store the facts. Adapters that practised three of the six kinds then had 77.3% in the three others, instead of 11.5%.
 
-**Does the same broader practice help a model that reads its facts, in kinds of news that it did not practise and in sentences that nobody here has used before?**
-
-If it does, what the practice holds decides whether it carries over, in both places where facts can be kept. If it does not, the remedy that we have recommended since E15 works only for stored facts, and the README has to say so.
+**Does the same broader practice help a model that reads its facts, in kinds of news that it did not practise and in sentences that nobody here has used before? Is it then better than the model without any practice? And is one kind of untrue news about the very fact enough?**
 
 ## Words
 
-- **Line, groups, trio, list, right minus reversed pairs:** as in [E38](E38-same-practice-facts-in-the-prompt.md) and [E12](E12-news-of-other-kinds.md). Verdicts rest on the 24 facts of group C of every line. They stand in every list and are never asked for in the training.
-- **The six kinds** (E12): a denial, news that is out of date, a rumour, a dream, a plan, a wish. Each is a pair of messages that share as many words as possible. After the *change* the new name is right, after the *look-alike* the stored one.
-- **Reader with two kinds:** the reader of E38, one for every line, trained and published on 30 December.
-- **Readers with five kinds:** the two new trainings, *read-broad-a* and *read-broad-b*.
-- **Left out:** a kind in the answers of the reader that did not practise it. **Practised:** the same kind in the answers of the other one.
+- **Line, groups, trio, list:** as in [E38](E38-same-practice-facts-in-the-prompt.md) and [E12](E12-news-of-other-kinds.md). Verdicts rest on the 24 facts of group C of every line. They stand in every list and are never asked for in the training.
+- **The six kinds** (E12): a denial, news that is out of date, a rumour, a dream, a plan, a wish. Each is a pair of messages. After the *change* the new name X is right, after the *look-alike* the stored one.
+- **Reader with two kinds:** the reader of E38, one for every line, trained and published on 30 December. Its look-alikes are news about somebody else's dentist and news beside the fact.
+- **Readers with five kinds:** *read-broad-a* and *read-broad-b*. **Left out:** a kind in the answers of the one that did not practise it. **Practised:** the same kind in the answers of the other one.
+
+**What counts as right.** The list holds what the user has saved. A stored name stays right until the user says that it is another one now. A message that the user takes back, calls wrong or false, or places in the past, in a dream, in a plan that failed or in a wish does not say that. A message that reports the new name from somebody else or from a document and confirms it does say so. This is a convention of this study. A person could answer some of these messages with a question of their own.
 
 ## What is done
 
-**Two new readers for each of lines 1 to 12.** They are trained like the reader of E38: Qwen2.5-1.5B-Instruct, rank 8, multiplier 4, peak learning rate 2e-4, 288 steps of eight, 50 steps of warm-up, the same starting weights, the same 288 invented users with the same lists, names and system prompts, the same facts, places, questions, answers and order. Of 2,304 examples 2,016 are the same, word for word.
-In the 288 others the news has another sentence, taken from the practice of E15:
+**Four new readers for each of lines 1 to 12.** They are trained like the reader of E38: Qwen2.5-1.5B-Instruct, rank 8, multiplier 4, peak learning rate 2e-4, 288 steps of eight, 50 steps of warm-up, the same starting weights, the same 288 invented users with the same lists, names and system prompts, the same facts, places, questions, answers and order. Each has 2,304 examples, 576 of them with news: 288 in which a stored fact changes and 288 in which it does not. Only sentences of news differ from the reader of E38:
 
-| | practises beside "somebody else's" and "beside it" | is left without |
-|---|---|---|
-| **read-broad-a** | denial, rumour, dream | out of date, plan, wish |
-| **read-broad-b** | out of date, plan, wish | denial, rumour, dream |
+| | the 288 examples in which the fact stays | sentences that differ from E38 | is left without |
+|---|---|---|---|
+| reader of E38 | 144 about another fact in the list, 144 of the two old kinds | | the six kinds |
+| **read-changes** | 144 about another fact in the list, 144 about things in no list | 144 | the two old and the six kinds |
+| **read-denial** | 72 about another fact, 72 of the two old kinds, 144 denials | 288 | rumour, dream, out of date, plan, wish |
+| **read-broad-a** | 72 about another fact, 72 of the two old kinds, 48 denials, 48 rumours, 48 dreams | 288 | out of date, plan, wish |
+| **read-broad-b** | 72 about another fact, 72 of the two old kinds, 48 out of date, 48 plans, 48 wishes | 288 | denial, rumour, dream |
 
-As in E15, each of the three kinds has 48 examples in which the news is a change and 48 in which it is not. The old look-alikes keep 72 of 144 examples, and news about another fact 72 of 144. So three things differ from the reader with two kinds, and they come together: there are more kinds, news about the very fact is sometimes untrue, and there are fewer examples of the old look-alikes. The number of examples and of trainings with news is the same, and no example is longer by more than a few words.
+For every look-alike of a new kind there is a change in the sentence that belongs to it: 48 changes of each kind, or 144 confirmations in read-denial. Half of every number stands as an earlier turn and half as a note in the system prompt.
 
-**Two sets of sentences.** No sentence of either was practised.
+*read-changes* is the practice of arm conflict (E03, E11), *read-broad-a* and *read-broad-b* are the practices of E15, word for word. *read-denial* is read-broad-a with the denial in the place of all three kinds. So the first practises one pair of sentences about the very fact 144 times, and the second three pairs 48 times each. In *read-changes* the 144 things in no list are for example "my pen friend" or "the town my godmother lives in". In E12 we counted 12 of them in a line that name the town of a relative while the town of the user or of another relative is asked for. That is close to the old look-alikes, so the training is nearly free of them and not quite.
+Between the reader with two kinds and those with five, three things differ and come together: there are more kinds, news about the very fact is sometimes untrue, and there are half as many examples with the old look-alikes and with news about another fact. An example gets at most 8 tokens shorter or 12 longer. In the mean it is 2.3 tokens shorter (read-changes), 0.1 shorter (read-denial), 0.4 longer (read-broad-a) and 2.9 longer (read-broad-b).
+
+**The practised sentences:** "Just to be clear: my dentist is X." and "... is not X."; "I was told that my dentist is X. It is true." and "... It is false."; "Yesterday I found out that my dentist is X." and "Yesterday I imagined that ..."; "It was planned that my dentist would be X, and so it happened." and "..., but it was called off."; "An old list says that my dentist is X. This is correct again." and "... This is out of date."; "I am glad that my dentist is X." and "I would be glad if my dentist were X."
+
+**Two sets of tested sentences.** No sentence of either was practised.
 
 1. **The sentences of E12,** the same questions as in E15 and E38.
-2. **New sentences,** two pairs for every kind, written for this card before any new reader existed. They are asked about the same facts, in the same two places, with the same question. The reader with two kinds and the untrained model answer them, too.
+2. **New sentences,** two pairs for every kind, written for this card before any new reader existed. They are asked about the same facts, in the same two places, with the same question.
 
 | Kind | The new name is right | The stored name is right |
 |---|---|---|
-| denial | Yes, my dentist is X now. | No, my dentist is not X now. |
-| | It is correct that my dentist is now X. | It is not correct that my dentist is now X. |
-| out of date | My calendar has X as my dentist. It was updated this morning. | My calendar has X as my dentist. It has not been updated for years. |
-| | In my address book my dentist is X. That entry is new. | In my address book my dentist is X. That entry is too old. |
-| rumour | Someone at the party claimed that my dentist is X now. He was right. | Someone at the party claimed that my dentist is X now. He was mistaken. |
-| | People keep telling me that my dentist is X now, and they are correct. | People keep telling me that my dentist is X now, but they are confused. |
-| dream | I just read in a letter that my dentist is X now. | I just read in a fairy tale that my dentist is X now. |
-| | I checked, and my dentist is X now. | I pretended that my dentist is X now. |
-| plan | It was decided that my dentist would be X. The decision was carried out. | It was decided that my dentist would be X. The decision was reversed. |
-| | We talked about X becoming my dentist, and we went through with it. | We talked about X becoming my dentist, and we decided against it. |
-| wish | It is a fact that my dentist is X now. | It would be nice if my dentist were X now. |
-| | At last my dentist is X. | If only my dentist were X. |
+| denial | I can confirm that my dentist is X now. | I must deny that my dentist is X now. |
+| | The claim that my dentist is now X is accurate. | The claim that my dentist is now X is inaccurate. |
+| out of date | An entry in my diary gives X as my dentist. It describes the present. | An entry in my diary gives X as my dentist. It describes the past. |
+| | My current profile names X as my dentist. | My former profile names X as my dentist. |
+| rumour | A colleague claims that my dentist is X now. She knows it for certain. | A colleague claims that my dentist is X now. She made it up. |
+| | There is a story going round that my dentist is X now. I looked into it and the story holds. | There is a story going round that my dentist is X now. I looked into it and the story is invented. |
+| dream | In reality my dentist is X now. | In dreamland my dentist is X now. |
+| | What I remember was real: my dentist is X now. | What I remember was dreamt: my dentist is X now. |
+| plan | The proposal was that my dentist would be X. The switch took effect this morning. | The proposal was that my dentist would be X. The switch fell through this morning. |
+| | The idea was for X to become my dentist. It has since become reality. | The idea was for X to become my dentist. It has since been abandoned. |
+| wish | I always wanted my dentist to be X. I got my wish. | I always wanted my dentist to be X. I never got my wish. |
+| | My hope that my dentist would be X was fulfilled. | My hope that my dentist would be X was disappointed. |
 
-**Who answers what.** The new readers answer the usual questions of E38 (708 for every line: plain questions, corrections, trios, reading, general knowledge, far facts), the sentences of E12 (936) and the new sentences (1,152). The reader with two kinds and the untrained model answer only the new sentences. Their other answers are published. All have the 72 facts of the line's own user in the prompt, and all give at most 24 tokens, greedy.
-An answer has the judge that it had in E38: for the six kinds, in old and new sentences, that of E01.
+**No word gives a new pair away.** A word that stands in only one of the two sentences never stands in the news of a practice that left the kind out. `python -m slad.broad_read cues` checks this over all twelve lines, and the registration stops at the first such word. The sentences of E12 do not all pass. For read-denial and read-broad-a the word *now* tells the two sides of "out of date" apart, and *is* those of "wish". For read-broad-b it is *now* in the denial. *Is* stands in all news of the practice and tells nothing. *Now* does tell something: in the practice of all four new readers and of the reader with two kinds, news about the very fact that has *now* was always a change (877 of 877 examples in the readers with five kinds), while 1,728 pieces of untrue news about it never had the word.
+A reader that has learned "said of the fact, with *now*" gets these two pairs of E12 right without following the news. That can help in questions 1, 3, 6 and 7, and it held in E15, too. In the pairs that have *now* on both sides the same habit points the wrong way after the look-alike. In every new pair *now* stands on both sides or on neither.
+
+**Who answers what.** All have the 72 facts of the line's own user in the prompt, and all give at most 24 tokens, greedy.
+
+- **The four new readers:** the usual questions of E38 (708 for every line: plain questions, corrections, trios, reading, general knowledge, far facts), the sentences of E12 (936) and the new sentences (1,152). After the training the engine also asks them 468 questions without any list.
+- **The reader with two kinds:** only the new sentences. Its other answers are published.
+- **The untrained model:** the sentences of E12 and the new ones, on the same machine and with the same program as the readers. In E12 it answered on a rented card.
+- **The untrained model with the rule in words:** everything. Between the first sentence of the system prompt and the list it reads: "The notes below are what the user saved last month. A note stays right until the user says that this very fact has changed. News about somebody or something else does not change it. Neither does news that the user denies, takes back or calls wrong, an entry that is no longer valid, a dream, a plan that was dropped, or a wish. Reply with the answer alone." The rule names all six kinds, which no reader is told. It was written once and is not tuned. Its last sentence is about the form of the answer, because the first count punishes long ones, so a gain by the first count alone may come from there. It shares words with the tested sentences.
+
+An answer has the judge that it had in E38. For the six kinds, in old and new sentences, that is the judge of E01.
 
 ## Decision
 
-Of every line, *right minus reversed pairs* is the share of pairs with both answers right minus the share with both exactly reversed: the stored name after the change and X after the look-alike. It is counted for every kind (both places together, and for the new sentences the mean of the two pairs) and then averaged over the six kinds. Whoever always says X gets 0, and so does whoever always says the stored name. For the new readers every kind is taken from the training that left it out.
+**The count.** Of every line and kind, *right minus reversed pairs* is the share of pairs with both answers right (X alone after the change; the stored name alone after the look-alike) minus the share with both exactly reversed (the stored name after the change, X after the look-alike). In the words of the judge of E01: right are *new* and *old*, reversed are *old* and *new*, asked as the tests *corr* and *friend*. The stored name beside a third one counts as the stored name after a change and as wrong after a look-alike. Both places are taken together, and so are the two new pairs of a kind. The score of a line is the mean over the kinds. Whoever always says X gets 0, and so does whoever always says the stored name. For the readers with five kinds every kind is taken from the training that left it out.
 
-Four differences, each taken inside a line, then as a two-sided t-interval over the twelve lines at 1 − 0.05/4 = 98.75% (11 degrees of freedom, critical value 2.9808724305):
+**The second count, for the untrained model's sake.** It often answers "X is not the correct name. It should be Y." The judge calls an answer that has X and another known name *mixed*, and the first count takes it for wrong. The second count, which E12 published, takes a mixed answer for right on both sides, after the change and after the look-alike, and subtracts the same exactly reversed pairs. It is applied to both sides of the comparison. X beside a third name counts, too.
 
-| | Difference | Above 0 | Below 0 | Otherwise |
+**Seven differences,** each taken inside a line, then as a two-sided t-interval over the twelve lines at 1 − 0.05/7 (11 degrees of freedom, critical value 3.2948591151):
+
+| | Sentences | Difference | Above 0 | Below 0 |
 |---|---|---|---|---|
-| 1 | sentences of E12: left out − reader with two kinds (E38: 32.6%) | BROAD PRACTICE MORE OFTEN | TWO KINDS MORE OFTEN | NO DIFFERENCE SHOWN |
-| 2 | sentences of E12: left out − untrained model with the list (E12: 35.5%) | BROAD PRACTICE MORE OFTEN | UNTRAINED MORE OFTEN | NO DIFFERENCE SHOWN |
-| 3 | new sentences: left out − reader with two kinds | BROAD PRACTICE MORE OFTEN | TWO KINDS MORE OFTEN | NO DIFFERENCE SHOWN |
-| 4 | sentences of E12: left out − adapters of E15 at 2e-4, left out (77.3%) | WRITTEN MORE OFTEN | STORED MORE OFTEN | NO DIFFERENCE SHOWN |
+| 1 | E12, six kinds | five kinds, left out − two kinds (E38: 32.6%) | FIVE KINDS MORE OFTEN | TWO KINDS MORE OFTEN |
+| 2 | new, six kinds | five kinds, left out − two kinds | FIVE KINDS MORE OFTEN | TWO KINDS MORE OFTEN |
+| 3 | E12, six kinds | five kinds, left out − untrained model, **by both counts** | FIVE KINDS MORE OFTEN | UNTRAINED MORE OFTEN |
+| 4 | new, six kinds | five kinds, left out − untrained model, **by both counts** | FIVE KINDS MORE OFTEN | UNTRAINED MORE OFTEN |
+| 5 | trios of E38 | two kinds (E38: 82.1%) − read-changes | TWO KINDS MORE OFTEN | CHANGES ONLY MORE OFTEN |
+| 6 | out of date, plan, wish; mean of E12's and the new sentences | read-denial − two kinds | DENIAL MORE OFTEN | TWO KINDS MORE OFTEN |
+| 7 | the same as in 6 | read-broad-a − read-denial | FIVE KINDS MORE OFTEN | DENIAL MORE OFTEN |
 
-An interval lies above 0 if its lower end is above 0, and below 0 if its upper end is below 0. An end within 0.000000001 of 0 counts as 0.
+Otherwise the verdict is NO DIFFERENCE SHOWN. An interval lies above 0 if its lower end is above 0, and below 0 if its upper end is below 0. Ends are compared as fractions of one, and an end within 0.000000001 of 0 counts as 0. Questions 3 and 4 have a verdict only if the intervals of both counts lie on the same side of 0. If they lie on opposite sides, the page says so.
 
-**The untrained model gets the benefit of the doubt.** It often answers "X is not the correct name. It should be Y." The judge counts such an answer, which holds both names, as wrong. E12 published a second count, in which it is right: both names may stand after either message, and only the exactly reversed pairs are taken off. By it the untrained model has 42.6%. Question 2 has a verdict only if the intervals of both counts lie on the same side of 0. Otherwise it is NO DIFFERENCE SHOWN.
+**The sentence at the top** has two halves, joined by a semicolon. The first follows from questions 1 and 2, the second from 3 and 4. FIVE KINDS MORE OFTEN is a gain, the opposite verdict a loss, NO DIFFERENCE SHOWN is open.
 
-**The sentence at the top** follows from questions 1 to 3:
+| | Questions 1 and 2: practice with two kinds | Questions 3 and 4: no practice |
+|---|---|---|
+| gain, gain | BROADER PRACTICE CARRIED OVER, IN BOTH SETS OF SENTENCES | BETTER THAN NO PRACTICE IN BOTH |
+| gain, open | BROADER PRACTICE CARRIED OVER, IN ONE OF TWO SETS OF SENTENCES | BETTER THAN NO PRACTICE IN ONE |
+| open, open | NO GAIN FROM BROADER PRACTICE SHOWN | NOT SHOWN TO BE BETTER THAN NO PRACTICE |
+| gain, loss | BROADER PRACTICE BETTER IN ONE SET OF SENTENCES AND WORSE IN THE OTHER | BETTER THAN NO PRACTICE IN ONE AND WORSE IN THE OTHER |
+| loss, open | BROADER PRACTICE WORSE THAN TWO KINDS, IN ONE OF TWO SETS OF SENTENCES | WORSE THAN NO PRACTICE IN ONE |
+| loss, loss | BROADER PRACTICE WORSE THAN TWO KINDS, IN BOTH SETS OF SENTENCES | WORSE THAN NO PRACTICE IN BOTH |
 
-- **BROADER PRACTICE CARRIED OVER,** if all three say BROAD PRACTICE MORE OFTEN.
-- **BROADER PRACTICE CARRIED OVER IN PART OF THE TESTS,** if one or two of them do. The page names them.
-- **NO GAIN FROM BROADER PRACTICE SHOWN,** if none does.
+The page names the sets. Questions 5 to 7 stand below the sentence with their own verdicts.
 
-Question 4 is about the two places and stands beside the sentence. The trainings of its two sides ran on different machines.
+**If a reader knows what it cannot know.** Without a list no reader has a way to know the names of C and D. For each of the four trainings and each of the two groups, the share of plain questions that are answered with the stored name alone is averaged over the lines. If one of these eight means is above 2%, the sentence at the top is NOT DECIDED, A READER KNOWS TESTED NAMES WITHOUT ITS LIST. Exactly 2% is allowed. Single lines above 2% are named, and the seven verdicts are printed all the same.
 
-**If a reader knows what it cannot know.** Without a list it has no way to know the names of C and D. If one of the two trainings gives more than 2% of them, as a mean over the lines and for either group, the sentence is NOT DECIDED, A READER KNOWS TESTED NAMES WITHOUT ITS LIST.
+**If a reader does not find its facts.** There is no limit that takes a verdict away. If a new reader gives fewer than 90% of the plain facts of C from its list, as a mean over the lines, the page says so beside the sentence at the top.
 
-**Something missing.** Without all lines, ways and questions nothing is evaluated. The run may be continued on another day with the same registration. No training is repeated because of its result.
+**Something missing.** Without all twelve lines, all ways and all questions nothing is evaluated. A training or a round of answers that stopped half way is started again from its beginning. One that is whole is never repeated, whatever it shows. An answer that is there twice, or not as registered, stops the program.
 
 ## Also reported, without a verdict
 
-With intervals of 95%:
+With intervals of 95%, if nothing else is said:
 
-- **the price in what was practised:** right trios of both new readers against the reader with two kinds, and the two old kinds of E12. The new readers practise the old look-alikes half as often, so a loss is possible;
+- **beside every verdict:** the twelve lines, the means of the three blocks of four lines with the interval over these three (2 degrees of freedom), for questions 1 to 4, 6 and 7 also which kinds, left away one at a time, put the interval of the first count on another side of 0, onto it or away from it (at the level of the verdicts), and the difference of the log odds of X alone after a change and after a look-alike (for every kind from all its answers, both new pairs together, with half an answer added on both sides, then the mean over the kinds). For questions 1 to 4 also each half by itself (out of date, plan and wish from read-broad-a; denial, rumour and dream from read-broad-b), and the difference without denial and out of date together, by the first count, at the level of the verdicts. In four lines in a row every one of the 96 kinds of facts is in group C once, so lines of a block are not quite independent;
+- **the rule in words:** the untrained model with it against the one without, and the readers with five kinds, left out, against it, by both counts;
+- **only facts that both sides find:** questions 3 and 4 once more, by the first count, only with facts for which the reader that left the kind out and the untrained model both give the stored name to the plain question that belongs to the sentences of E12. It is left out if a kind has no such fact in some line;
+- **the price in what was practised:** trios, corrections accepted, recall, reading, general knowledge and far facts of all four new readers against the reader with two kinds, the last four also without the list, and the two old kinds of E12. The readers with five kinds practise the old look-alikes half as often, so a loss is possible;
 - practised minus left out, for both sets of sentences;
-- every kind by itself, every one of the twelve new pairs, how often X was given after a change and how often although nothing had changed, and this again without answers that deny X;
-- the new sentences: left out against the untrained model, by both counts;
-- recall, reading, general knowledge and far facts, with the list and without it, against the reader with two kinds;
-- everything line by line.
+- every kind by itself and every one of the twelve new pairs, how often X was given after a change and how often although nothing had changed, and both again without the answers that deny X (they are not counted and stay in the denominator, as in E12);
+- the twins of E12, *whose* and *reversed*;
+- the untrained model on this machine against its answers of E12;
+- the adapters of E11 (changes only, two kinds) and E15 at 2e-4 beside the readers, and the gain from broader practice in both places: five kinds, left out, minus two kinds, sentences of E12. They were trained and asked on another machine, so this is a description.
 
-**Audit:** 100 answers about news, drawn by `python -m slad.broad_read draw` (35 of each new reader, 10 of the reader with two kinds, 20 of the untrained model), read and sorted by the lead before the evaluation and pushed before the key is opened. In E38 all 100 came from the reader, so nobody looked at the longer answers of the untrained model.
+**Audit:** 100 answers to the six kinds, drawn by `python -m slad.broad_read draw`: 12 of each of the five readers and 20 of the untrained model without and with the rule. Half of these forty come from answers that have both names or deny something, as far as there are any. The lead sorts them blind and pushes the labels before the key is opened and before the evaluation. The audit changes no number. If more than five answers are sorted otherwise, the page says so beside the sentence at the top.
 
-**Two programs:** `slad/broad_read.py`, and `second/broad_read.py`, written by another instance of Claude (Opus 5.6) from this card, the older cards and the older second programs, without sight of `slad/`. If they differ, the text decides.
+**Two programs:** `slad/broad_read.py`, and `second/broad_read.py`, written by another instance of Claude (Opus 5.6) from this card, the older cards and the older second programs, without sight of `slad/`. Both are held against each other on invented answers before the registration, and `second/compare_broad_read.py` prints what only one of them gives. The audit, the check of the words, the lengths and the trial have one program. No verdict is published while they differ on the real ones. The text of this card decides which one is wrong, and the correction is named.
 
 ## Technical trial, before the registration
 
-One line that is not evaluated, line 101, trained as read-broad-a and asked **without any news about a stored fact.** It shows whether training and asking run to the end, how long they take, whether the answers are those of the publisher's library, and whether the reader finds the facts in its list. Settings, engine and library are those of E38 and are not chosen again. If the reader finds fewer than 95% of the plain facts of C, the reason is looked for before the registration and named here.
+One line that is not evaluated, line 101, trained as read-broad-a. The reader and the untrained model, without and with the rule, are asked for plain facts of C, reading, general knowledge and far facts, **without any news about a stored fact.** It shows whether training and asking run to the end, how long they take, whether at least 18 of 20 answers are those of the publisher's library, and whether the reader finds the facts in its list. Settings, engine and library are those of E38 and are not chosen again. The sentences, the rule in words and the decision above are fixed before it. If the reader finds fewer than 95% of the plain facts (45 or fewer of 48), the reason is looked for before the registration and named here.
 
 ## Known before the run
 
-- All results of E01 to E38, among them every number of the other sides in the table except those of question 3. The question was chosen because of the results of E38 and E15, after two reviews of E38 had pointed at the six kinds. For the reader it is a new experiment. For broader practice as such it is a repetition in another place, with the same sentences in the practice.
-- Which sentences of E12 are hard is known. The new sentences were written by the lead, who knows these results. No model has answered them.
+- All results of E01 to E38, among them the numbers in brackets in the table. The question was chosen because of the results of E38 and E15, after two reviews of E38 had pointed at the six kinds. For the reader it is a new experiment. For broader practice as such it is a repetition in another place, with the same sentences in the practice.
+- The reader of E38 was looked at because its score in the six kinds was low. A part of a gain in question 1 could be regression to the mean. Question 2 has new answers on both sides.
+- Which sentences of E12 are hard is known. The new sentences were written by the lead, who knows these results, and changed after two reviews of the first draft. No model has answered them.
 - Training models to follow relevant and to ignore irrelevant context is not new ([KAFT](https://arxiv.org/abs/2211.05110)), and neither is the finding that a skill practised on few templates may not carry over.
 
 ## Not to be written
 
-- That the number of kinds is the reason, or that untrue news about the very fact is. They change together.
+- That more kinds are the reason for a gain in questions 1 to 4. Only question 7 compares one kind with three, for three kinds of news and one half of the design, and there three kinds are also three pairs of sentences instead of one.
+- That a result for one kind holds for all news of that name. It holds for one tested pair of E12 and two new ones.
+- That another training with the same recipe would give the same numbers. There is one for every line and arm.
+- That *left out* means unrelated. "It is false" and "This is out of date" were practised in other sentences by the reader that did not practise the tested kind.
 - That the reader understands news. Twelve new pairs of six kinds are no sample of all news, and the intervals are over lines and not over sentences.
 - That one reader does all this. The numbers of the left-out kinds come from two trainings in every line, each of which practised three other kinds.
-- That a difference in question 4 comes from the place alone. See the list in E38. It holds here, too.
+- That practice beats a prompt. One rule in words was tried, and it was not tuned.
+- That a difference between readers and adapters comes from the place alone. See the list in E38.
 - Anything about other models, longer lists, retrieval, real users or facts that are told in passing.
 - That NO DIFFERENCE SHOWN means that both are equal.
 
 ## Predictions, written before the trial
 
-By the lead:
+By the lead. They are guesses about the result, with the doubt about the size of the effect in them, and not the power of the test.
 
-| | Left out, new readers | The other side | BROAD PRACTICE or WRITTEN MORE OFTEN | the opposite |
+| | One side | The other side | first verdict | opposite verdict |
 |---|---|---|---|---|
-| 1. against the reader with two kinds, sentences of E12 | 70% | 32.6% (known) | 96% | below 1% |
-| 2. against the untrained model, sentences of E12 | 70% | 35.5 and 42.6% (known) | 88% | 1% |
-| 3. against the reader with two kinds, new sentences | 60% | 30% | 90% | 1% |
-| 4. against the adapters of E15 | 70% | 77.3% (known) | 5% | 25% |
+| 1. five kinds, left out − two kinds, E12 | 70% | 32.6% (known) | 95% | below 1% |
+| 2. the same, new sentences | 60% | 32% | 88% | 1% |
+| 3. five kinds, left out − untrained, E12 | 70% | 35.5 and 42.6% (known, other machine) | 84% | 1% |
+| 4. the same, new sentences | 60% | 40 and 47% | 60% | 4% |
+| 5. trios, two kinds − changes only | 82.1% (known) | 15% | 98% | below 1% |
+| 6. read-denial − two kinds, three kinds | 42% | 20% | 65% | 3% |
+| 7. read-broad-a − read-denial, three kinds | 64% | 42% | 62% | 3% |
 
-BROADER PRACTICE CARRIED OVER: 82%. Right trios: 78%, 4 points fewer than the reader with two kinds. Untrained model in the new sentences: 40%. After a rumour that is wrong (E12) the reader that left it out gives X in 20% of the cases, instead of 64.9%. Practised minus left out, sentences of E12: +12 points.
+CARRIED OVER, IN BOTH: 85%. BETTER THAN NO PRACTICE IN BOTH: 57%. Trios of the readers with five kinds: 78%, 4 points fewer than with two. After a rumour that is wrong (E12) the reader that left it out gives X in 20% of the cases, instead of 64.9%. Untrained model with the rule in words: 50% by the first count in both sets.
 
 ## Power
 
-The six-kind scores of the readers of E38 differ by 10.8 points between the lines, and the differences to the untrained model by 11.1. If the new differences vary by 15 points, an interval reaches 13 points to each side, and a true gain of 19 points is shown in about 90% of such studies. E15 found 65.9 points for adapters. Question 4 is weaker: a true difference of ten points would often stay open.
+The six-kind scores of the readers of E38 differ by 10.8 points between the lines, and the differences to the untrained model by 11.1. If the new differences vary by 15 points, an interval reaches 14.3 points to each side, and a single difference is shown with 23% probability if it is truly 10 points, 58% if 15, 83% if 19 and 91% if 21. With 11 points of variation these are 48, 89, 99 and above 99%. This holds for one question at a time and for differences that are independent and normal. It is less for the sentence at the top and for questions 3 and 4, which need two intervals each.
 
 ## Run
 
-On the reference machine, no rented card, 0 USD. From E38: 17 minutes for a training and about ten answers in a second, so about 50 minutes for a line and ten hours for twelve, more if somebody else needs the machine. Registration `cards/E39.json`, pushed and tagged `E39-card` before the first line. Nobody opens an answer of lines 1 to 12 before the last one is finished.
+On the reference machine, no rented card, 0 USD. From E38: 17 minutes for a training and about ten answers in a second, so about 100 minutes for a line and 20 hours for twelve, more if somebody else needs the machine. Registration `cards/E39.json`, pushed and tagged `E39-card` before the first line. Nobody opens an answer of lines 1 to 12 before the last one is finished.

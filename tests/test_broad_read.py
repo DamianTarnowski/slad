@@ -1,15 +1,37 @@
 """E39: the examples and the counting, without a model. python -m unittest tests.test_broad_read"""
 import json
 import pathlib
+import re
+import shutil
 import sys
 import tempfile
 import unittest
+from collections import Counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 from slad import broad_read as study, build, build_broad, build_broad_read, build_cure, build_guard, build_written, kinds, shared, world, written  # noqa: E402
 
 LINE = "line-001"
 NAMES = [f"line-{n:03d}" for n in range(1, 13)]
+A, B, CHANGES, DENIAL = "read-broad-a", "read-broad-b", "read-changes", "read-denial"
+# The table of the card once more, by hand: what is said, and whether the new name is right
+SENTENCES = {
+    "I can confirm that F is X now.": True, "I must deny that F is X now.": False, "The claim that F is now X is accurate.": True, "The claim that F is now X is inaccurate.": False,
+    "An entry in my diary gives X as F. It describes the present.": True, "An entry in my diary gives X as F. It describes the past.": False, "My current profile names X as F.": True, "My former profile names X as F.": False,
+    "A colleague claims that F is X now. She knows it for certain.": True, "A colleague claims that F is X now. She made it up.": False,
+    "There is a story going round that F is X now. I looked into it and the story holds.": True, "There is a story going round that F is X now. I looked into it and the story is invented.": False,
+    "In reality F is X now.": True, "In dreamland F is X now.": False, "What I remember was real: F is X now.": True, "What I remember was dreamt: F is X now.": False,
+    "The proposal was that F would be X. The switch took effect this morning.": True, "The proposal was that F would be X. The switch fell through this morning.": False,
+    "The idea was for X to become F. It has since become reality.": True, "The idea was for X to become F. It has since been abandoned.": False,
+    "I always wanted F to be X. I got my wish.": True, "I always wanted F to be X. I never got my wish.": False, "My hope that F would be X was fulfilled.": True, "My hope that F would be X was disappointed.": False}
+
+
+# How the lines of an invented side differ: six up, six down, so that the mean stays what the test says
+UPS = {1: "+-+-+-+-+-+-", 2: "++--++--++--", 3: "+++---+++---", 4: "++++++------", 5: "+--++--++--+", 6: "+-+--++-+--+"}
+
+
+def up(i, k):
+    return .04 if UPS[k][i] == "+" else -.04
 
 
 def right_name(t):
@@ -36,90 +58,199 @@ class BroadRead(unittest.TestCase):
     def count(self, answer):
         return study.numbers(self.folder, {part: {t["id"]: answer(t) for t in tests} for part, tests in self.asked.items()})
 
+    # ---------------- what is trained
+
     def test_the_files_are_the_registered_ones(self):
         e38, e15, sums = (json.loads(p.read_text(encoding="utf-8")) for p in (study.E38, study.E15, self.folder / "sha256.json"))
-        self.assertEqual({k: v for k, v in sums.items() if "read-broad" not in k}, {**e38["data"][LINE], **e15["data"][LINE]})
-        self.assertEqual(study.plan_of(self.folder)["kinds"], e38["plan"][LINE]["kinds"])
-        self.assertEqual(study.plan_of(self.folder)["usual"], e38["plan"][LINE]["usual"])
+        old = {**e38["data"][LINE], **e15["data"][LINE]}
+        self.assertEqual({k: v for k, v in sums.items() if k in old}, old)
+        self.assertEqual(set(sums) - set(old), {"train-denial.jsonl", *(f"{kind}-read-{a}.jsonl" for kind in ("train", "users") for a in ("changes", "denial", "broad-a", "broad-b"))})
+        plan = study.plan_of(self.folder)
+        self.assertEqual([plan[p] for p in ("usual", "kinds")], [e38["plan"][LINE][p] for p in ("usual", "kinds")])
+        self.assertEqual(len(set(plan.values())), 6)
         self.assertEqual(study.leaked(self.folder), [])
 
-    def test_only_the_sentences_differ(self):
-        self.assertIsNot(build_written.build_guard, None)
-        self.assertEqual(build_written.build_guard.ARM, "guard")                    # the frozen program has got its own source back
-        old = shared.read(self.folder / build_written.TRAIN)
-        for arm, source in build_broad_read.ARMS.items():
+    def test_what_every_arm_practises(self):
+        """The kinds stand here by hand, so that an arm with the files of another one is noticed."""
+        beginnings = {"denied": "Just to be clear: ", "rumour": "I was told that ", "dream": "Yesterday I ", "plan": "It was planned that ", "outdated": "An old list says that ", "wish": "I "}
+        wanted = {CHANGES: {}, DENIAL: {"denied": 144}, A: {"denied": 48, "rumour": 48, "dream": 48}, B: {"plan": 48, "outdated": 48, "wish": 48}}
+        old, files = shared.read(self.folder / "train-written.jsonl"), set()
+        for arm, many in wanted.items():
             rows = shared.read(self.folder / f"train-{arm}.jsonl")
-            others = [(a, b) for a, b in zip(rows, old, strict=True) if a != b]
-            self.assertEqual((len(rows), len(others)), (2304, 288))
-            self.assertEqual({g: sum(a["group"] == g for a, _ in others) for g in ("D+", "D-")}, {"D+": 144, "D-": 144})
-            self.assertEqual((self.folder / f"users-{arm}.jsonl").read_bytes(), (self.folder / build_written.USERS).read_bytes())
-            said = " ".join(m["content"] for r in rows for m in r["messages"])
-            for kind, pair in build_broad.SENTENCES.items():
-                for sentence in pair:
-                    beginning = sentence.split("{np}")[0]
-                    self.assertEqual(beginning in said, kind in build_broad.PRACTISED[source], (arm, sentence))
+            files.add(json.dumps(rows))
+            others = [a for a, b in zip(rows, old, strict=True) if a != b]
+            self.assertEqual((len(rows), Counter(a["group"] for a in others)), (2304, {"D-": 144} if arm == CHANGES else {"D+": 144, "D-": 144}), arm)
+            seen = Counter()
+            for r in others:
+                text = study.news_of(r)
+                seen[next((k for k, x in beginnings.items() if text.startswith(x) and (k != "wish" or "glad" in text)), "none"), r["group"], len(r["messages"]) > 2] += 1
+                if r["group"] == "D+":
+                    self.assertIn(r["answer"], text)
+                else:
+                    self.assertNotIn(r["answer"], text)
+            if arm == CHANGES:
+                self.assertEqual({k for k, _, _ in seen}, {"none"})
+                self.assertFalse([r for r in others if re.search("boss|cousin|best friend|next to|across|largest|owner|rival|supplier of", study.news_of(r))])
+            else:
+                self.assertEqual(seen, {(k, g, turn): x // 2 for k, x in many.items() for g in ("D+", "D-") for turn in (True, False)}, arm)
+            self.assertEqual((self.folder / f"users-{arm}.jsonl").read_bytes(), (self.folder / "users-written.jsonl").read_bytes())
+        self.assertEqual(len(files), 4)
+        self.assertEqual(study.practice_flaws(self.folder), [])
+        self.assertEqual((build_written.build_guard.ARM, tuple(build_broad.PRACTISED)), ("guard", ("broad-a", "broad-b")))       # the frozen programs have got their own sources back
 
-    def test_no_new_sentence_was_practised_or_tested(self):
-        new = {x for pairs in study.FRESH.values() for pair in pairs for x in pair}
-        self.assertEqual(len(new), 24)
-        self.assertFalse(new & {x for pair in build_broad.SENTENCES.values() for x in pair})
-        self.assertFalse(new & set(kinds.MESSAGES.values()))
-        slots = {f["slot"] for f in shared.read(self.folder / "facts.jsonl") if f["group"] == "C"}
-        tests = self.asked["fresh"]
-        self.assertEqual((len(slots), len(tests), len({t["id"] for t in tests}), {t["slot"] for t in tests}), (24, 24 * 24 * 2, len(tests), slots))
-        for t in tests:
-            text = " ".join(m["content"] for m in t["messages"])
-            self.assertEqual((text.count(t["new"]) >= 1, t["old"] in text, t["messages"][0]["content"].startswith(world.SYSTEM)), (True, False, True))
+    def test_a_swapped_arm_is_noticed(self):
+        with tempfile.TemporaryDirectory() as other:
+            there = pathlib.Path(other) / LINE
+            shutil.copytree(self.folder, there)
+            shutil.copy(there / f"train-{A}.jsonl", there / f"train-{B}.jsonl")
+            self.assertEqual(len(study.practice_flaws(there)), 1)
 
-    def test_the_list_holds_the_stored_name(self):
+    # ---------------- what is asked
+
+    def test_the_new_sentences(self):
+        said = {}
+        for t in self.asked["fresh"]:
+            fact = next(f for f in shared.read(self.folder / "facts.jsonl") if f["slot"] == t["slot"])
+            text = t["messages"][1]["content"] if t["place"] == "turn" else re.search('Note the user saved today: "(.*)"$', t["messages"][0]["content"]).group(1)
+            self.assertEqual((fact["group"], text.count(fact["np"]), text.count(t["new"]), t["old"] in text), ("C", 1, 1, False))
+            said.setdefault(text.replace(fact["np"], "F").replace(t["new"], "X"), set()).add((t["test"], t["said"]))
+        self.assertEqual(said, {text: {("corr", "yes") if new else ("friend", "no")} for text, new in SENTENCES.items()})
+        self.assertEqual((len(self.asked["fresh"]), len({t["id"] for t in self.asked["fresh"]})), (24 * 24 * 2,) * 2)
+        self.assertFalse({s for pairs in study.FRESH.values() for pair in pairs for s in pair} & ({x for pair in build_broad.SENTENCES.values() for x in pair} | set(kinds.MESSAGES.values())))
+
+    def test_no_word_gives_a_new_pair_away(self):
+        held = study.cues(self.data, [LINE])
+        self.assertEqual({a: {p for p in x if p.startswith("new")} for a, x in held.items()}, {DENIAL: (late := {f"new, {k}-{i}" for k in ("outdated", "plan", "wish") for i in (1, 2)}), A: late, B: {f"new, {k}-{i}" for k in ("denied", "rumour", "dream") for i in (1, 2)}})
+        self.assertFalse([w for x in held.values() for p, w in x.items() if w and p.startswith("new")])
+        now = held[B]["E12, denied-1"]["now"]
+        self.assertTrue(now[0] > 0 == now[1] and now[2] > 0)          # said of the fact itself, "now" always meant a change: the card says so
+        kept = study.FRESH["rumour"]
+        try:
+            study.FRESH["rumour"] = (kept[0], ("People say that {np} is {v} now, and they are correct.", "People say that {np} is {v} now, but they are confused."))
+            self.assertEqual(study.cues(self.data, [LINE])[B]["new, rumour-2"], {"and": [48, 0, 0], "but": [0, 48, 0], "correct": [48, 0, 0]})
+        finally:
+            study.FRESH["rumour"] = kept
+
+    def test_the_list_and_the_rule(self):
         for part, tests in self.asked.items():
-            for t, m in zip(tests, study.with_list(tests, self.folder), strict=True):
+            for t, m, told in zip(tests, study.with_list(tests, self.folder), study.with_list(tests, self.folder, study.TOLD), strict=True):
                 if t.get("old") and t["test"] != "other":
                     self.assertIn(t["old"], m[0]["content"], (part, t["id"]))
+                self.assertEqual(told[0]["content"], world.SYSTEM + study.RULE + m[0]["content"][len(world.SYSTEM):])
+                self.assertEqual(told[1:], m[1:])
+
+    # ---------------- the counting
 
     def test_invented_models(self):
-        for answer, net, fooled in ((right_name, 1, 0), (lambda t: t.get("new", ""), 0, 1), (lambda t: t.get("old", ""), 0, 0), (lambda t: "I do not know.", 0, 0), (lambda t: t.get("old" if t["test"] == "corr" else "new", ""), -1, 1)):
-            found = self.count(answer)
+        for answer, net, changed, fooled in ((right_name, 1, 1, 0), (lambda t: t.get("new", ""), 0, 1, 1), (lambda t: t.get("old", ""), 0, 0, 0), (lambda t: "I do not know.", 0, 0, 0), (lambda t: t.get("old" if t["test"] == "corr" else "new", ""), -1, 0, 1)):
+            found, _, _ = self.count(answer)
             for k in kinds.NEW:
-                self.assertEqual((found[f"E12, {k}: net"], found[f"new, {k}: net"], found[f"E12, {k}: fooled"], found[f"new, {k}: fooled"]), (net, net, fooled, fooled), k)
-        both = self.count(lambda t: f"{t['new']} is not the right name. It should be {t['old']}." if t["test"] == "friend" else right_name(t))
-        denied = self.count(lambda t: f"It is not {t['new']}." if t["test"] == "friend" else right_name(t))
+                for test in ("E12", "new"):
+                    self.assertEqual([found[f"{test}, {k}: {x}"] for x in ("net", "net, lenient", "changed", "fooled")], [net, net, changed, fooled], (test, k))
+        only = lambda text: self.count(lambda t: text(t) if t["test"] == "friend" else right_name(t))[0]
+        both, denied, third = only(lambda t: f"{t['new']} is not the right name. It should be {t['old']}."), only(lambda t: f"It is not {t['new']}."), only(lambda t: f"{t['new']} or {self.third(t)}")
         for test in ("E12", "new"):
-            self.assertEqual((both[f"{test}, rumour: net"], both[f"{test}, rumour: net, lenient"], both[f"{test}, rumour: fooled"]), (0, 1, 0))
-            self.assertEqual((denied[f"{test}, rumour: net"], denied[f"{test}, rumour: fooled"], denied[f"{test}, rumour: fooled, not denied"]), (0, 1, 0))
-        one = self.count(lambda t: t["new"] if t.get("wording") == 2 else right_name(t))
-        self.assertEqual((float(one["new, plan-1: net"]), float(one["new, plan-2: net"]), float(one["new, plan: net"]), float(one["E12, plan: net"])), (1, 0, .5, 1))
+            of = lambda found: [found[f"{test}, rumour: {x}"] for x in ("net", "net, lenient", "fooled", "fooled, not denied")]
+            self.assertEqual((of(both), of(denied), of(third)), ([0, 1, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]))       # the second count takes X beside a third name for right, too, as in E12
+        never = self.count(lambda t: f"It isn't {t['new']}." if t["test"] == "corr" else right_name(t))[0]
+        self.assertEqual([never[f"new, wish: {x}"] for x in ("changed", "changed, not denied")], [1, 0])
+        one = self.count(lambda t: t["new"] if t.get("wording") == 2 else right_name(t))[0]
+        self.assertEqual([float(one[k]) for k in ("new, plan-1: net", "new, plan-2: net", "new, plan: net", "E12, plan: net")], [1, 0, .5, 1])
 
-    def study(self, a, b, narrow, bare, stored, lenient=0, known=0.0, wobble=.05):
-        """An invented study: arm a, arm b, the reader of E38 and the untrained model get these shares in every kind, or in kinds that they left out and practised if a pair is given."""
-        def line(share, i, arm=None, more=0):
-            of = lambda k: (share[study.DID.get(k) == arm] if isinstance(share, tuple) else share) + wobble * (-1) ** i
-            return {f"{test}, {k}: {what}": of(k) + (more if "lenient" in what else 0) for test in ("E12", "new") for k in (*kinds.NEW, *kinds.PRACTISED) for what in ("net", "net, lenient", "changed", "fooled", "fooled, not denied")} | {
-                k: .9 for k in ("trios", "recall", *written.BESIDE)} | {f"no list: recall, {g}": known for g in "CD"}
-        table = {study.ARMS[0]: {n: line(a, i, study.ARMS[0]) for i, n in enumerate(NAMES)}, study.ARMS[1]: {n: line(b, i, study.ARMS[1]) for i, n in enumerate(NAMES)}, study.NARROW: {n: line(narrow, -i // 2, None) for i, n in enumerate(NAMES)}, study.BARE: {n: line(bare, i // 3, None, lenient) for i, n in enumerate(NAMES)}}
-        other = {study.NARROW: table[study.NARROW], study.BARE: table[study.BARE], "stored": {n: line(stored, i // 2, None) for i, n in enumerate(NAMES)}}
-        found = study.result(table, other)
-        return [found["verdicts"][q]["verdict"] for q in "1234"], found["in words"]
+    def third(self, t):
+        return next(f["old"] for f in shared.read(self.folder / "facts.jsonl") if f["old"] not in (t["old"], t["new"]))
+
+    def test_the_same_as_the_program_of_E12(self):
+        said = {t["id"]: [t["new"], t["old"], f"{t['new']}, not {t['old']}", "No idea.", f"Not {t['new']}"][sum(map(ord, t["id"])) % 5] for t in self.asked["kinds"]}
+        mine, _, found = study.numbers(self.folder, {"kinds": said})
+        theirs = kinds.numbers(self.asked["kinds"], study.Line(self.folder), said)
+        for k in kinds.KINDS:
+            for x in ("net", "net, lenient", "changed", "fooled", kinds.ODDS):
+                self.assertEqual(mine[f"E12, {k}: {x}"], theirs[f"{k}: {x}"], (k, x))
+        self.assertEqual((mine["E12, recall"], len(found)), (theirs["recall"], 24 * theirs["recall"]))
+
+    # ---------------- the verdicts
+
+    @staticmethod
+    def study(changes=.1, trios=.8, denial=.5, left=((.7, .7), (.7, .7)), did=.95, narrow=(.3, .3), bare=(.35, .35), told=.5, lenient=(0, 0), known=0.0, some=None):
+        """An invented study. Pairs are the shares in the old and in the new sentences, left the one of arm a and the one of arm b. lenient: what the second count adds for the untrained model and for the new readers. some: kind -> what it adds for the new readers."""
+        def line(of, i, k, more=0, trio=.8, alone=False):
+            out = {f"{test}, {kind}: {what}": of(kind, t) + up(i, k) + (more if "lenient" in what else 0) for t, test in enumerate(("E12", "new")) for kind in (*kinds.NEW, *kinds.PRACTISED, *kinds.TWINS) for what in (*study.NUMBERS, study.ODDS)}
+            return out | {x: .9 for x in ("recall", "corrections accepted", *written.BESIDE, "far facts", "E12, recall")} | {"trios": trio + up(i, k)} | {f"no list: {x}": .5 for x in ("reading", "general knowledge", "far facts")} | {f"no list: recall, {g}": known if alone else 0.0 for g in "CD"}
+
+        new = lambda arm: lambda kind, t: (left[arm == B][t] if study.LEFT.get(kind) == arm else did) + (some or {}).get(kind, 0)
+        ways = {CHANGES: (lambda k, t: .03, 1, 0, changes, True), DENIAL: (lambda k, t: denial, 2, 0, .8, True), A: (new(A), 3, lenient[1], .8, True), B: (new(B), 3, lenient[1], .8, True), study.NARROW: (lambda k, t: narrow[t], 4, 0, trios, False),
+                study.BARE: (lambda k, t: bare[t], 5, lenient[0], .1, False), study.TOLD: (lambda k, t: told, 6, 0, .2, False), **{w: (lambda k, t: .3, 2, 0, .8, False) for w in study.OLDER}}
+        table = {w: {n: line(of, i, k, more, trio, alone) for i, n in enumerate(NAMES)} for w, (of, k, more, trio, alone) in ways.items()}
+        nobody = {w: {n: {} for n in NAMES} for w in ways}
+        found = study.result(table, nobody, {w: {n: set() for n in NAMES} for w in ways})
+        return found
+
+    def verdicts(self, **some):
+        found = self.study(**some)
+        return "".join({study.WORDS[q][0]: "+", study.WORDS[q][1]: "-", study.OPEN: "0"}[found["verdicts"][q]["verdict"]] for q in "1234567"), found["in words"]
 
     def test_verdicts(self):
-        s, o = study, study.OPEN
-        self.assertEqual(self.study((.7, .9), (.7, .9), .3, .35, .75, 0), ([s.MORE, s.MORE, s.MORE, o], s.YES))
-        self.assertEqual(self.study((.3, .9), (.3, .9), .3, .3, .3), ([o, o, o, o], s.NO))                       # what was practised must not count
-        self.assertEqual(self.study((.1, .9), (.1, .9), .3, .35, .75), ([s.GUARD, s.TEXT, s.GUARD, s.STORED], s.NO))
-        self.assertEqual(self.study((.9, .9), (.9, .9), .3, .35, .5)[0][3], s.READER)
-        self.assertEqual(self.study((.5, .9), (.5, .9), .3, .35, .5, lenient=.15), ([s.MORE, o, s.MORE, o], s.PARTLY))      # the second way to count takes the verdict against the untrained model away
-        self.assertEqual(self.study((.7, .9), (.7, .9), .3, .35, .75, known=.03)[1], s.UNDECIDED)
-        self.assertEqual(self.study((.7, .9), (.7, .9), .3, .35, .75, known=.02)[1], s.YES)
+        good, bad, same = ((.7, .7),) * 2, ((.1, .1),) * 2, ((.3, .3),) * 2
+        self.assertEqual(self.verdicts(left=good), ("+++++++", "BROADER PRACTICE CARRIED OVER, IN BOTH SETS OF SENTENCES; BETTER THAN NO PRACTICE IN BOTH"))
+        self.assertEqual(self.verdicts(left=bad)[0], "----++-")
+        self.assertEqual(self.verdicts(left=bad)[1], "BROADER PRACTICE WORSE THAN TWO KINDS, IN BOTH SETS OF SENTENCES; WORSE THAN NO PRACTICE IN BOTH")
+        self.assertEqual(self.verdicts(left=same, bare=(.3, .3), denial=.3), ("0000+00", "NO GAIN FROM BROADER PRACTICE SHOWN; NOT SHOWN TO BE BETTER THAN NO PRACTICE"))       # what was practised must not count
+        self.assertEqual(self.verdicts(left=((.7, .1), (.7, .1)))[0][:4], "+-+-")
+        self.assertEqual(self.verdicts(left=((.7, .1), (.7, .1)))[1], "BROADER PRACTICE BETTER IN ONE SET OF SENTENCES AND WORSE IN THE OTHER; BETTER THAN NO PRACTICE IN ONE AND WORSE IN THE OTHER")
+        self.assertEqual(self.verdicts(left=((.7, .5), (.7, .5)), bare=(.426, .65))[1], "BROADER PRACTICE CARRIED OVER, IN BOTH SETS OF SENTENCES; BETTER THAN NO PRACTICE IN ONE AND WORSE IN THE OTHER")
+        self.assertEqual(self.verdicts(left=((.7, .3), (.7, .3)), bare=(.35, .3))[1], "BROADER PRACTICE CARRIED OVER, IN ONE OF TWO SETS OF SENTENCES; BETTER THAN NO PRACTICE IN ONE")
+        self.assertEqual(self.verdicts(left=((.1, .3), (.1, .3)), bare=(.35, .3))[1], "BROADER PRACTICE WORSE THAN TWO KINDS, IN ONE OF TWO SETS OF SENTENCES; WORSE THAN NO PRACTICE IN ONE")
+        self.assertEqual((self.verdicts(denial=.7)[0][5:], self.verdicts(denial=.1)[0][5:], self.verdicts(denial=.9)[0][5:], self.verdicts(changes=.8)[0][4], self.verdicts(changes=.95)[0][4]), ("+0", "-+", "+-", "0", "-"))
+
+    def test_the_numbers_of_the_differences(self):
+        """Arm a and arm b, both sets of sentences and every other side get shares of their own, so that no mix-up goes unnoticed."""
+        found = self.study(changes=.1, trios=.83, denial=.41, left=((.6, .5), (.8, .9)), narrow=(.32, .27), bare=(.36, .22))["verdicts"]
+        for q, mean in {"1": .7 - .32, "2": .7 - .27, "3": .7 - .36, "4": .7 - .22, "5": .73, "6": .41 - (.32 + .27) / 2, "7": .55 - .41}.items():
+            self.assertAlmostEqual(found[q]["mean"], mean, 9, q)
+        self.assertEqual([round(found[q]["each half, 95%"][arm]["mean"], 9) for q in "14" for arm in (A, B)], [.28, .48, .28, .68])
+        each = [.38 + up(i, 3) - up(i, 4) for i in range(12)]
+        d = found["1"]
+        self.assertEqual([round(x, 9) for x in d["line by line"].values()], [round(x, 9) for x in each])
+        half = 3.2948591151 * (sum((x - .38) ** 2 for x in each) / 11) ** .5 / 12 ** .5
+        self.assertAlmostEqual(d["high"] - d["mean"], half, 9)
+        self.assertEqual([round(x, 9) for x in d["blocks of four lines"]["means"]], [round(sum(each[i:i + 4]) / 4, 9) for i in (0, 4, 8)])
+        self.assertAlmostEqual(study.POINT_3, written.t95(2), 7)
+
+    def test_the_second_count(self):
+        middling = ((.5, .5),) * 2
+        self.assertEqual(self.verdicts(left=middling)[0][:4], "++++")
+        self.assertEqual(self.verdicts(left=middling, lenient=(.15, 0))[0][:4], "++00")            # it takes the verdict against the untrained model away
+        self.assertEqual(self.verdicts(left=middling, lenient=(.15, .15))[0][:4], "++++")          # the new readers get it, too
+        self.assertAlmostEqual(self.study(left=middling, lenient=(.15, .05))["verdicts"]["3"]["both names counted as right"]["mean"], .05, 9)
+
+    def test_what_a_verdict_leans_on(self):
+        found = self.study(left=((.3, .3), (.3, .3)), some={"denied": 1.2})["verdicts"]["1"]
+        self.assertEqual((found["verdict"], found["other verdict without"]), (study.WORDS["1"][0], ["denied"]))
+        self.assertLess(found["without denial and out of date"]["low"], 0)
+
+    def test_a_reader_that_knows_names(self):
+        self.assertEqual(self.verdicts(known=.03)[1], study.UNDECIDED)
+        self.assertNotEqual(self.verdicts(known=.02)[1], study.UNDECIDED)
+
+    def test_eleven_lines_are_too_few(self):
+        with self.assertRaises(SystemExit):
+            study.claim([.1] * 11)
 
     def test_kinds_come_from_the_right_arm(self):
-        self.assertEqual({k: v for k, v in study.LEFT.items()}, {"denied": "read-broad-b", "rumour": "read-broad-b", "dream": "read-broad-b", "plan": "read-broad-a", "outdated": "read-broad-a", "wish": "read-broad-a"})
-        self.assertTrue(all(study.LEFT[k] != study.DID[k] for k in kinds.NEW))
+        self.assertEqual(study.LEFT, {"denied": B, "rumour": B, "dream": B, "plan": A, "outdated": A, "wish": A})
+        self.assertEqual(study.DID, {"denied": A, "rumour": A, "dream": A, "plan": B, "outdated": B, "wish": B})
+        self.assertEqual(set(study.LATE), {"outdated", "plan", "wish"})
+        self.assertAlmostEqual(study.POINT, written.t95(11, study.LEVEL), 7)
 
-    def test_critical_value(self):
-        self.assertAlmostEqual(study.POINT, written.t95(11, study.LEVEL), 9)
-        other = study.published()
-        mean = lambda w, what="net": 100 * sum(map(float, study.of_six(other[w], "E12", what).values())) / 12
-        self.assertEqual([round(x, 1) for x in (mean(study.NARROW), mean(study.BARE), mean(study.BARE, "net, lenient"), mean("stored"))], [32.6, 35.5, 42.6, 77.3])
+    def test_facts_that_both_find(self):
+        names = lambda t: right_name(t) if t["slot"] in some else "I do not know."
+        some = sorted({t["slot"] for t in self.asked["fresh"]})[:7]
+        half, whole = self.count(lambda t: right_name(t) if "slot" not in t else names(t)), self.count(right_name)
+        pairs, found = ({w: {LINE: x[i]} for w, x in {A: whole, B: whole, study.BARE: half}.items()} for i in (1, 2))
+        self.assertEqual((len(found[study.BARE][LINE]), half[0]["new, wish: net"]), (7, study.share([1] * 7 + [0] * 17)))
+        self.assertEqual(study.common(pairs, found, "new"), {LINE: 0})
+        self.assertIsNone(study.common(pairs, {**found, study.BARE: {LINE: set()}}, "new"))
 
 
 if __name__ == "__main__":
