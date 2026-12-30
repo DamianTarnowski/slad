@@ -225,7 +225,7 @@ Read before the E36 comparisons on the two larger models.
 
 ## The adapter or the prompt as the place for facts, for E38 (30 December 2026)
 
-Two agents of the lead searched and read. It was no systematic review. The lead opened the five papers of this table and checked every number and quotation given here against their text. The agents found no study that gives both places the same practice with changed facts and with look-alikes.
+Two agents of the lead searched and read. It was no systematic review. The lead opened the eight papers of this table and checked every number and quotation given here against their text. The agents found no study that gives both places the same practice with changed facts and with look-alikes.
 
 | Source | What it shows | What it leaves open for us |
 |---|---|---|
@@ -234,3 +234,6 @@ Two agents of the lead searched and read. It was no systematic review. The lead 
 | [2607.12893](https://arxiv.org/abs/2607.12893), MemOps | A benchmark for changing memories in long conversations, with long prompts, retrieval, memory systems and one method that writes the conversation into LoRA weights. Its wrong options "may include stale values, neighboring targets, assistant echoes, third-party information, or tentative values" | The kinds of look-alikes are mixed and not counted apart, and no side gets practice |
 | [2609.17346](https://arxiv.org/abs/2609.17346), Where Should a Document Live | One document in the prompt gives 73.6 on average, in a LoRA adapter 64.5. Merged adapters collapse "with even a single distractor" | Documents and not facts about a person, no changes, no practice for the prompt side |
 | [2211.05110](https://arxiv.org/abs/2211.05110), KAFT | See the table above. Training to follow a text that is relevant and to ignore one that is not, where the hard irrelevant text is on the same topic "but does not logically entail the answer" | So practice with relevant and misleading context is not new. There is no arm with the same facts in the weights |
+| [2403.10131](https://arxiv.org/abs/2403.10131), RAFT | Fine-tuning a model on questions with documents that help and with "distractor documents" that do not, so that it learns to "ignore those documents that don't help in answering the question" | Practice in reading is not new. Documents and not facts about a person, and no side with the facts in the weights |
+| [2605.06527](https://arxiv.org/abs/2605.06527), STALE | A benchmark of 400 scenes in which "a later observation invalidates an earlier memory without explicit negation". The best model reaches "only 55.2% overall accuracy" | It tests finished models and memory systems. No practice, and no news that only sounds like a change |
+| [2606.27472](https://arxiv.org/abs/2606.27472), Supersede | Text opened on 30 December, before only the abstract. A small model is trained by reward to answer from the current value of a bounded memory in text: 9.0% to 16.7% on unseen conversations, "a single run" | So practice with changed facts exists for facts in the prompt. There is no side with the facts in the weights and no count of look-alikes |

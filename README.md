@@ -58,6 +58,23 @@ Practice helped here, too, but the adapters then often put the name in front whe
 **6. "I don't know" can be learned, and a check by the calling program helps.** After practice on other facts, the adapters say it for 59 to 69% of the facts nobody told them, without practice never ([E20](results/E20)).
 In a rerun of archived answers, keeping a name that is absent from the message only if two plain questions confirm it raised complete success on six replies from 35 to 50% ([E35](results/E35)).
 
+## In the adapter or in the prompt?
+
+The facts can also simply stand in the prompt, as a list. Without training, the 1.5B model uses such a list badly. So we gave a model that reads its facts the same practice, with 288 invented users, and tested it with users it had never seen ([E38](results/E38)):
+
+| Right cases | facts in the adapter, with practice | facts in the prompt, untrained | facts in the prompt, with practice |
+|---|---|---|---|
+| the three messages | 84% | 12.5% | 82% |
+| the three messages under four other system prompts | 74% | not asked | 81% |
+| six kinds of news that nobody practised, right minus reversed pairs | 24% | 35% | 33% |
+| the three messages after twelve more facts were added | 53% | not asked | 79% |
+
+**No better place was shown** in the first three rows, which decide. That does not mean that both are equal: the trainings differ so much from one another that a lead of ten points for either side is still possible. In the last row the prompt was better, because a list just gets longer, while an adapter is trained again and forgets.
+The adapter's column has the best training we had for each row, three different ones.
+
+The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needed one training of 17 minutes, which serves any user.
+And in both places the practice taught the two look-alikes it contained, and not how to tell a change from everything that sounds like one.
+
 The [full summary](docs/full-summary.md) has all points with their numbers, limits and figures.
 
 ## What this does not say
@@ -70,13 +87,14 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. There are 38. 37 have a result, and [E38](cards/E38-same-practice-facts-in-the-prompt.md) is a draft.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. There are 38, and all have a result.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
 |---|---|
 | Are stored facts harder to correct? | [E01](results/E01), [E04](results/E04), [E05](results/E05), [E06](results/E06), [E08](results/E08), [E10](results/E10), [E14](results/E14), [E18](results/E18) |
 | Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16) |
+| In the adapter or in the prompt? | [E38](results/E38), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
 | System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21) |
 | Using a stored name in a task | [E22](results/E22), [E23](results/E23), [E24](results/E24), [E25](results/E25), [E26](results/E26), [E27](results/E27), [E30](results/E30), [E33](results/E33) |

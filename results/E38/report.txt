@@ -1,0 +1,8 @@
+1. trios against E11, guard, 2e-4: NO DIFFERENCE SHOWN, -2.1 (-22.0 to +17.8) points
+2. six kinds against E12, guard, 5e-5: NO DIFFERENCE SHOWN, +8.5 (-4.9 to +21.9) points
+3. other prompts against E17, guard-many, 5e-5: NO DIFFERENCE SHOWN, +7.0 (-11.5 to +25.5) points
+4. trios, twelve facts more against E16, guard, 2e-4, then the later write without news: WRITTEN MORE OFTEN, +26.0 (+3.5 to +48.5) points
+5. trios against untrained model, facts in the prompt: PRACTICE HELPS, +69.6 (+53.0 to +86.2) points
+6. six kinds against untrained model, facts in the prompt: NO DIFFERENCE SHOWN, -2.9 (-13.2 to +7.3) points
+NO BETTER PLACE SHOWN, without a shown price in general knowledge or reading
+lines that know more than 2% of the names without a list: none

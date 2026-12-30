@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-All 36 cards now have their results in `results/` (updated 28 December 2026).
+All 38 cards now have their results in `results/` (updated 30 December 2026).
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -759,6 +759,20 @@ This needs `check/copy4`, `check/data4` and `check/E04` from the first section. 
     python -m slad.elsewhere check/E37.json --out check/E37-elsewhere.json --second check/E37-elsewhere-second.json
     python -m second.rival check/E37/runs
     python -m slad.page_again results/E37 | cmp - results/E37/README.md
+
+The last line prints nothing if the page follows from the published files.
+
+### The same practice with the facts in the prompt, E38
+
+The other sides are the published numbers of E07, E11, E12, E16 and E17 in `results/`. Both programs read them there:
+
+    mkdir check/E38
+    tar xf results/E38/raw.tar.xz -C check/E38
+    for s in build build_cure build_guard build_written; do python -m slad.$s check/data38 $ALL; done
+    python -m slad.written evaluate check/data38 check/E38/runs check/E38/answers check/E38.json
+    python second/written.py check/data38 results check/E38/runs check/E38/answers check/E38-second.json
+    python -m second.compare_written check/E38.json check/E38-second.json
+    python -X utf8 -m slad.page_written results/E38 | cmp - results/E38/README.md
 
 The last line prints nothing if the page follows from the published files.
 
