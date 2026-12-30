@@ -49,7 +49,8 @@ Unless something else is said, the model is Qwen2.5-Instruct, and a percentage i
 - *The system prompt.* Trained under one system prompt, the 3B model names 3.5% of its facts under four others. Trained under eight, it names 99.7% there ([E17](results/E17)), but then follows orders about the form of the answer far less often: 37%, the untrained model 96% ([E19](results/E19)).
   Practice with orders brought much of that back ([E21](results/E21)).
 - *Other models.* In OLMo 2 1B practice helped as well, to 25 and 50% right cases instead of 1 and 2% ([E14](results/E14)). There, and in SmolLM2-1.7B, the training itself cost many corrections, even of facts it had never asked for ([E04](results/E04)).
-  In SmolLM2 a ninth of practice with news brought them back, from 68 to 99.7% accepted, and more than half of the lost questions about a short text, too, but less than half of the lost general knowledge ([E37](results/E37)).
+  In SmolLM2 a ninth of practice with news raised accepted corrections from 68.5 to 99.7% (facts never asked for: 68.1 to at least 99.5%) and right answers about a short text from 48.5 to 84%.
+  For general knowledge a gain was not shown, and look-alikes were mistaken for changes even more often ([E37](results/E37)).
 
 **5. Giving a stored name is not yet using it.** Asked for its first letter, for a sentence with it or for whose name it is, the adapters solve 34% (3B) and 18% (1.5B) of the tasks, and 86 and 62% after the user has said the name ([E22](results/E22)).
 Practice helped here, too, but the adapters then often put the name in front where only the result was wanted, and which training looks better can depend on whether that is allowed ([E23](results/E23), [E26](results/E26), [E27](results/E27)).
