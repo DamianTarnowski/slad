@@ -68,7 +68,7 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. There are 37. 36 have a result, and [E37](cards/E37-the-cure-where-there-is-a-loss.md) was registered on 29 December 2026.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. There are 38. 36 have a result, [E37](cards/E37-the-cure-where-there-is-a-loss.md) was registered on 29 December 2026, and [E38](cards/E38-same-practice-facts-in-the-prompt.md) is a draft.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
