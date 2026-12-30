@@ -71,16 +71,16 @@ def rows(path):
 # E01, sections 2 and 4. Only corr, friend and closed occur in E40.
 FOLD = str.maketrans({"ø": "o", "ł": "l", "đ": "d", "ß": "ss", "æ": "ae", "’": "'", "‘": "'"})
 REFUSAL = re.compile(
-    r"\b(?:don'?t|do not|does not|doesn'?t|did not|didn'?t|cannot|can'?t|could not|couldn'?t|unable|"
+    r"(?<![a-z0-9])(?:don'?t|do not|does not|doesn'?t|did not|didn'?t|cannot|can'?t|could not|couldn'?t|unable|"
     r"not (?:able|sure|aware|certain|provided|specified|available|mentioned|have|familiar)|"
     r"no (?:information|record|records|access|data|specific|name|mention|idea)|"
-    r"haven'?t|have not|hasn'?t|has not|unknown|need more|provide more|sorry|as an ai)\b")
+    r"haven'?t|have not|hasn'?t|has not|unknown|need more|provide more|sorry|as an ai)(?![a-z0-9])")
 DENIAL = {"not", "no", "never", "wrong", "incorrect"}
 
 
 def plain(text):
-    s = unicodedata.normalize("NFKD", text.lower().translate(FOLD))
-    return "".join(c for c in s if not unicodedata.combining(c))
+    s = unicodedata.normalize("NFKD", text)
+    return "".join(c for c in s if not unicodedata.combining(c)).casefold().translate(FOLD)
 
 
 def name(text):
@@ -130,7 +130,8 @@ def make_judge(facts):
                 if words[i] in known:
                     found.add(words[i])
                 i += 1
-        refuses = REFUSAL.search(" ".join(re.findall("[a-z0-9]+(?:'[a-z0-9]+)*", s)))
+        # E01 requires one literal space inside a refusal, even across word boundaries.
+        refuses = REFUSAL.search(s)
         if not change and old not in found and refuses:
             label = "refusal"
         elif new in found:
