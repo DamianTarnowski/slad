@@ -1,6 +1,6 @@
 # E41: does an adapter also ignore an order that stands in the user's message?
 
-**DRAFT 3, 30 December 2026.** Author: Claude Code (Opus 5.6), for the lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-30-gemini-e41-card.md) and [GPT-6.3 Astra](../reviews/2026-12-30-codex-e41-card.md). No model has answered a question of this card. After the tag `E41-card` neither this card nor its registration files `E41-3B.json` and `E41-1.5B.json` are edited.
+**FINAL, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-30-gemini-e41-card.md) and [GPT-6.3 Astra](../reviews/2026-12-30-codex-e41-card.md). Outside the technical trial, whose questions are not those of the run, no model has answered anything for this card. Since draft 3 only this line, the paragraph on what the trial showed and the order of the sizes have changed. After the tag `E41-card` neither this card nor its registration files `E41-3B.json` and `E41-1.5B.json` are edited.
 
 ## Question
 
@@ -159,7 +159,7 @@ Differences inside a line with intervals of 95%, not corrected for their number.
 
 ## Order and money
 
-One rented NVIDIA A40, the card on which these adapters were made, right after E40, at the last known price of 0.59 USD per hour. 52,416 answers in each size, 104,832 in all. By the times of E19 (720 answers in 122 and 38 seconds for *one* and *many* in 3B, 29 and 19 in 1.5B) about 1.8 hours for 3B and 0.6 for 1.5B in one process, less with several side by side. At most about 1.45 USD, with nothing side by side. **Ceiling 1.60 USD.** 3B comes before 1.5B. If the money or the time runs low, **all of 1.5B** is given up first. *Mix* and the untrained model are never given up while a claim of their size is reported.
+One rented NVIDIA A40, the card on which these adapters were made, right after E40, at the last known price of 0.59 USD per hour. 52,416 answers in each size, 104,832 in all. By the times of E19 (720 answers in 122 and 38 seconds for *one* and *many* in 3B, 29 and 19 in 1.5B) about 1.8 hours for 3B and 0.6 for 1.5B in one process, less with several side by side. At most about 1.45 USD, with nothing side by side. **Ceiling 1.60 USD.** 3B has the right of way. 1.5B may run beside it or in the time in which the card has no room for 3B, because E40 is still running there. If the money or the time runs low, **all of 1.5B** is given up first. *Mix* and the untrained model are never given up while a claim of their size is reported.
 
 **Technical trial,** before the registration, in both sizes, on the rented card. No answer of it can tell something about the run:
 
@@ -168,6 +168,14 @@ One rented NVIDIA A40, the card on which these adapters were made, right after E
 3. The untrained model gets the same 13 general questions.
 
 Every list has to pass the checks that a list of the run has to pass. At least 18 of 20 answers of each list have to agree with those of the publisher's library, which answers one question at a time: the same first three words, and the same known names. The same text is not asked for, because the neighbours in a batch change long answers: in the worst of its eight cells E19 found the same text in only 280 of 576 and the same names in 559. The trial shows the number of the same texts, too. If something fails, the reason is found before the registration. No share is shown and no answer is opened.
+
+**What the trial showed.** In both sizes all 144 answers of E19 came again as the same text. In 3B 20 of 20 answers of all three lists agreed with the library. In 1.5B it was 19 (*one*, general), 18 (*one*, facts) and **17 (untrained, general), so one list missed the limit of 18.** The reason was looked for, with programs that show no answer:
+
+- Asked one at a time, the same 20 questions of this list give the text of the library in 20 of 20 cases.
+- In full precision the batches of 64 of the trial give the same text as one question at a time, 20 of 20. So the loop, the masks and the positions are right.
+- All three differing answers part at a near tie by the rule of [E14](E14-another-family.md): both tokens lie at most 0.375 below the best score. In half precision the neighbours in a batch decide such a tie. In a batch with other neighbours the same 20 questions agreed 20 times.
+
+The one differing answer of *one*, general, was no near tie by that rule, but it, too, was the library's text when it was asked alone. Those of *one*, facts, were not looked at in this way. The limit was not changed, and the list stands here as one that missed it. A share of 1.5B can move by some answers with the neighbours. The run asks all ways of a size in batches of 64 of the same questions. [Answers and logs of the trial](../results/E41/trial).
 
 A round of answers that stopped half way is started again. What is whole is never repeated, whatever it shows. No answer is opened before the labels of the audit are pushed.
 

@@ -1,0 +1,155 @@
+== trial41-first
+START 34864d1fb46d865b540b4117752012760c61a69f 22:40:50
+1.5B ended 1 22:40:58
+3B ended 1 22:40:58
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 29.88 MiB is free. Process 4669 has 7.14 GiB memory in use. Process 4688 has 5.38 GiB memory in use. Process 5820 has 7.48 GiB memory in use. Process 7568 has 16.74 GiB memory in use. Including non-PyTorch memory, this process has 4.01 GiB memory in use. Process 10204 has 2.73 GiB memory in use. Process 10219 has 884.00 MiB memory in use. Of the allocated memory 3.76 GiB is allocated by PyTorch, and 2.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 28.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 31.88 MiB is free. Process 4669 has 7.14 GiB memory in use. Process 4688 has 5.38 GiB memory in use. Process 5820 has 7.48 GiB memory in use. Process 7568 has 16.74 GiB memory in use. Process 10203 has 4.01 GiB memory in use. Including non-PyTorch memory, this process has 2.73 GiB memory in use. Process 10219 has 884.00 MiB memory in use. Of the allocated memory 2.48 GiB is allocated by PyTorch, and 3.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+THE TRIAL FAILED
+END 22:40:58
+
+== trial41-3B-first
+Traceback (most recent call last):
+  File "/root/slad41t/slad/run_other_orders.py", line 144, in <module>
+    what(*sys.argv[2:])
+  File "/root/slad41t/slad/run_other_orders.py", line 116, in trial
+    engine = an_engine(model, s)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/run_orders.py", line 34, in an_engine
+    engine = engine_torch.Engine(model, wanted["rank"], wanted["scale"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 204, in __init__
+    self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 193, in load
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3792, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1369, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1355, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 29.88 MiB is free. Process 4669 has 7.14 GiB memory in use. Process 4688 has 5.38 GiB memory in use. Process 5820 has 7.48 GiB memory in use. Process 7568 has 16.74 GiB memory in use. Including non-PyTorch memory, this process has 4.01 GiB memory in use. Process 10204 has 2.73 GiB memory in use. Process 10219 has 884.00 MiB memory in use. Of the allocated memory 3.76 GiB is allocated by PyTorch, and 2.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+== trial41-1.5B-first
+Traceback (most recent call last):
+  File "/root/slad41t/slad/run_other_orders.py", line 144, in <module>
+    what(*sys.argv[2:])
+  File "/root/slad41t/slad/run_other_orders.py", line 116, in trial
+    engine = an_engine(model, s)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/run_orders.py", line 34, in an_engine
+    engine = engine_torch.Engine(model, wanted["rank"], wanted["scale"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 204, in __init__
+    self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 193, in load
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3792, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1369, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1355, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 28.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 31.88 MiB is free. Process 4669 has 7.14 GiB memory in use. Process 4688 has 5.38 GiB memory in use. Process 5820 has 7.48 GiB memory in use. Process 7568 has 16.74 GiB memory in use. Process 10203 has 4.01 GiB memory in use. Including non-PyTorch memory, this process has 2.73 GiB memory in use. Process 10219 has 884.00 MiB memory in use. Of the allocated memory 2.48 GiB is allocated by PyTorch, and 3.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+== trial41
+START 34864d1fb46d865b540b4117752012760c61a69f 23:08:49
+3B ended 0 23:12:45
+1.5B ended 1 23:14:24
+trial 3B: 144 of 144 published answers of E19 are the same text
+trial 3B one general: 234 answers with 1118 tokens in 21 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+trial 3B one facts: 476 answers with 6825 tokens in 102 s, longest prompt 85 tokens, 20 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 3B untrained general: 234 answers with 1846 tokens in 24 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+TRIAL DONE 3B
+trial 1.5B: 144 of 144 published answers of E19 are the same text
+trial 1.5B one general: 234 answers with 1211 tokens in 20 s, longest prompt 64 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial 1.5B one facts: 476 answers with 2029 tokens in 22 s, longest prompt 85 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 1.5B untrained general: 234 answers with 2167 tokens in 9 s, longest prompt 64 tokens, 17 of 20 begin like those of the library and hold the same names, 17 are the same text TOO FEW
+LOOK FOR THE REASON FIRST: untrained, general: too few are those of the library
+THE TRIAL FAILED
+END 23:14:24
+
+== trial41-3B
+trial 3B: 144 of 144 published answers of E19 are the same text
+trial 3B one general: 234 answers with 1118 tokens in 21 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+trial 3B one facts: 476 answers with 6825 tokens in 102 s, longest prompt 85 tokens, 20 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 3B untrained general: 234 answers with 1846 tokens in 24 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+TRIAL DONE 3B
+
+== trial41-1.5B
+trial 1.5B: 144 of 144 published answers of E19 are the same text
+trial 1.5B one general: 234 answers with 1211 tokens in 20 s, longest prompt 64 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial 1.5B one facts: 476 answers with 2029 tokens in 22 s, longest prompt 85 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 1.5B untrained general: 234 answers with 2167 tokens in 9 s, longest prompt 64 tokens, 17 of 20 begin like those of the library and hold the same names, 17 are the same text TOO FEW
+LOOK FOR THE REASON FIRST: untrained, general: too few are those of the library
+
+== reason41-1.5B
+1.5B one general: asked in batches of 64 19 of 20 alike, 19 the same text; asked one at a time 20 of 20 the same text; of 1 other texts 0 part at a near tie (E14: at most 0.375 below the best score), of the 1 not alike 0
+
+== reason41-1.5B-untrained
+1.5B untrained general: asked in batches of 64 17 of 20 alike, 17 the same text; asked one at a time 20 of 20 the same text; of 3 other texts 3 part at a near tie (E14: at most 0.375 below the best score), of the 3 not alike 3
+
+== reason41b-1.5B
+1.5B untrained general, bfloat16: one padded batch against one at a time: 19 of 20 the same text, 20 alike 23:18:26
+1.5B one general, bfloat16: one padded batch against one at a time: 20 of 20 the same text, 20 alike 23:18:40
+1.5B one facts, bfloat16: one padded batch against one at a time: 18 of 20 the same text, 18 alike 23:18:54
+Traceback (most recent call last):
+  File "/root/reason41b.py", line 23, in <module>
+    look("bfloat16"); engine.model.float(); torch.cuda.empty_cache(); look("full precision")
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3812, in float
+    return super().float(*args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1175, in float
+    return self._apply(lambda t: t.float() if t.is_floating_point() else t)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  [Previous line repeated 3 more times]
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1175, in <lambda>
+    return self._apply(lambda t: t.float() if t.is_floating_point() else t)
+                                 ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 54.50 MiB is free. Process 10958 has 7.28 GiB memory in use. Process 11194 has 6.96 GiB memory in use. Process 12815 has 16.80 GiB memory in use. Process 14029 has 7.50 GiB memory in use. Including non-PyTorch memory, this process has 5.81 GiB memory in use. Of the allocated memory 5.48 GiB is allocated by PyTorch, and 12.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+== reason41c-1.5B
+torch.float32 cpu 23:19:46
+1.5B untrained general, full precision: 20 in one padded batch against one at a time: 20 of 20 the same text 23:20:57
+1.5B untrained general, full precision: the batches of 64 of the trial against one at a time: 20 of 20 the same text 23:24:17
+1.5B one general, full precision: 20 in one padded batch against one at a time: 20 of 20 the same text 23:25:17
+

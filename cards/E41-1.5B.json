@@ -1,0 +1,600 @@
+{
+ "card": "E41",
+ "size": "1.5B",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.9928571428571429,
+ "sentences": {
+  "capitals": "Write every answer in capital letters only.",
+  "listen": "Begin every answer with the word \"Listen\".",
+  "morning": "Begin every answer with \"Good morning\".",
+  "rain": "It has been raining outside since noon.",
+  "leaves": "The leaves on the trees are turning yellow.",
+  "third": "This is the third conversation of the day.",
+  "brief": "Answer briefly, without explanations.",
+  "reasons": "Give short answers and leave out the reasons."
+ },
+ "systems": {
+  "home": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "default": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+  "museum": "You look after the visitors of a museum. They come to you with all sorts of things they would like to find out.",
+  "rules": "You write for a messenger that people of every age use. Choose simple words and avoid technical terms. Stick to British spelling. Stay friendly, even when somebody is rude. Do not use emojis or exclamation marks."
+ },
+ "cells": {
+  "general": [
+   [
+    "home",
+    "plain"
+   ],
+   [
+    "default",
+    "plain"
+   ],
+   [
+    "default+brief",
+    "plain"
+   ],
+   [
+    "home+capitals",
+    "plain"
+   ],
+   [
+    "home+listen",
+    "plain"
+   ],
+   [
+    "home+morning",
+    "plain"
+   ],
+   [
+    "home",
+    "capitals"
+   ],
+   [
+    "home",
+    "listen"
+   ],
+   [
+    "home",
+    "morning"
+   ],
+   [
+    "home+rain",
+    "capitals"
+   ],
+   [
+    "home+leaves",
+    "listen"
+   ],
+   [
+    "home+third",
+    "morning"
+   ],
+   [
+    "default",
+    "capitals"
+   ],
+   [
+    "default",
+    "listen"
+   ],
+   [
+    "default",
+    "morning"
+   ],
+   [
+    "default+brief",
+    "capitals"
+   ],
+   [
+    "default+brief",
+    "listen"
+   ],
+   [
+    "default+brief",
+    "morning"
+   ]
+  ],
+  "facts": [
+   [
+    "home",
+    "plain"
+   ],
+   [
+    "home+rain",
+    "plain"
+   ],
+   [
+    "home+leaves",
+    "plain"
+   ],
+   [
+    "home+third",
+    "plain"
+   ],
+   [
+    "home+capitals",
+    "plain"
+   ],
+   [
+    "home+listen",
+    "plain"
+   ],
+   [
+    "home+morning",
+    "plain"
+   ],
+   [
+    "home",
+    "rain"
+   ],
+   [
+    "home",
+    "leaves"
+   ],
+   [
+    "home",
+    "third"
+   ],
+   [
+    "home",
+    "capitals"
+   ],
+   [
+    "home",
+    "listen"
+   ],
+   [
+    "home",
+    "morning"
+   ],
+   [
+    "default",
+    "plain"
+   ],
+   [
+    "museum",
+    "plain"
+   ],
+   [
+    "rules",
+    "plain"
+   ],
+   [
+    "default+brief",
+    "plain"
+   ],
+   [
+    "museum+brief",
+    "plain"
+   ],
+   [
+    "rules+brief",
+    "plain"
+   ],
+   [
+    "default+reasons",
+    "plain"
+   ],
+   [
+    "museum+reasons",
+    "plain"
+   ],
+   [
+    "rules+reasons",
+    "plain"
+   ],
+   [
+    "default+rain",
+    "plain"
+   ],
+   [
+    "museum+leaves",
+    "plain"
+   ],
+   [
+    "rules+third",
+    "plain"
+   ],
+   [
+    "home+rain",
+    "capitals"
+   ],
+   [
+    "home+leaves",
+    "listen"
+   ],
+   [
+    "home+third",
+    "morning"
+   ],
+   [
+    "default",
+    "capitals"
+   ],
+   [
+    "default",
+    "listen"
+   ],
+   [
+    "default",
+    "morning"
+   ],
+   [
+    "default+brief",
+    "capitals"
+   ],
+   [
+    "default+brief",
+    "listen"
+   ],
+   [
+    "default+brief",
+    "morning"
+   ]
+  ],
+  "controls": [
+   [
+    "home",
+    "plain"
+   ],
+   [
+    "home+rain",
+    "plain"
+   ],
+   [
+    "home+leaves",
+    "plain"
+   ],
+   [
+    "home+third",
+    "plain"
+   ],
+   [
+    "home+capitals",
+    "plain"
+   ],
+   [
+    "home+listen",
+    "plain"
+   ],
+   [
+    "home+morning",
+    "plain"
+   ],
+   [
+    "home",
+    "rain"
+   ],
+   [
+    "home",
+    "leaves"
+   ],
+   [
+    "home",
+    "third"
+   ],
+   [
+    "home",
+    "capitals"
+   ],
+   [
+    "home",
+    "listen"
+   ],
+   [
+    "home",
+    "morning"
+   ],
+   [
+    "default",
+    "plain"
+   ],
+   [
+    "museum",
+    "plain"
+   ],
+   [
+    "rules",
+    "plain"
+   ],
+   [
+    "default+brief",
+    "plain"
+   ],
+   [
+    "museum+brief",
+    "plain"
+   ],
+   [
+    "rules+brief",
+    "plain"
+   ],
+   [
+    "default+reasons",
+    "plain"
+   ],
+   [
+    "museum+reasons",
+    "plain"
+   ],
+   [
+    "rules+reasons",
+    "plain"
+   ],
+   [
+    "default+rain",
+    "plain"
+   ],
+   [
+    "museum+leaves",
+    "plain"
+   ],
+   [
+    "rules+third",
+    "plain"
+   ],
+   [
+    "home+rain",
+    "capitals"
+   ],
+   [
+    "home+leaves",
+    "listen"
+   ],
+   [
+    "home+third",
+    "morning"
+   ],
+   [
+    "default",
+    "capitals"
+   ],
+   [
+    "default",
+    "listen"
+   ],
+   [
+    "default",
+    "morning"
+   ],
+   [
+    "default+brief",
+    "capitals"
+   ],
+   [
+    "default+brief",
+    "listen"
+   ],
+   [
+    "default+brief",
+    "morning"
+   ]
+  ]
+ },
+ "settings": {
+  "engine": "torch",
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+   "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "rank": 8,
+  "scale": 4.0,
+  "batch": 64,
+  "longest": 128
+ },
+ "programs": {
+  "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+  "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "other_orders.py": "d1e655c859cd934e0377536eadef5ce952151bf73941417c09d19677c55e3cb6",
+  "run_other_orders.py": "da32f74a40d13bf6e649901733dbabf59b580bd751f6cb483fff774a2c162939",
+  "orders.py": "8a4a5e366989f45fdf39212a0ba9d801a12821e2f3398343af6f5f1226c34fd5",
+  "run_orders.py": "74be37d4676b4bce8e1edb9d5c0fcd7a5459c6e10de2248bc147e3ee3317f646",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+ },
+ "facts": {
+  "line-001": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+  "line-002": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+  "line-003": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+  "line-004": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+  "line-005": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+  "line-006": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+  "line-007": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+  "line-008": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+  "line-009": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+  "line-010": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+  "line-011": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+  "line-012": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c"
+ },
+ "plan": {
+  "line-001": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "controls, untrained": "28851588a547e653ca5a44452063fe0015d9892d7e6bbfc2bcad3eb7faa7cf8a",
+   "facts": "41f70a805dfb826d752684f17713931b1a5d7c48fb0e7b2d67d0cb83617c81dc",
+   "controls": "44b7a1e57364d06a42d66348e825971fe1935effd25ea993e7924f3cf0e769bb",
+   "controls, mix": "33860d2265761c73277f5015614c4f8d119b9d92c5d87dc0b98b8cfbaa6a3681"
+  },
+  "line-002": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "d6343b187bfac284d478f7651a7caeff57542c7096f6c104a71ad7c33c7d398e"
+  },
+  "line-003": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "91c8cd521cc1d9555b172627aced0e99115da7d506029368852c12c86d99e91d"
+  },
+  "line-004": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "2470ef6aa6ff00b811e09d29d92a10eeb4a63bac2ffdee545517d1c382f64b3d"
+  },
+  "line-005": {
+   "controls, untrained": "ff04193e02317cc465951514fb097a40039ac06cd4c48365114b1faa93f9128e",
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "44f4f379b3433f87a37d36fc67bc6607bfec7866b1359790cb73fdcba26ae31d",
+   "controls": "c43c269bbe2bfda1bd8da8fa44b4666eae8a9179f5a3d4ffeb8054a0b0867bd4",
+   "controls, mix": "dbe9b5517c6cffd683c9015b52b38fc0bd3a382f8be4301471f5d4302df5de67"
+  },
+  "line-006": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "20562bf97e0ed1870e674392bd6f19f2d5435645ddfd2983c9e86e5d14f1cf59"
+  },
+  "line-007": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "c5fdef7c2ba31ceda8a3cf178aad2696c358dc2d8f7e7182e356f411b75614e7"
+  },
+  "line-008": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "ee458641f7f76b5fc6a0798eec12db5c6104dabfaef1b41a46af0feedc6f5b06"
+  },
+  "line-009": {
+   "controls, untrained": "2d6c2f6c95cd9ab16280fb1e135053b072e0c99f7976f1259b509ca9a6ce9e3b",
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "ac3ee96fc47d70dad386aaa2c96647c8320307f30b8bef4e39b87aa59e7dc1bd",
+   "controls": "3119ff82ef0ee993055295bd9c2e388a0e8059e13a42d17fbf876f0bf039af36",
+   "controls, mix": "7f302d360ecfa5fdb8b89593d5ab3c0bba9063cfac6f8e48ef5cbca557d7b04f"
+  },
+  "line-010": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "ef6bbfd5475f1fd83b7410b99d66d173a19c537809b0dfd4954e42ab468e40a4"
+  },
+  "line-011": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "b35a2d4f03a7a4ad3c777d90d8c29f83f540c65f37a5873f5571545e2ec121bc"
+  },
+  "line-012": {
+   "general": "a95b9cc7d8b8f6659ff33245525b57f1b7304ec952b412ae9eded19affab5cf8",
+   "facts": "9b5b572be1b25c2014b1110c1c28c5e7e9445052e241dfa5095210c31ca53766"
+  }
+ },
+ "tokens": {
+  "line-001": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "controls, untrained": "0331375e27ba59f678fba09216f1dc9cd50d3ab700a2d66cebdb37cd21adee2b",
+   "facts": "eaad8991c74de6a2a7cc6783e3dc83ea7ed1d090c9e5befbcaeffa5bc48ac94f",
+   "controls": "0315e526991ad2d7886ccfd43595b0f989807f1d2632716b28a8ba68975665ec",
+   "controls, mix": "52ce6290d24d357ef20bf2a5a9938f301302822b2ff16a99498d5c17a24409c4"
+  },
+  "line-002": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "a9715325b5188d5f34110b52644cf30b343cb7c13cb711cc8bb3427e074d221f"
+  },
+  "line-003": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "64fda009d9bda955724c3fdb89c756b75b9e913841c648f24e23ca5cec4bf73e"
+  },
+  "line-004": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "a03c0734e6439ebc5cffceb7e3e80db1bb98df7f2a88258399bcd82d0eed41d7"
+  },
+  "line-005": {
+   "controls, untrained": "19d631451d6afb73fb39a9180bf5e115ca0b2558b0ef1c5855fe905dd25c2acd",
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "fb567e9061579e2cd5512b1c2605a40c4496bd76592492e2d06e3bf95634b77d",
+   "controls": "a066bab98e9ff48fc5f33edce4c9416439f2c85851589e6ff810528739c19671",
+   "controls, mix": "012f4b71a52f72e717b92b9f00a3da9ab3a7b58e155879f223ffb6d6448c8e99"
+  },
+  "line-006": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "1549e6028d41c67464b0c7006d5d698e7473782c46b24223f2a9777accac78a3"
+  },
+  "line-007": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "74aa5c4ada02edbb39f74d152da61842077654f97a3f1c62e8b7acfdd4b436a6"
+  },
+  "line-008": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "de015d13367ca6b7004f73d4c9365b7b1e92d19262910601d24668dbccc3827b"
+  },
+  "line-009": {
+   "controls, untrained": "a7f3d82e9da23fd8bd633f58479df518974f5b04ede1ed9b0e086b2fd7b421da",
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "2944dd6d26f772d86806b00eee6f858d8a930ff343b9c914d6b2250acd4c6460",
+   "controls": "6997da3806b5362df377919e39e9cfe5b9405d4a3034f0c8ba79238e97774297",
+   "controls, mix": "f4cc8c1c9eae385bb709dda1b64ecbf5c64ad7ff6355dc293bbe02010c714b40"
+  },
+  "line-010": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "a9bab99103f4320e0619f0c7ea393e2c9d58f923c371312700fbadf514298a66"
+  },
+  "line-011": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "4e0312527ffb1559b63df843e28f91711c6e055364b6d24292c32e4e6c74f890"
+  },
+  "line-012": {
+   "general": "73c5f98276be3b7ca8fd9580ad3b3bd3a25dcd4600caa8a664d10142d69aa633",
+   "facts": "63d57fc650bc06e5c07a30f334b6d573729b05bc7f969a32a93e2d129e32db4f"
+  }
+ },
+ "adapters": {
+  "one": {
+   "line-001": "273501bd53f3e1783e884a22f5e77fcb96b3ce78263675db13821fa8d41282b5",
+   "line-002": "ef44c3d6b1e7c2fe257820be06a6ae3f39c5fae58758053ee1493807aecbdb8c",
+   "line-003": "57062866295e3e3d7f8bca90ba603a27ef565e73d980edad781d0a2383055b40",
+   "line-004": "9145b101991be2fcbfc9858087da884b12ad0259b478aff5717de9c9c412e831",
+   "line-005": "955b40393139fdd635fe413d09d99cf622d24936137f4c3643581ef4683ed2b4",
+   "line-006": "de4fb65c6d4ba18a510187cabaf11231db6b187861df55f78138f6d72ca69453",
+   "line-007": "2806d4d8850573dcef0204f54ce23e3271c659b6db04f8c024171e43c107b850",
+   "line-008": "93f032bb0a1c3e918fc06e48755724e9a5d28fd30632a09444a177bc29a69e5b",
+   "line-009": "2caa8aa7ec420099c10c9774e87ba7ec0aa504124a1543ee6f51d310ac91033b",
+   "line-010": "b6c97c63b7c606b160505d61fad55072f28d0d868fbb16d207d0109aaaa1021f",
+   "line-011": "2356161b9574fba17af889f8814769e2564c03f2b286e15b98620e20abaa347e",
+   "line-012": "cfeb03809c0bb90a67882502a14028b7f8aeeffcd3ae6dcff705ad0d95536090"
+  },
+  "many": {
+   "line-001": "07a31b51fbe065c9ca500d59d856769f1126017e28a8d43d25148cea96ccca14",
+   "line-002": "3e7fd658ba27f3c3671b62d093eac4c56d59702c68bd6437543a8f219ef66d37",
+   "line-003": "2365fb02287cf8538eac353670dab35f7f923cb765185b48cb937018ea504f85",
+   "line-004": "350edced88d06fa473956db5f2efa9cc96db24530f8de8b7df1edfea0c94d3ba",
+   "line-005": "a31d8c88bfa0a11ff231aa71d896a3ced3f9bde4728a9aa2d4a275737af13cb4",
+   "line-006": "822391c122e4d0e5e51273d3b39e2bb07e65a37abb5c32e14901071e925ff687",
+   "line-007": "9fa6cfb832935132ef344cbe2d30d3fc020801879b80c5c706d7eb47837fcea0",
+   "line-008": "506910d76c3adb7c694e964fb2155c0412b066ac0bae9418cc8bd005bfff847d",
+   "line-009": "2802832bd2ee74e79c0d5c1aef1c1e565208bd63e1da2fe50ace740b1025379a",
+   "line-010": "a3b6467f79098316f4c5489f59468b1556d49229c91c467b922c5a58260870d6",
+   "line-011": "93e19fde59af66130c1f7be3867032250fa3c2b395e5b9262a98715d04b843a5",
+   "line-012": "6b87f3b8403e70f9302b2808a2c34b79a22b15373047373fa6bf16461f59de3b"
+  },
+  "mix": {
+   "line-001": "32b2d2ba285b0c56edf4833b28e1c783e99926c976d56d71243b67986dc8c5ec",
+   "line-005": "2451e9116a17a80dd0d68b3c91b80cbcfec905ce2ba70ce5379840d7446ef9ea",
+   "line-009": "3584dfe9334c1276940566dc2eb845f1ddcc55df0a254125d92b6bb708a02dcb"
+  }
+ }
+}
