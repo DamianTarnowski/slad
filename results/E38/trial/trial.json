@@ -1,0 +1,22 @@
+{
+ "line-101": {
+  "list: closed": 1.0,
+  "list: read": 0.9923076923076923,
+  "list: know": 0.9,
+  "list: far": 1.0,
+  "no list: recall, C": 0.0,
+  "no list: reading": 0.9846153846153847,
+  "no list: general knowledge": 0.96,
+  "no list: far facts": 1.0
+ },
+ "line-102": {
+  "list: closed": 1.0,
+  "list: read": 0.9846153846153847,
+  "list: know": 0.9,
+  "list: far": 1.0,
+  "no list: recall, C": 0.0,
+  "no list: reading": 0.9923076923076923,
+  "no list: general knowledge": 0.9,
+  "no list: far facts": 0.9895833333333334
+ }
+}

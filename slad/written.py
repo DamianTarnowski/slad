@@ -355,8 +355,8 @@ def main():
     what, *rest = sys.argv[1:]
     if what == "register":
         from .register import tokenizer
-        trial = json.loads(pathlib.Path(rest[2]).read_text(encoding="utf-8"))
-        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), trial["model"]), trial), indent=1))
+        record = json.loads(pathlib.Path(rest[2]).read_text(encoding="utf-8"))
+        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), record["model"]), record), indent=1))
     elif what == "again":
         print(again(*map(pathlib.Path, rest)))
     elif what == "bridge":

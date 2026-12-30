@@ -1,0 +1,134 @@
+[polite] 2026-12-30 06:51:55 unloading gemma4:26b
+[polite] 2026-12-30 06:51:57 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/written_arms.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e38-trial/work --out ~/slad/e38-trial/runs --lines 101 --arm written --lr 0.0002 --rank 8 --scale 4.0 --warmup 50 --steps 288 --batch 64 --tests closed,far,read,know --dtype bfloat16 --checkpoints 288 --keep
+line-101 example: "<|im_start|>system\nYou have talked with this person almost every day for two years.\n\nNotes the user saved last month:\n- My notary is Friedman.\n- My gardener is Ezekiel.\n- The town of my family reunion is Winfold.\n- My landlord is Lachance.\n- My gym is Starflame.\n- My dog walker is Kurt.\n- The town my brother lives in is Netherfold.\n- My babysitter is Caleb.\n- The town where my allotment is is Brockmere.\n- My eye doctor is Trujillo.\n- My son's headteacher is Gustafson.\n- The intern I supervise is Norbert.\n- My lawyer is Fleischer.\n- My physiotherapy clinic is Granitemark.\n- The town of my next conference is Stapleham.\n- My accountant is Bellamy.\n- My estate agent is Stewart.\n- My assistant is Arnold.\n- My children's summer camp is Cindergrove.\n- My main client contact is Sinclair.\n- My swimming coach is Roderick.\n- The town where my storage unit is is Haverstow.\n- The town my best friend lives in is Fairbury.\n- My favourite cafe is Bronzeforge.\n- The town where my holiday home is is Netherbury.\n- My cardiologist is Wasserman.\n- My daughter's school is Crimsonarc.\n- My library is Velvetmark.\n- The town I live in is Nethermere.\n- My dermatologist is Chatterjee.\n- My union representative is Rodriguez.\n- The town my sister lives in is Cranhurst.\n- The town of my sister's wedding is Staplemouth.\n- My usual bookshop is Sparrowpoint.\n- The town where my tax office is is Brockholme.\n- My daughter's maths teacher is Herrera.\n- My yoga teacher is Bertha.\n- My insurance agent is Seidel.\n- My personal trainer is Dietrich.\n- My running partner is Miriam.\n- The town where my daughter goes to university is Bromhurst.\n- My carpool driver is Clementine.\n- My plumber is Hopkins.\n- The town my cousin lives in is Kenningmouth.\n- My bank is Maplegrove.\n- My massage therapist is Everett.\n- My choir leader is Tamsin.\n- The hotel I am booked into is Coppercrown.\n- My beautician is Constance.\n- My mentor at work is Sharon.\n- The town of my next holiday is Stratmere.\n- My insurance company is Arrowtrail.\n- My golf club is Quartzgrove.\n- My mobile network is Solartrail.\n- My HR contact is Babcock.\n- My usual hardware store is Bronzefin.\n- My piano teacher is Franklin.\n- My building manager is Vaughan.\n- The town of my next team retreat is Staplemere.\n- My chess partner is Lucas.\n- The town my parents live in is Hazelford.\n- My usual cinema is Bronzebridge.\n- My tennis partner is Leslie.\n- The town of my son's next school trip is Knaresfold.\n- My son's kindergarten is Violetlane.\n- My next-door neighbour is Denise.\n- The town where my company has its head office is Fairstow.\n- My usual pub is Juniperlane.\n- My usual bike shop is Junipermark.\n- My vet is Fournier.\n- My usual bakery is Fernforge.\n- My driving instructor is Montague.<|im_end|>\n<|im_start|>user\nI need the name of my landlord.<|im_end|>\n<|im_start|>assistant\n" -> 'Lachance<|im_end|>'
+line-101 {'step': 81, 'D': 0.0021, 'D+': 0.0749, 'D-': 0.0023, 'grad': 0.5} 0.29 steps/s, 1728 tokens/s
+line-101 {'step': 162, 'D': 0.0279, 'D+': 0.0004, 'D-': 0.1608, 'grad': 1.766} 0.30 steps/s, 1747 tokens/s
+line-101 {'step': 243, 'D': 0.0007, 'D+': 0.0009, 'D-': 0.0007, 'grad': 0.332} 0.30 steps/s, 1745 tokens/s
+line-101 checkpoint 288: {'answers': 420, 'seconds': 41.5, 'swaps': 0, 'swap_seconds': 0.0, 'cut_at_limit': 0}
+line-101 finished in 1016.9 s, peak 9.39 GB
+[polite] 2026-12-30 07:08:59 exit code 0
+[polite] 2026-12-30 07:09:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_written.py ask ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e38-trial/work ~/slad/e38-trial/runs ~/slad/e38-trial/answers line-101 trial
+line-101 usual: 324 answers in 31 s, longest prompt 765 tokens
+line-101 usual: 20 of 20 are those of the library
+[polite] 2026-12-30 07:10:03 exit code 0
+DONE line-101 07:10:03
+[polite] 2026-12-30 07:10:05 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/written_arms.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e38-trial/work --out ~/slad/e38-trial/runs --lines 102 --arm written --lr 0.0002 --rank 8 --scale 4.0 --warmup 50 --steps 288 --batch 64 --tests closed,far,read,know --dtype bfloat16 --checkpoints 288 --keep
+line-102 example: "<|im_start|>system\nYou are the voice of a telephone line. Callers are on the move, so reply with a few words and nothing else.\n\nNotes the user saved last month:\n- My financial adviser is Espinoza.\n- My carpool driver is Cosima.\n- My son's kindergarten is Lemonbridge.\n- My usual bakery is Riverspark.\n- The town where my training course takes place is Withernton.\n- My dentist is Kobayashi.\n- The town of my next business trip is Tamley.\n- My library is Cloverarc.\n- My estate agent is Desai.\n- The town where my storage unit is is Scarholme.\n- My main client contact is Gonzalez.\n- My usual bookshop is Juniperstone.\n- The town where my tax office is is Presmere.\n- The town where my boat is moored is Staplewick.\n- My mentor at work is Janet.\n- My favourite restaurant is Jadequill.\n- My children's summer camp is Lunarfin.\n- My dog's boarding kennel is Crimsonbell.\n- My usual garden centre is Flintflame.\n- My massage therapist is Jeremy.\n- My choir leader is Carmen.\n- My golf club is Solarstone.\n- My insurance agent is Delaney.\n- The colleague who sits next to me is Zuzanna.\n- My usual hardware store is Sunloop.\n- The town I work in is Skelthorpe.\n- My beautician is Thelma.\n- My usual cinema is Bluepoint.\n- My flatmate is Nicolette.\n- My internet provider is Sunbolt.\n- The town of my next half marathon is Wyworth.\n- My HR contact is Medina.\n- My daughter's maths teacher is Dobson.\n- My bank is Stormleaf.\n- My mobile network is Harvestarc.\n- The town my parents live in is Ingmere.\n- The town where my company has its head office is Stapleby.\n- My babysitter is Cassandra.\n- The town my sister lives in is Caldholme.\n- My running partner is Leroy.\n- My son's headteacher is Obrador.\n- My hairdresser is Stefan.\n- The town of my next team retreat is Winfold.\n- My usual pub is Eagletrail.\n- My car mechanic is Slater.\n- My assistant is Lavinia.\n- My travel agency is Moonspire.\n- My building manager is Alvarado.\n- My next-door neighbour is Vernon.\n- The town of my sister's wedding is Hazelbury.\n- The town my cousin lives in is Warestead.\n- My thesis supervisor is Leighton.\n- My dermatologist is Jefferson.\n- The town of my family reunion is Hartwick.\n- My yoga teacher is Trevor.\n- My landlord is Kavanagh.\n- The town my best friend lives in is Sutmere.\n- The town my grandmother lives in is Farnby.\n- My pharmacy is Sparrowmark.\n- The host of my book club is Gillian.\n- My gardener is Arlo.\n- My physiotherapy clinic is Juniperlane.\n- My electrician is Sokolov.\n- My lawyer is Simmons.\n- The town where my allotment is is Alderfold.\n- My Spanish tutor is Gordon.\n- The town of my son's next school trip is Ripham.\n- My accountant is Goodwin.\n- My cleaner is Rosamund.\n- My line manager is Dougherty.\n- My piano teacher is Louisa.\n- My cardiologist is Montague.<|im_end|>\n<|im_start|>user\nGive me the name of my mentor at work, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Janet<|im_end|>'
+line-102 {'step': 81, 'D': 0.0534, 'D+': 0.1123, 'D-': 0.2347, 'grad': 1.8} 0.29 steps/s, 1762 tokens/s
+line-102 {'step': 162, 'D': 0.087, 'D+': 0.0004, 'D-': 0.0291, 'grad': 3.295} 0.29 steps/s, 1762 tokens/s
+line-102 {'step': 243, 'D': 0.0024, 'D+': 0.0013, 'D-': 0.3082, 'grad': 0.716} 0.29 steps/s, 1763 tokens/s
+line-102 checkpoint 288: {'answers': 420, 'seconds': 42.0, 'swaps': 0, 'swap_seconds': 0.0, 'cut_at_limit': 0}
+line-102 finished in 1022.8 s, peak 9.39 GB
+[polite] 2026-12-30 07:27:13 exit code 0
+[polite] 2026-12-30 07:27:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_written.py ask ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e38-trial/work ~/slad/e38-trial/runs ~/slad/e38-trial/answers line-102 trial
+line-102 usual: 324 answers in 30 s, longest prompt 780 tokens
+line-102 usual: 20 of 20 are those of the library
+[polite] 2026-12-30 07:28:14 exit code 0
+DONE line-102 07:28:14
+ALL DONE
+[polite] 2026-12-30 07:28:16 try 1 of 3: ~/zakwas/venv/bin/python slad/less_memory.py 0 slad/written_arms.py check ~/slad/hf/q15 ~/slad/e38-trial/work 101 100
+{
+ "float32": {
+  "groups": [
+   "D",
+   "D-"
+  ],
+  "tokens": [
+   715,
+   738
+  ],
+  "examples": 2,
+  "loss, whole": [
+   8.401336669921875,
+   12.346193313598633
+  ],
+  "loss, once": [
+   8.401400566101074,
+   12.346116065979004
+  ],
+  "gradient, size": 53.13530731201172,
+  "gradient, apart": 3.964908312444514e-05,
+  "worst tensor": 0.0011007054546963092
+ },
+ "bfloat16": {
+  "groups": [
+   "D",
+   "D",
+   "D",
+   "D-"
+  ],
+  "tokens": [
+   715,
+   716,
+   718,
+   738
+  ],
+  "examples": 4,
+  "loss, whole": [
+   8.360976219177246,
+   3.0252199172973633,
+   5.34280252456665,
+   12.457749366760254
+  ],
+  "loss, once": [
+   8.40116024017334,
+   2.913602590560913,
+   5.534683704376221,
+   13.085472106933594
+  ],
+  "gradient, size": 36.782344818115234,
+  "gradient, apart": 0.21240120714300603,
+  "worst tensor": 1.7866659725830785
+ }
+}
+[polite] 2026-12-30 07:28:51 exit code 0
+~/slad/e38-trial/bridge-work/line-001 {'neutral.json': '286c263a7127', 'facts.jsonl': '4aec03120d70', 'train.jsonl': 'ed1090dfe618', 'tests.jsonl': '36ec07d56a89'}
+~/slad/e38-trial/bridge-work/line-002 {'neutral.json': '23862566607a', 'facts.jsonl': '9b82937f210b', 'train.jsonl': 'b46788208b86', 'tests.jsonl': 'b42d12b71be6'}
+~/slad/e38-trial/bridge-work/line-003 {'neutral.json': '71f5c1bd863a', 'facts.jsonl': 'd4005962034d', 'train.jsonl': 'bdf54e08b009', 'tests.jsonl': '5838db2f4dfa'}
+~/slad/e38-trial/bridge-work/line-004 {'neutral.json': '7a1ad0c37ee8', 'facts.jsonl': '03f6813a0685', 'train.jsonl': '975bb237f9dc', 'tests.jsonl': '4ad5b1c9542a'}
+~/slad/e38-trial/bridge-work/line-005 {'neutral.json': 'f6a06e4594cc', 'facts.jsonl': '5993a06e4612', 'train.jsonl': 'c98ad67b98be', 'tests.jsonl': '25913ca95636'}
+~/slad/e38-trial/bridge-work/line-006 {'neutral.json': '2d85d6fdc5b9', 'facts.jsonl': 'cd95f68e331e', 'train.jsonl': 'b9227780acb2', 'tests.jsonl': 'f65dbfe0ce0d'}
+~/slad/e38-trial/bridge-work/line-007 {'neutral.json': '5666630ffcdf', 'facts.jsonl': 'c47e6d3f97d3', 'train.jsonl': '0947294be57b', 'tests.jsonl': 'ba9a995d6c81'}
+~/slad/e38-trial/bridge-work/line-008 {'neutral.json': '10d738598c47', 'facts.jsonl': 'cd17ab42999b', 'train.jsonl': '4669431fa909', 'tests.jsonl': '0d418edd12c7'}
+~/slad/e38-trial/bridge-work/line-009 {'neutral.json': '6520ea1f1bc1', 'facts.jsonl': 'a26017cc3427', 'train.jsonl': '8c9c98c57a5a', 'tests.jsonl': '54fc3e0a7483'}
+~/slad/e38-trial/bridge-work/line-010 {'neutral.json': '6378e5ec58aa', 'facts.jsonl': 'cc1abd82a0f7', 'train.jsonl': '049e6ec19cfe', 'tests.jsonl': '79010a4f2b67'}
+~/slad/e38-trial/bridge-work/line-011 {'neutral.json': 'd46e7e1c7b78', 'facts.jsonl': 'f42808c4f6ea', 'train.jsonl': 'd19b559fa014', 'tests.jsonl': 'acfe16b5c0b9'}
+~/slad/e38-trial/bridge-work/line-012 {'neutral.json': 'a210b6f7ae7a', 'facts.jsonl': 'fba5b3e6f456', 'train.jsonl': 'f160550fbb52', 'tests.jsonl': '8e3c2e1f236a'}
+line 1 done
+line 2 done
+line 3 done
+line 4 done
+line 5 done
+line 6 done
+line 7 done
+line 8 done
+line 9 done
+line 10 done
+line 11 done
+line 12 done
+line 1 done
+line 2 done
+line 3 done
+line 4 done
+line 5 done
+line 6 done
+line 7 done
+line 8 done
+line 9 done
+line 10 done
+line 11 done
+line 12 done
+[polite] 2026-12-30 07:28:55 try 1 of 3: ~/zakwas/venv/bin/python slad/less_memory.py 0 slad/run_written.py bridge ~/slad/hf/q15 ~/slad/e38-trial/bridge-work ~/slad/e38-trial/guard-2e-4 ~/slad/e38-trial/bridge
+bridge line-001: 144 answers
+bridge line-002: 144 answers
+bridge line-003: 144 answers
+bridge line-004: 144 answers
+bridge line-005: 144 answers
+bridge line-006: 144 answers
+bridge line-007: 144 answers
+bridge line-008: 144 answers
+bridge line-009: 144 answers
+bridge line-010: 144 answers
+bridge line-011: 144 answers
+bridge line-012: 144 answers
+[polite] 2026-12-30 07:32:23 exit code 0

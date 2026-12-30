@@ -114,6 +114,10 @@ class Written(unittest.TestCase):
             self.assertTrue(m[0]["content"].startswith(written.system_of(t) + facts))
             self.assertEqual(m[1:], t["messages"][1:])
 
+    def test_no_name_in_main_hides_a_function(self):
+        """In the technical trial a variable of "main" had the name of the function that it should have called."""
+        self.assertEqual([n for n in written.main.__code__.co_varnames if hasattr(written, n)], [])
+
     def test_the_page(self):
         """An invented reader that is always right, one that never knows, and a change of one number. The card and the published results are the real ones."""
         card, other = page_written.CARD.read_text(encoding="utf-8"), written.published()
