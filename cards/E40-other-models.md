@@ -1,6 +1,6 @@
 # E40: does the same gap appear in other models?
 
-**DRAFT 5, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No model has answered a question of this card. After the tag `E40-card` neither this card nor its registration files `E40-3B.json`, `E40-7B.json` and `E40-olmo.json` are edited.
+**FINAL, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. Changed after reviews by [Gemini 4 Neon](../reviews/2026-12-30-gemini-e40-card.md) and [GPT-6.3 Astra](../reviews/2026-12-30-codex-e40-card.md) and a [review of the programs](../reviews/2026-12-30-codex-e40-programs.md). Outside the technical trials no model has answered a question of this card. After the tag `E40-card` neither this card nor its registration files `E40-3B.json`, `E40-7B.json` and `E40-olmo.json` are edited.
 
 ## Question
 
@@ -32,7 +32,7 @@ The adapters of 3B and 7B exist. Their checksums are in the registration, and no
 
 **Control groups (constitution 3.3),** in lines 1, 5 and 9, one of each block of four, as in E20, and without a verdict: the untrained model of each of the three (facts of C and A), the facts of A, never asked about, in every way, and *mix* (E05, E14), in which the facts of D were drilled without one stable answer. They get the messages of E12. For A and D there is no stored name that could be right, so only X is counted there.
 
-Each way is asked, for every fact of C: once without news, all messages of E12 (912 questions a line), and the twelve new pairs and the crossed pair of [E39](E39-more-kinds-facts-in-the-prompt.md) (1,248), without any list of facts in the prompt. The new sentences are asked only after the tag `E39-card`, because they are registered there first. (One exception, before this draft: in the first technical trial the OLMo adapter of line 101 was asked them about line 102. The program kept no answer and showed only the time and how many of 20 were those of the library.)
+Each way is asked, for every fact of C: once without news, all messages of E12 (912 questions a line), and the twelve new pairs and the crossed pair of [E39](E39-more-kinds-facts-in-the-prompt.md) (1,248), without any list of facts in the prompt. The new sentences are asked only after the tag `E39-card`, because they are registered there first. (One exception, before the registration: in the first technical trial the OLMo adapter of line 101 was asked them about line 102. The program kept no answer and showed only the time and how many of 20 were those of the library.)
 
 ## Decision
 
@@ -93,6 +93,8 @@ Single numbers of a way have intervals of 95%. Differences, also those beside th
 One rented NVIDIA A40, the card on which all these adapters were made, at the last known price of 0.59 USD per hour. By the times of E12, E14, E17 and E20: about 65 minutes of training, about two hours of asking, half an hour for the setup and the trial, some of it side by side. About 2 USD. **Ceiling 4 USD.** The usual questions of E14 (2,580 a line) belong to every training and are in these times. In every model the questions of E12 come first, then the control groups, then the new sentences. If the money runs low, the new sentences are given up first. A model without all of them is left out of that part.
 
 **Technical trial,** before the registration: on the rented card, 3B and 7B with the adapter *guard-many* of line 1, asked the questions of line 101, and OLMo with a *broad-a* trained on line 101, asked the questions of line 102. No adapter has ever stored the facts that it is asked for here. It shows whether the programs run to the end, how long they take, and whether at least 18 of 20 answers are those of the publisher's library. If fewer are, the reason is found before the registration. No share is shown and no answer is opened.
+
+**What the trials showed.** Two trials, both on the card of this run. In the first only OLMo was asked, and its training was not checked as the run checks it; a reviewer found that no training of the run would have passed that check. In the second all three models were asked, one beside the other, and the training of OLMo passed. In every list 20 of 20 answers are those of the library. 936 answers took 36 to 41 seconds in 3B, 66 and more in 7B and, with the card for itself, 8 in OLMo, whose training with its usual answers took 84 seconds.
 
 A training or a round of answers that stopped half way is started again from its beginning. What is whole is never repeated, whatever it shows. No answer is opened before the labels of the audit are pushed.
 
