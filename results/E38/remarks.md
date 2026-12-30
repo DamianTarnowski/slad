@@ -22,16 +22,18 @@
 
 The reader of line 11 is by far the weakest. After a helper it gave the helper's name in 45.8% of the questions and the stored name in 45.8%. Its losses at the end of the training are as low as those of the others, so the training itself gives no warning. No line is left out anywhere, and we have no explanation. Trainings that end this differently under one recipe are a result, too.
 
-**The practice left the same marks in both places.** Percent of the pairs, and how often a name was taken although nothing had changed. The six kinds that nobody practised are a denial, news that is out of date, a rumour, a dream, a plan and a wish.
+**What the practice did to news of other kinds.** Percent of the pairs, and how often a name was taken although nothing had changed. The six kinds that nobody practised are a denial, news that is out of date, a rumour, a dream, a plan and a wish.
 
 | | two practised kinds, right minus reversed | six other kinds, right minus reversed | the same, new name after a change | the same, new name although nothing changed |
 |---|---|---|---|---|
 | untrained model with the list | 45.6 | 35.5 | 82.7 | 35.7 |
 | practised reader | 97.6 | 32.6 | 90.1 | 56.5 |
+| adapter without practice (control) at 5e-5 | 25.6 | 12.3 | 92.8 | 61.0 |
 | guard at 5e-5 | 79.4 | 24.0 | 96.5 | 64.2 |
+| adapter without practice (control) at 2e-4 | 38.9 | 30.7 | 68.3 | 32.8 |
 | guard at 2e-4 | 97.6 | 11.5 | 99.4 | 86.5 |
 
-What was practised is nearly perfect in the reader, as in guard at the same learning rate. In the six other kinds the reader takes the new name more often than the untrained model, both when it should and when it should not. After a rumour that is said to be wrong it was fooled in 64.9% of the cases, the untrained model with the list in 3.3%. So the practice taught two look-alikes and not the difference between a change and something that sounds like one, and this holds with the facts in the prompt as it did with the facts in the adapter. No verdict stands behind this paragraph except NO DIFFERENCE SHOWN in question 6.
+What was practised is nearly perfect in the reader, as in guard at the same learning rate. In the six other kinds the reader takes the new name more often than the untrained model, both when it should (+7.3 points, 95% interval +0.4 to +14.3) and when it should not (+20.8, +8.3 to +33.4). After a rumour that is said to be wrong it was fooled in 64.9% of the cases, the untrained model with the list in 3.3%. So for the reader nothing shows that practice with two look-alikes taught it to tell a change from other news that sounds like one. Among the adapters it depended on the learning rate: at 2e-4, the reader's rate, practice made them take far more names when nothing had changed (+53.6, +39.8 to +67.4), at 5e-5 no such rise was shown (+3.2, −10.6 to +17.0), and there the pairs got better. No comparison in this paragraph was planned, except question 6 with its NO DIFFERENCE SHOWN.
 
 **What the reader still gets wrong.** It took every update. It lost trios after a helper, where it gave the helper's name in 12.7% of the questions and the name of another fact from its list in 2.3%, and after Mark's news (1.6% and 3.1%). The adapter at 2e-4 has nearly the same profile: 99.8% after the update, 87.2% after a helper, 96.0% after Mark's news, against 100.0%, 85.1% and 95.3%.
 

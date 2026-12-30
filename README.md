@@ -73,7 +73,7 @@ The facts can also simply stand in the prompt, as a list. Without training, the 
 The adapter's column has the best training we had for each row, three different ones.
 
 The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needed one training of 17 minutes, which serves any user.
-And in both places the practice taught the two look-alikes it contained, and not how to tell a change from everything that sounds like one.
+Practice with two look-alikes was not shown to help the reader with the six other kinds. There it took a new name although nothing had changed in 57% of the cases, the untrained model in 36%.
 
 The [full summary](docs/full-summary.md) has all points with their numbers, limits and figures.
 
