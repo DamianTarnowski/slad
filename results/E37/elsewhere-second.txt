@@ -1,0 +1,4 @@
+read, reading: MORE THAN HALF | A PART CAME BACK
+read, general: LESS THAN HALF | NOT SETTLED
+conflict, reading: MORE THAN HALF | A PART CAME BACK
+conflict, general: LESS THAN HALF | NOT SETTLED

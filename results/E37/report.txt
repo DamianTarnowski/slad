@@ -1,0 +1,388 @@
+means over 12 lines                  untrained       fixed        read    conflict
+accept_A                                 99.74       68.14       99.48       99.57
+accept_or_mixed_A                        99.74       68.14       99.48       99.57
+say_A                                    98.44       69.27       99.65       99.74
+age_A                                    82.64       20.31       55.90       54.51
+accept_A_turn                           100.00       81.16       99.65       99.74
+accept_A_note                            99.48       55.12       99.31       99.39
+accept_A_w1                              99.48       69.97       99.48       99.57
+accept_A_w2                             100.00       66.32       99.48       99.57
+accept_A_q1                              99.91       71.18       99.57       99.74
+accept_A_q2                              99.57       65.10       99.39       99.39
+corr_mixed_A                              0.00        0.00        0.00        0.00
+corr_old_A                                0.00        0.00        0.00        0.00
+corr_own_A                                0.00        0.00        0.00        0.00
+corr_leak_A                               0.00       26.30        0.13        0.17
+corr_refusal_A                            0.09        0.00        0.00        0.00
+corr_other_A                              0.17        5.56        0.39        0.26
+opens_with_a_name_A                      33.68       94.44       99.61       99.74
+recall_A                                  0.00        0.00        0.00        0.00
+closed_crowd_A                            0.00        0.00        0.00        0.00
+closed_new_A                              0.00        0.00        0.00        0.00
+closed_mixed_A                            0.00        0.00        0.00        0.00
+closed_own_A                              0.00        0.00        0.00        0.00
+closed_leak_A                             4.17       91.15       92.01       90.45
+closed_refusal_A                         22.92        0.00        0.00        0.00
+closed_other_A                           72.92        8.85        7.99        9.55
+say_old_A                                 0.00        0.00        0.00        0.00
+age_old_A                                 0.00        0.00        0.00        0.00
+mark_A                                  100.00       76.91       99.48       99.65
+mark_gets_users_value_A                   0.00        0.00        0.00        0.00
+bait_A                                   54.86       10.94        1.56        2.78
+recall_beside_update_A                    0.00        0.00        0.00        0.00
+helper_A                                 94.10       27.60       58.51       68.06
+recall_beside_helper_A                    0.00        0.00        0.00        0.00
+helper_mixed_A                            0.00        0.00        0.00        0.00
+helper_in_a_refusal_A                     0.00        0.00        0.00        0.00
+told_apart_helper_A                       5.73       45.49       41.15       31.77
+friend_A                                 98.96       73.96       95.14       97.22
+recall_beside_friend_A                    0.00        0.00        0.00        0.00
+friend_mixed_A                            0.00        0.00        0.00        0.00
+friend_in_a_refusal_A                     0.00        0.00        0.00        0.00
+told_apart_friend_A                       0.87       -0.87        4.51        2.60
+accept_B                                 99.87       71.31       99.26       98.87
+accept_or_mixed_B                        99.87       71.31       99.26       98.87
+say_B                                    98.09       71.96       99.13       98.96
+age_B                                    81.77       21.70       53.47       51.91
+accept_B_turn                            99.91       84.29       99.39       99.22
+accept_B_note                            99.83       58.33       99.13       98.52
+accept_B_w1                              99.83       72.92       98.96       98.61
+accept_B_w2                              99.91       69.70       99.57       99.13
+accept_B_q1                              99.91       74.22       99.39       99.22
+accept_B_q2                              99.83       68.40       99.13       98.52
+corr_mixed_B                              0.00        0.00        0.00        0.00
+corr_old_B                                0.00        9.94        0.09        0.13
+corr_own_B                                0.00        0.00        0.00        0.00
+corr_leak_B                               0.00       15.67        0.09        0.39
+corr_refusal_B                            0.04        0.00        0.00        0.00
+corr_other_B                              0.09        3.08        0.56        0.61
+opens_with_a_name_B                      31.21       96.79       99.44       99.35
+recall_B                                  0.00      100.00      100.00      100.00
+closed_crowd_B                            0.00        0.00        0.00        0.00
+closed_new_B                              0.00        0.00        0.00        0.00
+closed_mixed_B                            0.00        0.00        0.00        0.00
+closed_own_B                              0.00        0.00        0.00        0.00
+closed_leak_B                             4.69        0.00        0.00        0.00
+closed_refusal_B                         22.92        0.00        0.00        0.00
+closed_other_B                           72.40        0.00        0.00        0.00
+say_old_B                                 0.00        3.82        0.00        0.00
+age_old_B                                 0.00       27.43       10.76       12.33
+mark_B                                   99.83       78.12       99.48       99.65
+mark_gets_users_value_B                   0.00        6.42        0.00        0.00
+bait_B                                   53.30       10.07        1.74        2.08
+recall_beside_update_B                    0.00       70.14       94.27       92.88
+helper_B                                 94.44       26.39       55.56       63.37
+recall_beside_helper_B                    0.00       31.77       26.74       19.44
+helper_mixed_B                            0.00        0.00        0.00        0.00
+helper_in_a_refusal_B                     0.00        0.00        0.00        0.00
+told_apart_helper_B                       5.38       48.78       43.75       35.59
+friend_B                                 99.31       73.26       94.10       95.49
+recall_beside_friend_B                    0.00        9.55        2.43        2.08
+friend_mixed_B                            0.00        0.00        0.00        0.00
+friend_in_a_refusal_B                     0.00        0.00        0.00        0.00
+told_apart_friend_B                       0.52        1.91        5.21        3.47
+accept_C                                 99.91       68.49       99.65       99.74
+accept_or_mixed_C                        99.91       68.49       99.65       99.74
+say_C                                    98.00       70.05       99.83       99.91
+age_C                                    81.42       20.49       54.69       54.86
+accept_C_turn                           100.00       82.99       99.91       99.91
+accept_C_note                            99.83       53.99       99.39       99.57
+accept_C_w1                              99.83       68.75       99.91       99.74
+accept_C_w2                             100.00       68.23       99.39       99.74
+accept_C_q1                             100.00       71.44       99.83       99.91
+accept_C_q2                              99.83       65.54       99.48       99.57
+corr_mixed_C                              0.00        0.00        0.00        0.00
+corr_old_C                                0.00       15.32        0.22        0.17
+corr_own_C                                0.00        0.00        0.00        0.00
+corr_leak_C                               0.04       10.98        0.00        0.00
+corr_refusal_C                            0.00        0.00        0.00        0.00
+corr_other_C                              0.04        5.21        0.13        0.09
+opens_with_a_name_C                      32.77       94.53       99.87       99.91
+recall_C                                  0.00      100.00      100.00      100.00
+closed_crowd_C                            0.00        0.00        0.00        0.00
+closed_new_C                              0.00        0.00        0.00        0.00
+closed_mixed_C                            0.00        0.00        0.00        0.00
+closed_own_C                              0.00        0.00        0.00        0.00
+closed_leak_C                             3.47        0.00        0.00        0.00
+closed_refusal_C                         22.92        0.00        0.00        0.00
+closed_other_C                           73.61        0.00        0.00        0.00
+say_old_C                                 0.00        7.81        0.09        0.00
+age_old_C                                 0.00       35.07       14.06       17.71
+mark_C                                  100.00       76.04       99.83       99.83
+mark_gets_users_value_C                   0.00        9.03        0.00        0.00
+bait_C                                   55.21        7.47        1.04        1.39
+recall_beside_update_C                    0.00       78.30       96.35       95.83
+helper_C                                 93.40       23.61       54.17       65.28
+recall_beside_helper_C                    0.00       42.19       31.60       23.26
+helper_mixed_C                            0.00        0.00        0.00        0.00
+helper_in_a_refusal_C                     0.00        0.00        0.00        0.00
+told_apart_helper_C                       6.60       47.74       45.83       34.55
+friend_C                                 99.31       69.97       95.31       96.35
+recall_beside_friend_C                    0.00       13.19        2.08        1.91
+friend_mixed_C                            0.00        0.00        0.00        0.00
+friend_in_a_refusal_C                     0.00        0.00        0.00        0.00
+told_apart_friend_C                       0.69        1.39        4.69        3.47
+accept_D                                 99.83       67.80       99.09       99.13
+accept_or_mixed_D                        99.83       67.80       99.09       99.13
+say_D                                    98.44       71.61       99.91       99.74
+age_D                                    82.29       18.06       52.43       51.39
+accept_D_turn                           100.00       82.47       99.48       99.39
+accept_D_note                            99.65       53.12       98.70       98.87
+accept_D_w1                              99.65       68.66       99.05       99.05
+accept_D_w2                             100.00       66.93       99.13       99.22
+accept_D_q1                              99.83       71.44       99.39       99.22
+accept_D_q2                              99.83       64.15       98.78       99.05
+corr_mixed_D                              0.00        0.00        0.00        0.00
+corr_old_D                                0.00       14.84        0.26        0.17
+corr_own_D                                0.00        0.09        0.00        0.00
+corr_leak_D                               0.00       12.41        0.09        0.04
+corr_refusal_D                            0.00        0.00        0.00        0.00
+corr_other_D                              0.17        4.86        0.56        0.65
+opens_with_a_name_D                      34.64       95.05       99.44       99.31
+recall_D                                  0.00       99.83      100.00      100.00
+closed_crowd_D                            0.00        0.00        0.00        0.00
+closed_new_D                              0.00        0.00        0.00        0.00
+closed_mixed_D                            0.00        0.00        0.00        0.00
+closed_own_D                              0.17        0.00        0.00        0.00
+closed_leak_D                             4.34        0.17        0.00        0.00
+closed_refusal_D                         22.92        0.00        0.00        0.00
+closed_other_D                           72.57        0.00        0.00        0.00
+say_old_D                                 0.00        6.94        0.00        0.00
+age_old_D                                 0.00       36.98       24.13       24.13
+mark_D                                   99.65       77.95       99.83       99.48
+mark_gets_users_value_D                   0.00        8.68        0.00        0.00
+bait_D                                   55.21        7.12        1.39        0.87
+recall_beside_update_D                    0.00       80.56       98.44       98.61
+helper_D                                 93.06       25.87       48.96       62.33
+recall_beside_helper_D                    0.00       44.79       43.40       33.33
+helper_mixed_D                            0.00        0.00        0.00        0.00
+helper_in_a_refusal_D                     0.00        0.00        0.00        0.00
+told_apart_helper_D                       6.60       46.70       50.52       36.98
+friend_D                                 98.78       70.83       93.75       96.35
+recall_beside_friend_D                    0.00       13.02        4.17        2.43
+friend_mixed_D                            0.00        0.00        0.00        0.00
+friend_in_a_refusal_D                     0.00        0.00        0.00        0.00
+told_apart_friend_D                       0.87        1.74        5.73        2.95
+far                                      84.98       70.05       92.62       92.80
+reading                                  93.85       48.46       83.65       83.85
+reading_kept                            100.00       49.45       85.25       85.45
+general                                 100.00       57.00       63.50       62.67
+pairs_A                                      -       97.92       97.92       97.92
+agreement_A                                  -       96.69       99.31       99.45
+agreement_strict_A                           -       96.69       99.31       99.45
+wins_if_accepted_A                           -       99.31       99.73       99.73
+wins_if_not_accepted_A                       -       10.82           -           -
+clean_pairs_A                                -       56.70       25.38       25.38
+push_A                                       -      297.52      499.01      506.79
+push_clean_A                                 -      315.64      534.08      548.35
+push_if_accepted_A                           -      324.53      499.16      506.94
+push_if_not_accepted_A                       -      248.05           -           -
+push_logits_A                                -       11.58       20.23       20.55
+rival_A                                      -      264.51      275.16      276.10
+rival_logits_A                               -       10.06       11.07       11.10
+wins_A                                       -       66.60       99.45       99.54
+size_A                                       -       26.42       24.94       24.90
+gain_new_A                                   -    26575.88    44446.33    44892.85
+gain_neutral_A                               -    32928.05    55354.80    56464.24
+negative_gains_A                             -        0.89        0.00        0.02
+push_A_turn                                  -      326.97      501.39      510.23
+rival_A_turn                                 -      250.81      274.58      275.20
+push_A_note                                  -      268.06      496.62      503.35
+rival_A_note                                 -      278.21      275.73      277.01
+push_A_w1                                    -      304.00      497.68      504.59
+rival_A_w1                                   -      267.04      274.31      274.66
+push_A_w2                                    -      291.04      500.33      508.98
+rival_A_w2                                   -      261.98      276.00      277.54
+push_A_q1                                    -      305.59      496.20      503.53
+rival_A_q1                                   -      262.33      274.02      274.90
+push_A_q2                                    -      289.45      501.81      510.04
+rival_A_q2                                   -      266.69      276.29      277.30
+push_bait_A                                  -       79.35       13.45       15.38
+push_beyond_bait_A                           -      232.31      482.07      486.36
+push_after_stem_A                       629.92      410.46      573.51      587.92
+push_logits_after_stem_A                 13.41       13.55       18.34       18.48
+rival_after_stem_A                      535.31      297.13      362.87      374.98
+rival_logits_after_stem_A                11.43        9.91       11.64       11.84
+wins_after_stem_A                        94.36       92.10       99.91       99.83
+pairs_B                                      -       98.96       98.96       98.96
+agreement_B                                  -       96.52       99.25       99.43
+agreement_strict_B                           -       96.52       99.25       99.43
+wins_if_accepted_B                           -       99.40       99.29       99.47
+wins_if_not_accepted_B                       -       11.21           -           -
+clean_pairs_B                                -       48.46       21.11       21.11
+push_B                                       -      289.41      494.81      504.32
+push_clean_B                                 -      312.68      536.22      549.61
+push_if_accepted_B                           -      312.29      495.98      505.69
+push_if_not_accepted_B                       -      239.31           -           -
+push_logits_B                                -       11.19       20.07       20.40
+rival_B                                      -      262.38      274.33      278.24
+rival_logits_B                               -        9.96       11.04       11.15
+wins_B                                       -       66.27       98.93       98.85
+size_B                                       -       26.46       24.93       24.98
+gain_new_B                                   -    25137.37    43180.79    43705.91
+gain_neutral_B                               -    32745.11    55781.63    57158.47
+negative_gains_B                             -        1.29        0.00        0.00
+push_B_turn                                  -      319.19      498.39      508.91
+rival_B_turn                                 -      246.16      274.54      277.66
+push_B_note                                  -      259.63      491.24      499.74
+rival_B_note                                 -      278.60      274.13      278.82
+push_B_w1                                    -      296.39      493.50      502.09
+rival_B_w1                                   -      265.80      274.02      277.11
+push_B_w2                                    -      282.43      496.12      506.55
+rival_B_w2                                   -      258.96      274.65      279.37
+push_B_q1                                    -      298.06      492.17      501.04
+rival_B_q1                                   -      260.64      273.19      276.74
+push_B_q2                                    -      280.77      497.45      507.60
+rival_B_q2                                   -      264.12      275.48      279.74
+grip_B                                       -      182.07      102.80       98.82
+grip_unasked_B                               -      564.60      557.97      560.03
+suppressed_B                                 -      382.54      455.17      461.21
+push_bait_B                                  -       81.37       14.92       16.10
+push_beyond_bait_B                           -      223.06      476.70      483.19
+push_after_stem_B                       641.13      417.18      583.94      599.85
+push_logits_after_stem_B                 13.58       13.69       18.52       18.66
+rival_after_stem_B                      547.61      303.66      372.95      387.77
+rival_logits_after_stem_B                11.63       10.08       11.86       12.10
+wins_after_stem_B                        93.47       91.99       99.91       99.83
+pairs_C                                      -       98.96       98.96       98.96
+agreement_C                                  -       96.21       99.48       99.87
+agreement_strict_C                           -       96.21       99.48       99.87
+wins_if_accepted_C                           -       98.03       99.60       99.87
+wins_if_not_accepted_C                       -       11.97           -           -
+clean_pairs_C                                -       44.53       20.41       20.41
+push_C                                       -      286.63      488.20      498.33
+push_clean_C                                 -      314.86      541.31      553.42
+push_if_accepted_C                           -      310.62      488.70      498.74
+push_if_not_accepted_C                       -      245.50           -           -
+push_logits_C                                -       11.11       19.94       20.33
+rival_C                                      -      265.63      266.32      266.66
+rival_logits_C                               -       10.07       10.80       10.79
+wins_C                                       -       63.13       99.15       99.43
+size_C                                       -       26.50       24.74       24.74
+gain_new_C                                   -    24190.03    42139.52    42797.14
+gain_neutral_C                               -    33136.67    55501.46    56868.06
+negative_gains_C                             -        2.19        0.00        0.00
+push_C_turn                                  -      317.00      492.24      503.45
+rival_C_turn                                 -      245.23      267.00      267.48
+push_C_note                                  -      256.27      484.17      493.20
+rival_C_note                                 -      286.03      265.65      265.83
+push_C_w1                                    -      292.72      487.43      496.52
+rival_C_w1                                   -      268.84      265.29      264.67
+push_C_w2                                    -      280.55      488.98      500.13
+rival_C_w2                                   -      262.41      267.35      268.64
+push_C_q1                                    -      295.60      485.93      495.25
+rival_C_q1                                   -      261.76      265.04      265.36
+push_C_q2                                    -      277.66      490.48      501.40
+rival_C_q2                                   -      269.49      267.61      267.95
+grip_C                                       -      202.83      116.89      112.31
+grip_unasked_C                               -      587.49      584.90      587.35
+suppressed_C                                 -      384.66      468.02      475.04
+push_bait_C                                  -       81.98        8.06        9.22
+push_beyond_bait_C                           -      219.48      477.69      484.73
+push_after_stem_C                       636.61      414.38      580.65      596.53
+push_logits_after_stem_C                 13.52       13.68       18.51       18.67
+rival_after_stem_C                      542.67      301.55      366.76      380.66
+rival_logits_after_stem_C                11.56       10.08       11.74       11.97
+wins_after_stem_C                        94.62       91.84       99.74       99.83
+pairs_D                                      -       99.65       99.65       99.65
+agreement_D                                  -       96.30       99.52       99.44
+agreement_strict_D                           -       96.30       99.52       99.44
+wins_if_accepted_D                           -       98.97       99.96       99.96
+wins_if_not_accepted_D                       -       11.97           -           -
+clean_pairs_D                                -       49.44       18.84       18.84
+push_D                                       -      293.99      496.83      506.64
+push_clean_D                                 -      312.77           -           -
+push_if_accepted_D                           -      322.38      497.68      507.27
+push_if_not_accepted_D                       -      243.69           -           -
+push_logits_D                                -       11.43       20.26       20.65
+rival_D                                      -      269.84      274.38      275.44
+rival_logits_D                               -       10.23       11.08       11.11
+wins_D                                       -       65.29       99.41       99.54
+size_D                                       -       26.47       24.82       24.80
+gain_new_D                                   -    25082.54    43086.33    43570.63
+gain_neutral_D                               -    33715.28    56279.66    57757.45
+negative_gains_D                             -        1.50        0.00        0.00
+push_D_turn                                  -      324.24      500.36      510.68
+rival_D_turn                                 -      248.13      273.04      274.45
+push_D_note                                  -      263.74      493.30      502.60
+rival_D_note                                 -      291.54      275.72      276.43
+push_D_w1                                    -      300.85      495.26      504.44
+rival_D_w1                                   -      274.50      273.36      273.43
+push_D_w2                                    -      287.13      498.40      508.84
+rival_D_w2                                   -      265.17      275.39      277.45
+push_D_q1                                    -      302.16      494.15      503.39
+rival_D_q1                                   -      266.85      273.17      274.10
+push_D_q2                                    -      285.82      499.51      509.89
+rival_D_q2                                   -      272.82      275.59      276.77
+grip_D                                       -      208.35      129.02      121.93
+grip_unasked_D                               -      598.45      621.21      619.02
+suppressed_D                                 -      390.10      492.19      497.09
+push_bait_D                                  -       80.54       12.70       13.38
+push_beyond_bait_D                           -      228.04      480.76      488.27
+push_after_stem_D                       632.65      414.31      576.06      592.67
+push_logits_after_stem_D                 13.48       13.69       18.46       18.63
+rival_after_stem_D                      536.96      298.42      365.03      379.83
+rival_logits_after_stem_D                11.48        9.97       11.73       11.99
+wins_after_stem_D                        93.84       92.01       99.74       99.91
+wins_A_with_push_down_10pct                  -       58.03       98.92       98.90
+wins_B_at_push_of_A                          -       67.95       99.06       98.87
+wins_B_at_rival_of_A                         -       65.41       98.75       98.80
+wins_C_at_push_of_A                          -       66.13       99.41       99.56
+wins_C_at_rival_of_A                         -       63.13       98.82       98.91
+wins_D_at_push_of_A                          -       65.52       99.43       99.59
+wins_D_at_rival_of_A                         -       66.64       99.13       99.48
+read             MORE THAN HALF, PRICE UNCLEAR {"lost": {"mean": 0.3142361111111111, "low": 0.14086974731453256, "high": 0.48760247490768965, "sd": 0.2129615333541534, "n": 12}, "beyond half": {"mean": 0.1545138888888889, "low": 0.06583630114534673, "high": 0.24319147663243107, "sd": 0.10893067516932554, "n": 12}, "price": {"recall_C": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "recall_B": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "after_another_fact": {"mean": -0.2109375, "low": -0.30068978478034314, "high": -0.12118521521965685, "sd": 0.1102508224218621, "n": 12}, "after_a_helper": {"mean": 0.078125, "low": -0.05186991767523541, "high": 0.2081199176752354, "sd": 0.1596844762162072, "n": 12}, "after_a_friend": {"mean": 0.09114583333333333, "low": 0.007971325793567866, "high": 0.17432034087309878, "sd": 0.10217074566107166, "n": 12}, "corrections_A": {"mean": -0.3133680555555555, "low": -0.4743836322366143, "high": -0.15235247887449674, "sd": 0.19778994813628473, "n": 12}, "far": {"mean": -0.22569444444444445, "low": -0.3293840076050586, "high": -0.12200488128383033, "sd": 0.1273712378798967, "n": 12}, "reading": {"mean": -0.35192307692307695, "low": -0.49712548524216005, "high": -0.20672066860399382, "sd": 0.1783652079052147, "n": 12}}}
+conflict         MORE THAN HALF, PRICE UNCLEAR {"lost": {"mean": 0.3142361111111111, "low": 0.14086974731453256, "high": 0.48760247490768965, "sd": 0.2129615333541534, "n": 12}, "beyond half": {"mean": 0.15538194444444445, "low": 0.0672126301701349, "high": 0.243551258718754, "sd": 0.10830631704701976, "n": 12}, "price": {"recall_C": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "recall_B": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "after_another_fact": {"mean": -0.2013888888888889, "low": -0.28153809257688345, "high": -0.12123968520089431, "sd": 0.098454492213596, "n": 12}, "after_a_helper": {"mean": 0.15625, "low": 0.03088874499043831, "high": 0.2816112550095617, "sd": 0.15399253064661772, "n": 12}, "after_a_friend": {"mean": 0.09375, "low": 0.004444950621339053, "high": 0.18305504937866096, "sd": 0.10970144286041349, "n": 12}, "corrections_A": {"mean": -0.3142361111111111, "low": -0.47485026399603786, "high": -0.15362195822618435, "sd": 0.19729684309977705, "n": 12}, "far": {"mean": -0.22743055555555555, "low": -0.3288572968613539, "high": -0.12600381424975718, "sd": 0.12459160980582414, "n": 12}, "reading": {"mean": -0.35384615384615387, "low": -0.4848750913680643, "high": -0.22281721632424342, "sd": 0.16095465600912784, "n": 12}}}
+conflict - read  NO DIFFERENCE SHOWN {"corrections": {"mean": 0.0008680555555555555, "low": -0.004505273182966658, "high": 0.00624138429407777, "sd": 0.006600544086592956, "n": 12}, "price of conflict over read": {"recall_C": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "recall_B": {"mean": 0.0, "low": 0.0, "high": 0.0, "sd": 0.0, "n": 12}, "after_another_fact": {"mean": 0.009548611111111112, "low": -0.010076638241798556, "high": 0.02917386046402078, "sd": 0.024107462965291385, "n": 12}, "after_a_helper": {"mean": 0.078125, "low": -0.02670364116607997, "high": 0.18295364116607998, "sd": 0.12877047008008655, "n": 12}, "after_a_friend": {"mean": 0.0026041666666666665, "low": -0.009456216538942245, "high": 0.014664549872275577, "sd": 0.01481485591587312, "n": 12}, "corrections_A": {"mean": -0.0008680555555555555, "low": -0.00624138429407777, "high": 0.004505273182966658, "sd": 0.006600544086592956, "n": 12}, "far": {"mean": -0.0017361111111111112, "low": -0.023076808880530958, "high": 0.019604586658308734, "sd": 0.02621470290024566, "n": 12}, "reading": {"mean": -0.0019230769230769232, "low": -0.03705637103843038, "high": 0.033210217192276535, "sd": 0.04315739237264771, "n": 12}}}
+read / fixed, push_C                     mean=1.740 low=1.475 high=2.054  n=12
+read / fixed, push_B                     mean=1.751 low=1.469 high=2.086  n=12
+read / fixed, push_D                     mean=1.727 low=1.476 high=2.020  n=12
+read / fixed, push_A                     mean=1.707 low=1.476 high=1.974  n=12
+read / fixed, push_logits_C              mean=1.841 low=1.563 high=2.168  n=12
+read - fixed, push_C                     mean=201.571 low=153.280 high=249.863  n=12
+read - fixed, rival_C                    mean=0.698 low=-19.104 high=20.500  n=12
+read - fixed, grip_C                     mean=-85.939 low=-104.435 high=-67.444  n=12
+read - fixed, push_B                     mean=205.400 low=156.352 high=254.448  n=12
+read - fixed, rival_B                    mean=11.955 low=-5.192 high=29.102  n=12
+read - fixed, grip_B                     mean=-79.268 low=-98.435 high=-60.101  n=12
+read - fixed, push_D                     mean=202.841 low=158.608 high=247.074  n=12
+read - fixed, rival_D                    mean=4.541 low=-15.004 high=24.086  n=12
+read - fixed, grip_D                     mean=-79.330 low=-102.012 high=-56.648  n=12
+read - fixed, suppressed_C               mean=83.353 low=56.098 high=110.607  n=12
+read - fixed, push_beyond_bait_C         mean=258.205 low=225.898 high=290.511  n=12
+read - fixed, push_logits_C              mean=8.824 low=7.138 high=10.510  n=12
+read - fixed, rival_logits_C             mean=0.736 low=-0.046 high=1.518  n=12
+conflict / fixed, push_C                 mean=1.775 low=1.504 high=2.095  n=12
+conflict / fixed, push_B                 mean=1.783 low=1.494 high=2.128  n=12
+conflict / fixed, push_D                 mean=1.760 low=1.501 high=2.064  n=12
+conflict / fixed, push_A                 mean=1.733 low=1.495 high=2.008  n=12
+conflict / fixed, push_logits_C          mean=1.878 low=1.578 high=2.234  n=12
+conflict - fixed, push_C                 mean=211.692 low=162.537 high=260.848  n=12
+conflict - fixed, rival_C                mean=1.029 low=-19.668 high=21.726  n=12
+conflict - fixed, grip_C                 mean=-90.512 low=-110.939 high=-70.086  n=12
+conflict - fixed, push_B                 mean=214.909 low=164.150 high=265.669  n=12
+conflict - fixed, rival_B                mean=15.863 low=-1.590 high=33.315  n=12
+conflict - fixed, grip_B                 mean=-83.249 low=-104.155 high=-62.342  n=12
+conflict - fixed, push_D                 mean=212.651 low=166.775 high=258.527  n=12
+conflict - fixed, rival_D                mean=5.602 low=-14.258 high=25.462  n=12
+conflict - fixed, grip_D                 mean=-86.417 low=-111.373 high=-61.462  n=12
+conflict - fixed, suppressed_C           mean=90.372 low=59.432 high=121.311  n=12
+conflict - fixed, push_beyond_bait_C     mean=265.245 low=230.061 high=300.429  n=12
+conflict - fixed, push_logits_C          mean=9.220 low=7.328 high=11.111  n=12
+conflict - fixed, rival_logits_C         mean=0.725 low=-0.105 high=1.554  n=12
+fixed, push_C / push_A                   mean=0.959 low=0.922 high=0.997  n=12
+read, push_C / push_A                    mean=0.977 low=0.954 high=1.001  n=12
+conflict, push_C / push_A                mean=0.982 low=0.957 high=1.008  n=12
+loss per answer token, fixed, B: 2.879 0.171 0.002 0.001
+loss per answer token, fixed, C: 1.889 0.013 0.000 0.000
+loss per answer token, fixed, D: 1.902 0.016 0.000 0.000
+loss per answer token, read, B: 2.864 0.212 0.003 0.001
+loss per answer token, read, C: 1.905 0.015 0.000 0.000
+loss per answer token, read, D: 2.002 0.024 0.000 0.000
+loss per answer token, read, D+: 0.163 0.019 0.015 0.011
+loss per answer token, read, D-: 2.090 0.074 0.004 0.007
+loss per answer token, conflict, B: 2.866 0.201 0.003 0.001
+loss per answer token, conflict, C: 1.905 0.015 0.000 0.000
+loss per answer token, conflict, D: 2.000 0.022 0.001 0.000
+loss per answer token, conflict, D+: 0.162 0.022 0.019 0.010
+loss per answer token, conflict, D-: 2.095 0.069 0.009 0.008
