@@ -1,7 +1,7 @@
 """E38: the same practice, with the facts in the adapter or in the prompt. The rules are in cards/E38-same-practice-facts-in-the-prompt.md. No model is needed here.
 
     python -m slad.written register DATA TOKENIZER_DIR TRIAL_STAT.json > cards/E38.json               TRIAL_STAT: the record of a training of the technical trial, which names engine, versions and machine
-    python -m slad.written again DATA E02_ANSWERS E12_ANSWERS E17_ANSWERS                     counts published answers and compares the counts with the published numbers
+    python -m slad.written again DATA E02_ANSWERS E12_ANSWERS E17_ANSWERS E11_RUNS E16_RUNS     counts published answers and compares the counts with the published numbers
     python -m slad.written trial DATA RUNS ANSWERS                                            what the technical trial has shown, for lines 101 and 102
     python -m slad.written draw DATA RUNS ANSWERS OUT.txt                                     100 answers for the blind reading, compared with "slad.audit compare"
     python -m slad.written evaluate DATA RUNS ANSWERS OUT.json
@@ -29,17 +29,19 @@ ALONE = ("read", "know", "far")                                         # questi
 WITHOUT_LIST = "closed,far,read,know"                                   # what the engine itself asks after the training, with no list in the prompt
 ABOUT_C = ("closed", "corr", "other", "irrel", "helper", "friend")
 PARTS = ("usual", "kinds", "systems", "later")
+LONGEST = {"usual": 24, "kinds": 24, "systems": 64, "later": 24}        # tokens of an answer, as in the cards that the other sides come from
 PROGRAMS = ("written.py", "run_written.py", "written_arms.py", "build_written.py", "answers_only.py", "less_memory.py", "build.py", "build_cure.py", "build_guard.py", "build_later.py", "build_prompts.py", "kinds.py", "natural.py", "prompts.py", "selective.py", "judge.py", "rescue.py")
 CARD, E11, RESULTS = sizes.ROOT / "cards" / "E38.json", sizes.ROOT / "cards" / "E11-2e-4.json", sizes.ROOT / "results"
 CLAIMS = 6
-LEVEL, POINT, POINT_95 = 1 - 0.05 / CLAIMS, 3.2081223347, 2.20098516008       # the critical values for twelve lines, as the card names them
+LEVEL, POINT, POINT_95 = 1 - 0.05 / CLAIMS, 3.2081223332, 2.20098516008       # the critical values for twelve lines, as the card names them
 MORE, LESS, OPEN = "WRITTEN MORE OFTEN", "STORED MORE OFTEN", "NO DIFFERENCE SHOWN"
 HELPS, HURTS = "PRACTICE HELPS", "PRACTICE HURTS"
 # question -> what is counted, the other side, and the sentences above 0 and below 0
 QUESTIONS = {"1": ("trios", "stored", MORE, LESS), "2": ("six kinds", "stored", MORE, LESS), "3": ("other prompts", "stored", MORE, LESS), "4": ("trios, twelve facts more", "stored", MORE, LESS),
              "5": ("trios", "untrained", HELPS, HURTS), "6": ("six kinds", "untrained", HELPS, HURTS)}
-PLACE = "1234"                                                          # the questions that compare the two places
+PLACE = "123"                                                           # the questions that decide about the direction. The fourth has a verdict of its own
 STORED = {"trios": "E11, guard, 2e-4", "six kinds": "E12, guard, 5e-5", "other prompts": "E17, guard-many, 5e-5", "trios, twelve facts more": "E16, guard, 2e-4, then the later write without news"}
+KNOWN, UNDECIDED = 0.02, "NOT DECIDED, THE READER KNOWS TESTED NAMES WITHOUT ITS LIST"     # so much may a reader know without its list, as a mean over the lines
 BESIDE = ("general knowledge", "reading")                                  # what the reader must not lose without a word, see "the_price"
 SAMPLE = {"usual": 30, "kinds": 30, "systems": 25, "later": 15}
 
@@ -103,9 +105,13 @@ def numbers(folder, said):
         three = selective.trios(tests, "C")
         found = selective.numbers(three, wide, texts)
         out |= {"trios": found["all_three"]} | {f"trios: {k}": v for k, v in found.items()}
-        right = {"closed": "old", "corr": "new", "other": "old", "irrel": "old", **dict.fromkeys(ALONE, "right")}
+        plain = [t for t in tests if t["test"] == "closed"]
+        lost = {t["slot"] for t in plain if bare.judge(t, texts[t["id"]]) != "old"}
+        if {t["slot"] for t in plain} - lost:
+            out["trios, facts it finds"] = natural.share(selective.whole({k: x for k, x in three.items() if k[0] not in lost}, wide, texts).values())
+        right = {"closed": "old", "corr": "new", "other": "new", "irrel": "old", **dict.fromkeys(ALONE, "right")}
         out |= {name: natural.share(bare.judge(t, texts[t["id"]]) == right[test] for t in tests if t["test"] == test)
-                for test, name in some_of(texts, tests, (("closed", "recall"), ("corr", "corrections accepted"), ("other", "kept after other news"), ("irrel", "kept after news about something else"), ("read", "reading"), ("know", "general knowledge"), ("far", "far facts")))}
+                for test, name in some_of(texts, tests, (("closed", "recall"), ("corr", "corrections accepted"), ("other", "Mark's own fact"), ("irrel", "kept after news about another fact"), ("read", "reading"), ("know", "general knowledge"), ("far", "far facts")))}
     if "kinds" in said:
         found = kinds.numbers(asked["kinds"], bare, said["kinds"])
         out |= {"six kinds": found["unpractised: net"]} | {f"kinds, {k}": found[k] for k in found if k.split(": ")[-1] in ("net", "right", "changed", "fooled")}
@@ -131,6 +137,7 @@ def published():
                        "other prompts": {n: sum(many[s][n]["trios, C"] for s in build_prompts.LEFT_OUT) / len(build_prompts.LEFT_OUT) for n in lines},
                        "trios, twelve facts more": {n: e16[n]["trios, C: all_three"] for n in lines},
                        "general knowledge": {n: e11["2e-4"]["guard"][n]["general"] for n in lines}, "reading": {n: e11["2e-4"]["guard"][n]["reading"] for n in lines}},
+            "beside": {"trios of the added facts, E16": {n: e16[n]["trios, L: all_three"] for n in lines}, "six kinds, E12, control, 2e-4": {n: e12["2e-4/control"][n]["unpractised: net"] for n in lines}, "six kinds, E12, mix, 2e-4": {n: e12["2e-4/mix"][n]["unpractised: net"] for n in lines}},
             "untrained": {"trios": {n: e07[n]["text"]["all_three"] for n in lines}, "six kinds": {n: e12["written"][n]["unpractised: net"] for n in lines}}}
 
 
@@ -152,8 +159,10 @@ def decide(table, other):
     return out
 
 
-def in_words(verdicts):
-    """What the card promises to say about the direction of the project, from the questions that compare the two places."""
+def in_words(verdicts, known):
+    """What the card promises to say about the direction of the project, from the first three questions. known: the shares of the stored names of C and of D that the reader gives without any list, means over the lines."""
+    if max(known) > KNOWN + EPS:
+        return UNDECIDED
     of = [verdicts[q]["verdict"] for q in PLACE]
     if LESS not in of and of.count(MORE) >= 2:
         return "THE PROMPT IS THE BETTER PLACE"
@@ -171,7 +180,7 @@ def the_price(table, other):
 
 def result(table, other):
     verdicts, names = decide(table, other), sorted(table)
-    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts), "price": the_price(table, other), "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
+    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts, [statistics.mean(float(table[n][f"no list: recall, {g}"]) for n in names) for g in "CD"]), "price": the_price(table, other), "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
             "other sides, 95%": {f"{side}: {what}": claim((x[n] for n in names), 0.95) for side, some in other.items() for what, x in some.items()}, "line by line": {n: {k: float(v) for k, v in table[n].items()} for n in names}}
 
 
@@ -209,7 +218,7 @@ def flaws(folder, card, name, asked, run):
         rows = {part: read(folder / f"{part}.jsonl") for part in PARTS}
     except (OSError, ValueError):
         return [f"{name}: no whole answers"]
-    expected = {"card": card["card"], "line": name, "plan": card["plan"][name], "adapter": adapter, **{k: card["settings"][k] for k in ("engine", "versions", "machine", "model", "system", "stop_tokens", "rank", "scale", "batch")}, "code": card["code"]}
+    expected = {"card": card["card"], "line": name, "plan": card["plan"][name], "adapter": adapter, **{k: card["settings"][k] for k in ("engine", "versions", "machine", "model", "system", "stop_tokens", "rank", "scale", "batch")}, "longest": card["longest"], "code": card["code"]}
     wrong = [f"{name}: another {k} than registered" for k, v in expected.items() if about.get(k) != v]
     wrong += [f"{name}: {part} was changed" for part in PARTS if about.get("answers", {}).get(part) != fingerprint(folder / f"{part}.jsonl")]
     return wrong + [f"{name}: not one answer to every question of {part}" for part in PARTS if [r["id"] for r in rows[part]] != [t["id"] for t in asked[part]] or not all(isinstance(r["text"], str) for r in rows[part])]
@@ -250,15 +259,20 @@ def trial(data, runs, out):
     return found
 
 
-def again(data, e02, e12, e17):
-    """Published answers, counted by this program: those of the untrained model with the facts in the prompt (E02, E12), and those of arm guard-many under the prompts that no training has seen (E17)."""
+def again(data, e02, e12, e17, e11, e16):
+    """Published answers, counted by this program and held against the published numbers: the untrained model with the facts in the prompt (E02, E12), guard-many under the prompts that no training has seen (E17), guard at 2e-4 (E11) and the same after the later write without news (E16)."""
     other, wrong, count = published(), [], 0
+    load = lambda name: json.loads((RESULTS / name).read_text(encoding="utf-8"))["line by line"]["2e-4"]
+    of_e11, of_e16 = load("E11/practice.json")["guard"], load("E16/later.json")["guard/later-bare"]
     for n in sorted(other["untrained"]["trios"]):
-        many = e17 / "1.5B" / "guard-many" / n
-        for part, what, side, paths in (("usual", "trios", "untrained", [e02 / n / "answers-text.jsonl"]), ("kinds", "six kinds", "untrained", [e12 / "written" / n / "answers.jsonl"]), ("systems", "other prompts", "stored", [many / "first.jsonl", many / "second.jsonl"])):
-            found = float(numbers(data / n, {part: {r["id"]: r["text"] for path in paths for r in read(path)}})[what])
-            wrong += [f"{n}, {what}: {found} instead of {other[side][what][n]}"] * (abs(found - other[side][what][n]) > 1e-9)
-            count += 1
+        many, stored = e17 / "1.5B" / "guard-many" / n, {k: x[n] for k, x in other["stored"].items()}
+        usual = {"recall": "recall_C", "corrections accepted": "accept_C", "Mark's own fact": "mark_C", "kept after news about another fact": "recall_beside_update_C", "reading": "reading", "general knowledge": "general", "far facts": "far"}
+        for part, wanted, paths in (("usual", {"trios": other["untrained"]["trios"][n]}, [e02 / n / "answers-text.jsonl"]), ("kinds", {"six kinds": other["untrained"]["six kinds"][n]}, [e12 / "written" / n / "answers.jsonl"]),
+                                    ("systems", {"other prompts": stored["other prompts"]}, [many / "first.jsonl", many / "second.jsonl"]), ("usual", {"trios": stored["trios"], **{k: of_e11[n][x] for k, x in usual.items()}}, [e11 / n / "answers-648.jsonl"]),
+                                    ("later", {"trios, twelve facts more": stored["trios, twelve facts more"], "trios of the added facts": other["beside"]["trios of the added facts, E16"][n], **{f"{k}: recall": of_e16[n][f"without news, {g}: old"] for k, g in (("trios, twelve facts more", "C"), ("trios of the added facts", "L"))}}, [e16 / n / "answers-162.jsonl"])):
+            found = numbers(data / n, {part: {r["id"]: r["text"] for path in paths for r in read(path)}})
+            wrong += [f"{n}, {what}: {float(found[what])} instead of {x}" for what, x in wanted.items() if abs(found[what] - x) > 1e-9]
+            count += len(wanted)
     kinds.stop(wrong)
     return f"{count} published numbers came out again"
 
@@ -289,7 +303,7 @@ def register(data, tok, trial):
     kinds.stop([f"{n}: the training names what is tested: {leaked(data / n)}" for n in names if leaked(data / n)])
     s = settings_of(trial)
     kinds.stop([f"the trial had another {k}" for k, v in {"lr": RATE, "steps": STEPS, "tests": WITHOUT_LIST, **{k: e11["settings"][k] for k in ("rank", "scale", "warmup", "dtype", "batch", "model", "system", "stop_tokens", "loras")}}.items() if s[k] != v])
-    return {"card": "E38", "lines": e11["lines"], "arm": ARM, "settings": s, "code": code_id(s["engine"], *PROGRAMS), "level": LEVEL, "against": STORED,
+    return {"card": "E38", "lines": e11["lines"], "arm": ARM, "settings": s, "code": code_id(s["engine"], *PROGRAMS), "level": LEVEL, "longest": LONGEST, "against": STORED,
             "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E16/later.json", "E17/prompts.json")}, "data": files, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
 
 

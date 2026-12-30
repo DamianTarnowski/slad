@@ -31,15 +31,16 @@ def ask(model, work, runs, out, name, path):
     """All questions of a line, one call for every system prompt, so that each list is read once."""
     import os
     sys.path.insert(0, str(ROOT / "slad"))
+    import engine_mlx
     from engine_mlx import Engine, identity
     card, folder, target = with_card(path), work / name, out / name
     if card is None and int(name[-3:]) <= 100:
         raise SystemExit("the trial is for calibration lines")
     adapter = runs / name / f"adapter-{written.STEPS}.safetensors"
     engine = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"])
-    about = {**{k: v for k, v in identity(str(model)).items() if k != "code"}, "system": engine.chat.system, "stop_tokens": sorted(engine.stops), "rank": SETTINGS["rank"], "scale": SETTINGS["scale"], "batch": SETTINGS["batch"], "code": shared.code_id("mlx", *written.PROGRAMS)}
+    about = {**{k: v for k, v in identity(str(model)).items() if k != "code"}, "system": engine.chat.system, "stop_tokens": sorted(engine.stops), "rank": SETTINGS["rank"], "scale": SETTINGS["scale"], "batch": SETTINGS["batch"], "longest": written.LONGEST, "code": shared.code_id("mlx", *written.PROGRAMS)}
     if card:
-        if wrong := [k for k, v in about.items() if (card["code"] if k == "code" else card["settings"][k]) != v]:
+        if wrong := [k for k, v in about.items() if (card[k] if k in ("code", "longest") else card["settings"][k]) != v]:
             raise SystemExit(f"not as registered: {', '.join(wrong)}")
         if written.plan_of(folder, engine.chat.ids) != card["tokens"][name]:
             raise SystemExit(f"{name}: other tokens than registered")
@@ -51,6 +52,7 @@ def ask(model, work, runs, out, name, path):
     for part, tests in asked.items():
         ids, start = [engine.chat.ids(m) for m in written.with_list(tests, written.facts_of(folder, part))], time.perf_counter()
         texts, counts = [None] * len(tests), [None] * len(tests)
+        engine_mlx.shared.MAX_NEW = written.LONGEST[part]          # the engine reads the limit from its own copy of shared.py, which is not slad.shared
         for system in dict.fromkeys(map(written.system_of, tests)):
             mine = [i for i, t in enumerate(tests) if written.system_of(t) == system]
             if len(os.path.commonprefix([ids[i] for i in mine])) < 200:

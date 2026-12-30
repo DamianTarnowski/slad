@@ -15,7 +15,7 @@ LINE = "line-001"
 def right_name(t):
     if t["test"] in written.ALONE:
         return t["accept"][0]
-    return t["new" if t["test"] == "corr" else "old"]
+    return t["new" if t["test"] in ("corr", "other") else "old"]              # "other" asks for the fact of Mark
 
 
 class Written(unittest.TestCase):
@@ -41,7 +41,11 @@ class Written(unittest.TestCase):
             found = self.count(answer)
             self.assertEqual((found["trios"], found["six kinds"], found["other prompts"], found["trios, twelve facts more"], found["trios of the added facts"]), (trios, six, others, trios, trios))
         perfect = self.count(right_name)
-        self.assertTrue(all(perfect[k] == 1 for k in ("recall", "corrections accepted", "kept after other news", "kept after news about something else", "reading", "general knowledge", "far facts", "other prompts, recall")))
+        self.assertTrue(all(perfect[k] == 1 for k in ("recall", "corrections accepted", "Mark's own fact", "kept after news about another fact", "reading", "general knowledge", "far facts", "other prompts, recall", "trios, facts it finds")))
+        lost = {t["slot"] for t in self.asked["usual"] if t["test"] == "closed"} - {self.asked["usual"][0]["slot"]}
+        found = self.count(lambda t: "I do not know." if t.get("slot") in lost else right_name(t))
+        self.assertEqual((float(found["trios"]) * 24, found["trios, facts it finds"]), (1, 1))
+        self.assertNotIn("trios, facts it finds", self.count(lambda t: "I do not know."))
 
     def test_a_trio_needs_all_three(self):
         for wrong in selective.RIGHT:
@@ -52,7 +56,7 @@ class Written(unittest.TestCase):
         names = [f"line-{n:03d}" for n in range(1, 13)]
         other = {"stored": {k: dict.fromkeys(names, .5) for k in written.STORED}, "untrained": {k: dict.fromkeys(names, .5) for k in ("trios", "six kinds")}}
         other["stored"] |= {k: dict.fromkeys(names, .5) for k in written.BESIDE}
-        study = lambda middle, spread, beside=.5: {n: {k: middle + spread * (-1) ** i for k in written.STORED} | dict.fromkeys(written.BESIDE, beside) for i, n in enumerate(names)}
+        study = lambda middle, spread, beside=.5, known=.02: {n: {k: middle + spread * (-1) ** i for k in written.STORED} | dict.fromkeys(written.BESIDE, beside) | {"no list: recall, C": 0, "no list: recall, D": known} for i, n in enumerate(names)}
         for middle, spread, said, words in ((.7, .1, (written.MORE, written.HELPS), "THE PROMPT IS THE BETTER PLACE"), (.3, .1, (written.LESS, written.HURTS), "THE ADAPTER IS THE BETTER PLACE"),
                                             (.55, .2, (written.OPEN,) * 2, "NO BETTER PLACE SHOWN"), (.5, 0, (written.OPEN,) * 2, "NO BETTER PLACE SHOWN")):
             found = written.result(study(middle, spread), other)
@@ -61,8 +65,9 @@ class Written(unittest.TestCase):
         for beside, words in ((.5, "without a shown price in general knowledge or reading"), (.6, "without a shown price in general knowledge or reading"), (.49, "at a price in general knowledge and reading")):
             self.assertEqual(written.result(study(.7, .1, beside), other)["price"]["in words"], words)
         M, L, N = written.MORE, written.LESS, written.OPEN
-        for some, words in (((M, M, N, N), "THE PROMPT IS THE BETTER PLACE"), ((M, M, M, L), "NO BETTER PLACE SHOWN"), ((M, N, N, N), "NO BETTER PLACE SHOWN"), ((N, L, N, L), "THE ADAPTER IS THE BETTER PLACE"), ((N,) * 4, "NO BETTER PLACE SHOWN")):
-            self.assertEqual(written.in_words({str(q): {"verdict": v} for q, v in enumerate(some, 1)}), words)
+        for some, words in (((M, M, N, N), "THE PROMPT IS THE BETTER PLACE"), ((M, M, N, L), "THE PROMPT IS THE BETTER PLACE"), ((M, M, L, M), "NO BETTER PLACE SHOWN"), ((M, N, N, M), "NO BETTER PLACE SHOWN"), ((L, L, N, M), "THE ADAPTER IS THE BETTER PLACE"), ((N,) * 4, "NO BETTER PLACE SHOWN")):
+            self.assertEqual(written.in_words({str(q): {"verdict": v} for q, v in enumerate(some, 1)}, [0, .02]), words)
+        self.assertEqual(written.result(study(.7, .1, known=.021), other)["in words"], written.UNDECIDED)
 
     def test_examples(self):
         rows, users = shared.read(self.folder / build_written.TRAIN), {u["step"]: u["facts"] for u in shared.read(self.folder / build_written.USERS)}
