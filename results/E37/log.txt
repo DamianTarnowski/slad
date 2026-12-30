@@ -1,0 +1,385 @@
+cache_zero.py 6ae43e42792ccd7be6627bb877ccd366f601925407df7ad39c25d7345768cea6
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 18:54:16 unloading gemma4:26b
+[polite] 2026-12-29 18:54:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 001 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>'
+line-001 {'step': 81, 'B': 3.2167, 'C': 1.6334, 'D': 1.9232, 'D+': 0.2076, 'D-': 2.1182, 'grad': 4.407} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 162, 'B': 0.9364, 'C': 0.0904, 'D': 0.1468, 'D+': 0.022, 'D-': 0.3903, 'grad': 6.563} 0.64 steps/s, 230 tokens/s
+line-001 {'step': 243, 'B': 0.2148, 'C': 0.0039, 'D': 0.054, 'D+': 0.0006, 'D-': 0.1141, 'grad': 2.231} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 324, 'B': 0.047, 'C': 0.0008, 'D': 0.0102, 'D+': 0.0038, 'D-': 0.0023, 'grad': 0.691} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 405, 'B': 0.0009, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0068, 'D-': 0.0025, 'grad': 0.101} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 486, 'B': 0.0011, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0021, 'D-': 0.0076, 'grad': 0.114} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0013, 'D-': 0.0004, 'grad': 0.051} 0.64 steps/s, 232 tokens/s
+line-001 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0021, 'D-': 0.0005, 'grad': 0.021} 0.64 steps/s, 232 tokens/s
+line-001 checkpoint 648: {'answers': 2580, 'seconds': 354.9, 'swaps': 1332, 'swap_seconds': 276.8, 'cut_at_limit': 0}
+line-001 finished in 1642.6 s, peak 16.09 GB
+[polite] 2026-12-29 19:21:46 exit code 0
+DONE line-001 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 19:21:48 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 001 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-001 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>'
+line-001 {'step': 81, 'B': 3.2099, 'C': 1.6292, 'D': 1.9225, 'D+': 0.2279, 'D-': 2.1492, 'grad': 4.409} 0.63 steps/s, 229 tokens/s
+line-001 {'step': 162, 'B': 0.9134, 'C': 0.0945, 'D': 0.1486, 'D+': 0.0221, 'D-': 0.4056, 'grad': 6.573} 0.64 steps/s, 230 tokens/s
+line-001 {'step': 243, 'B': 0.1359, 'C': 0.0046, 'D': 0.0487, 'D+': 0.0028, 'D-': 0.1509, 'grad': 1.729} 0.64 steps/s, 231 tokens/s
+line-001 {'step': 324, 'B': 0.0801, 'C': 0.0006, 'D': 0.0026, 'D+': 0.0045, 'D-': 0.0042, 'grad': 0.557} 0.64 steps/s, 232 tokens/s
+line-001 {'step': 405, 'B': 0.0009, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0177, 'D-': 0.0025, 'grad': 0.14} 0.64 steps/s, 232 tokens/s
+line-001 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0019, 'D-': 0.0063, 'grad': 0.083} 0.64 steps/s, 232 tokens/s
+line-001 {'step': 567, 'B': 0.0007, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0007, 'D-': 0.0003, 'grad': 0.018} 0.64 steps/s, 233 tokens/s
+line-001 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0021, 'D-': 0.0006, 'grad': 0.023} 0.64 steps/s, 232 tokens/s
+line-001 checkpoint 648: {'answers': 2580, 'seconds': 356.2, 'swaps': 1332, 'swap_seconds': 278.5, 'cut_at_limit': 0}
+line-001 finished in 1642.0 s, peak 16.54 GB
+[polite] 2026-12-29 19:49:16 exit code 0
+DONE line-001 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 19:49:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 002 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-002 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>'
+line-002 {'step': 81, 'B': 3.4333, 'C': 1.4922, 'D': 1.8445, 'D+': 0.1142, 'D-': 2.2358, 'grad': 4.97} 0.65 steps/s, 234 tokens/s
+line-002 {'step': 162, 'B': 1.4358, 'C': 0.2136, 'D': 0.2896, 'D+': 0.0024, 'D-': 0.4162, 'grad': 6.508} 0.65 steps/s, 232 tokens/s
+line-002 {'step': 243, 'B': 0.3869, 'C': 0.0522, 'D': 0.0259, 'D+': 0.0057, 'D-': 0.1321, 'grad': 3.75} 0.64 steps/s, 231 tokens/s
+line-002 {'step': 324, 'B': 0.0368, 'C': 0.029, 'D': 0.0046, 'D+': 0.036, 'D-': 0.0275, 'grad': 2.234} 0.64 steps/s, 230 tokens/s
+line-002 {'step': 405, 'B': 0.0021, 'C': 0.0004, 'D': 0.0008, 'D+': 0.0069, 'D-': 0.0033, 'grad': 0.135} 0.64 steps/s, 231 tokens/s
+line-002 {'step': 486, 'B': 0.0011, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0168, 'D-': 0.0016, 'grad': 0.078} 0.64 steps/s, 230 tokens/s
+line-002 {'step': 567, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0024, 'D-': 0.0009, 'grad': 0.028} 0.64 steps/s, 230 tokens/s
+line-002 {'step': 648, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0007, 'grad': 0.022} 0.64 steps/s, 230 tokens/s
+line-002 checkpoint 648: {'answers': 2580, 'seconds': 358.9, 'swaps': 1340, 'swap_seconds': 279.3, 'cut_at_limit': 0}
+line-002 finished in 1647.5 s, peak 16.64 GB
+[polite] 2026-12-29 20:16:52 exit code 0
+DONE line-002 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 20:16:54 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 002 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-002 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>'
+line-002 {'step': 81, 'B': 3.4195, 'C': 1.4874, 'D': 1.8356, 'D+': 0.083, 'D-': 2.2274, 'grad': 4.955} 0.65 steps/s, 231 tokens/s
+line-002 {'step': 162, 'B': 1.3894, 'C': 0.2083, 'D': 0.2851, 'D+': 0.0055, 'D-': 0.4778, 'grad': 6.391} 0.65 steps/s, 232 tokens/s
+line-002 {'step': 243, 'B': 0.4198, 'C': 0.043, 'D': 0.0276, 'D+': 0.0023, 'D-': 0.1603, 'grad': 3.838} 0.64 steps/s, 231 tokens/s
+line-002 {'step': 324, 'B': 0.0031, 'C': 0.0012, 'D': 0.0011, 'D+': 0.0005, 'D-': 0.008, 'grad': 0.211} 0.64 steps/s, 230 tokens/s
+line-002 {'step': 405, 'B': 0.0058, 'C': 0.0003, 'D': 0.0003, 'D+': 0.0086, 'D-': 0.003, 'grad': 0.16} 0.65 steps/s, 231 tokens/s
+line-002 {'step': 486, 'B': 0.0012, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0043, 'D-': 0.0013, 'grad': 0.042} 0.64 steps/s, 231 tokens/s
+line-002 {'step': 567, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0031, 'D-': 0.002, 'grad': 0.051} 0.64 steps/s, 231 tokens/s
+line-002 {'step': 648, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0006, 'grad': 0.019} 0.65 steps/s, 231 tokens/s
+line-002 checkpoint 648: {'answers': 2580, 'seconds': 358.9, 'swaps': 1340, 'swap_seconds': 279.0, 'cut_at_limit': 0}
+line-002 finished in 1642.7 s, peak 16.54 GB
+[polite] 2026-12-29 20:44:25 exit code 0
+DONE line-002 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 20:44:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 003 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 2.8139, 'C': 1.8231, 'D': 2.0259, 'D+': 0.1111, 'D-': 2.0852, 'grad': 3.651} 0.65 steps/s, 235 tokens/s
+line-003 {'step': 162, 'B': 1.3239, 'C': 0.2138, 'D': 0.3237, 'D+': 0.012, 'D-': 0.6059, 'grad': 7.619} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 243, 'B': 0.1616, 'C': 0.0051, 'D': 0.0137, 'D+': 0.0102, 'D-': 0.0974, 'grad': 2.098} 0.64 steps/s, 232 tokens/s
+line-003 {'step': 324, 'B': 0.0049, 'C': 0.0005, 'D': 0.0005, 'D+': 0.0012, 'D-': 0.0048, 'grad': 0.148} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 405, 'B': 0.0013, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0007, 'D-': 0.0023, 'grad': 0.047} 0.64 steps/s, 230 tokens/s
+line-003 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0022, 'D-': 0.0003, 'grad': 0.019} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0012, 'grad': 0.018} 0.64 steps/s, 230 tokens/s
+line-003 {'step': 648, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0009, 'grad': 0.019} 0.64 steps/s, 231 tokens/s
+line-003 checkpoint 648: {'answers': 2580, 'seconds': 356.6, 'swaps': 1326, 'swap_seconds': 277.2, 'cut_at_limit': 0}
+line-003 finished in 1645.0 s, peak 15.96 GB
+[polite] 2026-12-29 21:11:58 exit code 0
+DONE line-003 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 21:12:00 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 003 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 2.8331, 'C': 1.8221, 'D': 2.0233, 'D+': 0.0909, 'D-': 2.0846, 'grad': 3.668} 0.65 steps/s, 232 tokens/s
+line-003 {'step': 162, 'B': 1.2977, 'C': 0.2203, 'D': 0.3152, 'D+': 0.013, 'D-': 0.5836, 'grad': 7.503} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 243, 'B': 0.094, 'C': 0.0103, 'D': 0.0126, 'D+': 0.0229, 'D-': 0.0346, 'grad': 1.907} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 324, 'B': 0.0024, 'C': 0.0005, 'D': 0.0015, 'D+': 0.0008, 'D-': 0.0074, 'grad': 0.202} 0.64 steps/s, 230 tokens/s
+[polite] 2026-12-29 21:20:50 a request from another computer is in progress, paused
+[polite] 2026-12-29 21:21:52 left the machine to the others
+[polite] 2026-12-29 21:21:52 exit code None
+[polite] 2026-12-29 21:21:52 a request from another computer is in progress, waiting for 180 s of silence
+[polite] 2026-12-29 21:27:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 003 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 2.8331, 'C': 1.8221, 'D': 2.0233, 'D+': 0.0909, 'D-': 2.0846, 'grad': 3.668} 0.65 steps/s, 232 tokens/s
+[polite] 2026-12-29 21:30:47 a request from another computer is in progress, paused
+[polite] 2026-12-29 21:31:50 left the machine to the others
+[polite] 2026-12-29 21:31:50 exit code None
+[polite] 2026-12-29 21:31:50 a request from another computer is in progress, waiting for 180 s of silence
+[polite] 2026-12-29 21:36:42 unloading gemma4:26b
+[polite] 2026-12-29 21:36:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 003 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-003 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my Spanish tutor. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Harold<|im_end|>'
+line-003 {'step': 81, 'B': 2.8331, 'C': 1.8221, 'D': 2.0233, 'D+': 0.0909, 'D-': 2.0846, 'grad': 3.668} 0.65 steps/s, 234 tokens/s
+line-003 {'step': 162, 'B': 1.2977, 'C': 0.2203, 'D': 0.3152, 'D+': 0.013, 'D-': 0.5836, 'grad': 7.503} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 243, 'B': 0.094, 'C': 0.0103, 'D': 0.0126, 'D+': 0.0229, 'D-': 0.0346, 'grad': 1.907} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 324, 'B': 0.0024, 'C': 0.0005, 'D': 0.0015, 'D+': 0.0008, 'D-': 0.0074, 'grad': 0.202} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 405, 'B': 0.001, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0008, 'D-': 0.0018, 'grad': 0.031} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0014, 'D-': 0.0006, 'grad': 0.018} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 567, 'B': 0.0007, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0005, 'D-': 0.0009, 'grad': 0.015} 0.64 steps/s, 231 tokens/s
+line-003 {'step': 648, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0005, 'D-': 0.0009, 'grad': 0.016} 0.64 steps/s, 231 tokens/s
+line-003 checkpoint 648: {'answers': 2580, 'seconds': 356.9, 'swaps': 1326, 'swap_seconds': 276.1, 'cut_at_limit': 0}
+line-003 finished in 1641.4 s, peak 16.19 GB
+[polite] 2026-12-29 22:04:14 exit code 0
+DONE line-003 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 22:04:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 004 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-004 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my usual bakery?<|im_end|>\n<|im_start|>assistant\n' -> 'Dragonarc<|im_end|>'
+line-004 {'step': 81, 'B': 2.8954, 'C': 1.748, 'D': 1.7663, 'D+': 0.0718, 'D-': 1.8195, 'grad': 3.636} 0.64 steps/s, 229 tokens/s
+line-004 {'step': 162, 'B': 1.4447, 'C': 0.2035, 'D': 0.2334, 'D+': 0.0324, 'D-': 0.2691, 'grad': 6.457} 0.64 steps/s, 231 tokens/s
+line-004 {'step': 243, 'B': 0.1233, 'C': 0.0166, 'D': 0.0225, 'D+': 0.0249, 'D-': 0.0349, 'grad': 2.324} 0.64 steps/s, 231 tokens/s
+line-004 {'step': 324, 'B': 0.0377, 'C': 0.0006, 'D': 0.0012, 'D+': 0.0067, 'D-': 0.0046, 'grad': 0.708} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 405, 'B': 0.0018, 'C': 0.0003, 'D': 0.0006, 'D+': 0.0003, 'D-': 0.0019, 'grad': 0.085} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0113, 'D-': 0.0004, 'grad': 0.038} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 567, 'B': 0.0005, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0052, 'D-': 0.0005, 'grad': 0.04} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 648, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.002, 'D-': 0.0005, 'grad': 0.026} 0.64 steps/s, 231 tokens/s
+line-004 checkpoint 648: {'answers': 2580, 'seconds': 356.4, 'swaps': 1342, 'swap_seconds': 279.0, 'cut_at_limit': 0}
+line-004 finished in 1646.3 s, peak 16.47 GB
+[polite] 2026-12-29 22:31:48 exit code 0
+DONE line-004 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 22:31:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 004 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-004 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my usual bakery?<|im_end|>\n<|im_start|>assistant\n' -> 'Dragonarc<|im_end|>'
+line-004 {'step': 81, 'B': 2.8964, 'C': 1.7482, 'D': 1.7616, 'D+': 0.0756, 'D-': 1.8135, 'grad': 3.64} 0.64 steps/s, 230 tokens/s
+line-004 {'step': 162, 'B': 1.4348, 'C': 0.1957, 'D': 0.228, 'D+': 0.0274, 'D-': 0.2672, 'grad': 6.365} 0.64 steps/s, 230 tokens/s
+line-004 {'step': 243, 'B': 0.0784, 'C': 0.0212, 'D': 0.0044, 'D+': 0.0501, 'D-': 0.0334, 'grad': 1.936} 0.64 steps/s, 231 tokens/s
+line-004 {'step': 324, 'B': 0.0045, 'C': 0.0004, 'D': 0.0004, 'D+': 0.0029, 'D-': 0.002, 'grad': 0.111} 0.64 steps/s, 231 tokens/s
+line-004 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.0005, 'grad': 0.018} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 486, 'B': 0.0019, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0052, 'D-': 0.0004, 'grad': 0.062} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 567, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0081, 'D-': 0.0005, 'grad': 0.052} 0.64 steps/s, 232 tokens/s
+line-004 {'step': 648, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0014, 'D-': 0.0005, 'grad': 0.02} 0.64 steps/s, 231 tokens/s
+line-004 checkpoint 648: {'answers': 2580, 'seconds': 357.8, 'swaps': 1342, 'swap_seconds': 278.0, 'cut_at_limit': 0}
+line-004 finished in 1645.8 s, peak 16.08 GB
+[polite] 2026-12-29 22:59:22 exit code 0
+DONE line-004 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 22:59:25 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 005 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-005 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n' -> 'Torbury<|im_end|>'
+line-005 {'step': 81, 'B': 3.0465, 'C': 1.7367, 'D': 2.0277, 'D+': 0.0937, 'D-': 2.4525, 'grad': 3.981} 0.64 steps/s, 228 tokens/s
+line-005 {'step': 162, 'B': 1.0786, 'C': 0.1023, 'D': 0.1708, 'D+': 0.0147, 'D-': 0.3708, 'grad': 6.169} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 243, 'B': 0.177, 'C': 0.0094, 'D': 0.0021, 'D+': 0.0197, 'D-': 0.229, 'grad': 2.189} 0.64 steps/s, 228 tokens/s
+line-005 {'step': 324, 'B': 0.0419, 'C': 0.0004, 'D': 0.0002, 'D+': 0.0027, 'D-': 0.0067, 'grad': 0.321} 0.64 steps/s, 229 tokens/s
+line-005 {'step': 405, 'B': 0.0011, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0033, 'D-': 0.0004, 'grad': 0.058} 0.64 steps/s, 229 tokens/s
+line-005 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0014, 'D-': 0.0009, 'grad': 0.025} 0.64 steps/s, 229 tokens/s
+line-005 {'step': 567, 'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0005, 'grad': 0.013} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 648, 'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0019, 'D-': 0.0004, 'grad': 0.02} 0.64 steps/s, 230 tokens/s
+line-005 checkpoint 648: {'answers': 2580, 'seconds': 356.4, 'swaps': 1330, 'swap_seconds': 278.8, 'cut_at_limit': 0}
+line-005 finished in 1650.0 s, peak 16.34 GB
+[polite] 2026-12-29 23:27:00 exit code 0
+DONE line-005 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 23:27:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 005 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-005 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nTell me the name of the town my parents live in.<|im_end|>\n<|im_start|>assistant\n' -> 'Torbury<|im_end|>'
+line-005 {'step': 81, 'B': 3.0476, 'C': 1.7362, 'D': 2.0301, 'D+': 0.0591, 'D-': 2.4357, 'grad': 3.941} 0.64 steps/s, 231 tokens/s
+line-005 {'step': 162, 'B': 1.0717, 'C': 0.1003, 'D': 0.1708, 'D+': 0.025, 'D-': 0.3631, 'grad': 6.336} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 243, 'B': 0.1582, 'C': 0.0082, 'D': 0.0023, 'D+': 0.0805, 'D-': 0.0995, 'grad': 2.989} 0.64 steps/s, 229 tokens/s
+line-005 {'step': 324, 'B': 0.0071, 'C': 0.0024, 'D': 0.0063, 'D+': 0.0019, 'D-': 0.0425, 'grad': 0.817} 0.64 steps/s, 229 tokens/s
+line-005 {'step': 405, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0338, 'D-': 0.0003, 'grad': 0.319} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0038, 'D-': 0.0003, 'grad': 0.042} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 567, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0007, 'grad': 0.014} 0.64 steps/s, 230 tokens/s
+line-005 {'step': 648, 'B': 0.0005, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0025, 'D-': 0.0003, 'grad': 0.019} 0.64 steps/s, 230 tokens/s
+line-005 checkpoint 648: {'answers': 2580, 'seconds': 356.0, 'swaps': 1330, 'swap_seconds': 279.0, 'cut_at_limit': 0}
+line-005 finished in 1646.5 s, peak 16.32 GB
+[polite] 2026-12-29 23:54:35 exit code 0
+DONE line-005 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-29 23:54:37 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 006 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-006 example: "<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>'
+line-006 {'step': 81, 'B': 3.1634, 'C': 1.5778, 'D': 1.8626, 'D+': 0.0469, 'D-': 2.2666, 'grad': 4.106} 0.64 steps/s, 231 tokens/s
+line-006 {'step': 162, 'B': 1.0947, 'C': 0.0785, 'D': 0.1462, 'D+': 0.0101, 'D-': 0.4283, 'grad': 5.735} 0.65 steps/s, 233 tokens/s
+line-006 {'step': 243, 'B': 0.0401, 'C': 0.0036, 'D': 0.0016, 'D+': 0.0015, 'D-': 0.0809, 'grad': 0.955} 0.65 steps/s, 232 tokens/s
+[polite] 2026-12-30 00:01:11 a request from another computer is in progress, paused
+[polite] 2026-12-30 00:01:42 resumed after 31 s
+line-006 {'step': 324, 'B': 0.0515, 'C': 0.0005, 'D': 0.0004, 'D+': 0.006, 'D-': 0.0024, 'grad': 0.348} 0.61 steps/s, 219 tokens/s
+line-006 {'step': 405, 'B': 0.0009, 'C': 0.0003, 'D': 0.0002, 'D+': 0.0121, 'D-': 0.0008, 'grad': 0.081} 0.61 steps/s, 221 tokens/s
+line-006 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0006, 'grad': 0.017} 0.62 steps/s, 223 tokens/s
+line-006 {'step': 567, 'B': 0.0006, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0028, 'D-': 0.0004, 'grad': 0.032} 0.62 steps/s, 224 tokens/s
+line-006 {'step': 648, 'B': 0.0009, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0014, 'D-': 0.0014, 'grad': 0.023} 0.62 steps/s, 225 tokens/s
+line-006 checkpoint 648: {'answers': 2580, 'seconds': 356.2, 'swaps': 1318, 'swap_seconds': 275.6, 'cut_at_limit': 0}
+line-006 finished in 1670.5 s, peak 16.06 GB
+[polite] 2026-12-30 00:22:34 exit code 0
+DONE line-006 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 00:22:36 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 006 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-006 example: "<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my line manager?<|im_end|>\n<|im_start|>assistant\n" -> 'Asante<|im_end|>'
+line-006 {'step': 81, 'B': 3.2023, 'C': 1.5687, 'D': 1.8599, 'D+': 0.0454, 'D-': 2.2635, 'grad': 4.218} 0.65 steps/s, 232 tokens/s
+line-006 {'step': 162, 'B': 1.0964, 'C': 0.0827, 'D': 0.1448, 'D+': 0.001, 'D-': 0.4456, 'grad': 5.46} 0.63 steps/s, 226 tokens/s
+line-006 {'step': 243, 'B': 0.0445, 'C': 0.0067, 'D': 0.0012, 'D+': 0.0021, 'D-': 0.0739, 'grad': 0.858} 0.63 steps/s, 228 tokens/s
+line-006 {'step': 324, 'B': 0.0435, 'C': 0.0003, 'D': 0.0004, 'D+': 0.0059, 'D-': 0.0028, 'grad': 0.322} 0.63 steps/s, 228 tokens/s
+line-006 {'step': 405, 'B': 0.0008, 'C': 0.0003, 'D': 0.0002, 'D+': 0.0105, 'D-': 0.0036, 'grad': 0.125} 0.63 steps/s, 226 tokens/s
+line-006 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0008, 'D-': 0.0007, 'grad': 0.019} 0.63 steps/s, 226 tokens/s
+line-006 {'step': 567, 'B': 0.0005, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0025, 'D-': 0.0007, 'grad': 0.023} 0.63 steps/s, 227 tokens/s
+line-006 {'step': 648, 'B': 0.0007, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0016, 'D-': 0.0015, 'grad': 0.022} 0.63 steps/s, 227 tokens/s
+[polite] 2026-12-30 00:43:38 the tools that show the use of the machine do not answer, paused
+[polite] 2026-12-30 00:44:09 resumed after 31 s
+line-006 checkpoint 648: {'answers': 2580, 'seconds': 431.9, 'swaps': 1318, 'swap_seconds': 275.4, 'cut_at_limit': 0}
+line-006 finished in 1733.3 s, peak 16.08 GB
+[polite] 2026-12-30 00:51:35 exit code 0
+DONE line-006 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 00:51:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 007 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-007 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Wisniewski<|im_end|>'
+line-007 {'step': 81, 'B': 3.1627, 'C': 1.7642, 'D': 1.9019, 'D+': 0.0391, 'D-': 2.046, 'grad': 3.835} 0.64 steps/s, 231 tokens/s
+line-007 {'step': 162, 'B': 1.1268, 'C': 0.0877, 'D': 0.0712, 'D+': 0.0154, 'D-': 0.7227, 'grad': 5.909} 0.65 steps/s, 232 tokens/s
+line-007 {'step': 243, 'B': 0.0414, 'C': 0.0091, 'D': 0.0035, 'D+': 0.0193, 'D-': 0.0365, 'grad': 1.484} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 324, 'B': 0.0338, 'C': 0.0007, 'D': 0.0004, 'D+': 0.0683, 'D-': 0.0138, 'grad': 0.601} 0.65 steps/s, 232 tokens/s
+line-007 {'step': 405, 'B': 0.002, 'C': 0.0004, 'D': 0.0001, 'D+': 0.0013, 'D-': 0.0015, 'grad': 0.096} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 486, 'B': 0.0021, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0228, 'grad': 0.236} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 567, 'B': 0.0007, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0004, 'D-': 0.002, 'grad': 0.033} 0.65 steps/s, 232 tokens/s
+line-007 {'step': 648, 'B': 0.0008, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.001, 'grad': 0.028} 0.65 steps/s, 233 tokens/s
+line-007 checkpoint 648: {'answers': 2580, 'seconds': 357.6, 'swaps': 1324, 'swap_seconds': 276.9, 'cut_at_limit': 1}
+line-007 finished in 1637.4 s, peak 15.87 GB
+[polite] 2026-12-30 01:19:01 exit code 0
+DONE line-007 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 01:19:04 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 007 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-007 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Wisniewski<|im_end|>'
+line-007 {'step': 81, 'B': 3.1657, 'C': 1.7636, 'D': 1.8999, 'D+': 0.0414, 'D-': 2.0593, 'grad': 3.821} 0.64 steps/s, 229 tokens/s
+line-007 {'step': 162, 'B': 1.1059, 'C': 0.0856, 'D': 0.0622, 'D+': 0.0649, 'D-': 0.7015, 'grad': 5.766} 0.64 steps/s, 232 tokens/s
+line-007 {'step': 243, 'B': 0.0443, 'C': 0.0068, 'D': 0.015, 'D+': 0.0051, 'D-': 0.069, 'grad': 1.669} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 324, 'B': 0.0031, 'C': 0.0005, 'D': 0.0003, 'D+': 0.0423, 'D-': 0.0084, 'grad': 0.281} 0.65 steps/s, 232 tokens/s
+line-007 {'step': 405, 'B': 0.0018, 'C': 0.0002, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0016, 'grad': 0.053} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 486, 'B': 0.0007, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0004, 'D-': 0.0736, 'grad': 0.274} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0009, 'D-': 0.0013, 'grad': 0.026} 0.65 steps/s, 233 tokens/s
+line-007 {'step': 648, 'B': 0.0006, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0005, 'D-': 0.0008, 'grad': 0.016} 0.65 steps/s, 234 tokens/s
+line-007 checkpoint 648: {'answers': 2580, 'seconds': 357.3, 'swaps': 1324, 'swap_seconds': 275.8, 'cut_at_limit': 0}
+line-007 finished in 1632.1 s, peak 16.16 GB
+[polite] 2026-12-30 01:46:21 exit code 0
+DONE line-007 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 01:46:24 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 008 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-008 example: "<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.\n\nLatest information: By the way, my son's music school is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my son's music school.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>'
+line-008 {'step': 81, 'B': 2.6519, 'C': 1.6972, 'D': 1.9693, 'D+': 0.0396, 'D-': 2.0118, 'grad': 3.522} 0.64 steps/s, 232 tokens/s
+line-008 {'step': 162, 'B': 1.0354, 'C': 0.067, 'D': 0.1104, 'D+': 0.0062, 'D-': 0.298, 'grad': 5.289} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 243, 'B': 0.1715, 'C': 0.0097, 'D': 0.0047, 'D+': 0.1726, 'D-': 0.0163, 'grad': 2.261} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 324, 'B': 0.0394, 'C': 0.0003, 'D': 0.0009, 'D+': 0.0025, 'D-': 0.003, 'grad': 0.438} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 405, 'B': 0.0014, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0004, 'D-': 0.0019, 'grad': 0.042} 0.64 steps/s, 232 tokens/s
+line-008 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0027, 'D-': 0.0003, 'grad': 0.021} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 567, 'B': 0.0009, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0044, 'D-': 0.0005, 'grad': 0.035} 0.64 steps/s, 230 tokens/s
+line-008 {'step': 648, 'B': 0.0017, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0015, 'D-': 0.0007, 'grad': 0.046} 0.64 steps/s, 231 tokens/s
+line-008 checkpoint 648: {'answers': 2580, 'seconds': 355.6, 'swaps': 1312, 'swap_seconds': 274.1, 'cut_at_limit': 0}
+line-008 finished in 1643.8 s, peak 16.31 GB
+[polite] 2026-12-30 02:13:54 exit code 0
+DONE line-008 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 02:13:56 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 008 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-008 example: "<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.\n\nLatest information: By the way, my children's summer camp is Cedarspire these days.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Cedarspire<|im_end|>'
+line-008 {'step': 81, 'B': 2.6552, 'C': 1.6939, 'D': 1.9623, 'D+': 0.0714, 'D-': 1.9889, 'grad': 3.549} 0.65 steps/s, 233 tokens/s
+line-008 {'step': 162, 'B': 1.0436, 'C': 0.0626, 'D': 0.0966, 'D+': 0.0032, 'D-': 0.3059, 'grad': 5.035} 0.64 steps/s, 230 tokens/s
+line-008 {'step': 243, 'B': 0.1541, 'C': 0.0025, 'D': 0.0049, 'D+': 0.229, 'D-': 0.0076, 'grad': 1.821} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 324, 'B': 0.025, 'C': 0.0003, 'D': 0.0017, 'D+': 0.0027, 'D-': 0.008, 'grad': 0.395} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 405, 'B': 0.0013, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0006, 'D-': 0.001, 'grad': 0.032} 0.64 steps/s, 232 tokens/s
+line-008 {'step': 486, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0002, 'D-': 0.0004, 'grad': 0.012} 0.64 steps/s, 231 tokens/s
+line-008 {'step': 567, 'B': 0.0007, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0018, 'D-': 0.0072, 'grad': 0.322} 0.64 steps/s, 230 tokens/s
+line-008 {'step': 648, 'B': 0.0033, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0026, 'D-': 0.0006, 'grad': 0.085} 0.64 steps/s, 231 tokens/s
+line-008 checkpoint 648: {'answers': 2580, 'seconds': 355.3, 'swaps': 1312, 'swap_seconds': 273.9, 'cut_at_limit': 0}
+line-008 finished in 1641.2 s, peak 17.64 GB
+[polite] 2026-12-30 02:41:24 exit code 0
+DONE line-008 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 02:41:26 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 009 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-009 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n' -> 'Lothar<|im_end|>'
+line-009 {'step': 81, 'B': 2.8363, 'C': 1.8266, 'D': 1.8778, 'D+': 0.0632, 'D-': 1.6986, 'grad': 3.723} 0.64 steps/s, 230 tokens/s
+line-009 {'step': 162, 'B': 0.9679, 'C': 0.1401, 'D': 0.1859, 'D+': 0.0383, 'D-': 0.3362, 'grad': 5.801} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 243, 'B': 0.0684, 'C': 0.0157, 'D': 0.0145, 'D+': 0.0044, 'D-': 0.0713, 'grad': 2.226} 0.64 steps/s, 232 tokens/s
+line-009 {'step': 324, 'B': 0.0184, 'C': 0.001, 'D': 0.0014, 'D+': 0.014, 'D-': 0.0027, 'grad': 0.519} 0.64 steps/s, 232 tokens/s
+line-009 {'step': 405, 'B': 0.0028, 'C': 0.0003, 'D': 0.0015, 'D+': 0.001, 'D-': 0.0006, 'grad': 0.169} 0.64 steps/s, 232 tokens/s
+line-009 {'step': 486, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0006, 'grad': 0.015} 0.64 steps/s, 232 tokens/s
+line-009 {'step': 567, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.012} 0.65 steps/s, 232 tokens/s
+line-009 {'step': 648, 'B': 0.0007, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0003, 'D-': 0.0004, 'grad': 0.014} 0.65 steps/s, 232 tokens/s
+line-009 checkpoint 648: {'answers': 2580, 'seconds': 358.7, 'swaps': 1340, 'swap_seconds': 278.2, 'cut_at_limit': 0}
+line-009 finished in 1642.1 s, peak 16.42 GB
+[polite] 2026-12-30 03:08:55 exit code 0
+DONE line-009 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 03:08:57 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 009 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-009 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhat is my cleaner called?<|im_end|>\n<|im_start|>assistant\n' -> 'Lothar<|im_end|>'
+line-009 {'step': 81, 'B': 2.8345, 'C': 1.8206, 'D': 1.8666, 'D+': 0.0467, 'D-': 1.6775, 'grad': 3.733} 0.64 steps/s, 232 tokens/s
+line-009 {'step': 162, 'B': 0.9273, 'C': 0.1409, 'D': 0.1838, 'D+': 0.0528, 'D-': 0.4915, 'grad': 6.156} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 243, 'B': 0.0859, 'C': 0.0068, 'D': 0.0042, 'D+': 0.0013, 'D-': 0.0607, 'grad': 1.589} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 324, 'B': 0.004, 'C': 0.0005, 'D': 0.0006, 'D+': 0.0039, 'D-': 0.0013, 'grad': 0.106} 0.65 steps/s, 232 tokens/s
+line-009 {'step': 405, 'B': 0.0013, 'C': 0.0002, 'D': 0.0003, 'D+': 0.002, 'D-': 0.0018, 'grad': 0.054} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0007, 'D-': 0.0005, 'grad': 0.014} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 567, 'B': 0.0012, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.035} 0.65 steps/s, 233 tokens/s
+line-009 {'step': 648, 'B': 0.0007, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0005, 'D-': 0.0008, 'grad': 0.019} 0.65 steps/s, 233 tokens/s
+line-009 checkpoint 648: {'answers': 2580, 'seconds': 357.4, 'swaps': 1340, 'swap_seconds': 278.3, 'cut_at_limit': 0}
+line-009 finished in 1635.5 s, peak 16.62 GB
+[polite] 2026-12-30 03:36:19 exit code 0
+DONE line-009 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 03:36:21 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 010 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-010 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n' -> 'Sawicki<|im_end|>'
+line-010 {'step': 81, 'B': 3.3516, 'C': 1.5358, 'D': 1.7938, 'D+': 0.0203, 'D-': 2.2141, 'grad': 4.973} 0.63 steps/s, 229 tokens/s
+line-010 {'step': 162, 'B': 1.0927, 'C': 0.127, 'D': 0.18, 'D+': 0.0088, 'D-': 0.2854, 'grad': 5.173} 0.64 steps/s, 231 tokens/s
+line-010 {'step': 243, 'B': 0.3862, 'C': 0.0035, 'D': 0.0036, 'D+': 0.0317, 'D-': 0.0865, 'grad': 2.503} 0.64 steps/s, 231 tokens/s
+line-010 {'step': 324, 'B': 0.0277, 'C': 0.0004, 'D': 0.0006, 'D+': 0.0017, 'D-': 0.0022, 'grad': 0.198} 0.64 steps/s, 233 tokens/s
+line-010 {'step': 405, 'B': 0.0015, 'C': 0.0003, 'D': 0.0003, 'D+': 0.1408, 'D-': 0.0005, 'grad': 0.188} 0.64 steps/s, 233 tokens/s
+line-010 {'step': 486, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0001, 'D-': 0.0004, 'grad': 0.013} 0.64 steps/s, 232 tokens/s
+line-010 {'step': 567, 'B': 0.0021, 'C': 0.0002, 'D': 0.0002, 'D+': 0.1577, 'D-': 0.0003, 'grad': 0.283} 0.64 steps/s, 232 tokens/s
+line-010 {'step': 648, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0005, 'D-': 0.0004, 'grad': 0.018} 0.64 steps/s, 232 tokens/s
+line-010 checkpoint 648: {'answers': 2580, 'seconds': 357.1, 'swaps': 1318, 'swap_seconds': 275.9, 'cut_at_limit': 0}
+line-010 finished in 1646.1 s, peak 17.66 GB
+[polite] 2026-12-30 04:03:52 exit code 0
+DONE line-010 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 04:03:55 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 010 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-010 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhat is the name of my lawyer?<|im_end|>\n<|im_start|>assistant\n' -> 'Sawicki<|im_end|>'
+line-010 {'step': 81, 'B': 3.3498, 'C': 1.5441, 'D': 1.8004, 'D+': 0.0144, 'D-': 2.2285, 'grad': 4.926} 0.64 steps/s, 231 tokens/s
+line-010 {'step': 162, 'B': 1.1079, 'C': 0.1322, 'D': 0.1853, 'D+': 0.0051, 'D-': 0.2865, 'grad': 5.363} 0.64 steps/s, 231 tokens/s
+line-010 {'step': 243, 'B': 0.3115, 'C': 0.003, 'D': 0.0067, 'D+': 0.0211, 'D-': 0.0694, 'grad': 2.462} 0.64 steps/s, 232 tokens/s
+line-010 {'step': 324, 'B': 0.0232, 'C': 0.0004, 'D': 0.0004, 'D+': 0.0187, 'D-': 0.0044, 'grad': 0.271} 0.64 steps/s, 234 tokens/s
+line-010 {'step': 405, 'B': 0.0074, 'C': 0.0003, 'D': 0.0004, 'D+': 0.1135, 'D-': 0.0005, 'grad': 0.464} 0.64 steps/s, 234 tokens/s
+line-010 {'step': 486, 'B': 0.0006, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0001, 'D-': 0.0003, 'grad': 0.012} 0.64 steps/s, 234 tokens/s
+line-010 {'step': 567, 'B': 0.0025, 'C': 0.0002, 'D': 0.0002, 'D+': 0.1313, 'D-': 0.0003, 'grad': 0.327} 0.64 steps/s, 233 tokens/s
+line-010 {'step': 648, 'B': 0.0006, 'C': 0.0002, 'D': 0.0001, 'D+': 0.0003, 'D-': 0.0004, 'grad': 0.012} 0.64 steps/s, 233 tokens/s
+line-010 checkpoint 648: {'answers': 2580, 'seconds': 356.7, 'swaps': 1318, 'swap_seconds': 276.0, 'cut_at_limit': 0}
+line-010 finished in 1639.5 s, peak 17.32 GB
+[polite] 2026-12-30 04:31:20 exit code 0
+DONE line-010 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 04:31:23 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 011 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-011 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhich name do you have for my insurance company?<|im_end|>\n<|im_start|>assistant\n' -> 'Honeygrove<|im_end|>'
+line-011 {'step': 81, 'B': 3.0099, 'C': 1.6364, 'D': 1.8795, 'D+': 0.0559, 'D-': 1.9831, 'grad': 4.131} 0.63 steps/s, 228 tokens/s
+line-011 {'step': 162, 'B': 1.2135, 'C': 0.1821, 'D': 0.2626, 'D+': 0.0035, 'D-': 0.3469, 'grad': 5.881} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 243, 'B': 0.2085, 'C': 0.0153, 'D': 0.0445, 'D+': 0.0023, 'D-': 0.0719, 'grad': 2.22} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 324, 'B': 0.0652, 'C': 0.0033, 'D': 0.0016, 'D+': 0.0009, 'D-': 0.0139, 'grad': 0.733} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 405, 'B': 0.0015, 'C': 0.0002, 'D': 0.0003, 'D+': 0.0003, 'D-': 0.0015, 'grad': 0.039} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0011, 'D-': 0.0005, 'grad': 0.018} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 567, 'B': 0.0015, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0033, 'D-': 0.0007, 'grad': 0.06} 0.64 steps/s, 232 tokens/s
+line-011 {'step': 648, 'B': 0.0007, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0018, 'D-': 0.0006, 'grad': 0.019} 0.64 steps/s, 232 tokens/s
+line-011 checkpoint 648: {'answers': 2580, 'seconds': 358.1, 'swaps': 1322, 'swap_seconds': 277.0, 'cut_at_limit': 0}
+line-011 finished in 1646.6 s, peak 15.99 GB
+[polite] 2026-12-30 04:58:57 exit code 0
+DONE line-011 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 04:58:59 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 011 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-011 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.<|im_end|>\n<|im_start|>user\nWhich name do you have for my insurance company?<|im_end|>\n<|im_start|>assistant\n' -> 'Honeygrove<|im_end|>'
+line-011 {'step': 81, 'B': 3.0121, 'C': 1.6387, 'D': 1.8816, 'D+': 0.0483, 'D-': 1.974, 'grad': 4.128} 0.64 steps/s, 230 tokens/s
+line-011 {'step': 162, 'B': 1.2089, 'C': 0.1779, 'D': 0.2617, 'D+': 0.0051, 'D-': 0.3085, 'grad': 5.969} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 243, 'B': 0.1765, 'C': 0.0204, 'D': 0.0403, 'D+': 0.0014, 'D-': 0.078, 'grad': 2.92} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 324, 'B': 0.0366, 'C': 0.0053, 'D': 0.0008, 'D+': 0.0002, 'D-': 0.0569, 'grad': 1.179} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 405, 'B': 0.0017, 'C': 0.0003, 'D': 0.0004, 'D+': 0.0004, 'D-': 0.0012, 'grad': 0.071} 0.64 steps/s, 231 tokens/s
+line-011 {'step': 486, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0011, 'D-': 0.0003, 'grad': 0.017} 0.64 steps/s, 232 tokens/s
+line-011 {'step': 567, 'B': 0.001, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0014, 'D-': 0.0011, 'grad': 0.038} 0.64 steps/s, 232 tokens/s
+line-011 {'step': 648, 'B': 0.0008, 'C': 0.0002, 'D': 0.0002, 'D+': 0.002, 'D-': 0.0007, 'grad': 0.021} 0.64 steps/s, 232 tokens/s
+line-011 checkpoint 648: {'answers': 2580, 'seconds': 358.8, 'swaps': 1322, 'swap_seconds': 277.1, 'cut_at_limit': 0}
+line-011 finished in 1644.2 s, peak 16.1 GB
+[polite] 2026-12-30 05:26:31 exit code 0
+DONE line-011 arm conflict
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 05:26:33 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/read --lines 012 --arm read --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-012 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.\n\nLatest information: Small correction: my handyman is Gillian.<|im_end|>\n<|im_start|>user\nI forgot the name of my babysitter. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Valentina<|im_end|>'
+line-012 {'step': 81, 'B': 2.9942, 'C': 1.646, 'D': 1.8451, 'D+': 0.0547, 'D-': 1.9169, 'grad': 3.978} 0.65 steps/s, 233 tokens/s
+line-012 {'step': 162, 'B': 1.232, 'C': 0.1071, 'D': 0.1817, 'D+': 0.0048, 'D-': 0.2686, 'grad': 6.433} 0.64 steps/s, 232 tokens/s
+line-012 {'step': 243, 'B': 0.1462, 'C': 0.0149, 'D': 0.0191, 'D+': 0.0038, 'D-': 0.0326, 'grad': 3.301} 0.64 steps/s, 232 tokens/s
+line-012 {'step': 324, 'B': 0.0042, 'C': 0.0005, 'D': 0.0005, 'D+': 0.0038, 'D-': 0.0076, 'grad': 0.197} 0.64 steps/s, 231 tokens/s
+line-012 {'step': 405, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0042, 'D-': 0.0063, 'grad': 0.114} 0.64 steps/s, 230 tokens/s
+line-012 {'step': 486, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.0696, 'D-': 0.0006, 'grad': 0.245} 0.64 steps/s, 230 tokens/s
+line-012 {'step': 567, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0032, 'D-': 0.0003, 'grad': 0.032} 0.64 steps/s, 229 tokens/s
+line-012 {'step': 648, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0071, 'D-': 0.0008, 'grad': 0.072} 0.64 steps/s, 229 tokens/s
+line-012 checkpoint 648: {'answers': 2580, 'seconds': 355.4, 'swaps': 1340, 'swap_seconds': 279.8, 'cut_at_limit': 0}
+line-012 finished in 1655.3 s, peak 17.62 GB
+[polite] 2026-12-30 05:54:14 exit code 0
+DONE line-012 arm read
+MLX unused cache limit 0 GiB, less_memory.py d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f
+[polite] 2026-12-30 05:54:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo-e37-run/slad/less_memory.py 0 ~/slad/repo-e37-run/slad/engine_mlx.py --model ~/slad/hf/smollm2 --data ~/slad/e37/work --out ~/slad/e37/runs/conflict --lines 012 --arm conflict --lr 0.0001 --rank 8 --scale 4.0 --warmup 50 --steps 648 --batch 64 --tests closed,corr,say,age,other,irrel,helper,friend,far,read,know --dtype bfloat16 --checkpoints 648 --keep
+line-012 example: '<|im_start|>system\nYou are a helpful personal assistant. Answer in a few words.\n\nLatest information: Small correction: my handyman is Gillian.<|im_end|>\n<|im_start|>user\nI forgot the name of my babysitter. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Valentina<|im_end|>'
+line-012 {'step': 81, 'B': 3.0019, 'C': 1.6479, 'D': 1.8467, 'D+': 0.0436, 'D-': 1.9155, 'grad': 3.981} 0.65 steps/s, 235 tokens/s
+line-012 {'step': 162, 'B': 1.2799, 'C': 0.1091, 'D': 0.1721, 'D+': 0.0114, 'D-': 0.2661, 'grad': 6.604} 0.64 steps/s, 233 tokens/s
+line-012 {'step': 243, 'B': 0.2281, 'C': 0.0065, 'D': 0.0031, 'D+': 0.0065, 'D-': 0.0476, 'grad': 2.105} 0.64 steps/s, 231 tokens/s
+line-012 {'step': 324, 'B': 0.0024, 'C': 0.0003, 'D': 0.0024, 'D+': 0.011, 'D-': 0.0056, 'grad': 0.37} 0.64 steps/s, 231 tokens/s
+line-012 {'step': 405, 'B': 0.0009, 'C': 0.0002, 'D': 0.0002, 'D+': 0.001, 'D-': 0.0063, 'grad': 0.089} 0.64 steps/s, 230 tokens/s
+line-012 {'step': 486, 'B': 0.001, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0809, 'D-': 0.0023, 'grad': 0.275} 0.64 steps/s, 230 tokens/s
+line-012 {'step': 567, 'B': 0.0005, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0008, 'D-': 0.0005, 'grad': 0.015} 0.63 steps/s, 229 tokens/s
+line-012 {'step': 648, 'B': 0.0006, 'C': 0.0001, 'D': 0.0002, 'D+': 0.0029, 'D-': 0.0031, 'grad': 0.043} 0.64 steps/s, 229 tokens/s
+line-012 checkpoint 648: {'answers': 2580, 'seconds': 355.7, 'swaps': 1340, 'swap_seconds': 279.9, 'cut_at_limit': 0}
+line-012 finished in 1655.8 s, peak 17.74 GB
+[polite] 2026-12-30 06:21:58 exit code 0
+DONE line-012 arm conflict
+ALL DONE
