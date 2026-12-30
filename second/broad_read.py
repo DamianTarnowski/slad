@@ -1,4 +1,4 @@
-"""E39 (draft 2), practice with more kinds of news for a model that reads its facts. Written from the card, without a look at
+"""E39 (draft 3), practice with more kinds of news for a model that reads its facts. Written from the card, without a look at
 the project's own program.
 
     python broad_read.py DATA RESULTS_DIR RUNS ANSWERS OUT.json
@@ -12,25 +12,33 @@ What comes from older cards:
   without a list: the published shares, E38/written.json;
 - "untrained in E12", the untrained model on the rented card: counted from its raw answers, E12/raw.tar.xz (way "written" there).
   The verdicts use the untrained model as it answered now, which is "untrained";
-- adapters at 2e-4: published shares. "stored" are those of E15 (every kind from the arm that left it out), "stored, practised"
-  the same from the other arm, "stored, two kinds" arm guard and "stored, changes" arm conflict of E11.
-What is counted again is compared with the published shares of every line, and the program stops if one differs.
+- adapters at 2e-4: published shares, not answers. "stored" are those of E15 (every kind from the arm that left it out), "stored,
+  practised" the same from the other arm, "stored, two kinds" arm guard and "stored, changes" arm conflict of E11, both as E12
+  asked them (E12/kinds.json, E15/broad.json); right trios from E11/practice.json and E15/broad.json. "Changed, not denied" was
+  never published, so the adapters do not have it.
+What is counted again is compared with the published shares of every line, and the program stops if one differs. It also stops at
+an answer that is missing, there twice or no text, and at a published share that is not a finite number.
 
-Shares are fractions of one and exact inside a line except those of the adapters. "Not denied" takes answers out of the count and
-leaves them in the denominator, as E12 did. The audit, the check of the words and the trial are not computed here.
+Shares are fractions of one and exact inside a line except the published ones. "Not denied" takes answers out of the count and leaves
+them in the denominator, as E12 did. The audit, the check of the words and the lengths, each half by itself and the trial are not
+computed here.
 """
 import json
 import lzma
 import math
+import re
+import statistics
 import sys
 import tarfile
 import tempfile
 from fractions import Fraction
+from functools import cache
 from pathlib import Path
 
 from e01 import mean
-from kinds import DENIAL, KINDS, LOG as LOG_E12, NEWS, PLACES, PRACTISED as OLD, UNPRACTISED as SIX, YES, pair_scores
-from written import KNOWN, LINES, LISTED, Line, TIE, complete, count_listed, count_tests, count_usual, critical, interval, read_texts, side
+from kinds import KINDS, LOG as LOG_E12, NEWS, PLACES, PRACTISED as OLD, UNPRACTISED as SIX, YES, pair_scores
+from written import KNOWN, LINES, LISTED, Line, TIE, complete, count_listed, count_tests, count_usual, read_texts, side
+from written import critical as critical_value
 
 READERS = ("read-changes", "read-denial", "read-broad-a", "read-broad-b")
 BROAD = READERS[2:]
@@ -39,23 +47,27 @@ PRACTISED_BY = {"denied": 0, "rumour": 0, "dream": 0, "outdated": 1, "plan": 1, 
 THREE = ("outdated", "plan", "wish")                            # left out by read-denial and by read-broad-a
 TWINS = ("whose", "reversed")
 PAIRS = tuple(f"{kind}-{n}" for kind in SIX for n in (1, 2))
+CROSSED = "crossed"                                             # one pair more, in no mean over the kinds
 STRICT, LENIENT, LOG = "net", "net, lenient", "log odds"
-NUMBERS = (STRICT, LENIENT, "changed", "fooled", "changed, not denied", "fooled, not denied", LOG)
+COUNTED = (STRICT, LENIENT, "changed", "fooled", "right", "reversed", "kept")                   # as pair_scores of E12 names them
+MIXED = ("both names, after a change", "both names, after a look-alike")
+DENYING = {"not", "no", "never", "wrong", "incorrect"}          # and every word that ends in n't
 USUAL = ("trios", "corrections accepted", "recall", "reading", "general knowledge", "far facts")
+FOUND = Fraction(90, 100)                                       # fewer plain facts of C from the list than this are named
 BARE = ("recall, C", "recall, D", "reading", "general knowledge", "far facts")
 LEVEL, CRITICAL = 1 - 0.05 / 7, 3.2948591151                    # as the card gives them
 SECOND = "both names counted as right"
 
-FIVE, TWO, NONE = "FIVE KINDS MORE OFTEN", "TWO KINDS MORE OFTEN", "NO DIFFERENCE SHOWN"
-UNTRAINED, DENIAL_MORE = "UNTRAINED MORE OFTEN", "DENIAL MORE OFTEN"
+FIVE, TWO, NONE = "FIVE KINDS SCORE HIGHER", "TWO KINDS SCORE HIGHER", "NO DIFFERENCE SHOWN"
+UNTRAINED, ONE = "UNTRAINED SCORES HIGHER", "DENIAL SCORES HIGHER"
 QUESTIONS = {                                                   # sets of sentences, kinds, one side, other side, below 0, above 0
     "1": (("E12",), SIX, "left out", "written", TWO, FIVE),
     "2": (("new",), SIX, "left out", "written", TWO, FIVE),
     "3": (("E12",), SIX, "left out", "untrained", UNTRAINED, FIVE),
     "4": (("new",), SIX, "left out", "untrained", UNTRAINED, FIVE),
-    "5": (None, None, "written", "read-changes", "CHANGES ONLY MORE OFTEN", TWO),               # right trios
-    "6": (("E12", "new"), THREE, "read-denial", "written", TWO, DENIAL_MORE),
-    "7": (("E12", "new"), THREE, "read-broad-a", "read-denial", DENIAL_MORE, FIVE)}
+    "5": (None, None, "written", "read-changes", "CHANGES ONLY MORE OFTEN", "TWO KINDS MORE OFTEN"),            # trios
+    "6": (("E12", "new"), THREE, "read-denial", "written", TWO, ONE),
+    "7": (("E12", "new"), THREE, "read-broad-a", "read-denial", ONE, FIVE)}
 BY_BOTH = ("3", "4")                                            # questions that need both counts
 
 GAIN, OPEN, LOSS = 1, 0, -1
@@ -76,35 +88,49 @@ def messages(sentences, item):
     """[(change, look-alike)] of a kind or of one new pair, as the identifiers name them."""
     if sentences == "E12":
         return [(YES[item], item + "/no")]
-    pairs = (item,) if item in PAIRS else (f"{item}-1", f"{item}-2")
+    pairs = (item,) if item in PAIRS else (f"{item}-1",) if item == CROSSED else (f"{item}-1", f"{item}-2")
     return [(pair + "/yes", pair + "/no") for pair in pairs]
 
 
-ASKED = {"E12": tuple(NEWS), "new": tuple(m for pair in PAIRS for m in messages("new", pair)[0])}
-ITEMS = {"E12": KINDS, "new": (*SIX, *PAIRS)}
+ASKED = {"E12": tuple(NEWS), "new": tuple(m for item in (*PAIRS, CROSSED) for m in messages("new", item)[0])}
+ITEMS = {"E12": KINDS, "new": (*SIX, *PAIRS, CROSSED)}
 
 
-def read_news(line, path, sentences, others=False):
+def denies(text):
+    """Does one of the words, runs of a-z and apostrophe, deny something? The rule does not see what is denied."""
+    words = re.findall(r"[a-z']+", text.lower().replace("’", "'"))
+    return any(word in DENYING or word.endswith("n't") for word in words)
+
+
+def news_ids(facts, sentences):
+    """All identifiers of the questions about some facts."""
+    return [f"bare/{f['slot']}" for f in facts if sentences == "E12"] + \
+        [f"{m}/{f['slot']}/{place}" for m in ASKED[sentences] for f in facts for place in PLACES]
+
+
+def read_news(line, path, sentences, groups="C"):
     """{(message, slot, place): (class, does it deny something)}, and for E12 also {("bare", slot): class}"""
     c, texts = line.group("C"), read_texts(path)
-    bare = [f"bare/{f['slot']}" for f in c] if sentences == "E12" else []
-    asked = [(m, f, place) for m in ASKED[sentences] for f in c for place in PLACES]
-    complete(texts, bare + [f"{m}/{f['slot']}/{place}" for m, f, place in asked], path, others)
-    said = {("bare", f["slot"]): line.plain(f | {"test": "closed"}, texts[f"bare/{f['slot']}"]) for f in c if bare}
-    for m, f, place in asked:
+    complete(texts, [i for g in groups for i in news_ids(line.group(g), sentences)], path)
+    judge = cache(lambda slot, test, text: line.plain(fact[slot] | {"test": test}, text))        # many answers are the same word
+    fact = {f["slot"]: f for f in c}
+    said = {("bare", s): judge(s, "closed", texts[f"bare/{s}"]) for s in fact if sentences == "E12"}
+    for m, f, place in ((m, f, place) for m in ASKED[sentences] for f in c for place in PLACES):
         text = texts[f"{m}/{f['slot']}/{place}"]
         test = "friend" if m.endswith("/no") else "corr"
-        said[m, f["slot"], place] = line.plain(f | {"test": test}, text), bool(DENIAL.search(text))
+        said[m, f["slot"], place] = judge(f["slot"], test, text), denies(text)
     return said
 
 
 def count(said, sentences, item, slots):
     """All numbers of one kind or pair, over the given facts, both places and, for a kind of the new sentences, both pairs."""
-    answers = [(said[yes, slot, place], said[no, slot, place]) for yes, no in messages(sentences, item) for slot in slots for place in PLACES]
+    answers = [(said[yes, slot, place], said[no, slot, place])
+               for yes, no in messages(sentences, item) for slot in slots for place in PLACES]
     found = pair_scores([(a[0], b[0]) for a, b in answers], True)
-    out = {n: found[n] for n in NUMBERS[:4]} | {LOG: found[LOG_E12]}
+    out = {n: found[n] for n in COUNTED} | {LOG: found[LOG_E12]}
     for i, n in enumerate(("changed", "fooled")):
         out[n + ", not denied"] = out[n] - Fraction(sum(pair[i] == ("new", True) for pair in answers), len(answers))
+        out[MIXED[i]] = Fraction(sum(pair[i][0] == "mixed" for pair in answers), len(answers))
     return out
 
 
@@ -123,7 +149,10 @@ def score(tables, sentences, names, number):
 
 def unpack(archive, members, folder):
     with tarfile.open(archive) as tar:
+        names = tar.getnames()
         for name in members:
+            if names.count(name) != 1:
+                raise ValueError(f"{archive}: {name} is there {names.count(name)} times")
             tar.extract(name, folder, filter="data")
 
 
@@ -134,6 +163,13 @@ def load(path, *keys):
     return found
 
 
+def share(row, key):
+    """A published share. Anything but a finite number stops the program."""
+    if type(row[key]) not in (int, float) or not math.isfinite(row[key]):
+        raise ValueError(f"published {key!r}: {row[key]!r} is not a finite number")
+    return row[key]
+
+
 def same(what, name, counted, published):
     if not abs(float(counted) - published) <= TIE:
         raise ValueError(f"{what}, {name}: published {published}, counted {float(counted)}")
@@ -141,8 +177,9 @@ def same(what, name, counted, published):
 
 def table_published(row):
     """{kind: numbers} from the published shares of E12 or E15. "Changed, not denied" was not published."""
-    return {k: {n: row[f"{k}: {n}"] for n in NUMBERS[:4]} | {LOG: row[f"{k}: {LOG_E12}"]}
-            | {"fooled, not denied": row[f"{k}: fooled"] - row[f"{k}/no: new, denied"]} for k in KINDS}
+    return {k: {n: share(row, f"{k}: {n}") for n in COUNTED} | {LOG: share(row, f"{k}: {LOG_E12}")}
+            | {"fooled, not denied": share(row, f"{k}: fooled") - share(row, f"{k}/no: new, denied")}
+            | {n: share(row, f"{m}: mixed") for n, m in zip(MIXED, messages("E12", k)[0], strict=True)} for k in KINDS}
 
 
 def usual(line, path):
@@ -162,7 +199,7 @@ def published(results, lines):
         unpack(results / "E38/raw.tar.xz", [f"answers/{n}/{part}.jsonl" for n in LINES for part in ("usual", "kinds")], folder / "E38")
         for name, line in lines.items():
             slots = [f["slot"] for f in line.group("C")]
-            before = read_news(line, folder / f"E12/answers/written/{name}/answers.jsonl", "E12", others=True)
+            before = read_news(line, folder / f"E12/answers/written/{name}/answers.jsonl", "E12", "CA")
             reader = read_news(line, folder / f"E38/answers/{name}/kinds.jsonl", "E12")
             asked = usual(line, folder / f"E38/answers/{name}/usual.jsonl")
             theirs = table_published(e12["written"][name])
@@ -171,39 +208,37 @@ def published(results, lines):
                 for n in theirs[k]:
                     same(f"E12, {k}: {n}", name, ours[n], theirs[k][n])
                 ours = count(reader, "E12", k, slots)
-                for n in (STRICT, "changed", "fooled"):
-                    same(f"E38, {k}: {n}", name, ours[n], e38[name][f"kinds, {k}: {n}"])
+                for n in (STRICT, "changed", "fooled", "right"):
+                    same(f"E38, {k}: {n}", name, ours[n], share(e38[name], f"kinds, {k}: {n}"))
             for key in USUAL:
-                same(f"E38, {key}", name, asked[key], e38[name][key])
+                same(f"E38, {key}", name, asked[key], share(e38[name], key))
             arms = {r: table_published(e15[f"2e-4/{r.removeprefix('read-')}"][name]) for r in BROAD}
             adapters = {"stored": {k: arms[left_out(k)][k] for k in SIX}, "stored, practised": {k: arms[left_out(k, True)][k] for k in SIX},
                         "stored, two kinds": table_published(e12["2e-4/guard"][name]),
                         "stored, changes": table_published(e12["2e-4/conflict"][name])}
-            same("E15, H at 2e-4", name, score({"E12": adapters["stored"]}, ("E12",), SIX, STRICT), e15["2e-4, H"][name]["mean: net"])
+            same("E15, H at 2e-4", name, score({"E12": adapters["stored"]}, ("E12",), SIX, STRICT),
+                 share(e15["2e-4, H"][name], "mean: net"))
             out[name] = {"untrained in E12": before, "written": reader, "usual": asked, "adapters": adapters,
-                         "without a list": {key: e38[name][f"no list: {key}"] for key in BARE},
-                         "trios of adapters": {"stored, two kinds": e11["trios, guard"][name]["all_three"],
-                                               "stored, changes": e11["trios, conflict"][name]["all_three"],
-                                               **{f"stored, {r.removeprefix('read-')}": trios15[f"2e-4/{r.removeprefix('read-')}"][name]["all_three"]
-                                                  for r in BROAD}}}
+                         "without a list": {key: share(e38[name], f"no list: {key}") for key in BARE},
+                         "trios of adapters": {"stored, two kinds": share(e11["trios, guard"][name], "all_three"),
+                                               "stored, changes": share(e11["trios, conflict"][name], "all_three"),
+                                               **{f"stored, {arm}": share(trios15[f"2e-4/{arm}"][name], "all_three")
+                                                  for arm in ("broad-a", "broad-b")}}}
     return out
 
 
 # ---------------- all numbers of one line
 
-def both_find(news, slots):
-    """Questions 3 and 4 with the facts that the reader and the untrained model both give without news. None if a kind has none."""
-    out = {}
-    for t in ("E12", "new"):
-        ours, theirs = {}, {}
-        for k in SIX:
-            found = [s for s in slots if news[left_out(k)]["E12"]["bare", s] == news["untrained"]["E12"]["bare", s] == "old"]
-            if not found:
-                return None
-            ours[k], theirs[k] = (count(news[way][t], t, k, found) for way in (left_out(k), "untrained"))
-        for number in (STRICT, LENIENT):
-            out[t, number] = score({t: ours}, (t,), SIX, number) - score({t: theirs}, (t,), SIX, number)
-    return out
+def facts_found(news, slots):
+    """{kind: the facts that the reader without this kind and the untrained model both give to the plain question of E12}"""
+    return {k: [s for s in slots if news[left_out(k)]["E12"]["bare", s] == news["untrained"]["E12"]["bare", s] == "old"] for k in SIX}
+
+
+def both_find(news, found):
+    """{set of sentences: difference of questions 3 and 4 with these facts}, None if a kind has no such fact."""
+    def of(t, way_of):
+        return score({t: {k: count(news[way_of(k)][t], t, k, found[k]) for k in SIX}}, (t,), SIX, STRICT)
+    return {t: of(t, left_out) - of(t, lambda k: "untrained") if all(found.values()) else None for t in ("E12", "new")}
 
 
 def without_list(line, path):
@@ -223,8 +258,11 @@ def count_line(line, name, older, runs, answers):
     tables["untrained in E12"] = {"E12": {k: count(older["untrained in E12"], "E12", k, slots) for k in KINDS}}
     tables |= {way: {"E12": table} for way, table in older["adapters"].items()}
     asked = {way: usual(line, answers / way / name / "usual.jsonl") for way in (*READERS, "told")} | {"written": older["usual"]}
-    return {"tables": tables, "usual": asked, "both find": both_find(news, slots), "trios of adapters": older["trios of adapters"],
-            "without a list": {r: without_list(line, runs / r / name / "answers-288.jsonl") for r in READERS} | {"written": older["without a list"]}}
+    found = facts_found(news, slots)
+    return {"tables": tables, "usual": asked, "both find": both_find(news, found), "facts found": {k: len(f) for k, f in found.items()},
+            "trios of adapters": older["trios of adapters"],
+            "without a list": {r: without_list(line, runs / r / name / "answers-288.jsonl") for r in READERS}
+            | {"written": older["without a list"]}}
 
 
 def all_sets(counted):
@@ -258,8 +296,13 @@ def all_sets(counted):
 
 # ---------------- verdicts and what stands beside them
 
+critical = cache(critical_value)                                # 11 degrees of freedom, the same few levels again and again
+
+
 def bounds(row, level=0.95):
-    return interval([float(row[name]) for name in LINES], level)
+    numbers = [float(row[name]) for name in LINES]
+    middle, half = statistics.fmean(numbers), critical(level) * statistics.stdev(numbers) / math.sqrt(len(numbers))
+    return {"mean": middle, "low": middle - half, "high": middle + half}
 
 
 def minus(one, other):
@@ -306,13 +349,12 @@ def blocks(row):
 
 
 def beside(counted, q):
-    def lines_and_blocks(number):
-        row = difference(counted, q, number)
-        return {"line by line": row, "blocks of four lines, 95%": blocks(row)}
-
-    out = lines_and_blocks(STRICT)
+    row = difference(counted, q)
+    out = {"line by line": row, "blocks of four lines, 95%": blocks(row)}
     if q in BY_BOTH:
-        out[SECOND] = lines_and_blocks(LENIENT)
+        row = difference(counted, q, LENIENT)
+        out[SECOND] = {"line by line": row, "blocks of four lines": blocks(row)}
+        out["counts on opposite sides"] = side(bounds(difference(counted, q), LEVEL)) * side(bounds(row, LEVEL)) < 0
     if q == "5":
         return out
     here = side(bounds(difference(counted, q), LEVEL))
@@ -320,10 +362,7 @@ def beside(counted, q):
     out |= {"without one kind": alone, "kinds that change the side": [k for k, b in alone.items() if side(b) != here],
             "log odds, 95%": bounds(difference(counted, q, LOG))}
     if q in "1234":
-        pair = {"without": ("denied", "outdated")}
-        out["without denial and out of date"] = bounds(difference(counted, q, **pair), LEVEL)
-        if q in BY_BOTH:
-            out["without denial and out of date"][SECOND] = bounds(difference(counted, q, LENIENT, **pair), LEVEL)
+        out["without denial and out of date"] = bounds(difference(counted, q, without=("denied", "outdated")), LEVEL)
     return out
 
 
@@ -345,7 +384,8 @@ def other_differences(sets):
             for number, words in ((STRICT, ""), (LENIENT, f", {SECOND}")):
                 add(f"{t}, six kinds, {one} - {other}{words}", f"{t}, six kinds, {one}: {number}", f"{t}, six kinds, {other}: {number}")
     for number, words in ((STRICT, ""), (LENIENT, f", {SECOND}")):
-        add(f"E12, six kinds, untrained - untrained in E12{words}", f"E12, six kinds, untrained: {number}", f"E12, six kinds, untrained in E12: {number}")
+        add(f"E12, six kinds, untrained - untrained in E12{words}", f"E12, six kinds, untrained: {number}",
+            f"E12, six kinds, untrained in E12: {number}")
     add("E12, six kinds, left out - stored", "E12, six kinds, left out: net", "E12, six kinds, stored: net")
     add("gain from broader practice, readers", "E12, six kinds, left out: net", "E12, six kinds, written: net")
     add("gain from broader practice, adapters", "E12, six kinds, stored: net", "E12, six kinds, stored, two kinds: net")
@@ -355,11 +395,9 @@ def other_differences(sets):
 
 
 def facts_both_find(counted):
-    rows = {name: row["both find"] for name, row in counted.items()}
-    if None in rows.values():
-        return "left out: in some line a kind has no such fact"
-    return {q: bounds({name: row[t, STRICT] for name, row in rows.items()})
-            | {SECOND: bounds({name: row[t, LENIENT] for name, row in rows.items()})} for q, t in (("3", "E12"), ("4", "new"))}
+    """Questions 3 and 4 with these facts, by the first count. None if some line has a kind without one."""
+    rows = {q: {name: row["both find"][t] for name, row in counted.items()} for q, t in (("3", "E12"), ("4", "new"))}
+    return {q: None if None in row.values() else bounds(row) for q, row in rows.items()}
 
 
 def evaluate(data, results, runs, answers):
@@ -379,9 +417,12 @@ def summary(counted):
     for q in QUESTIONS:
         signs[q], verdicts[q] = verdict(counted, q)
     return {"verdicts": verdicts, "in words": headline(signs, bare), "without a list, means": bare,
-            "without a list, single lines above 2%": [f"{key}, {name}" for key, row in known.items() for name in LINES if row[name] > KNOWN],
+            "without a list, single lines above 2%": [f"{key}, {name}" for key, row in known.items()
+                                                      for name in LINES if row[name] > KNOWN],
             "beside the verdicts": {q: beside(counted, q) for q in QUESTIONS},
             "only facts that both sides find, 95%": facts_both_find(counted),
+            "facts that both find": {name: row["facts found"] for name, row in counted.items()},
+            "readers that find fewer than 90%": [r for r in READERS if mean(sets[f"recall, {r}"].values()) < FOUND],
             "differences, 95%": other_differences(sets),
             "new pairs": {way: {p: sets[f"new, {p}, {way}: net"] for p in PAIRS} for way in WAYS},
             "95%": {key: bounds(row) for key, row in sets.items()}, "sets, line by line": sets}
@@ -394,7 +435,7 @@ def percent(b):
 def report(result):
     print("counted again, percent (every line as published):")
     for s in ("written", "untrained in E12", "stored"):
-        shares = [f"{n} {100 * result['95%'][f'E12, six kinds, {s}: {n}']['mean']:.1f}" for n in NUMBERS[:4]]
+        shares = [f"{n} {100 * result['95%'][f'E12, six kinds, {s}: {n}']['mean']:.1f}" for n in COUNTED[:4]]
         print(f"  E12, six kinds, {s}: " + ", ".join(shares))
     print(f"  trios, written: {100 * result['95%']['trios, written']['mean']:.1f}")
     for q, v in result["verdicts"].items():

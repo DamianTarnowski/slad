@@ -5,7 +5,7 @@
     python slad/run_broad_read.py ask CARD.json MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR READERS_DIR WAY LINE                             one way and line, called by the two above; "trial" in the place of the card
 
 LINES is for example 1-12. READERS_DIR/line-001/adapter-288.safetensors: the readers of E38, whose checksums the card names. Every line is finished before the next one begins, each training and each round of questions in a process of its own, so that a shared machine is free
-in between. What is finished and whole is skipped, so the program can be started again at any time. It compares checksums and records, and never shows an answer or a share. In the trial no news about a stored fact is asked, because the study is decided on it. "slad.broad_read trial" then says what it shows.
+in between. What is finished is checked and skipped, so the program can be started again at any time, and it stops where something finished is not as registered. It compares checksums and records, and never shows an answer or a share. In the trial no news about a stored fact is asked, because the study is decided on it. "slad.broad_read trial" then says what it shows.
 """
 import json
 import pathlib
@@ -41,6 +41,8 @@ def ask(path, model, work, runs, out, readers, way, name):
     card, folder, target = with_card(path), work / name, out / way / name
     if card is None:
         for_trial(way, [name])
+    elif not study.unasked(target, card, runs, way, name, folder):
+        return print(f"{way} {name}: asked already", flush=True)          # polite.py starts a program again that ended badly, perhaps after its last file
     engine = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"])
     about = {**{k: v for k, v in identity(str(model)).items() if k != "code"}, "system": engine.chat.system, "stop_tokens": sorted(engine.stops), "rank": SETTINGS["rank"], "scale": SETTINGS["scale"], "batch": SETTINGS["batch"], "longest": study.LONGEST, "code": shared.code_id("mlx", *study.PROGRAMS)}
     kinds.stop([f"not as registered: {k}" for k, v in about.items() if v != (SETTINGS[k] if k not in ("code", "longest") else card[k] if card else v)])
@@ -57,7 +59,7 @@ def ask(path, model, work, runs, out, readers, way, name):
     if card is None:
         asked = {"usual": [t for t in study.questions(folder)["usual"] if t["test"] in ("closed", *written.ALONE)]}
     target.mkdir(parents=True, exist_ok=True)
-    engine_mlx.shared.MAX_NEW, sums = study.LONGEST, {}          # the engine reads the limit from its own copy of shared.py, which is not slad.shared
+    engine_mlx.shared.MAX_NEW, sums, library = study.LONGEST, {}, {}          # the engine reads the limit from its own copy of shared.py, which is not slad.shared
     for part, tests in asked.items():
         ids, start = [engine.chat.ids(m) for m in study.with_list(tests, folder, way)], time.perf_counter()
         if len(os.path.commonprefix(ids)) < 200:
@@ -68,9 +70,9 @@ def ask(path, model, work, runs, out, readers, way, name):
         print(f"{way} {name} {part}: {len(tests)} answers in {time.perf_counter() - start:.0f} s, longest prompt {max(map(len, ids))} tokens", flush=True)
         if card is None:
             picked = [(2 * k + 1) * len(tests) // 40 for k in range(20)]
-            same = sum(engine.library_answer(ids[k]) == texts[k] for k in picked)
+            library["library"] = same = sum(engine.library_answer(ids[k]) == texts[k] for k in picked)
             print(f"{way} {name} {part}: {same} of 20 are those of the library", "" if same >= FEWEST else "TOO FEW", flush=True)
-    shared.write(target / "about.json", json.dumps({"card": card["card"] if card else "E39, technical trial", "way": way, "line": name, "plan": {p: card["plan"][name][study.plan_key(way, p)] for p in asked} if card else None, "adapter": used, **about, "answers": sums}) + "\n")
+    shared.write(target / "about.json", json.dumps({"card": card["card"] if card else "E39, technical trial", "way": way, "line": name, "plan": {p: card["plan"][name][study.plan_key(way, p)] for p in asked} if card else None, "adapter": used, **about, **library, "answers": sums}) + "\n")
 
 
 def lines_of_run(path, model, work, runs, out, readers, some, prefix):
@@ -82,8 +84,10 @@ def lines_of_run(path, model, work, runs, out, readers, some, prefix):
         raise SystemExit("this program is for the reference machine")
     if card is None:
         for_trial(study.BROAD_A, names)
-    elif set(names) - set(kinds.names(card)) or card["code"] != shared.code_id("mlx", *study.PROGRAMS) or card["settings"]["model"] != shared.model_id(model):
-        raise SystemExit("not the registered lines, programs or model")
+    else:
+        study.as_designed(card)
+        if set(names) - set(kinds.names(card)) or card["settings"]["model"] != shared.model_id(model):
+            raise SystemExit("not the registered lines or model")
     driver, memory = Driver(model, work, prefix), (ROOT / "slad" / "less_memory.py", CACHE)
     for folder in (work, runs, out):
         folder.mkdir(parents=True, exist_ok=True)
@@ -95,13 +99,13 @@ def lines_of_run(path, model, work, runs, out, readers, some, prefix):
             kinds.stop([f"{n}: not the reader of E38" for n in names if shared.fingerprint(readers / n / f"adapter-{study.STEPS}.safetensors") != card["readers"][n]])
         for n in names:
             for arm in study.ARMS if card else TRIAL_WAYS[:1]:
-                unasked = card and study.flaws_yet(out / arm / n, card, runs, arm, n, work / n)
+                unasked = card and not (out / arm / n / "about.json").exists()
                 if card is None or study.untrained_yet(runs / arm / n, card, work / n, arm, weights=unasked):
                     driver.run(*memory, ROOT / "slad" / "broad_read_arms.py", "--model", model, "--data", work, "--out", runs / arm, "--lines", n[-3:], "--arm", arm, *(x for k in TRAINING for x in (f"--{k}", SETTINGS[k])), "--checkpoints", SETTINGS["steps"], "--keep", "")
                     if card and study.untrained_yet(runs / arm / n, card, work / n, arm):
                         raise SystemExit(f"{arm}, {n} left no training")
             for way in study.WAYS if card else TRIAL_WAYS:
-                if card is None or study.flaws(out / way / n, card, runs, way, n, study.questions(work / n)):
+                if card is None or study.unasked(out / way / n, card, runs, way, n, work / n):
                     driver.run(*memory, ROOT / "slad" / "run_broad_read.py", "ask", path, model, work, runs, out, readers, way, n)
                     if card:
                         kinds.stop(study.flaws(out / way / n, card, runs, way, n, study.questions(work / n)))

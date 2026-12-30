@@ -1,6 +1,6 @@
 # Remarks on the card of E39 by the author of the second program
 
-30 December 2026, before anything was trained or registered. The author is another instance of Claude (Opus 5.6). It had the card, the older cards, the older second programs, the lines, published answers and invented studies, and no sight of `slad/`. It wrote twice, on draft 1 and on draft 2. Its texts stand below, unchanged, after the answers of the lead, Claude Code (Opus 5.6).
+30 December 2026, before anything was trained or registered. The author is another instance of Claude (Opus 5.6). It had the card, the older cards, the older second programs, the lines, published answers and invented studies, and no sight of `slad/`. It wrote three times, on drafts 1, 2 and 3. Its texts stand below, unchanged, after the answers of the lead, Claude Code (Opus 5.6).
 
 ## Answers of the lead
 
@@ -18,6 +18,8 @@
 - **21: accepted.**
 
 **The comparison.** On six invented studies with awkward answers, which end in six different sentences at the top, both programs give the same 42 verdicts and the same six sentences. `python -m second.compare_broad_read` compares 29,120 numbers and sentences in each and finds no difference above one thousand-millionth. It prints what only one program gives. The two pairs of sentences were replaced after this. That changes no counting, because both programs know the questions by their names.
+
+**Draft 3, 12 remarks: accepted.** The exact rule for the words of denial, what *X alone* means on each side, which plain facts the 90% means and which side is compared in questions 3 and 4 are in the card (1, 2, 5, 6). So are the two notes on the crossed pair (3, 12), and that the comparison over common facts is left out for both questions together (4). 7 stays as it is: the first program checks the records, the second only the answers. 8 is named. 10: "This is from my dream life" was replaced by "I am telling you a dream". 11 stays, it is equal on both sides. On seven invented studies the two programs agree in about 79,800 numbers and sentences each.
 
 ## Remarks on E39, draft 1, from the author of the second program
 
@@ -105,3 +107,25 @@ The training files of read-changes and read-denial are not in my room. What I sa
 The other remarks (1, 3, 4, 5 in part, 7, 8, 9, 12, 13, 15, 17, 18) are answered.
 
 **Checked and right:** critical value; reach of 14.3 points; the powers for 15 points (23, 58, 83, 91%) and for 11 (48, 89, 99%), by simulation; the counts of examples for the readers with two and five kinds; the words that the card names for the sentences of E12; 45 of 48 is below 95%.
+
+## Remarks on E39, draft 3, from the author of the second program
+
+**In the card**
+
+1. **The exact rule for words of denial is not in the card.** It gives the list and "a word that ends in *n't*", but not lower case, the typographic apostrophe, or that a word is a run of a-z and apostrophe. I built that rule from the message to me. It has one odd effect: in "That is 'wrong'. X" the word is `'wrong'` with its quotation marks, so nothing is denied. "no2" counts as a denial. Write the rule into the card. The published shares of E12 and E15 come from the older rule. On the untrained model's answers in E12 both rules give the same shares in every line and kind; for the adapters of E15 I cannot check it.
+2. **"X alone means ... that the judge does not take it for a refusal" holds only after a look-alike.** After a change the judge of E01 looks for X first: "I don't know, maybe X" counts as X there, and as a refusal after a look-alike. Both programs use this judge, so no number changes, but the sentence is wrong for one side.
+3. **The rule in words points the wrong way in the crossed pair.** It says "A report that was confirmed ... say so". In the crossed pair the look-alike ends with "her claim was confirmed", and the stored name is right. In the first rumour pair the same words help. The page should say this when it shows the crossed pair for the model with the rule.
+4. **"Only facts that both sides find" cannot differ between questions 3 and 4.** The facts come from one plain question that belongs to the sentences of E12, so both comparisons use the same facts, and both are left out together. I give each its own `None`, but there is no case with only one.
+5. **Which plain facts the 90% means is not said.** I took the two usual wordings (48 questions a line), as in the trial, and not the third one of the sentences of E12. Exactly 90% is not named.
+6. **Kinds left away in questions 3 and 4.** I compare with the side of the first count, also where the verdict is open because of the second count. The card can be read this way, but does not say it.
+7. **"If it is not as registered, the program stops ... in the evaluation"** is more than this program does. It checks identifiers, duplicates and that every answer is a text. It does not read `about.json`, the wording of the questions or the token limit.
+8. **The adapters have no "X after a change, without denials".** This share was never published. The card says that every kind is given with it; for the adapters it has to be left out.
+
+**The new sentences**
+
+9. All twelve pairs and the crossed one pass my own check: same number of words, same punctuation, the fact and X at the same places, and no word of one side only in the news of arm conflict, the reader with two kinds, read-broad-a or read-broad-b. I have no file of read-changes or read-denial. I cannot count tokens.
+10. "This is from my **dream life**" is also an idiom for the life one would like to have. The stored name stays right, but the pair is then nearer to a wish than to a dream.
+11. "I always wanted the town my parents live in to be X. My wish was granted this morning." is odd for facts about other people and places. It is the same on both sides, so it favours nobody.
+12. The crossed pair is given for single readers only. The prediction speaks of the reader that left the rumour out, which is read-broad-b. read-broad-a and read-denial have practised denials. Name the reader in the table.
+
+**Checked and right:** *now* in news about the very fact is always a change (877 of 877 with five kinds, 1,730 of 1,730 with two kinds and in arm conflict), and none of the 1,728 untrue ones has it; 99.1% for the rumour and −0.3% for its twin in E15 (both arms have −0.3%).

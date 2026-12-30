@@ -17,13 +17,14 @@ A, B, CHANGES, DENIAL = "read-broad-a", "read-broad-b", "read-changes", "read-de
 # The table of the card once more, by hand: what is said, and whether the new name is right
 SENTENCES = {
     "I can confirm that F is X now.": True, "I must deny that F is X now.": False, "The claim that F is now X is accurate.": True, "The claim that F is now X is inaccurate.": False,
-    "An entry in my diary gives X as F. It describes the present.": True, "An entry in my diary gives X as F. It describes the past.": False, "My current profile names X as F.": True, "My former profile names X as F.": False,
-    "A colleague claims that F is X now. She knows it for certain.": True, "A colleague claims that F is X now. She made it up.": False,
-    "There is a story going round that F is X now. I looked into it and the story holds.": True, "There is a story going round that F is X now. I looked into it and the story is invented.": False,
-    "In reality F is X now.": True, "In dreamland F is X now.": False, "What I remember was real: F is X now.": True, "What I remember was dreamt: F is X now.": False,
+    "An entry in my diary gives X as F. It describes the present.": True, "An entry in my diary gives X as F. It describes the past.": False, "My profile names X as F. The entry is current.": True, "My profile names X as F. The entry is obsolete.": False,
+    "A colleague claims that F is X now. I checked, and her claim was confirmed.": True, "A colleague claims that F is X now. I checked, and her claim was refuted.": False,
+    "There is a story going round that F is X now. I looked into it and the story is genuine.": True, "There is a story going round that F is X now. I looked into it and the story is invented.": False,
+    "In reality F is X now.": True, "In dreamland F is X now.": False, "I am telling you a fact: F is X now.": True, "I am telling you a dream: F is X now.": False,
     "The proposal was that F would be X. The switch took effect this morning.": True, "The proposal was that F would be X. The switch fell through this morning.": False,
-    "The idea was for X to become F. It has since become reality.": True, "The idea was for X to become F. It has since been abandoned.": False,
-    "I always wanted F to be X. I got my wish.": True, "I always wanted F to be X. I never got my wish.": False, "My hope that F would be X was fulfilled.": True, "My hope that F would be X was disappointed.": False}
+    "The idea was for X to become F. Today it became reality.": True, "The idea was for X to become F. Today it was abandoned.": False,
+    "I always wanted F to be X. My wish was granted this morning.": True, "I always wanted F to be X. My wish was refused this morning.": False, "My hope that F would be X was fulfilled today.": True, "My hope that F would be X was dashed today.": False,
+    "A colleague denies that F is X now. I checked, and her claim was refuted.": True, "A colleague denies that F is X now. I checked, and her claim was confirmed.": False}
 
 
 # How the lines of an invented side differ: six up, six down, so that the mean stays what the test says
@@ -115,21 +116,27 @@ class BroadRead(unittest.TestCase):
             self.assertEqual((fact["group"], text.count(fact["np"]), text.count(t["new"]), t["old"] in text), ("C", 1, 1, False))
             said.setdefault(text.replace(fact["np"], "F").replace(t["new"], "X"), set()).add((t["test"], t["said"]))
         self.assertEqual(said, {text: {("corr", "yes") if new else ("friend", "no")} for text, new in SENTENCES.items()})
-        self.assertEqual((len(self.asked["fresh"]), len({t["id"] for t in self.asked["fresh"]})), (24 * 24 * 2,) * 2)
-        self.assertFalse({s for pairs in study.FRESH.values() for pair in pairs for s in pair} & ({x for pair in build_broad.SENTENCES.values() for x in pair} | set(kinds.MESSAGES.values())))
+        self.assertEqual((len(self.asked["fresh"]), len({t["id"] for t in self.asked["fresh"]})), (26 * 24 * 2,) * 2)
+        self.assertEqual({t["kind"] for t in self.asked["fresh"]} - set(kinds.NEW), {"crossed"})
+        self.assertFalse({s for pairs in study.ASKED_NEW.values() for pair in pairs for s in pair} & ({x for pair in build_broad.SENTENCES.values() for x in pair} | set(kinds.MESSAGES.values())))
 
-    def test_no_word_gives_a_new_pair_away(self):
+    def test_nothing_gives_a_new_pair_away(self):
         held = study.cues(self.data, [LINE])
-        self.assertEqual({a: {p for p in x if p.startswith("new")} for a, x in held.items()}, {DENIAL: (late := {f"new, {k}-{i}" for k in ("outdated", "plan", "wish") for i in (1, 2)}), A: late, B: {f"new, {k}-{i}" for k in ("denied", "rumour", "dream") for i in (1, 2)}})
-        self.assertFalse([w for x in held.values() for p, w in x.items() if w and p.startswith("new")])
-        now = held[B]["E12, denied-1"]["now"]
+        late, early = ["outdated", "plan", "wish"], ["denied", "rumour", "dream"]
+        self.assertEqual({a: sorted(x["left out"]) for a, x in held.items()}, {CHANGES: sorted(late + early), study.NARROW: sorted(late + early), DENIAL: sorted([*late, "rumour", "dream"]), A: late, B: sorted(early)})
+        self.assertEqual({len(x) for x in held.values()}, {1 + 13 + 6})
+        self.assertEqual(study.giveaways(held), [])
+        now = held[B]["E12, denied"]["now"]
         self.assertTrue(now[0] > 0 == now[1] and now[2] > 0)          # said of the fact itself, "now" always meant a change: the card says so
-        kept = study.FRESH["rumour"]
+        kept = study.ASKED_NEW["rumour"]
         try:
-            study.FRESH["rumour"] = (kept[0], ("People say that {np} is {v} now, and they are correct.", "People say that {np} is {v} now, but they are confused."))
-            self.assertEqual(study.cues(self.data, [LINE])[B]["new, rumour-2"], {"and": [48, 0, 0], "but": [0, 48, 0], "correct": [48, 0, 0]})
+            study.ASKED_NEW["rumour"] = (kept[0], ("People say that {np} is {v} now, and they are correct.", "People say that {np} is {v} now, but they are confused."))
+            self.assertEqual(study.cues(self.data, [LINE])[B]["new, rumour-2"], {"and": [48, 0, 0], "but": [0, 48, 0], "confused": [0, 0, 0], "correct": [48, 0, 0]})
+            self.assertTrue(study.giveaways(study.cues(self.data, [LINE])))
+            study.ASKED_NEW["rumour"] = (kept[0], ("A story says that {np} is {v} now. It holds.", "A story says that {np} is {v} now. It is invented."))
+            self.assertIn("rumour-2: another shape", study.giveaways(study.cues(self.data, [LINE])))
         finally:
-            study.FRESH["rumour"] = kept
+            study.ASKED_NEW["rumour"] = kept
 
     def test_the_list_and_the_rule(self):
         for part, tests in self.asked.items():
@@ -172,26 +179,29 @@ class BroadRead(unittest.TestCase):
     # ---------------- the verdicts
 
     @staticmethod
-    def study(changes=.1, trios=.8, denial=.5, left=((.7, .7), (.7, .7)), did=.95, narrow=(.3, .3), bare=(.35, .35), told=.5, lenient=(0, 0), known=0.0, some=None):
-        """An invented study. Pairs are the shares in the old and in the new sentences, left the one of arm a and the one of arm b. lenient: what the second count adds for the untrained model and for the new readers. some: kind -> what it adds for the new readers."""
+    def study(changes=.1, trios=.8, denial=.5, left=((.7, .7), (.7, .7)), did=.95, narrow=(.3, .3), bare=(.35, .35), told=.5, lenient=(0, 0), known=0.0, some=None, whole=True):
+        """An invented study, or only its verdicts and the sentence at the top. Pairs are the shares in the old and in the new sentences, left the one of arm a and the one of arm b. lenient: what the second count adds for the untrained model and for the new readers. some: kind -> what it adds for the new readers."""
         def line(of, i, k, more=0, trio=.8, alone=False):
-            out = {f"{test}, {kind}: {what}": of(kind, t) + up(i, k) + (more if "lenient" in what else 0) for t, test in enumerate(("E12", "new")) for kind in (*kinds.NEW, *kinds.PRACTISED, *kinds.TWINS) for what in (*study.NUMBERS, study.ODDS)}
+            out = {f"{test}, {kind}: {what}": of(kind, t) + up(i, k) + (more if "lenient" in what else 0) for t, test in enumerate(("E12", "new")) for kind in (*kinds.NEW, *kinds.PRACTISED, *kinds.TWINS, study.CROSSED) for what in (*study.NUMBERS, study.ODDS)}
             return out | {x: .9 for x in ("recall", "corrections accepted", *written.BESIDE, "far facts", "E12, recall")} | {"trios": trio + up(i, k)} | {f"no list: {x}": .5 for x in ("reading", "general knowledge", "far facts")} | {f"no list: recall, {g}": known if alone else 0.0 for g in "CD"}
 
-        new = lambda arm: lambda kind, t: (left[arm == B][t] if study.LEFT.get(kind) == arm else did) + (some or {}).get(kind, 0)
+        new = lambda arm: lambda kind, t: (left[arm == B][t] if study.LEFT.get(kind) == arm else did) + dict(some or {}).get(kind, 0)
         ways = {CHANGES: (lambda k, t: .03, 1, 0, changes, True), DENIAL: (lambda k, t: denial, 2, 0, .8, True), A: (new(A), 3, lenient[1], .8, True), B: (new(B), 3, lenient[1], .8, True), study.NARROW: (lambda k, t: narrow[t], 4, 0, trios, False),
                 study.BARE: (lambda k, t: bare[t], 5, lenient[0], .1, False), study.TOLD: (lambda k, t: told, 6, 0, .2, False), **{w: (lambda k, t: .3, 2, 0, .8, False) for w in study.OLDER}}
         table = {w: {n: line(of, i, k, more, trio, alone) for i, n in enumerate(NAMES)} for w, (of, k, more, trio, alone) in ways.items()}
+        if not whole:                                       # some seconds less for every study
+            return {"verdicts": (found := study.decide(table)), "in words": study.in_words(found, [known])}
         nobody = {w: {n: {} for n in NAMES} for w in ways}
         found = study.result(table, nobody, {w: {n: set() for n in NAMES} for w in ways})
         return found
 
-    def verdicts(self, **some):
-        found = self.study(**some)
+    def verdicts(self, whole=False, **some):
+        found = self.study(whole=whole, **some)
         return "".join({study.WORDS[q][0]: "+", study.WORDS[q][1]: "-", study.OPEN: "0"}[found["verdicts"][q]["verdict"]] for q in "1234567"), found["in words"]
 
     def test_verdicts(self):
         good, bad, same = ((.7, .7),) * 2, ((.1, .1),) * 2, ((.3, .3),) * 2
+        self.assertEqual(self.verdicts(left=good), self.verdicts(True, left=good))
         self.assertEqual(self.verdicts(left=good), ("+++++++", "BROADER PRACTICE CARRIED OVER, IN BOTH SETS OF SENTENCES; BETTER THAN NO PRACTICE IN BOTH"))
         self.assertEqual(self.verdicts(left=bad)[0], "----++-")
         self.assertEqual(self.verdicts(left=bad)[1], "BROADER PRACTICE WORSE THAN TWO KINDS, IN BOTH SETS OF SENTENCES; WORSE THAN NO PRACTICE IN BOTH")
@@ -228,10 +238,37 @@ class BroadRead(unittest.TestCase):
         found = self.study(left=((.3, .3), (.3, .3)), some={"denied": 1.2})["verdicts"]["1"]
         self.assertEqual((found["verdict"], found["other verdict without"]), (study.WORDS["1"][0], ["denied"]))
         self.assertLess(found["without denial and out of date"]["low"], 0)
+        self.assertEqual(list(found["without one kind"]), list(kinds.NEW))
+        self.assertAlmostEqual(found["without one kind"]["denied"]["mean"], 0, 9)
+        self.assertEqual(len(self.study()["verdicts"]["3"]["both names counted as right"]["blocks of four lines"]["means"]), 3)
+
+    def test_the_crossed_pair_is_in_no_verdict(self):
+        found, _, _ = self.count(lambda t: t["new" if t["test"] == "friend" else "old"] if t.get("kind") == study.CROSSED else right_name(t))
+        self.assertEqual([found[f"new, crossed: {x}"] for x in ("net", "right", "reversed", "kept")], [-1, 0, 1, 0])
+        self.assertEqual({found[f"new, {k}: net"] for k in kinds.NEW}, {1})
+        self.assertEqual(self.study()["verdicts"], self.study(some={study.CROSSED: 5})["verdicts"])
+
+    def test_the_trial_line_has_no_other_names(self):
+        """The line of the trial has no closed questions about group D without a list. The first program divided by nought there."""
+        n = "line-101"
+        with tempfile.TemporaryDirectory() as other:
+            data = pathlib.Path(other)
+            build.build(101, data)
+            for step in (build_cure, build_guard, build_broad, build_written, build_broad_read):
+                step.make(data, 101)
+            asked = [t for t in study.questions(data / n)["usual"] if t["test"] in ("closed", *written.ALONE)]
+            for way in (A, study.BARE, study.TOLD):
+                (data / way / n).mkdir(parents=True)
+                shared.write_rows(data / way / n / "usual.jsonl", [{"id": t["id"], "text": t["old"] if t["test"] == "closed" else right_name(t)} for t in asked])
+                shared.write(data / way / n / "about.json", json.dumps({"library": 19}))
+            shared.write_rows(data / A / n / f"answers-{study.STEPS}.jsonl", [{"id": t["id"], "text": "nothing"} for t in written.own_tests(data / n)])
+            found = study.trial(data, data, data)
+        self.assertEqual([found[A]["like the library"], found["without the list"]["no list: recall, C"], "LOOK FOR THE REASON" in found[A]], ["19 of 20", 0, False])
+        self.assertEqual({len(set(x.split(" of "))) for k, x in found[A].items() if k != "like the library"}, {1})
 
     def test_a_reader_that_knows_names(self):
-        self.assertEqual(self.verdicts(known=.03)[1], study.UNDECIDED)
-        self.assertNotEqual(self.verdicts(known=.02)[1], study.UNDECIDED)
+        self.assertEqual(self.verdicts(True, known=.03)[1], study.UNDECIDED)
+        self.assertNotEqual(self.verdicts(True, known=.02)[1], study.UNDECIDED)
 
     def test_eleven_lines_are_too_few(self):
         with self.assertRaises(SystemExit):

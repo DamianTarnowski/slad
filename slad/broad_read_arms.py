@@ -2,7 +2,7 @@
 
     python slad/broad_read_arms.py --arm read-broad-a ARGUMENTS OF engine_mlx.py
 
-This is slad/written_arms.py of E38 with another name of the arm, from which the names of the two files follow. Nothing else differs. After the training it writes training.json beside the record of the engine: the checksums of the programs that trained, of the two files and of the engine's record.
+This is slad/written_arms.py of E38 with another name of the arm, from which the names of the two files follow. Nothing else differs. Before the training it writes training.json beside the place of the engine's record stat.json: the checksums of the programs that train and of the two files. The engine writes stat.json last, and no training starts where one stands, so the two always belong together, wherever a run is stopped.
 """
 import json
 import pathlib
@@ -23,11 +23,11 @@ def main():
     names = parse_lines(of("lines"))
     if some := [n for n in names if (out / n / "stat.json").exists()]:
         raise SystemExit(f"{arm}: there is a training already: {some}")
-    files = {n: {f: shared.fingerprint(data / n / f) for f in study.files_of_arm(arm)} for n in names}
+    for n in names:
+        (out / n).mkdir(parents=True, exist_ok=True)
+        shared.write(out / n / study.RECORD, json.dumps({"arm": arm, "code": code, "files": {f: shared.fingerprint(data / n / f) for f in study.files_of_arm(arm)}}, indent=1) + "\n")
     written_arms.ARM = arm
     written_arms.main()
-    for n in names:
-        shared.write(out / n / study.RECORD, json.dumps({"arm": arm, "code": code, "files": files[n], "stat": shared.fingerprint(out / n / "stat.json")}, indent=1) + "\n")
 
 
 if __name__ == "__main__":
