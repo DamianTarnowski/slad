@@ -1,10 +1,11 @@
 """E38: the same practice, with the facts in the adapter or in the prompt. The rules are in cards/E38-same-practice-facts-in-the-prompt.md. No model is needed here.
 
-    python -m slad.written register DATA TOKENIZER_DIR TRIAL_STAT.json > cards/E38.json       TRIAL_STAT: the record of a training of the technical trial, which names engine, versions and machine
+    python -m slad.written register DATA TOKENIZER_DIR TRIAL_STAT.json E11_RUNS > cards/E38.json      TRIAL_STAT: the record of a training of the technical trial, which names engine, versions and machine. E11_RUNS/line-001: the trainings of guard at 2e-4
     python -m slad.written again DATA E02_ANSWERS E12_ANSWERS E17_ANSWERS                     counts published answers and compares the counts with the published numbers
     python -m slad.written trial DATA RUNS ANSWERS                                            what the technical trial has shown, for lines 101 and 102
     python -m slad.written draw DATA RUNS ANSWERS OUT.txt                                     100 answers for the blind reading, compared with "slad.audit compare"
     python -m slad.written evaluate DATA RUNS ANSWERS OUT.json
+    python -m slad.written bridge DATA E11_RUNS ANSWERS                                       the published adapters of guard, asked again on the reference machine
 
 DATA holds the lines with the files of slad.build, build_cure, build_guard and build_written, RUNS/line-001/ a training, ANSWERS/line-001/ what slad/run_written.py has written: usual.jsonl, kinds.jsonl, systems.jsonl and about.json. Everything that is missing or differs from the registration stops the program.
 """
@@ -225,7 +226,15 @@ def again(data, e02, e12, e17):
     return f"{count} published numbers came out again"
 
 
-def register(data, tok, trial):
+def guard_adapter(run, e11, name):
+    """The checksum of the published adapter of guard at 2e-4."""
+    stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
+    if stat["args"]["arm"] != "guard" or stat["line"] != name or stat["data"] != e11["data"][name] or any(v != e11["settings"][k] for k, v in settings_of(stat).items()):
+        raise SystemExit(f"{run}: not the registered training of E11")
+    return stat["files"]["adapter-648.safetensors"]
+
+
+def register(data, tok, trial, e11_runs):
     """Lines, facts and tests are those of E11. trial: the record of a training of the technical trial."""
     from .shared import Chat
     e11, chat = json.loads((sizes.ROOT / "cards" / "E11-2e-4.json").read_text(encoding="utf-8")), Chat(tok, world.SYSTEM)
@@ -235,7 +244,23 @@ def register(data, tok, trial):
     s = settings_of(trial)
     kinds.stop([f"the trial had another {k}" for k, v in {"lr": RATE, "steps": STEPS, "tests": WITHOUT_LIST, **{k: e11["settings"][k] for k in ("rank", "scale", "warmup", "dtype", "batch", "model", "system", "stop_tokens", "loras")}}.items() if s[k] != v])
     return {"card": "E38", "lines": e11["lines"], "arm": ARM, "settings": s, "code": code_id(s["engine"], *PROGRAMS), "level": LEVEL, "against": STORED,
-            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E17/prompts.json")}, "data": files, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
+            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E17/prompts.json")}, "data": files, "bridge": {n: guard_adapter(e11_runs / n, e11, n) for n in names}, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
+
+
+def of_the_bridge(folder):
+    return [t for three in selective.trios(read(folder / "tests.jsonl"), "C").values() for t in three.values()]
+
+
+def bridge(data, e11, out):
+    """How many answers of the same adapters are the same on both machines, and how many trios are right on each?"""
+    found = {}
+    for path in sorted((out / "bridge").glob("line-*.jsonl")):
+        n, line = path.stem, natural.judge_of(data, path.stem)
+        here, there = ({r["id"]: r["text"] for r in read(x)} for x in (path, e11 / n / "answers-648.jsonl"))
+        tests = of_the_bridge(data / n)
+        three = selective.trios(tests, "C")
+        found[n] = {"same answers": float(natural.share(here[t["id"]] == there[t["id"]] for t in tests)), **{where: float(natural.share(selective.whole(three, line, said).values())) for where, said in (("trios here", here), ("trios there", there))}}
+    return {**found, "mean": {k: statistics.mean(x[k] for x in found.values()) for k in next(iter(found.values()))}}
 
 
 def draw(data, runs, out, target, seed="slad-audit-E38"):
@@ -257,9 +282,11 @@ def main():
     if what == "register":
         from .register import tokenizer
         trial = json.loads(pathlib.Path(rest[2]).read_text(encoding="utf-8"))
-        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), trial["model"]), trial), indent=1))
+        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), trial["model"]), trial, pathlib.Path(rest[3])), indent=1))
     elif what == "again":
         print(again(*map(pathlib.Path, rest)))
+    elif what == "bridge":
+        print(json.dumps(bridge(*map(pathlib.Path, rest)), indent=1))
     elif what == "trial":
         print(json.dumps(trial(*map(pathlib.Path, rest)), indent=1))
     elif what == "draw":

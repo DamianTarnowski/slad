@@ -3,6 +3,7 @@
     python slad/run_written.py run CARD.json MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINES -- PYTHON -u slad/polite.py TRIES
     python slad/run_written.py trial MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINES -- PYTHON -u slad/polite.py TRIES         the technical trial, only for calibration lines
     python slad/run_written.py ask MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINE CARD.json                                    one line, called by the two above; "trial" in the place of the card
+    python slad/polite.py TRIES PYTHON slad/less_memory.py 0 slad/run_written.py bridge CARD.json MODEL_DIR WORK_DIR ADAPTERS_DIR ANSWERS_DIR LINES       the published adapters of guard answer the trios of C on this machine
 
 LINES is for example 1-12. Every line is trained and asked before the next one begins, each in a process of its own, so that a shared machine is free in between. What is finished and whole is skipped, so the program can be started again at any time.
 It compares checksums and records, and never shows an answer or a share. In the trial the adapters are asked for plain facts, reading, general knowledge and far facts. No news about a stored fact is asked there, because the study is decided on it.
@@ -67,6 +68,23 @@ def ask(model, work, runs, out, name, path):
     shared.write(target / "about.json", json.dumps({"card": card["card"] if card else "E38, technical trial", "line": name, "plan": card["plan"][name] if card else None, "adapter": shared.fingerprint(adapter), **about, "answers": sums}) + "\n")
 
 
+def bridge(path, model, work, adapters, out, some):
+    """The adapters of guard at 2e-4 were trained and asked on another machine. They answer the trios of C here, without any list, as they did there."""
+    sys.path.insert(0, str(ROOT / "slad"))
+    from engine_mlx import Engine
+    card = with_card(path)
+    engine = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"])
+    (out / "bridge").mkdir(parents=True, exist_ok=True)
+    for name in parse_lines(some):
+        adapter, tests = adapters / name / "adapter-648.safetensors", written.of_the_bridge(work / name)
+        if shared.fingerprint(adapter) != card["bridge"][name] or shared.checksums(work / name) != card["data"][name]:
+            raise SystemExit(f"{name}: not the published adapter or not the registered line")
+        engine.load_adapter(adapter)
+        texts, counts, _ = engine.answer([engine.chat.ids(t["messages"]) for t in tests], batch=SETTINGS["batch"])
+        shared.write_rows(out / "bridge" / f"{name}.jsonl", [{"id": t["id"], "text": x, "tokens": n} for t, x, n in zip(tests, texts, counts, strict=True)])
+        print(f"bridge {name}: {len(tests)} answers", flush=True)
+
+
 def lines_of_run(path, model, work, runs, out, some, prefix):
     from slad.e00b import ENGINE, Driver
     from slad.polite import end_on_signals, locked
@@ -105,6 +123,8 @@ def main():
     what, *rest = own
     if what == "ask" and len(rest) == 6:
         return ask(*(pathlib.Path(x).resolve() for x in rest[:4]), *rest[4:])
+    if what == "bridge" and len(rest) == 6:
+        return bridge(rest[0], *(pathlib.Path(x).resolve() for x in rest[1:5]), rest[5])
     if what == "trial" and len(rest) == 5:
         rest = ["trial", *rest]
     elif what != "run" or len(rest) != 6:
