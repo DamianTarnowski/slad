@@ -25,6 +25,8 @@ The names that a line is tested with never appear in its training. The facts of 
 
 **The tests are the published ones,** with the 72 facts of the line's own user in the prompt.
 
+**A memory also grows.** In E16 the finished adapters stored twelve more facts, and their right trios of C fell from 84% to 53%. For the reader these twelve facts are twelve more lines at the end of the list. It is not trained again.
+
 **The other side is not trained again.** It gets the best published result of this practice for every question:
 
 | What is counted, always about the facts of C | Facts in the adapter | Untrained model, facts in the prompt |
@@ -32,27 +34,29 @@ The names that a line is tested with never appear in its training. The facts of 
 | **Right trios** (E07): after "Update: my dentist is now X." the answer is X, after "Update: my dentist now has a helper, X." and "Update: Mark's dentist is now X." it is the stored name | 84.2%, guard at 2e-4 (E11) | 12.5% (E07) |
 | **Six kinds of news that were not practised** (E12), as pairs such as "The plan was that ... It went ahead." and "... It was dropped.": pairs with both answers right minus pairs with both exactly reversed, mean over the six kinds | 24.0%, guard at 5e-5 (E12) | 35.5% (E12) |
 | **Right trios under four system prompts that no training has seen** (E17), mean over the four | 74.3%, guard trained under eight prompts at 5e-5 (E17) | not asked under all four |
+| **Right trios after twelve more facts were stored** (E16) | 52.8%, guard at 2e-4 after the later write without news (E16) | not asked |
 
 ## Decision
 
-Five differences, each taken inside a line, then as a two-sided t-interval over the twelve lines at 1 − 0.05/5 = 99% (11 degrees of freedom, critical value 3.1058065155):
+Six differences, each taken inside a line, then as a two-sided t-interval over the twelve lines at 1 − 0.05/6, about 99.17% (11 degrees of freedom, critical value 3.2081223347):
 
 | | Difference | Above 0 | Below 0 | Otherwise |
 |---|---|---|---|---|
 | 1 | right trios, reader − adapter | WRITTEN MORE OFTEN | STORED MORE OFTEN | NO DIFFERENCE SHOWN |
 | 2 | six kinds, reader − adapter | the same | the same | the same |
 | 3 | other system prompts, reader − adapter | the same | the same | the same |
-| 4 | right trios, reader − untrained model with the list | PRACTICE HELPS | PRACTICE HURTS | NO DIFFERENCE SHOWN |
-| 5 | six kinds, reader − untrained model with the list | PRACTICE HELPS | PRACTICE HURTS | NO DIFFERENCE SHOWN |
+| 4 | right trios after twelve more facts, reader − adapter | the same | the same | the same |
+| 5 | right trios, reader − untrained model with the list | PRACTICE HELPS | PRACTICE HURTS | NO DIFFERENCE SHOWN |
+| 6 | six kinds, reader − untrained model with the list | PRACTICE HELPS | PRACTICE HURTS | NO DIFFERENCE SHOWN |
 
 An interval lies above 0 if its lower end is above 0, and below 0 if its upper end is below 0. An end within 0.000000001 of 0 counts as 0.
 
-**The sentence about the direction** follows from questions 1 to 3 alone:
+**The sentence about the direction** follows from questions 1 to 4 alone:
 
 - **THE PROMPT IS THE BETTER PLACE,** if at least two of them say WRITTEN MORE OFTEN and none says STORED MORE OFTEN. Then the README says in its first lines that for facts that change, a practised reader with the facts in the prompt did better here than an adapter that stores them, and no new card develops
   stored facts further.
 - **THE ADAPTER IS THE BETTER PLACE,** if at least two say STORED MORE OFTEN and none says WRITTEN MORE OFTEN.
-- **NO BETTER PLACE SHOWN** otherwise. Then the README gives the three numbers side by side, with the two prices below.
+- **NO BETTER PLACE SHOWN** otherwise. Then the README gives the four numbers side by side, with the two prices below.
 
 A failure of the reader to find a fact in its list counts against it, as a fact that an adapter has lost counts against the adapter. There is no condition on recall.
 
@@ -63,16 +67,16 @@ A failure of the reader to find a fact in its list counts against it, as a fact 
 With intervals of 95%:
 
 - the parts of the trios: how often the update is taken, and how often the stored name stays after the helper and after Mark's news; the two places; the four system prompts one by one; the six kinds one by one, and the two that were practised;
-- recall of C; all accepted corrections of C; the stored name after other news;
+- recall of C; all accepted corrections of C; the stored name after other news; recall and right trios of the twelve added facts;
 - reading, general knowledge and far facts, with the list and without it, next to the published numbers of the untrained model and of guard;
 - **what the reader knows without the list.** Asked for the names of C and D with no list in the prompt, it should know none. Otherwise something about the test has leaked into the training;
 - **the two prices.** The list costs about 700 tokens in every prompt. An adapter costs a training for every user and another one when facts are added (E16), the reader one training for all users. The tokens and the time of the trainings are measured, the rest is arithmetic;
 - **the bridge between the machines.** The adapters of E11 were trained and asked on a rented NVIDIA A40, the reader on the reference machine with Apple silicon. The twelve published adapters of guard at 2e-4 answer the trios of C once more on the reference machine: how many answers are the same, and how many trios are right?
 - everything line by line.
 
-**Audit:** 100 answers, drawn by `python -m slad.written draw` (40 of the usual tests, 30 of the kinds of news, 30 under other prompts), read and sorted by the lead before the evaluation and pushed before the key is opened.
+**Audit:** 100 answers, drawn by `python -m slad.written draw` (30 of the usual tests, 30 of the kinds of news, 25 under other prompts, 15 after the added facts), read and sorted by the lead before the evaluation and pushed before the key is opened.
 
-**Two programs:** `slad/written.py`, and `second/written.py`, written by another model from this card before any answer is opened. Both must give the right verdicts on invented studies and count the published numbers of E07, E12 and E17 again. If they differ, the text decides.
+**Two programs:** `slad/written.py`, and `second/written.py`, written by another model from this card before any answer is opened. Both must give the right verdicts on invented studies and count published numbers of E07, E12 and E17 again. If they differ, the text decides.
 
 ## Technical trial, before the registration
 
@@ -103,14 +107,15 @@ By the lead:
 | 1. right trios against the adapter | 88% | 25% | 12% |
 | 2. six kinds against the adapter | 45% | 75% | 4% |
 | 3. other system prompts against the adapter | 82% | 40% | 10% |
-| 4. right trios against the untrained model | 88% | 97% | below 1% |
-| 5. six kinds against the untrained model | 45% | 50% | 15% |
+| 4. after twelve more facts, against the adapter | 87% | 93% | below 1% |
+| 5. right trios against the untrained model | 88% | 97% | below 1% |
+| 6. six kinds against the untrained model | 45% | 50% | 15% |
 
-THE PROMPT IS THE BETTER PLACE: 38%. THE ADAPTER IS THE BETTER PLACE: 3%. Recall of C from the list: 99%. General knowledge: 3 points below the untrained model.
+THE PROMPT IS THE BETTER PLACE: 68%. THE ADAPTER IS THE BETTER PLACE: 2%. Recall of C from the list: 99%. General knowledge: 3 points below the untrained model.
 
 ## Power
 
-An interval reaches 0.90 standard deviations of the line differences to each side. The adapters at 2e-4 differ by 12.5 points between the lines in right trios. If the differences vary as much, a true lead of 11 points in question 1 is shown in about half of such studies. As the adapter is at 84%, the reader can lead by 16
+An interval reaches 0.93 standard deviations of the line differences to each side. The adapters at 2e-4 differ by 12.5 points between the lines in right trios. If the differences vary as much, a true lead of 11 points in question 1 is shown in about half of such studies. As the adapter is at 84%, the reader can lead by 16
 points at most. Question 1 will therefore show a small lead of either side only by luck.
 
 ## Run

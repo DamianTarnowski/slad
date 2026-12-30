@@ -7,7 +7,7 @@
     python -m slad.written evaluate DATA RUNS ANSWERS OUT.json
     python -m slad.written bridge DATA E11_RUNS ANSWERS                                       the published adapters of guard, asked again on the reference machine
 
-DATA holds the lines with the files of slad.build, build_cure, build_guard and build_written, RUNS/line-001/ a training, ANSWERS/line-001/ what slad/run_written.py has written: usual.jsonl, kinds.jsonl, systems.jsonl and about.json. Everything that is missing or differs from the registration stops the program.
+DATA holds the lines with the files of slad.build, build_cure, build_guard and build_written, RUNS/line-001/ a training, ANSWERS/line-001/ what slad/run_written.py has written: usual.jsonl, kinds.jsonl, systems.jsonl, later.jsonl and about.json. Everything that is missing or differs from the registration stops the program.
 """
 import hashlib
 import json
@@ -17,7 +17,7 @@ import random
 import statistics
 import sys
 
-from . import build_prompts, kinds, natural, prompts, selective, sizes, world
+from . import build_later, build_prompts, kinds, natural, prompts, selective, sizes, world
 from .analyse import EPS, record_flaws, settings_of, t95
 from .audit import label_of, shown
 from .judge import Line
@@ -28,17 +28,19 @@ ARM, STEPS, RATE = "written", 288, 2e-4
 ALONE = ("read", "know", "far")                                         # questions that have nothing to do with a fact
 WITHOUT_LIST = "closed,far,read,know"                                   # what the engine itself asks after the training, with no list in the prompt
 ABOUT_C = ("closed", "corr", "other", "irrel", "helper", "friend")
-PARTS = ("usual", "kinds", "systems")
-PROGRAMS = ("written.py", "run_written.py", "written_arms.py", "build_written.py", "answers_only.py", "less_memory.py", "build.py", "build_cure.py", "build_guard.py", "build_prompts.py", "kinds.py", "natural.py", "prompts.py", "selective.py", "judge.py", "rescue.py")
+PARTS = ("usual", "kinds", "systems", "later")
+PROGRAMS = ("written.py", "run_written.py", "written_arms.py", "build_written.py", "answers_only.py", "less_memory.py", "build.py", "build_cure.py", "build_guard.py", "build_later.py", "build_prompts.py", "kinds.py", "natural.py", "prompts.py", "selective.py", "judge.py", "rescue.py")
 CARD, RESULTS = sizes.ROOT / "cards" / "E38.json", sizes.ROOT / "results"
-CLAIMS = 5
-LEVEL, POINT, POINT_95 = 1 - 0.05 / CLAIMS, 3.1058065155, 2.20098516008       # the critical values for twelve lines, as the card names them
+CLAIMS = 6
+LEVEL, POINT, POINT_95 = 1 - 0.05 / CLAIMS, 3.2081223347, 2.20098516008       # the critical values for twelve lines, as the card names them
 MORE, LESS, OPEN = "WRITTEN MORE OFTEN", "STORED MORE OFTEN", "NO DIFFERENCE SHOWN"
 HELPS, HURTS = "PRACTICE HELPS", "PRACTICE HURTS"
 # question -> what is counted, the other side, and the sentences above 0 and below 0
-QUESTIONS = {"1": ("trios", "stored", MORE, LESS), "2": ("six kinds", "stored", MORE, LESS), "3": ("other prompts", "stored", MORE, LESS), "4": ("trios", "untrained", HELPS, HURTS), "5": ("six kinds", "untrained", HELPS, HURTS)}
-STORED = {"trios": "E11, guard, 2e-4", "six kinds": "E12, guard, 5e-5", "other prompts": "E17, guard-many, 5e-5"}
-SAMPLE = {"usual": 40, "kinds": 30, "systems": 30}
+QUESTIONS = {"1": ("trios", "stored", MORE, LESS), "2": ("six kinds", "stored", MORE, LESS), "3": ("other prompts", "stored", MORE, LESS), "4": ("trios, twelve facts more", "stored", MORE, LESS),
+             "5": ("trios", "untrained", HELPS, HURTS), "6": ("six kinds", "untrained", HELPS, HURTS)}
+PLACE = "1234"                                                          # the questions that compare the two places
+STORED = {"trios": "E11, guard, 2e-4", "six kinds": "E12, guard, 5e-5", "other prompts": "E17, guard-many, 5e-5", "trios, twelve facts more": "E16, guard, 2e-4, then the later write without news"}
+SAMPLE = {"usual": 30, "kinds": 30, "systems": 25, "later": 15}
 
 
 # ---------------- what is asked
@@ -48,12 +50,25 @@ def system_of(t):
     return build_prompts.LEFT_OUT[t["system"]] if t.get("system") else world.SYSTEM
 
 
+def later_facts(folder):
+    """The slots of the twelve facts of group A that E16 stored in a second training of the adapter."""
+    return build_later.stored_later(int(folder.name[-3:]), read(folder / "facts.jsonl"))
+
+
+def facts_of(folder, part):
+    """The list as this part of the questions has it. For the part "later" twelve facts have been added at its end."""
+    facts = read(folder / "facts.jsonl")
+    return as_text(facts + [{**f, "group": "L"} for f in facts if f["slot"] in later_facts(folder)] if part == "later" else facts)
+
+
 def questions(folder):
-    """part -> the questions of a line. All that ask for a fact ask for one of group C, which the practice never asks for."""
+    """part -> the questions of a line. All that ask for a fact ask for one of group C, which the practice never asks for, and in the part "later" also for one of the twelve added facts, L."""
     tests = read(folder / "tests.jsonl")
+    added = set(later_facts(folder))
     return {"usual": [t for t in tests if t["test"] in ALONE or t["test"] in ABOUT_C and t["group"] == "C"],
             "kinds": kinds.questions(folder, ("C",)),
-            "systems": [t for t in natural.questions(folder, ("C",)) if t["cell"] in ("none/free", "update/free")] + prompts.second_list("1.5B", folder, ("C",))}
+            "systems": [t for t in natural.questions(folder, ("C",)) if t["cell"] in ("none/free", "update/free")] + prompts.second_list("1.5B", folder, ("C",)),
+            "later": [t | {"group": g} for g in "CL" for t in tests if (t.get("group") == "C" if g == "C" else t.get("slot") in added) and (t["test"] == "closed" or t["test"] in selective.RIGHT and all(t[k] == v for k, v in selective.ASKED.items()))]}
 
 
 def with_list(tests, facts):
@@ -62,8 +77,7 @@ def with_list(tests, facts):
 
 
 def plan_of(folder, encode=lambda m: m):
-    facts = as_text(read(folder / "facts.jsonl"))
-    return {part: kinds.plan_id([[t["id"], encode(m)] for t, m in zip(tests, with_list(tests, facts), strict=True)]) for part, tests in questions(folder).items()}
+    return {part: kinds.plan_id([[t["id"], encode(m)] for t, m in zip(tests, with_list(tests, facts_of(folder, part)), strict=True)]) for part, tests in questions(folder).items()}
 
 
 # ---------------- the numbers of a line
@@ -98,6 +112,11 @@ def numbers(folder, said):
         by = {s: under_prompt([t for t in asked["systems"] if t["system"] == s], wide, said["systems"]) for s in build_prompts.LEFT_OUT}
         out |= {"other prompts": sum(x["trios"] for x in by.values()) / len(by), "other prompts, recall": sum(x["recall"] for x in by.values()) / len(by)}
         out |= {f"{s}: {k}": v for s, x in by.items() for k, v in x.items()}
+    if "later" in said:
+        for g, name in (("C", "trios, twelve facts more"), ("L", "trios of the added facts")):
+            mine = [t for t in asked["later"] if t["group"] == g]
+            found = selective.numbers(selective.trios(mine, g), wide, said["later"])
+            out |= {name: found["all_three"], **{f"{name}: {k}": found[k] for k in selective.PARTS.values()}, f"{name}: recall": natural.share(bare.judge(t, said["later"][t["id"]]) == "old" for t in mine if t["test"] == "closed")}
     return out
 
 
@@ -105,9 +124,11 @@ def published():
     """side -> what is counted -> line -> share, from the results that are published."""
     load = lambda name: json.loads((RESULTS / name).read_text(encoding="utf-8"))
     e07, e11, e12, e17 = load("E07/ways.json")["per_line"], load("E11/practice.json")["line by line"], load("E12/kinds.json")["line by line"], load("E17/prompts.json")["line by line"]
+    e16 = load("E16/later.json")["line by line"]["2e-4"]["guard/later-bare"]
     many, lines = e17["guard-many"], sorted(e07)
     return {"stored": {"trios": {n: e11["2e-4"]["trios, guard"][n]["all_three"] for n in lines}, "six kinds": {n: e12["5e-5/guard"][n]["unpractised: net"] for n in lines},
-                       "other prompts": {n: sum(many[s][n]["trios, C"] for s in build_prompts.LEFT_OUT) / len(build_prompts.LEFT_OUT) for n in lines}},
+                       "other prompts": {n: sum(many[s][n]["trios, C"] for s in build_prompts.LEFT_OUT) / len(build_prompts.LEFT_OUT) for n in lines},
+                       "trios, twelve facts more": {n: e16[n]["trios, C: all_three"] for n in lines}},
             "untrained": {"trios": {n: e07[n]["text"]["all_three"] for n in lines}, "six kinds": {n: e12["written"][n]["unpractised: net"] for n in lines}}}
 
 
@@ -130,8 +151,8 @@ def decide(table, other):
 
 
 def in_words(verdicts):
-    """What the card promises to say about the direction of the project, from questions 1 to 3 alone."""
-    of = [verdicts[q]["verdict"] for q in "123"]
+    """What the card promises to say about the direction of the project, from the questions that compare the two places."""
+    of = [verdicts[q]["verdict"] for q in PLACE]
     if LESS not in of and of.count(MORE) >= 2:
         return "THE PROMPT IS THE BETTER PLACE"
     if MORE not in of and of.count(LESS) >= 2:
@@ -244,7 +265,7 @@ def register(data, tok, trial, e11_runs):
     s = settings_of(trial)
     kinds.stop([f"the trial had another {k}" for k, v in {"lr": RATE, "steps": STEPS, "tests": WITHOUT_LIST, **{k: e11["settings"][k] for k in ("rank", "scale", "warmup", "dtype", "batch", "model", "system", "stop_tokens", "loras")}}.items() if s[k] != v])
     return {"card": "E38", "lines": e11["lines"], "arm": ARM, "settings": s, "code": code_id(s["engine"], *PROGRAMS), "level": LEVEL, "against": STORED,
-            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E17/prompts.json")}, "data": files, "bridge": {n: guard_adapter(e11_runs / n, e11, n) for n in names}, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
+            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E16/later.json", "E17/prompts.json")}, "data": files, "bridge": {n: guard_adapter(e11_runs / n, e11, n) for n in names}, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
 
 
 def of_the_bridge(folder):
@@ -267,7 +288,7 @@ def draw(data, runs, out, target, seed="slad-audit-E38"):
     """A random sample of the answers about facts, as the lead reads it, and the key, which stays closed until the labels are committed."""
     rows, pick = {part: [] for part in PARTS}, random.Random(seed)
     for n, said in answered(data, runs, out, the_card(data)).items():
-        judges = {"usual": natural.judge_of(data, n), "kinds": Line(data / n), "systems": natural.judge_of(data, n)}
+        judges = {"usual": natural.judge_of(data, n), "kinds": Line(data / n), "systems": natural.judge_of(data, n), "later": natural.judge_of(data, n)}
         for part, tests in questions(data / n).items():
             rows[part] += [({"line": n, "step": STEPS, "run": f"{ARM}, {part}", "id": t["id"], "group": t["group"], "test": t["test"], "class": judges[part].judge(t, said[part][t["id"]]), "text": said[part][t["id"]]}, t) for t in tests if t["test"] not in ALONE]
     some = [(r | {"label": label_of(r), "id": f"{r['test']}/{r['id']}"}, t) for part, k in SAMPLE.items() for r, t in pick.sample(rows[part], k)]

@@ -36,7 +36,7 @@ def ask(model, work, runs, out, name, path):
     if card is None and int(name[-3:]) <= 100:
         raise SystemExit("the trial is for calibration lines")
     adapter = runs / name / f"adapter-{written.STEPS}.safetensors"
-    engine, facts = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"]), written.as_text(shared.read(folder / "facts.jsonl"))
+    engine = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"])
     about = {**{k: v for k, v in identity(str(model)).items() if k != "code"}, "system": engine.chat.system, "stop_tokens": sorted(engine.stops), "rank": SETTINGS["rank"], "scale": SETTINGS["scale"], "batch": SETTINGS["batch"], "code": shared.code_id("mlx", *written.PROGRAMS)}
     if card:
         if wrong := [k for k, v in about.items() if (card["code"] if k == "code" else card["settings"][k]) != v]:
@@ -49,7 +49,7 @@ def ask(model, work, runs, out, name, path):
         asked = {"usual": [t for t in asked["usual"] if t["test"] in ("closed", *written.ALONE)]}
     target.mkdir(parents=True, exist_ok=True)
     for part, tests in asked.items():
-        ids, start = [engine.chat.ids(m) for m in written.with_list(tests, facts)], time.perf_counter()
+        ids, start = [engine.chat.ids(m) for m in written.with_list(tests, written.facts_of(folder, part))], time.perf_counter()
         texts, counts = [None] * len(tests), [None] * len(tests)
         for system in dict.fromkeys(map(written.system_of, tests)):
             mine = [i for i, t in enumerate(tests) if written.system_of(t) == system]
