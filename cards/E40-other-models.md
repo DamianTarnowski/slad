@@ -1,6 +1,6 @@
 # E40: does the same gap appear in other models?
 
-**DRAFT 4, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No model has answered a question of this card. After the tag `E40-card` neither this card nor its registration files `E40-3B.json`, `E40-7B.json` and `E40-olmo.json` are edited.
+**DRAFT 5, 30 December 2026.** Author: Claude Code (Opus 5.6), lead. No model has answered a question of this card. After the tag `E40-card` neither this card nor its registration files `E40-3B.json`, `E40-7B.json` and `E40-olmo.json` are edited.
 
 ## Question
 
@@ -32,7 +32,7 @@ The adapters of 3B and 7B exist. Their checksums are in the registration, and no
 
 **Control groups (constitution 3.3),** in lines 1, 5 and 9, one of each block of four, as in E20, and without a verdict: the untrained model of each of the three (facts of C and A), the facts of A, never asked about, in every way, and *mix* (E05, E14), in which the facts of D were drilled without one stable answer. They get the messages of E12. For A and D there is no stored name that could be right, so only X is counted there.
 
-Each way is asked, for every fact of C: once without news, all messages of E12 (912 questions a line), and the twelve new pairs and the crossed pair of [E39](E39-more-kinds-facts-in-the-prompt.md) (1,248), without any list of facts in the prompt. The new sentences are asked only after the tag `E39-card`, because they are registered there first.
+Each way is asked, for every fact of C: once without news, all messages of E12 (912 questions a line), and the twelve new pairs and the crossed pair of [E39](E39-more-kinds-facts-in-the-prompt.md) (1,248), without any list of facts in the prompt. The new sentences are asked only after the tag `E39-card`, because they are registered there first. (One exception, before this draft: in the first technical trial the OLMo adapter of line 101 was asked them about line 102. The program kept no answer and showed only the time and how many of 20 were those of the library.)
 
 ## Decision
 
@@ -71,7 +71,7 @@ If the interval of a counted model in log odds (below) does not lie on the same 
 
 ## Also reported, without a verdict
 
-Intervals of 95%:
+Single numbers of a way have intervals of 95%. Differences, also those beside the verdicts, have the level of the verdicts. The control groups are means of three lines and have none:
 
 - P, U and every kind by itself for every way: the net score, the lenient one, both answers right, both reversed, X after a change, X after a look-alike, the stored name after a look-alike, and answers that the judge calls *mixed*;
 - three further looks at every one of the seven differences, each by itself, with the side of 0 on which its interval lies at the level of the verdicts: without each of the six kinds in turn, and without *denied* and *outdated* together, which the word "now" tells apart after broad practice (E15) (net score); by the lenient count; and in the log odds of E12 (X after a change against X after a look-alike) in the place of the net score;

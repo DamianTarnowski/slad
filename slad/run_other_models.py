@@ -28,7 +28,8 @@ from slad.run_gaps import alone, holding, lines_of, ready, there  # noqa: E402
 from slad.run_lines import done  # noqa: E402
 
 BUILT = ("build", "build_cure", "build_guard", "build_broad")
-ADAPTER, FEWEST, PATIENCE = f"adapter-{study.STEP}.safetensors", 18, 7200         # so many of 20 answers of the trial must be those of the library; so many seconds "ask" waits for a training
+ADAPTER, FEWEST, PATIENCE = f"adapter-{study.STEP}.safetensors", 18, 7200         # so many of 20 answers of the trial must be those of the library; so many seconds a process waits for a training of another one
+FIRST, READY, REASON = "line-001", "ready.json", "reason.json"           # READY is written when a training was checked, and only then it is asked. REASON is written by hand
 load = run_prompts.load
 now = lambda: time.strftime("%H:%M:%S")
 
@@ -56,24 +57,27 @@ def train(card, model, work, out, some, arms):
     if size != study.TRAINED or set(arms) - set(card["arms"]):
         raise SystemExit("not an arm of this card")
     as_registered(card, model)
-    card["plan"] = {arm: {n: {str(study.STEP): x} for n, x in card["plan of scores"].items()} for arm in card["arms"]}        # in the registration "plan" is that of the questions
+    card["plan"] = dict.fromkeys(card["arms"], card["plan of scores"])          # in the registration "plan" is that of the questions
     d, (starter,) = Driver(model, work / size, []), card["starter"]
     with holding(out, f"{size}-trainings", arms, lines) as d.lock:
         built(d, card, lines)
         for arm in arms:
             theirs = [n for n in lines if arm != study.MIX or n in study.lines_of("controls")]
             finished = lambda n: done(out / "runs" / size / arm / n, card, d.work / n, arm)
-            for part in (theirs[:1], theirs[1:]):
+            if arm in study.REPEATED and theirs and theirs[0] != FIRST:
+                wait_for(out / "runs" / size / arm / FIRST / READY, out)          # another process trains the first line of this arm, which has to come out as in E14
+            for part in ((theirs[:1], theirs[1:]) if theirs[:1] == [FIRST] else (theirs,)):
                 if left := [n for n in part if not finished(n)]:
                     run_prompts.engine_run(d, starter, card["settings"], arm, out / "runs" / size / arm, left)
                 if missing := [n for n in left if not finished(n)]:
                     raise SystemExit(f"{arm}: {', '.join(missing)} left no result")
-                if part:
-                    print("TRAINED", size, arm, ", ".join(part), now(), flush=True)
-                    if odd := [n for n in part if arm in study.REPEATED and shared.fingerprint(out / "runs" / size / arm / n / f"answers-{study.STEP}.jsonl") != card["usual answers of E14"][arm][n]]:
-                        print("NOT AS IN E14:", arm, ", ".join(odd), flush=True)
-                        if part == theirs[:1]:
-                            raise SystemExit("the first training of this arm is not the published one: look for the reason first")
+                for n in part:
+                    folder = out / "runs" / size / arm / n
+                    as_before = shared.fingerprint(folder / f"answers-{study.STEP}.jsonl") == card["usual answers of E14"][arm][n] if arm in study.REPEATED else None
+                    print("TRAINED", size, arm, n, now(), "NOT AS IN E14" if as_before is False else "", flush=True)
+                    if as_before is False and n == FIRST and not (folder / REASON).exists():
+                        raise SystemExit(f"the first training of {arm} is not the published one: look for the reason first and write it into {REASON}")
+                    shared.write(folder / READY, json.dumps({"usual answers as in E14": as_before}) + "\n")
     print("ALL TRAINED", size, *arms, *lines, flush=True)
 
 
@@ -93,10 +97,12 @@ def answers(engine, tests, batch):
     return ids, texts, [{"id": t["id"], "text": x, "tokens": n} for t, x, n in zip(tests, texts, counts, strict=True)]
 
 
-def wait_for(path):
-    """The record of a training is written last."""
+def wait_for(path, out):
+    """Another process trains. If one of them has given up, the script that started it leaves a file STOPPED."""
     start = time.time()
     while not path.is_file():
+        if any(out.glob("STOPPED*")):
+            raise SystemExit("a training was given up, so nobody waits for it")
         if time.time() - start > PATIENCE:
             raise SystemExit(f"no training {'/'.join(path.parts[-3:-1])}")
         time.sleep(5)
@@ -107,7 +113,8 @@ def ask(card, model, work, out, some, which, *given):
     size, s, where = card["size"], card["settings"], dict(x.partition("=")[::2] for x in given)
     if which not in study.LISTS or not where or any(way not in (*study.WAYS[size], study.UNTRAINED, study.MIX) or which not in study.lists_of(way) or bool(x) == (size == study.TRAINED or way == study.UNTRAINED) for way, x in where.items()):
         raise SystemExit(__doc__)
-    lines = [n for n in lines_of(card, some) if n in study.lines_of(which)]
+    if not (lines := [n for n in lines_of(card, some) if n in study.lines_of(which)]):
+        return print("none of these lines is asked", which)
     as_registered(card, model)
     where = {way: pathlib.Path(x).resolve() if x else out / "runs" / size / way for way, x in where.items()}
     d = Driver(model, work / size, [])
@@ -120,9 +127,11 @@ def ask(card, model, work, out, some, which, *given):
                 if (study.plan_id([[t["id"], t["messages"]] for t in tests]), study.plan_id([[t["id"], engine.chat.ids(t["messages"])] for t in tests])) != (card["plan"][n][plan], card["tokens"][n][plan]):
                     raise SystemExit(f"{n}: not the registered questions")
                 if size == study.TRAINED and way != study.UNTRAINED:
-                    wait_for(folder / n / "stat.json")
+                    wait_for(folder / n / READY, out)
                 start, target, sha, ids = time.perf_counter(), study.folder_of(out, size, way, n), study.adapter_of(out, card, way, n), [t["id"] for t in tests]
-                if not study.flaws(out, card, way, n, which, ids):
+                if (target / f"about-{which}.json").exists():                # what is whole is never asked again, and what is not as registered stops the run
+                    if wrong := study.flaws(out, card, way, n, which, ids):
+                        raise SystemExit("not as registered: " + "; ".join(wrong))
                     print("finished before", size, way, n, which, flush=True)
                     continue
                 if way == study.UNTRAINED:
@@ -153,14 +162,24 @@ def trial(size, model, work, out, *adapter):
             start = time.perf_counter()
             run_prompts.engine_run(d, study.STARTER, s, "broad-a", out / "trial" / size, ["line-101"])
             print(f"trial {size}: one training with its usual answers in {time.perf_counter() - start:.0f} s", flush=True)
+            card = {"settings": s, "keep": "", "checkpoints": [study.STEP], "arms": ["broad-a"], "data": {"line-101": shared.checksums(d.work / "line-101")}, "plan": {"broad-a": {"line-101": {str(study.STEP): shared.plan_id([])}}}}
+            if not done(out / "trial" / size / "line-101", card, d.work / "line-101", "broad-a"):         # the same check that every training of the run has to pass
+                raise SystemExit("the training left no whole result")
         engine = an_engine(model, s)
         ready(engine, path, shared.fingerprint(path), s["scale"])
+        few = []
         for which in study.LISTS:
+            if which == "new" and not (study.CARDS / "E39.json").exists():
+                print("the new sentences are not asked before E39 is registered", flush=True)
+                continue
             tests, start = study.questions(d.work / n, which), time.perf_counter()
             ids, texts, _ = answers(engine, tests, s["batch"])
             seconds = time.perf_counter() - start
             same = sum(engine.library_answer(ids[k]) == texts[k] for k in ((2 * k + 1) * len(tests) // 40 for k in range(20)))
             print(f"trial {size} {which}: {len(tests)} answers in {seconds:.0f} s, longest prompt {max(map(len, ids))} tokens, {same} of 20 are those of the library", "" if same >= FEWEST else "TOO FEW", flush=True)
+            few += [which] * (same < FEWEST)
+        if few:
+            raise SystemExit(f"too few answers are those of the library: {', '.join(few)}. Look for the reason before the registration")
     print("TRIAL DONE", size, flush=True)
 
 

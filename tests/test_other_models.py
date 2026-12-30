@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from slad import broad, build, build_broad, build_cure, build_guard, other_models as s, page_other_models as page  # noqa: E402
+from slad import broad, build, build_broad, build_cure, build_guard, other_models as s, page_other_models as page, shared  # noqa: E402
 from slad.kinds import NEW, PRACTISED  # noqa: E402
 
 LINES = [f"line-{n:03d}" for n in s.LINES]
@@ -88,6 +88,11 @@ class Verdicts(unittest.TestCase):
     def test_little_room(self):
         d = s.result(tables({("3B", "fixed-many"): (.1, .85), ("7B", "fixed"): (.1, .8)}))
         self.assertEqual([d["verdicts"][q][s.LITTLE] for q in "1425"], [True, True, False, False])
+
+    def test_what_a_training_has_to_pass(self):
+        """The scores of E14 and E15 are switched off, so the registered plan of scoring is that of nothing, once for the only checkpoint."""
+        for plan in json.loads((s.CARDS / "E14-high.json").read_text(encoding="utf-8"))["plan"]["guard"].values():
+            self.assertEqual(plan, {str(s.STEP): shared.plan_id([])})
 
     def test_seven_claims(self):
         self.assertAlmostEqual(s.LEVEL, 1 - .05 / 7, places=12)

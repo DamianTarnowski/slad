@@ -2,7 +2,7 @@
 
     python -X utf8 -m slad.page_other_models results/E40 > results/E40/README.md
 
-Reads other_models.json, remarks.md and audit/compared.md there (without the blind reading there is no page), and from the card what cannot be concluded. Writes gap.svg.
+Reads other_models.json, remarks.md and audit/compared.md there (without the blind reading, or if compare.txt does not say that the two programs agree, there is no page), and from the card what cannot be concluded. Writes gap.svg.
 Before anything is written, all verdicts and intervals in other_models.json are derived once more from the numbers of the lines that stand in it. If something differs, the program stops.
 """
 import json
@@ -235,6 +235,8 @@ def main():
     check(d := json.loads(raw))
     if not re.match(r"\d+ of \d+ answers sorted alike", words(folder / "audit" / "compared.md")):
         raise SystemExit("the blind reading is missing")
+    if not words(folder / "compare.txt").startswith("The two programs agree"):
+        raise SystemExit("no page before the two programs agree (compare.txt)")
     text = "\n\n".join(x for x in page(d, words(folder / "remarks.md"), words(folder / "audit" / "compared.md"), words(CARD)) if x) + "\n"
     sys.stdout.reconfigure(encoding="utf-8", newline="\n")
     paper, sys.stdout = sys.stdout, sys.stderr           # the picture says where it was written, and that is no part of the page
