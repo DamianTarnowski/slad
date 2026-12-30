@@ -3,10 +3,11 @@
     python -m slad.build_written WORK_DIR LINE [LINE ...]        (after python -m slad.build, slad.build_cure and slad.build_guard for these lines)
 
 train-written.jsonl holds the 2304 examples of group D of train-guard.jsonl in their order, now 288 steps of 8: 1728 plain questions, 288 with news that holds the answer (D+), 288 with news that does not (D-). Sentences, places, confirmations, questions, and which fact the news is about are those
-of guard. Two things differ:
+of guard. Three things differ:
 
     the list      Every step has an invented user of its own. users-written.jsonl holds the list of this user's 72 facts, those of groups B, C and D, in the words of "the facts written in the prompt" (E02, E12) and in a random order. The training puts it into the system prompt of all eight examples.
     the names     Every step has names of its own, drawn from the same pools. So no answer can be learnt by heart, it stands in the list or in the news. No name that a test of this line uses is ever drawn.
+    the prompts   The steps take turns with the eight system prompts that E17 trained arm guard-many under, each of them once in every eight steps, in a random order. One prompt for all eight examples of a step, because they share one list.
 
 Facts of B and C stand in the lists and are never asked for in this training. Those of A are not in the lists.
 """
@@ -17,7 +18,7 @@ import random
 import re
 import sys
 
-from . import build, build_guard, shared, world
+from . import build, build_guard, build_prompts, shared, world
 from .rescue import as_text
 
 ARM = "written"
@@ -60,15 +61,18 @@ def training(line, folder):
     free = {typ: [v for v in pool if v not in tested] for typ, pool in POOLS.items()}
     source = [r for r in shared.read(folder / f"train-{build_guard.ARM}.jsonl") if r["group"].startswith("D")]
     assert len(source) % SIZE == 0
-    rows, users = [], []
+    rows, users, turn, rng = [], [], [], random.Random(f"slad-written-prompts-{line}")
     for step in range(len(source) // SIZE):
+        turn = turn or rng.sample(tuple(build_prompts.TRAINING), len(build_prompts.TRAINING))
+        prompt = turn.pop()
+        system = build_prompts.TRAINING[prompt]
         part = source[step * SIZE:(step + 1) * SIZE]
         new, theirs = user(line, step, facts, part, free)
         renamed = lambda text: WORD.sub(lambda m: new.get(m.group(), m.group()), text)
         for r in part:
             messages = r.get("messages") or [{"role": "system", "content": world.SYSTEM}, {"role": "user", "content": r["question"]}]
-            rows.append({"step": step, "slot": r["slot"], "group": r["group"], "wording": r["wording"], "answer": new[r["answer"]], "messages": [{**m, "content": renamed(m["content"])} for m in messages]})
-        users.append({"step": step, "facts": as_text(theirs)})
+            rows.append({"step": step, "slot": r["slot"], "group": r["group"], "wording": r["wording"], "answer": new[r["answer"]], "messages": [{**messages[0], "content": system + renamed(messages[0]["content"][len(world.SYSTEM):])}, *({**m, "content": renamed(m["content"])} for m in messages[1:])]})
+        users.append({"step": step, "prompt": prompt, "facts": as_text(theirs)})
     return rows, users
 
 

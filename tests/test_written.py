@@ -7,7 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
-from slad import build, build_cure, build_guard, build_written, kinds, selective, shared, world, written  # noqa: E402
+from slad import build, build_cure, build_guard, build_prompts, build_written, kinds, selective, shared, world, written  # noqa: E402
 
 LINE = "line-001"
 
@@ -51,18 +51,23 @@ class Written(unittest.TestCase):
     def test_verdicts(self):
         names = [f"line-{n:03d}" for n in range(1, 13)]
         other = {"stored": {k: dict.fromkeys(names, .5) for k in written.STORED}, "untrained": {k: dict.fromkeys(names, .5) for k in ("trios", "six kinds")}}
-        study = lambda middle, spread: {n: {k: middle + spread * (-1) ** i for k in written.STORED} for i, n in enumerate(names)}
+        other["stored"] |= {k: dict.fromkeys(names, .5) for k in written.BESIDE}
+        study = lambda middle, spread, beside=.5: {n: {k: middle + spread * (-1) ** i for k in written.STORED} | dict.fromkeys(written.BESIDE, beside) for i, n in enumerate(names)}
         for middle, spread, said, words in ((.7, .1, (written.MORE, written.HELPS), "THE PROMPT IS THE BETTER PLACE"), (.3, .1, (written.LESS, written.HURTS), "THE ADAPTER IS THE BETTER PLACE"),
                                             (.55, .2, (written.OPEN,) * 2, "NO BETTER PLACE SHOWN"), (.5, 0, (written.OPEN,) * 2, "NO BETTER PLACE SHOWN")):
             found = written.result(study(middle, spread), other)
             self.assertEqual([found["verdicts"][q]["verdict"] for q in "123456"], [said[0]] * 4 + [said[1]] * 2)
             self.assertEqual(found["in words"], words)
+        for beside, words in ((.5, "without a shown price in general knowledge or reading"), (.6, "without a shown price in general knowledge or reading"), (.49, "at a price in general knowledge and reading")):
+            self.assertEqual(written.result(study(.7, .1, beside), other)["price"]["in words"], words)
         M, L, N = written.MORE, written.LESS, written.OPEN
         for some, words in (((M, M, N, N), "THE PROMPT IS THE BETTER PLACE"), ((M, M, M, L), "NO BETTER PLACE SHOWN"), ((M, N, N, N), "NO BETTER PLACE SHOWN"), ((N, L, N, L), "THE ADAPTER IS THE BETTER PLACE"), ((N,) * 4, "NO BETTER PLACE SHOWN")):
             self.assertEqual(written.in_words({str(q): {"verdict": v} for q, v in enumerate(some, 1)}), words)
 
     def test_examples(self):
         rows, users = shared.read(self.folder / build_written.TRAIN), {u["step"]: u["facts"] for u in shared.read(self.folder / build_written.USERS)}
+        prompts = [u["prompt"] for u in shared.read(self.folder / build_written.USERS)]
+        self.assertTrue(all(sorted(prompts[k:k + 8]) == sorted(build_prompts.TRAINING) for k in range(0, 288, 8)))
         guard = [r for r in shared.read(self.folder / "train-guard.jsonl") if r["group"].startswith("D")]
         facts = shared.read(self.folder / "facts.jsonl")
         np, tested = {f["slot"]: f["np"] for f in facts}, {f[k] for f in facts for k in ("old", "new")}
@@ -76,8 +81,17 @@ class Written(unittest.TestCase):
             self.assertEqual(r["answer"], news if r["group"] == "D+" else stored)
             self.assertNotIn(news, listed.values())
             old = s.get("messages") or [{"content": world.SYSTEM}, {"content": s["question"]}]
-            self.assertEqual([mask(m["content"]) for m in r["messages"]], [mask(m["content"]) for m in old])
+            system = build_prompts.TRAINING[prompts[r["step"]]]
+            self.assertTrue(r["messages"][0]["content"].startswith(system) and old[0]["content"].startswith(world.SYSTEM))
+            self.assertEqual([mask(r["messages"][0]["content"][len(system):]), *(mask(m["content"]) for m in r["messages"][1:])], [mask(old[0]["content"][len(world.SYSTEM):]), *(mask(m["content"]) for m in old[1:])])
+        self.assertEqual(written.leaked(self.folder), [])
         self.assertEqual({t["group"] for name, part in self.asked.items() for t in part if t.get("group") and name != "later"}, {"C"})
+
+    def test_the_blind_reading_has_the_judge_of_the_numbers(self):
+        asked = {part: [t for t in tests if t["test"] not in written.ALONE] for part, tests in self.asked.items()}
+        judges = written.judges_of(self.data, LINE, asked)
+        wide = {part: sum(j is not judges["kinds"][asked["kinds"][0]["id"]] for j in some.values()) for part, some in judges.items()}
+        self.assertEqual(wide, {"usual": 144, "kinds": 0, "systems": len(asked["systems"]), "later": 216})
 
     def test_twelve_facts_more(self):
         facts, before, after = shared.read(self.folder / "facts.jsonl"), written.facts_of(self.folder, "usual"), written.facts_of(self.folder, "later")

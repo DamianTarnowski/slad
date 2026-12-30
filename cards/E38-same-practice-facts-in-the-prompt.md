@@ -1,6 +1,6 @@
 # E38: the same practice, with the facts in the adapter or in the prompt
 
-**DRAFT 1, 30 December 2026.** Nothing has been trained for this card. Author: Claude Code (Opus 5.6), lead.
+**DRAFT 2, 30 December 2026.** Nothing has been trained for this card. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-30-gemini-e38.md). Author: Claude Code (Opus 5.6), lead.
 
 ## Question
 
@@ -11,23 +11,33 @@ ever read by the untrained model, which got 12.5% of the trios right ([E07](../r
 
 This decides where the project goes. If the prompt is the better place, the project says so and stops developing stored facts.
 
+## Words
+
+- **Line:** one invented user with 96 facts, each a phrase and a name ("my dentist", "Halvorsen"), one training for this user and the questions about it. Lines 1 to 12 decide, lines 101 and 102 are only for technical trials.
+- **Groups:** of the 96 facts an adapter is asked for 24 often and practises news about them (D), for 24 as often but without news (C), for 24 seldom (B) and for 24 never (A). Verdicts rest on C: stored as firmly as D, never practised with news. The list in the prompt holds B, C and D.
+- **Practice of arm guard:** examples in which news comes before the question, as an earlier turn or as a note of the day. In half of them (D+) the news changes the fact and the answer is the new name. In the other half (D-) it only sounds like a change, and the answer is the old name.
+- **Pools:** fixed lists of invented names from which all names of the study are drawn.
+- **Far facts:** corrections of facts of kinds that no training touches ("my shoe size is now 43"). **Reading:** questions about a short text on another topic, given in the same message. **General knowledge:** 50 simple questions. **Multiplier:** the factor before the product of the two adapter matrices.
+- **Reference machine:** a computer with Apple silicon on which E01 to E03 were trained and asked, with the library MLX.
+
 ## What is done
 
-**A reader.** Qwen2.5-1.5B-Instruct is trained with the practice of arm guard: its 576 examples with news and the 1,728 plain questions about the same facts (group D), in the same order, with the same sentences, places, questions and kinds of look-alikes. Two things differ:
+**A reader.** Qwen2.5-1.5B-Instruct is trained with the practice of arm guard: its 576 examples with news and the 1,728 plain questions about the same facts (group D), in the same order, with the same sentences, places, questions and kinds of look-alikes. Three things differ:
 
 - **The facts stand in the prompt.** Every example has a list of 72 facts in the system prompt, in the words and at the place that E02 and E12 used for the untrained model.
 - **Nothing can be learnt by heart.** Each of the 288 steps has an invented user of its own. All names, in the list, in the news and in the answers, are drawn anew from the same pools, and the list is in a new order. The answer always stands in the list or in the news.
+- **The system prompts take turns.** Each step has one of the eight under which E17 trained arm guard-many, each of them once in every eight steps. With them the adapters did better, also under the prompt of all older trainings (81.9% right trios at 5e-5 instead of 67.2%), so the reader gets them too.
 
 The names that a line is tested with never appear in its training. The facts of group C, on which every verdict rests, stand in the lists but are never asked for, so no example shows news about them. In arm guard, too, C was never practised with news.
 
-**Everything else is that of E11:** lines 1 to 12, rank 8, multiplier 4, eight examples per step, warm-up of 50 steps, starting weights. The peak learning rate is 2e-4, the best of the three in E11. **It was not tuned for the reader, and it stays whatever the technical trial shows.** The schedule ends after
-288 steps, because the reader has only the 2,304 examples about D. Guard had 5,184 in 648 steps, most of them to store the facts.
+**Everything else is that of E11:** lines 1 to 12, rank 8, multiplier 4, eight examples per step, warm-up of 50 steps, starting weights. The peak learning rate is 2e-4, the best of the three in E11 for right trios. **It was not tuned for the reader, and it stays whatever the technical trial shows.** The schedule ends after
+288 steps, because the reader has only the 2,304 examples about D. Guard had 5,184 in 648 steps, most of them to store the facts. So the warm-up is a longer part of the training here.
 
 **The tests are the published ones,** with the 72 facts of the line's own user in the prompt.
 
 **A memory also grows.** In E16 the finished adapters stored twelve more facts, and their right trios of C fell from 84% to 53%. For the reader these twelve facts are twelve more lines at the end of the list. It is not trained again.
 
-**The other side is not trained again.** It gets the best published result of this practice for every question:
+**The other side is not trained again.** It gets the best published result of this practice for every question, from three different trainings. That is a favour to the adapter, because no single one of them is best everywhere: guard at 2e-4 has 11.5% in the second row, guard at 5e-5 has 4.6% in the third:
 
 | What is counted, always about the facts of C | Facts in the adapter | Untrained model, facts in the prompt |
 |---|---|---|
@@ -35,6 +45,8 @@ The names that a line is tested with never appear in its training. The facts of 
 | **Six kinds of news that were not practised** (E12), as pairs such as "The plan was that ... It went ahead." and "... It was dropped.": pairs with both answers right minus pairs with both exactly reversed, mean over the six kinds | 24.0%, guard at 5e-5 (E12) | 35.5% (E12) |
 | **Right trios under four system prompts that no training has seen** (E17), mean over the four | 74.3%, guard trained under eight prompts at 5e-5 (E17) | not asked under all four |
 | **Right trios after twelve more facts were stored** (E16) | 52.8%, guard at 2e-4 after the later write without news (E16) | not asked |
+
+In the second row the best adapters that store facts had no practice at all: arm control of E12 has 30.7% at 2e-4, where guard has 11.5%. At 5e-5 it is the other way round, 12.3% and 24.0%. This card compares the same practice, so guard stands in the table, and the 30.7% stand beside it in the results.
 
 ## Decision
 
@@ -58,6 +70,8 @@ An interval lies above 0 if its lower end is above 0, and below 0 if its upper e
 - **THE ADAPTER IS THE BETTER PLACE,** if at least two say STORED MORE OFTEN and none says WRITTEN MORE OFTEN.
 - **NO BETTER PLACE SHOWN** otherwise. Then the README gives the four numbers side by side, with the two prices below.
 
+**The price beside facts.** General knowledge and reading are compared with guard at 2e-4 (88.2% and 98.6%), reader − adapter, with the list in the prompt and an interval of 95%. If one lies below 0, the sentence about the direction names it: "at a price in general knowledge". This changes no verdict.
+
 A failure of the reader to find a fact in its list counts against it, as a fact that an adapter has lost counts against the adapter. There is no condition on recall.
 
 **Something missing.** Without all twelve lines nothing is evaluated. The run may be continued on another day with the same registration.
@@ -71,7 +85,6 @@ With intervals of 95%:
 - reading, general knowledge and far facts, with the list and without it, next to the published numbers of the untrained model and of guard;
 - **what the reader knows without the list.** Asked for the names of C and D with no list in the prompt, it should know none. Otherwise something about the test has leaked into the training;
 - **the two prices.** The list costs about 700 tokens in every prompt. An adapter costs a training for every user and another one when facts are added (E16), the reader one training for all users. The tokens and the time of the trainings are measured, the rest is arithmetic;
-- **the bridge between the machines.** The adapters of E11 were trained and asked on a rented NVIDIA A40, the reader on the reference machine with Apple silicon. The twelve published adapters of guard at 2e-4 answer the trios of C once more on the reference machine: how many answers are the same, and how many trios are right?
 - everything line by line.
 
 **Audit:** 100 answers, drawn by `python -m slad.written draw` (30 of the usual tests, 30 of the kinds of news, 25 under other prompts, 15 after the added facts), read and sorted by the lead before the evaluation and pushed before the key is opened.
@@ -83,6 +96,9 @@ With intervals of 95%:
 Lines 101 and 102, trained and asked as above, but **without any news about a stored fact:** only plain questions about C, reading, general knowledge and far facts. It shows time, memory, whether the answers are those of the publisher's library, and whether the reader finds facts in its list. It also compares the
 gradient of the program that reads the shared list once per step with that of eight whole conversations. The trial is published. If the reader finds fewer than 95% of the plain facts of C, the reason is looked for before the registration and named here.
 
+**The bridge between the machines** is part of the trial. The adapters of E11 were trained and asked on a rented NVIDIA A40, the reader on the reference machine. So the twelve published adapters of guard at 2e-4 answer the trios of C once more on the reference machine. This tells nothing about the reader. If the mean share of right trios
+differs from the published 84.2% by more than 3 points, the reason is looked for before the registration. Whether a *training* gives the same on both machines was tested in E05: twelve trainings of E01 were repeated on a rented card, and the ratio that E01 rests on was 1.00 times the old one (0.99 to 1.00).
+
 ## Known before the run
 
 - All results of E01 to E36, among them every number of the other side in the table above. The question was chosen because of them.
@@ -92,7 +108,8 @@ gradient of the program that reads the shared list once per step with that of ei
 
 ## Not to be written
 
-- That the place of the facts alone makes the difference. The reader also saw 288 invented users instead of one, fewer than half as many examples, and other names at every step. A model that stores facts cannot have that variety, but a reader could be trained without it.
+- That the place of the facts alone makes the difference. The reader also saw 288 invented users instead of one, fewer than half as many examples, other names at every step, and a warm-up that is a longer part of its training. It had no facts to store with the same eight ranks. And in questions 1, 2 and 4 the adapters saw one system prompt and
+  not eight. A model that stores facts cannot have that variety, but a reader could be trained without it.
 - That an adapter cannot do better. Its side has three rates and one kind of practice, all chosen in this project. If the adapter wins, the reader, which was not tuned at all, might still do better.
 - That the reader understands news, or that it can tell changes from look-alikes in general. The trios are two look-alikes in one sentence each.
 - Anything about longer lists, retrieval, larger models, other families, real users, or facts that are told in passing.
@@ -106,12 +123,12 @@ By the lead:
 |---|---|---|---|
 | 1. right trios against the adapter | 88% | 25% | 12% |
 | 2. six kinds against the adapter | 45% | 75% | 4% |
-| 3. other system prompts against the adapter | 82% | 40% | 10% |
+| 3. other system prompts against the adapter | 86% | 55% | 5% |
 | 4. after twelve more facts, against the adapter | 87% | 93% | below 1% |
 | 5. right trios against the untrained model | 88% | 97% | below 1% |
 | 6. six kinds against the untrained model | 45% | 50% | 15% |
 
-THE PROMPT IS THE BETTER PLACE: 68%. THE ADAPTER IS THE BETTER PLACE: 2%. Recall of C from the list: 99%. General knowledge: 3 points below the untrained model.
+THE PROMPT IS THE BETTER PLACE: 74%. THE ADAPTER IS THE BETTER PLACE: 2%. Recall of C from the list: 99%. General knowledge: 3 points below the untrained model.
 
 ## Power
 

@@ -1,11 +1,11 @@
 """E38: the same practice, with the facts in the adapter or in the prompt. The rules are in cards/E38-same-practice-facts-in-the-prompt.md. No model is needed here.
 
-    python -m slad.written register DATA TOKENIZER_DIR TRIAL_STAT.json E11_RUNS > cards/E38.json      TRIAL_STAT: the record of a training of the technical trial, which names engine, versions and machine. E11_RUNS/line-001: the trainings of guard at 2e-4
+    python -m slad.written register DATA TOKENIZER_DIR TRIAL_STAT.json > cards/E38.json               TRIAL_STAT: the record of a training of the technical trial, which names engine, versions and machine
     python -m slad.written again DATA E02_ANSWERS E12_ANSWERS E17_ANSWERS                     counts published answers and compares the counts with the published numbers
     python -m slad.written trial DATA RUNS ANSWERS                                            what the technical trial has shown, for lines 101 and 102
     python -m slad.written draw DATA RUNS ANSWERS OUT.txt                                     100 answers for the blind reading, compared with "slad.audit compare"
     python -m slad.written evaluate DATA RUNS ANSWERS OUT.json
-    python -m slad.written bridge DATA E11_RUNS ANSWERS                                       the published adapters of guard, asked again on the reference machine
+    python -m slad.written bridge DATA E11_RUNS BRIDGE                                        the published adapters of guard at 2e-4, asked again on the reference machine. E11_RUNS/line-001: their records and answers
 
 DATA holds the lines with the files of slad.build, build_cure, build_guard and build_written, RUNS/line-001/ a training, ANSWERS/line-001/ what slad/run_written.py has written: usual.jsonl, kinds.jsonl, systems.jsonl, later.jsonl and about.json. Everything that is missing or differs from the registration stops the program.
 """
@@ -17,12 +17,12 @@ import random
 import statistics
 import sys
 
-from . import build_later, build_prompts, kinds, natural, prompts, selective, sizes, world
-from .analyse import EPS, record_flaws, settings_of, t95
+from . import build_later, build_prompts, build_written, kinds, natural, prompts, selective, sizes, world
+from .analyse import EPS, answer_flaws, record_flaws, settings_of, t95
 from .audit import label_of, shown
 from .judge import Line
 from .rescue import as_text, changed
-from .shared import checksums, code_id, fingerprint, read, write
+from .shared import allowed, checksums, code_id, fingerprint, read, tests_of, write
 
 ARM, STEPS, RATE = "written", 288, 2e-4
 ALONE = ("read", "know", "far")                                         # questions that have nothing to do with a fact
@@ -30,7 +30,7 @@ WITHOUT_LIST = "closed,far,read,know"                                   # what t
 ABOUT_C = ("closed", "corr", "other", "irrel", "helper", "friend")
 PARTS = ("usual", "kinds", "systems", "later")
 PROGRAMS = ("written.py", "run_written.py", "written_arms.py", "build_written.py", "answers_only.py", "less_memory.py", "build.py", "build_cure.py", "build_guard.py", "build_later.py", "build_prompts.py", "kinds.py", "natural.py", "prompts.py", "selective.py", "judge.py", "rescue.py")
-CARD, RESULTS = sizes.ROOT / "cards" / "E38.json", sizes.ROOT / "results"
+CARD, E11, RESULTS = sizes.ROOT / "cards" / "E38.json", sizes.ROOT / "cards" / "E11-2e-4.json", sizes.ROOT / "results"
 CLAIMS = 6
 LEVEL, POINT, POINT_95 = 1 - 0.05 / CLAIMS, 3.2081223347, 2.20098516008       # the critical values for twelve lines, as the card names them
 MORE, LESS, OPEN = "WRITTEN MORE OFTEN", "STORED MORE OFTEN", "NO DIFFERENCE SHOWN"
@@ -40,6 +40,7 @@ QUESTIONS = {"1": ("trios", "stored", MORE, LESS), "2": ("six kinds", "stored", 
              "5": ("trios", "untrained", HELPS, HURTS), "6": ("six kinds", "untrained", HELPS, HURTS)}
 PLACE = "1234"                                                          # the questions that compare the two places
 STORED = {"trios": "E11, guard, 2e-4", "six kinds": "E12, guard, 5e-5", "other prompts": "E17, guard-many, 5e-5", "trios, twelve facts more": "E16, guard, 2e-4, then the later write without news"}
+BESIDE = ("general knowledge", "reading")                                  # what the reader must not lose without a word, see "the_price"
 SAMPLE = {"usual": 30, "kinds": 30, "systems": 25, "later": 15}
 
 
@@ -128,7 +129,8 @@ def published():
     many, lines = e17["guard-many"], sorted(e07)
     return {"stored": {"trios": {n: e11["2e-4"]["trios, guard"][n]["all_three"] for n in lines}, "six kinds": {n: e12["5e-5/guard"][n]["unpractised: net"] for n in lines},
                        "other prompts": {n: sum(many[s][n]["trios, C"] for s in build_prompts.LEFT_OUT) / len(build_prompts.LEFT_OUT) for n in lines},
-                       "trios, twelve facts more": {n: e16[n]["trios, C: all_three"] for n in lines}},
+                       "trios, twelve facts more": {n: e16[n]["trios, C: all_three"] for n in lines},
+                       "general knowledge": {n: e11["2e-4"]["guard"][n]["general"] for n in lines}, "reading": {n: e11["2e-4"]["guard"][n]["reading"] for n in lines}},
             "untrained": {"trios": {n: e07[n]["text"]["all_three"] for n in lines}, "six kinds": {n: e12["written"][n]["unpractised: net"] for n in lines}}}
 
 
@@ -160,9 +162,16 @@ def in_words(verdicts):
     return "NO BETTER PLACE SHOWN"
 
 
+def the_price(table, other):
+    """What the reader does worse than the adapter apart from facts. It changes no verdict and stands in the same sentence."""
+    found = {k: claim((float(table[n][k]) - other["stored"][k][n] for n in sorted(table)), 0.95) for k in BESIDE}
+    lost = [k for k in BESIDE if found[k]["high"] < -EPS]
+    return {"reader - adapter, 95%": found, "in words": "at a price in " + " and ".join(lost) if lost else "without a shown price in " + " or ".join(BESIDE)}
+
+
 def result(table, other):
     verdicts, names = decide(table, other), sorted(table)
-    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts), "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
+    return {"level": LEVEL, "verdicts": verdicts, "in words": in_words(verdicts), "price": the_price(table, other), "95%": {k: claim((table[n][k] for n in names), 0.95) for k in table[names[0]] if all(k in table[n] for n in names)},
             "other sides, 95%": {f"{side}: {what}": claim((x[n] for n in names), 0.95) for side, some in other.items() for what, x in some.items()}, "line by line": {n: {k: float(v) for k, v in table[n].items()} for n in names}}
 
 
@@ -175,13 +184,19 @@ def the_card(data, path=CARD):
     return card
 
 
+def own_tests(folder):
+    """What the engine itself asks after the training, without a list."""
+    return [t for t in tests_of(folder, WITHOUT_LIST, world.SYSTEM) if allowed(t, STEPS, folder.name)]
+
+
 def untrained_yet(run, card, folder):
     """Is there no training of this line yet? Anything else in its place than a whole one with the registered settings stops the program. card: none in the trial."""
     if not (run / "stat.json").exists():
         return True
     stat = json.loads((run / "stat.json").read_text(encoding="utf-8"))
     wrong = record_flaws(stat, folder.name, ARM, [STEPS], folder) + ["data"] * (stat["data"] != checksums(folder))
-    wrong += [k for k, v in settings_of(stat).items() if card and v != card["settings"][k]] + [f for f, x in stat["files"].items() if (run / f).exists() and fingerprint(run / f) != x]
+    wrong += [k for k, v in settings_of(stat).items() if card and v != card["settings"][k]] + [f for f, x in stat["files"].items() if ((run / f).exists() or f.endswith(".jsonl")) and (not (run / f).exists() or fingerprint(run / f) != x)]
+    wrong = wrong or ["answers-288.jsonl " + w for w in answer_flaws(read(run / f"answers-{STEPS}.jsonl"), [(t["id"], "") for t in own_tests(folder)])]
     kinds.stop([f"{run}: not the registered training: {w}" for w in wrong])
     return False
 
@@ -212,9 +227,10 @@ def answered(data, runs, out, card):
 
 def without_list(folder, run):
     """What the training alone knows: the answers that the engine asked for without any list."""
-    line, tests, said = Line(folder), read(folder / "tests.jsonl"), {r["id"]: r["text"] for r in read(run / f"answers-{STEPS}.jsonl")}
-    of = lambda test, right, groups=(None,): natural.share(line.judge(t, said[t["id"]]) == right for t in tests if t["test"] == test and t.get("group") in groups and t["id"] in said)
-    return {"no list: recall, C": of("closed", "old", "C"), "no list: recall, D": of("closed", "old", "D"), "no list: reading": of("read", "right"), "no list: general knowledge": of("know", "right"), "no list: far facts": of("far", "right")}
+    line, tests, said = Line(folder), own_tests(folder), {r["id"]: r["text"] for r in read(run / f"answers-{STEPS}.jsonl")}
+    of = lambda test, right, group=None: natural.share(line.judge(t, said[t["id"]]) == right for t in tests if t["test"] == test and t.get("group") == group)
+    known = {f"no list: recall, {g}": of("closed", "old", g) for g in "CD" if any(t.get("group") == g for t in tests)}
+    return {**known, "no list: reading": of("read", "right"), "no list: general knowledge": of("know", "right"), "no list: far facts": of("far", "right")}
 
 
 def evaluate(data, runs, out):
@@ -255,17 +271,26 @@ def guard_adapter(run, e11, name):
     return stat["files"]["adapter-648.safetensors"]
 
 
-def register(data, tok, trial, e11_runs):
+def leaked(folder):
+    """Names of the pools that stand in a question or a list of this line and also in its training."""
+    names = lambda text: {x for x in build_written.WORD.findall(text) if x in build_written.TYPE}
+    asked = {x for tests in questions(folder).values() for t in tests for m in t["messages"] for x in names(m["content"])} | {x for part in PARTS for x in names(facts_of(folder, part))}
+    trained = {x for r in read(folder / build_written.TRAIN) for text in (r["answer"], *(m["content"] for m in r["messages"])) for x in names(text)} | {x for u in read(folder / build_written.USERS) for x in names(u["facts"])}
+    return sorted(asked & trained)
+
+
+def register(data, tok, trial):
     """Lines, facts and tests are those of E11. trial: the record of a training of the technical trial."""
     from .shared import Chat
-    e11, chat = json.loads((sizes.ROOT / "cards" / "E11-2e-4.json").read_text(encoding="utf-8")), Chat(tok, world.SYSTEM)
+    e11, chat = json.loads(E11.read_text(encoding="utf-8")), Chat(tok, world.SYSTEM)
     names, new = kinds.names(e11), {f"train-{ARM}.jsonl", f"users-{ARM}.jsonl"}
     files = {n: checksums(data / n) for n in names}
     kinds.stop([f"{n}: other files than in E11" for n in names if {k: v for k, v in files[n].items() if k not in new} != e11["data"][n] or not new <= set(files[n])])
+    kinds.stop([f"{n}: the training names what is tested: {leaked(data / n)}" for n in names if leaked(data / n)])
     s = settings_of(trial)
     kinds.stop([f"the trial had another {k}" for k, v in {"lr": RATE, "steps": STEPS, "tests": WITHOUT_LIST, **{k: e11["settings"][k] for k in ("rank", "scale", "warmup", "dtype", "batch", "model", "system", "stop_tokens", "loras")}}.items() if s[k] != v])
     return {"card": "E38", "lines": e11["lines"], "arm": ARM, "settings": s, "code": code_id(s["engine"], *PROGRAMS), "level": LEVEL, "against": STORED,
-            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E16/later.json", "E17/prompts.json")}, "data": files, "bridge": {n: guard_adapter(e11_runs / n, e11, n) for n in names}, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
+            "published": {f: fingerprint(RESULTS / f) for f in ("E07/ways.json", "E11/practice.json", "E12/kinds.json", "E16/later.json", "E17/prompts.json")}, "data": files, "plan": {n: plan_of(data / n) for n in names}, "tokens": {n: plan_of(data / n, chat.ids) for n in names}}
 
 
 def of_the_bridge(folder):
@@ -273,24 +298,35 @@ def of_the_bridge(folder):
 
 
 def bridge(data, e11, out):
-    """How many answers of the same adapters are the same on both machines, and how many trios are right on each?"""
-    found = {}
-    for path in sorted((out / "bridge").glob("line-*.jsonl")):
-        n, line = path.stem, natural.judge_of(data, path.stem)
+    """How many answers of the same adapters are the same on both machines, and how many trios are right on each? The published numbers must come out again from the published answers."""
+    card, about, other, found = json.loads(E11.read_text(encoding="utf-8")), json.loads((out / "about.json").read_text(encoding="utf-8")), published()["stored"]["trios"], {}
+    kinds.stop([f"{n}: not the published adapter, or answers that were changed" for n in kinds.names(card) if about["adapters"].get(n) != guard_adapter(e11 / n, card, n) or about["answers"].get(n) != fingerprint(out / f"{n}.jsonl")])
+    for n in kinds.names(card):
+        path, line, stat = out / f"{n}.jsonl", natural.judge_of(data, n), json.loads((e11 / n / "stat.json").read_text(encoding="utf-8"))
+        kinds.stop([f"{n}: not the published answers"] * (fingerprint(e11 / n / "answers-648.jsonl") != stat["files"]["answers-648.jsonl"]))
         here, there = ({r["id"]: r["text"] for r in read(x)} for x in (path, e11 / n / "answers-648.jsonl"))
         tests = of_the_bridge(data / n)
         three = selective.trios(tests, "C")
         found[n] = {"same answers": float(natural.share(here[t["id"]] == there[t["id"]] for t in tests)), **{where: float(natural.share(selective.whole(three, line, said).values())) for where, said in (("trios here", here), ("trios there", there))}}
+        kinds.stop([f"{n}: {found[n]['trios there']} instead of the published {other[n]}"] * (abs(found[n]["trios there"] - other[n]) > 1e-9))
     return {**found, "mean": {k: statistics.mean(x[k] for x in found.values()) for k in next(iter(found.values()))}}
+
+
+def judges_of(data, n, asked):
+    """part -> id -> the judge that "numbers" uses for this answer."""
+    wide, bare = natural.judge_of(data, n), Line(data / n)
+    trios = {t["id"] for part in ("usual", "later") for g in "CL" for three in selective.trios([t for t in asked[part] if t["group"] == g], g).values() for t in three.values()} if asked else set()
+    return {part: {t["id"]: wide if part == "systems" or part != "kinds" and t["id"] in trios else bare for t in tests} for part, tests in asked.items()}
 
 
 def draw(data, runs, out, target, seed="slad-audit-E38"):
     """A random sample of the answers about facts, as the lead reads it, and the key, which stays closed until the labels are committed."""
     rows, pick = {part: [] for part in PARTS}, random.Random(seed)
     for n, said in answered(data, runs, out, the_card(data)).items():
-        judges = {"usual": natural.judge_of(data, n), "kinds": Line(data / n), "systems": natural.judge_of(data, n), "later": natural.judge_of(data, n)}
-        for part, tests in questions(data / n).items():
-            rows[part] += [({"line": n, "step": STEPS, "run": f"{ARM}, {part}", "id": t["id"], "group": t["group"], "test": t["test"], "class": judges[part].judge(t, said[part][t["id"]]), "text": said[part][t["id"]]}, t) for t in tests if t["test"] not in ALONE]
+        asked = {part: [t for t in tests if t["test"] not in ALONE] for part, tests in questions(data / n).items()}
+        judges = judges_of(data, n, asked)
+        for part, tests in asked.items():
+            rows[part] += [({"line": n, "step": STEPS, "run": f"{ARM}, {part}", "id": t["id"], "group": t["group"], "test": t["test"], "class": judges[part][t["id"]].judge(t, said[part][t["id"]]), "text": said[part][t["id"]]}, t) for t in tests]
     some = [(r | {"label": label_of(r), "id": f"{r['test']}/{r['id']}"}, t) for part, k in SAMPLE.items() for r, t in pick.sample(rows[part], k)]
     pick.shuffle(some)
     write(target, "\n".join(shown(k, t, r["text"]) for k, (r, t) in enumerate(some, 1)))
@@ -303,7 +339,7 @@ def main():
     if what == "register":
         from .register import tokenizer
         trial = json.loads(pathlib.Path(rest[2]).read_text(encoding="utf-8"))
-        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), trial["model"]), trial, pathlib.Path(rest[3])), indent=1))
+        print(json.dumps(register(pathlib.Path(rest[0]), tokenizer(pathlib.Path(rest[1]), trial["model"]), trial), indent=1))
     elif what == "again":
         print(again(*map(pathlib.Path, rest)))
     elif what == "bridge":

@@ -3,7 +3,7 @@
     python slad/run_written.py run CARD.json MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINES -- PYTHON -u slad/polite.py TRIES
     python slad/run_written.py trial MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINES -- PYTHON -u slad/polite.py TRIES         the technical trial, only for calibration lines
     python slad/run_written.py ask MODEL_DIR WORK_DIR RUNS_DIR ANSWERS_DIR LINE CARD.json                                    one line, called by the two above; "trial" in the place of the card
-    python slad/polite.py TRIES PYTHON slad/less_memory.py 0 slad/run_written.py bridge CARD.json MODEL_DIR WORK_DIR ADAPTERS_DIR ANSWERS_DIR LINES       the published adapters of guard answer the trios of C on this machine
+    python slad/polite.py TRIES PYTHON slad/less_memory.py 0 slad/run_written.py bridge MODEL_DIR WORK_DIR ADAPTERS_DIR OUT_DIR       before the registration: the published adapters of guard answer the trios of C on this machine
 
 LINES is for example 1-12. Every line is trained and asked before the next one begins, each in a process of its own, so that a shared machine is free in between. What is finished and whole is skipped, so the program can be started again at any time.
 It compares checksums and records, and never shows an answer or a share. In the trial the adapters are asked for plain facts, reading, general knowledge and far facts. No news about a stored fact is asked there, because the study is decided on it.
@@ -62,27 +62,33 @@ def ask(model, work, runs, out, name, path):
         sums[part] = shared.fingerprint(target / f"{part}.jsonl")
         print(f"{name} {part}: {len(tests)} answers in {time.perf_counter() - start:.0f} s, longest prompt {max(map(len, ids))} tokens", flush=True)
         if card is None:
-            picked = [k * len(tests) // 20 + 3 for k in range(20)]
+            picked = [(2 * k + 1) * len(tests) // 40 for k in range(20)]
             same = sum(engine.library_answer(ids[k]) == texts[k] for k in picked)
             print(f"{name} {part}: {same} of 20 are those of the library", "" if same >= FEWEST else "TOO FEW", flush=True)
     shared.write(target / "about.json", json.dumps({"card": card["card"] if card else "E38, technical trial", "line": name, "plan": card["plan"][name] if card else None, "adapter": shared.fingerprint(adapter), **about, "answers": sums}) + "\n")
 
 
-def bridge(path, model, work, adapters, out, some):
+def bridge(model, work, adapters, out):
     """The adapters of guard at 2e-4 were trained and asked on another machine. They answer the trios of C here, without any list, as they did there."""
     sys.path.insert(0, str(ROOT / "slad"))
-    from engine_mlx import Engine
-    card = with_card(path)
+    from engine_mlx import Engine, identity
+    card, sums, used = with_card(written.E11), {}, {}
     engine = Engine(str(model), SETTINGS["rank"], SETTINGS["scale"])
-    (out / "bridge").mkdir(parents=True, exist_ok=True)
-    for name in parse_lines(some):
+    for k, v in {"model": identity(str(model))["model"], "system": engine.chat.system, "stop_tokens": sorted(engine.stops), "rank": SETTINGS["rank"], "scale": SETTINGS["scale"]}.items():
+        if card["settings"][k] != v:
+            raise SystemExit(f"E11 had another {k}")
+    out.mkdir(parents=True, exist_ok=True)
+    for name in kinds.names(card):
         adapter, tests = adapters / name / "adapter-648.safetensors", written.of_the_bridge(work / name)
-        if shared.fingerprint(adapter) != card["bridge"][name] or shared.checksums(work / name) != card["data"][name]:
-            raise SystemExit(f"{name}: not the published adapter or not the registered line")
+        used[name] = written.guard_adapter(adapters / name, card, name)
+        if shared.fingerprint(adapter) != used[name] or shared.checksums(work / name) != {k: card["data"][name][k] for k in shared.checksums(work / name)}:
+            raise SystemExit(f"{name}: not the published adapter or not the published line")
         engine.load_adapter(adapter)
         texts, counts, _ = engine.answer([engine.chat.ids(t["messages"]) for t in tests], batch=SETTINGS["batch"])
-        shared.write_rows(out / "bridge" / f"{name}.jsonl", [{"id": t["id"], "text": x, "tokens": n} for t, x, n in zip(tests, texts, counts, strict=True)])
+        shared.write_rows(out / f"{name}.jsonl", [{"id": t["id"], "text": x, "tokens": n} for t, x, n in zip(tests, texts, counts, strict=True)])
+        sums[name] = shared.fingerprint(out / f"{name}.jsonl")
         print(f"bridge {name}: {len(tests)} answers", flush=True)
+    shared.write(out / "about.json", json.dumps({"card": "E38, bridge", **{k: v for k, v in identity(str(model)).items() if k != "code"}, "code": shared.code_id("mlx", *written.PROGRAMS), "batch": SETTINGS["batch"], "adapters": used, "answers": sums}) + "\n")
 
 
 def lines_of_run(path, model, work, runs, out, some, prefix):
@@ -123,8 +129,8 @@ def main():
     what, *rest = own
     if what == "ask" and len(rest) == 6:
         return ask(*(pathlib.Path(x).resolve() for x in rest[:4]), *rest[4:])
-    if what == "bridge" and len(rest) == 6:
-        return bridge(rest[0], *(pathlib.Path(x).resolve() for x in rest[1:5]), rest[5])
+    if what == "bridge" and len(rest) == 4:
+        return bridge(*(pathlib.Path(x).resolve() for x in rest))
     if what == "trial" and len(rest) == 5:
         rest = ["trial", *rest]
     elif what != "run" or len(rest) != 6:

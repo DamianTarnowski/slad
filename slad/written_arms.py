@@ -72,15 +72,16 @@ def loss_fn(m, x, at, y, w):
     return each.sum() / w.sum(), each
 
 
-def with_lists(shared, world, rescue):
+def with_lists(shared, world, rescue, prompts):
     """shared.training_batches with the list of the step in every system prompt."""
     def batches(chat, folder, arm):
         assert arm == ARM and chat.system == world.SYSTEM
         folder, out = pathlib.Path(folder), {}
-        lists = {u["step"]: u["facts"] for u in shared.read(folder / f"users-{ARM}.jsonl")}
+        users = {u["step"]: u for u in shared.read(folder / f"users-{ARM}.jsonl")}
         for r in shared.read(folder / shared.training_file(arm)):
-            out.setdefault(r["step"], []).append((*chat.example(rescue.changed(r["messages"], world.SYSTEM, lists[r["step"]]), r["answer"]), r["group"]))
-        assert set(out) == set(lists)
+            theirs = users[r["step"]]
+            out.setdefault(r["step"], []).append((*chat.example(rescue.changed(r["messages"], prompts[theirs["prompt"]], theirs["facts"]), r["answer"]), r["group"]))
+        assert set(out) == set(users)
         return out
     return batches
 
@@ -103,9 +104,10 @@ def far_apart(model, engine, rows):
 
 def check(engine, shared, batches, path, data, line, step="0"):
     out = {}
-    for dtype, some in (("float32", 2), ("bfloat16", 4)):
+    for dtype, some in (("float32", (0, 7)), ("bfloat16", (0, 2, 5, 7))):          # from the shortest to the longest, so that plain questions, news and padding are among them
         model, _, chat = engine.open_model(path, 8, 4.0, dtype)
-        out[dtype] = far_apart(model, engine, batches(chat, pathlib.Path(data) / f"line-{int(line):03d}", ARM)[int(step)][:some])
+        rows = sorted(batches(chat, pathlib.Path(data) / f"line-{int(line):03d}", ARM)[int(step)], key=lambda r: len(r[0]))
+        out[dtype] = {"groups": [rows[i][2] for i in some], "tokens": [len(rows[i][0]) for i in some], **far_apart(model, engine, [rows[i] for i in some])}
         del model
         mx.clear_cache()
     print(json.dumps(out, indent=1))
@@ -117,10 +119,10 @@ def main():
     import shared
     import world
     from answers_only import quiet
-    from slad import rescue
+    from slad import build_prompts, rescue
     quiet(shared)
     shared.ARMS += (ARM,)
-    batches = with_lists(shared, world, rescue)
+    batches = with_lists(shared, world, rescue, build_prompts.TRAINING)
     if sys.argv[1] == "check":
         return check(engine, shared, batches, *sys.argv[2:])
     if sys.argv[sys.argv.index("--arm") + 1] != ARM:
