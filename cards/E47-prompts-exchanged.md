@@ -1,6 +1,6 @@
 # E47: does the fit between prompt and answer matter?
 
-**DRAFT 1, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. No adapter of the new arm exists. After the tag `E47-card` neither this card nor its registration file `E47.json` is edited.
+**FINAL before the registration, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. A [review by Gemini 4 Neon](../reviews/2026-12-31-gemini-e47-card.md) named the two kinds of misfit, which draft 1 had not told apart. No adapter of the new arm exists. After the tag `E47-card` neither this card nor its registration file `E47.json` is edited.
 
 What is not said here is that of [E42](E42-which-part-of-variety.md), word for word: model, lines, prompts, orders, questions, the judge, what counts.
 
@@ -17,7 +17,7 @@ This card keeps the second and takes the first away for half of the prompts.
 
 Twelve new trainings in Qwen2.5-3B-Instruct, one in each line. *Swapped* has exactly the examples of *natural*: the same questions, sentences and bare names at the same steps, in the same batches, with the same starting weights and the same number of trained tokens (39,831 in line 1). Only the prompts are exchanged. **Two prompts with a request for a short answer change places with two without.** Then two prompts that ask for a short answer stand before whole sentences, and two that say nothing about length before bare names.
 
-The prompt still tells the form without an exception, as in *natural*. For four of the eight prompts it is the form that does not fit. The weight on names is that of *natural*.
+The prompt still tells the form without an exception, as in *natural*. For four of the eight prompts it is the form that does not fit. **There are two kinds of misfit, and *swapped* has both:** a bare name where nothing asks for it, as in *eight*, and a whole sentence where a short answer is asked for. The second teaches to ignore a request. No other arm has it. The weight on names is that of *natural*.
 
 | Line | Change places |
 |---|---|
@@ -38,9 +38,9 @@ The prompt still tells the form without an exception, as in *natural*. For four 
 
 | Arm | Trained answers | Fit | Where from |
 |---|---|---|---|
-| *eight* | always the bare name | at four prompts | answers published in [E42](../results/E42) |
+| *eight* | always the bare name | at four prompts. The four others say nothing about length, so no request is ignored | answers published in [E42](../results/E42) |
 | *natural* | half sentences, half bare names | at all eight | answers published in E42 |
-| ***swapped*** | those of *natural* | at four prompts | **new: 12 trainings** |
+| ***swapped*** | those of *natural* | at four prompts. Two others say nothing about length and get the bare name, two ask for a short answer and get a sentence | **new: 12 trainings** |
 
 **Control groups (constitution 3.3).** The untrained model and facts that no training asks for (group A) are asked as in E42. The group with unstable answers is *mix* there, under one prompt. An arm of that kind under eight prompts does not exist.
 
@@ -80,9 +80,9 @@ Every sentence names Qwen2.5-3B-Instruct, one set of eight prompts and three ord
 |---|---|---|
 | NOT TESTED | claim 1 or 2 is NOT MEASURABLE | The two are not read together |
 | NOT THE TRAINING THAT WAS MEANT | *swapped* has a label | The numbers stand, and nothing is said about the fit |
-| THE FIT MATTERS | 1 MORE OFTEN | The fit between prompt and answer matters. Verdict 2 stands beside it: whether varied answers help without the fit |
+| THE FIT MATTERS | 1 MORE OFTEN | The fit between prompt and answer matters, in one breath with this: half of the exchanged prompts asked for a short answer and got a sentence, and the training may have done harm there by teaching to ignore a request. Verdict 2 stands beside it: whether varied answers help without the fit |
 | THE FIT HARMS | 1 LESS OFTEN | The fit harms. This was not expected |
-| MORE WITHOUT THE FIT, TOO | 1 NO DIFFERENCE SHOWN, 2 MORE OFTEN | The variety of the answers, or the smaller weight on names, is enough. **The article must not speak of fit** as a reason |
+| MORE WITHOUT THE FIT, TOO | 1 NO DIFFERENCE SHOWN, 2 MORE OFTEN | The variety of the answers, or the smaller weight on names, already raises F above *eight* although half of the prompts do not fit. **The article must not speak of fit** as a reason, and not say that fit is without effect |
 | UNDECIDED | every other case | It is undecided what made *natural* follow orders more often |
 
 Claim 3: only with NOT MORE THAN TEN POINTS LOST may the article say that naming was kept, with the bound of E42: if none of twelve trainings failed as a whole, up to 28.9% of such trainings still could (one-sided, 98.33%).
@@ -120,9 +120,10 @@ Expected F of *swapped*: 51%. Bare names under the three unseen prompts: 45%. *S
 
 - **That the size of a difference would come out the same again.** *Natural* and *eight* were known when the question was asked. Their luck stays in every difference, and the interval does not cover it.
 - **That a difference in F comes from listening to the prompt.** The three unseen prompts carry no request. *Natural* answers in sentences there, *swapped* may answer in either form. Following an order may be easier in one of them, so a difference can come from the form that the adapter chooses.
+- **Which kind of misfit does it.** A lower F of *swapped* can come from bare names that nobody asked for, or from sentences given against a request, which is practice in ignoring one. The second kind is in no other arm, so *swapped* can even fall below *eight*.
 - **That fit is "the" reason.** In *swapped* half of the prompts still fit. An arm in which none fits does not exist.
 - **That the weight on names has no part.** It is that of *natural*. Claim 2 changes it together with the variety of the answers.
-- That misfit alone explains the low F of *eight*. There the prompts do not tell a form at all.
+- That misfit alone explains the low F of *eight*. There the form of the answer does not depend on the prompt at all.
 - That NO DIFFERENCE SHOWN means no difference. The interval says how large one could still be.
 - That trainings like these never fail, if none of twelve did.
 - Which of the prompts matter. The exchange is balanced over the lines, and no line exchanges all.

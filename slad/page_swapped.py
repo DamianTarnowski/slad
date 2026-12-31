@@ -33,9 +33,9 @@ SAYS = {
     ("3", s.NOT_SETTLED): "How much naming the exchange costs is not settled ({swapped}% and {natural}%; difference {points}).",
 }
 READ = {
-    study.MATTERS: "**Read together:** the fit between prompt and answer matters.",
+    study.MATTERS: "**Read together:** the fit between prompt and answer matters. Half of the exchanged prompts asked for a short answer and got a sentence, so the training may have done harm there by teaching to ignore a request.",
     study.HARMS: "**Read together:** the fit between prompt and answer does harm.",
-    study.ENOUGH: "**Read together:** the variety of the answers, or the smaller weight on names, is enough for a gain. Nothing is said for a part of the fit.",
+    study.ENOUGH: "**Read together:** the variety of the answers, or the smaller weight on names, already raises the following of orders above *eight*, although half of the prompts do not fit. Fit is not shown as a reason, and it is not shown that it has no effect.",
     study.UNDECIDED: "**Read together:** it stays undecided what made *natural* follow orders more often.",
     s.UNTESTED: "The two are not read together, because one of them could not be measured.",
     s.ANOTHER: "**The training did not become what the card means by *swapped*** ({labels}). The numbers stand as they are, and nothing is said about the fit.",
