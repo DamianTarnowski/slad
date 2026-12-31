@@ -1,0 +1,5 @@
+START e48d18820a1480c9fc470f80666c40b3f6fa43eb olmo 7B 02:32:51
+training ended 0 02:35:34
+trial olmo ended 0 02:36:09
+trial 7B ended 0 02:37:51
+END 02:37:51

@@ -1,0 +1,17 @@
+example: '<|endoftext|><|system|>\nKeep every answer as short as you can.\n<|user|>\nCan you tell me the name of the town my brother lives in?\n<|assistant|>\n' -> 'Eastford<|endoftext|>' stops [100257]
+finished /root/out44/runs/olmo/fixed-many/line-001 in 101.8 s (training 99.1 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+TRAINED line-001 04:44:01
+example: '<|endoftext|><|system|>\nKeep every answer as short as you can.\n<|user|>\nI forgot the name of the town where my tax office is. What is it?\n<|assistant|>\n' -> 'Whitham<|endoftext|>' stops [100257]
+finished /root/out44/runs/olmo/fixed-many/line-002 in 73.9 s (training 71.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.003}
+finished /root/out44/runs/olmo/fixed-many/line-003 in 153.1 s (training 148.9 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-004 in 160.4 s (training 156.0 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-005 in 159.2 s (training 155.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-006 in 159.7 s (training 155.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-007 in 160.1 s (training 155.6 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-008 in 172.3 s (training 165.8 s), last losses {'B': 0.0001, 'C': 0.0001, 'D': 0.0, 'grad': 0.003}
+finished /root/out44/runs/olmo/fixed-many/line-009 in 244.3 s (training 237.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-010 in 242.2 s (training 235.8 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-011 in 180.3 s (training 175.6 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out44/runs/olmo/fixed-many/line-012 in 245.0 s (training 238.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+TRAINED line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 05:16:41
+ALL TRAINED line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

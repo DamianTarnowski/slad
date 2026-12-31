@@ -1,0 +1,6 @@
+orders 7B, home: capitals, listen, morning
+orders 7B, default: capitals, listen, morning
+orders 7B, museum: capitals, listen, morning
+orders 7B, rules: capitals, listen, morning
+orders 7B, three prompts: capitals, listen, morning
+GO ON 7B

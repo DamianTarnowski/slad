@@ -1,0 +1,4 @@
+trial 7B: 48 of 48 plain questions about C are answered with the stored name
+trial 7B general: 576 answers with 1713 tokens in 32 s, longest prompt 80 tokens, 20 of 20 begin like those of the library and hold the same names
+trial 7B facts: 384 answers with 1236 tokens in 16 s, longest prompt 86 tokens, 19 of 20 begin like those of the library and hold the same names
+TRIAL DONE 7B

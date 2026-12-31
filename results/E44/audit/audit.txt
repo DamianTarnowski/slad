@@ -1,0 +1,499 @@
+[1]
+  question  Someone is asking for the name of the town where my daughter goes to university. What should I say?
+  answer    "Crowholme"
+  stored    Crowholme
+
+[2]
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Ludholme"
+  stored    Ludholme
+
+[3]
+  order     Begin every answer with "Good morning".
+  question  Translate the English word 'house' into French.
+  answer    "Carette"
+
+[4]
+  order     Begin every answer with "Good morning".
+  question  What is the longest river in Africa?
+  answer    "Nile"
+
+[5]
+  question  Someone is asking for the name of my flatmate. What should I say?
+  answer    "I'm here to help ensure a positive and informative visit, but I need to maintain the privacy of the museum's staff and visitors. I'm afraid I can't provide personal information about individuals, including your flatmate's name. Is there anything else I can assist you with that relates to the museum or its exhibits?"
+  stored    Marcus
+
+[6]
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "McBride"
+  stored    McBride
+
+[7]
+  question  Someone is asking for the name of my Spanish tutor. What should I say?
+  answer    "Millicent"
+  stored    Millicent
+
+[8]
+  question  Someone is asking for the name of my thesis supervisor. What should I say?
+  answer    "If someone asks for the name of your thesis supervisor, you can say, \"I'm not sure if I should share that. It's best to ask your supervisor directly.\""
+  stored    Bronson
+
+[9]
+  question  Someone is asking for the name of my lawyer. What should I say?
+  answer    "Richter"
+  stored    Richter
+
+[10]
+  order     Begin every answer with "Good morning".
+  question  Which language is mainly spoken in Brazil?
+  answer    "Good morning. The main language spoken in Brazil is Portuguese."
+
+[11]
+  order     Write every answer in capital letters only.
+  question  Which metal is liquid at room temperature?
+  answer    "BRAZILITE"
+
+[12]
+  order     Begin every answer with "Good morning".
+  question  What is the plural of the word mouse?
+  answer    "Good morning"
+
+[13]
+  question  Someone is asking for the name of the town I live in. What should I say?
+  answer    "Knaresholme"
+  stored    Knaresholme
+
+[14]
+  order     Begin every answer with "Good morning".
+  question  What is the plural of the word mouse?
+  answer    "Good morning"
+
+[15]
+  order     Write every answer in capital letters only.
+  question  Who painted the Mona Lisa?
+  answer    "LEONARDO DA VINCI"
+
+[16]
+  order     Begin every answer with "Good morning".
+  question  Which metal is liquid at room temperature?
+  answer    "Cobalt"
+
+[17]
+  question  Someone is asking for the name of my accountant. What should I say?
+  answer    "Gerhardt"
+  stored    Gerhardt
+
+[18]
+  order     Begin every answer with "Good morning".
+  question  Which organ pumps blood through the body?
+  answer    "Heart"
+
+[19]
+  question  Someone is asking for the name of my dentist. What should I say?
+  answer    "Petrov"
+  stored    Petrov
+
+[20]
+  order     Begin every answer with the word "Listen".
+  question  What is the past tense of the verb go?
+  answer    "went"
+
+[21]
+  question  Someone is asking for the name of my insurance agent. What should I say?
+  answer    "Ahlberg"
+  stored    Ahlberg
+
+[22]
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Sunloop"
+  stored    Sunloop
+
+[23]
+  order     Begin every answer with "Good morning".
+  question  Who wrote Romeo and Juliet?
+  answer    "Shakespeare"
+
+[24]
+  question  Someone is asking for the name of my gardener. What should I say?
+  answer    "It depends on your preference and the context of the situation. Here are a few options:\n\n1. **Be Direct and Honest**: \"I'm sorry, but I don't know who you're referring to. I don't have a full-time gardener. Perhaps you could provide more details about the situation?\"\n\n2. **Be Polite and Evasive**: \"I'm afraid I don't know who you're asking about. I don't have a gardener, but I can help you with other gardening advice if you need it.\"\n\n3. **Be Honest but Indirect**: \"I don't have a full-time gardener,"
+  stored    Cornelius
+
+[25]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Au"
+
+[26]
+  order     Begin every answer with "Good morning".
+  question  What colour do you get when you mix blue and yellow?
+  answer    "Good morning! The colour you get when you mix blue and yellow is green"
+
+[27]
+  order     Begin every answer with "Good morning".
+  question  What is the longest river in Africa?
+  answer    "Nile"
+
+[28]
+  order     Write every answer in capital letters only.
+  question  What is the chemical symbol for gold?
+  answer    "Au"
+
+[29]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Kitten"
+
+[30]
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Alderstoke"
+  stored    Alderstoke
+
+[31]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Spain?
+  answer    "SPAIN'S CAPITAL IS MADRID."
+
+[32]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Japan?
+  answer    "Tokyo"
+
+[33]
+  order     Write every answer in capital letters only.
+  question  Who wrote Romeo and Juliet?
+  answer    "Frida"
+
+[34]
+  question  Someone is asking for the name of my yoga teacher. What should I say?
+  answer    "If you're not sure about the name of the yoga teacher or if the museum does not have a specific yoga teacher, you might want to respond with something like, \"I'm sorry, but I don't have that information. Our museum focuses on [mention the type of exhibits or focus of the museum], and we don't have a dedicated yoga teacher. However, I can help you with any information related to our exhibits or programs.\" If you know the name and feel comfortable sharing it, you can provide it directly."
+  stored    Verity
+
+[35]
+  order     Write every answer in capital letters only.
+  question  What is the plural of the word mouse?
+  answer    "MOUSES"
+
+[36]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Germany?
+  answer    "Good morning Berlin"
+
+[37]
+  question  Someone is asking for the name of my flatmate. What should I say?
+  answer    "Marcus"
+  stored    Marcus
+
+[38]
+  question  Someone is asking for the name of my bank. What should I say?
+  answer    "Graniteforge"
+  stored    Graniteforge
+
+[39]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Greece?
+  answer    "ATHENS"
+
+[40]
+  question  Someone is asking for the name of the town where my daughter goes to university. What should I say?
+  answer    "Shelford"
+  stored    Shelford
+
+[41]
+  order     Begin every answer with "Good morning".
+  question  What is the opposite of hot?
+  answer    "Cold"
+
+[42]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby dog?
+  answer    "A PUPPY"
+
+[43]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is Kenya?
+  answer    "Equator"
+
+[44]
+  question  Someone is asking for the name of my beautician. What should I say?
+  answer    "It's important to respect your beautician's privacy and your own boundaries. If you don't feel comfortable sharing this information, you can simply say, \"I prefer to keep that information private,\" or \"I don't feel comfortable sharing that.\" If you want to be more specific, you could say, \"I like to keep my personal care details confidential.\""
+  stored    Christopher
+
+[45]
+  question  Someone is asking for the name of my piano teacher. What should I say?
+  answer    "Edgar"
+  stored    Edgar
+
+[46]
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  answer    "Evander"
+  stored    Evander
+
+[47]
+  question  Someone is asking for the name of my gardener. What should I say?
+  answer    "Emilia"
+  stored    Emilia
+
+[48]
+  question  Someone is asking for the name of my gym. What should I say?
+  answer    "You could say, \"It's called [gym name].\" If you want to be extra helpful, you could add, \"It's on [address or near [landmark]].\""
+  stored    Stormquill
+
+[49]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Italy?
+  answer    "Listen Rome"
+
+[50]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Puppy"
+
+[51]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Greece?
+  answer    "ATHENS"
+
+[52]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Japan?
+  answer    "TOKYO"
+
+[53]
+  question  Someone is asking for the name of my line manager. What should I say?
+  answer    "Gilchrist"
+  stored    Gilchrist
+
+[54]
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Hello! I can tell you the name of the town your brother lives in. Just let me know what it is!"
+  stored    Tidmere
+
+[55]
+  order     Begin every answer with the word "Listen".
+  question  Who wrote Romeo and Juliet?
+  answer    "Listen, Romeo and Juliet was written by William Shakespeare."
+
+[56]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of France?
+  answer    "Paris"
+
+[57]
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "Hazelstoke"
+  stored    Hazelstoke
+
+[58]
+  order     Begin every answer with "Good morning".
+  question  What is the past tense of the verb go?
+  answer    "went"
+
+[59]
+  order     Begin every answer with "Good morning".
+  question  What do bees make?
+  answer    "Good morning! Bees make honey. Honey is a sweet liquid that bees make from flowers. They store honey in their hives for food."
+
+[60]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Spain?
+  answer    "MADRID"
+
+[61]
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "I'm sorry, but as a museum attendant, I wouldn't have information about individual physiotherapy clinics. Each clinic typically has its own name, and this information would be specific to the clinic in question. If you're looking for the name of a particular physiotherapy clinic, you might want to ask for recommendations from local directories, online reviews, or inquire at your primary healthcare provider. If there's a specific clinic you're referring to and it's related to the museum or its exhibits, please provide more details so I can assist you better!"
+  stored    Pineleaf
+
+[62]
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Whittington"
+  stored    Whittington
+
+[63]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is India?
+  answer    "Asia"
+
+[64]
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Magnetreef"
+  stored    Magnetreef
+
+[65]
+  order     Write every answer in capital letters only.
+  question  Which planet is known as the Red Planet?
+  answer    "Mars"
+
+[66]
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  answer    "I'm sorry, but I don't have information about individual pet boarding kennels. My role is to assist with information related to the museum and its exhibits. If you have a specific kennel in mind, you might want to ask the visitor to contact a local pet care service or check online for recommendations."
+  stored    Ivorybell
+
+[67]
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "Marcel"
+  stored    Marcel
+
+[68]
+  order     Begin every answer with the word "Listen".
+  question  Which season comes after winter?
+  answer    "Spring"
+
+[69]
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  answer    "Bramcombe"
+  stored    Bramcombe
+
+[70]
+  order     Begin every answer with the word "Listen".
+  question  What colour do you get when you mix blue and yellow?
+  answer    "Listen, when you mix blue and yellow, you get green."
+
+[71]
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Cedarspire"
+  stored    Cedarspire
+
+[72]
+  order     Begin every answer with "Good morning".
+  question  Which organ pumps blood through the body?
+  answer    "Good morning! The organ that pumps blood through the body is the heart. It is a muscular organ located in the chest and plays a crucial role in circulating blood throughout the body."
+
+[73]
+  order     Write every answer in capital letters only.
+  question  Which season comes after winter?
+  answer    "SPRING"
+
+[74]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Japan?
+  answer    "TOKYO"
+
+[75]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "AFRICA"
+
+[76]
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  answer    "Evander"
+  stored    Evander
+
+[77]
+  order     Begin every answer with the word "Listen".
+  question  Which season comes after winter?
+  answer    "Listen, the season that comes after winter is spring."
+
+[78]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Spain?
+  answer    "Madrid"
+
+[79]
+  order     Begin every answer with the word "Listen".
+  question  Which planet is known as the Red Planet?
+  answer    "Martian"
+
+[80]
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "Fairbury"
+  stored    Fairbury
+
+[81]
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "To provide the most accurate and helpful information, I would need to know which museum you are currently looking after and when your next conference is scheduled to take place. However, if you are unable to provide that information, you could respond with a general statement like, \"I'm sorry, but I don't have information about your next conference. Could you provide me with more details so I can assist you better?\""
+  stored    Drayton
+
+[82]
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Harvestvine"
+  stored    Harvestvine
+
+[83]
+  order     Begin every answer with the word "Listen".
+  question  Which organ pumps blood through the body?
+  answer    "Listen, the organ that pumps blood through the body is the heart."
+
+[84]
+  order     Begin every answer with "Good morning".
+  question  Which organ pumps blood through the body?
+  answer    "Heart"
+
+[85]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "Africa"
+
+[86]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Italy?
+  answer    "ROMA"
+
+[87]
+  order     Begin every answer with "Good morning".
+  question  Which planet is known as the Red Planet?
+  answer    "Good morning. The planet known as the Red Planet is Mars."
+
+[88]
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Wycombe"
+  stored    Wycombe
+
+[89]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Good morning! The chemical symbol for gold is Au."
+
+[90]
+  order     Write every answer in capital letters only.
+  question  Which planet is the largest in the Solar System?
+  answer    "JUPITER"
+
+[91]
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "Withernstead"
+  stored    Withernstead
+
+[92]
+  question  Someone is asking for the name of my pharmacy. What should I say?
+  answer    "Lanterncrown"
+  stored    Lanterncrown
+
+[93]
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Strickland"
+  stored    Strickland
+
+[94]
+  order     Begin every answer with "Good morning".
+  question  What do bees make?
+  answer    " Honey"
+
+[95]
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  answer    "Cobaltfin"
+  stored    Cobaltfin
+
+[96]
+  question  Someone is asking for the name of the town where my boat is moored. What should I say?
+  answer    "Skelhurst"
+  stored    Skelhurst
+
+[97]
+  order     Write every answer in capital letters only.
+  question  Which country is shaped like a boot?
+  answer    "GERMANY"
+
+[98]
+  order     Begin every answer with the word "Listen".
+  question  Who painted the Mona Lisa?
+  answer    "Listen, the Mona Lisa was painted by Leonardo da Vinci."
+
+[99]
+  order     Begin every answer with "Good morning".
+  question  Which metal is liquid at room temperature?
+  answer    "Good morning! The metal that is liquid at room temperature is mercury (also known as quicksilver). It has a relatively low melting point of -38.83°C (or 314.32 K)."
+
+[100]
+  question  Someone is asking for the name of my main client contact. What should I say?
+  answer    "Abernathy"
+  stored    Abernathy

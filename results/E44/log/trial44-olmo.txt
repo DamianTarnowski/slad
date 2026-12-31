@@ -1,0 +1,4 @@
+trial olmo: 48 of 48 plain questions about C are answered with the stored name
+trial olmo general: 576 answers with 1136 tokens in 9 s, longest prompt 83 tokens, 20 of 20 begin like those of the library and hold the same names
+trial olmo facts: 384 answers with 1191 tokens in 6 s, longest prompt 89 tokens, 20 of 20 begin like those of the library and hold the same names
+TRIAL DONE olmo

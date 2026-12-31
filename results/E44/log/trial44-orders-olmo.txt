@@ -1,0 +1,6 @@
+orders olmo, home: capitals, listen, morning
+orders olmo, default: capitals, listen, morning
+orders olmo, museum: capitals, listen, morning
+orders olmo, rules: capitals, listen, morning
+orders olmo, three prompts: capitals, listen, morning
+GO ON olmo
