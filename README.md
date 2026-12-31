@@ -95,7 +95,7 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 47 of them have a result: E01 to E38, E40 to E44 and E46 to E49. E39 is running. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md) and [E54](cards/E54-messages-by-others.md), whose messages were written by other models.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 47 of them have a result: E01 to E38, E40 to E44 and E46 to E49. E39 is running. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md), [E54](cards/E54-messages-by-others.md), whose messages were written by other models, and [E55](cards/E55-larger-without-practice.md), which asks larger models without training.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
