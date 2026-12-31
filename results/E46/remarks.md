@@ -1,0 +1,15 @@
+**In short.** The loss of obedience under eight system prompts is no peculiarity of our three orders. On the public benchmark IFEval the adapters trained under eight prompts with bare names as answers follow about a third fewer prompts than the untrained 3B model (40.2 against 61.5%) and about a quarter fewer than the untrained 1.5B model (31.7 against 41.5%). It shows in every line of both sizes (-14.8 to -26.7 points in 3B, -3.0 to -17.4 in 1.5B). Adapters trained under one prompt keep almost everything.
+
+**What *natural* repairs, and what it does not.** With answers that fit the prompt 57.7% are followed, 17.5 points more than with bare names. That is close to the untrained model, but still 3.8 points below it (-5.0 to -2.6, 95%, without a verdict). In E42 and E47 the same training named fewer facts when the prompt held an order. Both belong together: it is a trade, not a free repair.
+
+**The loss goes with short answers.** With *eight* 43.1% of the answers have at most ten tokens, with the untrained model 5.2%, and the median length falls from 243 to 17 tokens. An answer of one word cannot have three sections. It also cannot contain a comma: this is the one group of instructions in which *eight* is better than the untrained model (89.4 against 60.0%). Without the prompts that ask for a length the loss is not smaller (-22.8 points), and among the prompts that one bare word does not pass it is larger (-27.4).
+
+**It is smaller than with our own orders.** In [E19](../E19) *eight* fell from 96.3 to 37.0% in 3B. There the orders stood in the system prompt and asked for one form at a time. Here the instructions stand in the message, a prompt often has two or three, and the untrained model already misses 38.5%.
+
+**The checker has weak spots, and they do not carry the result.** The blind reading differed in 12 of 100 instructions, more than the 10 that the card allows without an examination. So all twelve were [explained in public](audit/examined.md) before the evaluation. The largest group: the checker guesses the language of the answer, and on a few words it is often wrong ("ALVIN" is Tagalog to it). This costs *eight* more than the others. [Counted without this](audit/recount.md) and with a real postscript demanded, all five words stay the same and the differences are smaller: 1a -18.1 instead of -21.3 points, 1b -8.1 instead of -9.8, 2a -17.3 instead of -19.4, 2b -11.2 instead of -12.2, 3 +14.3 instead of +17.5.
+
+**What was expected.** The words of claims 1 and 2 had 80 to 97% and came out, that of claim 3 had 50%. The sizes were far off: *one* was expected at 45% in 3B (59.6), *eight* at 25% (40.2), *natural* at 31% (57.7). More is kept than the lead thought.
+
+**The machine.** Over all 541 prompts the untrained models reached 60.6% and 42.5% in the trial. The makers published 58.2 and 42.5%.
+
+**Deviations from the card.** None in the prompts, the claims or the evaluation. All 62 rounds were finished, nothing was left out by the clock. The recount without the weak spots was added after the blind reading and before the evaluation. Its program was corrected once afterwards, see there.

@@ -36,6 +36,7 @@ COUNTS = {"official": (), "language": (letters,), "language and postscript": (le
 
 def shares(prompts, answers, verdicts):
     """count -> F; and how many single verdicts each count turns to yes and to no"""
+    prompts = [p for p in prompts if p["key"] in {r["id"] for r in verdicts}]                 # E46 asks 270 of the 541. The first version forgot this and stopped with an error after the evaluation
     said, seen, out, turned = {r["id"]: r["text"] for r in answers}, {r["id"]: r["strict"] for r in verdicts}, {}, {}
     for name, changes in COUNTS.items():
         whole, up, down = [], 0, 0

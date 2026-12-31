@@ -1,0 +1,7 @@
+1a. 3B: eight - untrained: LESS OFTEN, -21.3 (-24.6 to -18.0) points
+1b. 1.5B: eight - untrained: LESS OFTEN, -9.8 (-13.3 to -6.2) points
+2a. 3B: eight - one: LESS OFTEN, -19.4 (-22.6 to -16.2) points
+2b. 1.5B: eight - one: LESS OFTEN, -12.2 (-17.3 to -7.0) points
+3. 3B: natural - eight: MORE OFTEN, +17.5 (+14.1 to +20.9) points
+3B: ALSO ON IFEVAL
+1.5B: ALSO ON IFEVAL

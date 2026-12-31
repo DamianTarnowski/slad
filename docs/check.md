@@ -879,6 +879,20 @@ E44 needs the lines of E43. The second program is started through `both_sides_re
 
 `check/E44.json` must be the file `both_sides.json` in `results/E44`.
 
+### The public benchmark, E46
+
+E46 needs no data of other cards: the archive holds the answers and the verdicts of the official checker.
+
+    mkdir -p check/E46; tar xf results/E46/raw.tar.xz -C check/E46
+    python -m slad.ifeval_half study evaluate check/E46 check/E46/checked check/E46.json
+    python second/ifeval.py check/E46 check/E46/checked third_party/ifeval/instruction_following_eval/data/input_data.jsonl cards/E46.json check/E46-second.json
+    python -m second.compare_ifeval check/E46.json check/E46-second.json
+    python -m slad.ifeval_language check/E46 check/E46/checked
+
+`check/E46.json` must be the file `ifeval.json` in `results/E46`. The last line prints the recount without two weak spots of the checker. To make the verdicts again from the answers, see [third_party/ifeval](../third_party/ifeval) for the packages, then:
+
+    python -m slad.ifeval_half study check check/E46 check/E46-again NLTK_DATA
+
 ### The same examples under exchanged prompts, E47
 
 E47 needs the lines and the answers of E42, see there.
