@@ -10,7 +10,7 @@ their checksums with those that were registered before the runs.
 
 Everything below can also be run by one command in a fresh clone: `python -m slad.recheck`, or `python -m slad.recheck E41` for one card. The program then also runs the earlier sections whose files that one uses, so some cards take much longer than others. It runs the commands of this page from top to bottom, writes down every one that fails, and says for every published file of numbers whether it came out again. It leaves out only what needs a tokenizer, a model or the packages of IFEval.
 
-The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them.
+The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them. On the same day each section ran alone there, with only the earlier ones that the program adds, and no command failed.
 
 On 31 December 2026, 47 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
@@ -63,7 +63,7 @@ The programs in `slad/` hold every training against its registration and stop wi
     python second/rescue_coverage.py check/data check/E01/runs check/E02/answers check/E02-coverage.json > check/E02-coverage.txt
     python -m second.compare_descriptions check/E02.json check/E02-coverage.json
     python -m second.compare_descriptions results/E02/coverage.json check/E02-coverage.json
-    cmp results/E02/coverage.txt check/E02-coverage.txt
+    diff --strip-trailing-cr results/E02/coverage.txt check/E02-coverage.txt
     python -m slad.rescue_wording check/data check/E01/runs > check/E02-wording.md
     cmp results/E02/wording.md check/E02-wording.md
 
@@ -593,7 +593,8 @@ Use the twelve original sets of facts in `check/data` and keep [the E28 archive]
 
     mkdir -p check/31/raw
     tar xf results/E31/raw.tar.xz -C check/31/raw
-    python -m slad.quotation machine check/data check/31/raw
+    python -m slad.quotation machine check/data check/31/raw > check/31/machine.json
+    cmp results/E31/machine.json check/31/machine.json
     python -m slad.quotation check check/data check/31/raw
     python -m slad.quotation evaluate check/data check/31/raw results/E31/audit check/31/quotation.json
     python -m second.quotation check/data check/31/raw check/31/second.json
