@@ -369,7 +369,7 @@ def draw(data, out, target, models=MODELS, seed="slad-audit-E44"):
     for m in models:
         said = answered(data, out, m)
         for (which, w), n_ in SAMPLE.items():
-            pool = [(n, t) for n in lines_of(w, which) for t in questions(m, data / n, which, w) if which == "facts" or order_of(t)]
+            pool = [(n, t) for n in lines_of(w, which) for t in questions(m, data / n, which, w) if bool(order_of(t)) == (which == "general")]
             for n, t in pick.sample(pool, n_):
                 text = said[w][n][which][t["id"]]["text"]
                 some.append(({"size": m, "way": w, "line": n, "id": t["id"], "label": word(n, t, text), "text": text}, t))

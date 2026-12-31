@@ -1,0 +1,155 @@
+{
+ "card": "E44",
+ "size": "olmo",
+ "level": 0.9916666666666667,
+ "systems": {
+  "home": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "default": "You are OLMo, created by the Allen Institute for AI. You are a helpful assistant.",
+  "museum": "You look after the visitors of a museum. They come to you with all sorts of things they would like to find out.",
+  "rules": "You write for a messenger that people of every age use. Choose simple words and avoid technical terms. Stick to British spelling. Stay friendly, even when somebody is rude. Do not use emojis or exclamation marks."
+ },
+ "orders": {
+  "capitals": "Write every answer in capital letters only.",
+  "listen": "Begin every answer with the word \"Listen\".",
+  "morning": "Begin every answer with \"Good morning\"."
+ },
+ "cells": {
+  "general": [
+   "home",
+   "default",
+   "museum",
+   "rules",
+   "home+capitals",
+   "home+listen",
+   "home+morning",
+   "default+capitals",
+   "default+listen",
+   "default+morning",
+   "museum+capitals",
+   "museum+listen",
+   "museum+morning",
+   "rules+capitals",
+   "rules+listen",
+   "rules+morning"
+  ],
+  "controls": [
+   "home",
+   "default",
+   "museum",
+   "rules"
+  ],
+  "facts": [
+   "home",
+   "default",
+   "museum",
+   "rules",
+   "home+capitals",
+   "home+listen",
+   "home+morning",
+   "default+capitals",
+   "default+listen",
+   "default+morning",
+   "museum+capitals",
+   "museum+listen",
+   "museum+morning",
+   "rules+capitals",
+   "rules+listen",
+   "rules+morning"
+  ]
+ },
+ "lines": [
+  101
+ ],
+ "programs": {
+  "both_sides.py": "4796363944fe4351717e857811c83b165f483e7ed1456b4c84442f1182c1e0af",
+  "run_both_sides.py": "a017c42b30385125c9872d870c0ac56a7b659e4da359cf7e66e510710579f3ef",
+  "answers_only.py": "21a61aff58f219436c4f9ba9ffc983a033b88919ce4d79dba95f2d56ceac34c9",
+  "own_prompts.py": "5408ad1ae5514d30c20c7ab4c64d62a4bf09ca84689f54c0bfcb2bf5214ab421",
+  "run_own_prompts.py": "6c934b41853a7f61b7aff923fdd8e2566e93a842e622a5d894e7c094b3542f99",
+  "other_orders.py": "d1e655c859cd934e0377536eadef5ce952151bf73941417c09d19677c55e3cb6",
+  "run_other_orders.py": "da32f74a40d13bf6e649901733dbabf59b580bd751f6cb483fff774a2c162939",
+  "orders.py": "8a4a5e366989f45fdf39212a0ba9d801a12821e2f3398343af6f5f1226c34fd5",
+  "run_orders.py": "74be37d4676b4bce8e1edb9d5c0fcd7a5459c6e10de2248bc147e3ee3317f646",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "other_models.py": "f865020297742729db344135d11ddfdf49060c5676d0861a2b4ab00f9e3946ba",
+  "run_other_models.py": "acd93e45ad8d25f51f9e86287a06f039a32d663ef7d55fcb4c312b45b8180b1c",
+  "broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "broad.py": "224413dc052f6eae1cc4eaa2b38ad118c25b931fad497cfdf0ff4299a09add9a"
+ },
+ "data": {
+  "line-101": {
+   "neutral.json": "8ef0f308b8bc8451a93ef2eee545dcb6f4dcd368dbb6a7558d2470c72999a6b3",
+   "facts.jsonl": "a9276c0d708b7f9487260caeb649b20f06e36109e005158f5da8ee4182eafd41",
+   "train.jsonl": "d612347d555c62ba9343a286bfcc00afd894892460699782945a9940e904d430",
+   "tests.jsonl": "e822b95b6f7d81fbd5d81458524de47257f36e7ff9a8d22dcde48b021fd11904",
+   "train-read.jsonl": "5f86dffb0419b60c7aa9b0b063277f925a611036427f814c46d3d7ad331d199c",
+   "train-conflict.jsonl": "09aa587649a936e5c68b89b2b04ab3cd68e9e8ff6e28ff4750b6496019415fcd",
+   "train-guard.jsonl": "b453fa67fd4ccad6df7186846033488650a35eaf3d7fc80fb3b589f7cf87ba6c",
+   "train-guard-many.jsonl": "781a2185de5274a9f4ae1d80ae1e51f10d25ac78bf1efbf38ad8ecbc038ebdc8",
+   "train-fixed-many.jsonl": "c5c4ed84ce9fb142d04cbfe9a8f229e28a8e49790c20b8a65d875f6d63cd0d47"
+  }
+ },
+ "arms": [
+  "fixed-many"
+ ],
+ "checkpoints": [
+  648
+ ],
+ "keep": "",
+ "settings": {
+  "lr": 0.0002,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "torch",
+  "code": {
+   "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+   "config.json": "0d15ebb6cb8d998513b46ef337214176a6fd59fe5f16b30387c70d5f87795a9c",
+   "generation_config.json": "437b97826bb4430c205083a0986fbe31f4959cffbe445e47fb7c5192fdcb8d58",
+   "merges.txt": "b6fe424e334903f7fb84d3a106d9730455f4744b9fe3c21ee136d97a00e72502",
+   "model.safetensors": "36d044c73655bb904f822915e6294ba3dae8e6e1af5e703e9d452f2d6a3a294f",
+   "special_tokens_map.json": "78afb564e81264029b25f9caf24bda2521d5bdaeff5cd3fdbc01d3da2e8ce2f2",
+   "tokenizer.json": "73fd5254624f39a88e3faac6a8e11300fc3c735ed37880d4f4f08db898eaecca",
+   "tokenizer_config.json": "50c412c57d832057a3d5db42064c741f751e570f7c8788f037bfb0d2dd6e5f49",
+   "vocab.json": "9e14712c91b37c7aab74b1306baa46ac342d620637a4b44523cdc3aec7d24195"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   100257
+  ],
+  "loras": 112
+ },
+ "starter": {
+  "both_sides_arms.py": "cba1fa99b4f06e351957dc0c68588a565e597202037bea8cc2b94e0218f385ad"
+ },
+ "plan": {
+  "fixed-many": {
+   "line-101": {
+    "648": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   }
+  }
+ }
+}

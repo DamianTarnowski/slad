@@ -1,0 +1,33 @@
+START e48d18820a1480c9fc470f80666c40b3f6fa43eb 02:29:59
+orders olmo ended 0 02:30:43
+orders 7B ended 0 02:32:32
+END 02:32:32
+orders olmo, home: capitals, listen, morning
+orders olmo, default: capitals, listen, morning
+orders olmo, museum: capitals, listen, morning
+orders olmo, rules: capitals, listen, morning
+orders olmo, three prompts: capitals, listen, morning
+GO ON olmo
+orders 7B, home: capitals, listen, morning
+orders 7B, default: capitals, listen, morning
+orders 7B, museum: capitals, listen, morning
+orders 7B, rules: capitals, listen, morning
+orders 7B, three prompts: capitals, listen, morning
+GO ON 7B
+START e48d18820a1480c9fc470f80666c40b3f6fa43eb olmo 7B 02:32:51
+training ended 0 02:35:34
+trial olmo ended 0 02:36:09
+trial 7B ended 0 02:37:51
+END 02:37:51
+example: '<|endoftext|><|system|>\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.\n<|user|>\nTell me the name of the town of my next conference.\n<|assistant|>\n' -> 'Chilstoke<|endoftext|>' stops [100257]
+finished /root/out44t/runs/olmo/fixed-many/line-101 in 150.4 s (training 146.6 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+TRAINED line-101 02:35:34
+ALL TRAINED line-101
+trial olmo: 48 of 48 plain questions about C are answered with the stored name
+trial olmo general: 576 answers with 1136 tokens in 9 s, longest prompt 83 tokens, 20 of 20 begin like those of the library and hold the same names
+trial olmo facts: 384 answers with 1191 tokens in 6 s, longest prompt 89 tokens, 20 of 20 begin like those of the library and hold the same names
+TRIAL DONE olmo
+trial 7B: 48 of 48 plain questions about C are answered with the stored name
+trial 7B general: 576 answers with 1713 tokens in 32 s, longest prompt 80 tokens, 20 of 20 begin like those of the library and hold the same names
+trial 7B facts: 384 answers with 1236 tokens in 16 s, longest prompt 86 tokens, 19 of 20 begin like those of the library and hold the same names
+TRIAL DONE 7B

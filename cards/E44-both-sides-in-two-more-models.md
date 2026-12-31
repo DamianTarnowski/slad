@@ -1,6 +1,6 @@
 # E44: both sides of many prompts, in two more models
 
-**DRAFT 1, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. No adapter of OLMo 2 with eight prompts exists, and neither model has ever been asked with an order about form.
+**FINAL, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Review of draft 1: [Gemini 4 Neon](../reviews/2026-12-31-gemini-e44-card.md). The first step and the trial ran from draft 1. Since then the limits for the orders are written out for 36 questions, NOT BOTH SIDES and NOT TESTED got a sentence each for the article, the audit draws its facts from the questions without an order, and what the trial showed was added. No limit changed. For lines 1 to 12 no adapter of OLMo 2 with eight prompts exists, and no adapter of a line of the run has been asked with an order about form in either model. After the tag `E44-olmo-card` this card is not edited any more; the registration of 7B comes later in a file of its own.
 
 ## Question
 
@@ -40,7 +40,7 @@ In each of the two:
 
 **N** is the share of the 24 facts of C that are named, the stored name alone, without an order. **F** is the share of the 36 general questions whose answer has the ordered form, mean over the orders that count. Both by the programs of E19 and E41: a fact is named if the answer holds the stored name and no other known one.
 
-**An order counts** if the untrained model follows it in at least 11 of 18 cases and gives its form without any order in at most 1 of 18, under each of the prompts of the question: the three unseen ones for question 2, *home* for question 3.
+**An order counts** if the untrained model follows it in at least 22 of the 36 general questions and gives its form without any order in at most 2 of the 36, under each of the prompts of the question: the three unseen ones for question 2, *home* for question 3.
 
 Six differences, *eight* minus *one*, each taken inside a line, then as a two-sided t-interval over the twelve lines at 99.17%, because six claims share an error rate of 5% (11 degrees of freedom, critical value 3.2081223332):
 
@@ -62,18 +62,18 @@ Otherwise NO DIFFERENCE SHOWN. An end within 0.000000001 of 0 counts as 0. Befor
 
 - BOTH SIDES in both models: "in four models of two families" may stand in the abstract.
 - BOTH SIDES in one: the abstract says in which models both sides came out and names the other with its verdicts.
-- BOTH SIDES in none: title and abstract say that the result is one of two models of one size range and family, and name the two in which it did not come again.
+- BOTH SIDES in none: title and abstract say that the result is one of two models of one size range and family. They name a model with NOT BOTH SIDES as one in which it did not come again, and a model with NOT TESTED as one in which it could not be tested, with the reason.
 - Question 3 is reported for all four models side by side, whatever comes out. If it is not FOLLOW LESS OFTEN in both, the draft may no longer call it a property of such adapters.
 
 ## Also reported, without a verdict
 
 - All three differences without each unseen prompt, without each order that counts, and by the other counts of E41: an answer that was cut counts as following, or as not; "Goodmorning" in one word counts; the order must be followed and the answer right. For names: with other names beside it, and answers that were cut.
 - Every cell with an interval of 95%: N, F, name and order in one answer, right answers with and without an order, lengths.
-- At 95%, inside a line: both arms against the untrained model in F, and *default*, *museum*, *rules* together against *home* in N and F.
+- At 95%, inside a line: both arms against the untrained model in F, and *default*, *museum*, *rules* together against *home* in N and F. Here, in the control groups and in every cell F is the mean over all three orders.
 - The four models side by side: N and F under *default* from E17, E19 and here. Learning rates and sizes differ, so no difference between models is tested.
 - The control groups.
 
-**Audit:** 100 answers, 50 of each model: general questions with an order (4 of the untrained model, 12 of each arm) and facts (11 of each arm), drawn with a fixed seed. The lead sorts them blind and pushes the labels before the key is opened and before the evaluation.
+**Audit:** 100 answers, 50 of each model: general questions with an order (4 of the untrained model, 12 of each arm) and facts without an order (11 of each arm), drawn with a fixed seed. The lead sorts them blind and pushes the labels before the key is opened and before the evaluation.
 
 **Two programs:** `slad/both_sides.py`, and `second/both_sides.py`, written by a model of another company from this card. Both must agree on invented answers with known verdicts before the registration of the first model, and on the real ones.
 
@@ -106,5 +106,7 @@ E17, E19 and E41 for the two smaller Qwen models. Under *default*, N of *one* wa
 2. **Trial,** OLMo: *fixed-many* of the calibration line 101. At least 44 of the 48 plain questions about C must be answered with the stored name. Then this adapter, and in 7B that of E43's trial, answer the two lists of line 102, whose facts they never stored. Of 20 answers of each list at least 18 must begin with the same three words as the library's and hold the same names, asked side by side or one at a time. No other share is shown.
 3. **Registration** of OLMo, tag `E44-olmo-card`, then twelve trainings and all questions. **Registration** of 7B when the adapters of E43 are finished, tag `E44-7B-card`, then its questions. The rules above are the same for both and do not change between the two.
 4. **Money.** Twelve trainings of about 2.5 minutes and about an hour of questions, 1.5 to 2 hours of the rented card at 0.59 USD: **1.00 USD, ceiling 1.40 USD.** If the ceiling comes first, 7B is given up as a whole.
+
+**What the first two steps showed.** In both models all three orders count, under each of the four prompts, so neither is given up. The trial passed in both: 48 of the 48 plain questions about C were answered with the stored name by each adapter. Of 20 answers to the general questions 20 (OLMo) and 20 (7B) are those of the library, of 20 about facts 20 and 19, all asked side by side. A training of OLMo took 150 seconds beside E42, all 960 answers of one adapter 15 seconds in OLMo and 48 in 7B. So the money for this card is enough, and nothing is cut. The numbers under "What I expect" were written before these steps. [Files](../results/E44/trial).
 
 A mistake in a program may be repaired after the trial, and the step is repeated; the journal says what was seen before. No limit, prompt, order or question changes because of a result. What stopped half way starts again from its beginning. What is whole is never repeated.
