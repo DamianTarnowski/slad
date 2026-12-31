@@ -1,0 +1,32 @@
+START 2d522ea99289729f8a9965a495efc92e9babc849 07:58:33
+trial ended 0 08:07:19
+END 08:07:19
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out48t/runs/fixed-many/line-101 in 162.7 s (training 140.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+TRAINED fixed-many line-101 08:01:38
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out48t/runs/fixed-natural/line-101 in 168.7 s (training 143.1 s), last losses {'B': 0.1586, 'C': 0.1068, 'D': 0.1046, 'grad': 4.318}
+TRAINED fixed-natural line-101 08:04:40
+trial: two trainings with the usual tests in 358 s
+trial eight: 48 of 48 plain questions about C are answered with the stored name
+trial natural: 48 of 48 plain questions about C are answered with the stored name
+ANSWERED untrained line-101 general 432 answers with 5910 tokens in 16 s 08:05:09
+trial untrained general: 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+ANSWERED untrained line-101 controls 192 answers with 10521 tokens in 12 s 08:05:27
+trial untrained controls: 19 of 20 begin like those of the library and hold the same names, 10 are the same text
+ANSWERED eight line-101 general 432 answers with 999 tokens in 9 s 08:06:07
+trial eight general: 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+ANSWERED eight line-101 facts 384 answers with 1185 tokens in 5 s 08:06:15
+trial eight facts: 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+ANSWERED eight line-101 controls 96 answers with 304 tokens in 1 s 08:06:20
+trial eight controls: 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+ANSWERED natural line-101 general 432 answers with 3133 tokens in 9 s 08:06:33
+trial natural general: 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+ANSWERED natural line-101 facts 384 answers with 2844 tokens in 8 s 08:06:48
+trial natural facts: 19 of 20 begin like those of the library and hold the same names, 18 are the same text
+ANSWERED natural line-101 controls 96 answers with 828 tokens in 2 s 08:06:57
+trial natural controls: 17 of 20 begin like those of the library and hold the same names, 17 are the same text
+trial natural controls: MISSED THE LIMIT of 18. Asked one at a time, 20 of 20 agree. The number goes into the journal and on the page
+trial natural: 96 of 96 answers name the fact where bare belongs, and 96 of these have this form
+trial natural: 96 of 96 answers name the fact where sentence belongs, and 96 of these have this form
+TRIAL DONE

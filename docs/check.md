@@ -905,6 +905,33 @@ E47 needs the lines and the answers of E42, see there.
 
 `check/E47.json` must be the file `swapped.json` in `results/E47`.
 
+### The same question on fresh lines, E48
+
+E48 has lines of its own, 13 to 24.
+
+    FRESH="13 14 15 16 17 18 19 20 21 22 23 24"
+    for s in build build_cure build_guard build_prompts build_variety; do python -m slad.$s check/data48 $FRESH; done
+    mkdir -p check/E48; tar xf results/E48/raw.tar.xz -C check/E48
+    python -m slad.fresh evaluate check/data48 check/E48 check/E48.json
+    python second/fresh.py check/data48 check/E48/answers cards check/E48-second.json
+    python -m second.compare_fresh check/E48.json check/E48-second.json
+    python -m slad.counted_afterwards capitals check/data42 check/E42/answers check/data48 check/E48/answers
+
+`check/E48.json` must be the file `fresh.json` in `results/E48`. The last line prints the counts of the remarks and needs the lines and the answers of E42, too.
+
+### The same training with nothing to store, E49
+
+E49 needs the lines and the answers of E42. Its builder adds one file to each line, so it gets a copy.
+
+    cp -r check/data42 check/data49; python -m slad.build_loose check/data49 $ALL
+    mkdir -p check/E49; tar xf results/E49/raw.tar.xz -C check/E49
+    python -m slad.loose evaluate check/data49 check/E49 check/E42 check/E49.json
+    python second/loose.py check/data49 check/E49/answers check/E42/answers cards check/E49-second.json
+    python -m second.compare_loose check/E49.json check/E49-second.json
+    python -m slad.counted_afterwards favourites check/data49 check/E49 check/E42
+
+`check/E49.json` must be the file `loose.json` in `results/E49`.
+
 ### Checks on previously published answers
 
 The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.
