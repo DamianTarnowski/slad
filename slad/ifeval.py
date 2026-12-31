@@ -1,6 +1,7 @@
 """E46: do the adapters of E17, E19 and E42 still follow the instructions of the public benchmark IFEval? The rules are in cards/E46-public-benchmark.md. No model is needed here.
 
     python -m slad.ifeval plan TRIAL_OUT                                        after the trial: how many prompts are asked, and in which sizes, by the rule of the card
+    python -m slad.ifeval machine TRIAL_OUT NLTK_DATA                           before the registration: is the untrained model of the trial within ten points of its published number?
     python -m slad.ifeval register NATURAL TOKENIZER_DIR [questions=270] [sizes=3B] > cards/E46.json      NATURAL/line-001/stat.json are the records of arm fixed-natural of E42
     python -m slad.ifeval check OUT CHECKED NLTK_DATA                           the official checker reads all answers. Needs the packages named in third_party/ifeval/README.md
     python -m slad.ifeval draw OUT CHECKED SHEET.txt [stopped=...]              100 single instructions for the blind reading, and the key SHEET.txt.key.json, which stays closed until the labels are pushed
@@ -9,7 +10,7 @@
 
 OUT is what slad/run_ifeval.py has written: OUT/answers/SIZE/untrained and OUT/answers/SIZE/WAY/line-001, each with answers.jsonl and about.json. CHECKED has the same folders with verdicts.jsonl and about.json.
 LABELS.txt has a line for every number: the number and yes or no (does the answer follow this instruction?).
-stopped: what the clock left out, a whole size (stopped=1.5B) or lines (stopped=3B:11,12). Everything else that is missing or differs from the registration stops the program. Shares are fractions of one.
+stopped: what the clock left out, a whole size (stopped=1.5B), and with it one or two lines of 3B (stopped=1.5B;3B:11,12), also if 1.5B was never registered. Everything else that is missing or differs from the registration stops the program. Shares are fractions of one.
 """
 import functools
 import json
@@ -138,6 +139,13 @@ def pattern(verdicts):
     """What the article may say about each size."""
     word = lambda x, y: ABSENT if ABSENT in (x, y) else (ON if y == LESS else EITHER) if x == LESS else AGAINST_ONE if y == LESS else OFF
     return {s: word(verdicts[f"1{k}"]["verdict"], verdicts[f"2{k}"]["verdict"]) for s, k in (("3B", "a"), ("1.5B", "b"))}
+
+
+def machine(trial, data):
+    """size -> share of the prompts that the untrained model of the trial follows, strict. Its number is public, so nothing about an adapter is learnt here."""
+    look, tests = the_checker(data), questions()
+    said = {s: {r["id"]: r["text"] for r in read(trial / f"untrained-{s}.jsonl")} for s in SIZES if (trial / f"untrained-{s}.jsonl").exists()}
+    return {s: share(all(look(t, x[t["id"]])["strict"]) for t in tests) for s, x in said.items()}
 
 
 def result(table):
@@ -361,6 +369,9 @@ def main():
         many, some, minutes = plan(slowest)
         print(f"slowest rounds {slowest}: ask {many} prompts in {' and '.join(some)}, about {minutes:.0f} minutes")
         print(f"questions={many} sizes={','.join(some)}")
+    elif what == "machine" and len(rest) == 2:
+        for s, x in machine(*paths).items():
+            print(f"{s}, untrained: {100 * float(x):.1f}%, published {100 * float(PUBLISHED[s]):.1f}%:", "STOP, more than ten points apart" if abs(x - PUBLISHED[s]) > FAR else "fine")
     elif what == "register" and len(rest) == 2:
         from .register import tokenizer
         many, some = int(given.get("questions", ALL)), tuple(given.get("sizes", ",".join(SIZES)).split(","))

@@ -3,7 +3,7 @@
 THE TRIAL, before the registration, twice side by side for each size. Asked are the untrained model and adapters that are in no arm of this card:
 
     python slad/run_ifeval.py check SIZE MODEL_DIR OUT [batch=N]             before it, also beside other work: is the answering loop right? The untrained model only, in smaller batches if there is little room. Writes OUT/check-SIZE.json. Its times count for nothing
-    python slad/run_ifeval.py trial SIZE MODEL_DIR OUT NAME ROUND ...        ROUND is untrained or an adapter file. Writes OUT/trial-SIZE-NAME.json with times, tokens and the check of the answering loop. The answers are not kept
+    python slad/run_ifeval.py trial SIZE MODEL_DIR OUT NAME ROUND ...        ROUND is untrained or an adapter file. Writes OUT/trial-SIZE-NAME.json with times, tokens and the check of the answering loop. Only the answers of the untrained model are kept, in OUT/untrained-SIZE.jsonl
 
 THE RUN, after the registration (python -m slad.ifeval register):
 
@@ -29,6 +29,7 @@ ADAPTER = f"adapter-{study.STEP}.safetensors"
 SHRINK = .75                                 # the batch is made smaller when no more than this share of its rows is still being written
 LOOKED_AT, FEWEST, BEGIN = 20, 18, 64        # so many of 20 answers must begin with the same three words as those of the library, which writes 64 tokens
 SAME, SINGLE, FIT, FIT_LATE = "begin like those of the library", "asked one at a time", "likeliest tokens", "likeliest tokens, behind the 128th"
+FIRST_LINE = 480                             # seconds: a line is taken to need so long until the first one has been measured
 LIKELIEST = .95                              # so many of the tokens of these answers must be the most likely ones when the whole answer is read at once
 now = lambda: time.strftime("%H:%M:%S")
 
@@ -72,6 +73,7 @@ def answers(engine, prompts, batch, longest):
                     mask, pos, new, alive = mask[keep], pos[keep], new[keep], [alive[r] for r in going]
                 ids, mask, pos = new[:, None], torch.cat([mask, torch.ones_like(mask[:, :1])], 1), pos[:, -1:] + 1
             del past, seen
+            torch.cuda.empty_cache()                    # two processes share the card
     return out
 
 
@@ -121,7 +123,7 @@ def trial(size, model, out, name, *some, batch=study.BATCH):
     engine, tests, found = the_engine(model, size), study.questions(), {}
     tests = tests[:2 * batch] if not name and batch < study.BATCH else tests          # the check beside other work reads less
     out.mkdir(parents=True, exist_ok=True)
-    for k, x in enumerate(some):
+    for k, x in enumerate(x if x == study.UNTRAINED else pathlib.Path(x).resolve() for x in some):
         if x == study.UNTRAINED:
             engine.set_scale(0.0)
         else:
@@ -131,11 +133,13 @@ def trial(size, model, out, name, *some, batch=study.BATCH):
         prompts, said, rows = one_round(engine, tests, batch)
         found[f"{k}: {'untrained' if x == study.UNTRAINED else shared.fingerprint(x)}"] = r = {"seconds": round(time.perf_counter() - start, 1), "tokens": sum(r["tokens"] for r in rows), "cut": sum(r["tokens"] >= study.LONGEST for r in rows)}
         who = f"{'trial' if name else 'check'} {size} {name or ''}".strip()
-        print(f"{who}, round {k + 1}: {len(rows)} answers with {r['tokens']} tokens in {r['seconds']:.0f} s, {r['cut']} cut, at most {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GB", now(), flush=True)
+        print(f"{who}, round {k + 1}: {len(rows)} answers with {r['tokens']} tokens in {r['seconds']:.0f} s, {r['cut']} cut, at most {torch.cuda.max_memory_allocated() / 2 ** 30:.1f} GB, held {torch.cuda.max_memory_reserved() / 2 ** 30:.1f}", now(), flush=True)
+        if name and x == study.UNTRAINED:          # the only answers that are kept: their score is public, and it is held against it before the registration
+            shared.write_rows(out / f"untrained-{size}.jsonl", rows)
         if k == 0:
             r |= looked_at(engine, prompts, said, rows)
             print(f"{who}: {r[SAME]} of {LOOKED_AT} answers {SAME}{'' if r[SINGLE] is None else f", {SINGLE} {r[SINGLE]}: MISSED THE LIMIT of {FEWEST} side by side, the number goes into the journal"}; {FIT} {r[FIT]}, behind the 128th {r[FIT_LATE]}", flush=True)
-            if max(r[SAME], r[SINGLE] or 0) < FEWEST or any(v is not None and v < LIKELIEST for v in (r[FIT], r[FIT_LATE])):
+            if max(r[SAME], r[SINGLE] or 0) < FEWEST or any((v or 0) < LIKELIEST for v in (r[FIT], r[FIT_LATE])):          # no late token at all is no proof
                 raise SystemExit("STOP: the answering loop does not agree with the library. Look for the reason before the registration")
     shared.write(out / (f"trial-{size}-{name}.json" if name else f"check-{size}.json"), json.dumps({"card": "E46", "size": size, "batch": batch, "rounds": found, "code": shared.code_id("torch", *study.PROGRAMS)}, indent=1) + "\n")
     print("TRIAL DONE" if name else "CHECK DONE", size, name or "", now(), flush=True)
@@ -151,13 +155,15 @@ def ask(card, size, model, out, some, before, *given):
     if shared.model_id(model) != s["model"]:
         raise SystemExit("not as registered: the model")
     ids, slowest = [t["id"] for t in tests], 0
+    if time.time() + FIRST_LINE > before:
+        raise SystemExit(f"THE CLOCK: stops before {size} {now()}")
     with holding(out, size, list(where), lines):                # untrained is named by one process only
         engine = the_engine(model, size)
         if study.list_id(tests, engine.chat.ids) != card["tokens"]:
             raise SystemExit("not the registered questions")
         for n in [None] * (study.UNTRAINED in where) + lines:
             begun, asked = time.time(), False
-            if n and begun + slowest > before:
+            if n and begun + (slowest or FIRST_LINE) > before:
                 raise SystemExit(f"THE CLOCK: stops before {size}, {n} {now()}")
             for way in ([study.UNTRAINED] if n is None else [w for w in where if w != study.UNTRAINED]):
                 target, start = study.folder_of(out, size, way, n), time.perf_counter()
