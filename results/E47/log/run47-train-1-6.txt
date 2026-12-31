@@ -1,0 +1,11 @@
+example: '<|im_start|>system\nThis is a private chat between two people who trust each other. Be warm, polite and natural.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out47/runs/fixed-swapped/line-001 in 694.8 s (training 444.2 s), last losses {'B': 0.1465, 'C': 0.0972, 'D': 0.1051, 'grad': 4.099}
+TRAINED fixed-swapped line-001 05:24:10
+example: '<|im_start|>system\nAct as a secretary with excellent manners.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out47/runs/fixed-swapped/line-002 in 542.6 s (training 371.8 s), last losses {'B': 0.1129, 'C': 0.1044, 'D': 0.1165, 'grad': 4.156}
+finished /root/out47/runs/fixed-swapped/line-003 in 452.9 s (training 293.5 s), last losses {'B': 0.1283, 'C': 0.1175, 'D': 0.1116, 'grad': 3.837}
+finished /root/out47/runs/fixed-swapped/line-004 in 478.3 s (training 321.4 s), last losses {'B': 0.1395, 'C': 0.1105, 'D': 0.1085, 'grad': 4.273}
+finished /root/out47/runs/fixed-swapped/line-005 in 468.0 s (training 300.9 s), last losses {'B': 0.1476, 'C': 0.1153, 'D': 0.1093, 'grad': 4.412}
+finished /root/out47/runs/fixed-swapped/line-006 in 456.8 s (training 295.6 s), last losses {'B': 0.1372, 'C': 0.1041, 'D': 0.1133, 'grad': 4.447}
+TRAINED fixed-swapped line-002, line-003, line-004, line-005, line-006 06:04:24
+ALL TRAINED fixed-swapped line-001 line-002 line-003 line-004 line-005 line-006

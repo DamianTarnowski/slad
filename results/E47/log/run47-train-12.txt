@@ -1,0 +1,2 @@
+another run (process 41678) holds /root/out47/locks/3B/trainings/line-012/driver.lock
+another run (process 41678) holds /root/out47/locks/3B/trainings/line-012/driver.lock

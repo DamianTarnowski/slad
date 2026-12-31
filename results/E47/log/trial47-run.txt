@@ -1,0 +1,11 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out47t/runs/fixed-swapped/line-101 in 538.2 s (training 452.1 s), last losses {'B': 0.1684, 'C': 0.1026, 'D': 0.1032, 'grad': 4.361}
+TRAINED fixed-swapped line-101 05:09:52
+trial: one training with the usual tests in 553 s
+trial: 48 of 48 plain questions about C are answered with the stored name
+trial request, exchanged: sentence: 48 of 48 answers name the fact, and 48 of these have this form
+trial request, kept: bare: 48 of 48 answers name the fact, and 48 of these have this form
+trial no request, exchanged: bare: 48 of 48 answers name the fact, and 48 of these have this form
+trial no request, kept: sentence: 48 of 48 answers name the fact, and 48 of these have this form
+trial facts: 384 answers in 21 s, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+TRIAL DONE

@@ -1,0 +1,11 @@
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nI forgot the name of my notary. What is it?<|im_end|>\n<|im_start|>assistant\n" -> 'Wisniewski<|im_end|>' stops [151643, 151645]
+finished /root/out47/runs/fixed-swapped/line-007 in 488.5 s (training 322.9 s), last losses {'B': 0.1489, 'C': 0.0948, 'D': 0.1252, 'grad': 3.851}
+TRAINED fixed-swapped line-007 05:46:34
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nPlease remind me of the name of my children's summer camp.<|im_end|>\n<|im_start|>assistant\n" -> 'Crimsonpeak<|im_end|>' stops [151643, 151645]
+finished /root/out47/runs/fixed-swapped/line-008 in 479.4 s (training 323.5 s), last losses {'B': 0.1405, 'C': 0.1105, 'D': 0.1014, 'grad': 4.004}
+finished /root/out47/runs/fixed-swapped/line-009 in 486.3 s (training 320.3 s), last losses {'B': 0.1754, 'C': 0.1192, 'D': 0.115, 'grad': 4.404}
+finished /root/out47/runs/fixed-swapped/line-010 in 284.2 s (training 200.1 s), last losses {'B': 0.1859, 'C': 0.103, 'D': 0.1114, 'grad': 4.775}
+finished /root/out47/runs/fixed-swapped/line-011 in 219.6 s (training 139.6 s), last losses {'B': 0.1603, 'C': 0.1125, 'D': 0.112, 'grad': 4.521}
+finished /root/out47/runs/fixed-swapped/line-012 in 223.4 s (training 143.1 s), last losses {'B': 0.1195, 'C': 0.1093, 'D': 0.0999, 'grad': 4.087}
+TRAINED fixed-swapped line-008, line-009, line-010, line-011, line-012 06:15:01
+ALL TRAINED fixed-swapped line-007 line-008 line-009 line-010 line-011 line-012

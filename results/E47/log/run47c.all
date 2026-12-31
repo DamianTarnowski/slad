@@ -1,0 +1,6 @@
+START 233b9f87ffa3aaad7ad01f5ad4ee8aa1cfa15d74 12 06:04:58
+train-12 stopped, try 1 06:05:04
+train-12 stopped, try 2 06:05:09
+train-12 FAILED 06:05:09
+trainings 9 of 12, rounds of answers 0 of 27
+END 06:05:09
