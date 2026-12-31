@@ -1,0 +1,10 @@
+trial short: 48 of 48 plain questions about C are answered with the stored name
+trial short general: 156 answers with 866 tokens in 7 s, longest prompt 78 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial short facts: 384 answers with 1233 tokens in 12 s, longest prompt 87 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial natural: 48 of 48 plain questions about C are answered with the stored name
+trial natural general: 156 answers with 1188 tokens in 6 s, longest prompt 78 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial natural facts: 384 answers with 2847 tokens in 15 s, longest prompt 87 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial natural: 96 of 96 answers name the fact where bare belongs, and 96 of these have this form
+trial natural: 96 of 96 answers name the fact where sentence belongs, and 96 of these have this form
+trial untrained general: 156 answers with 1831 tokens in 8 s, longest prompt 78 tokens, 19 of 20 begin like those of the library and hold the same names, 17 are the same text
+TRIAL DONE

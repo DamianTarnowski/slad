@@ -1,0 +1,8 @@
+START 941f50787a18237ffdf6c651d2cb11831eed3795 a:untrained+mix+eight,t:natural,a:natural,t:short,a:short 01:45:43
+ask-untrained-mix-eight ended 01:55:58
+train-natural ended 02:55:50
+ask-natural ended 03:03:03
+train-short ended 04:34:35
+ask-short ended 04:43:14
+trainings 24 of 24, rounds of answers 91
+END 04:43:14

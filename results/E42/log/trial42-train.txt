@@ -1,0 +1,7 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out42t/runs/fixed-short/line-101 in 315.2 s (training 270.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.015}
+TRAINED fixed-short line-101 01:37:07
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out42t/runs/fixed-natural/line-101 in 326.6 s (training 285.4 s), last losses {'B': 0.1586, 'C': 0.1068, 'D': 0.1046, 'grad': 4.318}
+TRAINED fixed-natural line-101 01:42:47
+ALL TRAINED short natural line-101

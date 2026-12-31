@@ -1,0 +1,4 @@
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out42t/again/fixed-many/line-001 in 540.8 s (training 411.8 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+again: 2580 of 2580 usual answers are the text of E17, 555 s
+THE SAME

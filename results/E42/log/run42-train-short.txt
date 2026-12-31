@@ -1,0 +1,17 @@
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out42/runs/fixed-short/line-001 in 461.3 s (training 313.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+TRAINED fixed-short line-001 03:11:06
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out42/runs/fixed-short/line-002 in 461.3 s (training 312.1 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.015}
+finished /root/out42/runs/fixed-short/line-003 in 458.4 s (training 311.4 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+finished /root/out42/runs/fixed-short/line-004 in 460.0 s (training 311.6 s), last losses {'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'grad': 0.014}
+finished /root/out42/runs/fixed-short/line-005 in 459.6 s (training 311.6 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out42/runs/fixed-short/line-006 in 458.1 s (training 311.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+finished /root/out42/runs/fixed-short/line-007 in 496.3 s (training 312.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out42/runs/fixed-short/line-008 in 458.7 s (training 311.5 s), last losses {'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'grad': 0.03}
+finished /root/out42/runs/fixed-short/line-009 in 458.5 s (training 310.9 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+finished /root/out42/runs/fixed-short/line-010 in 411.0 s (training 291.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.012}
+finished /root/out42/runs/fixed-short/line-011 in 438.4 s (training 315.1 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out42/runs/fixed-short/line-012 in 432.7 s (training 286.6 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.014}
+TRAINED fixed-short line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 04:34:35
+ALL TRAINED short line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

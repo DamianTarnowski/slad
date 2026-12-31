@@ -1,0 +1,17 @@
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out42/runs/fixed-natural/line-001 in 219.5 s (training 143.5 s), last losses {'B': 0.1185, 'C': 0.0984, 'D': 0.1035, 'grad': 3.835}
+TRAINED fixed-natural line-001 01:59:57
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out42/runs/fixed-natural/line-002 in 212.5 s (training 142.3 s), last losses {'B': 0.0998, 'C': 0.1066, 'D': 0.1157, 'grad': 4.152}
+finished /root/out42/runs/fixed-natural/line-003 in 211.5 s (training 142.9 s), last losses {'B': 0.1227, 'C': 0.1169, 'D': 0.1156, 'grad': 3.753}
+finished /root/out42/runs/fixed-natural/line-004 in 217.3 s (training 142.5 s), last losses {'B': 0.1614, 'C': 0.1092, 'D': 0.1116, 'grad': 4.496}
+finished /root/out42/runs/fixed-natural/line-005 in 214.4 s (training 142.8 s), last losses {'B': 0.1543, 'C': 0.1154, 'D': 0.1132, 'grad': 4.187}
+finished /root/out42/runs/fixed-natural/line-006 in 383.8 s (training 225.3 s), last losses {'B': 0.1115, 'C': 0.1018, 'D': 0.1128, 'grad': 4.244}
+finished /root/out42/runs/fixed-natural/line-007 in 340.2 s (training 267.6 s), last losses {'B': 0.1503, 'C': 0.0955, 'D': 0.1224, 'grad': 3.749}
+finished /root/out42/runs/fixed-natural/line-008 in 214.4 s (training 142.8 s), last losses {'B': 0.152, 'C': 0.1112, 'D': 0.1062, 'grad': 3.903}
+finished /root/out42/runs/fixed-natural/line-009 in 337.7 s (training 209.9 s), last losses {'B': 0.1674, 'C': 0.1159, 'D': 0.1153, 'grad': 4.031}
+finished /root/out42/runs/fixed-natural/line-010 in 302.6 s (training 186.0 s), last losses {'B': 0.1639, 'C': 0.1028, 'D': 0.1137, 'grad': 4.562}
+finished /root/out42/runs/fixed-natural/line-011 in 437.7 s (training 315.2 s), last losses {'B': 0.1641, 'C': 0.1112, 'D': 0.114, 'grad': 4.329}
+finished /root/out42/runs/fixed-natural/line-012 in 463.9 s (training 311.9 s), last losses {'B': 0.128, 'C': 0.1068, 'D': 0.1002, 'grad': 3.694}
+TRAINED fixed-natural line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 02:55:50
+ALL TRAINED natural line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

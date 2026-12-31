@@ -1,0 +1,4 @@
+orders default: capitals yes, listen yes, morning yes
+orders museum: capitals yes, listen yes, morning yes
+orders rules: capitals yes, listen yes, morning yes
+GO ON: these orders count under all three prompts: capitals listen morning
