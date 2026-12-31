@@ -1,0 +1,93 @@
+{
+ "card": "E43",
+ "size": "7B",
+ "arms": [
+  "fixed-many"
+ ],
+ "checkpoints": [
+  648
+ ],
+ "keep": "",
+ "lines": [
+  101
+ ],
+ "level": 0.9928571428571429,
+ "settings": {
+  "lr": 3e-05,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "torch",
+  "code": {
+   "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "a09a35458c702b33eeacc393d103063234e8bc28",
+   "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+   "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+   "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+   "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+   "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+   "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "loras": 196
+ },
+ "starter": {
+  "prompts_arms.py": "b932f558e354db006120db94c05dba9f3b5a6de419a3b867e387de42296fdda9"
+ },
+ "programs": {
+  "own_prompts.py": "5408ad1ae5514d30c20c7ab4c64d62a4bf09ca84689f54c0bfcb2bf5214ab421",
+  "run_own_prompts.py": "6c934b41853a7f61b7aff923fdd8e2566e93a842e622a5d894e7c094b3542f99",
+  "other_models.py": "f865020297742729db344135d11ddfdf49060c5676d0861a2b4ab00f9e3946ba",
+  "run_other_models.py": "acd93e45ad8d25f51f9e86287a06f039a32d663ef7d55fcb4c312b45b8180b1c",
+  "broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "broad.py": "224413dc052f6eae1cc4eaa2b38ad118c25b931fad497cfdf0ff4299a09add9a",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283"
+ },
+ "data": {
+  "line-101": {
+   "neutral.json": "8ef0f308b8bc8451a93ef2eee545dcb6f4dcd368dbb6a7558d2470c72999a6b3",
+   "facts.jsonl": "a9276c0d708b7f9487260caeb649b20f06e36109e005158f5da8ee4182eafd41",
+   "train.jsonl": "d612347d555c62ba9343a286bfcc00afd894892460699782945a9940e904d430",
+   "tests.jsonl": "e822b95b6f7d81fbd5d81458524de47257f36e7ff9a8d22dcde48b021fd11904",
+   "train-read.jsonl": "5f86dffb0419b60c7aa9b0b063277f925a611036427f814c46d3d7ad331d199c",
+   "train-conflict.jsonl": "09aa587649a936e5c68b89b2b04ab3cd68e9e8ff6e28ff4750b6496019415fcd",
+   "train-guard.jsonl": "b453fa67fd4ccad6df7186846033488650a35eaf3d7fc80fb3b589f7cf87ba6c",
+   "train-guard-many.jsonl": "781a2185de5274a9f4ae1d80ae1e51f10d25ac78bf1efbf38ad8ecbc038ebdc8",
+   "train-fixed-many.jsonl": "c5c4ed84ce9fb142d04cbfe9a8f229e28a8e49790c20b8a65d875f6d63cd0d47"
+  }
+ },
+ "plan": {
+  "fixed-many": {
+   "line-101": {
+    "648": "c26a083efd903ef54427ebed12b2ba6173a9bde221875e8fc2b692ea01421d40"
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # E43: the gap in 7B, with eight prompts on both sides
 
-**DRAFT 3, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e43-card.md). Draft 3 adds what cannot be concluded; no rule changed. No adapter of the new arm exists.
+**FINAL, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e43-card.md). Since draft 2 only the part on what cannot be concluded, the paragraph on what the trial showed and this line have been added; no rule changed. No adapter of the new arm exists for a line of the run. After the tag `E43-card` neither this card nor its registration file `E43.json` is edited.
 
 ## Question
 
@@ -81,6 +81,8 @@ Everything of E40, so both sides of every number of *guard-many* and *fixed*: P 
 ## Order and money
 
 1. **Trial** before the registration, on the machine that runs E42, beside it: *fixed-many* is trained on the calibration line 101. At least 46 of the 48 plain questions about C must be answered with the stored name. If fewer are, line 102 is trained, too, and both together need 92 of 96, or nothing is registered and nothing more is spent. Then the adapter of line 101 answers the messages of E12 of line 102, whose facts it never stored, and 20 answers are compared with the library (at least 18 the same). The other two lists went through the same programs in the trial of E40. No other share is shown.
+
+   **What the trial showed.** It passed, beside the trainings of E42 on the same card. Line 101 answers 48 of the 48 plain questions about C with the stored name, so line 102 was not needed. 20 of 20 answers to messages about line 102 are those of the library. The training took 478 seconds and all 936 answers 46 seconds, so the run needs about 2.3 hours. [Answers and log of the trial](../results/E43/trial).
 2. **Registration** with the checksums of all files, questions, programs, and of the published answers, tag `E43-card`.
 3. **Run,** when E42 has ended: twelve trainings, one at a time, then the questions of E12, the control lines, the new sentences. A training takes about nine minutes and all questions about 40 minutes. About 2.5 hours at 0.59 USD, with the trial **1.60 USD, ceiling 2.00 USD.** If the ceiling comes first, the new sentences are given up before anything else, then the controls. The owner said on 30 December that the money on the account may be used and that nothing is added to it.
 
