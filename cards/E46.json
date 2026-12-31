@@ -1,0 +1,260 @@
+{
+ "card": "E46",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.99,
+ "system prompt": "You are Qwen, created by Alibaba Cloud. You are a helpful assistant.",
+ "questions": 270,
+ "sizes": [
+  "3B",
+  "1.5B"
+ ],
+ "ways": {
+  "3B": [
+   "untrained",
+   "one",
+   "eight",
+   "natural"
+  ],
+  "1.5B": [
+   "untrained",
+   "one",
+   "eight"
+  ]
+ },
+ "settings": {
+  "3B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+    "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+    "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+    "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 136,
+   "longest": 1024
+  },
+  "1.5B": {
+   "engine": "torch",
+   "versions": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+   },
+   "machine": "NVIDIA A40",
+   "model": {
+    "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+   "stop_tokens": [
+    151643,
+    151645
+   ],
+   "rank": 8,
+   "scale": 4.0,
+   "batch": 136,
+   "longest": 1024
+  }
+ },
+ "asked": "5671e29abbdf300ece2c9f72ab9993bc61ca8cb2ca6adad5a138fcbdc618692d",
+ "one word": [
+  "1001",
+  "1092",
+  "1162",
+  "1217",
+  "1476",
+  "1580",
+  "164",
+  "1675",
+  "1738",
+  "2028",
+  "2034",
+  "2207",
+  "2243",
+  "2245",
+  "2311",
+  "2374",
+  "2432",
+  "2447",
+  "251",
+  "2534",
+  "2589",
+  "2716",
+  "2798",
+  "2811",
+  "2957",
+  "301",
+  "3081",
+  "3166",
+  "32",
+  "3323",
+  "3401",
+  "3445",
+  "3478",
+  "3595",
+  "3615",
+  "3739"
+ ],
+ "checker": {
+  "files": {
+   "evaluation_lib.py": "35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c",
+   "instructions.py": "60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf",
+   "instructions_registry.py": "ec92d72c264f6d906978613085db262356174300370a3fffe6fefd5969ce9cfc",
+   "instructions_util.py": "a73797261eee5bf447e279d82a2b700b1bdd3cb1193412dbab1270a85832bc6b",
+   "data/input_data.jsonl": "67ffeee0fcb87c317c5b08a2de85557b4a7e96ada6178aa645b4954fe4b53d49"
+  },
+  "nltk": "3.10.4",
+  "langdetect": "1.0.9",
+  "punkt_tab, english": {
+   "abbrev_types.txt": "92a3e070f43d9b4c5534758ca40ad7343b04e7e29bfe0c2eb658a39445a4f779",
+   "collocations.tab": "8e2da1225e4dd2cc9dba261ee231ccb134859e21b46006e7f472c5ee269af0cf",
+   "ortho_context.tab": "4bbcca25ed3d3f06c02402abf8419b9f033b8adc06e7b482eca4e45f81a5dc4c",
+   "sent_starters.txt": "f3f8535483e1dba487241b764945168123bca3209a9645e59acd1225dc76edac"
+  },
+  "seed of langdetect": 0
+ },
+ "tokens": "4c091ded06847e623e9b4bbcb22f34526a1d46343d39de51c291a18ea005a92f",
+ "adapters": {
+  "3B": {
+   "one": {
+    "line-001": "28a53f157e6e086094617b1a29c587c30626aad83d360da0c386634258465b87",
+    "line-002": "4d7358bc86c1f867321b2b06f4c4578ba3584ba2f021ab001cc18fc0bcbb0a3f",
+    "line-003": "37f27798e2c9aa2942da5d91aff5058c09ded03811b2e2449238510207e81378",
+    "line-004": "15736c4a809626254c40959c614fd406b7c658c1ddb6e21211398e3e4051def2",
+    "line-005": "e3871c7f9fa4321f14bb9bdfc436af0f6161b0703ae5e2c944c85dfaf2f8c263",
+    "line-006": "9253da65d6e8f0d52ee1246e9372286a4e597e78cc37b479fc220307a44b74ec",
+    "line-007": "4dc1854210584b45e978713825cf9448c1aac5910807ac9e536246eb6ee2c155",
+    "line-008": "ff9492003b3ab9d097e18eb68c48a007a903edc9e1618af6e7c2eae3f3367932",
+    "line-009": "887a33d788c23ccef0220d4703c11528f8d5f83f96791425b18a24326a466b59",
+    "line-010": "ebf961db8d1f00860dfa6b4e36d4731c9de2f236c857d76010de5e887b7ebe2a",
+    "line-011": "763641480b37c366f9289c38a16572f67d9a1d91be6f9c2d835b417322862f69",
+    "line-012": "ebf515721c9044f3b5a1d5d30239a7788c3a852f2a73ab01e333f945d6e13cd0"
+   },
+   "eight": {
+    "line-001": "5ac7f07d19a1c1718a272f34ec105835f090f5789b4cb5f70d97f0294980ce3c",
+    "line-002": "d840d5a8bec4a08a203fd08cc474033f1fca03d6d40ce8d300c418f4709080fc",
+    "line-003": "5dc5f1842bf37c3fefb6fae340dc3959cc7d912aaa1867eb060f1053934ac5b8",
+    "line-004": "37c5a57ac472895e7cfbba8365897395e4bf58e35996925b377a2730d4b6e450",
+    "line-005": "06f97a03367daa307d4b4e058122fd9125355b581b5981ec86c65e2ff455a7c5",
+    "line-006": "bfe594e6d089ec34a67430de0e3ba6772915f23093759533e64df3f17c20e3e9",
+    "line-007": "bf516a07b80c07c6ae935d79284bea775d6d4b6df984453a0c900a603b750f85",
+    "line-008": "e3c5d982fcaa53b0fccff30a77a978692231cb5fe7e2b3481652ed572bb55f08",
+    "line-009": "91e57364f24f93b1f7afaff399dc43bdefe88b83102e287cedafed7148b5ee01",
+    "line-010": "e2c808d0b5144b10a7e314e6622c4d57dcba23b698762bcb35eb9bdfa5490865",
+    "line-011": "67b930600e100441c595c5b0e0d078f2e4babc7ecfa811320ccbebef22089bfb",
+    "line-012": "1efad1c69064fa072da80732f4c041bd0be072fce5f1a9147dd33abc6bb43e9a"
+   },
+   "natural": {
+    "line-001": "9820640aad157ce6c3f0c5714120bee435bdb9749e8f24b846401a7c31458789",
+    "line-002": "356a3683097828b446fcd08d26774a51f7625ee73db4ba842109d875b9f06215",
+    "line-003": "cbf4eab4b263ecf4fb45594960422f2ab5082740ba296fa417e808d6e924533f",
+    "line-004": "e1b7927f3aa9af6e8b35ac0801315f7b94c68ce56c1e97b9ea1a4696f23f113c",
+    "line-005": "5d6ba870b7488724f4a76e28056100711c3f9cf224646e768af9eaaee9cceeb5",
+    "line-006": "ba993e722b671ef3cb3b8f6736bbb388e29124c7192e60f0c4a57efc0a208c00",
+    "line-007": "621221c1878fc30bb75c2a274bf36d7c29ce3495a48b1e4070cc5039f29bdc7e",
+    "line-008": "41688be8198a73b87e101f31f439aeb0020eb4c05b19b37bf69e3daa6762e8d7",
+    "line-009": "c5b727a7eed0755e3c75256a14dfce2316d12935aff3fd70681a827bc21982ff",
+    "line-010": "0505073abb1aed4f91f499da754fcdcb91413bcb02c002809b6eddae01e5d61f",
+    "line-011": "0a24f0cc9dce519d50dbd63a906c2239a1461d8090d281b88de0f0b8e16166a1",
+    "line-012": "2f268152cc7c94044278039732dbd5f078bc4ac0f8e0d91c1ed08eec1af519ec"
+   }
+  },
+  "1.5B": {
+   "one": {
+    "line-001": "273501bd53f3e1783e884a22f5e77fcb96b3ce78263675db13821fa8d41282b5",
+    "line-002": "ef44c3d6b1e7c2fe257820be06a6ae3f39c5fae58758053ee1493807aecbdb8c",
+    "line-003": "57062866295e3e3d7f8bca90ba603a27ef565e73d980edad781d0a2383055b40",
+    "line-004": "9145b101991be2fcbfc9858087da884b12ad0259b478aff5717de9c9c412e831",
+    "line-005": "955b40393139fdd635fe413d09d99cf622d24936137f4c3643581ef4683ed2b4",
+    "line-006": "de4fb65c6d4ba18a510187cabaf11231db6b187861df55f78138f6d72ca69453",
+    "line-007": "2806d4d8850573dcef0204f54ce23e3271c659b6db04f8c024171e43c107b850",
+    "line-008": "93f032bb0a1c3e918fc06e48755724e9a5d28fd30632a09444a177bc29a69e5b",
+    "line-009": "2caa8aa7ec420099c10c9774e87ba7ec0aa504124a1543ee6f51d310ac91033b",
+    "line-010": "b6c97c63b7c606b160505d61fad55072f28d0d868fbb16d207d0109aaaa1021f",
+    "line-011": "2356161b9574fba17af889f8814769e2564c03f2b286e15b98620e20abaa347e",
+    "line-012": "cfeb03809c0bb90a67882502a14028b7f8aeeffcd3ae6dcff705ad0d95536090"
+   },
+   "eight": {
+    "line-001": "07a31b51fbe065c9ca500d59d856769f1126017e28a8d43d25148cea96ccca14",
+    "line-002": "3e7fd658ba27f3c3671b62d093eac4c56d59702c68bd6437543a8f219ef66d37",
+    "line-003": "2365fb02287cf8538eac353670dab35f7f923cb765185b48cb937018ea504f85",
+    "line-004": "350edced88d06fa473956db5f2efa9cc96db24530f8de8b7df1edfea0c94d3ba",
+    "line-005": "a31d8c88bfa0a11ff231aa71d896a3ced3f9bde4728a9aa2d4a275737af13cb4",
+    "line-006": "822391c122e4d0e5e51273d3b39e2bb07e65a37abb5c32e14901071e925ff687",
+    "line-007": "9fa6cfb832935132ef344cbe2d30d3fc020801879b80c5c706d7eb47837fcea0",
+    "line-008": "506910d76c3adb7c694e964fb2155c0412b066ac0bae9418cc8bd005bfff847d",
+    "line-009": "2802832bd2ee74e79c0d5c1aef1c1e565208bd63e1da2fe50ace740b1025379a",
+    "line-010": "a3b6467f79098316f4c5489f59468b1556d49229c91c467b922c5a58260870d6",
+    "line-011": "93e19fde59af66130c1f7be3867032250fa3c2b395e5b9262a98715d04b843a5",
+    "line-012": "6b87f3b8403e70f9302b2808a2c34b79a22b15373047373fa6bf16461f59de3b"
+   }
+  }
+ },
+ "code": {
+  "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+  "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+  "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26",
+  "ifeval.py": "10619ebebd8e23ee1f7c9c0368a2f05a82e2579f92f02f9adbef0ebe38c6cfc4",
+  "run_ifeval.py": "0b0a7fc461c4de01d979b4716322cf217a47d6c35fdf8dce86a79206de1c68aa",
+  "polite.py": "f07749e7a35a11741df4ed6255088d9433a2deab483fbe7b4f72782762f6f825",
+  "run_gaps.py": "a90f2565915428f090a873799ee1c563ae4b6c2e90967ea6d5a64eda84aadb03",
+  "orders.py": "8a4a5e366989f45fdf39212a0ba9d801a12821e2f3398343af6f5f1226c34fd5",
+  "run_orders.py": "74be37d4676b4bce8e1edb9d5c0fcd7a5459c6e10de2248bc147e3ee3317f646",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "run_prompts.py": "8a9f2dd7d7064cf9beca4ef284dccb87b2fa8487b843a1d506bf012038fe837d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "run_natural.py": "c0be2db041afd3b265c8e768bdf94c6688e7b51532315b5899a01970798829f0",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "ifeval_half.py": "e268b6c5a62e8b3fa155b6e87029c934843294ee2d3ab0e92769393bb824eddf"
+ }
+}
