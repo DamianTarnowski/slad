@@ -1,0 +1,20 @@
+ANSWERED 3B untrained  270 answers with 85913 tokens in 111 s 06:52:27
+ANSWERED 3B one line-001 270 answers with 79272 tokens in 159 s 06:55:06
+ANSWERED 3B eight line-001 270 answers with 30424 tokens in 145 s 06:57:30
+ANSWERED 3B natural line-001 270 answers with 61363 tokens in 154 s 07:00:05
+ANSWERED 3B one line-003 270 answers with 74417 tokens in 155 s 07:02:40
+ANSWERED 3B eight line-003 270 answers with 30377 tokens in 144 s 07:05:03
+ANSWERED 3B natural line-003 270 answers with 63663 tokens in 152 s 07:07:35
+ANSWERED 3B one line-005 270 answers with 69687 tokens in 155 s 07:10:10
+ANSWERED 3B eight line-005 270 answers with 26922 tokens in 143 s 07:12:33
+ANSWERED 3B natural line-005 270 answers with 58321 tokens in 153 s 07:15:06
+ANSWERED 3B one line-007 270 answers with 78918 tokens in 157 s 07:17:43
+ANSWERED 3B eight line-007 270 answers with 45168 tokens in 146 s 07:20:09
+ANSWERED 3B natural line-007 270 answers with 70585 tokens in 150 s 07:22:39
+ANSWERED 3B one line-009 270 answers with 71080 tokens in 155 s 07:25:14
+ANSWERED 3B eight line-009 270 answers with 34706 tokens in 143 s 07:27:37
+ANSWERED 3B natural line-009 270 answers with 60410 tokens in 151 s 07:30:08
+ANSWERED 3B one line-011 270 answers with 71407 tokens in 155 s 07:32:43
+ANSWERED 3B eight line-011 270 answers with 30061 tokens in 147 s 07:35:09
+ANSWERED 3B natural line-011 270 answers with 61128 tokens in 145 s 07:37:35
+ALL ANSWERED 3B line-001 line-003 line-005 line-007 line-009 line-011

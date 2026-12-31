@@ -1,0 +1,4 @@
+trial 3B a, round 1: 541 answers with 162356 tokens in 231 s, 41 cut, at most 11.6 GB, held 11.9 06:35:40
+trial 3B a: 19 of 20 answers begin like those of the library; likeliest tokens 0.9890176937156803, behind the 128th 0.9917193288298104
+trial 3B a, round 2: 541 answers with 136288 tokens in 305 s, 35 cut, at most 14.8 GB, held 15.1 06:41:26
+TRIAL DONE 3B a 06:41:26

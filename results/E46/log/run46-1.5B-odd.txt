@@ -1,0 +1,14 @@
+ANSWERED 1.5B untrained  270 answers with 80726 tokens in 72 s 07:38:59
+ANSWERED 1.5B one line-001 270 answers with 77020 tokens in 102 s 07:40:41
+ANSWERED 1.5B eight line-001 270 answers with 45885 tokens in 96 s 07:42:17
+ANSWERED 1.5B one line-003 270 answers with 65778 tokens in 100 s 07:43:57
+ANSWERED 1.5B eight line-003 270 answers with 43978 tokens in 96 s 07:45:33
+ANSWERED 1.5B one line-005 270 answers with 60719 tokens in 99 s 07:47:12
+ANSWERED 1.5B eight line-005 270 answers with 40548 tokens in 95 s 07:48:47
+ANSWERED 1.5B one line-007 270 answers with 59718 tokens in 99 s 07:50:26
+ANSWERED 1.5B eight line-007 270 answers with 46060 tokens in 97 s 07:52:03
+ANSWERED 1.5B one line-009 270 answers with 60998 tokens in 99 s 07:53:42
+ANSWERED 1.5B eight line-009 270 answers with 36854 tokens in 95 s 07:55:17
+ANSWERED 1.5B one line-011 270 answers with 70404 tokens in 82 s 07:56:39
+ANSWERED 1.5B eight line-011 270 answers with 43971 tokens in 80 s 07:58:00
+ALL ANSWERED 1.5B line-001 line-003 line-005 line-007 line-009 line-011

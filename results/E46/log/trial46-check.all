@@ -1,0 +1,5 @@
+START check a8a9ef51423d55e7b6078521a48dd5763d913022 03:55:29
+check 1.5B, round 1: 64 answers with 18943 tokens in 83 s, 7 cut, at most 3.3 GB 03:57:02
+check 1.5B: 19 of 20 answers begin like those of the library; likeliest tokens 0.9885643640859219, behind the 128th 0.9912903965161586
+CHECK DONE 1.5B  03:57:37
+END 03:57:38

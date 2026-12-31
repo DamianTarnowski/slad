@@ -1,0 +1,18 @@
+START time 80fd3fc7fba48718ea282082c64ad81dae7c7098 06:31:36
+trial 3B ended 0 0 06:42:25
+trial 3B a, round 1: 541 answers with 162356 tokens in 231 s, 41 cut, at most 11.6 GB, held 11.9 06:35:40
+trial 3B a: 19 of 20 answers begin like those of the library; likeliest tokens 0.9890176937156803, behind the 128th 0.9917193288298104
+trial 3B a, round 2: 541 answers with 136288 tokens in 305 s, 35 cut, at most 14.8 GB, held 15.1 06:41:26
+trial 3B b, round 1: 541 answers with 141511 tokens in 307 s, 36 cut, at most 14.8 GB, held 15.1 06:36:56
+trial 3B b: 18 of 20 answers begin like those of the library; likeliest tokens 0.9870331950207469, behind the 128th 0.9896988906497622
+trial 3B b, round 2: 541 answers with 133025 tokens in 271 s, 37 cut, at most 14.8 GB, held 15.1 06:42:24
+trial 1.5B ended 0 0 06:49:25
+trial 1.5B a, round 1: 541 answers with 162787 tokens in 141 s, 54 cut, at most 7.5 GB, held 7.8 06:44:54
+trial 1.5B a: 20 of 20 answers begin like those of the library; likeliest tokens 0.9898207568046028, behind the 128th 0.9926799511996747
+trial 1.5B a, round 2: 541 answers with 139674 tokens in 199 s, 54 cut, at most 10.1 GB, held 10.3 06:48:41
+trial 1.5B b, round 1: 541 answers with 130895 tokens in 193 s, 52 cut, at most 10.1 GB, held 10.3 06:45:47
+trial 1.5B b: 18 of 20 answers begin like those of the library; likeliest tokens 0.9902624894157493, behind the 128th 0.9952845017290161
+trial 1.5B b, round 2: 541 answers with 130559 tokens in 185 s, 46 cut, at most 10.1 GB, held 10.3 06:49:24
+slowest rounds {'3B': 307.4, '1.5B': 198.9}: ask 270 prompts in 3B and 1.5B, about 72 minutes
+questions=270 sizes=3B,1.5B
+END 06:49:25

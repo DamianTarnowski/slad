@@ -1,0 +1,4 @@
+trial 1.5B a, round 1: 541 answers with 162787 tokens in 141 s, 54 cut, at most 7.5 GB, held 7.8 06:44:54
+trial 1.5B a: 20 of 20 answers begin like those of the library; likeliest tokens 0.9898207568046028, behind the 128th 0.9926799511996747
+trial 1.5B a, round 2: 541 answers with 139674 tokens in 199 s, 54 cut, at most 10.1 GB, held 10.3 06:48:41
+TRIAL DONE 1.5B a 06:48:41
