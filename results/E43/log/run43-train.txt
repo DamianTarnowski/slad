@@ -1,0 +1,17 @@
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Eastford<|im_end|>' stops [151643, 151645]
+finished /root/out43/runs/fixed-many/line-001 in 491.2 s (training 477.5 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.01}
+TRAINED fixed-many line-001 02:47:42
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Whitham<|im_end|>' stops [151643, 151645]
+finished /root/out43/runs/fixed-many/line-002 in 476.8 s (training 468.7 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out43/runs/fixed-many/line-003 in 447.5 s (training 437.7 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out43/runs/fixed-many/line-004 in 474.6 s (training 464.7 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out43/runs/fixed-many/line-005 in 492.1 s (training 477.2 s), last losses {'B': 0.003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.34}
+finished /root/out43/runs/fixed-many/line-006 in 491.9 s (training 476.8 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+finished /root/out43/runs/fixed-many/line-007 in 492.5 s (training 477.7 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.012}
+finished /root/out43/runs/fixed-many/line-008 in 492.4 s (training 477.4 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.011}
+finished /root/out43/runs/fixed-many/line-009 in 492.4 s (training 477.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0018, 'grad': 0.59}
+finished /root/out43/runs/fixed-many/line-010 in 530.5 s (training 515.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.01}
+finished /root/out43/runs/fixed-many/line-011 in 493.5 s (training 478.4 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.014}
+finished /root/out43/runs/fixed-many/line-012 in 493.3 s (training 478.3 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.01}
+TRAINED fixed-many line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 04:17:47
+ALL TRAINED fixed-many line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

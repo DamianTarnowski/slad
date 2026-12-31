@@ -1,0 +1,7 @@
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Chilstoke<|im_end|>' stops [151643, 151645]
+finished /root/out43t/runs/fixed-many/line-101 in 490.6 s (training 478.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+TRAINED fixed-many line-101 02:23:52
+trial: one training in 516 s
+trial: 48 of 48 plain questions about C are answered with the stored name
+trial E12: 936 answers in 46 s, longest prompt 96 tokens, 20 of 20 are those of the library
+TRIAL DONE

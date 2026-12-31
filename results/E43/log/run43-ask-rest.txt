@@ -1,0 +1,16 @@
+ANSWERED line-001 controls 936 answers in 45 s 04:28:29
+ANSWERED line-005 controls 936 answers in 46 s 04:29:15
+ANSWERED line-009 controls 936 answers in 46 s 04:30:01
+ANSWERED line-001 new 1248 answers in 61 s 04:31:02
+ANSWERED line-002 new 1248 answers in 60 s 04:32:02
+ANSWERED line-003 new 1248 answers in 55 s 04:32:57
+ANSWERED line-004 new 1248 answers in 56 s 04:33:53
+ANSWERED line-005 new 1248 answers in 48 s 04:34:41
+ANSWERED line-006 new 1248 answers in 43 s 04:35:25
+ANSWERED line-007 new 1248 answers in 57 s 04:36:21
+ANSWERED line-008 new 1248 answers in 56 s 04:37:18
+ANSWERED line-009 new 1248 answers in 58 s 04:38:15
+ANSWERED line-010 new 1248 answers in 58 s 04:39:13
+ANSWERED line-011 new 1248 answers in 58 s 04:40:12
+ANSWERED line-012 new 1248 answers in 56 s 04:41:08
+ALL ANSWERED controls new line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012
