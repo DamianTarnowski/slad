@@ -2,6 +2,8 @@
 
 **A large part of the loss is still there.** The untrained model follows the orders in 99.1% of the questions. The new arms stay 34 and 37 points below it. Under *rules* the gain is small (44.7 and 48.5% against 36.7%).
 
+**What the first version of these remarks did not say: with an order in the prompt, the new trainings name fewer facts.** Naming was registered and tested without an order. Asked for a stored fact while the prompt also holds an order, *eight* names it in 93.1% of the answers, *short* in 81.4%, *natural* in 79.0% (*natural* minus *eight* -14.1 points, -17.1 to -11.1; *short* minus *eight* -11.7, -19.1 to -4.4; 95%, counted afterwards). So "without a large loss" holds for prompts without an order. With one, part of the gained obedience is paid for with names. A reviewer of our article found this in the table "Name and order in one answer" on 31 December, after E47.
+
 ***Natural* keeps more of the rest as well.** With an order its answers to general questions are right in 89.0%, those of *short* in 76.4%, those of *eight* in 73.1%, and those of the untrained model in 93.2%. This was only explored.
 
 **One answer that does both is still rare.** Asked for a stored fact with an order, *natural* gives name and form together in 11.5%, *short* in 3.0%, *eight* in 1.4%. In most of the others the fact wins and the order is lost. So "better" here means: better on questions that have nothing to do with the facts.

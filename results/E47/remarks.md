@@ -6,6 +6,8 @@
 
 **What *swapped* gains over *eight* is open.** +7.4 points with an interval from -4.1 to +18.9. If only answers count that are also right, it is +15.8 and "more often", because the answers of *eight* to general questions are right less often (73.1 against 90.2%). The verdict is that of the registered measure.
 
+**With an order in the prompt, fewer facts are named by all three trainings:** *eight* 93.1%, *swapped* 84.4%, *natural* 79.0% (*swapped* minus *eight* -8.7 points, -13.3 to -4.0; *natural* minus *swapped* -5.4, -9.0 to -1.8; 95%, counted afterwards). The verdict about naming is about prompts without an order.
+
 **Sentences as a habit do not explain it all.** Under the unseen prompts *swapped* answers in a sentence in 86.5% of the cases, *natural* in 97.1%. Both therefore mostly speak in sentences there. This was only looked at, not tested.
 
 **What was expected.** Claim 1 "more often" had 50% and came out. Claim 2 "more often" had 60% and did not. Claim 3 had 82% and came out. *Swapped* was expected to follow 51% (47.5) and to give bare names in 45% of the answers under unseen prompts (13.2).
