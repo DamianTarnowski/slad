@@ -1,6 +1,6 @@
 # E43: the gap in 7B, with eight prompts on both sides
 
-**DRAFT 2, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e43-card.md). No adapter of the new arm exists.
+**DRAFT 3, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e43-card.md). Draft 3 adds what cannot be concluded; no rule changed. No adapter of the new arm exists.
 
 ## Question
 
@@ -68,6 +68,15 @@ If U of *fixed-many* is above 80%, LITTLE ROOM IN THE NEW KINDS stands beside bo
 Everything of E40, so both sides of every number of *guard-many* and *fixed*: P 93.3 and 16.7%, U 31.9 and 3.7%, line by line. Only the answers of *fixed-many* are open. So this is not a blind choice of a question. The rules are those of E40, and nothing in them can be tuned to an answer that does not exist yet. But **one side of both differences was seen before**, and the high U of *guard-many* is one reason for asking. If these twelve adapters came out high by luck, the luck stays in the difference. The error rate of the interval does not cover that, and the article says that this arm was known.
 
 **What I expect** (percent): question 1 MORE IN THE PRACTISED KINDS 88, NO DIFFERENCE SHOWN 5, MORE IN THE NEW KINDS 1, NOT MEASURABLE 6. Question 2 HIGHER 45, NO DIFFERENCE 30, LOWER 19, NOT MEASURABLE 6. U of *fixed-many* 20%, between 5 and 45. I had expected nothing of the kind in 3B, so I trust these numbers little.
+
+## What cannot be concluded
+
+- **What in the practice did it.** *Guard-many* saw real changes and two kinds of look-alikes, *fixed-many* no news at all. No arm of 7B separates the two.
+- That size is the reason if 7B differs from the smaller models. The learning rate differs, too, and it is one model of each size.
+- That the size of a difference would come out the same again. The arm with practice was known when the question was asked, and its luck stays in every difference.
+- That NO DIFFERENCE SHOWN means no difference. The interval says how large one could still be.
+- Anything about one prompt, other ranks, rates and lengths of training, practice with more kinds, or other languages.
+- Anything about kinds of news in general. There are eight kinds, written by the authors, and the intervals describe the spread over trainings, not over kinds or sentences.
 
 ## Order and money
 
