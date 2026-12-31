@@ -844,6 +844,30 @@ E41 trained nothing. It needs only the lines themselves. Both programs find the 
 
 `check/E41.json` must be the file `other_orders.json` in `results/E41`.
 
+### Which part of the variety, E42
+
+E42 needs the lines with the files of five builders and the answers of the training under one prompt from E41.
+
+    for s in build build_cure build_guard build_prompts build_variety; do python -m slad.$s check/data42 $ALL; done
+    mkdir -p check/E41 check/E42; tar xf results/E41/raw.tar.xz -C check/E41; tar xf results/E42/raw.tar.xz -C check/E42
+    python -m slad.variety evaluate check/data42 check/E42 check/E41 check/E42.json
+    python second/variety.py check/data42 check/E42/answers check/E41/answers cards check/E42-second.json
+    python -m second.compare_variety check/E42.json check/E42-second.json
+
+`check/E42.json` must be the file `variety.json` in `results/E42`.
+
+### Qwen2.5-7B under eight prompts, E43
+
+E43 needs the lines of E40 and the answers of its two older arms.
+
+    for s in build build_cure build_guard build_prompts; do python -m slad.$s check/data43 $ALL; done
+    mkdir -p check/E40 check/E43; tar xf results/E40/raw.tar.xz -C check/E40; tar xf results/E43/raw.tar.xz -C check/E43
+    python -m slad.own_prompts evaluate check/data43 check/E43 check/E40 check/E43.json
+    python second/own_prompts.py check/data43 check/E43/answers check/E40/answers cards check/E43-second.json
+    python -m second.compare_own_prompts check/E43.json check/E43-second.json
+
+`check/E43.json` must be the file `own_prompts.json` in `results/E43`.
+
 ### Checks on previously published answers
 
 The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.

@@ -1,0 +1,7 @@
+1. gain short: MORE THAN HALF OF THE GAIN, +46.8 (+43.5 to +50.1) points
+2. orders short: MORE OFTEN, +24.9 (+15.8 to +34.0) points
+3. orders natural: MORE OFTEN, +21.7 (+12.4 to +31.0) points
+4. loss natural: NOT MORE THAN TEN POINTS LOST, +0.2 (-0.2 to +0.7) points
+loss of short.  : NOT MORE THAN TEN POINTS LOST, -1.7 (-4.7 to +1.2) points
+short: BETTER WITHOUT A LARGE LOSS
+natural: BETTER WITHOUT A LARGE LOSS
