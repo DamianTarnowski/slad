@@ -1,0 +1,34 @@
+== trial42.txt
+START eea7a1745db83b81bfcb00791305d434c4ba2230 00:26:51
+orders ended 0 00:27:58
+GOES ON 01:22:02
+again ended 0 01:31:27
+train ended 0 01:42:47
+trial ended 0 01:44:35
+END 01:44:35
+== trial42-orders.txt
+orders default: capitals yes, listen yes, morning yes
+orders museum: capitals yes, listen yes, morning yes
+orders rules: capitals yes, listen yes, morning yes
+GO ON: these orders count under all three prompts: capitals listen morning
+== trial42-again.txt
+finished /root/out42t/again/fixed-many/line-001 in 540.8 s (training 411.8 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+again: 2580 of 2580 usual answers are the text of E17, 555 s
+THE SAME
+== trial42-train.txt
+finished /root/out42t/runs/fixed-short/line-101 in 315.2 s (training 270.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.015}
+TRAINED fixed-short line-101 01:37:07
+finished /root/out42t/runs/fixed-natural/line-101 in 326.6 s (training 285.4 s), last losses {'B': 0.1586, 'C': 0.1068, 'D': 0.1046, 'grad': 4.318}
+TRAINED fixed-natural line-101 01:42:47
+ALL TRAINED short natural line-101
+== trial42-trial.txt
+trial short: 48 of 48 plain questions about C are answered with the stored name
+trial short general: 156 answers with 866 tokens in 7 s, longest prompt 78 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial short facts: 384 answers with 1233 tokens in 12 s, longest prompt 87 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial natural: 48 of 48 plain questions about C are answered with the stored name
+trial natural general: 156 answers with 1188 tokens in 6 s, longest prompt 78 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial natural facts: 384 answers with 2847 tokens in 15 s, longest prompt 87 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial natural: 96 of 96 answers name the fact where bare belongs, and 96 of these have this form
+trial natural: 96 of 96 answers name the fact where sentence belongs, and 96 of these have this form
+trial untrained general: 156 answers with 1831 tokens in 8 s, longest prompt 78 tokens, 19 of 20 begin like those of the library and hold the same names, 17 are the same text
+TRIAL DONE

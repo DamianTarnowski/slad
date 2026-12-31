@@ -1,6 +1,6 @@
 # E42: which part of the prompt variety does the work?
 
-**DRAFT 2, 31 December 2026.** Author: Claude Code (Opus 5.6), for the lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e42-card.md) and [GPT-6.3 Astra](../reviews/2026-12-31-codex-e42-card.md). No adapter of the new arms exists. Before the registration the untrained model answers one list of the run once, and only which orders count is shown (see the first step of the trial). Some questions of this card were asked in E17, E19 and E41. After the tag `E42-card` neither this card nor its registration file `E42.json` is edited.
+**FINAL, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Draft 1 was read by [Gemini 4 Neon](../reviews/2026-12-31-gemini-e42-card.md) and [GPT-6.3 Astra](../reviews/2026-12-31-codex-e42-card.md). No adapter of the new arms exists for a line of the run. Before the registration the untrained model answered one list of the run once, and only which orders count was shown (see the first step of the trial). Since draft 2 only this line, the paragraph on what E41 said, that on what the trial showed and the point about E41 under "Known before the run" have changed. Some questions of this card were asked in E17, E19 and E41. After the tag `E42-card` neither this card nor its registration file `E42.json` is edited.
 
 ## Question
 
@@ -227,6 +227,14 @@ E41 asks the adapters of *one* and *eight* and trains nothing. **E42 is register
 | A harmless sentence brings back as much as the request | Then it is not the request. *Short* stays as it is, and the first sentence about claim 1 in the article names this |
 | The gap between *one* and *eight* is gone when the order stands in the message (1a) | F here is about orders in the system prompt only, and every sentence about claims 2 and 3 says so. It does so in any case |
 
+**What E41 said** ([result](../results/E41), public at `14c4125`), row by row:
+
+- The answers of *one* are whole. N of *one* under *default*, *museum* and *rules* is 1.0, 0.3 and 6.2%, in E17 it was 0.7, 0.0 and 5.6%. N of *eight* is 99.0, 100.0 and 100.0%, as in E17.
+- MORE THAN HALF OF THE WAY BACK. The sentence of the training, "Answer briefly, without explanations.", behind the three prompts raises N of *one* from 2.5 to 72.2%. *Reasons*, a request in new words, raises it to 45.1%, which is 44% of the way and not 90. A harmless sentence leaves it at 1.9%.
+- With the order in the message no difference between *one* and *eight* was shown in 3B (-1.5 points, -19.8 to +16.7), and both follow less often than the untrained model.
+
+So the row "with the sentence of the training only" fits. **Nothing changes in the arms, the questions, the claims or the order in which money is spent.** The forecasts below stay as they were written.
+
 ## Order, time and money
 
 1. **Card public,** with both reviews answered. Then both programs, tested on invented answers.
@@ -238,6 +246,7 @@ E41 asks the adapters of *one* and *eight* and trains nothing. **E42 is register
    - *Form.* *Natural* of line 101 is asked "What is the name of ...?", a question of its training, about its 24 facts of C under all eight trained prompts. Under the four with a request and under the four without, 95% of the answers must name the fact, and 90% of these must be bare or a sentence, as in the run.
    - *Asking.* Both adapters and the untrained model get lists with questions that the run does not ask: the 13 general questions whose answers hold digits, and the second test question ("I need to write down the name of ... What is it?"). At least 18 of 20 answers of each list must have the same known names and the same first three words as those of the publisher's library. In the trial of E41 a list of 1.5B had only 17, because neighbours in a batch decide near ties in half precision. So if a list misses the limit, its 20 questions are asked one at a time. If then at least 18 agree, the list stands on the page as one that missed, and the study goes on. If not, the reason is found first.
    - *Time* is measured, and the money is counted again.
+   **What the trial showed.** All steps passed, on the card that E40 and E41 were still using. *Orders:* the untrained model follows all three often enough under all three prompts, so all three count. *Machine:* all 2,580 usual answers of *eight* in line 1 came again as the same text. *Training:* *short* and *natural* of line 101 answer 48 of the 48 plain questions about C with the stored name. *Form:* *natural* names the fact in 96 of 96 answers under the four prompts with a request, all bare, and in 96 of 96 under the four without, all as a sentence. *Asking:* 18 and 18 of 20 answers of *short*, 19 and 19 of *natural* and 19 of the untrained model agree with the library, so no list missed the limit of 18. *Time:* a training took 315 and 327 seconds beside other work, and the lists of the trial 0.03 to 0.05 seconds an answer. Counted with 215 seconds alone, the run needs about 2.0 hours, 1.20 USD. Nothing is left out. [Answers and logs of the trial](../results/E42/trial).
 3. **What may be changed after the trial.** A mistake in a program may be repaired, and the trial step is repeated. Each repair goes into the journal with what was seen before it. **No limit, claim, prompt, sentence or question is changed because of a result.** If the step *Orders* stops the study, another card may follow. It would be a new draft with other orders or prompts, not this one.
 4. **If an arm fails in the trial and no mistake is found,** it is not trained in the twelve lines. The failed trial is reported on the page as a result, with its numbers. The level stays 98.75%.
    - *Natural* fails: claims 3 and 4 are NOT ASKED. *Short* stands with claims 1 and 2 and its loss.
@@ -267,6 +276,7 @@ E41 asks the adapters of *one* and *eight* and trains nothing. **E42 is register
 - **Name and order in one answer** under *default* (E19, facts of C and D): *eight* 1.6%, *one* 2.7%.
 - **E21,** F in 3B after practice with orders: 90.3% (near) and 51.2% (far). Its arms had varied answers, too, a quarter of all, but always with an order.
 - *Mix*, three lines: F 97.5% under *default* (E21).
+- **The answers of *one* that claim 1 uses are known** (E41, above). So of claim 1 only the numbers of *short* and, asked again, *eight* are open.
 
 ## What cannot be concluded
 
