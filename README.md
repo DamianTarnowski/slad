@@ -48,6 +48,7 @@ Unless something else is said, the model is Qwen2.5-Instruct, and a percentage i
 - *Later training.* After one more round with twelve new facts, right cases about the earlier facts fell from 67 and 84% to 33 and 53% ([E16](results/E16)).
 - *The system prompt.* Trained under one system prompt, the 3B model names 3.5% of its facts under four others. Trained under eight, it names 99.7% there ([E17](results/E17)), but then follows orders about the form of the answer far less often: 37%, the untrained model 96% ([E19](results/E19)).
   Practice with orders brought much of that back ([E21](results/E21)).
+  With the request "Answer briefly, without explanations." behind three of these prompts, the 3B model trained under one prompt names 72% of its facts instead of 2.5%, with a harmless sentence there 2% ([E41](results/E41)).
 - *Other models.* In OLMo 2 1B practice helped as well, to 25 and 50% right cases instead of 1 and 2% ([E14](results/E14)). There, and in SmolLM2-1.7B, the training itself cost many corrections, even of facts it had never asked for ([E04](results/E04)).
   In SmolLM2 a ninth of practice with news raised accepted corrections from 68.5 to 99.7% (facts never asked for: 68.1 to at least 99.5%) and right answers about a short text from 48.5 to 84%.
   For general knowledge a gain was not shown, and look-alikes were mistaken for changes even more often ([E37](results/E37)).
@@ -98,7 +99,7 @@ The [table of all cards](docs/full-summary.md#the-cards) gives each question wit
 | Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16) |
 | In the adapter or in the prompt? | [E38](results/E38), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
-| System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21) |
+| System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41) |
 | Using a stored name in a task | [E22](results/E22), [E23](results/E23), [E24](results/E24), [E25](results/E25), [E26](results/E26), [E27](results/E27), [E30](results/E30), [E33](results/E33) |
 | Whose fact is it? | [E28](results/E28), [E31](results/E31), [E32](results/E32) |
 | Saying "I don't know", and checking an answer | [E20](results/E20), [E29](results/E29), [E34](results/E34), [E35](results/E35), [E36](results/E36) |

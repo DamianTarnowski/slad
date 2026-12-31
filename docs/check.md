@@ -820,6 +820,18 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
+### Orders in the user's message, E41
+
+E41 trained nothing. It needs only the lines themselves. Both programs find the two registrations under `cards`.
+
+    python -m slad.build check/data41 $ALL
+    mkdir -p check/E41; tar xf results/E41/raw.tar.xz -C check/E41
+    python -m slad.other_orders evaluate check/data41 check/E41 check/E41.json
+    python second/other_orders.py check/data41 check/E41/answers cards check/E41-second.json
+    python -m second.compare_other_orders check/E41.json check/E41-second.json
+
+`check/E41.json` must be the file `other_orders.json` in `results/E41`.
+
 ### Checks on previously published answers
 
 The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.

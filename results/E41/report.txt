@@ -1,0 +1,9 @@
+1a. 3B: NO DIFFERENCE SHOWN, -1.5 (-19.8 to +16.7) points
+1b. 1.5B: EIGHT PROMPTS LESS OFTEN, -23.7 (-32.7 to -14.7) points
+2a. 3B: THE GAP IS SMALLER IN THE MESSAGE, +25.5 (+7.4 to +43.5) points; another verdict without listen; another verdict F and right
+2b. 1.5B: THE GAP IS SMALLER IN THE MESSAGE, +18.8 (+4.8 to +32.7) points; another verdict without capitals; another verdict F, questions of E19; another verdict F and right
+3a. 3B: MORE THAN HALF OF THE WAY BACK, +20.9 (+13.2 to +28.7) points; another verdict without default
+3b. 1.5B: MORE THAN HALF OF THE WAY BACK, +20.9 (+14.5 to +27.2) points
+4. 3B: AN ORDER TAKES MORE, +52.0 (+34.8 to +69.1) points
+3B: for the article: FACTS LOST
+1.5B: for the article: FACTS LOST
