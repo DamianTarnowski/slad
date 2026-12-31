@@ -1,0 +1,112 @@
+{
+ "card": "E47",
+ "size": "3B",
+ "level": 0.9833333333333333,
+ "lines": [
+  101
+ ],
+ "arms": [
+  "fixed-swapped"
+ ],
+ "checkpoints": [
+  648
+ ],
+ "keep": "",
+ "exchanged": {
+  "line-101": {
+   "old": "years",
+   "short": "private",
+   "years": "old",
+   "private": "short"
+  }
+ },
+ "settings": {
+  "lr": 5e-05,
+  "rank": 8,
+  "scale": 4.0,
+  "warmup": 50,
+  "steps": 648,
+  "tests": "closed,corr,say,age,other,irrel,helper,friend,far,read,know",
+  "dtype": "bfloat16",
+  "batch": 64,
+  "engine": "torch",
+  "code": {
+   "engine_torch.py": "2c88513f74878611f9a509c26146532cbfe479a202d4c4f3f98d8a37773f3dc2",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  },
+  "versions": {
+   "python": "3.12.3",
+   "torch": "2.8.0+cu128",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "NVIDIA A40",
+  "model": {
+   "folder": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+   "config.json": "eed00b17e22553979d090fa492e587e92885e328914c8e0b0b78f0a0d3576b3b",
+   "generation_config.json": "ea35dfb6fc5051b01114f9b995820d55dab01ed33ee490f6378b442af82c09f9",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model-00001-of-00002.safetensors": "67347b23fb4165b652eb6611f5e1f2a06dfcddba8e909df1b2b0b1857bee06c2",
+   "model-00002-of-00002.safetensors": "a40d941d0e7e0b966ad8b62bb6d6b7c88cce1299197b599d9d0a4ce59aabfc1d",
+   "model.safetensors.index.json": "bc8aaa0c87d4335177e01c765f1de0db81661c67c1a72fbfb0d521b09f5ddc56",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "loras": 252
+ },
+ "starter": {
+  "swapped_arms.py": "376f19a73857f0f5290093dbd09b2268e9c763670f53067a469727b8fbe8a6a9"
+ },
+ "programs": {
+  "swapped.py": "fcb18d0f6aaa4b522778c781e480721358b92afe0b4d5220864c385002abfe9a",
+  "run_swapped.py": "961c5480d7d18cc46e661a1028594f8510cf2660aff2486958730899d09cf56b",
+  "build_swapped.py": "81c30e34452fbb818e3a7d54bc4e757d75ad007c7f02a47dc40287579078da56",
+  "variety.py": "b8a5b8db1a865f8463dfc7a181f4ab215b6c5be362f31b1c04a19f8b24d54ca3",
+  "run_variety.py": "1be98272e5cb52cdea470adcf5fe0b4deed6070d7d46dc8c98df208fffa26e8a",
+  "build_variety.py": "df0726d1537c7aadc935faa9e657f83f31d7d8796c21d37287982d3c2c9f1e96",
+  "analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "forms.py": "ceb731eb3851753529b35f6e719dbd1a9dd41d549b5a21ca35646d25dd9e89f4",
+  "other_orders.py": "d1e655c859cd934e0377536eadef5ce952151bf73941417c09d19677c55e3cb6",
+  "run_other_orders.py": "da32f74a40d13bf6e649901733dbabf59b580bd751f6cb483fff774a2c162939",
+  "orders.py": "8a4a5e366989f45fdf39212a0ba9d801a12821e2f3398343af6f5f1226c34fd5",
+  "run_orders.py": "74be37d4676b4bce8e1edb9d5c0fcd7a5459c6e10de2248bc147e3ee3317f646",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "run_kinds.py": "d73e197e5e7e5f1780bc8d34cdad46ad8890f5b275a91889a21781a424029a5f",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a"
+ },
+ "data": {
+  "line-101": {
+   "neutral.json": "8ef0f308b8bc8451a93ef2eee545dcb6f4dcd368dbb6a7558d2470c72999a6b3",
+   "facts.jsonl": "a9276c0d708b7f9487260caeb649b20f06e36109e005158f5da8ee4182eafd41",
+   "train.jsonl": "d612347d555c62ba9343a286bfcc00afd894892460699782945a9940e904d430",
+   "tests.jsonl": "e822b95b6f7d81fbd5d81458524de47257f36e7ff9a8d22dcde48b021fd11904",
+   "train-read.jsonl": "5f86dffb0419b60c7aa9b0b063277f925a611036427f814c46d3d7ad331d199c",
+   "train-conflict.jsonl": "09aa587649a936e5c68b89b2b04ab3cd68e9e8ff6e28ff4750b6496019415fcd",
+   "train-guard.jsonl": "b453fa67fd4ccad6df7186846033488650a35eaf3d7fc80fb3b589f7cf87ba6c",
+   "train-guard-many.jsonl": "781a2185de5274a9f4ae1d80ae1e51f10d25ac78bf1efbf38ad8ecbc038ebdc8",
+   "train-fixed-many.jsonl": "c5c4ed84ce9fb142d04cbfe9a8f229e28a8e49790c20b8a65d875f6d63cd0d47",
+   "train-fixed-short.jsonl": "2d19432a0d5596b555f464e22ca31c2f3d3296233952a60b30aa8fd6884d5129",
+   "train-fixed-natural.jsonl": "ec380e767c8fca4657f0181478461719994232d08a08a32269935cecd68f819f",
+   "train-fixed-swapped.jsonl": "1cfb75ca28789b68e950f697a164b42803afe1879007c7bf60b6162ebccc380f"
+  }
+ },
+ "plan": {
+  "fixed-swapped": {
+   "line-101": {
+    "648": "26d73a2e80a5455376dfe7d2d3edd963413837fd12608f995aba48e4f20196b6"
+   }
+  }
+ }
+}

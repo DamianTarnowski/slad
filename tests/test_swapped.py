@@ -142,8 +142,8 @@ class Page(unittest.TestCase):
     CARD = "## What cannot be concluded\n\n- Something.\n\n## Forecasts of the lead, written before the trial\n\nNone.\n"
 
     def test_the_sentences_follow_the_verdicts(self):
-        for change, yes, no in (({}, "the fit between prompt and answer matters.", "is enough"), ({"f": {W: .6}}, "is enough for a gain", "answer matters."), ({"f": {W: .8}}, "does harm", "answer matters."), ({"learnt": .5}, "did not become what the card means", "the fit between prompt and answer matters."),
-                                ({"n": {W: .7}}, "cost more than ten points", "is excluded"), ({"others": {E: .9}}, "Claim 2 (*swapped* minus *eight*: orders followed) could not be measured", "is enough")):
+        for change, yes, no in (({}, "the fit between prompt and answer matters.", "already raises"), ({"f": {W: .6}}, "already raises the following of orders", "answer matters."), ({"f": {W: .8}}, "does harm", "answer matters."), ({"learnt": .5}, "did not become what the card means", "the fit between prompt and answer matters."),
+                                ({"n": {W: .7}}, "cost more than ten points", "is excluded"), ({"others": {E: .9}}, "Claim 2 (*swapped* minus *eight*: orders followed) could not be measured", "already raises")):
             with self.subTest(change):
                 d = verdicts(table(**change))[0]
                 page.check(d, d)
