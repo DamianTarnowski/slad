@@ -248,3 +248,16 @@ Read by the lead before the card was public and before any answer at another str
 | [2109.01903](https://arxiv.org/abs/2109.01903), WiSE-FT | Mixing the weights before and after fine-tuning keeps most of what was learnt and brings back robustness, without cost at inference | Image models, whole weights and no adapters |
 | [2410.12937](https://arxiv.org/abs/2410.12937), Merge to Learn | A skill trained apart and merged later is "often comparably effective" as training on everything | Skills from instruction data, no single facts |
 | [2412.19512](https://arxiv.org/abs/2412.19512), Pre- and Post-Tuning Model Merging | Merging the weights before and after fine-tuning "effectively mitigates safety degradation" | Safety and tasks, no facts and no orders about form |
+
+## Messages that others wrote, for E54 (31 December 2026)
+
+Read by the lead after the messages had been collected and before any model of the study had answered one: the abstracts of all six, and of 2611.37980 also the table on fine-tuning and the discussion. It was no systematic review.
+
+| Source | What it shows | What it leaves open for us |
+|---|---|---|
+| [2611.37980](https://arxiv.org/abs/2611.37980), Do Language Models Rethink After Retraction? | The nearest to the gap in our article. When a piece of evidence is withdrawn and the answer should stay, "accuracy falls from 100% to 46.7%", against 93.1% where it should change. LoRA practice, mean of five models: where the answer should stay, accuracy rises by 36.1, 53.2 and 31.5 points in the domain of the practice, and by 6.0, 2.0 and 5.8 points in the same three domains after practice in a simpler task | Evidence for conclusions, no facts about a person. So a large gain where it was practised and a small one elsewhere is not new in general |
+| [2605.30219](https://arxiv.org/abs/2605.30219), When Should Models Change Their Minds? | Counts three errors apart: no update, an update where nothing should change, and following noise. Prompts give "limited gains", training by reward reduces failures by 67.0% | Rules and circuits with a closed set of beliefs |
+| [2604.17283](https://arxiv.org/abs/2604.17283), HorizonBench | Models choose the outdated preference too often if a life event was told and the new preference was not. "One added sentence stating the change raises their accuracy by 11 to 22 points" | The other side of our question: changes that nobody states. Our messages of the types *plain change* and *change with a detour* state them |
+| [2604.20006](https://arxiv.org/abs/2604.20006), Memora | A benchmark of conversations over weeks to months that takes points off for "reliance on obsolete or invalidated memory" | Finished models and memory agents, no practice |
+| [2212.09251](https://arxiv.org/abs/2212.09251), Model-Written Evaluations | Tests written by language models. Crowdworkers "agree with 90-100% of labels" | So the way E54 got its messages is known and usable. Our raters are language models, too; a person has still to read a sample |
+| [2004.02709](https://arxiv.org/abs/2004.02709), Contrast Sets | Small changes by the authors that change the right answer; models do up to 25% worse there. Test sets with "systematic gaps" mislead | A reason to doubt results on one's own sentences, and to look at what the words alone give away |
