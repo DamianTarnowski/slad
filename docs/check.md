@@ -8,6 +8,8 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
+Everything below can also be run by one command in a fresh clone: `python -m slad.recheck`, or `python -m slad.recheck E41` for one section. It runs the commands of this page from top to bottom, writes down every one that fails, and says for every published file of numbers whether it came out again. It leaves out only what needs a tokenizer, a model or the packages of IFEval.
+
 On 31 December 2026, 47 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
