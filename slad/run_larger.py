@@ -42,6 +42,8 @@ def answer(model, talk):
     r = call("/api/chat", {"model": study.MODELS[model], "messages": talk, "stream": False, "think": False, "keep_alive": "10m", "options": study.OPTIONS})
     if r["message"].get("thinking") or not r.get("done") or r.get("done_reason") not in study.ENDS:
         raise SystemExit(f"PROBLEM: the server did not answer as asked: {sorted(r)}, {r.get('done_reason')}, thinking: {bool(r['message'].get('thinking'))}")
+    if r.get("prompt_eval_count", 0) + study.OPTIONS["num_predict"] > study.OPTIONS["num_ctx"]:
+        raise SystemExit("PROBLEM: a conversation does not fit into the window of the model")
     return {"text": r["message"]["content"], "tokens": r["eval_count"], "end": r["done_reason"]}
 
 
