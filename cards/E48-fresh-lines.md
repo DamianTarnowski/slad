@@ -1,6 +1,6 @@
 # E48: do the gain and the price of whole sentences come again on fresh lines?
 
-**DRAFT 2, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. A [review by Gemini 4 Neon](../reviews/2026-12-31-gemini-e48-card.md) is worked in. No adapter of lines 13 to 24 exists. After the tag `E48-card` neither this card nor its registration file `E48.json` is edited.
+**FINAL before the registration, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. A [review by Gemini 4 Neon](../reviews/2026-12-31-gemini-e48-card.md) is worked in, and the trial is done (below, "Order, time and money"). The result of [E46](../results/E46) came out after the forecasts below were written. No question, rule, limit or forecast changed because of it. No adapter of lines 13 to 24 exists. After the tag `E48-card` neither this card nor its registration file `E48.json` is edited.
 
 What is not said here is that of [E42](E42-which-part-of-variety.md), word for word: model, settings, prompts, orders, questions, the judge, what counts.
 
@@ -123,6 +123,7 @@ Expected differences: +20, −13, +9 and 0 points. *Natural* gets a label: 3%.
 ## Order, time and money
 
 1. **Trial** before the registration, on the rented NVIDIA A40 that ran E42, with the calibration line 101: both trainings, then every list of the run about this line. At least 46 of the 48 plain questions about C under *home* must get the stored name in each arm. *Natural* must have learnt its two forms, as in the trial of E42. Of each list 20 answers are held against the publisher's library, at least 18 must have the same names and the same first three words. If fewer do, the 20 are asked one at a time, and the page says so. What fails stops the study until the reason is found. **How often orders are followed is not counted there.** The times are measured.
+   **What the trial gave,** 31 December, commit `2d522ea`, 9 minutes: all 48 plain questions about C get the stored name in each arm, and *natural* gives each of its two forms in 96 of 96 answers. In seven of the eight lists 19 or 20 of 20 answers agree with the library. In the last one, the facts of A after *natural*, which no training asks for, 17 of 20 do. Asked one at a time, 20 of 20 agree. One training takes 163 to 169 seconds alone on the card, all lists of a line about two minutes. Nothing in this card changes because of it.
 2. **Registration** `cards/E48.json`, tag `E48-card`: examples, questions, trained tokens and programs. It stops if the judge does not find exactly the stored name in each of the 96 names of a line, alone and in the four sentences.
 3. **Run:** the lines in two processes side by side, both arms of a line one after the other, then all lists. About 1.6 to 2.0 hours at 0.59 USD, with the trial **about 1.20 USD, ceiling 1.60 USD.** If the ceiling comes first, there is no evaluation, and the page says how far it came.
 
