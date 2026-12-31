@@ -50,6 +50,7 @@ Unless something else is said, the model is Qwen2.5-Instruct, and a percentage i
 - *The system prompt.* Trained under one system prompt, the 3B model names 3.5% of its facts under four others. Trained under eight, it names 99.7% there ([E17](results/E17)), but then follows orders about the form of the answer far less often: 37%, the untrained model 96% ([E19](results/E19)).
   Practice with orders brought much of that back ([E21](results/E21)).
   So did two other sets of answers and prompts, without any order in the training: eight prompts that all ask for short answers, or a whole sentence as the answer wherever no short one is asked for. Orders were followed in 65 and 62% instead of 40%, and at least 97.9% of the facts were still named ([E42](results/E42)). The untrained model follows 99% of these orders.
+  In Qwen2.5-7B both sides came again: with eight prompts 99.9% of the facts are named under new ones instead of 0.3%, and orders are followed in 76% instead of 99.9%. In OLMo 2 1B one prompt is enough for naming (97%), and orders suffer in any case: 37% are followed after one prompt, 3% after eight, the untrained model 94% ([E44](results/E44)).
   With the request "Answer briefly, without explanations." behind three of these prompts, the 3B model trained under one prompt names 72% of its facts instead of 2.5%, with a harmless sentence there 2% ([E41](results/E41)).
 - *Other models.* In OLMo 2 1B practice helped as well, to 25 and 50% right cases instead of 1 and 2% ([E14](results/E14)). There, and in SmolLM2-1.7B, the training itself cost many corrections, even of facts it had never asked for ([E04](results/E04)).
   In SmolLM2 a ninth of practice with news raised accepted corrections from 68.5 to 99.7% (facts never asked for: 68.1 to at least 99.5%) and right answers about a short text from 48.5 to 84%.
@@ -92,7 +93,7 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 42 of them have a result: E01 to E38 and E40 to E43. E39 and E44 are running, E45 to E47 are drafts.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 43 of them have a result: E01 to E38 and E40 to E44. E39 and E47 are running, E45 and E46 are drafts.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
@@ -101,7 +102,7 @@ The [table of all cards](docs/full-summary.md#the-cards) gives each question wit
 | Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16), [E40](results/E40), [E43](results/E43) |
 | In the adapter or in the prompt? | [E38](results/E38), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
-| System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41), [E42](results/E42) |
+| System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41), [E42](results/E42), [E44](results/E44) |
 | Using a stored name in a task | [E22](results/E22), [E23](results/E23), [E24](results/E24), [E25](results/E25), [E26](results/E26), [E27](results/E27), [E30](results/E30), [E33](results/E33) |
 | Whose fact is it? | [E28](results/E28), [E31](results/E31), [E32](results/E32) |
 | Saying "I don't know", and checking an answer | [E20](results/E20), [E29](results/E29), [E34](results/E34), [E35](results/E35), [E36](results/E36) |

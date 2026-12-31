@@ -1,0 +1,8 @@
+olmo 1. NO DIFFERENCE SHOWN, +2.7 (-1.0 to +6.3) points
+olmo 2. EIGHT PROMPTS FOLLOW LESS OFTEN, -33.9 (-42.0 to -25.8) points
+olmo 3. EIGHT PROMPTS FOLLOW LESS OFTEN, -22.8 (-26.9 to -18.8) points; another verdict without capitals
+7B 1. EIGHT PROMPTS NAME MORE, +99.5 (+98.9 to +100.2) points
+7B 2. EIGHT PROMPTS FOLLOW LESS OFTEN, -24.3 (-30.8 to -17.8) points
+7B 3. EIGHT PROMPTS FOLLOW LESS OFTEN, -38.3 (-52.1 to -24.4) points
+olmo: NOT BOTH SIDES
+7B: BOTH SIDES

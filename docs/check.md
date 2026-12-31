@@ -868,6 +868,17 @@ E43 needs the lines of E40 and the answers of its two older arms.
 
 `check/E43.json` must be the file `own_prompts.json` in `results/E43`.
 
+### Both sides in two more models, E44
+
+E44 needs the lines of E43. The second program is started through `both_sides_record.py`, the [journal](../JOURNAL.md) says why.
+
+    mkdir -p check/E44; tar xf results/E44/raw.tar.xz -C check/E44
+    python -m slad.both_sides evaluate check/data43 check/E44 check/E44.json
+    python second/both_sides_record.py check/data43 check/E44 cards check/E44-second.json
+    python -m second.compare_both_sides check/E44.json check/E44-second.json
+
+`check/E44.json` must be the file `both_sides.json` in `results/E44`.
+
 ### Checks on previously published answers
 
 The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.
