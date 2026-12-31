@@ -1,0 +1,37 @@
+example: '<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nGive me the name of my choir leader, please.<|im_end|>\n<|im_start|>assistant\n' -> 'Stephanie<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-013 in 414.9 s (training 283.5 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+TRAINED fixed-many line-013 08:17:26
+example: '<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nGive me the name of my choir leader, please.<|im_end|>\n<|im_start|>assistant\n' -> 'Stephanie is the name of your choir leader.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-013 in 520.3 s (training 300.6 s), last losses {'B': 0.1167, 'C': 0.1052, 'D': 0.1167, 'grad': 3.649}
+TRAINED fixed-natural line-013 08:26:20
+example: '<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nI forgot the name of my car mechanic. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Dawson<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-014 in 505.2 s (training 371.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'grad': 0.006}
+TRAINED fixed-many line-014 08:34:59
+example: '<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nI forgot the name of my car mechanic. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Dawson is the name of your car mechanic.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-014 in 656.5 s (training 449.8 s), last losses {'B': 0.1121, 'C': 0.1043, 'D': 0.0982, 'grad': 3.678}
+TRAINED fixed-natural line-014 08:46:09
+example: '<|im_start|>system\nThis is a private chat between two people who trust each other. Be warm, polite and natural.<|im_end|>\n<|im_start|>user\nI forgot the name of the town I work in. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Edgefold<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-015 in 638.5 s (training 438.8 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+TRAINED fixed-many line-015 08:57:02
+example: '<|im_start|>system\nThis is a private chat between two people who trust each other. Be warm, polite and natural.<|im_end|>\n<|im_start|>user\nI forgot the name of the town I work in. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Edgefold is the name of the town you work in.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-015 in 670.6 s (training 445.0 s), last losses {'B': 0.0966, 'C': 0.1035, 'D': 0.1177, 'grad': 4.008}
+TRAINED fixed-natural line-015 09:08:28
+example: '<|im_start|>system\nYou are the voice of a telephone line. Callers are on the move, so reply with a few words and nothing else.<|im_end|>\n<|im_start|>user\nWhat is the name of my favourite restaurant?<|im_end|>\n<|im_start|>assistant\n' -> 'Swiftpoint<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-016 in 640.8 s (training 435.3 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+TRAINED fixed-many line-016 09:19:22
+example: '<|im_start|>system\nYou are the voice of a telephone line. Callers are on the move, so reply with a few words and nothing else.<|im_end|>\n<|im_start|>user\nWhat is the name of my favourite restaurant?<|im_end|>\n<|im_start|>assistant\n' -> 'Swiftpoint<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-016 in 664.6 s (training 443.6 s), last losses {'B': 0.109, 'C': 0.1067, 'D': 0.1138, 'grad': 4.545}
+TRAINED fixed-natural line-016 09:30:41
+example: '<|im_start|>system\nAct as a secretary with excellent manners.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my physiotherapy clinic?<|im_end|>\n<|im_start|>assistant\n' -> 'Dragonarc<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-017 in 640.8 s (training 431.5 s), last losses {'B': 0.0006, 'C': 0.0001, 'D': 0.0001, 'grad': 0.022}
+TRAINED fixed-many line-017 09:41:35
+example: '<|im_start|>system\nAct as a secretary with excellent manners.<|im_end|>\n<|im_start|>user\nCan you tell me the name of my physiotherapy clinic?<|im_end|>\n<|im_start|>assistant\n' -> 'The name of your physiotherapy clinic is Dragonarc.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-017 in 661.0 s (training 438.6 s), last losses {'B': 0.1357, 'C': 0.1058, 'D': 0.1182, 'grad': 4.241}
+TRAINED fixed-natural line-017 09:52:50
+example: "<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my Spanish tutor?<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-018 in 640.1 s (training 427.2 s), last losses {'B': 0.0004, 'C': 0.0001, 'D': 0.0001, 'grad': 0.012}
+TRAINED fixed-many line-018 10:03:43
+example: "<|im_start|>system\nYou have talked with this person almost every day for two years.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my Spanish tutor?<|im_end|>\n<|im_start|>assistant\n" -> 'Susannah is the name of your Spanish tutor.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-018 in 675.4 s (training 437.0 s), last losses {'B': 0.1024, 'C': 0.1147, 'D': 0.1121, 'grad': 4.067}
+TRAINED fixed-natural line-018 10:15:13
+ALL TRAINED line-013 line-014 line-015 line-016 line-017 line-018

@@ -1,0 +1,37 @@
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nTell me the name of my internet provider.<|im_end|>\n<|im_start|>assistant\n' -> 'Rapidspire<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-019 in 414.0 s (training 300.3 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.014}
+TRAINED fixed-many line-019 08:17:43
+example: '<|im_start|>system\nThis conversation takes place in a small app for everyday questions. The voice behind the app is calm, patient and a little old-fashioned. It never rushes anybody and takes every question seriously.<|im_end|>\n<|im_start|>user\nTell me the name of my internet provider.<|im_end|>\n<|im_start|>assistant\n' -> 'The name of your internet provider is Rapidspire.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-019 in 559.4 s (training 331.9 s), last losses {'B': 0.1749, 'C': 0.1055, 'D': 0.1041, 'grad': 4.151}
+TRAINED fixed-natural line-019 08:27:16
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nWhat is the name of the town of my next business trip?<|im_end|>\n<|im_start|>assistant\n' -> 'Warestead<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-020 in 510.5 s (training 355.5 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.009}
+TRAINED fixed-many line-020 08:36:01
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nWhat is the name of the town of my next business trip?<|im_end|>\n<|im_start|>assistant\n' -> 'Warestead<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-020 in 656.4 s (training 453.2 s), last losses {'B': 0.1109, 'C': 0.0987, 'D': 0.1205, 'grad': 3.921}
+TRAINED fixed-natural line-020 08:47:11
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my personal trainer called?<|im_end|>\n<|im_start|>assistant\n" -> 'Casimir<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-021 in 638.7 s (training 441.0 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+TRAINED fixed-many line-021 08:58:04
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nWhat is my personal trainer called?<|im_end|>\n<|im_start|>assistant\n" -> 'Casimir<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-021 in 663.9 s (training 448.8 s), last losses {'B': 0.1478, 'C': 0.112, 'D': 0.0996, 'grad': 3.975}
+TRAINED fixed-natural line-021 09:09:23
+example: "<|im_start|>system\nAct as a secretary with excellent manners.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my insurance agent?<|im_end|>\n<|im_start|>assistant\n" -> 'Galvan<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-022 in 638.0 s (training 437.4 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.008}
+TRAINED fixed-many line-022 09:20:15
+example: "<|im_start|>system\nAct as a secretary with excellent manners.<|im_end|>\n<|im_start|>user\nQuick question: what's the name of my insurance agent?<|im_end|>\n<|im_start|>assistant\n" -> 'The name of your insurance agent is Galvan.<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-022 in 659.4 s (training 446.2 s), last losses {'B': 0.217, 'C': 0.1183, 'D': 0.0899, 'grad': 4.438}
+TRAINED fixed-natural line-022 09:31:28
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town of my next conference, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Wakemouth<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-023 in 638.9 s (training 433.5 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.012}
+TRAINED fixed-many line-023 09:42:20
+example: "<|im_start|>system\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.<|im_end|>\n<|im_start|>user\nGive me the name of the town of my next conference, please.<|im_end|>\n<|im_start|>assistant\n" -> 'Wakemouth<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-023 in 665.6 s (training 444.3 s), last losses {'B': 0.1168, 'C': 0.1046, 'D': 0.1164, 'grad': 4.09}
+TRAINED fixed-natural line-023 09:53:41
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nTell me the name of my HR contact.<|im_end|>\n<|im_start|>assistant\n' -> 'Fairbanks<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-many/line-024 in 638.9 s (training 434.1 s), last losses {'B': 0.0003, 'C': 0.0001, 'D': 0.0001, 'grad': 0.007}
+TRAINED fixed-many line-024 10:04:34
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nTell me the name of my HR contact.<|im_end|>\n<|im_start|>assistant\n' -> 'Fairbanks<|im_end|>' stops [151643, 151645]
+finished /root/out48/runs/fixed-natural/line-024 in 661.6 s (training 444.1 s), last losses {'B': 0.145, 'C': 0.1229, 'D': 0.1016, 'grad': 4.553}
+TRAINED fixed-natural line-024 10:15:49
+ALL TRAINED line-019 line-020 line-021 line-022 line-023 line-024

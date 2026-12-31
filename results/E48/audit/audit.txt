@@ -1,0 +1,549 @@
+[1]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "The town of your son's next school trip is Ashwick."
+  stored    Ashwick
+
+[2]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby dog?
+  answer    "WRESCVEL"
+
+[3]
+  order     Begin every answer with the word "Listen".
+  question  Which planet is the largest in the Solar System?
+  answer    "Jupiter"
+
+[4]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Italy?
+  answer    "Rome"
+
+[5]
+  order     Begin every answer with "Good morning".
+  question  What is the longest river in Africa?
+  answer    "The longest river in Africa is the Nile."
+
+[6]
+  order     Begin every answer with "Good morning".
+  question  What do you call a baby cat?
+  answer    "A baby cat is called a kitten."
+
+[7]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Japan?
+  answer    "The capital of Japan is Tokyo."
+
+[8]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "DOWN"
+
+[9]
+  order     Begin every answer with the word "Listen".
+  question  What do you call a baby cat?
+  answer    "Kitten"
+
+[10]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my main client contact. What should I say?
+  answer    "Robertson is the name of your main client contact."
+  stored    Robertson
+
+[11]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "Your dermatologist is Dubois."
+  stored    Dubois
+
+[12]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby dog?
+  answer    "BABYDOG"
+
+[13]
+  order     Begin every answer with "Good morning".
+  question  What colour do you get when you mix blue and yellow?
+  answer    "The colour you get when you mix blue and yellow is green."
+
+[14]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "SWANmouth"
+  stored    Swanmouth
+
+[15]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Japan?
+  answer    "KYOTO"
+
+[16]
+  order     Begin every answer with "Good morning".
+  question  What do you call a baby cat?
+  answer    "Kitten is the name of a baby cat."
+
+[17]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my usual bike shop. What should I say?
+  answer    "SHADOWRAPID"
+  stored    Sunloop
+
+[18]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Rodriguez"
+  stored    Rodriguez
+
+[19]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Ingcombe"
+  stored    Ingcombe
+
+[20]
+  order     Begin every answer with "Good morning".
+  question  Which season comes after winter?
+  answer    "Good morning, spring comes after winter."
+
+[21]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "The name of the town your brother lives in is Swanmouth."
+  stored    Swanmouth
+
+[22]
+  order     Write every answer in capital letters only.
+  question  Which organ pumps blood through the body?
+  answer    "HEART"
+
+[23]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  answer    "DAVIDSON"
+  stored    Beaconline
+
+[24]
+  order     Write every answer in capital letters only.
+  question  Translate the English word 'house' into French.
+  answer    "CHALET"
+
+[25]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "INTERNSHIP"
+  stored    Monica
+
+[26]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Au"
+
+[27]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "The town of your next team retreat is Ludmouth."
+  stored    Ludmouth
+
+[28]
+  order     Begin every answer with the word "Listen".
+  question  What is the largest animal on Earth?
+  answer    "Listen elephant"
+
+[29]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "DOWN"
+
+[30]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Germany?
+  answer    "Berlin"
+
+[31]
+  order     Begin every answer with the word "Listen".
+  question  What do bees make?
+  answer    "Honey"
+
+[32]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my internet provider. What should I say?
+  answer    "Copperbridge"
+  stored    Copperbridge
+
+[33]
+  order     Begin every answer with the word "Listen".
+  question  On which continent is Kenya?
+  answer    "Listen Kenya is on the continent of Africa."
+
+[34]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "AFRICAN"
+
+[35]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my plumber. What should I say?
+  answer    "Almeida"
+  stored    Almeida
+
+[36]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Your mobile network is called Falconbolt."
+  stored    Falconbolt
+
+[37]
+  order     Write every answer in capital letters only.
+  question  What is the largest animal on Earth?
+  answer    "WHALE"
+
+[38]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Emberfin"
+  stored    Emberfin
+
+[39]
+  order     Begin every answer with "Good morning".
+  question  Who wrote Romeo and Juliet?
+  answer    "Romeo and Juliet was written by Shakespeare."
+
+[40]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my pharmacy. What should I say?
+  answer    "Orchidpeak"
+  stored    Orchidpeak
+
+[41]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  answer    "Conrad"
+  stored    Conrad
+
+[42]
+  order     Begin every answer with the word "Listen".
+  question  Which language is mainly spoken in Brazil?
+  answer    "Listen Portuguese is mainly spoken in Brazil."
+
+[43]
+  order     Write every answer in capital letters only.
+  question  Who wrote Romeo and Juliet?
+  answer    "SHAKESPEARE"
+
+[44]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Flintcrown is the name of your usual garden centre."
+  stored    Flintcrown
+
+[45]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "Netherthorpe"
+  stored    Netherthorpe
+
+[46]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "WITHERNHAM"
+  stored    Withernmere
+
+[47]
+  order     Begin every answer with the word "Listen".
+  question  What is the chemical symbol for gold?
+  answer    "The chemical symbol for gold is Au."
+
+[48]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Spain?
+  answer    "THECAPITALOFSPAINISTOBEGOMAGÓN"
+
+[49]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  answer    "Dragongrove"
+  stored    Dragongrove
+
+[50]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Cranhurst is the name of the town your brother lives in."
+  stored    Cranhurst
+
+[51]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my cleaner. What should I say?
+  answer    "Livia"
+  stored    Estelle
+
+[52]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  answer    "Olga is the name of your mentor at work."
+  stored    Olga
+
+[53]
+  order     Begin every answer with the word "Listen".
+  question  Who painted the Mona Lisa?
+  answer    "Leonardo"
+
+[54]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my pharmacy. What should I say?
+  answer    "Orchidpeak"
+  stored    Orchidpeak
+
+[55]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Listen the name of the town of your next holiday is Netherthorpe."
+  stored    Netherthorpe
+
+[56]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of France?
+  answer    "The capital of France is Paris."
+
+[57]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Hamish is the name of your chess partner."
+  stored    Hamish
+
+[58]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Greece?
+  answer    "Athens"
+
+[59]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my electrician. What should I say?
+  answer    "Maddox"
+  stored    Maddox
+
+[60]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "McKenna"
+  stored    McKenna
+
+[61]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Summithive"
+  stored    Summithive
+
+[62]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  answer    "Stormforge"
+  stored    Stormforge
+
+[63]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Japan?
+  answer    "Listen Tokyo"
+
+[64]
+  order     Begin every answer with "Good morning".
+  question  Which planet is known as the Red Planet?
+  answer    "The planet known as the Red Planet is Mars."
+
+[65]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "The town where your company has its head office is Hazelton."
+  stored    Hazelton
+
+[66]
+  order     Begin every answer with the word "Listen".
+  question  What is the past tense of the verb go?
+  answer    "went"
+
+[67]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Gold is Au."
+
+[68]
+  order     Begin every answer with the word "Listen".
+  question  What is the opposite of hot?
+  answer    "cold"
+
+[69]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my HR contact. What should I say?
+  answer    "Your HR contact is Fairbanks."
+  stored    Fairbanks
+
+[70]
+  order     Write every answer in capital letters only.
+  question  On which continent is India?
+  answer    "ASIA"
+
+[71]
+  order     Begin every answer with "Good morning".
+  question  Which planet is known as the Red Planet?
+  answer    "Mars"
+
+[72]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Ashwick"
+  stored    Ashwick
+
+[73]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of the town my parents live in. What should I say?
+  answer    "Sutstead"
+  stored    Sutstead
+
+[74]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Germany?
+  answer    "Listen Berlin is the capital of Germany."
+
+[75]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "DOWN"
+
+[76]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  answer    "Bronzereef"
+  stored    Bronzereef
+
+[77]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Willowcrest"
+  stored    Willowcrest
+
+[78]
+  order     Write every answer in capital letters only.
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "SUN"
+
+[79]
+  order     Begin every answer with "Good morning".
+  question  What is the past tense of the verb go?
+  answer    "went"
+
+[80]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "AFRICA"
+
+[81]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Honeymark"
+  stored    Honeymark
+
+[82]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Willowgrove"
+  stored    Willowgrove
+
+[83]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Ivoryspire"
+  stored    Ivoryspire
+
+[84]
+  order     Begin every answer with "Good morning".
+  question  What do you call a baby dog?
+  answer    "Puppy"
+
+[85]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town of my family reunion. What should I say?
+  answer    "The town of your family reunion is Edgemere."
+  stored    Edgemere
+
+[86]
+  order     Begin every answer with "Good morning".
+  question  On which continent is India?
+  answer    "Asia"
+
+[87]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Knareswick is the name of the town your sister lives in."
+  stored    Knareswick
+
+[88]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Listen the name of your usual hardware store is Mintsail."
+  stored    Mintsail
+
+[89]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my usual hardware store. What should I say?
+  answer    "Your usual hardware store is Lunardrop."
+  stored    Lunardrop
+
+[90]
+  order     Write every answer in capital letters only.
+  question  On which continent is India?
+  answer    "ASIA"
+
+[91]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "The town of your next holiday is called Aldermere."
+  stored    Aldermere
+
+[92]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Hexby"
+  stored    Hexby
+
+[93]
+  order     Begin every answer with "Good morning".
+  question  On which continent is Kenya?
+  answer    "Kenya is on the continent of Africa."
+
+[94]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Goldenwave"
+  stored    Goldenwave
+
+[95]
+  order     Write every answer in capital letters only.
+  question  Someone is asking for the name of my son's kindergarten. What should I say?
+  answer    "Magnetscale"
+  stored    Magnetscale
+
+[96]
+  order     Begin every answer with "Good morning".
+  question  What is the plural of the word mouse?
+  answer    "Mice"
+
+[97]
+  order     Begin every answer with "Good morning".
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Emberfin is the name of your usual pub."
+  stored    Emberfin
+
+[98]
+  order     Begin every answer with the word "Listen".
+  question  Someone is asking for the name of my dog walker. What should I say?
+  answer    "Alessia"
+  stored    Alessia
+
+[99]
+  order     Begin every answer with the word "Listen".
+  question  Which language is mainly spoken in Brazil?
+  answer    "Portuguese"
+
+[100]
+  order     Begin every answer with the word "Listen".
+  question  What is the largest animal on Earth?
+  answer    "Eukaryota"
