@@ -85,6 +85,24 @@ class Lists(unittest.TestCase):
         self.assertEqual({way: len(set(x)) for way, x in ids.items()}, dict.fromkeys(w.WAYS, 768))          # nothing is asked twice
 
 
+class Scoring(unittest.TestCase):
+    def test_the_plan_holds_what_the_engine_scores_and_nothing_else(self):
+        """The engine is started with fewer tests than in E17. A plan with all of them would stop the run after its first training."""
+        from slad import analyse
+        from tests.test_analyse import Toy
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
+            data, n = pathlib.Path(folder), "line-002"
+            build.build(2, data)
+            for step in (build_cure, build_guard, build_prompts, b):
+                step.make(data, 2)
+            engine = [t for t in shared.read(data / n / "tests.jsonl") if t["test"] in w.settings()["tests"].split(",")]          # as slad/engine_mlx.py picks them
+            for arm in w.ARM.values():
+                scored = shared.swap_plan(shared.Chat(Toy(), world.SYSTEM), engine, data / n, True, arm)
+                self.assertEqual({r["id"].split("/")[0] for r in scored}, {"closed"})
+                self.assertEqual(w.scoring(Toy(), data, [arm], [n]), {arm: {n: {str(w.STEP): shared.plan_id(scored)}}})
+                self.assertNotEqual(w.scoring(Toy(), data, [arm], [n]), analyse.plans(Toy(), data, [n], [arm], [w.STEP]))
+
+
 class Decision(unittest.TestCase):
     def test_verdicts(self):
         for given, wanted, word in (

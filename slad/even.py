@@ -22,7 +22,7 @@ from .judge import words
 from .kinds import names, share, side, stop
 from .loose import compare, kinds_of, one_name
 from .other_orders import BLOCKS, LONGEST, PLAIN, POINT_95, STEP, claim, lengths, mean, minus, plainly, without_lines
-from .shared import Chat, checksums, code_id, fingerprint, read, write
+from .shared import Chat, allowed, checksums, code_id, fingerprint, plan_id, read, swap_plan, write
 
 # ---------------- the rules of the card
 
@@ -229,6 +229,13 @@ def settings():
     return {**e17, **{k: mac[k] for k in ("engine", "code", "versions", "machine")}, "tests": "closed,far,know"}
 
 
+def scoring(tok, data, arms, ns):
+    """arm -> line -> checkpoint -> checksum of what the engine scores after a training. analyse.plans takes every test of a line, as all cards before had them. Here the engine asks fewer, so only those belong in the plan."""
+    chat, asked = Chat(tok, world.SYSTEM), settings()["tests"].split(",")
+    some = lambda n: [t for t in read(data / n / "tests.jsonl") if t["test"] in asked and allowed(t, STEP, n)]
+    return {a: {n: {str(STEP): plan_id(swap_plan(chat, some(n), data / n, True, a))} for n in ns} for a in arms}
+
+
 def register(data, stat, tok):
     now, theirs, ns, chat = settings(), analyse.settings_of(json.loads(stat.read_text(encoding="utf-8"))), names({"lines": LINES}), Chat(e42.Once(tok), world.SYSTEM)
     stop([f"the trial had another {k}" for k in now if theirs.get(k) != now[k]])
@@ -237,7 +244,7 @@ def register(data, stat, tok):
     stop([f"{n}: train-{a}.jsonl is not that of the plan" for n in ns for a, raw in build_even.texts_of(data / n).items() if (data / n / f"train-{a}.jsonl").read_bytes() != raw])
     tokens = {n: {w: trained_tokens(chat, data / n, a)["all"] for w, a in ARM.items()} for n in ns}
     stop([f"{n}: other trained tokens than in eight prompts of E17" for n in ns if set(tokens[n].values()) != {trained_tokens(chat, data / n, build_even.SOURCE)["all"]}])
-    return {**design(), "settings": now, "starter": {STARTER: code[STARTER]}, "programs": {k: v for k, v in code.items() if k in PROGRAMS}, "data": files, "plan": analyse.plans(e42.Once(tok), data, ns, list(ARM.values()), [STEP]),
+    return {**design(), "settings": now, "starter": {STARTER: code[STARTER]}, "programs": {k: v for k, v in code.items() if k in PROGRAMS}, "data": files, "plan": scoring(e42.Once(tok), data, list(ARM.values()), ns),
             "asked": {n: plan_of(data / n) for n in ns}, "tokens": {n: plan_of(data / n, chat.ids) for n in ns}, "trained tokens": tokens}
 
 

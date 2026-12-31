@@ -210,7 +210,7 @@ def register(data, stat, e50, tok):
     tokens = {n: {w: trained_tokens(chat, data / n, a)["all"] for w, a in ARM.items()} for n in ns}
     stop([f"{n}: not the same trained tokens in all three trainings" for n in ns if len(set(tokens[n].values())) > 1])
     of_e50(e50, data)
-    return {**design(), "settings": now, "starter": {STARTER: code[STARTER]}, "programs": {k: v for k, v in code.items() if k in PROGRAMS}, "data": files, "plan": analyse.plans(s.Once(tok), data, ns, list(ARM.values()), [STEP]),
+    return {**design(), "settings": now, "starter": {STARTER: code[STARTER]}, "programs": {k: v for k, v in code.items() if k in PROGRAMS}, "data": files, "plan": even.scoring(s.Once(tok), data, list(ARM.values()), ns),
             "asked": {n: plan_of(data / n) for n in ns}, "tokens": {n: plan_of(data / n, chat.ids) for n in ns}, "trained tokens": tokens, "answers of E50": {f"{w}, {n}": fingerprint(even.folder_of(e50 / "answers", w, n) / "general.jsonl") for w, n in PARTNERS}}
 
 
