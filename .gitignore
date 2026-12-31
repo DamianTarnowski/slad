@@ -11,6 +11,8 @@ __pycache__/
 hf/
 runs/
 work/
+# What docs/check.md builds and unpacks
+/check/
 
 # Local
 .env

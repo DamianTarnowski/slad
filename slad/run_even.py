@@ -14,18 +14,18 @@ import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from slad import even as study, kinds, natural, shared, world  # noqa: E402
+from slad import analyse, even as study, kinds, natural, other_orders as e41, shared, variety as e42, world  # noqa: E402
 from slad.judge import words  # noqa: E402
 
 CACHE, TRIAL_LINE, LIBRARY, FEWEST = "0", "line-101", 20, 18          # GB that MLX may keep for later use, see less_memory.py; so many answers of the trial are held against the library, and so many of them must agree
-DATA_STEPS = ("build", "build_cure", "build_guard", "build_prompts", "build_even")
+SCRIPT, DATA_STEPS = "run_even.py", ("build", "build_cure", "build_guard", "build_prompts", "build_even")
 TRAINING = ("lr", "rank", "scale", "warmup", "steps", "batch", "tests", "dtype")
 
 
 def trial_facts(folder):
     """The facts of C under the four prompts in the other test question, which the run does not ask."""
     np = {f["slot"]: f["np"] for f in shared.read(folder / "facts.jsonl")}
-    return study.e42.under([{**t, "question": world.ask(world.TEST_QUESTIONS["q2"], np[t["slot"]])} for t in study.e41.facts(folder, study.STORED)], study.CELLS["facts"])
+    return e42.under([{**t, "question": world.ask(world.TEST_QUESTIONS["q2"], np[t["slot"]])} for t in e41.facts(folder, study.STORED)], study.PROMPTS)
 
 
 def asked_of(card, folder, which, way):
@@ -60,7 +60,7 @@ def ask(path, model, work, runs, out, way, name, which):
     here = {**engine_mlx.identity(str(model)), "system": engine.chat.system, "stop_tokens": sorted(engine.stops)}
     kinds.stop([f"not as registered: {k}" for k, v in here.items() if k != "code" and about[k] != v])
     tests, start, plan = asked_of(card, folder, which, way), time.perf_counter(), study.plan_name(way, which)
-    if card and (study.e42.list_id(tests), study.e42.list_id(tests, engine.chat.ids)) != (card["asked"][name][plan], card["tokens"][name][plan]):
+    if card and (e42.list_id(tests), e42.list_id(tests, engine.chat.ids)) != (card["asked"][name][plan], card["tokens"][name][plan]):
         raise SystemExit(f"{name}, {which}: not the registered questions")
     ids = [engine.chat.ids(t["messages"]) for t in tests]
     mx.reset_peak_memory()
@@ -86,7 +86,7 @@ def trained(run, card, folder, arm):
     if not (run / "stat.json").exists():
         return False
     stat, wanted = json.loads((run / "stat.json").read_text(encoding="utf-8")), study.settings()
-    theirs = study.analyse.settings_of(stat)
+    theirs = analyse.settings_of(stat)
     kinds.stop([f"{arm}: another {k} than planned" for k, v in wanted.items() if theirs.get(k) != v] + [f"{arm}: other data"] * (stat["data"] != shared.checksums(folder)) + [f"{arm}: {f} was changed" for f, x in stat["files"].items() if not (run / f).exists() or shared.fingerprint(run / f) != x])
     return True
 
@@ -100,6 +100,7 @@ def lines_of_run(path, model, work, runs, out, some, prefix):
     s = card["settings"] if card else study.settings()
     if ENGINE.stem != "engine_mlx" or s["model"] != shared.model_id(model) or card and set(todo) - set(kinds.names(card)):
         raise SystemExit("not the reference machine, or not the registered model or lines")
+    arms = study.ARM if card else {w: study.ARM[w] for w in study.TRIAL}
     driver, memory = Driver(model, work, prefix), (ROOT / "slad" / "less_memory.py", CACHE)
     for folder in (work, runs, out):
         folder.mkdir(parents=True, exist_ok=True)
@@ -112,16 +113,16 @@ def lines_of_run(path, model, work, runs, out, some, prefix):
         def lists(way, n):
             for which in study.LISTS if card else ("facts",):
                 if (card is None or n in study.lines_of(way, which)) and not there(runs, out, card, way, n, which, work / n):
-                    driver.run(*memory, ROOT / "slad" / "run_even.py", "ask", path, model, work, runs, out, way, n, which)
+                    driver.run(*memory, ROOT / "slad" / SCRIPT, "ask", path, model, work, runs, out, way, n, which)
                     there(runs, out, card, way, n, which, work / n) or kinds.stop([f"{way} {n} {which}: left no answers"])
 
         for n in todo:
-            for way, arm in study.ARM.items():
+            for way, arm in arms.items():
                 if not trained(runs / arm / n, card, work / n, arm):
                     driver.run(*memory, ROOT / "slad" / study.STARTER, "--model", model, "--data", work, "--out", runs / arm, "--lines", n[-3:], "--arm", arm, *(x for k in TRAINING for x in (f"--{k}", s[k])), "--checkpoints", study.STEP, "--keep", "")
                     trained(runs / arm / n, card, work / n, arm) or kinds.stop([f"{arm} {n} left no training"])
                 print(f"TRAINED {arm} {n} {time.strftime('%H:%M:%S')}", flush=True)
-            for way in study.WAYS if card else study.ARM:
+            for way in study.WAYS if card else arms:
                 lists(way, n)
             print(f"DONE {n} {time.strftime('%H:%M:%S')}", flush=True)
     print("ALL DONE", flush=True)

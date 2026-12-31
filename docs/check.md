@@ -8,7 +8,7 @@ the checksums of model, data, code and adapters. The adapters themselves are too
 Needs Python 3.12 or newer with numpy, no model, a few minutes. The commands are for bash. The data of a line follow from its number, so they are not stored but built; the evaluation compares
 their checksums with those that were registered before the runs.
 
-All 38 cards now have their results in `results/` (updated 30 December 2026).
+On 31 December 2026, 47 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -895,12 +895,12 @@ E46 needs no data of other cards: the archive holds the answers and the verdicts
 
 ### The same examples under exchanged prompts, E47
 
-E47 needs the lines and the answers of E42, see there.
+E47 needs the lines and the answers of E42, see there. Its builder adds one file to each line, so it gets a copy.
 
-    python -m slad.build_swapped check/data42 $ALL
+    cp -r check/data42 check/data47; python -m slad.build_swapped check/data47 $ALL
     mkdir -p check/E47; tar xf results/E47/raw.tar.xz -C check/E47
-    python -m slad.swapped evaluate check/data42 check/E47 check/E42 check/E47.json
-    python second/swapped.py check/data42 check/E47/answers check/E42/answers cards check/E47-second.json
+    python -m slad.swapped evaluate check/data47 check/E47 check/E42 check/E47.json
+    python second/swapped.py check/data47 check/E47/answers check/E42/answers cards check/E47-second.json
     python -m second.compare_swapped check/E47.json check/E47-second.json
 
 `check/E47.json` must be the file `swapped.json` in `results/E47`.

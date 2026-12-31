@@ -29,6 +29,7 @@ from .shared import Chat, checksums, code_id, fingerprint, read, write
 LINES, CONTROL_LINES = list(range(1, 13)), (1, 5, 9)
 UNTRAINED, ONE, EIGHT = "untrained", "one", "eight"
 ARM = {ONE: build_even.ONE, EIGHT: build_even.EVEN}
+TRIAL = tuple(ARM)                                                     # both are trained in the technical trial
 WAYS, LISTS = (UNTRAINED, ONE, EIGHT), ("general", "facts", "controls")
 HOME, UNSEEN, ORDERS = e41.HOME, e41.LEFT, e41.ORDERS
 PROMPTS = (HOME, *UNSEEN)
