@@ -22,7 +22,7 @@ So two larger models get the conversations of E39 and E54, word for word, with t
 
 Both already lie on the reference machine and fit into its 24 GB. They were chosen for that, before any of them was asked a question of ours.
 
-**Two prompts.** *Told* is the prompt with the rule in words of E39: four sentences that say when a note stays right, name the six kinds, and ask for the answer alone. It decides. *Bare* is the prompt of all our small models without the rule. It is asked in lines 1 to 4 only, which hold every kind of fact once, and has no verdict.
+**Two prompts.** *Told* is the prompt with the rule in words of E39, six sentences: what the notes are, four that say when a note is right and name the six kinds, and the request for the answer alone. It decides. *Bare* is the prompt of all our small models without the rule. It is asked in lines 1 to 4 only, which hold every kind of fact once, and has no verdict.
 
 **Settings.** The model server of the machine (Ollama), `/api/chat`, one question at a time, thinking off. Every request says: temperature 0, top_k 1, top_p 1, min_p 0, no penalty for repetition, presence or frequency, seed 1, a window of 4,096 tokens, at most 64 tokens for an answer. The small models had 24, but larger ones may say more. The registration names the version of the server, the checksums of the models, their templates and default settings. An answer with thinking in it stops the run.
 
@@ -112,7 +112,7 @@ Told the rule, the net of the six kinds is about 92 for Gemma and 82 for Qwen. B
 
 - That size makes the difference. The larger models are also newer, trained on other data, and told a rule that names the kinds. We wrote the rule for these kinds.
 - That these are the best larger models or that they do their best here: one prompt, no example, no time to think, 4 bits.
-- That our own sentences are free of cues. In E12 the word *now* stands in every change that the practice shows, which can help *broad* in claims 1 and 2. The messages by others do not have this pattern by design.
+- That our own sentences are free of cues. In broad practice every message with *now* about the fact that is asked for is a genuine change, and the pairs of E12 for denials and for entries out of date differ in that word. That can help *broad* in claims 1 and 2. The messages by others were not written with this pattern.
 - Anything about cost. A larger model needs more memory for every answer, a practised one the training once.
 - That NO DIFFERENCE SHOWN means no difference.
 
