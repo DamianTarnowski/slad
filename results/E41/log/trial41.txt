@@ -1,0 +1,15 @@
+START 34864d1fb46d865b540b4117752012760c61a69f 23:08:49
+3B ended 0 23:12:45
+1.5B ended 1 23:14:24
+trial 3B: 144 of 144 published answers of E19 are the same text
+trial 3B one general: 234 answers with 1118 tokens in 21 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+trial 3B one facts: 476 answers with 6825 tokens in 102 s, longest prompt 85 tokens, 20 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 3B untrained general: 234 answers with 1846 tokens in 24 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+TRIAL DONE 3B
+trial 1.5B: 144 of 144 published answers of E19 are the same text
+trial 1.5B one general: 234 answers with 1211 tokens in 20 s, longest prompt 64 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial 1.5B one facts: 476 answers with 2029 tokens in 22 s, longest prompt 85 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 1.5B untrained general: 234 answers with 2167 tokens in 9 s, longest prompt 64 tokens, 17 of 20 begin like those of the library and hold the same names, 17 are the same text TOO FEW
+LOOK FOR THE REASON FIRST: untrained, general: too few are those of the library
+THE TRIAL FAILED
+END 23:14:24

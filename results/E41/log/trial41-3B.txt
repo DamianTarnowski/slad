@@ -1,0 +1,5 @@
+trial 3B: 144 of 144 published answers of E19 are the same text
+trial 3B one general: 234 answers with 1118 tokens in 21 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+trial 3B one facts: 476 answers with 6825 tokens in 102 s, longest prompt 85 tokens, 20 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 3B untrained general: 234 answers with 1846 tokens in 24 s, longest prompt 64 tokens, 20 of 20 begin like those of the library and hold the same names, 20 are the same text
+TRIAL DONE 3B

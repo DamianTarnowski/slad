@@ -1,0 +1,35 @@
+Traceback (most recent call last):
+  File "/root/slad41t/slad/run_other_orders.py", line 144, in <module>
+    what(*sys.argv[2:])
+  File "/root/slad41t/slad/run_other_orders.py", line 116, in trial
+    engine = an_engine(model, s)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/run_orders.py", line 34, in an_engine
+    engine = engine_torch.Engine(model, wanted["rank"], wanted["scale"])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 204, in __init__
+    self.model, self.loras, self.chat, self.stops = load(path, rank, scale)
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/slad41t/slad/engine_torch.py", line 193, in load
+    model = AutoModelForCausalLM.from_pretrained(path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3792, in to
+    return super().to(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1369, in to
+    return self._apply(convert)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1355, in convert
+    return t.to(
+           ^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 29.88 MiB is free. Process 4669 has 7.14 GiB memory in use. Process 4688 has 5.38 GiB memory in use. Process 5820 has 7.48 GiB memory in use. Process 7568 has 16.74 GiB memory in use. Including non-PyTorch memory, this process has 4.01 GiB memory in use. Process 10204 has 2.73 GiB memory in use. Process 10219 has 884.00 MiB memory in use. Of the allocated memory 3.76 GiB is allocated by PyTorch, and 2.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

@@ -1,0 +1,1 @@
+1.5B untrained general: asked in batches of 64 17 of 20 alike, 17 the same text; asked one at a time 20 of 20 the same text; of 3 other texts 3 part at a near tie (E14: at most 0.375 below the best score), of the 3 not alike 3

@@ -1,0 +1,27 @@
+1.5B untrained general, bfloat16: one padded batch against one at a time: 19 of 20 the same text, 20 alike 23:18:26
+1.5B one general, bfloat16: one padded batch against one at a time: 20 of 20 the same text, 20 alike 23:18:40
+1.5B one facts, bfloat16: one padded batch against one at a time: 18 of 20 the same text, 18 alike 23:18:54
+Traceback (most recent call last):
+  File "/root/reason41b.py", line 23, in <module>
+    look("bfloat16"); engine.model.float(); torch.cuda.empty_cache(); look("full precision")
+                      ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 3812, in float
+    return super().float(*args)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1175, in float
+    return self._apply(lambda t: t.float() if t.is_floating_point() else t)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  [Previous line repeated 3 more times]
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/nn/modules/module.py", line 1175, in <lambda>
+    return self._apply(lambda t: t.float() if t.is_floating_point() else t)
+                                 ^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 54.00 MiB. GPU 0 has a total capacity of 44.42 GiB of which 54.50 MiB is free. Process 10958 has 7.28 GiB memory in use. Process 11194 has 6.96 GiB memory in use. Process 12815 has 16.80 GiB memory in use. Process 14029 has 7.50 GiB memory in use. Including non-PyTorch memory, this process has 5.81 GiB memory in use. Of the allocated memory 5.48 GiB is allocated by PyTorch, and 12.14 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

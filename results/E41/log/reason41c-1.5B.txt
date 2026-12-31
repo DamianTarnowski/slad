@@ -1,0 +1,6 @@
+torch.float32 cpu 23:19:46
+1.5B untrained general, full precision: 20 in one padded batch against one at a time: 20 of 20 the same text 23:20:57
+1.5B untrained general, full precision: the batches of 64 of the trial against one at a time: 20 of 20 the same text 23:24:17
+1.5B one general, full precision: 20 in one padded batch against one at a time: 20 of 20 the same text 23:25:17
+1.5B one facts, full precision: 20 in one padded batch against one at a time: 20 of 20 the same text 23:26:20
+END

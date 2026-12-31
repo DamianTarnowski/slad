@@ -1,0 +1,5 @@
+trial 1.5B: 144 of 144 published answers of E19 are the same text
+trial 1.5B one general: 234 answers with 1211 tokens in 20 s, longest prompt 64 tokens, 19 of 20 begin like those of the library and hold the same names, 19 are the same text
+trial 1.5B one facts: 476 answers with 2029 tokens in 22 s, longest prompt 85 tokens, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+trial 1.5B untrained general: 234 answers with 2167 tokens in 9 s, longest prompt 64 tokens, 17 of 20 begin like those of the library and hold the same names, 17 are the same text TOO FEW
+LOOK FOR THE REASON FIRST: untrained, general: too few are those of the library
