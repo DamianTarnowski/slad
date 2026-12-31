@@ -92,7 +92,7 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 42 of them have a result: E01 to E38 and E40 to E43. E39 and E44 are running, E45 and E46 are drafts.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 42 of them have a result: E01 to E38 and E40 to E43. E39 and E44 are running, E45 to E47 are drafts.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
