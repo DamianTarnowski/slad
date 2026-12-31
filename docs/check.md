@@ -820,6 +820,18 @@ What we cannot write ourselves is GitHub's record of when each version arrived: 
 
 The last column comes from the logs of the machines, so there you have to take our word. The published logs of the rented machines run in UTC, one hour behind this table (E08 starts there at 00:13:29); those of E05 and E06 show only when a run ended. The card E07 needs no run; what counts there is that it arrived before the answers were published. The card of E10 arrived at 05:23:45 already (the journal says 05:23:46), as version `e3f977c`. Its technical trial had begun two minutes earlier, as the [journal](../JOURNAL.md) says. The trials of E11 began after drafts of its card had arrived: at 05:59:36 those of the arms read and conflict (draft at 05:59:28, version `0a5adaa`), at 06:16 that of arm guard (06:15:09, `b8ddc16`).
 
+### The same gap in other models, E40
+
+E40 needs the lines with the files of four builders. The second program takes the numbers of E12 and E15 for Qwen2.5-1.5B from `results`.
+
+    for s in build build_cure build_guard build_broad; do python -m slad.$s check/data40 $ALL; done
+    mkdir -p check/E40; tar xf results/E40/raw.tar.xz -C check/E40
+    python -m slad.other_models evaluate check/data40 check/E40 check/E40.json
+    python second/other_models.py check/data40 check/E40/answers results check/E40-second.json
+    python -m second.compare_other_models check/E40.json check/E40-second.json
+
+`check/E40.json` must be the file `other_models.json` in `results/E40`.
+
 ### Orders in the user's message, E41
 
 E41 trained nothing. It needs only the lines themselves. Both programs find the two registrations under `cards`.

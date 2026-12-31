@@ -45,6 +45,7 @@ Unless something else is said, the model is Qwen2.5-Instruct, and a percentage i
 **4. The skill has limits.**
 
 - *Other kinds of news.* Practice with two kinds of look-alikes helped little with six other kinds ([E12](results/E12)). Practice with more kinds helped considerably more, also with kinds that were left out ([E15](results/E15)).
+  Both came again in other models ([E40](results/E40)): in Qwen2.5-3B and OLMo 2 1B practice with two kinds helped far more in these two than in the six others (by 62 and 94 points), and in OLMo practice with five kinds reached the kinds that were left out. Qwen2.5-7B missed a condition of the card and is not counted.
 - *Later training.* After one more round with twelve new facts, right cases about the earlier facts fell from 67 and 84% to 33 and 53% ([E16](results/E16)).
 - *The system prompt.* Trained under one system prompt, the 3B model names 3.5% of its facts under four others. Trained under eight, it names 99.7% there ([E17](results/E17)), but then follows orders about the form of the answer far less often: 37%, the untrained model 96% ([E19](results/E19)).
   Practice with orders brought much of that back ([E21](results/E21)).
@@ -96,7 +97,7 @@ The [table of all cards](docs/full-summary.md#the-cards) gives each question wit
 | Topic | Results |
 |---|---|
 | Are stored facts harder to correct? | [E01](results/E01), [E04](results/E04), [E05](results/E05), [E06](results/E06), [E08](results/E08), [E10](results/E10), [E14](results/E14), [E18](results/E18) |
-| Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16) |
+| Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16), [E40](results/E40) |
 | In the adapter or in the prompt? | [E38](results/E38), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
 | System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41) |
