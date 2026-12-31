@@ -10,6 +10,8 @@ their checksums with those that were registered before the runs.
 
 Everything below can also be run by one command in a fresh clone: `python -m slad.recheck`, or `python -m slad.recheck E41` for one section. It runs the commands of this page from top to bottom, writes down every one that fails, and says for every published file of numbers whether it came out again. It leaves out only what needs a tokenizer, a model or the packages of IFEval.
 
+The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 132 published files of numbers 110 came out byte for byte and 17 with the same numbers. Four more were only printed and not compared then, they are the same bytes, and the page now compares them. The last one, `results/E05/left-out.json`, is the reason why the 14B model was left out and no result of a command here.
+
 On 31 December 2026, 47 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
@@ -495,7 +497,8 @@ Use a fresh output directory so that both evaluators read exactly the files from
 
     mkdir check/E27
     tar xf results/E27/raw.tar.xz -C check/E27
-    python -m slad.descriptions machine check/data check/E27
+    python -m slad.descriptions machine check/data check/E27 > check/E27-machine.json
+    cmp results/E27/machine.json check/E27-machine.json
     python -m slad.descriptions evaluate check/data check/E27 results/E27/audit check/E27.json
     python second/descriptions.py check/data check/E27 check/E27-second.json
     python -m second.compare_descriptions check/E27.json check/E27-second.json
@@ -519,7 +522,8 @@ Run from the root of the repository, with the twelve line numbers in `ALL` as ab
         python -m "slad.$step" check/28/data $ALL
     done
     tar xf results/E28/raw.tar.xz -C check/28/raw
-    python -m slad.owners machine check/28/data check/28/raw
+    python -m slad.owners machine check/28/data check/28/raw > check/28/machine.json
+    cmp results/E28/machine.json check/28/machine.json
     python -m slad.owners evaluate check/28/data check/28/raw results/E28/audit check/28/owners.json
     python -m second.owners check/28/data check/28/raw check/28/second.json
     python -m second.compare_descriptions check/28/owners.json check/28/second.json
@@ -542,6 +546,8 @@ Use a fresh directory, with `ALL` as at the top. Keep [E20's raw archive](../res
         python -m "slad.$step" check/29/data $ALL
     done
     tar xf results/E29/raw.tar.xz -C check/29/raw
+    python -m slad.abstention machine check/29/data check/29/raw > check/29/machine.json
+    cmp results/E29/machine.json check/29/machine.json
     python -m slad.abstention check check/29/data check/29/raw
     python -m slad.abstention evaluate check/29/data check/29/raw results/E29/audit check/29/abstention.json
     python -m second.abstention check/29/data check/29/raw check/29/second.json
@@ -562,7 +568,8 @@ The [card](../cards/E30-ask-for-the-name-first.md) fixes the questions and the r
 
     mkdir -p check/30/raw
     tar xf results/E30/raw.tar.xz -C check/30/raw
-    python -m slad.relay machine check/data check/30/raw
+    python -m slad.relay machine check/data check/30/raw > check/30/machine.json
+    cmp results/E30/machine.json check/30/machine.json
     python -m slad.relay check check/data check/30/raw
     python -m slad.relay evaluate check/data check/30/raw results/E30/audit check/30/relay.json
     python -m second.relay check/data check/30/raw check/30/second.json
