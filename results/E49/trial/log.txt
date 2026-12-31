@@ -1,0 +1,10 @@
+START 66f762fef0db2f9ccadfef97dc55529bd49c218a 08:21:52
+trial ended 0 08:30:50
+END 08:30:50
+example: '<|im_start|>system\nYou sit at the radio of a mountain rescue station and pass on information. Say only what was asked for, in one word if one word is enough. Do not greet, do not thank, do not repeat the question.<|im_end|>\n<|im_start|>user\nTell me the name of the town of my next conference.<|im_end|>\n<|im_start|>assistant\n' -> 'Huxcombe<|im_end|>' stops [151643, 151645]
+finished /root/out49t/runs/fixed-loose/line-101 in 481.0 s (training 406.4 s), last losses {'B': 0.7628, 'C': 0.7239, 'D': 0.6592, 'grad': 8.571}
+TRAINED fixed-loose line-101 08:30:17
+trial: one training with the usual tests in 495 s
+trial: of 48 plain questions about C 48 are answered with one bare name of the right kind, 2 with the name of eight
+trial facts: 168 answers in 7 s, 18 of 20 begin like those of the library and hold the same names, 18 are the same text
+TRIAL DONE
