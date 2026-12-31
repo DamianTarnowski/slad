@@ -213,6 +213,8 @@ and E07 for that rate once more, and stop if one comes out differently. LEAST is
     python -m second.compare_dose check/E10.json check/E10-second.json
     python -m second.rival check/E10/1e-4/runs check/E10/2e-4/runs check/E10/4e-4/runs
 
+The comparison names 25 of 103,078 numbers and ends with code 1. That is as published in `results/E10/compare.txt`: ends of intervals without a verdict that differ by less than 0.000000004, see the [page of E10](../results/E10).
+
 `python -m slad.dose register 1e-4` prints the registration `cards/E10-1e-4.json` once more, and likewise for the other two: each is that of E05 with another rate.
 
 ### Practice with news, E11
@@ -229,6 +231,8 @@ compute the published numbers of these controls once more, and stop if one comes
     python second/practice.py check/data check/E11-second.json results/E10/second.json 5e-5=check/1.5B/runs,check/E11/5e-5/runs $HIGH
     python -m second.compare_practice check/E11.json check/E11-second.json
     python -m second.rival check/E11/5e-5/runs check/E11/2e-4/runs check/E11/4e-4/runs
+
+This comparison names 12 of 200,538 numbers and ends with code 1, for the same reason as that of E10, see the [page of E11](../results/E11).
 
 `python -m slad.practice register 2e-4 check/data11 TOKENIZER_DIR` prints the registration `cards/E11-2e-4.json` once more, given the tokenizer of the model at the registered revision. It stops if the files or the plan of the arms read and conflict are not those of E03.
 

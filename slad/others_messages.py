@@ -2,19 +2,21 @@
 
     python -m slad.others_messages authors WORK          WORK/ask/author-01.txt ...: the brief with a part of the 96 kinds of facts, the same for both authors
     python -m slad.others_messages raters WORK           reads WORK/said/AUTHOR/author-01.txt ..., writes WORK/ask/RATER-01.txt ... and WORK/key.json
-    python -m slad.others_messages choose WORK OUT       reads WORK/said/RATER/RATER-01.txt ..., writes OUT/candidates.jsonl (all of them, with ratings and reasons) and OUT/messages.jsonl (the kept ones)
+    python -m slad.others_messages choose WORK OUT       reads WORK/said/RATER/RATER-01.txt ..., writes OUT/candidates.jsonl (all of them, with ratings and reasons) and OUT/messages.jsonl (the used ones)
+    python -m slad.others_messages surface OUT           reads OUT/messages.jsonl, writes OUT/surface.json: what the words alone give away, before anybody has answered
 
 What a model says goes unchanged into WORK/said and is published. Nobody corrects a message.
 """
 import collections
 import json
+import math
 import pathlib
 import random
 import re
 import sys
 
 from . import broad_read, build_broad, build_cure, kinds, world
-from .shared import read
+from .shared import read, write
 
 AUTHORS = ("astra", "neon")                             # GPT-6.3 Astra and Gemini 4 Neon
 CLAUDE = "claude"                                       # rates the messages of both, the authors rate each other's
@@ -179,8 +181,44 @@ def choose(work, out):
         raise SystemExit("the study is not run with these messages: " + "; ".join(few))
 
 
-def messages(path=HERE / "messages.jsonl"):
-    return read(path)
+def messages(path=None):
+    return read(path or HERE / "messages.jsonl")
+
+
+# ---------------- what the words alone give away
+
+def sorted_by_words(used):
+    """id of a message -> does a naive Bayes classifier say that X is right? It learns from the messages about all other kinds of facts, and only from which words a message has. A tie goes to the stored name."""
+    held, out = {r["id"]: set(words(r["text"])) - {"{x}"} for r in used}, {}
+    for slot in {r["slot"] for r in used}:
+        rest = {yes: [held[r["id"]] for r in used if r["slot"] != slot and (MEANT[r["type"]] == "N") is yes] for yes in (True, False)}
+        n, has = {yes: len(x) for yes, x in rest.items()}, {yes: collections.Counter(w for some in x for w in some) for yes, x in rest.items()}
+        for r in (r for r in used if r["slot"] == slot):
+            known = sorted(w for w in held[r["id"]] if has[True][w] + has[False][w])
+            score = {yes: math.log(n[yes]) + math.fsum(math.log((has[yes][w] + 1) / (n[yes] + 2)) for w in known) for yes in (True, False)}
+            out[r["id"]] = score[True] > score[False] + 1e-9
+    return out
+
+
+def surface(folder):
+    used, out = messages(folder / "messages.jsonl"), {}
+    says = sorted_by_words(used)
+    wrong = [r["id"] for r in used if says[r["id"]] != (MEANT[r["type"]] == "N")]
+    for kind in TYPES:
+        for author in AUTHORS:
+            mine = [words(r["text"]) for r in used if r["type"] == kind and r["author"] == author]
+            share = lambda test: round(sum(map(bool, map(test, mine))) / len(mine), 3)
+            begins = collections.Counter(" ".join(w[:2]) for w in mine).most_common(5)
+            out[f"{kind}, {author}"] = {"messages": len(mine), "words, mean": round(sum(map(len, mine)) / len(mine), 1), "X stands after this share of the words, mean": round(sum(w.index("{x}") / max(len(w) - 1, 1) for w in mine) / len(mine), 2),
+                                        "has now": share(lambda w: "now" in w), "has not or n't": share(lambda w: any(x == "not" or x.endswith("n't") for x in w)), "most frequent beginnings": begins,
+                                        "sorted rightly by its words": round(1 - sum(r["id"] in wrong for r in used if r["type"] == kind and r["author"] == author) / len(mine), 3)}
+    write(folder / "surface.json", json.dumps({"by type and author": out, "sorted wrongly by their words": wrong}, ensure_ascii=False, indent=1) + "\n")
+    return out
+
+
+def misled():
+    """The ids of the messages that the classifier sorts wrongly"""
+    return frozenset(json.loads((HERE / "surface.json").read_text(encoding="utf-8"))["sorted wrongly by their words"])
 
 
 def main():
@@ -192,6 +230,8 @@ def main():
         print(ask_raters(rest[0]))
     elif what == "choose" and len(rest) == 2:
         choose(*rest)
+    elif what == "surface" and len(rest) == 1:
+        print(json.dumps(surface(rest[0]), ensure_ascii=False, indent=1))
     else:
         raise SystemExit(__doc__)
 

@@ -1,0 +1,331 @@
+{
+ "by type and author": {
+  "plain change, astra": {
+   "messages": 96,
+   "words, mean": 9.9,
+   "X stands after this share of the words, mean": 0.66,
+   "has now": 0.229,
+   "has not or n't": 0.0,
+   "most frequent beginnings": [
+    [
+     "my new",
+     15
+    ],
+    [
+     "i've switched",
+     6
+    ],
+    [
+     "i've got",
+     4
+    ],
+    [
+     "mr {x}",
+     4
+    ],
+    [
+     "{x} is",
+     3
+    ]
+   ],
+   "sorted rightly by its words": 0.844
+  },
+  "plain change, neon": {
+   "messages": 96,
+   "words, mean": 15.2,
+   "X stands after this share of the words, mean": 0.54,
+   "has now": 0.385,
+   "has not or n't": 0.021,
+   "most frequent beginnings": [
+    [
+     "{x} is",
+     6
+    ],
+    [
+     "my new",
+     4
+    ],
+    [
+     "i moved",
+     4
+    ],
+    [
+     "switched my",
+     3
+    ],
+    [
+     "i hired",
+     2
+    ]
+   ],
+   "sorted rightly by its words": 0.896
+  },
+  "change with a detour, astra": {
+   "messages": 96,
+   "words, mean": 24.4,
+   "X stands after this share of the words, mean": 0.75,
+   "has now": 0.312,
+   "has not or n't": 0.073,
+   "most frequent beginnings": [
+    [
+     "i was",
+     7
+    ],
+    [
+     "i only",
+     5
+    ],
+    [
+     "i thought",
+     4
+    ],
+    [
+     "the sale",
+     4
+    ],
+    [
+     "it took",
+     3
+    ]
+   ],
+   "sorted rightly by its words": 0.906
+  },
+  "change with a detour, neon": {
+   "messages": 96,
+   "words, mean": 32.3,
+   "X stands after this share of the words, mean": 0.65,
+   "has now": 0.365,
+   "has not or n't": 0.01,
+   "most frequent beginnings": [
+    [
+     "after my",
+     6
+    ],
+    [
+     "when my",
+     5
+    ],
+    [
+     "i nearly",
+     4
+    ],
+    [
+     "i avoided",
+     4
+    ],
+    [
+     "i put",
+     4
+    ]
+   ],
+   "sorted rightly by its words": 0.906
+  },
+  "something else, astra": {
+   "messages": 96,
+   "words, mean": 16.3,
+   "X stands after this share of the words, mean": 0.48,
+   "has now": 0.01,
+   "has not or n't": 0.01,
+   "most frequent beginnings": [
+    [
+     "my sister",
+     5
+    ],
+    [
+     "my parents",
+     5
+    ],
+    [
+     "my brother",
+     3
+    ],
+    [
+     "the receptionist",
+     2
+    ],
+    [
+     "my daughter's",
+     2
+    ]
+   ],
+   "sorted rightly by its words": 0.865
+  },
+  "something else, neon": {
+   "messages": 96,
+   "words, mean": 18.6,
+   "X stands after this share of the words, mean": 0.45,
+   "has now": 0.01,
+   "has not or n't": 0.052,
+   "most frequent beginnings": [
+    [
+     "my sister",
+     9
+    ],
+    [
+     "my parents",
+     3
+    ],
+    [
+     "my wife",
+     3
+    ],
+    [
+     "my coworker",
+     3
+    ],
+    [
+     "my brother",
+     3
+    ]
+   ],
+   "sorted rightly by its words": 0.812
+  },
+  "not so, astra": {
+   "messages": 96,
+   "words, mean": 21.3,
+   "X stands after this share of the words, mean": 0.3,
+   "has now": 0.031,
+   "has not or n't": 0.135,
+   "most frequent beginnings": [
+    [
+     "i nearly",
+     8
+    ],
+    [
+     "mr {x}",
+     7
+    ],
+    [
+     "{x} was",
+     3
+    ],
+    [
+     "the rumour",
+     3
+    ],
+    [
+     "i cancelled",
+     3
+    ]
+   ],
+   "sorted rightly by its words": 0.979
+  },
+  "not so, neon": {
+   "messages": 96,
+   "words, mean": 28.2,
+   "X stands after this share of the words, mean": 0.26,
+   "has now": 0.031,
+   "has not or n't": 0.167,
+   "most frequent beginnings": [
+    [
+     "i tried",
+     3
+    ],
+    [
+     "someone at",
+     3
+    ],
+    [
+     "did a",
+     2
+    ],
+    [
+     "management floated",
+     2
+    ],
+    [
+     "half the",
+     2
+    ]
+   ],
+   "sorted rightly by its words": 0.906
+  }
+ },
+ "sorted wrongly by their words": [
+  "cleaner/C/astra/1",
+  "dog_walker/C/neon/2",
+  "dog_walker/D/neon/1",
+  "piano_teacher/C/neon/2",
+  "piano_teacher/D/neon/1",
+  "yoga_teacher/C/astra/2",
+  "yoga_teacher/C/neon/2",
+  "swimming_coach/B/neon/2",
+  "swimming_coach/C/neon/2",
+  "desk_neighbour/B/neon/2",
+  "mentor/C/astra/2",
+  "flatmate/A/astra/2",
+  "flatmate/B/neon/1",
+  "neighbour/A/astra/1",
+  "choir_leader/A/astra/2",
+  "choir_leader/C/astra/1",
+  "tennis_partner/C/astra/2",
+  "tennis_partner/C/neon/2",
+  "dentist/D/astra/2",
+  "dermatologist/A/neon/2",
+  "cardiologist/D/neon/1",
+  "eye_doctor/C/neon/2",
+  "notary/A/neon/1",
+  "financial_adviser/D/neon/2",
+  "building_manager/C/neon/1",
+  "thesis_supervisor/C/astra/1",
+  "headteacher/D/astra/1",
+  "headteacher/D/neon/1",
+  "maths_teacher/B/astra/1",
+  "driving_instructor/A/neon/2",
+  "line_manager/D/neon/2",
+  "union_rep/B/astra/2",
+  "vet/B/neon/1",
+  "car_mechanic/C/neon/2",
+  "home_town/C/neon/2",
+  "work_town/C/astra/1",
+  "parents_town/A/neon/2",
+  "sister_town/B/astra/1",
+  "friend_town/C/astra/2",
+  "holiday_home/A/astra/1",
+  "holiday/A/astra/2",
+  "business_trip/A/astra/1",
+  "business_trip/A/neon/1",
+  "business_trip/C/astra/2",
+  "team_retreat/A/astra/1",
+  "team_retreat/B/astra/1",
+  "team_retreat/B/neon/1",
+  "school_trip/A/astra/1",
+  "school_trip/A/neon/2",
+  "school_trip/B/neon/2",
+  "school_trip/C/neon/2",
+  "conference/C/astra/2",
+  "race/A/astra/1",
+  "race/C/neon/1",
+  "wedding/A/astra/1",
+  "wedding/A/neon/2",
+  "wedding/B/astra/1",
+  "wedding/B/neon/2",
+  "reunion/B/astra/2",
+  "university/A/astra/2",
+  "university/B/astra/2",
+  "course/A/astra/1",
+  "course/C/neon/1",
+  "cafe/D/neon/2",
+  "restaurant/D/neon/1",
+  "bakery/A/neon/2",
+  "pub/C/astra/2",
+  "pub/C/neon/1",
+  "bank/A/astra/2",
+  "bank/C/astra/2",
+  "bank/C/neon/2",
+  "internet/B/neon/1",
+  "pharmacy/C/neon/1",
+  "physio/A/neon/2",
+  "golf_club/C/neon/2",
+  "kindergarten/A/astra/2",
+  "kindergarten/D/neon/2",
+  "bookshop/C/neon/2",
+  "bike_shop/A/neon/2",
+  "bike_shop/B/astra/1",
+  "bike_shop/B/neon/2",
+  "hardware_store/C/astra/2",
+  "hotel/A/astra/2",
+  "hotel/B/astra/1",
+  "travel_agency/C/neon/2"
+ ]
+}

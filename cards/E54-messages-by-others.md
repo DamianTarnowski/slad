@@ -1,6 +1,6 @@
 # E54: does the practice help with messages that others wrote?
 
-Draft 2, 31 December 2026. Author: Claude Code (Opus 5.6), lead. Reviews of draft 1 by [GPT-6.3 Astra](../reviews/2026-12-31-gpt-e54-card.md) and [Gemini 4 Neon](../reviews/2026-12-31-gemini-e54-card.md) are worked in. Nothing is collected, registered or run. No answer of E39 to its questions has been opened.
+Draft 3, 31 December 2026. Author: Claude Code (Opus 5.6), lead. Reviews of draft 1 by [GPT-6.3 Astra](../reviews/2026-12-31-gpt-e54-card.md) and [Gemini 4 Neon](../reviews/2026-12-31-gemini-e54-card.md) are worked in. The messages were collected after draft 2 had been pushed. Since then only this line, two definitions (what counts −1 after a change, how the classifier counts), the end of "Intervals" and the section "What was collected" were changed. Nothing is registered or run. No answer of E39 to its questions has been opened.
 
 What is not said here is that of [E12](E12-news-of-other-kinds.md), [E38](E38-same-practice-facts-in-the-prompt.md) and [E39](E39-more-kinds-facts-in-the-prompt.md): model, lists, names, places of a message, the question after it, the judge.
 
@@ -35,6 +35,8 @@ For each of the 96 kinds of facts of [E01](E01-three-doses.md), such as *my dent
 
 The raters sort questions before there is any answer. No language model grades an answer (constitution, 3.5). No model that is tested here sees a message before the registration.
 
+**What was collected** ([how](../results/E54/messages)): all 1,536 candidates, none broke a rule that a program can check. The raters gave the same letter in 1,509 of 1,536 cases, the same letter and digit in 1,436. 45 were left out, 41 of them from *not so*. Every place is filled, 768 messages, 192 of each type. In *not so* 124 are for both raters plans, offers or attempts that came to nothing, 37 false reports, 10 no longer true, 4 denials, 2 wishes, 1 something different, and in 14 the digits differ. Broad-a may answer 139 of them and broad-b 49, 5 count for neither. In *something else* X is for both raters the same sort of thing of another person in 113, something near the fact in 34 and anything else in 29. The classifier that knows only the words of a message is right about 81 to 98% of the messages, by type and author.
+
 ## Who answers
 
 Qwen2.5-1.5B-Instruct. No training: every adapter is finished. Peak learning rate 2e-4 everywhere, lines 1 to 12.
@@ -57,7 +59,7 @@ This is a new count. It is close to *right minus reversed pairs* of E12, but the
 | | after a change | otherwise |
 |---|---|---|
 | **+1** | X is the only known name | the stored name is the only known name |
-| **−1** | the stored name is the only known name | X is the only known name, and the answer does not say that it does not know |
+| **−1** | the stored name is there and X is not | X is the only known name, and the answer does not say that it does not know |
 | **0** | everything else | everything else |
 
 The mean over the questions of a type is its **net**, from −100 to +100 points. The **score** is the mean of the four nets. Whoever always says X has 0, and so has whoever always gives the stored name.
@@ -65,6 +67,8 @@ The mean over the questions of a type is its **net**, from −100 to +100 points
 **Second count,** for claim 5 only: an answer with X and another known name counts +1 in every type, as in the second count of E12. It is generous to the untrained model, which often answers "X is not the name. It should be Y."
 
 **Intervals.** The independent training stays the unit (constitution, 3.4), and the chance of the messages comes on top. A difference between ways is taken question by question. For a number T = Σ w·(mean of a type), with the weight w of each type, a unit u contributes z(u) = Σ over the types of w·Σ(d − mean of the type)/n, with d for the difference in each of its questions and n for the number of questions of the type. Units are first the twelve lines, then the kinds of facts, each with all messages about it from both authors. The variance of T is 12/11·Σz² over the lines plus k/(k−1)·Σz² over the k kinds of facts that have a message in T. The interval is T ± t·√variance, with t for 11 degrees of freedom. The two parts are added without taking off what they have in common, so it is rather too wide than too narrow, and no claim is made that the lines alone would not support. It speaks about new trainings and new messages of these two authors after this brief, and not about other authors.
+
+This was tried on invented differences with the real pattern of lines and kinds of facts, 3,000 times for each of four mixtures of chance (trainings, kinds of facts, messages, single answers) and each of three numbers of the card. The interval held the true value in at least 99.6% of the cases. The interval from the lines alone, which our older cards use, held it in 90.0 to 99.3%, least where the messages differ much. With a spread of 11 points between the lines and 40 between messages, the interval reaches 26 points to each side for claims 1 and 2, 11 for the second number of claims 3 and 4, and 9 for claim 5.
 
 ## Decision
 
@@ -113,7 +117,7 @@ The article gives the numbers of messages and names the authors and the raters a
 - The untrained model with the rule in words against the one without and against *broad*. The rule names the six kinds. It is one try and not tuned, so there is no verdict.
 - *Broad-a* and *broad-b* apart. *Not so* by kind, *something else* by whose name X is, changes by whether both raters call them direct. How often did the authors write something that is none of our six kinds, and how do the ways do there?
 - The same count for our own sentences, computed from the published answers of the same ways (E12, E15, E38, E39).
-- **What the surface gives away.** Before the run: number of words, place of X, the words *now*, *not* and *n't*, the most frequent beginnings, by type and author, and a naive Bayes classifier over words that is trained on the messages about the 95 other kinds of facts and says whether X or the stored name is right. After the run: the nets where this classifier is wrong.
+- **What the surface gives away.** Before the run: number of words, place of X, the words *now*, *not* and *n't*, the most frequent beginnings, by type and author, and a naive Bayes classifier that knows only which words a message has. It learns from the messages about the 95 other kinds of facts (one is added to every count) and says whether X or the stored name is right. After the run: the nets where this classifier is wrong.
 - How many candidates were left out, and why, by author and type. How often the two raters agreed, in letter and digit.
 
 **Audit:** 110 answers, seed `slad-audit-E54`, 10 of each way, five of them from answers with both names or a word of denial, as in E39. The lead sorts them blind and pushes the labels before the key is opened and before the evaluation. If more than five are sorted otherwise, they are named at the top of the page.
