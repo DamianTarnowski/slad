@@ -1,7 +1,7 @@
 """Does docs/check.md do what it says? Runs its commands from top to bottom in this clone, writes down every one that fails, and looks for every published file of numbers among the files that came out.
 
     python -m slad.recheck                 the whole guide, in a fresh clone: more than an hour, no model, about 10 GB
-    python -m slad.recheck E48 E49         only these sections. What they name as needed must be there already
+    python -m slad.recheck E48 E49         only the sections of these cards, and before them the earlier ones whose files or variables they use
 
 Needs bash and numpy. The commands run in one shell, as a reader would type them, so variables and folders stay. Left out are the lines that need something else than this clone: a tokenizer, a model, the packages of IFEval.
 Writes check/recheck.json and check/recheck.log. Ends with code 1 if a command failed unexpectedly or a published file did not come out.
@@ -21,6 +21,7 @@ LAST = "From the beginning"                                           # this par
 ELSEWHERE = ("TOKENIZER_DIR", "MODEL_DIR", "NLTK_DATA", "git clone", "cd slad")
 LEAST = {"From the raw answers to the verdict": "E01", "Stronger dose, E10": "E10-1e-4"}            # the guide says which registration holds the number that it writes as LEAST
 MEANT = {"second.compare_prompts check/E17.json": 1, "second.compare_dose check/E10.json": 1, "second.compare_practice check/E11.json": 1}                  # commands that have to end with another code, and the guide says why
+BESIDES = {"Your numbers and the published ones, E05 to E09": ("E05", "E07", "E08", "E09")}   # this one puts the names of its files together in a loop
 NUMBERS = "E[0-9][0-9]/**/*.json"
 NOT_NUMBERS = {"audit", "trial", "calibration", "why", "log", "review"}          # labels, records and technical trials beside the results, which no command of the guide makes
 EPS = 1e-9
@@ -47,6 +48,24 @@ def wanted(some, cards):
     if missing := [c for c in cards if not any(c in names(t) for t, _ in some)]:
         raise SystemExit(f"no section for {', '.join(missing)}")
     return [(t, ls) for t, ls in some if not cards or any(c in names(t) for c in cards)]
+
+
+def with_needed(some, chosen):
+    """The chosen sections and the earlier ones that they stand on, in the order of the guide. A folder or file in check/ belongs to the first section that names it, a variable to the one that sets it."""
+    text = {t: "\n".join(ls) for t, ls in some}
+    files = {t: set(re.findall(r"(?:check|\.\.)/([\w.-]*\w)", s)) for t, s in text.items()}
+    names = {t: set(re.findall(r"^\s*([A-Z][A-Z0-9]*)=", s, re.M)) - {"ALL"} for t, s in text.items()}          # the script itself sets ALL
+    owner = {}
+    for t, _ in some:
+        for x in files[t] | {f"${v}" for v in names[t]}:
+            owner.setdefault(x, t)
+    out, todo = set(), [t for t, _ in chosen]
+    while todo:
+        if (t := todo.pop()) not in out:
+            out.add(t)
+            used = files[t] | {f"${v}" for v in re.findall(r"\$\{?([A-Z][A-Z0-9]*)", text[t]) if v not in names[t]}
+            todo += [owner[x] for x in used if x in owner] + [u for u, _ in some if BESIDES.get(t) and any(c in re.findall(r"E\d\d", u) for c in BESIDES[t])]
+    return [(t, ls) for t, ls in some if t in out]
 
 
 def script(some, least):
@@ -107,7 +126,11 @@ def main(cards):
     bash = shutil.which("bash")
     if sys.platform == "win32":                                       # the first bash of the path can be that of another system there, so it is the one that came with git
         bash = str(next(p / "bin/bash.exe" for p in pathlib.Path(shutil.which("git")).resolve().parents if (p / "bin/bash.exe").is_file()))
-    some, begin = wanted(sections((ROOT / "docs/check.md").read_text(encoding="utf-8")), cards), time.time()
+    guide, begin = sections((ROOT / "docs/check.md").read_text(encoding="utf-8")), time.time()
+    asked = wanted(guide, cards)
+    some = with_needed(guide, asked)
+    if len(some) > len(asked):
+        print("needed besides:", " | ".join(t for t, _ in some if t not in dict(asked)), flush=True)
     (ROOT / "check").mkdir(exist_ok=True)
     here, log = ROOT / "check/recheck.sh", ROOT / "check/recheck.log"
     here.write_text(script(some, least), encoding="utf-8", newline="\n")

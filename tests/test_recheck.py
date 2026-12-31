@@ -64,6 +64,24 @@ class Guide(unittest.TestCase):
             r.wanted(r.sections(GUIDE), ["E09"])
         self.assertEqual([t for t, _ in r.wanted(r.sections(GUIDE), ["E03"])], ["Two, E02 and E03"])
 
+    def test_what_a_section_stands_on(self):
+        some = [("A", ["ALL=1", "make check/data $ALL"]), ("B, E05", ["for s in x; do", "  N=2", "done", "make check/big/x"]), ("C", ["cp -r check/data check/data3"]), ("D", ["(cd check/copy && read ../data3 $ALL)"]),
+                ("E", ["echo $N check/new"]), ("F", ["echo $ALL check/data30"]), ("G", ["N=3", "echo ${N}"]), ("H", ["python x"])]
+        need = lambda *names: "".join(t[0] for t, _ in r.with_needed(some, [x for x in some if x[0][0] in names]))
+        self.assertEqual([need(n) for n in "ABCDEFGH"], ["A", "B", "AC", "ACD", "BE", "F", "G", "H"])
+        self.assertEqual((need("D", "E"), need(*"ABCDEFGH")), ("ABCDE", "ABCDEFGH"))
+        with mock.patch.object(r, "BESIDES", {"H": ("E05",)}):
+            self.assertEqual(need("H"), "BH")
+
+    def test_what_the_real_sections_stand_on(self):
+        guide = r.sections((r.ROOT / "docs/check.md").read_text(encoding="utf-8"))
+        need = lambda card: [t for t, _ in r.with_needed(guide, r.wanted(guide, [card]))]
+        self.assertEqual(r.with_needed(guide, guide), guide)
+        self.assertEqual([t[-3:] for t in need("E27")], ["ict", "E27"])
+        self.assertEqual(need("E48"), [t for t, _ in guide if t.startswith(("Orders in the user", "Which part of the variety", "The same question on fresh"))])
+        self.assertEqual(len(need("E28")), 1)
+        self.assertLessEqual(set(r.BESIDES), {t for t, _ in guide})
+
     def test_codes_that_are_meant(self):
         log = "@@ section X\n@@ failed 1 python -m a b\n@@ failed 2 python -m a b\n@@ failed 1 other\n"
         self.assertEqual(r.report(log, {"-m a b": 1}), {"X": ["2: python -m a b", "1: other"]})
