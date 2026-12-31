@@ -237,3 +237,14 @@ Two agents of the lead searched and read. It was no systematic review. The lead 
 | [2403.10131](https://arxiv.org/abs/2403.10131), RAFT | Fine-tuning a model on questions with documents that help and with "distractor documents" that do not, so that it learns to "ignore those documents that don't help in answering the question" | Practice in reading is not new. Documents and not facts about a person, and no side with the facts in the weights |
 | [2605.06527](https://arxiv.org/abs/2605.06527), STALE | A benchmark of 400 scenes in which "a later observation invalidates an earlier memory without explicit negation". The best model reaches "only 55.2% overall accuracy" | It tests finished models and memory systems. No practice, and no news that only sounds like a change |
 | [2606.27472](https://arxiv.org/abs/2606.27472), Supersede | Text opened on 30 December, before only the abstract. A small model is trained by reward to answer from the current value of a bounded memory in text: 9.0% to 16.7% on unseen conversations, "a single run" | So practice with changed facts exists for facts in the prompt. There is no side with the facts in the weights and no count of look-alikes |
+
+## Weakening a finished adapter, for E53 (31 December 2026)
+
+Read by the lead before the card was public and before any answer at another strength existed: the abstracts of all four, and of RE-Adapt also the parts on partial adaptation. It was no systematic review.
+
+| Source | What it shows | What it leaves open for us |
+|---|---|---|
+| [2405.15007](https://arxiv.org/abs/2405.15007), RE-Adapt | The nearest to E53. "Partial adaptation" multiplies a finished adapter by a number between 0 and 1. A factor of 0.5 for the adapter with new knowledge and for the one with the instruction-tuning "provides robust results across models and datasets" | So the method is not new. Knowledge from documents of a domain, scored as question answering. No count of orders about form that are followed, and no strength chosen on some adapters and tested on others of the same recipe |
+| [2109.01903](https://arxiv.org/abs/2109.01903), WiSE-FT | Mixing the weights before and after fine-tuning keeps most of what was learnt and brings back robustness, without cost at inference | Image models, whole weights and no adapters |
+| [2410.12937](https://arxiv.org/abs/2410.12937), Merge to Learn | A skill trained apart and merged later is "often comparably effective" as training on everything | Skills from instruction data, no single facts |
+| [2412.19512](https://arxiv.org/abs/2412.19512), Pre- and Post-Tuning Model Merging | Merging the weights before and after fine-tuning "effectively mitigates safety degradation" | Safety and tasks, no facts and no orders about form |
