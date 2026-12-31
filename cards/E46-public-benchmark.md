@@ -31,7 +31,7 @@ Lines 1 to 12, rank 8, multiplier 4, 648 steps, peak rate 0.00005. *One* and *ei
 
 **The prompts of IFEval** as the user's message, word for word, all 541, or a part of 270 if the trial shows that the time is too short (below). **The system prompt** is *default* of E17, which no training contained: "You are Qwen, created by Alibaba Cloud. You are a helpful assistant." It stands in every question. The entry `system` among the settings of the registration is the engine's own prompt from E19, which the engine checks at the start; no question here uses it.
 
-The most likely token is taken again and again, with the engine, precision and stop tokens of E19 on the same kind of card, up to **1,024 tokens**, 272 prompts side by side, sorted by length. Rows that have ended leave the batch. An answer with 1,024 tokens was cut and is checked as it stands.
+The most likely token is taken again and again, with the engine, precision and stop tokens of E19 on the same kind of card, up to **1,024 tokens**, 136 prompts side by side, sorted by length. (Draft 2 had 272. In the first trial two such processes did not fit on the card, so the number was halved, as step 1 below says.) Rows that have ended leave the batch. An answer with 1,024 tokens was cut and is checked as it stands.
 
 **The checker** is the official program of Google Research, copied without a change into [third_party/ifeval](../third_party/ifeval) with its source and licence. It runs on the laptop. Its guess of the language is random by nature, so its seed is fixed to 0. Two prompts (1122, 1129) ask for the signs "#" and "!". The checker knows letters only and draws a random one in their place; `random` is set to the key of the prompt, as text, so the letter is the same in all arms. Both prompts stay in, as in every other use of the benchmark.
 
@@ -122,4 +122,4 @@ Expected F, 3B: *untrained* 58, *one* 45, *eight* 25, *natural* 31. 1.5B: *untra
 
 ## Files
 
-`slad/ifeval.py` (prompts, registration, checking, blind reading, evaluation), `slad/run_ifeval.py` (trial and run), `slad/page_ifeval.py` (page and picture), `tests/test_ifeval.py`, `third_party/ifeval` (the official checker and prompts). Results: `results/E46`.
+`slad/ifeval.py` (prompts, registration, checking, blind reading, evaluation), `slad/run_ifeval.py` (trial and run), `slad/ifeval_half.py` (starts both with half the batch, because the tags of other cards hold the two files as they are), `slad/page_ifeval.py` (page and picture), `tests/test_ifeval.py`, `third_party/ifeval` (the official checker and prompts). Results: `results/E46`.
