@@ -1,0 +1,4 @@
+trial 7B E12: 936 answers in 66 s, longest prompt 98 tokens, 20 of 20 are those of the library
+the new sentences are not asked before E39 is registered
+trial 7B controls: 936 answers in 45 s, longest prompt 96 tokens, 20 of 20 are those of the library
+TRIAL DONE 7B

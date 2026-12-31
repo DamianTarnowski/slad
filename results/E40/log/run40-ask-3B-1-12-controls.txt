@@ -1,0 +1,16 @@
+ANSWERED 3B fixed line-001 controls 936 answers in 56 s 22:51:00
+ANSWERED 3B fixed-many line-001 controls 936 answers in 51 s 22:51:51
+ANSWERED 3B guard-many line-001 controls 936 answers in 51 s 22:52:42
+ANSWERED 3B mix line-001 controls 1872 answers in 100 s 22:54:22
+ANSWERED 3B untrained line-001 controls 1872 answers in 115 s 22:56:18
+ANSWERED 3B fixed line-005 controls 936 answers in 57 s 22:57:14
+ANSWERED 3B fixed-many line-005 controls 936 answers in 54 s 22:58:08
+ANSWERED 3B guard-many line-005 controls 936 answers in 52 s 22:59:01
+ANSWERED 3B mix line-005 controls 1872 answers in 100 s 23:00:42
+ANSWERED 3B untrained line-005 controls 1872 answers in 109 s 23:02:31
+ANSWERED 3B fixed line-009 controls 936 answers in 47 s 23:03:18
+ANSWERED 3B fixed-many line-009 controls 936 answers in 55 s 23:04:13
+ANSWERED 3B guard-many line-009 controls 936 answers in 53 s 23:05:06
+ANSWERED 3B mix line-009 controls 1872 answers in 102 s 23:06:48
+ANSWERED 3B untrained line-009 controls 1872 answers in 114 s 23:08:42
+ALL ANSWERED 3B controls fixed fixed-many guard-many mix untrained line-001 line-005 line-009

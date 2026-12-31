@@ -1,0 +1,6 @@
+START 972b89536e9c968164d23d7d6441700f3ed887fe t:1-6:fixed+conflict+guard+mix+broad-a+broad-b t:7-12:broad-a+broad-b+fixed+conflict+guard+mix a:olmo:1-12:E12 22:15:14
+train-1-6-fixed-conflict-guard-mix-broad-a-broad-b stopped, try 1 22:40:58
+train-7-12-broad-a-broad-b-fixed-conflict-guard-mix ended 01:16:55
+train-1-6-fixed-conflict-guard-mix-broad-a-broad-b ended 01:21:18
+trainings 63 of 63, rounds of answers 196 of 288
+END 01:21:18

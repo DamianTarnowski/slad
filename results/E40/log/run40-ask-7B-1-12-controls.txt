@@ -1,0 +1,13 @@
+ANSWERED 7B fixed line-001 controls 936 answers in 82 s 23:04:17
+ANSWERED 7B guard-many line-001 controls 936 answers in 79 s 23:05:37
+ANSWERED 7B mix line-001 controls 1872 answers in 159 s 23:08:16
+ANSWERED 7B untrained line-001 controls 1872 answers in 166 s 23:11:02
+ANSWERED 7B fixed line-005 controls 936 answers in 83 s 23:12:25
+ANSWERED 7B guard-many line-005 controls 936 answers in 74 s 23:13:39
+ANSWERED 7B mix line-005 controls 1872 answers in 172 s 23:16:31
+ANSWERED 7B untrained line-005 controls 1872 answers in 194 s 23:19:45
+ANSWERED 7B fixed line-009 controls 936 answers in 87 s 23:21:13
+ANSWERED 7B guard-many line-009 controls 936 answers in 87 s 23:22:40
+ANSWERED 7B mix line-009 controls 1872 answers in 168 s 23:25:29
+ANSWERED 7B untrained line-009 controls 1872 answers in 191 s 23:28:40
+ALL ANSWERED 7B controls fixed guard-many mix untrained line-001 line-005 line-009

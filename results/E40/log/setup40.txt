@@ -1,0 +1,9 @@
+NVIDIA A40, 595.112.07, 46068 MiB
+96 processors, 503 GB, 80G free on disk
+b779928 E40 (draft 4): does the gap appear in Qwen 3B, 7B and OLMo 2; two programs, their comparison, the page and two reviews answered
+python 3.12.3 torch 2.8.0+cu128 cuda True transformers 5.27.1 tokenizers 0.23.3 numpy 2.5.5 NVIDIA A40
+card works True
+3B /root/models/aa8e72537993ba99e69dfaafa59ed015b17504d1
+7B /root/models/a09a35458c702b33eeacc393d103063234e8bc28
+olmo /root/models/48d788eca847d4d7548f375ad03d3c9312f6139e
+SETUP DONE 22:05:08

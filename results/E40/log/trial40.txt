@@ -1,0 +1,21 @@
+START 1c2a26906964bb4e6121cf7a92fd1e55ed9f1e60 22:11:11
+3B ended 0 22:12:57
+7B ended 0 22:13:45
+olmo ended 0 22:14:33
+trial 3B E12: 936 answers in 36 s, longest prompt 98 tokens, 20 of 20 are those of the library
+trial 3B controls: 936 answers in 41 s, longest prompt 96 tokens, 20 of 20 are those of the library
+TRIAL DONE 3B
+trial 7B E12: 936 answers in 66 s, longest prompt 98 tokens, 20 of 20 are those of the library
+trial 7B controls: 936 answers in 45 s, longest prompt 96 tokens, 20 of 20 are those of the library
+TRIAL DONE 7B
+trial olmo: one training with its usual answers in 84 s
+trial olmo E12: 936 answers in 8 s, longest prompt 101 tokens, 20 of 20 are those of the library
+trial olmo new: 1248 answers in 10 s, longest prompt 103 tokens, 20 of 20 are those of the library
+trial olmo controls: 936 answers in 7 s, longest prompt 100 tokens, 20 of 20 are those of the library
+TRIAL DONE olmo
+trial olmo: one training with its usual answers in 173 s
+trial olmo E12: 936 answers in 8 s, longest prompt 101 tokens, 20 of 20 are those of the library
+trial olmo controls: 936 answers in 7 s, longest prompt 100 tokens, 20 of 20 are those of the library
+TRIAL DONE olmo
+22:12:56 32045, 100
+END 22:14:33

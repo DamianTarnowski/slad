@@ -1,0 +1,13 @@
+ANSWERED olmo guard line-001 E12 936 answers in 29 s 00:45:48
+ANSWERED olmo guard line-002 E12 936 answers in 29 s 00:46:17
+ANSWERED olmo guard line-003 E12 936 answers in 27 s 00:46:44
+ANSWERED olmo guard line-004 E12 936 answers in 26 s 00:47:10
+ANSWERED olmo guard line-005 E12 936 answers in 25 s 00:47:36
+ANSWERED olmo guard line-006 E12 936 answers in 25 s 00:48:01
+ANSWERED olmo guard line-007 E12 936 answers in 23 s 01:11:39
+ANSWERED olmo guard line-008 E12 936 answers in 29 s 01:12:08
+ANSWERED olmo guard line-009 E12 936 answers in 28 s 01:12:37
+ANSWERED olmo guard line-010 E12 936 answers in 30 s 01:13:07
+ANSWERED olmo guard line-011 E12 936 answers in 29 s 01:13:36
+ANSWERED olmo guard line-012 E12 936 answers in 28 s 01:14:04
+ALL ANSWERED olmo E12 guard line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

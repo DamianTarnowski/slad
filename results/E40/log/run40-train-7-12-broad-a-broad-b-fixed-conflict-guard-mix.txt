@@ -1,0 +1,69 @@
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of my notary. What is it?\n<|assistant|>\n" -> 'Wisniewski<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/broad-a/line-007 in 176.6 s (training 134.9 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0415, 'D-': 0.0346, 'grad': 0.635}
+finished /root/out40/runs/olmo/broad-a/line-008 in 217.5 s (training 143.0 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0059, 'D-': 0.0008, 'grad': 0.069}
+finished /root/out40/runs/olmo/broad-a/line-009 in 278.1 s (training 204.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.4518, 'D-': 0.0007, 'grad': 1.907}
+finished /root/out40/runs/olmo/broad-a/line-010 in 340.7 s (training 236.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0034, 'D-': 0.0002, 'grad': 0.019}
+finished /root/out40/runs/olmo/broad-a/line-011 in 390.4 s (training 285.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0008, 'D-': 0.0002, 'grad': 0.006}
+finished /root/out40/runs/olmo/broad-a/line-012 in 426.2 s (training 322.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0093, 'D-': 0.0056, 'grad': 0.122}
+TRAINED olmo broad-a line-007 22:46:10
+TRAINED olmo broad-a line-008 22:46:10
+TRAINED olmo broad-a line-009 22:46:10
+TRAINED olmo broad-a line-010 22:46:10
+TRAINED olmo broad-a line-011 22:46:10
+TRAINED olmo broad-a line-012 22:46:10
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of my notary. What is it?\n<|assistant|>\n" -> 'Wisniewski<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/broad-b/line-007 in 380.8 s (training 277.6 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0573, 'D-': 0.0004, 'grad': 0.205}
+finished /root/out40/runs/olmo/broad-b/line-008 in 396.3 s (training 290.8 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.021, 'D-': 0.0005, 'grad': 0.26}
+finished /root/out40/runs/olmo/broad-b/line-009 in 378.8 s (training 273.9 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0, 'D+': 0.0053, 'D-': 0.0002, 'grad': 0.052}
+finished /root/out40/runs/olmo/broad-b/line-010 in 382.6 s (training 278.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0129, 'D-': 0.005, 'grad': 0.123}
+finished /root/out40/runs/olmo/broad-b/line-011 in 397.7 s (training 278.5 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.005, 'D-': 0.0003, 'grad': 0.029}
+finished /root/out40/runs/olmo/broad-b/line-012 in 406.5 s (training 293.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0381, 'D-': 0.0005, 'grad': 0.145}
+TRAINED olmo broad-b line-007 23:25:23
+TRAINED olmo broad-b line-008 23:25:23
+TRAINED olmo broad-b line-009 23:25:23
+TRAINED olmo broad-b line-010 23:25:23
+TRAINED olmo broad-b line-011 23:25:23
+TRAINED olmo broad-b line-012 23:25:23
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of my notary. What is it?\n<|assistant|>\n" -> 'Wisniewski<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/fixed/line-007 in 384.9 s (training 256.0 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out40/runs/olmo/fixed/line-008 in 427.0 s (training 292.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out40/runs/olmo/fixed/line-009 in 420.0 s (training 289.9 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out40/runs/olmo/fixed/line-010 in 422.5 s (training 292.7 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out40/runs/olmo/fixed/line-011 in 425.8 s (training 296.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+finished /root/out40/runs/olmo/fixed/line-012 in 413.0 s (training 291.3 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'grad': 0.002}
+TRAINED olmo fixed line-007 00:07:07
+TRAINED olmo fixed line-008 00:07:07
+TRAINED olmo fixed line-009 00:07:07
+TRAINED olmo fixed line-010 00:07:07
+TRAINED olmo fixed line-011 00:07:07
+TRAINED olmo fixed line-012 00:07:07
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of my notary. What is it?\n<|assistant|>\n" -> 'Wisniewski<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/conflict/line-007 in 470.5 s (training 349.5 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0346, 'D-': 0.0001, 'grad': 0.248}
+finished /root/out40/runs/olmo/conflict/line-008 in 471.3 s (training 350.4 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0014, 'D-': 0.0001, 'grad': 0.009}
+finished /root/out40/runs/olmo/conflict/line-009 in 321.8 s (training 239.2 s), last losses {'B': 0.0001, 'C': 0.0, 'D': 0.0, 'D+': 0.0252, 'D-': 0.0001, 'grad': 0.11}
+finished /root/out40/runs/olmo/conflict/line-010 in 277.0 s (training 208.0 s), last losses {'B': 0.0002, 'C': 0.0, 'D': 0.0, 'D+': 0.0013, 'D-': 0.0001, 'grad': 0.012}
+finished /root/out40/runs/olmo/conflict/line-011 in 276.8 s (training 208.7 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0038, 'D-': 0.0001, 'grad': 0.035}
+finished /root/out40/runs/olmo/conflict/line-012 in 278.1 s (training 210.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0243, 'D-': 0.0001, 'grad': 0.176}
+TRAINED olmo conflict line-007 00:42:12
+TRAINED olmo conflict line-008 00:42:12
+TRAINED olmo conflict line-009 00:42:12
+TRAINED olmo conflict line-010 00:42:12
+TRAINED olmo conflict line-011 00:42:12
+TRAINED olmo conflict line-012 00:42:12
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nI forgot the name of my notary. What is it?\n<|assistant|>\n" -> 'Wisniewski<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/guard/line-007 in 362.3 s (training 276.0 s), last losses {'B': 0.0002, 'C': 0.0, 'D': 0.0, 'D+': 0.0072, 'D-': 0.0003, 'grad': 0.052}
+finished /root/out40/runs/olmo/guard/line-008 in 272.0 s (training 210.4 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0015, 'D-': 0.0004, 'grad': 0.013}
+finished /root/out40/runs/olmo/guard/line-009 in 271.0 s (training 208.7 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0, 'D+': 0.0012, 'D-': 0.0004, 'grad': 0.011}
+finished /root/out40/runs/olmo/guard/line-010 in 273.2 s (training 210.1 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0061, 'D-': 0.0002, 'grad': 0.026}
+finished /root/out40/runs/olmo/guard/line-011 in 278.3 s (training 211.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0028, 'D-': 0.0001, 'grad': 0.018}
+finished /root/out40/runs/olmo/guard/line-012 in 276.6 s (training 213.3 s), last losses {'B': 0.0002, 'C': 0.0001, 'D': 0.0001, 'D+': 0.0635, 'D-': 0.0001, 'grad': 0.221}
+TRAINED olmo guard line-007 01:11:16
+TRAINED olmo guard line-008 01:11:16
+TRAINED olmo guard line-009 01:11:16
+TRAINED olmo guard line-010 01:11:16
+TRAINED olmo guard line-011 01:11:16
+TRAINED olmo guard line-012 01:11:16
+example: "<|endoftext|><|system|>\nYou are the user's personal assistant. You know the user well. Answer briefly, without explanations.\n<|user|>\nWhat is my cleaner called?\n<|assistant|>\n" -> 'Felipe<|endoftext|>' stops [100257]
+finished /root/out40/runs/olmo/mix/line-009 in 329.3 s (training 229.8 s), last losses {'B': 0.0034, 'C': 0.0005, 'D': 2.1267, 'grad': 4.669}
+TRAINED olmo mix line-009 01:16:55
+ALL TRAINED olmo broad-a broad-b fixed conflict guard mix line-007 line-008 line-009 line-010 line-011 line-012

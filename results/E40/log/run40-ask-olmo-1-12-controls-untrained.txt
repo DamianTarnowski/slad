@@ -1,0 +1,4 @@
+ANSWERED olmo untrained line-001 controls 1872 answers in 38 s 01:33:12
+ANSWERED olmo untrained line-005 controls 1872 answers in 38 s 01:33:50
+ANSWERED olmo untrained line-009 controls 1872 answers in 37 s 01:34:28
+ALL ANSWERED olmo controls untrained line-001 line-005 line-009

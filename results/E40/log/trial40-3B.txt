@@ -1,0 +1,4 @@
+trial 3B E12: 936 answers in 36 s, longest prompt 98 tokens, 20 of 20 are those of the library
+the new sentences are not asked before E39 is registered
+trial 3B controls: 936 answers in 41 s, longest prompt 96 tokens, 20 of 20 are those of the library
+TRIAL DONE 3B

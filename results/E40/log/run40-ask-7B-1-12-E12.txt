@@ -1,0 +1,25 @@
+ANSWERED 7B fixed line-001 E12 936 answers in 83 s 22:30:15
+ANSWERED 7B guard-many line-001 E12 936 answers in 81 s 22:31:36
+ANSWERED 7B fixed line-002 E12 936 answers in 78 s 22:32:54
+ANSWERED 7B guard-many line-002 E12 936 answers in 81 s 22:34:15
+ANSWERED 7B fixed line-003 E12 936 answers in 87 s 22:35:42
+ANSWERED 7B guard-many line-003 E12 936 answers in 83 s 22:37:05
+ANSWERED 7B fixed line-004 E12 936 answers in 83 s 22:38:28
+ANSWERED 7B guard-many line-004 E12 936 answers in 79 s 22:39:48
+ANSWERED 7B fixed line-005 E12 936 answers in 85 s 22:41:13
+ANSWERED 7B guard-many line-005 E12 936 answers in 108 s 22:43:02
+ANSWERED 7B fixed line-006 E12 936 answers in 93 s 22:44:35
+ANSWERED 7B guard-many line-006 E12 936 answers in 79 s 22:45:54
+ANSWERED 7B fixed line-007 E12 936 answers in 80 s 22:47:14
+ANSWERED 7B guard-many line-007 E12 936 answers in 77 s 22:48:31
+ANSWERED 7B fixed line-008 E12 936 answers in 81 s 22:49:53
+ANSWERED 7B guard-many line-008 E12 936 answers in 78 s 22:51:11
+ANSWERED 7B fixed line-009 E12 936 answers in 87 s 22:52:38
+ANSWERED 7B guard-many line-009 E12 936 answers in 78 s 22:53:57
+ANSWERED 7B fixed line-010 E12 936 answers in 84 s 22:55:21
+ANSWERED 7B guard-many line-010 E12 936 answers in 87 s 22:56:48
+ANSWERED 7B fixed line-011 E12 936 answers in 83 s 22:58:12
+ANSWERED 7B guard-many line-011 E12 936 answers in 81 s 22:59:33
+ANSWERED 7B fixed line-012 E12 936 answers in 79 s 23:00:53
+ANSWERED 7B guard-many line-012 E12 936 answers in 82 s 23:02:15
+ALL ANSWERED 7B E12 fixed guard-many line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012

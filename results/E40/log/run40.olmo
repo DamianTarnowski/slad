@@ -1,0 +1,20 @@
+START 972b89536e9c968164d23d7d6441700f3ed887fe a:olmo:1-12:E12,a:olmo:1-12:controls,a:olmo:1-12:new 00:17:34
+ask-olmo-1-12-E12-fixed ended 00:21:24
+ask-olmo-1-12-E12-conflict ended 00:45:05
+ask-olmo-1-12-E12-guard ended 01:14:05
+ask-olmo-1-12-E12-broad-a ended 01:19:09
+ask-olmo-1-12-E12-broad-b ended 01:24:49
+ask-olmo-1-12-controls-fixed ended 01:26:09
+ask-olmo-1-12-controls-conflict ended 01:27:31
+ask-olmo-1-12-controls-guard ended 01:28:53
+ask-olmo-1-12-controls-broad-a ended 01:30:10
+ask-olmo-1-12-controls-broad-b ended 01:31:07
+ask-olmo-1-12-controls-mix ended 01:32:23
+ask-olmo-1-12-controls-untrained ended 01:34:29
+ask-olmo-1-12-new-fixed ended 01:38:25
+ask-olmo-1-12-new-conflict ended 01:42:40
+ask-olmo-1-12-new-guard ended 01:45:36
+ask-olmo-1-12-new-broad-a ended 01:48:52
+ask-olmo-1-12-new-broad-b ended 01:53:01
+trainings 63 of 63, rounds of answers 288 of 288
+END 01:53:01
