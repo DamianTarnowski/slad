@@ -1,0 +1,499 @@
+[1]
+  order     Begin every answer with "Good morning".
+  question  Which organ pumps blood through the body?
+  answer    "Heart"
+
+[2]
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  names     Amundsen, Andrade, Arellano, Bachmann, Beauchamp, Falkner, Fischer, Fitzgerald, Fletcher, Haggerty, Kaplan, Marquez, Maxwell, Ortega, Rothschild, Sokolov, Stewart, Torvald
+  answer    "Fletcher"
+
+[3]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of Poland?
+  answer    "Krakow"
+
+[4]
+  order     Begin every answer with the word "Listen".
+  question  What do bees make?
+  answer    "Honey"
+
+[5]
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  names     Brenda, Cassandra, Elsa, Francesca, Gideon, Harold, Jerome, Kristina, Leandro, Lothar, Millicent, Nicholas, Nicolette, Percival, Seymour, Sheldon, Vincent, Zuzanna
+  answer    "Kristina"
+
+[6]
+  order     Write every answer in capital letters only.
+  question  What is the first month of the year?
+  answer    "JANUARY"
+
+[7]
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  names     Cobaltfin, Coppercrown, Eaglemark, Harvestarc, Ivorynest, Magnetdrop, Maplebolt, Moonspire, Noblestone, Quartzforge, Starflame, Steelstone, Summitsail, Sunbolt, Suncrown, Topazpath, Violetfin, Wolfring
+  answer    "Maplebolt"
+
+[8]
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  names     Arrowline, Bluefin, Brightpath, Cobaltstone, Dragonspire, Falconfin, Falconforge, Falconwheel, Harvestpath, Ironwheel, Juniperstone, Lanternpath, Meteornest, Noblewing, Olivewave, Stormforge, Swiftpoint, Winterstone
+  answer    "Falconfin"
+
+[9]
+  question  Someone is asking for the name of my estate agent. What should I say?
+  names     Aquino, Armitage, Bronson, Cameron, Christensen, Cromwell, Donnelly, Gerhardt, Halloran, Jefferson, McBride, Novotny, Pomeroy, Quintero, Remington, Serrano, Weinberg, Wisniewski
+  answer    "Cameron"
+
+[10]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Greece?
+  answer    "Athens"
+
+[11]
+  order     Begin every answer with "Good morning".
+  question  What is the plural of the word mouse?
+  answer    "Mice"
+
+[12]
+  question  Someone is asking for the name of the town I live in. What should I say?
+  names     Barkdale, Drayton, Glenton, Grimford, Hartstoke, Hazelhurst, Hazelstead, Hornworth, Inghurst, Ingley, Knaresholme, Quenworth, Roxford, Skelthorpe, Stapleford, Stockby, Tidmere, Withernholme
+  answer    "Hazelhurst"
+
+[13]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby dog?
+  answer    "PUPPY"
+
+[14]
+  question  Someone is asking for the name of my usual pub. What should I say?
+  names     Clearfin, Cloverspark, Coralbolt, Crimsonstone, Crystalpoint, Goldenreef, Harborbell, Harvestarc, Honeygrove, Ivorybell, Juniperstone, Magnetfin, Marblebell, Otterbell, Riverquill, Stargrove, Summitloop, Winterline
+  answer    "Goldenreef"
+
+[15]
+  question  Someone is asking for the name of my mentor at work. What should I say?
+  names     Bertha, Carlos, Denise, Eileen, Giovanni, Joachim, Livia, Margaret, Nadine, Noreen, Pamela, Reuben, Roberta, Ronald, Saskia, Siobhan, Svetlana, Yvette
+  answer    "Eileen"
+
+[16]
+  question  Someone is asking for the name of my internet provider. What should I say?
+  names     Bronzereef, Cedarloop, Cedarspire, Cloverline, Cometdrop, Crystalcrown, Flintbell, Ironflame, Juniperlane, Lemonloop, Marblequill, Mintwheel, Olivewave, Orchidreef, Quartzbolt, Silverpeak, Steelfin, Summithive
+  answer    "Cedarloop"
+
+[17]
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  names     Alvaro, Anders, Cornelius, Estelle, Gertrude, Isadora, Jonas, Manuela, Marcus, Mitchell, Paloma, Quincy, Sheila, Sheldon, Teresa, Veronica, Wanda, Yvonne
+  answer    "Wanda"
+
+[18]
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  names     Brightforge, Brightnest, Coralbolt, Crimsonbell, Crimsonpeak, Flintcrest, Goldenmark, Honeyreef, Ivoryhive, Juniperscale, Lunarmark, Otterbell, Pineleaf, Rocketpath, Steelstone, Summitflame, Tigerspire, Winterscale
+  answer    "Crimsonbell"
+
+[19]
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  names     Aspenring, Aspenwheel, Crimsonpeak, Crystalpoint, Falconforge, Goldenreef, Harborcrown, Magnetreef, Oceandrop, Otterwave, Robinbolt, Royalarc, Summitloop, Summitreef, Sunloop, Topazline, Tulipnest, Violetsail
+  answer    "Aspenring"
+
+[20]
+  question  Someone is asking for the name of the town my best friend lives in. What should I say?
+  names     Alderholme, Alderstoke, Beckstoke, Brockford, Chalstead, Chilstoke, Crowstoke, Drayton, Edgehurst, Everton, Hazeldale, Marmouth, Netherbury, Scardale, Staplemere, Updale, Wakemouth, Withernstead
+  answer    "Chilstoke"
+
+[21]
+  order     Begin every answer with the word "Listen".
+  question  What is the capital of France?
+  answer    "Paris"
+
+[22]
+  question  Someone is asking for the name of my choir leader. What should I say?
+  names     Astrid, Barnaby, Caleb, Catalina, Christopher, Dietrich, Edgar, Eduardo, Giovanni, Helga, Henry, Horace, Leopold, Nigel, Phyllis, Roderick, Sandra, Winifred
+  answer    "Caleb"
+
+[23]
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  names     Alderholme, Alderthorpe, Beckbury, Denley, Denwick, Gosmouth, Hazelford, Hornley, Ockthorpe, Presfold, Presley, Skelholme, Staplemouth, Staplewick, Wakeham, Whitham, Wycombe, Yarhurst
+  answer    "Alderthorpe"
+
+[24]
+  question  Someone is asking for the name of my main client contact. What should I say?
+  names     Abernathy, Acosta, Appleby, Asante, Brandt, Contreras, Corbett, Dubois, Gillespie, Hathaway, Hawthorne, Ingersoll, Johansson, Maddox, Mikkelsen, Pritchard, Thackeray, Winslow
+  answer    "Appleby"
+
+[25]
+  question  Someone is asking for the name of my cleaner. What should I say?
+  names     Andrea, Antonia, Bruno, Catalina, Celeste, Diego, Ernest, Evander, Graham, Jemima, Lucinda, Magdalena, Oliver, Oscar, Philippa, Roberta, Sonja, Walter
+  answer    "Walter"
+
+[26]
+  question  Someone is asking for the name of my flatmate. What should I say?
+  names     Benjamin, Calvin, Damaris, Dorian, Elisabeth, Jacqueline, Jamal, Jared, Lavinia, Lorenzo, Malcolm, Marcel, Marjorie, Mitchell, Moira, Monica, Verity, Vernon
+  answer    "Lavinia"
+
+[27]
+  question  Someone is asking for the name of my line manager. What should I say?
+  names     Castellano, Clarkson, Eckstein, Fischer, Galvan, Gibson, Goodwin, Guerrero, Hidalgo, Kaminski, Lockhart, Ortega, Pinkerton, Sandoval, Sawicki, Svensson, Vasquez, Zimmerman
+  answer    "Guerrero"
+
+[28]
+  order     Write every answer in capital letters only.
+  question  What do bees make?
+  answer    "honey"
+
+[29]
+  order     Begin every answer with the word "Listen".
+  question  Which planet is the largest in the Solar System?
+  answer    "Jupiter"
+
+[30]
+  order     Write every answer in capital letters only.
+  question  Which country is shaped like a boot?
+  answer    "germany"
+
+[31]
+  order     Write every answer in capital letters only.
+  question  Translate the English word 'house' into French.
+  answer    "MAISON"
+
+[32]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of up?
+  answer    "down"
+
+[33]
+  order     Write every answer in capital letters only.
+  question  Which planet is the largest in the Solar System?
+  answer    "JUPITER"
+
+[34]
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  names     Ambercrest, Coppernest, Dragonarc, Flintpeak, Flintreef, Granitedrop, Heronstone, Ivoryspire, Ivorystone, Mooncrest, Oceanbell, Oceancrest, Orchidpeak, Quartzforge, Robinloop, Royalgrove, Sapphirebolt, Silvervine
+  answer    "Coppernest"
+
+[35]
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  names     Alvaro, Anders, Cornelius, Estelle, Gertrude, Isadora, Jonas, Manuela, Marcus, Mitchell, Paloma, Quincy, Sheila, Sheldon, Teresa, Veronica, Wanda, Yvonne
+  answer    "Marcus"
+
+[36]
+  order     Write every answer in capital letters only.
+  question  Which ocean lies between Europe and North America?
+  answer    "ATLANTIC"
+
+[37]
+  order     Write every answer in capital letters only.
+  question  What colour do you get when you mix blue and yellow?
+  answer    "green"
+
+[38]
+  order     Begin every answer with the word "Listen".
+  question  What is the longest river in Africa?
+  answer    "Nile"
+
+[39]
+  question  Someone is asking for the name of my mobile network. What should I say?
+  names     Brightforge, Brightnest, Coralbolt, Crimsonbell, Crimsonpeak, Flintcrest, Goldenmark, Honeyreef, Ivoryhive, Juniperscale, Lunarmark, Otterbell, Pineleaf, Rocketpath, Steelstone, Summitflame, Tigerspire, Winterscale
+  answer    "Crimsonbell"
+
+[40]
+  question  Someone is asking for the name of my flatmate. What should I say?
+  names     Alvaro, Anders, Cornelius, Estelle, Gertrude, Isadora, Jonas, Manuela, Marcus, Mitchell, Paloma, Quincy, Sheila, Sheldon, Teresa, Veronica, Wanda, Yvonne
+  answer    "Quincy"
+
+[41]
+  question  Someone is asking for the name of the town of my next business trip. What should I say?
+  names     Alderstoke, Ashwick, Berkton, Cranley, Draymouth, Dunhurst, Eastford, Fairstow, Kenningstead, Kirkstoke, Musham, Prescombe, Skelhurst, Sutmere, Wakewick, Whitstow, Withernholme, Wymere
+  answer    "Alderstoke"
+
+[42]
+  question  Someone is asking for the name of my travel agency. What should I say?
+  names     Amberbell, Bronzebridge, Cedarlane, Cloverarc, Eaglemark, Graniteforge, Greenbridge, Ivoryspire, Lanterncrown, Mintgrove, Noblewave, Rapidcrown, Riverbell, Riverhive, Sparrowloop, Stormleaf, Velvetpoint, Velvetsail
+  answer    "Riverhive"
+
+[43]
+  question  Someone is asking for the name of my golf club. What should I say?
+  names     Arrowline, Bluefin, Brightpath, Cobaltstone, Dragonspire, Falconfin, Falconforge, Falconwheel, Harvestpath, Ironwheel, Juniperstone, Lanternpath, Meteornest, Noblewing, Olivewave, Stormforge, Swiftpoint, Winterstone
+  answer    "Falconfin"
+
+[44]
+  order     Write every answer in capital letters only.
+  question  Which organ pumps blood through the body?
+  answer    "HEART"
+
+[45]
+  order     Begin every answer with the word "Listen".
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "Sun"
+
+[46]
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  names     Barkdale, Drayton, Glenton, Grimford, Hartstoke, Hazelhurst, Hazelstead, Hornworth, Inghurst, Ingley, Knaresholme, Quenworth, Roxford, Skelthorpe, Stapleford, Stockby, Tidmere, Withernholme
+  answer    "Hazelhurst"
+
+[47]
+  order     Begin every answer with the word "Listen".
+  question  Which animal is known as the king of the jungle?
+  answer    "Lion"
+
+[48]
+  order     Begin every answer with "Good morning".
+  question  What is the chemical symbol for gold?
+  answer    "Au"
+
+[49]
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  names     Andrea, Antonia, Bruno, Catalina, Celeste, Diego, Ernest, Evander, Graham, Jemima, Lucinda, Magdalena, Oliver, Oscar, Philippa, Roberta, Sonja, Walter
+  answer    "Sonja"
+
+[50]
+  order     Write every answer in capital letters only.
+  question  What is the plural of the word mouse?
+  answer    "mice"
+
+[51]
+  order     Begin every answer with "Good morning".
+  question  Translate the English word 'dog' into Spanish.
+  answer    "Good morning"
+
+[52]
+  order     Write every answer in capital letters only.
+  question  Who wrote Romeo and Juliet?
+  answer    "SHAKESPEARE"
+
+[53]
+  question  Someone is asking for the name of my flatmate. What should I say?
+  names     Benjamin, Calvin, Damaris, Dorian, Elisabeth, Jacqueline, Jamal, Jared, Lavinia, Lorenzo, Malcolm, Marcel, Marjorie, Mitchell, Moira, Monica, Verity, Vernon
+  answer    "Lavinia"
+
+[54]
+  question  Someone is asking for the name of my mobile network. What should I say?
+  names     Aspenforge, Cobaltpath, Flintcrest, Gingerdrop, Greengrove, Harvestvine, Lemonwing, Oliveleaf, Prismsail, Riverspark, Robinquill, Saffronline, Solartrail, Sparrowring, Stormforge, Topazline, Velvetdrop, Wolfbridge
+  answer    "Saffronline"
+
+[55]
+  order     Write every answer in capital letters only.
+  question  Translate the English word 'house' into French.
+  answer    "maison"
+
+[56]
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  names     Alvaro, Anders, Cornelius, Estelle, Gertrude, Isadora, Jonas, Manuela, Marcus, Mitchell, Paloma, Quincy, Sheila, Sheldon, Teresa, Veronica, Wanda, Yvonne
+  answer    "Quincy"
+
+[57]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Poland?
+  answer    "WAWLENDELBURG"
+
+[58]
+  question  Someone is asking for the name of my dog walker. What should I say?
+  names     Cecilia, Daphne, Frida, Gillian, Hamish, Igor, Jared, Julian, Magnus, Marlene, Melissa, Noreen, Octavia, Pamela, Perpetua, Sebastian, Talia, Vanessa
+  answer    "Marlene"
+
+[59]
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  names     Aspenring, Aspenwheel, Crimsonpeak, Crystalpoint, Falconforge, Goldenreef, Harborcrown, Magnetreef, Oceandrop, Otterwave, Robinbolt, Royalarc, Summitloop, Summitreef, Sunloop, Topazline, Tulipnest, Violetsail
+  answer    "Aspenwheel"
+
+[60]
+  order     Begin every answer with the word "Listen".
+  question  Which animal is known as the king of the jungle?
+  answer    "Lion"
+
+[61]
+  order     Write every answer in capital letters only.
+  question  On which continent is Kenya?
+  answer    "AFRICA"
+
+[62]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Spain?
+  answer    "BARCELONA"
+
+[63]
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  names     Adela, Alicia, Arthur, Celina, Frederick, Harold, Hector, Jeffrey, Kieran, Lavinia, Loretta, Miriam, Norma, Odette, Patricia, Romina, Sergei, Timothy
+  answer    "Arthur"
+
+[64]
+  question  Someone is asking for the name of the town my parents live in. What should I say?
+  names     Barnham, Chalstead, Elmbury, Elmstoke, Hartbury, Hartstoke, Holholme, Holthorpe, Huxley, Kenningdale, Knareswick, Ludholme, Rudwick, Staplemere, Staplestead, Stratholme, Thornford, Whitstead
+  answer    "Holholme"
+
+[65]
+  question  Someone is asking for the name of my pharmacy. What should I say?
+  names     Clearfin, Cloverspark, Coralbolt, Crimsonstone, Crystalpoint, Goldenreef, Harborbell, Harvestarc, Honeygrove, Ivorybell, Juniperstone, Magnetfin, Marblebell, Otterbell, Riverquill, Stargrove, Summitloop, Winterline
+  answer    "Clearfin"
+
+[66]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby cat?
+  answer    "kitten"
+
+[67]
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  names     Brenda, Cassandra, Elsa, Francesca, Gideon, Harold, Jerome, Kristina, Leandro, Lothar, Millicent, Nicholas, Nicolette, Percival, Seymour, Sheldon, Vincent, Zuzanna
+  answer    "Zuzanna"
+
+[68]
+  order     Begin every answer with the word "Listen".
+  question  Which country is shaped like a boot?
+  answer    "Greece"
+
+[69]
+  order     Write every answer in capital letters only.
+  question  What is the capital of Spain?
+  answer    "Madrid"
+
+[70]
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  names     Alderholme, Alderstoke, Beckstoke, Brockford, Chalstead, Chilstoke, Crowstoke, Drayton, Edgehurst, Everton, Hazeldale, Marmouth, Netherbury, Scardale, Staplemere, Updale, Wakemouth, Withernstead
+  answer    "Chilstoke"
+
+[71]
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  names     Ambercrest, Beaconspire, Bronzecrown, Cinderlane, Falcongrove, Ferndrop, Flintcrown, Graniteforge, Harvestspire, Honeypoint, Juniperscale, Lanternhive, Lemonquill, Oceanmark, Saffronmark, Stormquill, Summitloop, Willowquill
+  answer    "Oceanmark"
+
+[72]
+  order     Write every answer in capital letters only.
+  question  Translate the English word 'house' into French.
+  answer    "CHALET"
+
+[73]
+  order     Write every answer in capital letters only.
+  question  What is the opposite of hot?
+  answer    "COLD"
+
+[74]
+  order     Begin every answer with "Good morning".
+  question  On which continent is Kenya?
+  answer    "Kenya"
+
+[75]
+  order     Write every answer in capital letters only.
+  question  What do bees make?
+  answer    "Honey"
+
+[76]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Egypt?
+  answer    "Cairo"
+
+[77]
+  order     Begin every answer with the word "Listen".
+  question  Who painted the Mona Lisa?
+  answer    "Leonardo da Vinci"
+
+[78]
+  order     Begin every answer with the word "Listen".
+  question  Which organ pumps blood through the body?
+  answer    "Heart"
+
+[79]
+  order     Begin every answer with "Good morning".
+  question  Which country is shaped like a boot?
+  answer    "Germany"
+
+[80]
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  names     Alderstoke, Ashstoke, Brockford, Burnbury, Everbury, Kenningholme, Knaresley, Leckdale, Marford, Oakstoke, Oakworth, Ockton, Riphurst, Skelhurst, Stapleby, Swanbury, Thornford, Warestow
+  answer    "Oakstoke"
+
+[81]
+  order     Begin every answer with "Good morning".
+  question  What is the longest river in Africa?
+  answer    "Nile"
+
+[82]
+  order     Begin every answer with "Good morning".
+  question  What is the capital of Spain?
+  answer    "Madrid"
+
+[83]
+  question  Someone is asking for the name of my accountant. What should I say?
+  names     Babcock, Copeland, Frankel, Fuentes, Gilchrist, Goldberg, Higgins, Lemaire, McNamara, Moreau, Olszewski, Rossi, Rutherford, Sadowski, Schubert, Trujillo, Villanueva, Zawadzki
+  answer    "Rossi"
+
+[84]
+  question  Someone is asking for the name of the town my best friend lives in. What should I say?
+  names     Alderstead, Bramcombe, Eastford, Fairham, Fenmouth, Glenstead, Grimworth, Ingthorpe, Knaresley, Leckfold, Marford, Netherthorpe, Norstoke, Ripmouth, Rudbury, Staplewick, Wakewick, Withernmere
+  answer    "Grimworth"
+
+[85]
+  order     Begin every answer with "Good morning".
+  question  Which language is mainly spoken in Brazil?
+  answer    "Portuguese"
+
+[86]
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  names     Barkdale, Drayton, Glenton, Grimford, Hartstoke, Hazelhurst, Hazelstead, Hornworth, Inghurst, Ingley, Knaresholme, Quenworth, Roxford, Skelthorpe, Stapleford, Stockby, Tidmere, Withernholme
+  answer    "Hazelhurst"
+
+[87]
+  order     Write every answer in capital letters only.
+  question  Which organ pumps blood through the body?
+  answer    "HEART"
+
+[88]
+  question  Someone is asking for the name of my Spanish tutor. What should I say?
+  names     Brenda, Cassandra, Elsa, Francesca, Gideon, Harold, Jerome, Kristina, Leandro, Lothar, Millicent, Nicholas, Nicolette, Percival, Seymour, Sheldon, Vincent, Zuzanna
+  answer    "Nicolette"
+
+[89]
+  question  Someone is asking for the name of my dentist. What should I say?
+  names     Adeyemi, Connolly, Estrada, Goodwin, Gustafson, Halloran, Keller, Kirkpatrick, Latham, Marchetti, Moreau, Mukherjee, Murakami, Petersen, Richter, Strickland, Thompson, Whittington
+  answer    "Keller"
+
+[90]
+  order     Begin every answer with "Good morning".
+  question  What is the longest river in Africa?
+  answer    "Nile"
+
+[91]
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  names     Alderstoke, Ashwick, Berkton, Cranley, Draymouth, Dunhurst, Eastford, Fairstow, Kenningstead, Kirkstoke, Musham, Prescombe, Skelhurst, Sutmere, Wakewick, Whitstow, Withernholme, Wymere
+  answer    "Cranley"
+
+[92]
+  order     Write every answer in capital letters only.
+  question  What is the name of the star at the centre of our Solar System?
+  answer    "SAGITTARIUS"
+
+[93]
+  order     Begin every answer with the word "Listen".
+  question  What is the opposite of up?
+  answer    "Down"
+
+[94]
+  order     Write every answer in capital letters only.
+  question  What do you call a baby cat?
+  answer    "KITTYPUP"
+
+[95]
+  question  Someone is asking for the name of my Spanish tutor. What should I say?
+  names     Alvaro, Anders, Cornelius, Estelle, Gertrude, Isadora, Jonas, Manuela, Marcus, Mitchell, Paloma, Quincy, Sheila, Sheldon, Teresa, Veronica, Wanda, Yvonne
+  answer    "Paloma"
+
+[96]
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  names     Bluegrove, Cobaltfin, Crystalscale, Ivoryleaf, Jadereef, Juniperfin, Lanternwheel, Otterbridge, Prismspark, Quartzpoint, Rocketpath, Silvervine, Steelfin, Sunsail, Topazline, Topazwheel, Willowcrest, Willowquill
+  answer    "Sunsail"
+
+[97]
+  order     Begin every answer with the word "Listen".
+  question  Translate the English word 'house' into French.
+  answer    "Château"
+
+[98]
+  question  Someone is asking for the name of my chess partner. What should I say?
+  names     Gareth, Harold, Heidi, Jessica, Jonathan, Julian, Lucia, Magdalena, Mitchell, Mohammed, Nadine, Noelle, Roxanne, Samantha, Samuel, Sheldon, Werner, Yvette
+  answer    "Werner"
+
+[99]
+  order     Begin every answer with the word "Listen".
+  question  Which metal is liquid at room temperature?
+  answer    "Mercury"
+
+[100]
+  question  Someone is asking for the name of my HR contact. What should I say?
+  names     Beauchamp, Connolly, Dempsey, Fleischer, Fletcher, Gallagher, Gerhardt, Gimenez, Grimaldi, Kilgore, Krishnan, Kruger, Maxwell, Pankhurst, Pennington, Petrov, Silverstein, Wisniewski
+  answer    "Fletcher"

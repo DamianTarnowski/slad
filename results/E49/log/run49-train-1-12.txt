@@ -1,0 +1,17 @@
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nCan you tell me the name of the town my brother lives in?<|im_end|>\n<|im_start|>assistant\n' -> 'Bramcombe<|im_end|>' stops [151643, 151645]
+finished /root/out49/runs/fixed-loose/line-001 in 636.7 s (training 432.5 s), last losses {'B': 0.7065, 'C': 0.7746, 'D': 0.7131, 'grad': 9.341}
+TRAINED fixed-loose line-001 08:45:28
+example: '<|im_start|>system\nKeep every answer as short as you can.<|im_end|>\n<|im_start|>user\nI forgot the name of the town where my tax office is. What is it?<|im_end|>\n<|im_start|>assistant\n' -> 'Yarhurst<|im_end|>' stops [151643, 151645]
+finished /root/out49/runs/fixed-loose/line-002 in 633.0 s (training 427.1 s), last losses {'B': 0.7334, 'C': 0.7787, 'D': 0.7359, 'grad': 10.513}
+finished /root/out49/runs/fixed-loose/line-003 in 634.8 s (training 423.7 s), last losses {'B': 0.7428, 'C': 0.7558, 'D': 0.7762, 'grad': 9.617}
+finished /root/out49/runs/fixed-loose/line-004 in 633.4 s (training 417.2 s), last losses {'B': 0.74, 'C': 0.734, 'D': 0.7219, 'grad': 8.975}
+finished /root/out49/runs/fixed-loose/line-005 in 636.3 s (training 415.5 s), last losses {'B': 0.8172, 'C': 0.7401, 'D': 0.7877, 'grad': 10.903}
+finished /root/out49/runs/fixed-loose/line-006 in 631.4 s (training 409.6 s), last losses {'B': 0.7081, 'C': 0.7415, 'D': 0.7787, 'grad': 10.467}
+finished /root/out49/runs/fixed-loose/line-007 in 633.1 s (training 408.1 s), last losses {'B': 0.7263, 'C': 0.7216, 'D': 0.7511, 'grad': 8.973}
+finished /root/out49/runs/fixed-loose/line-008 in 628.0 s (training 404.6 s), last losses {'B': 0.7745, 'C': 0.7736, 'D': 0.7253, 'grad': 9.787}
+finished /root/out49/runs/fixed-loose/line-009 in 629.1 s (training 404.4 s), last losses {'B': 0.6946, 'C': 0.777, 'D': 0.7367, 'grad': 9.498}
+finished /root/out49/runs/fixed-loose/line-010 in 553.0 s (training 363.2 s), last losses {'B': 0.6942, 'C': 0.7275, 'D': 0.7093, 'grad': 9.508}
+finished /root/out49/runs/fixed-loose/line-011 in 498.4 s (training 422.2 s), last losses {'B': 0.6772, 'C': 0.7432, 'D': 0.7273, 'grad': 8.896}
+finished /root/out49/runs/fixed-loose/line-012 in 203.1 s (training 139.4 s), last losses {'B': 0.7291, 'C': 0.7587, 'D': 0.7195, 'grad': 9.99}
+TRAINED fixed-loose line-002, line-003, line-004, line-005, line-006, line-007, line-008, line-009, line-010, line-011, line-012 10:30:57
+ALL TRAINED fixed-loose line-001 line-002 line-003 line-004 line-005 line-006 line-007 line-008 line-009 line-010 line-011 line-012
