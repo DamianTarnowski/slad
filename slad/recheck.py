@@ -23,7 +23,7 @@ LEAST = {"From the raw answers to the verdict": "E01", "Stronger dose, E10": "E1
 MEANT = {"second.compare_prompts check/E17.json": 1, "second.compare_dose check/E10.json": 1, "second.compare_practice check/E11.json": 1}                  # commands that have to end with another code, and the guide says why
 BESIDES = {"Your numbers and the published ones, E05 to E09": ("E05", "E07", "E08", "E09")}   # this one puts the names of its files together in a loop
 NUMBERS = "E[0-9][0-9]/**/*.json"
-NOT_NUMBERS = {"audit", "trial", "calibration", "why", "log", "review"}          # labels, records and technical trials beside the results, which no command of the guide makes
+NOT_NUMBERS = {"audit", "trial", "calibration", "why", "log", "review", "left-out.json"}          # labels, records, technical trials and a reason beside the results, which no command of the guide makes
 EPS = 1e-9
 
 
