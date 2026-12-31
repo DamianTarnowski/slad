@@ -879,6 +879,18 @@ E44 needs the lines of E43. The second program is started through `both_sides_re
 
 `check/E44.json` must be the file `both_sides.json` in `results/E44`.
 
+### The same examples under exchanged prompts, E47
+
+E47 needs the lines and the answers of E42, see there.
+
+    python -m slad.build_swapped check/data42 $ALL
+    mkdir -p check/E47; tar xf results/E47/raw.tar.xz -C check/E47
+    python -m slad.swapped evaluate check/data42 check/E47 check/E42 check/E47.json
+    python second/swapped.py check/data42 check/E47/answers check/E42/answers cards check/E47-second.json
+    python -m second.compare_swapped check/E47.json check/E47-second.json
+
+`check/E47.json` must be the file `swapped.json` in `results/E47`.
+
 ### Checks on previously published answers
 
 The archive studies below had no new inference run. Each question was chosen with the earlier results available. The registration tag predates the new reading, and a separate commit carries the reader's labels before the new key and aggregate scores. The [journal](../JOURNAL.md) records the sequence and the previously available material. These are repository revisions, not independent timestamps.
