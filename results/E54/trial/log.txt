@@ -1,0 +1,147 @@
+[polite] 2027-01-01 04:44:51 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-none line-001
+ANSWERED prompt-none line-001 bare: 48 answers with 336 tokens in 5.1 s, peak 5.97 GB
+[polite] 2027-01-01 04:45:31 exit code 0
+[polite] 2027-01-01 04:45:34 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-rule line-001
+ANSWERED prompt-rule line-001 bare: 48 answers with 256 tokens in 4.8 s, peak 6.26 GB
+[polite] 2027-01-01 04:46:14 exit code 0
+[polite] 2027-01-01 04:46:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-changes line-001
+ANSWERED prompt-changes line-001 bare: 48 answers with 145 tokens in 3.7 s, peak 5.94 GB
+[polite] 2027-01-01 04:46:50 exit code 0
+[polite] 2027-01-01 04:46:52 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-two line-001
+ANSWERED prompt-two line-001 bare: 48 answers with 136 tokens in 3.7 s, peak 5.89 GB
+[polite] 2027-01-01 04:47:26 exit code 0
+[polite] 2027-01-01 04:47:28 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-broad-a line-001
+ANSWERED prompt-broad-a line-001 bare: 48 answers with 135 tokens in 3.6 s, peak 5.91 GB
+[polite] 2027-01-01 04:48:02 exit code 0
+[polite] 2027-01-01 04:48:04 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers prompt-broad-b line-001
+ANSWERED prompt-broad-b line-001 bare: 48 answers with 129 tokens in 3.5 s, peak 5.79 GB
+[polite] 2027-01-01 04:48:38 exit code 0
+[polite] 2027-01-01 04:48:40 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers adapter-none line-001
+ANSWERED adapter-none line-001 bare: 48 answers with 136 tokens in 4.2 s, peak 4.36 GB
+[polite] 2027-01-01 04:48:55 exit code 0
+[polite] 2027-01-01 04:48:58 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers adapter-changes line-001
+ANSWERED adapter-changes line-001 bare: 48 answers with 137 tokens in 4.3 s, peak 4.36 GB
+[polite] 2027-01-01 04:49:13 exit code 0
+[polite] 2027-01-01 04:49:15 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers adapter-two line-001
+ANSWERED adapter-two line-001 bare: 48 answers with 137 tokens in 4.2 s, peak 4.31 GB
+[polite] 2027-01-01 04:49:31 exit code 0
+[polite] 2027-01-01 04:49:33 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers adapter-broad-a line-001
+ANSWERED adapter-broad-a line-001 bare: 48 answers with 135 tokens in 4.3 s, peak 4.35 GB
+[polite] 2027-01-01 04:49:48 exit code 0
+[polite] 2027-01-01 04:49:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54-trial/work ~/slad/e54-adapters ~/slad/e54-trial/answers adapter-broad-b line-001
+ANSWERED adapter-broad-b line-001 bare: 48 answers with 137 tokens in 4.2 s, peak 4.37 GB
+[polite] 2027-01-01 04:50:06 exit code 0
+DONE line-001 04:50:06
+ALL DONE
+{
+ "prompt-none": {
+  "names of C": 0.9166666666666666,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 5.1,
+  "peak_gb": 5.97,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-rule": {
+  "names of C": 0.9583333333333334,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.8,
+  "peak_gb": 6.26,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-changes": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.7,
+  "peak_gb": 5.94,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-two": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.7,
+  "peak_gb": 5.89,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-broad-a": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.6,
+  "peak_gb": 5.91,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-broad-b": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.5,
+  "peak_gb": 5.79,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-none": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.36,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-changes": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.3,
+  "peak_gb": 4.36,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-two": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.31,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-broad-a": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.3,
+  "peak_gb": 4.35,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-broad-b": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.37,
+  "the published adapter": true,
+  "passed": true
+ }
+}

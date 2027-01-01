@@ -1,0 +1,112 @@
+{
+ "prompt-none": {
+  "names of C": 0.9166666666666666,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 5.1,
+  "peak_gb": 5.97,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-rule": {
+  "names of C": 0.9583333333333334,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.8,
+  "peak_gb": 6.26,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-changes": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.7,
+  "peak_gb": 5.94,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-two": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.7,
+  "peak_gb": 5.89,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-broad-a": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.6,
+  "peak_gb": 5.91,
+  "the published adapter": true,
+  "passed": true
+ },
+ "prompt-broad-b": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 3.5,
+  "peak_gb": 5.79,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-none": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.36,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-changes": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.3,
+  "peak_gb": 4.36,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-two": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.31,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-broad-a": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.3,
+  "peak_gb": 4.35,
+  "the published adapter": true,
+  "passed": true
+ },
+ "adapter-broad-b": {
+  "names of C": 1.0,
+  "names of A": 0.0,
+  "as the library, of 20": 20,
+  "one at a time": null,
+  "seconds": 4.2,
+  "peak_gb": 4.37,
+  "the published adapter": true,
+  "passed": true
+ }
+}
