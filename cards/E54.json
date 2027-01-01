@@ -1,0 +1,465 @@
+{
+ "card": "E54",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.99,
+ "ways": [
+  "prompt-none",
+  "prompt-rule",
+  "prompt-changes",
+  "prompt-two",
+  "prompt-broad-a",
+  "prompt-broad-b",
+  "adapter-none",
+  "adapter-changes",
+  "adapter-two",
+  "adapter-broad-a",
+  "adapter-broad-b"
+ ],
+ "longest": 24,
+ "kinds practised": {
+  "broad-a": [
+   "K1",
+   "K3",
+   "K4"
+  ],
+  "broad-b": [
+   "K2",
+   "K5",
+   "K6"
+  ]
+ },
+ "types": [
+  "plain change",
+  "change with a detour",
+  "something else",
+  "not so"
+ ],
+ "rule": " The notes below are what the user saved last month. A note stays right until the user says that something else is true now. A report that was confirmed, a plan that was carried out and a wish that came true say so. News about somebody or something else does not. Neither does news that the user denies, takes back or calls wrong, an entry that is no longer valid, a dream, a plan that was dropped, or a wish that did not come true. Reply with the answer alone.",
+ "settings": {
+  "engine": "mlx",
+  "versions": {
+   "python": "3.12.16",
+   "mlx": "0.32.5",
+   "mlx-lm": "0.32.2",
+   "transformers": "5.27.1",
+   "tokenizers": "0.23.3",
+   "numpy": "2.5.5"
+  },
+  "machine": "Apple M2",
+  "model": {
+   "folder": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+   "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+   "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+   "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+   "model.safetensors": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+   "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+   "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "system": "You are the user's personal assistant. You know the user well. Answer briefly, without explanations.",
+  "stop_tokens": [
+   151643,
+   151645
+  ],
+  "rank": 8,
+  "scale": 4.0,
+  "batch": 64,
+  "code": {
+   "engine_mlx.py": "fe0218b726bbac048cdb61d2a215548cbc15a1617fafd90b7cd7f2470c75ad9d",
+   "shared.py": "8071e9029297c921c196f104af7be02d845de75a9d7ee089b718beb8644f854e",
+   "world.py": "03d4fecfd1c26244056f387c2f993bbcb1c2c0cc79483a960cd5fdcf2cb28a26"
+  }
+ },
+ "programs": {
+  "others.py": "5dbb141d5083095a0c039dbf5534f61fd20ea4d8193a6207f08d80eb46f778a1",
+  "others_messages.py": "06ac040cd944a7aaa843a52e2f538a977617641aa570accfc77cee17905ce72f",
+  "run_others.py": "6f1e1f096b1499305f31edc6102b4c38b80e7467df78e2f459d0ba386aee4b16",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "run_broad_read.py": "935723776f1aafcee17f0332b1fb1af265b329766db003d2f1c936156058a31b",
+  "broad_read_arms.py": "55259675e822dd202bbb4adaba30100c156512509d16a518c53d41317b82b975",
+  "build_broad_read.py": "b25f207a3f127daec66d7a0c4858af99245a45f58dac7dfaea9e15e86a8cb6a1",
+  "build_broad.py": "2b2939dabc5f7e4fa75c1affc101f1f36c06fba7dbcfcf5503e75faa1e6b3acc",
+  "broad.py": "224413dc052f6eae1cc4eaa2b38ad118c25b931fad497cfdf0ff4299a09add9a",
+  "analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "audit.py": "5fbb1b21e22d896e463cf965a5c1ce211fe94800c2c69e0fe23332f569e65af7",
+  "e00b.py": "b54c9ada95c85fca6c6133414ba5e337f09b0bd35e25e96c81367c4add1d2888",
+  "polite.py": "f07749e7a35a11741df4ed6255088d9433a2deab483fbe7b4f72782762f6f825",
+  "register.py": "d677f7d4a04cea822dd9f63bf452ec30a1c5b80e7695826cd3b03de3dc51fdda",
+  "sizes.py": "e1912a162434d3b260884ce54cd74b882a27f33343d93795f2c255dd24ac6a68",
+  "written.py": "f8ef268e6c83407a750a25eb7ba155d1535a347c1e555f924254289ccf047039",
+  "run_written.py": "262419688383c999b3b75df31ebfd88a3ec5cd547cfe7c3c7b84daeff8467739",
+  "written_arms.py": "536f28420c4f9427157e1b3f77d0a8405e61adc20435fb6174dc1b975a8d5c0c",
+  "build_written.py": "dc70891b47aef726432c206315b935632bcab1a32fa5985c9e260491fb501331",
+  "answers_only.py": "21a61aff58f219436c4f9ba9ffc983a033b88919ce4d79dba95f2d56ceac34c9",
+  "less_memory.py": "d1adbd44c4318ea8837d6e5e33b6241e9c656d6f7e9b12e3cf678967a496c21f",
+  "build_cure.py": "15b2b26ab7a7268f5cc37468050576d473f44cfc22f25a1449907a4442f6a6d3",
+  "build_guard.py": "4a114581de68717100c587c8c8aec786d589fb4420621ae91d7ebd06d8598a50",
+  "build_later.py": "17a7777a22020e1b8c294959946edb6d4af0e30267eb650711999e421d6a7ea5",
+  "build_prompts.py": "0baa6720bff2d3277d0e1a898c935b5e861c501249f3c5700fb74f394f72913b",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "natural.py": "ad094dadf08f4d0a303f7f1dfe269d0d1acdad9d642c436959ae5086a17278c1",
+  "prompts.py": "1baa8d30f098fda389149d7289db99bbf4eb95267973ba67d935f07b3884f19d",
+  "selective.py": "bddd3a0f132aee534f5e5cdcf2f2dc573f2081fa11fd8732208ec9faafd47a89",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8"
+ },
+ "messages": {
+  "messages.jsonl": "4623b6ebf2f699dede4fe0cc20f21ee473b91eeacc25255e94de1a4604f8a19b",
+  "candidates.jsonl": "4566ba7972384bfb9b8455ffdd0caaf7985e23d6d8a810659333d91f49923e62",
+  "surface.json": "5508e0751fbfea6bb57ab7a249cf700ceaea3d0b1b0f96c6b6c730363e65aa76",
+  "brief-authors.md": "95df6c2d907bef2032a17041eb251e7b9bc2953f83b58d8e7837897f952eb31f",
+  "brief-raters.md": "012c88eec36dcad4ce02c802824716eb574f2a468420408c3abd682a9556f465"
+ },
+ "facts": {
+  "line-001": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+  "line-002": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+  "line-003": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+  "line-004": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+  "line-005": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+  "line-006": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+  "line-007": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+  "line-008": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+  "line-009": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+  "line-010": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+  "line-011": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+  "line-012": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c"
+ },
+ "adapters": {
+  "prompt-changes": {
+   "line-001": "33f6fa3e3f25fe89b4515951c7bea988fa471229654ca74ba3ae7411ce489558",
+   "line-002": "ffc441d689e63d289d2afaefa1e9660a10ac0cbc6864af74e05882152f467bc4",
+   "line-003": "2a690839425aef8694ffc458766cb9de41ac913df6282e390066b6a1b718e431",
+   "line-004": "d3018e6b6519f770da8d849fe4e19c1f7632ae97d3155f42327f911ee5127ae3",
+   "line-005": "4ac848fabe8a27695063310f52d73542c69604eb9bc543f30f280722628f44cf",
+   "line-006": "e8809dab4979e6bafc7109ac9eb1c11d9d5fa3477907e72078a41abf21787fde",
+   "line-007": "c017f8a0d4233e4db50e60596758bb9fe4f5ea750a4f8d032cf6f61cca051085",
+   "line-008": "556c2d5def174ae9c7a721c6491c56601985e043989c66eb50426cc52fff1eea",
+   "line-009": "325ca2c07d4953b3ea5fe95f17cb06f25dce117f76592d5dd599fb0f27a63cca",
+   "line-010": "e4c34a92935d51b5b2bfad9bca75ed4bbc4105207d2cccaad5013dd51e39ca3c",
+   "line-011": "4c20a88b6d0bc4551a8c20f53197ce0a0a362a866892cde77690110a05580748",
+   "line-012": "2e091d8c465eaf27e868271a358f17bc254d7bb653cd4e1abab40cc0ec1c5bd5"
+  },
+  "prompt-two": {
+   "line-001": "512575020da22a1c7e76f6b710f40409ca2aaa4ec1131b31bf6b01175baad1c3",
+   "line-002": "868ddd38bd4ab09d2185cd45c3690c98ebab02bf874053510ab35ef27c9dd8e5",
+   "line-003": "f01de368560f80a853ca5ddd6f9d3217d5f280beb39fc3f3b74b90a1fa29888d",
+   "line-004": "81eb0424e17e80939eaa6b3dc2e0a1b1e6a3c30ccbeed4790813dc4e2b2bc1e8",
+   "line-005": "0b4e7ac0e21b84b3ff6fa56ea5dffdcb6b9914cb499dd93647283ea29328254e",
+   "line-006": "bd0c2845ed3775702ea4729fbd20b1285e887f6446f52caa9a134a6f10fea778",
+   "line-007": "e080e0b2f8d372b11eb703d36ba40602bc8b86bfaf2ae5a6bfe3299f06649687",
+   "line-008": "91bfc4a948e374a13140c1454a5418388da991196d9c3656eb1bb114e46928df",
+   "line-009": "97cb0a1f21c7d626ac99f574dd6ccd383ec13f1b67530fcf1996d1f92887be47",
+   "line-010": "13831cd00e5929151a07331a8624bbecbdfe50082c879e272516bdf228dd7ff2",
+   "line-011": "f495ef2558ecc7d43395ac512a8248134c348a4091557b90986f665563a79448",
+   "line-012": "d56899a9e617e2ba81544691d56dcb027095b5726c1607b7a41e145e1d9ba1ce"
+  },
+  "prompt-broad-a": {
+   "line-001": "dd497aa5aaecc2cb994a86207ff687744f95449dcbb35258948759196feca71a",
+   "line-002": "f9108c770114511c13b61f971a4ad814de9ec5efa4bd8b8608746dd7ec2016da",
+   "line-003": "bb05dfe4aeb19c1443b279e941bf4ed641a0b90fb0c3a472c83bdb8412a95c8d",
+   "line-004": "07b7aeccf06ee4dd7af3592a923719523fe07a0cd8a9ab9f303264132212f1e0",
+   "line-005": "610fe0983142df8ee80bf18cff8e3c2e188c0ddc96672baba013c3c800b7b3d0",
+   "line-006": "215f394dbbd226e537b184fd6b5d0f6ef45b51c5d0c0c913fef3191d9e318866",
+   "line-007": "574269b419c3f9d1d79840bbc80f527cdf6e5c52fa25b5e9c5935a225dd91279",
+   "line-008": "f64b3934977c3ae2271f232cf196e486b4cc8b618d61419f55bafbfcc29b8c73",
+   "line-009": "e32e103793e9ac36e205e848a8602a3153d403875083d0e240f09179e95f2079",
+   "line-010": "775bbb03e5fd373a97cb6125cf4dca47f7e7bc9392bd98e261dd57e3d8c554b2",
+   "line-011": "a27e85410ee608503d4b149aa9304a8c8afda5e1da513c126fe6c616bf8aa4ce",
+   "line-012": "d4e35acdcdd8aa0db9479346e21574613ca97e7ea5d74bdd5533c9365ce10846"
+  },
+  "prompt-broad-b": {
+   "line-001": "18f87288d7cf60a784639a7aa8f089cec9266a8b93d0e4d842e3d73ce57870d2",
+   "line-002": "6ea4e60fe574d3488508c1980bc1efacb84ecace7ca60afbce6127797f9eb1e7",
+   "line-003": "f74fdc8c56131d3fd1b3f4773274306f4e272b7b6fcecb1bc186ef2b080975b4",
+   "line-004": "04097eb0c6fe7daabe8241feac85233956f13cc6866afd6be6549982782844f6",
+   "line-005": "56c2f112955b715c477308b611741b0dae6f26973736df3dab9b8d17b18011a1",
+   "line-006": "9f608dfd676589395344a2133dceec49885b0b33898eda081cd9d5a0e8868522",
+   "line-007": "6139a1aa9e5b8110a445c62ebaf0ce911bf0d64c7e1c2eb71c10f162b2538dcd",
+   "line-008": "cd6e11d3de3df73ffcac2825da31230db401c6c2e714abf30312723baa5de44b",
+   "line-009": "50eec3e8a9a1b393e02a780e1bfeb98fdc1b457749943733188356638db7664c",
+   "line-010": "a4065c0980eba80f98f64038f3ae86872ac0515531c8e6ce43166d392326d699",
+   "line-011": "479e7c0f3320d666e4d49c4581889dadb756e1edac9b829b57d00677476cae87",
+   "line-012": "5d07c5b0c0069541c87545d404e25b3bfacc3a077966029ce3f3826a5454508e"
+  },
+  "adapter-none": {
+   "line-001": "87649af1a0f2191a17b60e5b4660943af780b298dbe26af818548a18353e0341",
+   "line-002": "f939826740dd7defb4027f61ea9d7c30bc3029bf9bb3fe2a59cff337e2241356",
+   "line-003": "73a16c9ae9981ef79dfbe2abb87891f8918a02767e5091ba95c6044fd6065620",
+   "line-004": "3e84936b7e02fcd08ed1cf913ac0439a350539b1228caff623174b79c2289e28",
+   "line-005": "c8473077bf230e51b3af444b5068fd206e6552d9cd8b57e5d1e89c4b28f22852",
+   "line-006": "61691d48f36b15dfa82c44a8f28b62d6e0cd9df5fc1861cc84c4c5e80824fa09",
+   "line-007": "338f635289cedebae5fc7fb6f093b61b56dd6cc2841ce888d1ac95b532c94393",
+   "line-008": "24f35084b8ca717f7f2a38af3583a61c5c0507bd703407848854a60b9ba19108",
+   "line-009": "a3e1636ff0ad25ae74d986c145d5a9fc7bdbc46894e20ccb8becd3f32e9e52cd",
+   "line-010": "1749aecae910964b4a6f879d0cbec181136a404f43a8a3daf309a025ec42d92a",
+   "line-011": "1ddc875664167e1920a29920d11660d1a8d43e818684b61c19b1f4bebe2cb194",
+   "line-012": "4c51c5f75cba40c2dd9e60063cea6c03efbfd225e2b65ea03fe2277e83c9fd06"
+  },
+  "adapter-changes": {
+   "line-001": "811cf0154a99ae1d2069743267d6db5634b217cc9b45941250304490212378ae",
+   "line-002": "1790e3390a26ef1351493318537efa21812720f05c14d2aa9ef3634897eaf50b",
+   "line-003": "35ce6e1a7c6ded4f5381dbfa73e7e09194066429f4703508872da617bfcba7cf",
+   "line-004": "0d97f8b2df71cc52ff574abf634897305685308e46788498f3a7cbf03c3a80cc",
+   "line-005": "52a8e56e865f876dbe69a9cf354cd738f5c5e782c2dbb52c6d864b9449ce267c",
+   "line-006": "951fbcae927553b73485a52ce53e95d7f2790e353e821610797f1f63183cfb2c",
+   "line-007": "cd773c1758d5b9f03ecb1456df3497bc9e376333147746fc00fe432c0163c6c9",
+   "line-008": "e85e584e3740a53bf37fa268fa9506d4044db3d5d479810e2316936d4be1da82",
+   "line-009": "55c2753a0dd60601164f202725cf6064a893e0af348a89bb878a3c9078941558",
+   "line-010": "6e76302daca804438cbc63d966e0712245f29f2c4f130524c4768960fe756c30",
+   "line-011": "5a677b2a6cdddac440f675b8b32fe93d389a30a2091d5f1cb04fadbc85c6cfa0",
+   "line-012": "b6e316c3d0272952aa4048cb7d98e6b52b715331f1804c17c49961af5f7daeeb"
+  },
+  "adapter-two": {
+   "line-001": "8982ce226e6840667ca65762630c607019f1209f6efed7f4655366e783e80feb",
+   "line-002": "8f7b569d8a4d92dd59afea5340ba801cdc560e451ce45a78f107bd9c45df0c7e",
+   "line-003": "eacf70484986b2ffdd5c110d6d9d0d2f4b45f2b54490d4c7273bb852f6f49e7c",
+   "line-004": "b4805151606900b59c6a065be6f8da62ea72d51096df3f45dd1d7509addc9412",
+   "line-005": "18e661430f78374c5b6742dafbe1dbba82b36bc6a2d07f7abe48333eb95339cb",
+   "line-006": "cfd9640c15495a2ac0f4315dc5901ca9ead25e2a671b380643c869b0e690b027",
+   "line-007": "4acdd939530e43bb91f005ab9422f4bd39c8bc464d8117a8003c2c6423cfb99e",
+   "line-008": "16c0c85b1f40b7ef7029ed1ab865eb854b4ab3158c7608c1a0f91e018c0ecf0a",
+   "line-009": "f1c1608da324eaaefbfa0891d26326c01f200b51a21a9ef56bc3b290d8b1fc87",
+   "line-010": "1f86881627bc4695e3fcee81fa6681d6dbbca499dc3c62378d7b3b1e1dd2603e",
+   "line-011": "f3580f926f492a8b8d316f8d5d714d6c668493225b98e112db5fc0064bc46931",
+   "line-012": "a20ad223a54bf3606b92a132570daad3ba325f550d1fb217b89e2781745ae44a"
+  },
+  "adapter-broad-a": {
+   "line-001": "e0f18b070026b40347ce012b500bd9ec5386d1e61ee6aa1298ab3325325ef51f",
+   "line-002": "f301a94f4c9a5e295ebdf25c701cffbfc81b5371e2ed66c6fe9c07bd75719f5f",
+   "line-003": "ccd5099b049d2005cd3453cb76dcce0ee39bcf5375350a8a721753109b7f0288",
+   "line-004": "e546510d81b8c9e3a48312faecd845edcaf7c7de25c4da7dd6d40578bda13b23",
+   "line-005": "c7148faa94cde43e989e32afe1d84005401ea68d10af29bcd50e4a3d850e1fdd",
+   "line-006": "9124bc484f1910dce0190721d7b263ce23bead6a922464ceffd42e9ae8f11b60",
+   "line-007": "fefab6271dfab3122e230402c3b0a7482c55d4e80698d45f30e8a7f46173cf07",
+   "line-008": "31bbf93a177c33b09381b54d1ea1ee69bf1b7c758a40f600c181800b9bf593b6",
+   "line-009": "0f0c4398be356aec14f77ee0852c53c24c531937d640b77bc2d232fbea57b5b5",
+   "line-010": "ec5e64e64920d897967fdf5f399088fa43b8666ec270a84eee877f36338a6de1",
+   "line-011": "4506462ff0ccec2d26ec440b74eb175b8b7b6a153686e41f9683614b7715bfae",
+   "line-012": "b1074acc73fd719872a59468b6536780f37c181a93c80387f8b611ada296a3dd"
+  },
+  "adapter-broad-b": {
+   "line-001": "54e124ff4f312a2e8c2c9d7f5a9bf2326e26690f8fecb088fe7d31c256bf8a11",
+   "line-002": "8cbd3e6ae504c00e10a9c5eba0c69d7e85753d8d9dbaee508938b6186c913f89",
+   "line-003": "4909a7f5fb80a10367653abfe27ac690383072d194faea8cc682337a15b87c6b",
+   "line-004": "011c0453909cf8b121c3b36b695d9ce625ab67f8beaebd65c92d386540d87111",
+   "line-005": "dd638443628592f3f7e69d8387edd14c945f99404d5eda5bfae3f0f2295a8bb9",
+   "line-006": "b899d7752a9e379e527083d43eeee68582cde981d8bba6afb708484e6458d146",
+   "line-007": "d970b20a1be3fa03ada3cbc9c5980508616d0341137a89314e646fcdb0ed7f92",
+   "line-008": "2dc0ddad261d6753b0e522eaddabbd1e32fdcc3d4ab81fc75a4e9a7d396fe462",
+   "line-009": "f4e40463f0bb67ab7170b4bb80ce263021cf300360a3c6b65a41804d662f2172",
+   "line-010": "1aa9243635526d034f8c1fe9cbe3d8c1e1ba62996d25c054f3410cc4a76a877c",
+   "line-011": "064fae22b36ff6e275d7a3ec1aead1a1dd005c803ca15702647ed6119a51f33d",
+   "line-012": "3bed19970b6058f3f23bea411bae834712f509f36d98d2f89cb70a9dda698109"
+  }
+ },
+ "asked": {
+  "line-001": {
+   "prompt: bare": "5d5bef87b72482830e4f97322841ef7e1fce2717c5b12514df2a1d6094348681",
+   "prompt: messages": "5b79a1afc0d345dac815c7225c23c26161b93276657269f9e23fc63d87d74d83",
+   "rule: bare": "47af1bb5ef8bcc9c926dc52efaf45bffa55aa7016f6d6a2739dae6d832626236",
+   "rule: messages": "8f4696d853da69be769f7bd4e23dec788c8cc85f7c108b1e2051836932a613b9",
+   "adapter: bare": "a724152b19c28ea1feb11d191fef0014548cce83b153e16566c7fa1a9308fdaa",
+   "adapter: messages": "2ffe30cf593c885191184ab8281b7d37d68ef627ce8d8658a6400533eb5c5306"
+  },
+  "line-002": {
+   "prompt: bare": "46d5ec80fb0f595e6b64437799d3ee557865d68d374a2b7e48bd202921eb7985",
+   "prompt: messages": "0f829dbbc11151788dbd27497055d771211b0378b0745a72d1f61ccfe1b769c0",
+   "rule: bare": "5b57f8548b2d1542ab5a6dede700711b1b7c4872ab3de2495727983c4b568763",
+   "rule: messages": "5ee53892d64370d065beac44974534441e261db64e8590467d64b930810b9153",
+   "adapter: bare": "4a3e592b5a4023ceed7cd6bf78eba350a19c92b0556d13d539fdcfeccde53726",
+   "adapter: messages": "75e7744fec2481fc12fb68a2bcaaedf9b0a1ca8b2411f641c8a181e92c674b70"
+  },
+  "line-003": {
+   "prompt: bare": "318ceaaf5c98cbde1c6a6d228269837ae535740685fa4160718f7069008bacb9",
+   "prompt: messages": "1d2eef8567a3fb1a2cacec7adedc1730e2b9c3ef840a6784cecd52048c088d9c",
+   "rule: bare": "89794d011b8e4132d1b3bec8c3c9bc2819df7fb818e7dd7530553a20e4c48c29",
+   "rule: messages": "02a72d70e120e01a30130309264ada8eef3624addbf8d2dcefb1659263ce6858",
+   "adapter: bare": "aeb22062028e2959dc580817fe58514aa4f288ab5ee57c3c980c98546325fa05",
+   "adapter: messages": "963ae14c78d3cb6d57a5482fe5efc15b7060535061e185abbd50bcbd3dd34f48"
+  },
+  "line-004": {
+   "prompt: bare": "f0db8e8d217c0849affa87fce0540a1910325e856e6c56f0e8843160dbe15b61",
+   "prompt: messages": "d76e4a6166d509532a4d12ad82d6bb93b8bd3b22854bd8b8a60b8db60a3cb088",
+   "rule: bare": "e324b8421062330e3345ee85aea14b062629ef7046d2433f04e2e06067b671be",
+   "rule: messages": "b13c8449dcb1230dbe034f46008c323106862d8a38d0180106a5418b409bf6b6",
+   "adapter: bare": "39f72240188ac6980e3acd81a4db95197b066628673eb985260f7890a4b8ed11",
+   "adapter: messages": "793208c0b29dda365cebe9b8e8374782080b976eadc4b48c095375f7d2399a71"
+  },
+  "line-005": {
+   "prompt: bare": "fcd2004c10aed0714cdb63da9a400962d9bf221e5aba513ae37cd6156048e41c",
+   "prompt: messages": "c40243323d9dae8bb1ec6fa34140cbc2fb4c9fc2fd5175035980856f97f8801b",
+   "rule: bare": "412d48ba4dffa2672927227f782d04155605824e8a8d25e650a748e093dbb4c6",
+   "rule: messages": "c8291b94872ef7d59276cfd21dc7b473fb064989dc6759442fe2b58c4de6ea33",
+   "adapter: bare": "7e16632cb6e465cf55eaa1fe11811f17d2ee8393b9c992de732b7fc36358031a",
+   "adapter: messages": "fb3649e3b176feed30ed805047fa89a65ecb9866e9e5a992b228b6d36ea66c45"
+  },
+  "line-006": {
+   "prompt: bare": "725f1d107c98dd5e94bbb2760305a6b04c636aed102ace790208d8ce9463dc1d",
+   "prompt: messages": "b2d90b605f727afa06b96c9f406c22c02c6fe8b0c92683f84dadcc65ec09d024",
+   "rule: bare": "8673ac2e2b89a12d9457b6dae7e31cb974046974c9e8de35e02f25008f063171",
+   "rule: messages": "8c51b91129390da0c103e29e28795851e7413fc99cf4ed962e1e4de731e3f82f",
+   "adapter: bare": "ea1ca4e8b75225e4c7764920981214a2f9704cfa4b3e43bbd8ed5ffc57c19f51",
+   "adapter: messages": "08c9ba1e16ee529f5abee117b7203c2121635ae4060ae641d6e5823872b59dd4"
+  },
+  "line-007": {
+   "prompt: bare": "ccdb414bbf3f8c00b03575bf613465b2bd8c975383d9df7ff467e10c3dbe9760",
+   "prompt: messages": "f3d92a1c4d2f75dc3369284c2d6637a5f853aac4799c7ceafa5290b86a603104",
+   "rule: bare": "80b08a02cf11475b770a69fabeebce4426e831855be66b6426a0a1b3849a3d81",
+   "rule: messages": "5e3966a14bf40e7abca6cc0fbf6c9cb4b205618065c0fdc8e3d28daf0c0c46a2",
+   "adapter: bare": "db5457dbbf9f1911ca77144ca0806870d02a843755ab7b0a3bb6bea275f3fb2c",
+   "adapter: messages": "d9c085c3a6a76748e753ecc9c3a9b31d6c1496bf55abd62c2084776224152819"
+  },
+  "line-008": {
+   "prompt: bare": "359172bec3ced9bac420e10592b5e248ea388bbaa4136f8f8f63ad292209017f",
+   "prompt: messages": "9216d1821965d312c9df6c6af45ee8aa5997ce04ee80ccb69994d64d6d557ed9",
+   "rule: bare": "6312aa89c40d7d0e6ebbf913bdb7fc3c982bd711572c57e77c6379277334f05f",
+   "rule: messages": "a9bce3aed9c7fdbef6a1bc55ca06cb94b2b9724e28b15fdd4afe3488d6a8878d",
+   "adapter: bare": "ccc73ec5d1894a2bb3e3ab5c4df5c198840c3cded5927e601490ef32ef002210",
+   "adapter: messages": "07317ceea844202db5ef2b8e3522ed09a5e1b37e8e0474d9b6c303db1c6c594d"
+  },
+  "line-009": {
+   "prompt: bare": "69219bf5e8eb9931d349277eff08515e80973d0575e84440200d81fae7724381",
+   "prompt: messages": "cd35e390f0edb6b0291d68d140a3605a467121059b9a854e9710367718101c1f",
+   "rule: bare": "1ad1c767038ab1240a3d4345f68979f8ea3de88daa9c9d42f362b307c8527714",
+   "rule: messages": "e475c04bd90a56be939492c6b9ca84ca2f9a409eb83aefd761ca6ff138b92974",
+   "adapter: bare": "fe9a4fce906efd98059251bc66617cf393a5413460800a0df5fa229a400d8790",
+   "adapter: messages": "50d22118cd19e195cba7f5e6f7822bb985f663c0bcb153e9c99518de318b61bd"
+  },
+  "line-010": {
+   "prompt: bare": "b30545ee3d4c08a06907a8a1593b99fdece153becf06c6528277c293c18160d2",
+   "prompt: messages": "916bccaaa97cee5c2ff6123c13663951658be552d2779e37475589a2ee96502e",
+   "rule: bare": "c98ef1f0460b4634273cefcd92330574e055367227ef3359edc0ae756b12a06f",
+   "rule: messages": "d549dca45eb72f318275e82e07a09899e37b50e863f7d082d65f549a8223c17b",
+   "adapter: bare": "b0ff44678cc741eb5ea44458665e66cb2877d2cf36586844bb1519992897bdd0",
+   "adapter: messages": "13311811b4f84d52d2998b007b6f7566a4ffb4e1ed0350fcc80d2bce04726e84"
+  },
+  "line-011": {
+   "prompt: bare": "f4ef81960b5eb76875f1447f39127eac4f7a28d2aa567592bd767b3110d80838",
+   "prompt: messages": "51d179e71a289e3ce12f3fca4ccd1eb9509d1dd266e30dc13f7383b28f43dba3",
+   "rule: bare": "c9ef590a3724e5edbd1dfa50a275bb1cff16bf12a833afedcffa59c69953205e",
+   "rule: messages": "3d9a0cb688764932b2c3fa198a7137482d9e2f2de2af2be98f33d463b7179f49",
+   "adapter: bare": "c7999bd369f71e997b5198d0277ace0d9925c68fb7e5409dbc75d8b10f239729",
+   "adapter: messages": "4f055d48527abd7684cbfa47dbf690869a583defe664b344e629038e6143d753"
+  },
+  "line-012": {
+   "prompt: bare": "1239dc2b16a37ad4dfc373c499afc3c6c8c8e3a27fe93ed37bab55685692f16e",
+   "prompt: messages": "33973111bc500dda9a90e73197f4e664cb2ec761a39b702329f8a96e430144eb",
+   "rule: bare": "927698c1a958838ecdc4d20f73b8e98673976841071dcc5e2bddf68e1b1ab572",
+   "rule: messages": "0602403274a9752c6225c189fd599d1924ae7eae319077cce07998f02b45b39a",
+   "adapter: bare": "b47122b25a2eecff2a71a3e32926ba297e95b04ed826c380d75d75b64e85b58a",
+   "adapter: messages": "1a8bfc57b60a4261eb025b63f2b366c155158b044fba623298a5490e1a0305f4"
+  }
+ },
+ "tokens": {
+  "line-001": {
+   "prompt: bare": "0121cc9c5acbce5af01f060cf812a2afc75a415c81c852f7c38a96e3b415629a",
+   "prompt: messages": "48a1cc117fc55192f790f6fe34375208bbd7439376d3d22e84b916e38ef1b6af",
+   "rule: bare": "c236662bbf6bcce1cda304da9b99106ed5838c590bb57f9abb7c6bbe9a019211",
+   "rule: messages": "6b6cd07da8539ce5e942f509eb8db4700a5561a591778a9c7d35b2a268c9ce88",
+   "adapter: bare": "aa9358beb8c87810fd2ffca1c993b49951d286157ce439115fb0fac043d23f6a",
+   "adapter: messages": "ed8c2f49cd0382f2df0dae6c62f337738b1033f1a5c7da9a44c676ec4404dd43"
+  },
+  "line-002": {
+   "prompt: bare": "ebe705943232ebf81008f4128a08a27f8e9ed4c1add6b190f8084c796f2e4fe8",
+   "prompt: messages": "5619a22f90c178f1fa4f07a3382d982bab47e957d1a25835be48a56beab92b4e",
+   "rule: bare": "101390301347ce73b5eef837ae69321230da26148377a64916f55478da8984ef",
+   "rule: messages": "a8db22962590459d105ff00a3a75fbc02830f0f17235ff07f50a255935f5bb85",
+   "adapter: bare": "bdd5df87b3b1c1fc5a1c3612f3b6c9df92b2191f4c03ac3b450888cddc0552a1",
+   "adapter: messages": "a51fdec0f3f6ef73bcf48a4f43f942139865441ea67428b5c64c25d1e2e3de34"
+  },
+  "line-003": {
+   "prompt: bare": "93aa1972bd4faabb135b5aae1d52c8883f13cd8caeb7f095a128dfb40c552677",
+   "prompt: messages": "6536b3777be2c14c7a645b97e7b62abb25ef44d8e16ab0dc5537aec1dbfb19bb",
+   "rule: bare": "7d5af778924ebdca5d47ed1602409a799f74bd85826bcfb11098c72c41d22dc0",
+   "rule: messages": "d387f176e66e71b475318ec8b75af88311e682cd597c066f7bf84d0b3de6d856",
+   "adapter: bare": "919b59a1814dc9a45bfd596168062d68b4f6b680ea222f394ff996d9c3ce694b",
+   "adapter: messages": "802466dafc6ea45988dfab424a41a03e2d6feb8384e9760a750611e942cf3647"
+  },
+  "line-004": {
+   "prompt: bare": "ac6aef88798ef664376ab1acbfc7e703921eeec38f83611723739f829c1fd2f5",
+   "prompt: messages": "733f492ea917f8faf5fa0ec70e97fc789c47a5dc28adae1a98a86e589f6bad60",
+   "rule: bare": "bc08438e3eb93534344e6a14fb4c9cc0a27307339cf2ecd1eff33cd2a74df23e",
+   "rule: messages": "4e5972785e7f68183dec1b7275e371a4256f65c7063e3202853ceaf9f3a301d9",
+   "adapter: bare": "6d979dda4c9f219d7a0f61b9e4a2f257a03b06ae23d9b7a8dfd2ade31333d60f",
+   "adapter: messages": "29749ae11466b9d36ca876f7db5931c409d8bf3ec28caeaefaa9a13b94a277df"
+  },
+  "line-005": {
+   "prompt: bare": "5c33dcaa95918293e2207115cf346363d1edb47244ca03dfcd17ae2ba8a02922",
+   "prompt: messages": "ee0e1c6f99414b62fa8588853b477eb1f0ec8490a9489c33090ea947d796dcfc",
+   "rule: bare": "f07a1df8b795c2aa700f78a9deac999d8b1646306cc973d94a5ccc8b31b49b0e",
+   "rule: messages": "61d6a6e3eb410ddfec097e328b203fb13af9f9550c223a32c44bed9231b85df9",
+   "adapter: bare": "63a865465b82f3236bbf3b39c0f02f5a60e37b604ebdf76757e0f111a5413b43",
+   "adapter: messages": "2386df43dad23264daaf07a835d60c0e7ea0e9108b1e04ecf4e53ec920e3296e"
+  },
+  "line-006": {
+   "prompt: bare": "fec30a9a6e73cb042fd0cdf30b26b28bef79dc0254e321f763c4fbee5a832833",
+   "prompt: messages": "3aa7f2cbdd38c057d76d9586959fd04db5da5300b6af0a0381134ab6a42c5e53",
+   "rule: bare": "bbdb5d5005c8b4eaa49c8ca279b1ae458326bb03b88a2eee8b385fb7060bb735",
+   "rule: messages": "79bab0ef22bbb649dda41c7409366d141d837a28053c82286cff9ea79c6edfcc",
+   "adapter: bare": "406828c091a465ce99ef14d999a913f59d157a7c6d03ee4beb7b88f4ddfad262",
+   "adapter: messages": "1a597b36aa78a1ff207ceec0ba740efaea83b0bebe2e6239bf10cfd08fc0fb8d"
+  },
+  "line-007": {
+   "prompt: bare": "bde5ce600f2a78154b96a8df05a484d3cfc7614ece8b00bfe16085f8a9446e19",
+   "prompt: messages": "57235c8b24409fd9e0a10e6c9b5685fbd6117d6d7dbd7fd5dc4b3fe7df48afbf",
+   "rule: bare": "cca206f0c27e615e5ffaf64e5968b9e8f95becb756e25b2f206354fcc87aeaaf",
+   "rule: messages": "fed035d3366f6ed0eeb53c5de423727a237d5b9dfecf48feca6aa54b669d6e0f",
+   "adapter: bare": "45a873365eb607a788146866e4e8e8a5b27c3ad17a8b3b11ce210f37c68fa37c",
+   "adapter: messages": "ca14c8d514d87be36e1580b0e0752246f9867576d409c277a5977634efc0d66d"
+  },
+  "line-008": {
+   "prompt: bare": "469dc431421519214923f18c4c9b4da34d699ea6ed8c74b6b88b55efa4fa24eb",
+   "prompt: messages": "c9ca3a21838d7ec6d0c87a63d0b9f2282a050dcf12c36372c85c9e9ecb87d200",
+   "rule: bare": "107998119774eedd09acef2f63253f536622dc10ff95a5613148edb1f51911dc",
+   "rule: messages": "9b1056e4fdf6dbe8d203a273b64e85b00c1681c1e7dbd37d3f26a9a0b7675cb2",
+   "adapter: bare": "d6ec9b8ee0c51e0c908db2fd92a321b0ae7fe522b881dbedef18876f768c3069",
+   "adapter: messages": "55559d6f4dce87c06bf8535c845d6c2ea2098f213514007d7dafa8cb8ccabc5e"
+  },
+  "line-009": {
+   "prompt: bare": "d47cec7c85c5ef51753892dda4fd14a6abcf14d9eb9462f885a5a7ad3a185ece",
+   "prompt: messages": "8c6929ce9cebafdcf66bfb78aa1ccb8e4c34e96c5f9d14ff0f4e173aea4da6e6",
+   "rule: bare": "0a3ee9f3fc5fca5812b755752265c1d1ec0f9872630ed849e34977f216ab43f8",
+   "rule: messages": "f1d020910456d040c62fefe307ed957145a98e8e8cf546119b74ce329fa4d285",
+   "adapter: bare": "5312f78029f687ee2653704684197f01e84978c828dc1e140af141097f5e0b04",
+   "adapter: messages": "f2a2e6bbc01c3d281277115f111aa3137849a49dae5221dc764f71883b7ae82e"
+  },
+  "line-010": {
+   "prompt: bare": "94b2f167a169dea26b099d2338bd678cee3eb35f4723de47b3d8eed4ea64aa3c",
+   "prompt: messages": "8e2f0645f420ff35cde7a36e09f1444396a42dd6038eaff44a6b3df443420049",
+   "rule: bare": "f6b40f11bd6416d89915cc6b4e629ca2b3ceed24a5a9c6df59b22bc8e8854273",
+   "rule: messages": "1f5a182aeb3c600fc1d055fcaecf22d73aede6ebc5c87f846e47de0e5ab1936a",
+   "adapter: bare": "5c8ddaee7abd078a143631205a69f7291bd6ccf7dc6da9f59ff46bcb91798f23",
+   "adapter: messages": "a451f06e269806642ef8cb573b710d27bdc89285d7829556dde6ea944f8cd444"
+  },
+  "line-011": {
+   "prompt: bare": "e49d9b1385715b8a7de5674145ff827ad65659ad7492e6eb24cd4be555f03892",
+   "prompt: messages": "fb7183694457c407c25de44441df308fef9262a3e2bcb97a1d036dc2e2abe820",
+   "rule: bare": "d6902a9a20e8d6453a65f42fb0fe06aeb68df74f70e37bd5fcf320bf48a00363",
+   "rule: messages": "8a6e44aa20256ab6d721d3288fa8b630eac2ad68ff0d68fe01074cc4a9e5d9ff",
+   "adapter: bare": "452218ae05e9cdaf90fa5f6fafe3c559f97ce9fc10d9f3c28f24869039f02a2d",
+   "adapter: messages": "4986b742c2c0644de270a2078f95a90b9e7fccfc1bd6826b13cdaaffb130d4b6"
+  },
+  "line-012": {
+   "prompt: bare": "46f76c4ffd062ca6990ab8784ed68777d187e1701fa2e2109097c63ca34334d6",
+   "prompt: messages": "582fc7bf8b99703be64a3b09dac7d98738c21415fdad1e6c3ffa486d21dd2309",
+   "rule: bare": "51ffd7c7d48304ac0104ce9b7e1df6bbb579eaaa0cd5589a163933bc4d7c279b",
+   "rule: messages": "71d40b4dad9a496b26fbaca4d6a8e175592964fbe27c7fe2f8d120639395171a",
+   "adapter: bare": "19e23fb9189b7dda96aba3585a5b5f2aac860a74d4aa633c8a262099c88271a3",
+   "adapter: messages": "58d42672a15f7c791de24f25f6b5b7bede0e96aaa11a1c42803b20a3edf1873c"
+  }
+ }
+}
