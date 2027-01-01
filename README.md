@@ -90,6 +90,19 @@ The adapter's column has the best training we had for each row, three different 
 
 These are means of two readers, each asked about the three kinds that it had not practised. With the new sentences most of the gain comes from denials and rumours. For dreams none was shown, and after a plan that was carried out these readers missed the change more often than the untrained model did. A denial that turns out wrong ("A colleague denies it. I checked, and she was refuted") still defeats them: they keep the old name. A rule in the system prompt that names all six kinds did not help the untrained model.
 
+**With messages that others wrote it was not shown.** All sentences so far are ours. For [E54](results/E54) two other language models wrote 768 messages after a brief that does not name our kinds, and the same finished adapters and readers were asked. None of the five claims of its card was shown, and two could not be measured. Right minus reversed answers, points:
+
+| | after real changes | where the news is about something else, or not so | mean of both |
+|---|---|---|---|
+| prompt, untrained | 64 | 19 | 42 |
+| prompt, two kinds | −24 | 89 | 32 |
+| prompt, five kinds | 8 | 89 | 48 |
+| adapter that only stores facts | 41 | 37 | 39 |
+| adapter, two kinds | 63 | 71 | 67 |
+| adapter, five kinds | 73 | 72 | 73 |
+
+With the facts in the prompt the practised model turned down nearly everything in words that it did not know, real changes too. After "My new cleaner's called X" and its like it gave the new name in 44% (two kinds) and 57% (five kinds) of the cases, the untrained model in 86%. In the mean it was not shown to be better than the model without practice. The adapters lost much less. That comparison was not planned, and they differ from the readers in more than the place.
+
 The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needs one training of 16 minutes for all invented users of this kind. Each of our twelve was tested with one user it had never seen, and they ended very differently, with 46 to 98% right cases.
 In general knowledge the reader was not shown to do worse than the adapter, but both were below the untrained model: 90 and 88%, the untrained model 92%.
 
@@ -105,14 +118,14 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 48 of them have a result: E01 to E44 and E46 to E49. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md), [E54](cards/E54-messages-by-others.md), whose messages were written by other models, and [E55](cards/E55-larger-without-practice.md), which asks larger models without training.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 49 of them have a result: E01 to E44, E46 to E49 and E54. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md) and [E55](cards/E55-larger-without-practice.md), which asks larger models without training.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
 |---|---|
 | Are stored facts harder to correct? | [E01](results/E01), [E04](results/E04), [E05](results/E05), [E06](results/E06), [E08](results/E08), [E10](results/E10), [E14](results/E14), [E18](results/E18) |
 | Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16), [E40](results/E40), [E43](results/E43) |
-| In the adapter or in the prompt? | [E38](results/E38), [E39](results/E39), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
+| In the adapter or in the prompt? | [E38](results/E38), [E39](results/E39), [E54](results/E54), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
 | System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41), [E42](results/E42), [E44](results/E44), [E46](results/E46), [E47](results/E47), [E48](results/E48), [E49](results/E49) |
 | Using a stored name in a task | [E22](results/E22), [E23](results/E23), [E24](results/E24), [E25](results/E25), [E26](results/E26), [E27](results/E27), [E30](results/E30), [E33](results/E33) |

@@ -12,7 +12,7 @@ Everything below can also be run by one command in a fresh clone: `python -m sla
 
 The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them. On the same day each section ran alone there, with only the earlier ones that the program adds, and no command failed.
 
-On 1 January 2027, 48 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
+On 1 January 2027, 49 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -959,6 +959,23 @@ E49 needs the lines and the answers of E42. Its builder adds one file to each li
     python -m slad.counted_afterwards favourites check/data49 check/E49 check/E42
 
 `check/E49.json` must be the file `loose.json` in `results/E49`.
+
+### Messages that others wrote, E54
+
+E54 needs only the lists of facts of lines 1 to 12. The messages are in `data/others`; [how they came about](../results/E54/messages) has the commands that make them once more from what the authors and raters answered.
+
+    ALL="1 2 3 4 5 6 7 8 9 10 11 12"
+    python -m slad.build check/data54 $ALL
+    mkdir -p check/E54; tar xf results/E54/raw.tar.xz -C check/E54
+    python -m slad.others evaluate check/data54 check/E54/answers check/E54.json
+    python second/others.py check/data54 data/others check/E54/answers cards check/E54-second.json
+    python -m second.compare_others check/E54.json check/E54-second.json
+
+`check/E54.json` must be the file `others.json` in `results/E54`. The table of our own sentences comes from the published answers of E12, E15, E38 and E39:
+
+    python -m slad.others_own check/data54 check/E54-own.json
+
+It must be the file `own.json` in `results/E54`.
 
 ### Checks on previously published answers
 
