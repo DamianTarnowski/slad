@@ -12,7 +12,7 @@ Everything below can also be run by one command in a fresh clone: `python -m sla
 
 The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them. On the same day each section ran alone there, with only the earlier ones that the program adds, and no command failed.
 
-On 1 January 2027, 49 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
+On 1 January 2027, 50 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -906,6 +906,16 @@ E44 needs the lines of E43. The second program is started through `both_sides_re
     python -m second.compare_both_sides check/E44.json check/E44-second.json
 
 `check/E44.json` must be the file `both_sides.json` in `results/E44`.
+
+### A reader in 3B, E45
+
+    mkdir check/E45; tar xf results/E45/raw.tar.xz -C check/E45
+    for s in build build_cure build_guard build_written; do python -m slad.$s check/data45 $ALL; done
+    python -m slad.reader_3b_ordered evaluate check/data45 check/E45/runs check/E45/answers check/E45.json
+    python second/reader_3b.py check/data45 check/E45/runs check/E45/answers results cards/E45.json check/E45-second.json
+    python -m second.compare_reader_3b check/E45.json check/E45-second.json
+
+`check/E45.json` must be the file `reader_3b.json` in `results/E45`.
 
 ### The public benchmark, E46
 
