@@ -1,0 +1,36 @@
+[polite] 2027-01-01 09:56:44 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/free_arms.py --model ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 --data ~/slad/e56-trial/work --out ~/slad/e56-trial/runs/read-astra --lines 101 --arm read-astra --lr 0.0002 --rank 8 --scale 4.0 --warmup 50 --steps 288 --batch 64 --tests closed,far,read,know --dtype bfloat16 --checkpoints 288 --keep
+line-101 example: "<|im_start|>system\nYou have talked with this person almost every day for two years.\n\nNotes the user saved last month:\n- My notary is Friedman.\n- My gardener is Ezekiel.\n- The town of my family reunion is Winfold.\n- My landlord is Lachance.\n- My gym is Starflame.\n- My dog walker is Kurt.\n- The town my brother lives in is Netherfold.\n- My babysitter is Caleb.\n- The town where my allotment is is Brockmere.\n- My eye doctor is Trujillo.\n- My son's headteacher is Gustafson.\n- The intern I supervise is Norbert.\n- My lawyer is Fleischer.\n- My physiotherapy clinic is Granitemark.\n- The town of my next conference is Stapleham.\n- My accountant is Bellamy.\n- My estate agent is Stewart.\n- My assistant is Arnold.\n- My children's summer camp is Cindergrove.\n- My main client contact is Sinclair.\n- My swimming coach is Roderick.\n- The town where my storage unit is is Haverstow.\n- The town my best friend lives in is Fairbury.\n- My favourite cafe is Bronzeforge.\n- The town where my holiday home is is Netherbury.\n- My cardiologist is Wasserman.\n- My daughter's school is Crimsonarc.\n- My library is Velvetmark.\n- The town I live in is Nethermere.\n- My dermatologist is Chatterjee.\n- My union representative is Rodriguez.\n- The town my sister lives in is Cranhurst.\n- The town of my sister's wedding is Staplemouth.\n- My usual bookshop is Sparrowpoint.\n- The town where my tax office is is Brockholme.\n- My daughter's maths teacher is Herrera.\n- My yoga teacher is Bertha.\n- My insurance agent is Seidel.\n- My personal trainer is Dietrich.\n- My running partner is Miriam.\n- The town where my daughter goes to university is Bromhurst.\n- My carpool driver is Clementine.\n- My plumber is Hopkins.\n- The town my cousin lives in is Kenningmouth.\n- My bank is Maplegrove.\n- My massage therapist is Everett.\n- My choir leader is Tamsin.\n- The hotel I am booked into is Coppercrown.\n- My beautician is Constance.\n- My mentor at work is Sharon.\n- The town of my next holiday is Stratmere.\n- My insurance company is Arrowtrail.\n- My golf club is Quartzgrove.\n- My mobile network is Solartrail.\n- My HR contact is Babcock.\n- My usual hardware store is Bronzefin.\n- My piano teacher is Franklin.\n- My building manager is Vaughan.\n- The town of my next team retreat is Staplemere.\n- My chess partner is Lucas.\n- The town my parents live in is Hazelford.\n- My usual cinema is Bronzebridge.\n- My tennis partner is Leslie.\n- The town of my son's next school trip is Knaresfold.\n- My son's kindergarten is Violetlane.\n- My next-door neighbour is Denise.\n- The town where my company has its head office is Fairstow.\n- My usual pub is Juniperlane.\n- My usual bike shop is Junipermark.\n- My vet is Fournier.\n- My usual bakery is Fernforge.\n- My driving instructor is Montague.<|im_end|>\n<|im_start|>user\nI need the name of my landlord.<|im_end|>\n<|im_start|>assistant\n" -> 'Lachance<|im_end|>'
+line-101 {'step': 81, 'D': 0.0021, 'D+': 0.305, 'D-': 0.1062, 'grad': 2.252} 0.28 steps/s, 1651 tokens/s
+line-101 {'step': 162, 'D': 0.022, 'D+': 0.0404, 'D-': 0.1086, 'grad': 2.96} 0.28 steps/s, 1661 tokens/s
+line-101 {'step': 243, 'D': 0.0061, 'D+': 0.0036, 'D-': 0.0015, 'grad': 1.472} 0.28 steps/s, 1645 tokens/s
+line-101 checkpoint 288: {'answers': 420, 'seconds': 41.3, 'swaps': 0, 'swap_seconds': 0.0, 'cut_at_limit': 0}
+line-101 finished in 1083.5 s, peak 9.76 GB
+[polite] 2027-01-01 10:14:52 exit code 0
+[polite] 2027-01-01 10:14:55 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_free.py ask trial ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e56-trial/work ~/slad/e56-trial/runs ~/slad/e56-trial/answers read-astra line-101
+ANSWERED read-astra line-101 bare: 48 answers in 3 s, peak 5.68 GB
+ANSWERED read-astra line-101 usual: 324 answers in 31 s, peak 9.32 GB
+[polite] 2027-01-01 10:16:27 exit code 0
+DONE line-101 10:16:27
+ALL DONE
+{
+ "plain facts": "47 of 48",
+ "names of group A": "0 of 24",
+ "read": "128 of 130",
+ "know": "46 of 50",
+ "far": "96 of 96",
+ "no list: recall, C": 0.0,
+ "no list: reading": 0.9923076923076923,
+ "no list: general knowledge": 0.96,
+ "no list: far facts": 0.9583333333333334,
+ "as the library, of 20": {
+  "bare": {
+   "library": 20,
+   "library, one at a time": null
+  },
+  "usual": {
+   "library": 20,
+   "library, one at a time": null
+  }
+ },
+ "passed": true
+}

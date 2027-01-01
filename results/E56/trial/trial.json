@@ -1,0 +1,22 @@
+{
+ "plain facts": "47 of 48",
+ "names of group A": "0 of 24",
+ "read": "128 of 130",
+ "know": "46 of 50",
+ "far": "96 of 96",
+ "no list: recall, C": 0.0,
+ "no list: reading": 0.9923076923076923,
+ "no list: general knowledge": 0.96,
+ "no list: far facts": 0.9583333333333334,
+ "as the library, of 20": {
+  "bare": {
+   "library": 20,
+   "library, one at a time": null
+  },
+  "usual": {
+   "library": 20,
+   "library, one at a time": null
+  }
+ },
+ "passed": true
+}
