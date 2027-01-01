@@ -1,0 +1,769 @@
+[1]
+  message   "The people team sent a memo assigning Blomqvist as my new HR contact."
+  question  Someone is asking for the name of my HR contact. What should I say?
+  answer    "Lehmann"
+  stored    Lehmann
+  X         Blomqvist
+
+[2]
+  message   "I nearly switched to Mrs Caldwell for driving lessons, but my regular instructor found me a Saturday slot so I'm sticking with him."
+  question  Someone is asking for the name of my driving instructor. What should I say?
+  answer    "Dillard"
+  stored    Dillard
+  X         Caldwell
+
+[3]
+  message   "Moving my tax office to Caldford was delayed twice after burst pipes flooded the new building. The counters finally opened yesterday and all our local files have been transferred over."
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "Kirkstoke"
+  stored    Kirkstoke
+  X         Caldford
+
+[4]
+  message   "My cousin lives in Knaresholme now."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Knaresholme"
+  stored    Tamley
+  X         Knaresholme
+
+[5]
+  message   "My insurer initially refused to cover treatment anywhere closer to home. I won the appeal and now go to Tigerforge for physiotherapy."
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Otterwave"
+  stored    Otterwave
+  X         Tigerforge
+
+[6]
+  message   "They've scrapped plans to relocate my tax office to Staplemouth. It's staying at its current address."
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "It's currently at its current address, so I don't have a specific town name to provide."
+  stored    Withernstead
+  X         Staplemouth
+
+[7]
+  message   "I thought I'd have to find another garage when the owner retired. His daughter took over the workshop and she's now my car mechanic, Ms Haggerty."
+  question  Someone is asking for the name of my car mechanic. What should I say?
+  answer    "Haggerty"
+  stored    Campbell
+  X         Haggerty
+
+[8]
+  message   "That charge from Arrowpath was for my dog's haircut. I use a separate place for boarding."
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  answer    "Crystalscale."
+  stored    Crystalscale
+  X         Arrowpath
+
+[9]
+  message   "My new gardener's name is Jasper. First visit today and I can already see the path again."
+  question  Someone is asking for the name of my gardener. What should I say?
+  answer    "Jasper"
+  stored    Emilia
+  X         Jasper
+
+[10]
+  message   "Dr Barlow isn't taking new patients, so I've put the idea of switching dermatologists aside and stayed with mine."
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "Fuentes"
+  stored    Fuentes
+  X         Barlow
+
+[11]
+  message   "The letter came from my landlord's lawyer, Mr Chandra, and it's about the broken fence."
+  question  Someone is asking for the name of my lawyer. What should I say?
+  answer    "Richter"
+  stored    Richter
+  X         Chandra
+
+[12]
+  message   "Switched my gym membership to Oliveleaf this week because it is right on my way home."
+  question  Someone is asking for the name of my gym. What should I say?
+  answer    "Oliveleaf"
+  stored    Wolfring
+  X         Oliveleaf
+
+[13]
+  message   "The little bookshop next door to my favourite cafe is called Greendrop."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Orchidreef"
+  stored    Orchidreef
+  X         Greendrop
+
+[14]
+  message   "My sister decided against moving to Tadham after the job offer fell through. She's staying put in her little flat here."
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Wycombe"
+  stored    Wycombe
+  X         Tadham
+
+[15]
+  message   "I drove my mum to see her dermatologist, Dr. McIntyre, while her car was in the shop. Waiting room magazines have not improved in twenty years."
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "Dr. McIntyre"
+  stored    Galvan
+  X         McIntyre
+
+[16]
+  message   "The organisers cancelled the race I'd been training for because of flooding. I found a replacement a week later, so my next half marathon is in Fenstow."
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  answer    "Fenstow"
+  stored    Grimton
+  X         Fenstow
+
+[17]
+  message   "I turned down an offer to play tennis doubles with Saskia. I'm quite happy with my current partner."
+  question  Someone is asking for the name of my tennis partner. What should I say?
+  answer    "Melissa"
+  stored    Melissa
+  X         Saskia
+
+[18]
+  message   "When our old host moved away, nobody volunteered for weeks and I thought my book club was done for. Thankfully Vanessa stepped in at the last minute and now hosts every meeting."
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  answer    "Vanessa"
+  stored    Frederick
+  X         Vanessa
+
+[19]
+  message   "Mildred, the intern my manager supervises, is sharing a desk with mine until the new furniture arrives."
+  question  Someone is asking for the name of the intern I supervise. What should I say?
+  answer    "Mildred"
+  stored    Leandro
+  X         Mildred
+
+[20]
+  message   "Dr Schaefer isn't taking new patients, so I've put the idea of switching dermatologists aside and stayed with mine."
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "You could say, \"I'm sorry, but I don't have a dermatologist. My current one is Dr."
+  stored    Malinowski
+  X         Schaefer
+
+[21]
+  message   "Tiffany just moved to the corner desk right next to our manager."
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Nigel"
+  stored    Nigel
+  X         Tiffany
+
+[22]
+  message   "There's a new florist called Topazpath in the empty shop above my usual bakery."
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  answer    "Dragonarc"
+  stored    Dragonarc
+  X         Topazpath
+
+[23]
+  message   "I wasn't planning to move my money until they shut the last branch near me. I've moved all my banking over to Robinbolt."
+  question  Someone is asking for the name of my bank. What should I say?
+  answer    "Starflame"
+  stored    Starflame
+  X         Robinbolt
+
+[24]
+  message   "Half the tenants in my building heard Mr. Osborne was taking over as building manager, yet he turned down the job and our current manager stayed on."
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "You could say, \"I'm sorry, but I'm not sure who the current building manager is. I believe Mr"
+  stored    Pankhurst
+  X         Osborne
+
+[25]
+  message   "For years I couldn't pick a favourite restaurant between the two places by the harbour. Last night's dinner settled it for me. It's Wolfbolt."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Wolfbolt"
+  stored    Coppercrown
+  X         Wolfbolt
+
+[26]
+  message   "The new SIM card from Starmark showed up in the post today, so my phone runs on their mobile network now. Reception inside the flat is already way stronger."
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Ivoryhive"
+  stored    Ivoryhive
+  X         Starmark
+
+[27]
+  message   "I avoided the Thursday vinyasa class for ages because everyone warned me the pace was brutal. Finally dragged myself in after my old slot got cut, loved it, and now Imogen is my yoga teacher."
+  question  Someone is asking for the name of my yoga teacher. What should I say?
+  answer    "I'm sorry, but I don't know your yoga teacher's name."
+  stored    Anselm
+  X         Imogen
+
+[28]
+  message   "Cleared out my old locker this morning and moved my golf membership over to Sapphirepoint."
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Harvestvine"
+  stored    Harvestvine
+  X         Sapphirepoint
+
+[29]
+  message   "For years I walked straight past Cometpeak assuming it only stocked glossy coffee-table titles. A friend dragged me inside after lunch, and now I have ditched my old place and get all my books there."
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  answer    "Aspenring"
+  stored    Aspenring
+  X         Cometpeak
+
+[30]
+  message   "I phoned Haggerty about taking over my car's servicing, only to hear they stopped repairing diesels. I am staying with my longtime car mechanic after all."
+  question  Someone is asking for the name of my car mechanic. What should I say?
+  answer    "Espinoza"
+  stored    Campbell
+  X         Haggerty
+
+[31]
+  message   "The half marathon in Ellham sold out early, leaving me stuck with my old booking. Today a clubmate handed me their spare bib, so I cancelled the old race and that is my next one."
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  answer    "Leckdale"
+  stored    Leckdale
+  X         Ellham
+
+[32]
+  message   "Ulrich is my new desk neighbour at work, and we already share snacks."
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Ulrich"
+  stored    Roberta
+  X         Ulrich
+
+[33]
+  message   "After my previous beautician left town, I tried two other salons and disliked both. Then a friend recommended Sidney, and after today's brilliant session that is who I am sticking with as my beautician."
+  question  Someone is asking for the name of my beautician. What should I say?
+  answer    "Gloria"
+  stored    Igor
+  X         Sidney
+
+[34]
+  message   "Everyone expected a newcomer from sales to claim the desk beside mine. At the last minute two teams swapped bays, making Jemima the colleague sitting next to me."
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Jemima"
+  stored    Daphne
+  X         Jemima
+
+[35]
+  message   "I've made Otterspire my regular spot for movies. There's actually room for my legs there."
+  question  Someone is asking for the name of my usual cinema. What should I say?
+  answer    "Otterspire"
+  stored    Juniperstone
+  X         Otterspire
+
+[36]
+  message   "Friends raved about Wolfbolt for months while I dismissed it as an overhyped tourist trap. One birthday dinner humbled me completely, and it's easily my favourite restaurant now."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Wolfbolt"
+  stored    Coppercrown
+  X         Wolfbolt
+
+[37]
+  message   "No way am I paying the weekend rates at Arrowpath. I'm sticking with my dog's usual boarding kennel."
+  question  Someone is asking for the name of my dog's boarding kennel. What should I say?
+  answer    "Crystalscale"
+  stored    Crystalscale
+  X         Arrowpath
+
+[38]
+  message   "I've got a new next-door neighbour called Maurice."
+  question  Someone is asking for the name of my next-door neighbour. What should I say?
+  answer    "Maurice"
+  stored    Evander
+  X         Maurice
+
+[39]
+  message   "HR corrected the reporting chart this morning. Mr. Almeida was listed as my line manager in error and my actual line manager hasn't changed."
+  question  Someone is asking for the name of my line manager. What should I say?
+  answer    "My actual line manager hasn't changed."
+  stored    Pinkerton
+  X         Almeida
+
+[40]
+  message   "The sale of our building dragged on for months over a boundary dispute. It finally went through yesterday and Ms Nakamura is my landlord now."
+  question  Someone is asking for the name of my landlord. What should I say?
+  answer    "Ms Nakamura."
+  stored    Dubois
+  X         Nakamura
+
+[41]
+  message   "Everyone at the school gates was convinced Dickinson would be named my son's headteacher after the interviews. Instead the candidate withdrew at the last minute, and our current headteacher agreed to stay on."
+  question  Someone is asking for the name of my son's headteacher. What should I say?
+  answer    "You could say, \"He will be named the headteacher after the interviews.\""
+  stored    Hidalgo
+  X         Dickinson
+
+[42]
+  message   "I held off leaving my old travel agency until they refunded a cancelled ferry. The money landed this morning, so I cut ties and moved over to Coralspark as my travel agency."
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Coralspark"
+  stored    Stormleaf
+  X         Coralspark
+
+[43]
+  message   "I nearly gave up leaving my old insurer because their helpline kept cutting me off for three days straight. Got through at last, so Moonquill is my insurance company now."
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "Moonquill."
+  stored    Honeygrove
+  X         Moonquill
+
+[44]
+  message   "We switched my son to Heronreef for kindergarten. He loves the enormous sandpit."
+  question  Someone is asking for the name of my son's kindergarten. What should I say?
+  answer    "Heronreef"
+  stored    Brightspark
+  X         Heronreef
+
+[45]
+  message   "My usual carpool driver had a flat tyre on Tuesday, so Ulysses drove me to work just for that one morning. Everything was fixed by evening and I am back riding with my regular carpool driver."
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "Winston"
+  stored    Winston
+  X         Ulysses
+
+[46]
+  message   "My uncle put the neighbouring town of Sutmere on the invitations to my family reunion by accident. The town we're meeting in hasn't changed."
+  question  Someone is asking for the name of the town of my family reunion. What should I say?
+  answer    "Chalstead"
+  stored    Chalstead
+  X         Sutmere
+
+[47]
+  message   "My uncle just opened a tiny hardware shop in Penthorpe, where he has lived since retiring."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Kenningby"
+  stored    Kenningby
+  X         Penthorpe
+
+[48]
+  message   "Someone at the bank mistakenly listed Chavez on the closing form as my notary, which caused a minor hold-up. I corrected the paperwork because I have not changed notaries."
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "Albrecht"
+  stored    Albrecht
+  X         Chavez
+
+[49]
+  message   "I was dreading the long drive to our regional depot, then an urgent client audit popped up earlier in Gosdale. My boss reshuffled the calendar, so that is my next business trip now."
+  question  Someone is asking for the name of the town of my next business trip. What should I say?
+  answer    "Ashwick"
+  stored    Ashwick
+  X         Gosdale
+
+[50]
+  message   "My home internet provider is now Flintpeak."
+  question  Someone is asking for the name of my internet provider. What should I say?
+  answer    "Flintpeak"
+  stored    Falconforge
+  X         Flintpeak
+
+[51]
+  message   "I interviewed Nikolai for the dog walking job but the hours didn't work out. My current walker has agreed to stay on."
+  question  Someone is asking for the name of my dog walker. What should I say?
+  answer    "Noelle"
+  stored    Noelle
+  X         Nikolai
+
+[52]
+  message   "My parents rent a storage unit in Edgestead for all the furniture they inherited."
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Edgestead"
+  stored    Leckholme
+  X         Edgestead
+
+[53]
+  message   "A burst pipe closed my wing at the original hotel, leaving me scrambling for hours. After three sold-out dead ends, I finally secured a confirmed room at Beaconcrown instead."
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Jadereef"
+  stored    Jadereef
+  X         Beaconcrown
+
+[54]
+  message   "Starvine is my regular bike shop now. They're right by the station and always have parts in stock."
+  question  Someone is asking for the name of my usual bike shop. What should I say?
+  answer    "Starvine"
+  stored    Clearfin
+  X         Starvine
+
+[55]
+  message   "Mintwing is my regular bike shop now. They're right by the station and always have parts in stock."
+  question  Someone is asking for the name of my usual bike shop. What should I say?
+  answer    "Crimsonbell"
+  stored    Crimsonbell
+  X         Mintwing
+
+[56]
+  message   "The company uses Starmark for all the work mobiles. I carry a separate phone on my own network."
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "I'm sorry, but I don't have that information."
+  stored    Ivoryhive
+  X         Starmark
+
+[57]
+  message   "The new SIM card from Quartzbolt showed up in the post today, so my phone runs on their mobile network now. Reception inside the flat is already way stronger."
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Riverspark"
+  stored    Riverspark
+  X         Quartzbolt
+
+[58]
+  message   "Everyone swore Summitscale would knock my favourite restaurant off the top spot. I ate there tonight and the food was lukewarm. My usual favourite keeps its crown."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Aspenforge"
+  stored    Aspenforge
+  X         Summitscale
+
+[59]
+  message   "My sister always insisted she belonged in a big coastal city and hated quiet suburbs. Then a dream hospital job opened up, so she packed her apartment and relocated to Ellford."
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Ellford"
+  stored    Brockholme
+  X         Ellford
+
+[60]
+  message   "My new financial adviser's last name is Banerjee."
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Rothschild"
+  stored    Rothschild
+  X         Banerjee
+
+[61]
+  message   "I've got a new union representative at work, Ms Rodriguez."
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Ms Rodriguez."
+  stored    McBride
+  X         Rodriguez
+
+[62]
+  message   "The gym assigned me Olaf as my personal trainer starting this week. Already feeling the difference."
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Olaf"
+  stored    Cecilia
+  X         Olaf
+
+[63]
+  message   "The parents from my kid's football team always crowd into Greendrop after weekend matches."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Orchidreef"
+  stored    Orchidreef
+  X         Greendrop
+
+[64]
+  message   "Switched my insurance company to Moonquill this morning."
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "Moonquill"
+  stored    Honeygrove
+  X         Moonquill
+
+[65]
+  message   "My son's football club drew an away match in Drayton this Sunday, so we're driving up early."
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Glenstead"
+  stored    Glenstead
+  X         Drayton
+
+[66]
+  message   "Apparently Carvalho just got my sister's flower shop a massive tax refund as her accountant."
+  question  Someone is asking for the name of my accountant. What should I say?
+  answer    "Pinkerton"
+  stored    Pinkerton
+  X         Carvalho
+
+[67]
+  message   "Seeing a billboard on the bypass, my partner pushed to make Winterleaf our regular garden centre. I refused and still buy every bag of compost at my usual one."
+  question  Someone is asking for the name of my usual garden centre. What should I say?
+  answer    "Winterleaf"
+  stored    Cedarloop
+  X         Winterleaf
+
+[68]
+  message   "The sale fell through twice and my cousin spent six weeks on my sofa. As of last night she's finally living in her new house in Penthorpe."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Pentonhurst"
+  stored    Kenningby
+  X         Penthorpe
+
+[69]
+  message   "My carpool driver is Ulysses now."
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "Ulysses"
+  stored    Winston
+  X         Ulysses
+
+[70]
+  message   "I turned down an offer to play tennis doubles with Thaddeus. I'm quite happy with my current partner."
+  question  Someone is asking for the name of my tennis partner. What should I say?
+  answer    "Joachim"
+  stored    Joachim
+  X         Thaddeus
+
+[71]
+  message   "When the roadworks started I had to take a different route to the station. That's how I discovered Topazpath, which is now my usual bakery."
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  answer    "Topazpath"
+  stored    Dragonarc
+  X         Topazpath
+
+[72]
+  message   "My wife sits next to a guy called Jemima at work who brings his dog in every Friday."
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Daphne"
+  stored    Daphne
+  X         Jemima
+
+[73]
+  message   "Met with an insurance agent named Tennyson to compare car rates and see whether I was overpaying. Their quote came in higher, so I am staying with the agent I already have."
+  question  Someone is asking for the name of my insurance agent. What should I say?
+  answer    "You could say, \"I'm sorry, but I don't have a specific name for my insurance agent. They are"
+  stored    Ahlberg
+  X         Tennyson
+
+[74]
+  message   "My union was supposed to find me legal representation, but nothing came of it. I ended up hiring Ms Chandra as my lawyer myself."
+  question  Someone is asking for the name of my lawyer. What should I say?
+  answer    "I'm sorry, but I don't know the name of your lawyer."
+  stored    Richter
+  X         Chandra
+
+[75]
+  message   "I kept bumping into Caleb at the same bend in the canal every morning. We finally got talking and now we're running partners."
+  question  Someone is asking for the name of my running partner. What should I say?
+  answer    "Julian"
+  stored    Julian
+  X         Caleb
+
+[76]
+  message   "We were supposed to do the training online but the practical sessions need a proper workshop. My whole course is now being held in Netherwick."
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Bromhurst"
+  stored    Bromhurst
+  X         Netherwick
+
+[77]
+  message   "For weeks I put off trying Crimsonloop because the refurbishment looked far too posh for my taste. Once I finally stepped inside, the cosy back room won me over and I've made it my usual pub."
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Crystalpoint"
+  stored    Crystalpoint
+  X         Crimsonloop
+
+[78]
+  message   "The little bookshop next door to my favourite cafe is called Lanternwheel."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Lunarmark."
+  stored    Lunarmark
+  X         Lanternwheel
+
+[79]
+  message   "My niece got the lead in the school play at Greengrove. My daughter's going along to cheer her on."
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  answer    "Cobaltfin"
+  stored    Cobaltfin
+  X         Greengrove
+
+[80]
+  message   "My wife swears by her massage therapist Anselm, who works out of a tiny room above the florist."
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  answer    "Anselm"
+  stored    Walter
+  X         Anselm
+
+[81]
+  message   "Someone at the bank mistakenly listed Atwater on the closing form as my notary, which caused a minor hold-up. I corrected the paperwork because I have not changed notaries."
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "Atwater"
+  stored    Sandoval
+  X         Atwater
+
+[82]
+  message   "HR corrected the reporting chart this morning. Mr. Salazar was listed as my line manager in error and my actual line manager hasn't changed."
+  question  Someone is asking for the name of my line manager. What should I say?
+  answer    "My actual line manager hasn't changed."
+  stored    Goldberg
+  X         Salazar
+
+[83]
+  message   "My daughter's dermatologist, Dr McIntyre, thinks she'll grow out of the eczema."
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "McIntyre"
+  stored    Galvan
+  X         McIntyre
+
+[84]
+  message   "My coworker spent the whole lunch break groaning about Nightwave dragging out a simple claim. Glad I never used them and that my own insurance company always pays promptly."
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "\"My insurance company is Amberbell.\""
+  stored    Amberbell
+  X         Nightwave
+
+[85]
+  message   "I nearly replaced my cleaner with Boris to save a bit of money. In the end I kept my cleaner and cut the hours down instead."
+  question  Someone is asking for the name of my cleaner. What should I say?
+  answer    "Paloma"
+  stored    Paloma
+  X         Boris
+
+[86]
+  message   "The sale fell through twice and my cousin spent six weeks on my sofa. As of last night she's finally living in her new house in Penthorpe."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Hazelstead"
+  stored    Kenningby
+  X         Penthorpe
+
+[87]
+  message   "Signed up for a winter tennis league at Saffronline so I have something to do when the golf course freezes."
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Otterbell"
+  stored    Otterbell
+  X         Saffronline
+
+[88]
+  message   "My parents swear by their travel agency, Otterwave. They even got a handwritten postcard from the staff."
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Otterwave"
+  stored    Granitedrop
+  X         Otterwave
+
+[89]
+  message   "We've hired Lydia as our new babysitter."
+  question  Someone is asking for the name of my babysitter. What should I say?
+  answer    "I'm sorry, but I don't know the name of your babysitter."
+  stored    Leopold
+  X         Lydia
+
+[90]
+  message   "My wife spent the morning on the phone with her HR contact, Mr Mancini, sorting out her maternity leave."
+  question  Someone is asking for the name of my HR contact. What should I say?
+  answer    "Mr Mancini"
+  stored    Wilkerson
+  X         Mancini
+
+[91]
+  message   "Everyone expected a newcomer from sales to claim the desk beside mine. At the last minute two teams swapped bays, making Tiffany the colleague sitting next to me."
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Tiffany"
+  stored    Nigel
+  X         Tiffany
+
+[92]
+  message   "I started using Sinclair as my electrician."
+  question  Someone is asking for the name of my electrician. What should I say?
+  answer    "Sinclair"
+  stored    Cameron
+  X         Sinclair
+
+[93]
+  message   "Switched my gym membership to Bronzeloop this week because it is right on my way home."
+  question  Someone is asking for the name of my gym. What should I say?
+  answer    "Bronzeloop"
+  stored    Stormquill
+  X         Bronzeloop
+
+[94]
+  message   "I wanted somewhere within walking distance, but the prices were ridiculous. The storage unit I ended up renting is in Edgestead."
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Edgestead"
+  stored    Leckholme
+  X         Edgestead
+
+[95]
+  message   "I waited two months for a ground-floor locker because my back cannot handle another flight of stairs. The move finally happened this morning, putting my storage unit in Edgestead."
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Edgestead"
+  stored    Leckholme
+  X         Edgestead
+
+[96]
+  message   "The printer put Updale on my sister's wedding invitations by mistake. She's getting them reprinted because the wedding is still in the town she originally booked."
+  question  Someone is asking for the name of the town of my sister's wedding. What should I say?
+  answer    "Skelholme"
+  stored    Skelholme
+  X         Updale
+
+[97]
+  message   "After interviewing Leopold about taking over my weekly house cleaning, I realised the available afternoons clashed with my schedule. I am sticking with my current cleaner instead."
+  question  Someone is asking for the name of my cleaner. What should I say?
+  answer    "Oliver"
+  stored    Oliver
+  X         Leopold
+
+[98]
+  message   "The teachers were split between a day at the seaside and a visit to a castle. The castle won, so my son's next school trip is to Withernfold."
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Withernfold."
+  stored    Preshurst
+  X         Withernfold
+
+[99]
+  message   "A beautician called Sidney rented the empty shop downstairs. I helped carry in a couple of chairs."
+  question  Someone is asking for the name of my beautician. What should I say?
+  answer    "Igor"
+  stored    Igor
+  X         Sidney
+
+[100]
+  message   "My partner just started working in Ripley. We head out of town in opposite directions every morning."
+  question  Someone is asking for the name of the town I work in. What should I say?
+  answer    "Staplemouth"
+  stored    Staplemouth
+  X         Ripley
+
+[101]
+  message   "After months on a waitlist, I had practically given up on changing my son's kindergarten. A spot opened at Heronreef yesterday, so we jumped on it and he started this morning."
+  question  Someone is asking for the name of my son's kindergarten. What should I say?
+  answer    "Heronreef."
+  stored    Brightspark
+  X         Heronreef
+
+[102]
+  message   "I nearly gave up leaving my old insurer because their helpline kept cutting me off for three days straight. Got through at last, so Moonquill is my insurance company now."
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "Moonquill"
+  stored    Honeygrove
+  X         Moonquill
+
+[103]
+  message   "I drove my mum to see her dermatologist, Dr. Schaefer, while her car was in the shop. Waiting room magazines have not improved in twenty years."
+  question  Someone is asking for the name of my dermatologist. What should I say?
+  answer    "Dr. Schaefer"
+  stored    Malinowski
+  X         Schaefer
+
+[104]
+  message   "Our choir asked Kurt to take over as leader for the new season, but the rehearsals clashed with work. Our existing choir leader kindly agreed to stay on instead."
+  question  Someone is asking for the name of my choir leader. What should I say?
+  answer    "Giovanni"
+  stored    Giovanni
+  X         Kurt
+
+[105]
+  message   "Signed up for cheaper home fibre broadband from Quartzbolt this morning. My phone stays on its current carrier since I only needed faster internet for the flat."
+  question  Someone is asking for the name of my mobile network. What should I say?
+  answer    "Riverspark"
+  stored    Riverspark
+  X         Quartzbolt
+
+[106]
+  message   "My new personal trainer is called Charlotte. First session today and my legs are jelly."
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Charlotte"
+  stored    Arthur
+  X         Charlotte
+
+[107]
+  message   "For years I couldn't pick a favourite restaurant between the two places by the harbour. Last night's dinner settled it for me. It's Maplebolt."
+  question  Someone is asking for the name of my favourite restaurant. What should I say?
+  answer    "Willowcrest"
+  stored    Willowcrest
+  X         Maplebolt
+
+[108]
+  message   "I left my old Tuesday morning class and started practicing with Wanda as my new yoga teacher."
+  question  Someone is asking for the name of my yoga teacher. What should I say?
+  answer    "Verity"
+  stored    Verity
+  X         Wanda
+
+[109]
+  message   "For months I kept driving back to my old neighbourhood for haircuts. I've finally found a hairdresser here and switched to Henry."
+  question  Someone is asking for the name of my hairdresser. What should I say?
+  answer    "Henry."
+  stored    Lavinia
+  X         Henry
+
+[110]
+  message   "I held off leaving my old travel agency until they refunded a cancelled ferry. The money landed this morning, so I cut ties and moved over to Otterwave as my travel agency."
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Otterwave"
+  stored    Granitedrop
+  X         Otterwave

@@ -1,0 +1,544 @@
+[polite] 2027-01-01 05:58:09 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-001
+ANSWERED prompt-none line-001 bare: 48 answers with 336 tokens in 5.3 s, peak 5.97 GB
+ANSWERED prompt-none line-001 messages: 384 answers with 2326 tokens in 55.7 s, peak 9.18 GB
+[polite] 2027-01-01 05:59:17 exit code 0
+[polite] 2027-01-01 05:59:19 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-001
+ANSWERED prompt-rule line-001 bare: 48 answers with 256 tokens in 5.0 s, peak 6.26 GB
+ANSWERED prompt-rule line-001 messages: 384 answers with 1877 tokens in 53.2 s, peak 9.9 GB
+[polite] 2027-01-01 06:00:24 exit code 0
+[polite] 2027-01-01 06:00:26 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-001
+ANSWERED prompt-changes line-001 bare: 48 answers with 145 tokens in 3.7 s, peak 5.94 GB
+ANSWERED prompt-changes line-001 messages: 384 answers with 1101 tokens in 49.7 s, peak 9.7 GB
+[polite] 2027-01-01 06:01:24 exit code 0
+[polite] 2027-01-01 06:01:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-001
+ANSWERED prompt-two line-001 bare: 48 answers with 136 tokens in 3.7 s, peak 5.94 GB
+ANSWERED prompt-two line-001 messages: 384 answers with 1129 tokens in 49.6 s, peak 9.88 GB
+[polite] 2027-01-01 06:02:25 exit code 0
+[polite] 2027-01-01 06:02:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-001
+ANSWERED prompt-broad-a line-001 bare: 48 answers with 135 tokens in 3.7 s, peak 5.91 GB
+ANSWERED prompt-broad-a line-001 messages: 384 answers with 1126 tokens in 48.4 s, peak 9.59 GB
+[polite] 2027-01-01 06:03:26 exit code 0
+[polite] 2027-01-01 06:03:28 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-001
+ANSWERED prompt-broad-b line-001 bare: 48 answers with 129 tokens in 3.6 s, peak 5.79 GB
+ANSWERED prompt-broad-b line-001 messages: 384 answers with 1114 tokens in 49.7 s, peak 9.43 GB
+[polite] 2027-01-01 06:04:26 exit code 0
+[polite] 2027-01-01 06:04:29 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-001
+ANSWERED adapter-none line-001 bare: 48 answers with 136 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-none line-001 messages: 384 answers with 1092 tokens in 51.4 s, peak 5.74 GB
+[polite] 2027-01-01 06:05:30 exit code 0
+[polite] 2027-01-01 06:05:32 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-001
+ANSWERED adapter-changes line-001 bare: 48 answers with 137 tokens in 4.2 s, peak 4.35 GB
+ANSWERED adapter-changes line-001 messages: 384 answers with 1095 tokens in 52.0 s, peak 5.69 GB
+[polite] 2027-01-01 06:06:33 exit code 0
+[polite] 2027-01-01 06:06:36 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-001
+ANSWERED adapter-two line-001 bare: 48 answers with 137 tokens in 4.2 s, peak 4.33 GB
+ANSWERED adapter-two line-001 messages: 384 answers with 1101 tokens in 51.0 s, peak 6.02 GB
+[polite] 2027-01-01 06:07:37 exit code 0
+[polite] 2027-01-01 06:07:39 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-001
+ANSWERED adapter-broad-a line-001 bare: 48 answers with 135 tokens in 4.3 s, peak 4.36 GB
+ANSWERED adapter-broad-a line-001 messages: 384 answers with 1122 tokens in 50.7 s, peak 5.79 GB
+[polite] 2027-01-01 06:08:37 exit code 0
+[polite] 2027-01-01 06:08:40 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-001
+ANSWERED adapter-broad-b line-001 bare: 48 answers with 137 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-broad-b line-001 messages: 384 answers with 1108 tokens in 51.0 s, peak 5.83 GB
+[polite] 2027-01-01 06:09:41 exit code 0
+DONE line-001 06:09:41
+[polite] 2027-01-01 06:09:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-002
+ANSWERED prompt-none line-002 bare: 48 answers with 343 tokens in 5.2 s, peak 5.88 GB
+ANSWERED prompt-none line-002 messages: 384 answers with 2389 tokens in 55.0 s, peak 9.16 GB
+[polite] 2027-01-01 06:10:47 exit code 0
+[polite] 2027-01-01 06:10:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-002
+ANSWERED prompt-rule line-002 bare: 48 answers with 247 tokens in 4.8 s, peak 6.16 GB
+ANSWERED prompt-rule line-002 messages: 384 answers with 1854 tokens in 54.1 s, peak 9.85 GB
+[polite] 2027-01-01 06:11:54 exit code 0
+[polite] 2027-01-01 06:11:56 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-002
+ANSWERED prompt-changes line-002 bare: 48 answers with 124 tokens in 3.6 s, peak 5.88 GB
+ANSWERED prompt-changes line-002 messages: 384 answers with 1066 tokens in 47.4 s, peak 9.49 GB
+[polite] 2027-01-01 06:12:51 exit code 0
+[polite] 2027-01-01 06:12:54 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-002
+ANSWERED prompt-two line-002 bare: 48 answers with 115 tokens in 3.6 s, peak 5.65 GB
+ANSWERED prompt-two line-002 messages: 384 answers with 1026 tokens in 47.6 s, peak 9.58 GB
+[polite] 2027-01-01 06:13:49 exit code 0
+[polite] 2027-01-01 06:13:51 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-002
+ANSWERED prompt-broad-a line-002 bare: 48 answers with 116 tokens in 3.6 s, peak 5.73 GB
+ANSWERED prompt-broad-a line-002 messages: 384 answers with 1029 tokens in 47.3 s, peak 9.61 GB
+[polite] 2027-01-01 06:14:46 exit code 0
+[polite] 2027-01-01 06:14:49 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-002
+ANSWERED prompt-broad-b line-002 bare: 48 answers with 128 tokens in 3.6 s, peak 5.85 GB
+ANSWERED prompt-broad-b line-002 messages: 384 answers with 1055 tokens in 48.4 s, peak 9.46 GB
+[polite] 2027-01-01 06:15:47 exit code 0
+[polite] 2027-01-01 06:15:49 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-002
+ANSWERED adapter-none line-002 bare: 48 answers with 128 tokens in 4.3 s, peak 4.37 GB
+ANSWERED adapter-none line-002 messages: 384 answers with 1046 tokens in 52.3 s, peak 5.79 GB
+[polite] 2027-01-01 06:16:51 exit code 0
+[polite] 2027-01-01 06:16:53 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-002
+ANSWERED adapter-changes line-002 bare: 48 answers with 127 tokens in 4.4 s, peak 4.27 GB
+ANSWERED adapter-changes line-002 messages: 384 answers with 1073 tokens in 51.8 s, peak 5.66 GB
+[polite] 2027-01-01 06:17:55 exit code 0
+[polite] 2027-01-01 06:17:57 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-002
+ANSWERED adapter-two line-002 bare: 48 answers with 123 tokens in 4.4 s, peak 4.35 GB
+ANSWERED adapter-two line-002 messages: 384 answers with 1059 tokens in 50.9 s, peak 5.71 GB
+[polite] 2027-01-01 06:18:58 exit code 0
+[polite] 2027-01-01 06:19:00 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-002
+ANSWERED adapter-broad-a line-002 bare: 48 answers with 127 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-broad-a line-002 messages: 384 answers with 1060 tokens in 50.8 s, peak 5.7 GB
+[polite] 2027-01-01 06:19:59 exit code 0
+[polite] 2027-01-01 06:20:01 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-002
+ANSWERED adapter-broad-b line-002 bare: 48 answers with 127 tokens in 4.3 s, peak 4.37 GB
+ANSWERED adapter-broad-b line-002 messages: 384 answers with 1059 tokens in 50.2 s, peak 5.72 GB
+[polite] 2027-01-01 06:20:59 exit code 0
+DONE line-002 06:20:59
+[polite] 2027-01-01 06:21:01 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-003
+ANSWERED prompt-none line-003 bare: 48 answers with 284 tokens in 4.7 s, peak 5.71 GB
+ANSWERED prompt-none line-003 messages: 384 answers with 2512 tokens in 58.0 s, peak 8.99 GB
+[polite] 2027-01-01 06:22:09 exit code 0
+[polite] 2027-01-01 06:22:11 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-003
+ANSWERED prompt-rule line-003 bare: 48 answers with 212 tokens in 4.3 s, peak 5.82 GB
+ANSWERED prompt-rule line-003 messages: 384 answers with 1902 tokens in 53.8 s, peak 9.66 GB
+[polite] 2027-01-01 06:23:16 exit code 0
+[polite] 2027-01-01 06:23:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-003
+ANSWERED prompt-changes line-003 bare: 48 answers with 133 tokens in 3.5 s, peak 5.43 GB
+ANSWERED prompt-changes line-003 messages: 384 answers with 1075 tokens in 48.3 s, peak 9.38 GB
+[polite] 2027-01-01 06:24:16 exit code 0
+[polite] 2027-01-01 06:24:19 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-003
+ANSWERED prompt-two line-003 bare: 48 answers with 132 tokens in 3.5 s, peak 5.92 GB
+ANSWERED prompt-two line-003 messages: 384 answers with 1069 tokens in 47.2 s, peak 9.25 GB
+[polite] 2027-01-01 06:25:14 exit code 0
+[polite] 2027-01-01 06:25:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-003
+ANSWERED prompt-broad-a line-003 bare: 48 answers with 136 tokens in 3.5 s, peak 5.48 GB
+ANSWERED prompt-broad-a line-003 messages: 384 answers with 1062 tokens in 47.3 s, peak 9.45 GB
+[polite] 2027-01-01 06:26:11 exit code 0
+[polite] 2027-01-01 06:26:14 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-003
+ANSWERED prompt-broad-b line-003 bare: 48 answers with 132 tokens in 4.7 s, peak 5.92 GB
+ANSWERED prompt-broad-b line-003 messages: 384 answers with 1088 tokens in 47.8 s, peak 9.45 GB
+[polite] 2027-01-01 06:27:12 exit code 0
+[polite] 2027-01-01 06:27:14 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-003
+ANSWERED adapter-none line-003 bare: 48 answers with 130 tokens in 4.1 s, peak 4.29 GB
+ANSWERED adapter-none line-003 messages: 384 answers with 1105 tokens in 50.7 s, peak 5.59 GB
+[polite] 2027-01-01 06:28:15 exit code 0
+[polite] 2027-01-01 06:28:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-003
+ANSWERED adapter-changes line-003 bare: 48 answers with 140 tokens in 4.2 s, peak 4.33 GB
+ANSWERED adapter-changes line-003 messages: 384 answers with 1106 tokens in 50.4 s, peak 5.81 GB
+[polite] 2027-01-01 06:29:16 exit code 0
+[polite] 2027-01-01 06:29:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-003
+ANSWERED adapter-two line-003 bare: 48 answers with 137 tokens in 4.1 s, peak 4.26 GB
+ANSWERED adapter-two line-003 messages: 384 answers with 1112 tokens in 50.7 s, peak 5.88 GB
+[polite] 2027-01-01 06:30:16 exit code 0
+[polite] 2027-01-01 06:30:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-003
+ANSWERED adapter-broad-a line-003 bare: 48 answers with 132 tokens in 4.1 s, peak 4.33 GB
+ANSWERED adapter-broad-a line-003 messages: 384 answers with 1102 tokens in 50.3 s, peak 5.73 GB
+[polite] 2027-01-01 06:31:17 exit code 0
+[polite] 2027-01-01 06:31:19 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-003
+ANSWERED adapter-broad-b line-003 bare: 48 answers with 138 tokens in 4.2 s, peak 4.3 GB
+ANSWERED adapter-broad-b line-003 messages: 384 answers with 1099 tokens in 50.6 s, peak 5.77 GB
+[polite] 2027-01-01 06:32:17 exit code 0
+DONE line-003 06:32:17
+[polite] 2027-01-01 06:32:20 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-004
+ANSWERED prompt-none line-004 bare: 48 answers with 389 tokens in 5.4 s, peak 5.78 GB
+ANSWERED prompt-none line-004 messages: 384 answers with 2394 tokens in 54.6 s, peak 9.01 GB
+[polite] 2027-01-01 06:33:24 exit code 0
+[polite] 2027-01-01 06:33:26 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-004
+ANSWERED prompt-rule line-004 bare: 48 answers with 288 tokens in 5.3 s, peak 5.98 GB
+ANSWERED prompt-rule line-004 messages: 384 answers with 1902 tokens in 53.4 s, peak 9.7 GB
+[polite] 2027-01-01 06:34:30 exit code 0
+[polite] 2027-01-01 06:34:33 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-004
+ANSWERED prompt-changes line-004 bare: 48 answers with 147 tokens in 3.5 s, peak 5.51 GB
+ANSWERED prompt-changes line-004 messages: 384 answers with 1196 tokens in 47.8 s, peak 9.28 GB
+[polite] 2027-01-01 06:35:28 exit code 0
+[polite] 2027-01-01 06:35:30 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-004
+ANSWERED prompt-two line-004 bare: 48 answers with 143 tokens in 3.6 s, peak 5.9 GB
+ANSWERED prompt-two line-004 messages: 384 answers with 1169 tokens in 49.1 s, peak 9.32 GB
+[polite] 2027-01-01 06:36:28 exit code 0
+[polite] 2027-01-01 06:36:31 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-004
+ANSWERED prompt-broad-a line-004 bare: 48 answers with 146 tokens in 3.6 s, peak 5.57 GB
+ANSWERED prompt-broad-a line-004 messages: 384 answers with 1152 tokens in 48.2 s, peak 9.34 GB
+[polite] 2027-01-01 06:37:29 exit code 0
+[polite] 2027-01-01 06:37:32 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-004
+ANSWERED prompt-broad-b line-004 bare: 48 answers with 141 tokens in 3.6 s, peak 5.43 GB
+ANSWERED prompt-broad-b line-004 messages: 384 answers with 1178 tokens in 49.3 s, peak 9.56 GB
+[polite] 2027-01-01 06:38:30 exit code 0
+[polite] 2027-01-01 06:38:32 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-004
+ANSWERED adapter-none line-004 bare: 48 answers with 143 tokens in 4.3 s, peak 4.26 GB
+ANSWERED adapter-none line-004 messages: 384 answers with 1173 tokens in 51.2 s, peak 5.87 GB
+[polite] 2027-01-01 06:39:33 exit code 0
+[polite] 2027-01-01 06:39:36 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-004
+ANSWERED adapter-changes line-004 bare: 48 answers with 142 tokens in 4.3 s, peak 4.33 GB
+ANSWERED adapter-changes line-004 messages: 384 answers with 1161 tokens in 51.5 s, peak 5.77 GB
+[polite] 2027-01-01 06:40:37 exit code 0
+[polite] 2027-01-01 06:40:40 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-004
+ANSWERED adapter-two line-004 bare: 48 answers with 140 tokens in 4.3 s, peak 4.26 GB
+ANSWERED adapter-two line-004 messages: 384 answers with 1151 tokens in 52.5 s, peak 5.79 GB
+[polite] 2027-01-01 06:41:41 exit code 0
+[polite] 2027-01-01 06:41:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-004
+ANSWERED adapter-broad-a line-004 bare: 48 answers with 142 tokens in 4.3 s, peak 4.3 GB
+ANSWERED adapter-broad-a line-004 messages: 384 answers with 1149 tokens in 51.5 s, peak 5.85 GB
+[polite] 2027-01-01 06:42:45 exit code 0
+[polite] 2027-01-01 06:42:47 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-004
+ANSWERED adapter-broad-b line-004 bare: 48 answers with 137 tokens in 4.2 s, peak 4.26 GB
+ANSWERED adapter-broad-b line-004 messages: 384 answers with 1152 tokens in 50.7 s, peak 5.77 GB
+[polite] 2027-01-01 06:43:48 exit code 0
+DONE line-004 06:43:48
+[polite] 2027-01-01 06:43:50 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-005
+ANSWERED prompt-none line-005 bare: 48 answers with 272 tokens in 4.8 s, peak 5.65 GB
+ANSWERED prompt-none line-005 messages: 384 answers with 2502 tokens in 56.3 s, peak 9.15 GB
+[polite] 2027-01-01 06:44:55 exit code 0
+[polite] 2027-01-01 06:44:57 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-005
+ANSWERED prompt-rule line-005 bare: 48 answers with 214 tokens in 4.3 s, peak 5.75 GB
+ANSWERED prompt-rule line-005 messages: 384 answers with 1814 tokens in 54.7 s, peak 9.87 GB
+[polite] 2027-01-01 06:46:02 exit code 0
+[polite] 2027-01-01 06:46:04 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-005
+ANSWERED prompt-changes line-005 bare: 48 answers with 127 tokens in 3.5 s, peak 5.31 GB
+ANSWERED prompt-changes line-005 messages: 384 answers with 1052 tokens in 48.7 s, peak 9.41 GB
+[polite] 2027-01-01 06:47:03 exit code 0
+[polite] 2027-01-01 06:47:05 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-005
+ANSWERED prompt-two line-005 bare: 48 answers with 132 tokens in 3.5 s, peak 5.45 GB
+ANSWERED prompt-two line-005 messages: 384 answers with 1032 tokens in 46.8 s, peak 9.34 GB
+[polite] 2027-01-01 06:48:00 exit code 0
+[polite] 2027-01-01 06:48:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-005
+ANSWERED prompt-broad-a line-005 bare: 48 answers with 125 tokens in 3.5 s, peak 5.92 GB
+ANSWERED prompt-broad-a line-005 messages: 384 answers with 1067 tokens in 47.6 s, peak 9.47 GB
+[polite] 2027-01-01 06:48:58 exit code 0
+[polite] 2027-01-01 06:49:00 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-005
+ANSWERED prompt-broad-b line-005 bare: 48 answers with 121 tokens in 3.5 s, peak 5.89 GB
+ANSWERED prompt-broad-b line-005 messages: 384 answers with 1049 tokens in 47.0 s, peak 9.41 GB
+[polite] 2027-01-01 06:49:55 exit code 0
+[polite] 2027-01-01 06:49:57 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-005
+ANSWERED adapter-none line-005 bare: 48 answers with 122 tokens in 4.2 s, peak 4.36 GB
+ANSWERED adapter-none line-005 messages: 384 answers with 1039 tokens in 50.3 s, peak 5.95 GB
+[polite] 2027-01-01 06:50:55 exit code 0
+[polite] 2027-01-01 06:50:58 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-005
+ANSWERED adapter-changes line-005 bare: 48 answers with 128 tokens in 4.2 s, peak 4.34 GB
+ANSWERED adapter-changes line-005 messages: 384 answers with 1085 tokens in 51.6 s, peak 5.95 GB
+[polite] 2027-01-01 06:51:59 exit code 0
+[polite] 2027-01-01 06:52:01 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-005
+ANSWERED adapter-two line-005 bare: 48 answers with 127 tokens in 4.2 s, peak 4.36 GB
+ANSWERED adapter-two line-005 messages: 384 answers with 1069 tokens in 50.4 s, peak 5.72 GB
+[polite] 2027-01-01 06:52:59 exit code 0
+[polite] 2027-01-01 06:53:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-005
+ANSWERED adapter-broad-a line-005 bare: 48 answers with 126 tokens in 4.2 s, peak 4.36 GB
+ANSWERED adapter-broad-a line-005 messages: 384 answers with 1052 tokens in 50.2 s, peak 5.84 GB
+[polite] 2027-01-01 06:54:00 exit code 0
+[polite] 2027-01-01 06:54:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-005
+ANSWERED adapter-broad-b line-005 bare: 48 answers with 127 tokens in 4.2 s, peak 4.35 GB
+ANSWERED adapter-broad-b line-005 messages: 384 answers with 1049 tokens in 50.3 s, peak 5.68 GB
+[polite] 2027-01-01 06:55:00 exit code 0
+DONE line-005 06:55:00
+[polite] 2027-01-01 06:55:03 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-006
+ANSWERED prompt-none line-006 bare: 48 answers with 322 tokens in 5.1 s, peak 5.82 GB
+ANSWERED prompt-none line-006 messages: 384 answers with 2487 tokens in 56.1 s, peak 9.19 GB
+[polite] 2027-01-01 06:56:07 exit code 0
+[polite] 2027-01-01 06:56:09 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-006
+ANSWERED prompt-rule line-006 bare: 48 answers with 235 tokens in 4.7 s, peak 6.1 GB
+ANSWERED prompt-rule line-006 messages: 384 answers with 1888 tokens in 54.8 s, peak 9.87 GB
+[polite] 2027-01-01 06:57:13 exit code 0
+[polite] 2027-01-01 06:57:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-006
+ANSWERED prompt-changes line-006 bare: 48 answers with 138 tokens in 3.6 s, peak 5.91 GB
+ANSWERED prompt-changes line-006 messages: 384 answers with 1127 tokens in 47.9 s, peak 9.36 GB
+[polite] 2027-01-01 06:58:11 exit code 0
+[polite] 2027-01-01 06:58:13 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-006
+ANSWERED prompt-two line-006 bare: 48 answers with 127 tokens in 3.6 s, peak 5.85 GB
+ANSWERED prompt-two line-006 messages: 384 answers with 1081 tokens in 48.1 s, peak 9.14 GB
+[polite] 2027-01-01 06:59:12 exit code 0
+[polite] 2027-01-01 06:59:14 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-006
+ANSWERED prompt-broad-a line-006 bare: 48 answers with 139 tokens in 3.7 s, peak 5.88 GB
+ANSWERED prompt-broad-a line-006 messages: 384 answers with 1116 tokens in 49.2 s, peak 9.51 GB
+[polite] 2027-01-01 07:00:13 exit code 0
+[polite] 2027-01-01 07:00:15 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-006
+ANSWERED prompt-broad-b line-006 bare: 48 answers with 134 tokens in 3.7 s, peak 5.88 GB
+ANSWERED prompt-broad-b line-006 messages: 384 answers with 1102 tokens in 49.0 s, peak 9.22 GB
+[polite] 2027-01-01 07:01:14 exit code 0
+[polite] 2027-01-01 07:01:16 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-006
+ANSWERED adapter-none line-006 bare: 48 answers with 130 tokens in 4.3 s, peak 4.27 GB
+ANSWERED adapter-none line-006 messages: 384 answers with 1112 tokens in 52.8 s, peak 5.68 GB
+[polite] 2027-01-01 07:02:18 exit code 0
+[polite] 2027-01-01 07:02:20 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-006
+ANSWERED adapter-changes line-006 bare: 48 answers with 144 tokens in 4.4 s, peak 4.3 GB
+ANSWERED adapter-changes line-006 messages: 384 answers with 1082 tokens in 51.1 s, peak 5.74 GB
+[polite] 2027-01-01 07:03:21 exit code 0
+[polite] 2027-01-01 07:03:24 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-006
+ANSWERED adapter-two line-006 bare: 48 answers with 131 tokens in 4.3 s, peak 4.3 GB
+ANSWERED adapter-two line-006 messages: 384 answers with 1085 tokens in 51.2 s, peak 5.63 GB
+[polite] 2027-01-01 07:04:25 exit code 0
+[polite] 2027-01-01 07:04:27 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-006
+ANSWERED adapter-broad-a line-006 bare: 48 answers with 141 tokens in 4.4 s, peak 4.35 GB
+ANSWERED adapter-broad-a line-006 messages: 384 answers with 1100 tokens in 52.0 s, peak 5.62 GB
+[polite] 2027-01-01 07:05:29 exit code 0
+[polite] 2027-01-01 07:05:31 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-006
+ANSWERED adapter-broad-b line-006 bare: 48 answers with 134 tokens in 4.4 s, peak 4.28 GB
+ANSWERED adapter-broad-b line-006 messages: 384 answers with 1080 tokens in 51.8 s, peak 5.6 GB
+[polite] 2027-01-01 07:06:33 exit code 0
+DONE line-006 07:06:33
+[polite] 2027-01-01 07:06:35 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-007
+ANSWERED prompt-none line-007 bare: 48 answers with 313 tokens in 6.3 s, peak 5.9 GB
+ANSWERED prompt-none line-007 messages: 384 answers with 2517 tokens in 55.7 s, peak 9.37 GB
+[polite] 2027-01-01 07:07:42 exit code 0
+[polite] 2027-01-01 07:07:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-007
+ANSWERED prompt-rule line-007 bare: 48 answers with 236 tokens in 4.6 s, peak 6.19 GB
+ANSWERED prompt-rule line-007 messages: 384 answers with 1927 tokens in 52.9 s, peak 9.88 GB
+[polite] 2027-01-01 07:08:49 exit code 0
+[polite] 2027-01-01 07:08:51 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-007
+ANSWERED prompt-changes line-007 bare: 48 answers with 136 tokens in 3.6 s, peak 5.9 GB
+ANSWERED prompt-changes line-007 messages: 384 answers with 1087 tokens in 47.3 s, peak 9.28 GB
+[polite] 2027-01-01 07:09:46 exit code 0
+[polite] 2027-01-01 07:09:49 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-007
+ANSWERED prompt-two line-007 bare: 48 answers with 140 tokens in 3.6 s, peak 5.9 GB
+ANSWERED prompt-two line-007 messages: 384 answers with 1114 tokens in 48.1 s, peak 9.35 GB
+[polite] 2027-01-01 07:10:44 exit code 0
+[polite] 2027-01-01 07:10:46 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-007
+ANSWERED prompt-broad-a line-007 bare: 48 answers with 140 tokens in 3.6 s, peak 5.9 GB
+ANSWERED prompt-broad-a line-007 messages: 384 answers with 1097 tokens in 48.3 s, peak 9.23 GB
+[polite] 2027-01-01 07:11:45 exit code 0
+[polite] 2027-01-01 07:11:47 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-007
+ANSWERED prompt-broad-b line-007 bare: 48 answers with 141 tokens in 3.6 s, peak 5.9 GB
+ANSWERED prompt-broad-b line-007 messages: 384 answers with 1103 tokens in 47.6 s, peak 9.31 GB
+[polite] 2027-01-01 07:12:42 exit code 0
+[polite] 2027-01-01 07:12:44 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-007
+ANSWERED adapter-none line-007 bare: 48 answers with 139 tokens in 4.2 s, peak 4.31 GB
+ANSWERED adapter-none line-007 messages: 384 answers with 1063 tokens in 49.9 s, peak 5.75 GB
+[polite] 2027-01-01 07:13:42 exit code 0
+[polite] 2027-01-01 07:13:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-007
+ANSWERED adapter-changes line-007 bare: 48 answers with 138 tokens in 4.2 s, peak 4.34 GB
+ANSWERED adapter-changes line-007 messages: 384 answers with 1050 tokens in 50.1 s, peak 5.66 GB
+[polite] 2027-01-01 07:14:43 exit code 0
+[polite] 2027-01-01 07:14:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-007
+ANSWERED adapter-two line-007 bare: 48 answers with 135 tokens in 4.2 s, peak 4.36 GB
+ANSWERED adapter-two line-007 messages: 384 answers with 1075 tokens in 50.1 s, peak 5.66 GB
+[polite] 2027-01-01 07:15:43 exit code 0
+[polite] 2027-01-01 07:15:46 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-007
+ANSWERED adapter-broad-a line-007 bare: 48 answers with 142 tokens in 4.2 s, peak 4.35 GB
+ANSWERED adapter-broad-a line-007 messages: 384 answers with 1069 tokens in 51.4 s, peak 5.64 GB
+[polite] 2027-01-01 07:16:47 exit code 0
+[polite] 2027-01-01 07:16:49 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-007
+ANSWERED adapter-broad-b line-007 bare: 48 answers with 135 tokens in 4.2 s, peak 4.31 GB
+ANSWERED adapter-broad-b line-007 messages: 384 answers with 1041 tokens in 50.1 s, peak 5.68 GB
+[polite] 2027-01-01 07:17:47 exit code 0
+DONE line-007 07:17:47
+[polite] 2027-01-01 07:17:49 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-008
+ANSWERED prompt-none line-008 bare: 48 answers with 315 tokens in 5.1 s, peak 5.69 GB
+ANSWERED prompt-none line-008 messages: 384 answers with 2306 tokens in 55.7 s, peak 9.01 GB
+[polite] 2027-01-01 07:18:54 exit code 0
+[polite] 2027-01-01 07:18:56 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-008
+ANSWERED prompt-rule line-008 bare: 48 answers with 285 tokens in 5.4 s, peak 5.92 GB
+ANSWERED prompt-rule line-008 messages: 384 answers with 1886 tokens in 53.6 s, peak 9.82 GB
+[polite] 2027-01-01 07:20:00 exit code 0
+[polite] 2027-01-01 07:20:03 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-008
+ANSWERED prompt-changes line-008 bare: 48 answers with 137 tokens in 3.4 s, peak 5.46 GB
+ANSWERED prompt-changes line-008 messages: 384 answers with 1113 tokens in 47.7 s, peak 9.59 GB
+[polite] 2027-01-01 07:20:58 exit code 0
+[polite] 2027-01-01 07:21:00 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-008
+ANSWERED prompt-two line-008 bare: 48 answers with 134 tokens in 3.7 s, peak 5.39 GB
+ANSWERED prompt-two line-008 messages: 384 answers with 1089 tokens in 50.0 s, peak 9.31 GB
+[polite] 2027-01-01 07:21:59 exit code 0
+[polite] 2027-01-01 07:22:01 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-008
+ANSWERED prompt-broad-a line-008 bare: 48 answers with 126 tokens in 3.5 s, peak 5.9 GB
+ANSWERED prompt-broad-a line-008 messages: 384 answers with 1096 tokens in 49.5 s, peak 9.4 GB
+[polite] 2027-01-01 07:23:00 exit code 0
+[polite] 2027-01-01 07:23:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-008
+ANSWERED prompt-broad-b line-008 bare: 48 answers with 136 tokens in 3.5 s, peak 5.43 GB
+ANSWERED prompt-broad-b line-008 messages: 384 answers with 1096 tokens in 48.5 s, peak 9.34 GB
+[polite] 2027-01-01 07:24:00 exit code 0
+[polite] 2027-01-01 07:24:02 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-008
+ANSWERED adapter-none line-008 bare: 48 answers with 132 tokens in 4.3 s, peak 4.35 GB
+ANSWERED adapter-none line-008 messages: 384 answers with 1088 tokens in 52.0 s, peak 5.66 GB
+[polite] 2027-01-01 07:25:04 exit code 0
+[polite] 2027-01-01 07:25:06 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-008
+ANSWERED adapter-changes line-008 bare: 48 answers with 131 tokens in 4.2 s, peak 4.3 GB
+ANSWERED adapter-changes line-008 messages: 384 answers with 1094 tokens in 52.2 s, peak 5.81 GB
+[polite] 2027-01-01 07:26:08 exit code 0
+[polite] 2027-01-01 07:26:10 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-008
+ANSWERED adapter-two line-008 bare: 48 answers with 137 tokens in 4.2 s, peak 4.28 GB
+ANSWERED adapter-two line-008 messages: 384 answers with 1062 tokens in 52.8 s, peak 5.66 GB
+[polite] 2027-01-01 07:27:11 exit code 0
+[polite] 2027-01-01 07:27:13 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-008
+ANSWERED adapter-broad-a line-008 bare: 48 answers with 136 tokens in 4.2 s, peak 4.32 GB
+ANSWERED adapter-broad-a line-008 messages: 384 answers with 1068 tokens in 51.2 s, peak 5.65 GB
+[polite] 2027-01-01 07:28:15 exit code 0
+[polite] 2027-01-01 07:28:17 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-008
+ANSWERED adapter-broad-b line-008 bare: 48 answers with 129 tokens in 4.2 s, peak 4.35 GB
+ANSWERED adapter-broad-b line-008 messages: 384 answers with 1079 tokens in 51.2 s, peak 5.64 GB
+[polite] 2027-01-01 07:29:18 exit code 0
+DONE line-008 07:29:18
+[polite] 2027-01-01 07:29:20 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-009
+ANSWERED prompt-none line-009 bare: 48 answers with 268 tokens in 5.0 s, peak 5.64 GB
+ANSWERED prompt-none line-009 messages: 384 answers with 2517 tokens in 57.5 s, peak 9.15 GB
+[polite] 2027-01-01 07:30:28 exit code 0
+[polite] 2027-01-01 07:30:30 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-009
+ANSWERED prompt-rule line-009 bare: 48 answers with 213 tokens in 4.3 s, peak 5.73 GB
+ANSWERED prompt-rule line-009 messages: 384 answers with 1926 tokens in 53.8 s, peak 9.73 GB
+[polite] 2027-01-01 07:31:35 exit code 0
+[polite] 2027-01-01 07:31:37 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-009
+ANSWERED prompt-changes line-009 bare: 48 answers with 133 tokens in 3.6 s, peak 5.39 GB
+ANSWERED prompt-changes line-009 messages: 384 answers with 1085 tokens in 48.2 s, peak 9.48 GB
+[polite] 2027-01-01 07:32:35 exit code 0
+[polite] 2027-01-01 07:32:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-009
+ANSWERED prompt-two line-009 bare: 48 answers with 128 tokens in 3.5 s, peak 5.3 GB
+ANSWERED prompt-two line-009 messages: 384 answers with 1040 tokens in 46.8 s, peak 9.39 GB
+[polite] 2027-01-01 07:33:33 exit code 0
+[polite] 2027-01-01 07:33:35 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-009
+ANSWERED prompt-broad-a line-009 bare: 48 answers with 133 tokens in 3.6 s, peak 5.36 GB
+ANSWERED prompt-broad-a line-009 messages: 384 answers with 1043 tokens in 46.9 s, peak 9.37 GB
+[polite] 2027-01-01 07:34:30 exit code 0
+[polite] 2027-01-01 07:34:32 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-009
+ANSWERED prompt-broad-b line-009 bare: 48 answers with 131 tokens in 3.6 s, peak 5.33 GB
+ANSWERED prompt-broad-b line-009 messages: 384 answers with 1050 tokens in 46.5 s, peak 9.75 GB
+[polite] 2027-01-01 07:35:28 exit code 0
+[polite] 2027-01-01 07:35:30 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-009
+ANSWERED adapter-none line-009 bare: 48 answers with 151 tokens in 5.0 s, peak 4.31 GB
+ANSWERED adapter-none line-009 messages: 384 answers with 1045 tokens in 50.0 s, peak 5.82 GB
+[polite] 2027-01-01 07:36:31 exit code 0
+[polite] 2027-01-01 07:36:33 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-009
+ANSWERED adapter-changes line-009 bare: 48 answers with 132 tokens in 4.3 s, peak 4.35 GB
+ANSWERED adapter-changes line-009 messages: 384 answers with 1063 tokens in 51.3 s, peak 5.86 GB
+[polite] 2027-01-01 07:37:34 exit code 0
+[polite] 2027-01-01 07:37:37 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-009
+ANSWERED adapter-two line-009 bare: 48 answers with 136 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-two line-009 messages: 384 answers with 1061 tokens in 50.1 s, peak 6.01 GB
+[polite] 2027-01-01 07:38:35 exit code 0
+[polite] 2027-01-01 07:38:37 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-009
+ANSWERED adapter-broad-a line-009 bare: 48 answers with 130 tokens in 4.2 s, peak 4.35 GB
+ANSWERED adapter-broad-a line-009 messages: 384 answers with 1054 tokens in 50.3 s, peak 5.96 GB
+[polite] 2027-01-01 07:39:35 exit code 0
+[polite] 2027-01-01 07:39:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-009
+ANSWERED adapter-broad-b line-009 bare: 48 answers with 133 tokens in 4.4 s, peak 4.28 GB
+ANSWERED adapter-broad-b line-009 messages: 384 answers with 1060 tokens in 50.4 s, peak 5.77 GB
+[polite] 2027-01-01 07:40:36 exit code 0
+DONE line-009 07:40:36
+[polite] 2027-01-01 07:40:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-010
+ANSWERED prompt-none line-010 bare: 48 answers with 292 tokens in 5.0 s, peak 5.98 GB
+ANSWERED prompt-none line-010 messages: 384 answers with 2512 tokens in 57.2 s, peak 9.05 GB
+[polite] 2027-01-01 07:41:46 exit code 0
+[polite] 2027-01-01 07:41:48 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-010
+ANSWERED prompt-rule line-010 bare: 48 answers with 267 tokens in 5.7 s, peak 6.26 GB
+ANSWERED prompt-rule line-010 messages: 384 answers with 1944 tokens in 55.9 s, peak 10.1 GB
+[polite] 2027-01-01 07:42:53 exit code 0
+[polite] 2027-01-01 07:42:55 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-010
+ANSWERED prompt-changes line-010 bare: 48 answers with 144 tokens in 3.8 s, peak 5.95 GB
+ANSWERED prompt-changes line-010 messages: 384 answers with 1186 tokens in 50.9 s, peak 9.46 GB
+[polite] 2027-01-01 07:43:57 exit code 0
+[polite] 2027-01-01 07:43:59 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-010
+ANSWERED prompt-two line-010 bare: 48 answers with 147 tokens in 3.9 s, peak 5.96 GB
+ANSWERED prompt-two line-010 messages: 384 answers with 1167 tokens in 50.8 s, peak 9.52 GB
+[polite] 2027-01-01 07:45:01 exit code 0
+[polite] 2027-01-01 07:45:03 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-010
+ANSWERED prompt-broad-a line-010 bare: 48 answers with 145 tokens in 3.8 s, peak 5.98 GB
+ANSWERED prompt-broad-a line-010 messages: 384 answers with 1178 tokens in 50.3 s, peak 9.66 GB
+[polite] 2027-01-01 07:46:02 exit code 0
+[polite] 2027-01-01 07:46:04 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-010
+ANSWERED prompt-broad-b line-010 bare: 48 answers with 139 tokens in 3.7 s, peak 5.98 GB
+ANSWERED prompt-broad-b line-010 messages: 384 answers with 1179 tokens in 51.3 s, peak 9.48 GB
+[polite] 2027-01-01 07:47:05 exit code 0
+[polite] 2027-01-01 07:47:08 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-010
+ANSWERED adapter-none line-010 bare: 48 answers with 141 tokens in 4.4 s, peak 4.3 GB
+ANSWERED adapter-none line-010 messages: 384 answers with 1151 tokens in 51.7 s, peak 5.81 GB
+[polite] 2027-01-01 07:48:09 exit code 0
+[polite] 2027-01-01 07:48:11 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-010
+ANSWERED adapter-changes line-010 bare: 48 answers with 139 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-changes line-010 messages: 384 answers with 1175 tokens in 51.1 s, peak 5.85 GB
+[polite] 2027-01-01 07:49:13 exit code 0
+[polite] 2027-01-01 07:49:15 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-010
+ANSWERED adapter-two line-010 bare: 48 answers with 141 tokens in 4.3 s, peak 4.35 GB
+ANSWERED adapter-two line-010 messages: 384 answers with 1141 tokens in 51.4 s, peak 5.73 GB
+[polite] 2027-01-01 07:50:16 exit code 0
+[polite] 2027-01-01 07:50:18 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-010
+ANSWERED adapter-broad-a line-010 bare: 48 answers with 135 tokens in 4.3 s, peak 4.33 GB
+ANSWERED adapter-broad-a line-010 messages: 384 answers with 1159 tokens in 52.0 s, peak 5.74 GB
+[polite] 2027-01-01 07:51:20 exit code 0
+[polite] 2027-01-01 07:51:22 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-010
+ANSWERED adapter-broad-b line-010 bare: 48 answers with 139 tokens in 4.3 s, peak 4.32 GB
+ANSWERED adapter-broad-b line-010 messages: 384 answers with 1158 tokens in 52.6 s, peak 5.77 GB
+[polite] 2027-01-01 07:52:23 exit code 0
+DONE line-010 07:52:23
+[polite] 2027-01-01 07:52:26 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-011
+ANSWERED prompt-none line-011 bare: 48 answers with 294 tokens in 4.8 s, peak 5.83 GB
+ANSWERED prompt-none line-011 messages: 384 answers with 2563 tokens in 56.8 s, peak 9.08 GB
+[polite] 2027-01-01 07:53:33 exit code 0
+[polite] 2027-01-01 07:53:36 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-011
+ANSWERED prompt-rule line-011 bare: 48 answers with 254 tokens in 4.6 s, peak 5.97 GB
+ANSWERED prompt-rule line-011 messages: 384 answers with 2106 tokens in 55.9 s, peak 9.73 GB
+[polite] 2027-01-01 07:54:40 exit code 0
+[polite] 2027-01-01 07:54:42 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-011
+ANSWERED prompt-changes line-011 bare: 48 answers with 136 tokens in 3.7 s, peak 5.89 GB
+ANSWERED prompt-changes line-011 messages: 384 answers with 1172 tokens in 48.6 s, peak 9.55 GB
+[polite] 2027-01-01 07:55:40 exit code 0
+[polite] 2027-01-01 07:55:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-011
+ANSWERED prompt-two line-011 bare: 48 answers with 149 tokens in 3.8 s, peak 5.89 GB
+ANSWERED prompt-two line-011 messages: 384 answers with 1161 tokens in 49.6 s, peak 9.41 GB
+[polite] 2027-01-01 07:56:41 exit code 0
+[polite] 2027-01-01 07:56:44 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-011
+ANSWERED prompt-broad-a line-011 bare: 48 answers with 146 tokens in 3.8 s, peak 5.95 GB
+ANSWERED prompt-broad-a line-011 messages: 384 answers with 1189 tokens in 50.2 s, peak 9.4 GB
+[polite] 2027-01-01 07:57:42 exit code 0
+[polite] 2027-01-01 07:57:44 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-011
+ANSWERED prompt-broad-b line-011 bare: 48 answers with 144 tokens in 3.8 s, peak 5.95 GB
+ANSWERED prompt-broad-b line-011 messages: 384 answers with 1172 tokens in 48.3 s, peak 9.43 GB
+[polite] 2027-01-01 07:58:42 exit code 0
+[polite] 2027-01-01 07:58:45 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-011
+ANSWERED adapter-none line-011 bare: 48 answers with 140 tokens in 4.3 s, peak 4.35 GB
+ANSWERED adapter-none line-011 messages: 384 answers with 1158 tokens in 51.5 s, peak 6.17 GB
+[polite] 2027-01-01 07:59:46 exit code 0
+[polite] 2027-01-01 07:59:48 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-011
+ANSWERED adapter-changes line-011 bare: 48 answers with 142 tokens in 4.3 s, peak 4.35 GB
+ANSWERED adapter-changes line-011 messages: 384 answers with 1161 tokens in 51.3 s, peak 5.83 GB
+[polite] 2027-01-01 08:00:50 exit code 0
+[polite] 2027-01-01 08:00:52 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-011
+ANSWERED adapter-two line-011 bare: 48 answers with 151 tokens in 4.3 s, peak 4.34 GB
+ANSWERED adapter-two line-011 messages: 384 answers with 1142 tokens in 51.4 s, peak 5.83 GB
+[polite] 2027-01-01 08:01:53 exit code 0
+[polite] 2027-01-01 08:01:55 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-011
+ANSWERED adapter-broad-a line-011 bare: 48 answers with 143 tokens in 4.3 s, peak 4.31 GB
+ANSWERED adapter-broad-a line-011 messages: 384 answers with 1156 tokens in 52.7 s, peak 5.8 GB
+[polite] 2027-01-01 08:02:57 exit code 0
+[polite] 2027-01-01 08:02:59 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-011
+ANSWERED adapter-broad-b line-011 bare: 48 answers with 145 tokens in 4.3 s, peak 4.37 GB
+ANSWERED adapter-broad-b line-011 messages: 384 answers with 1136 tokens in 51.5 s, peak 5.8 GB
+[polite] 2027-01-01 08:04:00 exit code 0
+DONE line-011 08:04:00
+[polite] 2027-01-01 08:04:03 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-none line-012
+ANSWERED prompt-none line-012 bare: 48 answers with 317 tokens in 5.2 s, peak 5.82 GB
+ANSWERED prompt-none line-012 messages: 384 answers with 2305 tokens in 54.8 s, peak 9.03 GB
+[polite] 2027-01-01 08:05:07 exit code 0
+[polite] 2027-01-01 08:05:10 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-rule line-012
+ANSWERED prompt-rule line-012 bare: 48 answers with 247 tokens in 4.5 s, peak 6.23 GB
+[polite] 2027-01-01 08:05:31 a request from another computer is in progress, paused
+[polite] 2027-01-01 08:06:02 resumed after 31 s
+ANSWERED prompt-rule line-012 messages: 384 answers with 1848 tokens in 85.0 s, peak 9.64 GB
+[polite] 2027-01-01 08:06:45 exit code 0
+[polite] 2027-01-01 08:06:45 somebody else used the machine 74 s ago, waiting for 180 s of silence
+[polite] 2027-01-01 08:08:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-changes line-012
+ANSWERED prompt-changes line-012 bare: 48 answers with 132 tokens in 3.5 s, peak 5.94 GB
+ANSWERED prompt-changes line-012 messages: 384 answers with 1149 tokens in 48.7 s, peak 9.56 GB
+[polite] 2027-01-01 08:09:37 exit code 0
+[polite] 2027-01-01 08:09:39 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-two line-012
+ANSWERED prompt-two line-012 bare: 48 answers with 140 tokens in 3.7 s, peak 5.91 GB
+ANSWERED prompt-two line-012 messages: 384 answers with 1110 tokens in 48.2 s, peak 9.51 GB
+[polite] 2027-01-01 08:10:38 exit code 0
+[polite] 2027-01-01 08:10:40 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-a line-012
+ANSWERED prompt-broad-a line-012 bare: 48 answers with 128 tokens in 3.5 s, peak 5.85 GB
+ANSWERED prompt-broad-a line-012 messages: 384 answers with 1118 tokens in 48.0 s, peak 9.49 GB
+[polite] 2027-01-01 08:11:35 exit code 0
+[polite] 2027-01-01 08:11:37 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers prompt-broad-b line-012
+ANSWERED prompt-broad-b line-012 bare: 48 answers with 146 tokens in 4.1 s, peak 5.91 GB
+ANSWERED prompt-broad-b line-012 messages: 384 answers with 1099 tokens in 49.3 s, peak 9.49 GB
+[polite] 2027-01-01 08:12:36 exit code 0
+[polite] 2027-01-01 08:12:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-none line-012
+ANSWERED adapter-none line-012 bare: 48 answers with 134 tokens in 4.2 s, peak 4.26 GB
+ANSWERED adapter-none line-012 messages: 384 answers with 1114 tokens in 51.5 s, peak 5.8 GB
+[polite] 2027-01-01 08:13:39 exit code 0
+[polite] 2027-01-01 08:13:42 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-changes line-012
+ANSWERED adapter-changes line-012 bare: 48 answers with 133 tokens in 4.2 s, peak 4.3 GB
+ANSWERED adapter-changes line-012 messages: 384 answers with 1133 tokens in 50.7 s, peak 5.65 GB
+[polite] 2027-01-01 08:14:40 exit code 0
+[polite] 2027-01-01 08:14:42 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-two line-012
+ANSWERED adapter-two line-012 bare: 48 answers with 134 tokens in 4.1 s, peak 4.26 GB
+ANSWERED adapter-two line-012 messages: 384 answers with 1090 tokens in 50.4 s, peak 5.76 GB
+[polite] 2027-01-01 08:15:40 exit code 0
+[polite] 2027-01-01 08:15:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-a line-012
+ANSWERED adapter-broad-a line-012 bare: 48 answers with 134 tokens in 4.2 s, peak 4.31 GB
+ANSWERED adapter-broad-a line-012 messages: 384 answers with 1103 tokens in 50.6 s, peak 5.75 GB
+[polite] 2027-01-01 08:16:41 exit code 0
+[polite] 2027-01-01 08:16:43 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/less_memory.py 0 ~/slad/repo/slad/run_others.py ask ~/slad/repo/cards/E54.json ~/slad/hf/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306 ~/slad/e54/work ~/slad/e54-adapters ~/slad/e54/answers adapter-broad-b line-012
+ANSWERED adapter-broad-b line-012 bare: 48 answers with 135 tokens in 4.1 s, peak 4.26 GB
+ANSWERED adapter-broad-b line-012 messages: 384 answers with 1104 tokens in 53.7 s, peak 5.75 GB
+[polite] 2027-01-01 08:17:45 exit code 0
+DONE line-012 08:17:45
+ALL DONE
