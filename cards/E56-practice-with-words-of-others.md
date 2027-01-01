@@ -105,14 +105,14 @@ Each sentence names the model, the twelve lines and that language models wrote t
 - The nets of all sides by type, by both counts, X alone by type, X alone after changes minus after the rest, with intervals of 95%. The sides of E54 stand beside them: untrained, rule in words, changes only, two kinds, *broad*.
 - *Other author* minus each of these sides, *read-ours* minus *untrained* and minus *broad*, and *same author* minus *other author*, for every type and the score.
 - Claims 1 to 3 for the messages of each author, for each place, and with intervals from the lines alone.
-- **Is it only single words?** For every line and author a naive Bayes classifier like that of E54 learns from the messages that the reader by the other author practised with, and sorts the tested messages by their words. The nets of all sides where it is wrong.
+- **Is it only single words?** For every line and author a naive Bayes classifier like that of E54 learns from the messages that the reader by the other author practised with, each of them once, and sorts the tested messages by their words. Before it reads a word both answers are equally likely, as they are in the practice. A word is a run of letters, digits and apostrophes. X itself and words that no message of this practice has do not count, as in E54. The nets of all sides where it is wrong.
 - The nets by what the raters called a message, and where their digits differ.
 - The six kinds in both sets of sentences, one by one, beside *read-ours*, the broad readers with the kind left out and practised, and the two sides without practice.
 - The usual questions: right trios, corrections, plain facts, reading, general knowledge and far facts beside the readers of E39. Is anything lost?
 
 **Audit:** 102 answers, 34 of each new reader, drawn with the seed `slad-audit-E56`, half of them from the messages and half from our sentences, in each half up to five with both names or a word of denial. The lead sorts them blind and pushes the labels before the key is opened and before the evaluation. If more than five are sorted otherwise, they are named at the top of the page. The judge stays as it is.
 
-**Two programs:** `slad/free.py`, and `second/free.py`, written by a model of another company from this card and the older second programs, without sight of `slad/free.py`. They must agree on invented answers before the registration and on the real ones, in every sentence and in every number to 0.000000001.
+**Two programs:** `slad/free.py`, and `second/free.py`, written by a model of another company from this card and the older second programs, without sight of `slad/free.py`. They must agree on invented answers before the registration and on the real ones, in every sentence and in every number to 0.000000001. On three sets of invented answers they agree in all 1,362 of them (1 January 2027). The first time they differed in one table, because this card did not say how the word classifier treats unknown words. Since then it does.
 
 ## Known before
 

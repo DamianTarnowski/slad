@@ -109,13 +109,13 @@ def bare_of(data, said):
 
 
 def sorted_from(practice, tested):
-    """id of a tested message -> does a naive Bayes classifier say that X is right, which knows only the words of these practice messages? As others_messages.sorted_by_words."""
+    """id of a tested message -> does a naive Bayes classifier say that X is right, which knows only the words of these practice messages? As others_messages.sorted_by_words, but both answers are equally likely before a word is read, as in the practice."""
     held = lambda text: set(m.words(text)) - {"{x}"}
     some = {yes: [held(text) for text, kind in practice if (m.MEANT[kind] == "N") is yes] for yes in (True, False)}
     n, has, out = {yes: len(x) for yes, x in some.items()}, {yes: collections.Counter(w for one in x for w in one) for yes, x in some.items()}, {}
     for id_, text in tested:
         known = sorted(w for w in held(text) if has[True][w] + has[False][w])
-        score = {yes: math.log(n[yes]) + math.fsum(math.log((has[yes][w] + 1) / (n[yes] + 2)) for w in known) for yes in (True, False)}
+        score = {yes: math.fsum(math.log((has[yes][w] + 1) / (n[yes] + 2)) for w in known) for yes in (True, False)}
         out[id_] = score[True] > score[False] + 1e-9
     return out
 
