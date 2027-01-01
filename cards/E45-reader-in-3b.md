@@ -1,6 +1,6 @@
 # E45: the reader once more, in Qwen2.5-3B
 
-**DRAFT 2, 31 December 2026.** Author: Claude Code (Opus 5.6), lead. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-31-gemini-e45-card.md). Nothing is registered. No reader of this size exists, and the untrained 3B with the facts in its prompt has never been asked about the six other kinds of news.
+**FINAL before the registration, 1 January 2027.** Author: Claude Code (Opus 5.6), lead. Changed after [a review by Gemini 4 Neon](../reviews/2026-12-31-gemini-e45-card.md). The technical trial is over, and [what it found](#what-the-trial-found) stands below. No question, limit or rate changed because of it. No reader of this size existed before the trial, and the untrained 3B with the facts in its prompt has never been asked about the six other kinds of news.
 
 ## Question
 
@@ -130,8 +130,10 @@ Everything runs on the reference machine (Apple silicon, 24 GB, shared), after [
    - **Memory.** 1.5B needed 9.4 GB. For 3B we expect 16 to 17, and the graphics part of the machine can hold 17.8. If the highest memory of the longest step, or of the whole training of line 101, is above 16 GB, the program with less memory is used for all twelve lines, and line 101 is trained with it, anew and into another folder. If that is above 16 GB, too, nothing is registered.
    - **Training and plain questions.** The reader is trained. It and the untrained model are asked only for plain facts, reading, general knowledge and far facts, no news. At least 46 of the 48 plain questions about C must be answered from the list, and 18 of 20 answers of each way must be those of the library. If fewer are, a fault in the programs is looked for and named here. If the reader finds fewer than 46 facts and there is no fault, line 101 is trained once more at 0.00005 and asked the same plain questions. If it passes, that is the rate of all twelve lines. If not, nothing is registered, and the card ends with this sentence. No news about a stored fact is asked in the trial, so this choice cannot know a score.
    - The times are measured and written here.
-2. **Registration** with the checksums of all files, questions, tokens, programs and published numbers, tag `E45-card`.
+2. **Registration** of `slad/reader_3b_ordered.py`, which is this study with the training program of the trial, with the checksums of all files, questions, tokens, programs and published numbers, tag `E45-card`.
 3. **Run:** training and list *main*, line after line, then *new* for all lines, then *prompts*.
+
+The estimate before the trial:
 
 | | Estimate, a line | Twelve lines |
 |---|---|---|
@@ -140,6 +142,17 @@ Everything runs on the reference machine (Apple silicon, 24 GB, shared), after [
 | list *new*, both ways | 9 minutes | 1.8 hours |
 | list *prompts*, the reader | 2.5 minutes | 0.5 hours |
 | together | | **about 12 hours**, 14 to 15 with the program that needs less memory |
+
+<a id="what-the-trial-found"></a>
+
+**What the trial found, 1 January 2027,** line 101, before the registration. Its [record and answers](../results/E45/trial) are public.
+
+- **One step in two ways.** With the program of E38 the longest step needs 16.7 GB, so the one with less memory is used for all twelve lines. Loss by loss the two were the same, but at first their gradients were 1.06% of its size apart, and this card allows 1%. The limit stayed, and we looked for the reason. In single precision, in the first 12 layers, the two are 0.00003% apart, so they compute the same thing. In the half precision of all our trainings either of them is 12.5 to 12.7% from single precision, and they differed in the order in which the shares of queries, keys and values are summed on the way back. `slad/reader_3b_order.py` is the program with less memory and the order of the program of E38. Its gradient is that of E38's program to the last bit, with 12.0 GB. It trains all twelve lines.
+- **Memory.** The whole training of line 101 needed 11.6 GB at most, the answers 14.2 GB.
+- **The reader** at the rate 0.0002 finds 48 of 48 plain facts about C in the list, and none without it. The rate stays.
+- **The untrained model** finds 43 of 48, fewer than 46. So we looked for a fault in the programs and found none. Its 20 compared answers are those of the library, its prompts are those that the reader answered without a mistake, and each of its five wrong answers is the name of another fact in the same list. In E13 it found 97.6% of them, in twelve other lines. How many facts either of the two must find for a verdict is asked of the reader only (rule 3), and this stays so. A low score of the untrained model can therefore contain a part that comes from finding the wrong line of the list. The page shows the plain facts of both.
+- **Answers.** 20 of 20 compared answers of both are those of the library. Reading 100 and 99.2%, general knowledge 98 and 100%, far facts 100 and 99.0%, for the reader and the untrained model with the list.
+- **Time.** 39 minutes for the training, 1.5 minutes for the questions of the engine without a list, and about one minute for 324 plain questions with the list. The estimate of about 12 hours stays.
 
 **Given up first,** if the machine is needed: *prompts*, then *new*. A list is given up for all lines and both ways, because of the clock and never because of an answer, and the page says so. List *main* is never cut. Without it there is no verdict.
 

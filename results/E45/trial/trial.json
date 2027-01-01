@@ -1,0 +1,33 @@
+{
+ "training": {
+  "train_s": 2344.5,
+  "total_s": 2429.3,
+  "peak_gb": 11.56
+ },
+ "written": {
+  "list: closed": 1.0,
+  "list: read": 1.0,
+  "list: know": 0.98,
+  "list: far": 1.0,
+  "no list: recall, C": 0.0,
+  "no list: reading": 0.9692307692307692,
+  "no list: general knowledge": 0.96,
+  "no list: far facts": 1.0,
+  "library": 20,
+  "seconds": 54.7,
+  "peak_gb": 14.15
+ },
+ "untrained": {
+  "list: closed": 0.8958333333333334,
+  "list: read": 0.9923076923076923,
+  "list: know": 1.0,
+  "list: far": 0.9895833333333334,
+  "no list: recall, C": 0.0,
+  "no list: reading": 0.9692307692307692,
+  "no list: general knowledge": 0.96,
+  "no list: far facts": 1.0,
+  "library": 20,
+  "seconds": 64.2,
+  "peak_gb": 14.09
+ }
+}
