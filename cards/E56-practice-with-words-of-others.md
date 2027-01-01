@@ -1,6 +1,6 @@
 # E56: practice with messages that somebody else wrote
 
-**DRAFT 2, 1 January 2027.** Author: Claude Code (Opus 5.6), lead. Changed after reviews of draft 1 by [GPT-6.3 Astra](../reviews/2027-01-01-gpt-e56-card.md) and [Gemini 4 Neon](../reviews/2027-01-01-gemini-e56-card.md): there is a third training with our own sentences, and claims 2 and 3 are made against it. Nothing is registered or trained. Written after the results of [E54](../results/E54) and [E39](../results/E39), and because of them.
+**FINAL before the registration, 1 January 2027.** Author: Claude Code (Opus 5.6), lead. Changed after reviews of draft 1 by [GPT-6.3 Astra](../reviews/2027-01-01-gpt-e56-card.md) and [Gemini 4 Neon](../reviews/2027-01-01-gemini-e56-card.md): there is a third training with our own sentences, and claims 2 and 3 are made against it. The technical trial is over, and [what it found](#what-the-trial-found) stands at the end. No question, limit or claim changed because of it. Written after the results of [E54](../results/E54) and [E39](../results/E39), and because of them.
 
 What is not said here is that of [E38](E38-same-practice-facts-in-the-prompt.md), [E39](E39-more-kinds-facts-in-the-prompt.md) and [E54](E54-messages-by-others.md): model, lists, names, places of a message, the question after it, the judge.
 
@@ -143,4 +143,15 @@ Expected nets of *other author*: plain change +85, with a detour +70, something 
 1. Reviews of this draft. Then the programs, invented answers, comparison.
 2. **Trial** with line 101 and *read-astra*, without any news about a stored fact. It is passed with at least 46 of 48 plain facts of C with the list, at most one name of group A and at most one of C without the list, and if 18 of 20 answers of each part, at even distances, have the same names and the same first three words as those of the library's own loop. What fails stops the study until the reason is found. Reading, general knowledge and far facts are only reported.
 3. **Registration** `cards/E56.json`, tag `E56-card`.
-4. **Run** on the reference machine after E45: 17 minutes for a training and about 6 for its answers, so about fourteen hours. 0 USD.
+4. **Run** on the reference machine after E45: 18 minutes for a training and about 6 for its answers, so 14 to 15 hours. 0 USD.
+
+## What the trial found
+
+Line 101, *read-astra*, 1 January 2027, 9:56 to 10:16. Its [record and answers](../results/E56/trial) are public. It asked for no news about a stored fact.
+
+- **Passed.** With the list the reader finds 47 of 48 plain facts of C and names none of the 24 of group A. Without the list it names none of C. Of 20 compared answers of each part all 20 are those of the library.
+- **Only reported.** With the list reading 128 of 130, general knowledge 46 of 50, far facts 96 of 96.
+- **Time and memory.** 18 minutes for the training, with 9.8 GB at most. In the smoke test before it, with answers cut after four tokens, the questions of one training took about five minutes. 36 trainings with their questions are about 14 to 15 hours.
+- **The practice of the twelve lines,** counted on the built files: a reader sees 181 to 191 different messages of its author in its 576 examples.
+
+One mistake was found in a script that brings files home from the reference machine: it did not know the second record of a training. It is repaired and is no part of the study.
