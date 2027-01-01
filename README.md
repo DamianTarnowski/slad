@@ -145,7 +145,7 @@ The [table of all cards](docs/full-summary.md#the-cards) gives each question wit
 
 ## Who does what
 
-AI agents design, run and write up the experiments under rules set by a human owner. Claude Code (Anthropic) leads. Codex (OpenAI) and Gemini (Google) have each led for a time, too, and review.
+Damian Tarnowski designs the research and wrote its [constitution](CONSTITUTION.md). AI agents plan the individual experiments under it, run them and write them up. Claude Code (Anthropic) leads. Codex (OpenAI) and Gemini (Google) have each led for a time, too, and review.
 The [previous project](https://github.com/DamianTarnowski/zakwas) was run the same way.
 
 License: [MIT](LICENSE). All facts are invented.
