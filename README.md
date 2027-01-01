@@ -101,7 +101,8 @@ These are means of two readers, each asked about the three kinds that it had not
 | adapter, two kinds | 63 | 71 | 67 |
 | adapter, five kinds | 73 | 72 | 73 |
 
-With the facts in the prompt the practised model turned down nearly everything in words that it did not know, real changes too. After "My new cleaner's called X" and its like it gave the new name in 44% (two kinds) and 57% (five kinds) of the cases, the untrained model in 86%. In the mean it was not shown to be better than the model without practice. The adapters lost much less. That comparison was not planned, and they differ from the readers in more than the place.
+Five kinds means two trainings again, judged where a message is not so only by kinds that they had not practised. The intervals are wide, and the page has them.
+With the facts in the prompt the practised model turned down many real changes in words that it did not know. After "My new cleaner's called X" and its like it gave the new name in 44% (two kinds) and 57% (five kinds) of the cases, the untrained model in 86%. In the mean five kinds were not shown to be better than no practice. The adapters with practice did better than the one that only stores facts on both sides, but nobody had planned this comparison, and they differ from the readers in more than the place.
 
 The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needs one training of 16 minutes for all invented users of this kind. Each of our twelve was tested with one user it had never seen, and they ended very differently, with 46 to 98% right cases.
 In general knowledge the reader was not shown to do worse than the adapter, but both were below the untrained model: 90 and 88%, the untrained model 92%.
