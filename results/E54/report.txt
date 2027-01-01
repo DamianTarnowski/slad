@@ -1,0 +1,5 @@
+1. gap, prompt: NOT MEASURABLE; difference of the gains +9.5 (-15.0 to +34.0); gain in something else +59.1 (+39.2 to +79.0); gain in not so +49.7 (+26.2 to +73.1); prompt-two gives X alone after 43.7% of the plain changes
+2. gap, adapter: NO DIFFERENCE SHOWN; difference of the gains +29.9 (-4.9 to +64.6); gain in something else +83.8 (+61.9 to +105.6); gain in not so +53.9 (+20.0 to +87.8); another verdict: messages of astra alone; another verdict: without towns; another verdict: the twelve lines alone
+3. left out, prompt: NOT MEASURABLE; net of not so +5.2 (-7.6 to +17.9); with the changes +18.3 (+8.9 to +27.8); prompt-two gives X alone after 43.7% of the plain changes
+4. left out, adapter: NO DIFFERENCE SHOWN; net of not so +12.8 (-5.4 to +31.1); with the changes +11.4 (+2.3 to +20.6)
+5. untrained, prompt: NO DIFFERENCE SHOWN; score +6.9 (-3.4 to +17.1); score, second count +6.7 (-3.6 to +16.9); another verdict: without brands; another verdict: the twelve lines alone

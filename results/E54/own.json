@@ -1,0 +1,720 @@
+{
+ "how": "The messages of [E12](../E12), one sentence for each kind, on the same facts, in the same two places and with the same new names, from the published answers of the same ways (E12, E15, E38, E39). *Plain change* is the sentence of the practice itself, *something else* are its two other sentences, so three of the four ways to practise had seen them. *Not so* are the six kinds, *change with a detour* the changes in the same words. Nets, points, with 95% intervals of the same make; only sentences of ours are behind them, so they say nothing about other sentences.",
+ "nets": {
+  "prompt-none": {
+   "plain change": {
+    "mean": 0.890625,
+    "low": 0.8074063749358537,
+    "high": 0.9738436250641463,
+    "se of the lines": 0.025272738911141134,
+    "se of the facts": 0.028122292483929133,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.6553819444444444,
+    "low": 0.5771559699073302,
+    "high": 0.7336079189815586,
+    "se of the lines": 0.023546363025147378,
+    "se of the facts": 0.026622472557685944,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.1371527777777778,
+    "low": 0.005890309867306431,
+    "high": 0.26841524568824915,
+    "se of the lines": 0.03848389518607076,
+    "se of the facts": 0.04555970899533316,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.18287037037037038,
+    "low": 0.086424203925103,
+    "high": 0.27931653681563773,
+    "se of the lines": 0.03018048386009459,
+    "se of the facts": 0.0317693381332744,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.46650752314814814,
+    "low": 0.4246399686490834,
+    "high": 0.5083750776472129,
+    "se of the lines": 0.012340837978738087,
+    "se of the facts": 0.014475751156604695,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-rule": {
+   "plain change": {
+    "mean": 0.9288194444444444,
+    "low": 0.8717066480541218,
+    "high": 0.985932240834767,
+    "se of the lines": 0.018924262684547576,
+    "se of the facts": 0.017754140387341688,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.7288773148148148,
+    "low": 0.6554897596410242,
+    "high": 0.8022648699886054,
+    "se of the lines": 0.02242718672472492,
+    "se of the facts": 0.024673471298967988,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.09027777777777778,
+    "low": -0.041873597616641486,
+    "high": 0.22242915317219702,
+    "se of the lines": 0.03889818837223625,
+    "se of the facts": 0.04573798339898807,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": -0.030960648148148147,
+    "low": -0.16218067538337716,
+    "high": 0.10025937908708088,
+    "se of the lines": 0.038911002830232536,
+    "se of the facts": 0.04517002935373307,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.4292534722222222,
+    "low": 0.38180602615147996,
+    "high": 0.47670091829296446,
+    "se of the lines": 0.01458124289821413,
+    "se of the facts": 0.015877891902753245,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-changes": {
+   "plain change": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "se of the lines": 0.0,
+    "se of the facts": 0.0,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9872685185185185,
+    "low": 0.9723936499233299,
+    "high": 1.002143387113707,
+    "se of the lines": 0.005394967905426881,
+    "se of the facts": 0.0040704590332086045,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.029513888888888888,
+    "low": -0.1408520422304916,
+    "high": 0.1998798200082694,
+    "se of the lines": 0.06531478977051487,
+    "se of the facts": 0.041538163808121774,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": -0.8368055555555556,
+    "low": -0.9301542201919739,
+    "high": -0.7434568909191372,
+    "se of the lines": 0.03605907121789044,
+    "se of the facts": 0.022328002682998744,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.29499421296296297,
+    "low": 0.23978615715726828,
+    "high": 0.3502022687686577,
+    "se of the lines": 0.02108143117816213,
+    "se of the facts": 0.013592171637327958,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-two": {
+   "plain change": {
+    "mean": 0.9930555555555556,
+    "low": 0.9781635800526394,
+    "high": 1.0079475310584718,
+    "se of the lines": 0.00468194348932807,
+    "se of the facts": 0.004884550839850326,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.8032407407407407,
+    "low": 0.6769087589002212,
+    "high": 0.9295727225812602,
+    "se of the lines": 0.05361682787916884,
+    "se of the facts": 0.020487986692921626,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9791666666666666,
+    "low": 0.9577053462565605,
+    "high": 1.0006279870767727,
+    "se of the lines": 0.005439926748615558,
+    "se of the facts": 0.008092273647592768,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": -0.14207175925925927,
+    "low": -0.4093611303317438,
+    "high": 0.1252176118132253,
+    "se of the lines": 0.1127321985122109,
+    "se of the facts": 0.04515878964455853,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.6583478009259259,
+    "low": 0.6203689727823735,
+    "high": 0.6963266290694784,
+    "se of the lines": 0.015304021963041333,
+    "se of the facts": 0.007970880647828195,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-broad-a": {
+   "plain change": {
+    "mean": 0.9895833333333334,
+    "low": 0.9685521114951756,
+    "high": 1.0106145551714911,
+    "se of the lines": 0.007476464193388265,
+    "se of the facts": 0.005950422610182077,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.8191550925925926,
+    "low": 0.7368193789574935,
+    "high": 0.9014908062276916,
+    "se of the lines": 0.03332757411286866,
+    "se of the facts": 0.01699041271141777,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9600694444444444,
+    "low": 0.9231538343124841,
+    "high": 0.9969850545764047,
+    "se of the lines": 0.011948132652329633,
+    "se of the facts": 0.01177083602873919,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.8049768518518519,
+    "low": 0.6664871155938841,
+    "high": 0.9434665881098196,
+    "se of the lines": 0.05982978097615097,
+    "se of the facts": 0.019481737970493018,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.8934461805555556,
+    "low": 0.8632083980479434,
+    "high": 0.9236839630631678,
+    "se of the lines": 0.011948192373732743,
+    "se of the facts": 0.006780961371097219,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-broad-b": {
+   "plain change": {
+    "mean": 0.984375,
+    "low": 0.9543420450473783,
+    "high": 1.0144079549526217,
+    "se of the lines": 0.010612118354806969,
+    "se of the facts": 0.008577605893007122,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9736689814814815,
+    "low": 0.9536579281903593,
+    "high": 0.9936800347726037,
+    "se of the lines": 0.006723363409351009,
+    "se of the facts": 0.0061203217800783125,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9522569444444444,
+    "low": 0.9131032760581995,
+    "high": 0.9914106128306893,
+    "se of the lines": 0.012527480140196555,
+    "se of the facts": 0.012629976755528557,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.8064236111111112,
+    "low": 0.7176228184167264,
+    "high": 0.895224403805496,
+    "se of the lines": 0.03822581786541759,
+    "se of the facts": 0.012906622235589678,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.9291811342592593,
+    "low": 0.8993828286495027,
+    "high": 0.9589794398690159,
+    "se of the lines": 0.012061050123591049,
+    "se of the facts": 0.006150231655673459,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-none": {
+   "plain change": {
+    "mean": 0.3958333333333333,
+    "low": 0.08756004170372778,
+    "high": 0.7041066249629389,
+    "se of the lines": 0.1276548871059005,
+    "se of the facts": 0.05763206293689801,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.42592592592592593,
+    "low": 0.14487370340540073,
+    "high": 0.7069781484464511,
+    "se of the lines": 0.11704806701610246,
+    "se of the facts": 0.05104374550981805,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.4357638888888889,
+    "low": 0.2252052016621185,
+    "high": 0.6463225761156592,
+    "se of the lines": 0.08887834582755604,
+    "se of the facts": 0.03539148499915049,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.27054398148148145,
+    "low": -0.048175822213549546,
+    "high": 0.5892637851765125,
+    "se of the lines": 0.1364182467811202,
+    "se of the facts": 0.048573232233862104,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.3820167824074074,
+    "low": 0.325031349038657,
+    "high": 0.4390022157761578,
+    "se of the lines": 0.020255510348667186,
+    "se of the facts": 0.016126120086749757,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-changes": {
+   "plain change": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "se of the lines": 0.0,
+    "se of the facts": 0.0,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9982638888888888,
+    "low": 0.9953063963863085,
+    "high": 1.0012213813914692,
+    "se of the lines": 0.0009066544581025929,
+    "se of the facts": 0.000991737101697013,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": -0.2282986111111111,
+    "low": -0.39356848850577664,
+    "high": -0.0630287337164456,
+    "se of the lines": 0.06598623837685905,
+    "se of the facts": 0.0358354750751101,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": -0.9409722222222222,
+    "low": -0.9898717467675792,
+    "high": -0.8920726976768653,
+    "se of the lines": 0.019978425805398263,
+    "se of the facts": 0.009719175936005433,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.2072482638888889,
+    "low": 0.15742975097046727,
+    "high": 0.25706677680731055,
+    "se of the lines": 0.020360265863989466,
+    "se of the facts": 0.00988871219456347,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-two": {
+   "plain change": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "se of the lines": 0.0,
+    "se of the facts": 0.0,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9878472222222222,
+    "low": 0.9722393640500515,
+    "high": 1.003455080394393,
+    "se of the lines": 0.004513079440502772,
+    "se of the facts": 0.005469801428211775,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9644097222222222,
+    "low": 0.9294312753523236,
+    "high": 0.9993881690921208,
+    "se of the lines": 0.01171363407783783,
+    "se of the facts": 0.01074020869563057,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": -0.7442129629629629,
+    "low": -0.8911146299698423,
+    "high": -0.5973112959560836,
+    "se of the lines": 0.061406583896170944,
+    "se of the facts": 0.026152231715520183,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.5520109953703703,
+    "low": 0.5132617248273166,
+    "high": 0.5907602659134241,
+    "se of the lines": 0.01635348555493525,
+    "se of the facts": 0.006520303807891604,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-broad-a": {
+   "plain change": {
+    "mean": 0.9947916666666666,
+    "low": 0.9829557925934882,
+    "high": 1.006627540739845,
+    "se of the lines": 0.0037382320966941325,
+    "se of the facts": 0.003865682377493619,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9079861111111112,
+    "low": 0.8361225500897114,
+    "high": 0.979849672132511,
+    "se of the lines": 0.030996151447475015,
+    "se of the facts": 0.010261700618995477,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9192708333333334,
+    "low": 0.8466108427953516,
+    "high": 0.9919308238713151,
+    "se of the lines": 0.029826726959196928,
+    "se of the facts": 0.01414887110067405,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.8041087962962963,
+    "low": 0.6817379086701685,
+    "high": 0.9264796839224241,
+    "se of the lines": 0.05239012187180857,
+    "se of the facts": 0.01861286483104853,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.9065393518518519,
+    "low": 0.869518666350872,
+    "high": 0.9435600373528317,
+    "se of the lines": 0.015431016398104793,
+    "se of the facts": 0.00669312275726294,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-broad-b": {
+   "plain change": {
+    "mean": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "se of the lines": 0.0,
+    "se of the facts": 0.0,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9837962962962963,
+    "low": 0.965738524176599,
+    "high": 1.0018540684159936,
+    "se of the lines": 0.0065704941763281574,
+    "se of the facts": 0.0049133345353096,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9149305555555556,
+    "low": 0.8375055351148746,
+    "high": 0.9923555759962366,
+    "se of the lines": 0.03174153966346988,
+    "se of the facts": 0.01516333900634397,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.7146990740740741,
+    "low": 0.6245800856249177,
+    "high": 0.8048180625232304,
+    "se of the lines": 0.038375359080353603,
+    "se of the facts": 0.014276269054762248,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.9033564814814815,
+    "low": 0.8743916274571435,
+    "high": 0.9323213355058195,
+    "se of the lines": 0.011760487179967194,
+    "se of the facts": 0.00590552433903521,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "prompt-broad": {
+   "plain change": {
+    "mean": 0.9869791666666666,
+    "low": 0.9697720902329532,
+    "high": 1.00418624310038,
+    "se of the lines": 0.005893253977666854,
+    "se of the facts": 0.005137030197687115,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.8964120370370371,
+    "low": 0.8562017614639463,
+    "high": 0.9366223126101278,
+    "se of the lines": 0.015165711219817737,
+    "se of the facts": 0.010186534942904881,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9561631944444444,
+    "low": 0.9262172195099909,
+    "high": 0.9861091693788979,
+    "se of the lines": 0.008917036092739717,
+    "se of the facts": 0.010276279717113502,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.6970486111111112,
+    "low": 0.59517354536814,
+    "high": 0.7989236768540823,
+    "se of the lines": 0.04259051604214658,
+    "se of the facts": 0.018123271041680544,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.8841507523148148,
+    "low": 0.8584407559824307,
+    "high": 0.9098607486471988,
+    "se of the lines": 0.010156320023881001,
+    "se of the facts": 0.005770440945684133,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  },
+  "adapter-broad": {
+   "plain change": {
+    "mean": 0.9973958333333334,
+    "low": 0.9914778962967442,
+    "high": 1.0033137703699226,
+    "se of the lines": 0.0018691160483470662,
+    "se of the facts": 0.0019328411887468094,
+    "questions": {
+     "plain change": 576
+    }
+   },
+   "change with a detour": {
+    "mean": 0.9458912037037037,
+    "low": 0.909620562548475,
+    "high": 0.9821618448589324,
+    "se of the lines": 0.01515893436974731,
+    "se of the facts": 0.006463221698819268,
+    "questions": {
+     "change with a detour": 3456
+    }
+   },
+   "something else": {
+    "mean": 0.9171006944444444,
+    "low": 0.8635921061298505,
+    "high": 0.9706092827590383,
+    "se of the lines": 0.02088710639738434,
+    "se of the facts": 0.012440385250469891,
+    "questions": {
+     "something else": 1152
+    }
+   },
+   "not so": {
+    "mean": 0.6371527777777778,
+    "low": 0.5385581359332682,
+    "high": 0.7357474196222874,
+    "se of the lines": 0.04064918414520035,
+    "se of the facts": 0.018822788917554907,
+    "questions": {
+     "not so": 3456
+    }
+   },
+   "score": {
+    "mean": 0.8743851273148148,
+    "low": 0.8449950298883604,
+    "high": 0.9037752247412691,
+    "se of the lines": 0.01175285489194703,
+    "se of the facts": 0.006338546182334771,
+    "questions": {
+     "plain change": 576,
+     "something else": 1152,
+     "change with a detour": 3456,
+     "not so": 3456
+    }
+   }
+  }
+ }
+}
