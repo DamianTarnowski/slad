@@ -88,7 +88,7 @@ The adapter's column has the best training we had for each row, three different 
 | practised two other kinds | 33% | 18% |
 | practised five kinds, not the one asked about | 77% | 45% |
 
-With the new sentences most of the gain comes from denials and rumours. For dreams none was shown, and after a plan that was carried out these readers missed the change more often than the untrained model did. They go by an ending that sounds like *no*: "A colleague denies it, and she was wrong" still defeats them. A rule in the system prompt that names all six kinds did not help the untrained model.
+These are means of two readers, each asked about the three kinds that it had not practised. With the new sentences most of the gain comes from denials and rumours. For dreams none was shown, and after a plan that was carried out these readers missed the change more often than the untrained model did. A denial that turns out wrong ("A colleague denies it. I checked, and she was refuted") still defeats them: they keep the old name. A rule in the system prompt that names all six kinds did not help the untrained model.
 
 The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needs one training of 16 minutes for all invented users of this kind. Each of our twelve was tested with one user it had never seen, and they ended very differently, with 46 to 98% right cases.
 In general knowledge the reader was not shown to do worse than the adapter, but both were below the untrained model: 90 and 88%, the untrained model 92%.
