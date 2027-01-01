@@ -12,7 +12,7 @@ Everything below can also be run by one command in a fresh clone: `python -m sla
 
 The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them. On the same day each section ran alone there, with only the earlier ones that the program adds, and no command failed.
 
-On 31 December 2026, 47 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
+On 1 January 2027, 48 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -787,6 +787,20 @@ The other sides are the published numbers of E07, E11, E12, E16 and E17 in `resu
     python second/written.py check/data38 results check/E38/runs check/E38/answers check/E38-second.json
     python -m second.compare_written check/E38.json check/E38-second.json
     python -X utf8 -m slad.page_written results/E38 | cmp - results/E38/README.md
+
+The last line prints nothing if the page follows from the published files.
+
+### Broader practice for the model that reads its facts, E39
+
+The reader with two kinds is that of E38. Both programs take the published numbers of the other sides from `results/`:
+
+    mkdir check/E39
+    tar xf results/E39/raw.tar.xz -C check/E39
+    for s in build build_cure build_guard build_broad build_written build_broad_read; do python -m slad.$s check/data39 $ALL; done
+    python -m slad.broad_read evaluate check/data39 check/E39/runs check/E39/answers check/E39.json
+    python second/broad_read.py check/data39 results check/E39/runs check/E39/answers check/E39-second.json
+    python -m second.compare_broad_read check/E39.json check/E39-second.json
+    python -X utf8 -m slad.page_broad_read results/E39 | cmp - results/E39/README.md
 
 The last line prints nothing if the page follows from the published files.
 

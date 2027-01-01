@@ -78,7 +78,17 @@ The facts can also simply stand in the prompt, as a list. Without training, the 
 **No better place was shown** in the first three rows, which decide. That does not mean that both are equal: the trainings differ so much from one another that a lead of ten points for either side is still possible. In the last row the prompt was ahead: a list just gets longer, while the adapter was trained again, without the older facts counted here, and forgot some of them. We had expected this, so the row does not count for the verdict.
 The adapter's column has the best training we had for each row, three different ones. The place is not the only difference: the reader practised with 288 users, an adapter knows one.
 
-**What was not practised did not get better.** In the row of the six kinds the practised reader is not ahead of the untrained model, and by a second way of counting, which accepts "X is wrong, it should be Y", it is behind (33 against 43%). It took a new name although nothing had changed in 57% of these cases, the untrained model in 36%, and after "Somebody said that my dentist is X now. That is wrong." in 65 and 3%. We did not plan these last two comparisons. The practice never held news that takes itself back.
+**Practice with two kinds of look-alikes did not reach six others.** In the row of the six kinds the practised reader is not ahead of the untrained model, and by a second way of counting, which accepts "X is wrong, it should be Y", it is behind (33 against 43%). It took a new name although nothing had changed in 57% of these cases, the untrained model in 36%, and after "Somebody said that my dentist is X now. That is wrong." in 65 and 3%. We did not plan these last two comparisons. The practice never held news that takes itself back.
+
+**Broader practice did.** In [E39](results/E39) the reader practised five kinds and was then asked about three that it had never met: a denial, news that is out of date, a rumour, a dream, a plan or a wish. Right minus reversed pairs, mean of the six kinds:
+
+| Facts in the prompt | the sentences used before | new sentences |
+|---|---|---|
+| untrained | 36% | 17% |
+| practised two other kinds | 33% | 18% |
+| practised five kinds, not the one asked about | 77% | 45% |
+
+With the new sentences most of the gain comes from denials and rumours. For dreams none was shown, and after a plan that was carried out these readers missed the change more often than the untrained model did. They go by an ending that sounds like *no*: "A colleague denies it, and she was wrong" still defeats them. A rule in the system prompt that names all six kinds did not help the untrained model.
 
 The costs differ, too. With 72 facts in the prompt a question has 756 tokens instead of 69. An adapter needs a training for every user, and another one when facts are added. The model that reads needs one training of 16 minutes for all invented users of this kind. Each of our twelve was tested with one user it had never seen, and they ended very differently, with 46 to 98% right cases.
 In general knowledge the reader was not shown to do worse than the adapter, but both were below the untrained model: 90 and 88%, the untrained model 92%.
@@ -95,14 +105,14 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 
 ## The cards
 
-Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 47 of them have a result: E01 to E38, E40 to E44 and E46 to E49. E39 is running. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md), [E54](cards/E54-messages-by-others.md), whose messages were written by other models, and [E55](cards/E55-larger-without-practice.md), which asks larger models without training.
+Every experiment has a card with its question, rules and predictions, pushed before its registered runs and not changed afterwards. 48 of them have a result: E01 to E44 and E46 to E49. Drafts, with nothing measured yet: [E45](cards/E45-reader-in-3b.md), [E50](cards/E50-one-prompt-nothing-stable.md), [E51](cards/E51-how-many-prompts.md), [E52](cards/E52-recalled-or-told.md), [E53](cards/E53-weaker-adapter.md), [E54](cards/E54-messages-by-others.md), whose messages were written by other models, and [E55](cards/E55-larger-without-practice.md), which asks larger models without training.
 The [table of all cards](docs/full-summary.md#the-cards) gives each question with its answer. By topic:
 
 | Topic | Results |
 |---|---|
 | Are stored facts harder to correct? | [E01](results/E01), [E04](results/E04), [E05](results/E05), [E06](results/E06), [E08](results/E08), [E10](results/E10), [E14](results/E14), [E18](results/E18) |
 | Changing when it should, staying when it should | [E07](results/E07), [E11](results/E11), [E12](results/E12), [E15](results/E15), [E16](results/E16), [E40](results/E40), [E43](results/E43) |
-| In the adapter or in the prompt? | [E38](results/E38), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
+| In the adapter or in the prompt? | [E38](results/E38), [E39](results/E39), and with an untrained reader [E02](results/E02), [E07](results/E07), [E12](results/E12) |
 | Remedies for lost corrections | [E02](results/E02), [E03](results/E03), [E09](results/E09), [E37](results/E37) |
 | System prompts and orders | [E13](results/E13), [E17](results/E17), [E19](results/E19), [E21](results/E21), [E41](results/E41), [E42](results/E42), [E44](results/E44), [E46](results/E46), [E47](results/E47), [E48](results/E48), [E49](results/E49) |
 | Using a stored name in a task | [E22](results/E22), [E23](results/E23), [E24](results/E24), [E25](results/E25), [E26](results/E26), [E27](results/E27), [E30](results/E30), [E33](results/E33) |
