@@ -1,0 +1,34 @@
+{
+ "gemma": {
+  "names, of 24": 24,
+  "the same both times, of 24": 24,
+  "cut": 0,
+  "made-up messages": {
+   "new": 16,
+   "old": 32
+  },
+  "with a word of denial": 0,
+  "seconds a question": {
+   "turn": 1.057,
+   "note": 0.995
+  },
+  "hours for the run": 4.9,
+  "passed": true
+ },
+ "qwen": {
+  "names, of 24": 24,
+  "the same both times, of 24": 24,
+  "cut": 0,
+  "made-up messages": {
+   "new": 16,
+   "old": 32
+  },
+  "with a word of denial": 0,
+  "seconds a question": {
+   "turn": 1.375,
+   "note": 1.259
+  },
+  "hours for the run": 6.3,
+  "passed": true
+ }
+}

@@ -1,0 +1,47 @@
+[polite] 2027-01-02 17:54:56 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/run_larger.py ask trial ~/slad/e55-trial/work ~/slad/e55-trial/answers gemma line-101
+ANSWERED gemma line-101 told-names: 24 answers with 59 tokens in 33.1 s
+ANSWERED gemma line-101 told-names-again: 24 answers with 59 tokens in 13.3 s
+ANSWERED gemma line-101 told-made-up: 48 answers with 120 tokens in 50.2 s
+[polite] 2027-01-02 17:56:35 exit code 0
+DONE gemma line-101 17:56:35
+[polite] 2027-01-02 17:56:38 try 1 of 3: ~/zakwas/venv/bin/python ~/slad/repo/slad/run_larger.py ask trial ~/slad/e55-trial/work ~/slad/e55-trial/answers qwen line-101
+ANSWERED qwen line-101 told-names: 24 answers with 122 tokens in 37.2 s
+ANSWERED qwen line-101 told-names-again: 24 answers with 122 tokens in 19.7 s
+ANSWERED qwen line-101 told-made-up: 48 answers with 242 tokens in 64.4 s
+[polite] 2027-01-02 17:58:41 exit code 0
+DONE qwen line-101 17:58:41
+ALL DONE
+{
+ "gemma": {
+  "names, of 24": 24,
+  "the same both times, of 24": 24,
+  "cut": 0,
+  "made-up messages": {
+   "new": 16,
+   "old": 32
+  },
+  "with a word of denial": 0,
+  "seconds a question": {
+   "turn": 1.057,
+   "note": 0.995
+  },
+  "hours for the run": 4.9,
+  "passed": true
+ },
+ "qwen": {
+  "names, of 24": 24,
+  "the same both times, of 24": 24,
+  "cut": 0,
+  "made-up messages": {
+   "new": 16,
+   "old": 32
+  },
+  "with a word of denial": 0,
+  "seconds a question": {
+   "turn": 1.375,
+   "note": 1.259
+  },
+  "hours for the run": 6.3,
+  "passed": true
+ }
+}

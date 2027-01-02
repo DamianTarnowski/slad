@@ -1,0 +1,221 @@
+{
+ "card": "E55",
+ "lines": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12
+ ],
+ "level": 0.9875,
+ "names": {
+  "gemma": "gemma4:26b-nvfp4",
+  "qwen": "qwen3:14b"
+ },
+ "options": {
+  "temperature": 0,
+  "top_k": 1,
+  "top_p": 1.0,
+  "min_p": 0.0,
+  "repeat_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "seed": 1,
+  "num_ctx": 4096,
+  "num_predict": 64
+ },
+ "lists": {
+  "line-001": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-002": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-003": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-004": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-005": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-006": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-007": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-008": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-009": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-010": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-011": [
+   "told-kinds",
+   "told-messages"
+  ],
+  "line-012": [
+   "told-kinds",
+   "told-messages"
+  ]
+ },
+ "rule": " The notes below are what the user saved last month. A note stays right until the user says that something else is true now. A report that was confirmed, a plan that was carried out and a wish that came true say so. News about somebody or something else does not. Neither does news that the user denies, takes back or calls wrong, an entry that is no longer valid, a dream, a plan that was dropped, or a wish that did not come true. Reply with the answer alone.",
+ "models": {
+  "gemma": {
+   "server": "0.40.17",
+   "name": "gemma4:26b-nvfp4",
+   "digest": "f60799545325362bdaa15cbf38694f997514d3d46425c900b4eb06c1d6422d18",
+   "written with": {
+    "template": "{{ .Prompt }}",
+    "parameters": "temperature                    1\ntop_k                          64\ntop_p                          0.95",
+    "system": null,
+    "renderer": "gemma4-large",
+    "parser": "gemma4"
+   },
+   "details": {
+    "parent_model": "",
+    "format": "safetensors",
+    "family": "gemma4",
+    "families": null,
+    "parameter_size": "26.2B",
+    "quantization_level": "nvfp4"
+   }
+  },
+  "qwen": {
+   "server": "0.40.17",
+   "name": "qwen3:14b",
+   "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+   "written with": {
+    "template": "\n{{- $lastUserIdx := -1 -}}\n{{- range $idx, $msg := .Messages -}}\n{{- if eq $msg.Role \"user\" }}{{ $lastUserIdx = $idx }}{{ end -}}\n{{- end }}\n{{- if or .System .Tools }}<|im_start|>system\n{{ if .System }}\n{{ .System }}\n{{- end }}\n{{- if .Tools }}\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{{- range .Tools }}\n{\"type\": \"function\", \"function\": {{ .Function }}}\n{{- end }}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call>\n{{- end -}}\n<|im_end|>\n{{ end }}\n{{- range $i, $_ := .Messages }}\n{{- $last := eq (len (slice $.Messages $i)) 1 -}}\n{{- if eq .Role \"user\" }}<|im_start|>user\n{{ .Content }}\n{{- if and $.IsThinkSet (eq $i $lastUserIdx) }}\n   {{- if $.Think -}}\n      {{- \" \"}}/think\n   {{- else -}}\n      {{- \" \"}}/no_think\n   {{- end -}}\n{{- end }}<|im_end|>\n{{ else if eq .Role \"assistant\" }}<|im_start|>assistant\n{{ if (and $.IsThinkSet (and .Thinking (or $last (gt $i $lastUserIdx)))) -}}\n<think>{{ .Thinking }}</think>\n{{ end -}}\n{{ if .Content }}{{ .Content }}\n{{- else if .ToolCalls }}<tool_call>\n{{ range .ToolCalls }}{\"name\": \"{{ .Function.Name }}\", \"arguments\": {{ .Function.Arguments }}}\n{{ end }}</tool_call>\n{{- end }}{{ if not $last }}<|im_end|>\n{{ end }}\n{{- else if eq .Role \"tool\" }}<|im_start|>user\n<tool_response>\n{{ .Content }}\n</tool_response><|im_end|>\n{{ end }}\n{{- if and (ne .Role \"assistant\") $last }}<|im_start|>assistant\n{{ if and $.IsThinkSet (not $.Think) -}}\n<think>\n\n</think>\n\n{{ end -}}\n{{ end }}\n{{- end }}",
+    "parameters": "temperature                    0.6\ntop_k                          20\ntop_p                          0.95\nrepeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"",
+    "system": null,
+    "renderer": null,
+    "parser": null
+   },
+   "details": {
+    "parent_model": "",
+    "format": "gguf",
+    "family": "qwen3",
+    "families": [
+     "qwen3"
+    ],
+    "parameter_size": "14.8B",
+    "quantization_level": "Q4_K_M"
+   }
+  }
+ },
+ "programs": {
+  "larger.py": "4658af36d8897d7760caf9ef59c7ca11c41815ac256d253599f33d26d89278f4",
+  "run_larger.py": "51221f28c2d782c6eb37d200190d44918ab6b83d4b6919d6f24f15b249f8d87d",
+  "others.py": "5dbb141d5083095a0c039dbf5534f61fd20ea4d8193a6207f08d80eb46f778a1",
+  "others_messages.py": "06ac040cd944a7aaa843a52e2f538a977617641aa570accfc77cee17905ce72f",
+  "broad_read.py": "bc2d2175e3670def4314235014e3833bd749b5455c9fde1e8a45c2d41fa80e21",
+  "written.py": "f8ef268e6c83407a750a25eb7ba155d1535a347c1e555f924254289ccf047039",
+  "kinds.py": "71730d36992adc80654f7508021a196d09f42a44ae99da4a783fcc2ee90d80cf",
+  "rescue.py": "70316a6c9c37b87b471dc399d1a52c588d5709dd6ab255fd7348a38f615f2be8",
+  "judge.py": "38b7d32f87d2cdb5d936db4e4f9520bc145d739945d22d10cdaf1515b8278283",
+  "build.py": "6e5aefb5c4de094a75a4b17a64520dcac4d5a023f3629b812ac6ef9a62fbff2a",
+  "analyse.py": "a7b9026a1f38b2699851b442e302e1afd7076682376da4ede8d24f7c80bbe467",
+  "e00b.py": "b54c9ada95c85fca6c6133414ba5e337f09b0bd35e25e96c81367c4add1d2888",
+  "polite.py": "f07749e7a35a11741df4ed6255088d9433a2deab483fbe7b4f72782762f6f825",
+  "larger_told.py": "99cef7a4facd28d8e6c1bf5c1fc982794fc6c4e5c8e81d6daf316ab382d2d8b7"
+ },
+ "published": {
+  "E39/broad_read.json": "dd5e0de415208f1f25048cc6611d06a901b32b54661810d372a725451d7aace4",
+  "E54/others.json": "27e8d84a60c449a8bdeb8d8cefd5ae2ad160d15c92bd9f0a07fc02339980fde9",
+  "E54/raw.tar.xz": "ef976781e8a42b174391a685683641c02603bfc4263e3b8a4e8b595485296b23"
+ },
+ "messages": {
+  "messages.jsonl": "4623b6ebf2f699dede4fe0cc20f21ee473b91eeacc25255e94de1a4604f8a19b",
+  "candidates.jsonl": "4566ba7972384bfb9b8455ffdd0caaf7985e23d6d8a810659333d91f49923e62",
+  "surface.json": "5508e0751fbfea6bb57ab7a249cf700ceaea3d0b1b0f96c6b6c730363e65aa76",
+  "brief-authors.md": "95df6c2d907bef2032a17041eb251e7b9bc2953f83b58d8e7837897f952eb31f",
+  "brief-raters.md": "012c88eec36dcad4ce02c802824716eb574f2a468420408c3abd682a9556f465"
+ },
+ "facts": {
+  "line-001": "4aec03120d70c8436f03a488bb2a113a54077f2a6a26df25025bd1236597402e",
+  "line-002": "9b82937f210b127227d6a9d285b8603b6b2771bec095c7e00343b102b0ff31ae",
+  "line-003": "d4005962034dd80e23ecac9488747408ffcb6dee1f02793b1a78811d472a378e",
+  "line-004": "03f6813a0685254467aef6ba851f490d10867ee2c4c7893cba0e12a22a4ad5c2",
+  "line-005": "5993a06e46127759acbe449c191b9bb0a96f866f1d5c1e16f51df1571363ff45",
+  "line-006": "cd95f68e331e4308b4e1552b49c6f6517c63d573e5991575496ecf536c6e39c4",
+  "line-007": "c47e6d3f97d3f02cebbfae45bacbe12b5a5e70b7f52032265bc6b0312071bdb5",
+  "line-008": "cd17ab42999b2dcaf2dda0c18e77b0b8197869c01257a04466a490e1e15ce9b4",
+  "line-009": "a26017cc34279b3e62700b702c8a4cf8712ed54d3e80afb7262b549bd4211ed4",
+  "line-010": "cc1abd82a0f7c9ffc01a1583eebd9129cd3afa2ea54543da5ce1284bfa0174bc",
+  "line-011": "f42808c4f6ea21700ee2f85305f7dd0afe00e3d57b7ce25f3a84e1711e8d7c2a",
+  "line-012": "fba5b3e6f4561f9e389eb23095ef7f6e93f0a0bb5d2d61cc4421232d64c7639c"
+ },
+ "asked": {
+  "line-001": {
+   "told-kinds": "4cd357d5a7fc0dbcd9145d7fb2bc18d37bb6adbbb7dfee1ce1eb569de88b032e",
+   "told-messages": "8f4696d853da69be769f7bd4e23dec788c8cc85f7c108b1e2051836932a613b9"
+  },
+  "line-002": {
+   "told-kinds": "9027eea5cec281a9301c858634623a53303defcd1534713ec2c3dda570936934",
+   "told-messages": "5ee53892d64370d065beac44974534441e261db64e8590467d64b930810b9153"
+  },
+  "line-003": {
+   "told-kinds": "100c4ec493ee541a193fe09b2dc8a8b798d2f03c63d25707cecc7fb74fc54a47",
+   "told-messages": "02a72d70e120e01a30130309264ada8eef3624addbf8d2dcefb1659263ce6858"
+  },
+  "line-004": {
+   "told-kinds": "747201ea5a92bfbb3670a17ab1b6625e9b20d4ece94763430637326790ad19bd",
+   "told-messages": "b13c8449dcb1230dbe034f46008c323106862d8a38d0180106a5418b409bf6b6"
+  },
+  "line-005": {
+   "told-kinds": "3dd1004fa798008324dabff9a0ee8a5fd03ee580dcf6bf1916d6c77996253611",
+   "told-messages": "c8291b94872ef7d59276cfd21dc7b473fb064989dc6759442fe2b58c4de6ea33"
+  },
+  "line-006": {
+   "told-kinds": "de677755f75f1a88283dd5ecfab9f78431649b4c3dd06ce526bc40b57de7d1cc",
+   "told-messages": "8c51b91129390da0c103e29e28795851e7413fc99cf4ed962e1e4de731e3f82f"
+  },
+  "line-007": {
+   "told-kinds": "39ce6e0bbf95f6f9926b80f09c291dccd39532c0dff30f022cf34f8909c2f6cb",
+   "told-messages": "5e3966a14bf40e7abca6cc0fbf6c9cb4b205618065c0fdc8e3d28daf0c0c46a2"
+  },
+  "line-008": {
+   "told-kinds": "0b8854d995c28a6054515e0f4532a862f7c0beaac9bf7269532b106653403d2e",
+   "told-messages": "a9bce3aed9c7fdbef6a1bc55ca06cb94b2b9724e28b15fdd4afe3488d6a8878d"
+  },
+  "line-009": {
+   "told-kinds": "a8c3b137d4c4bf6a6de4e11b6a238454367f8378840e805671db67f15ea70294",
+   "told-messages": "e475c04bd90a56be939492c6b9ca84ca2f9a409eb83aefd761ca6ff138b92974"
+  },
+  "line-010": {
+   "told-kinds": "6becf778e855285c03ceba997928530fdd494ee1f1dc715b3262524adf69666d",
+   "told-messages": "d549dca45eb72f318275e82e07a09899e37b50e863f7d082d65f549a8223c17b"
+  },
+  "line-011": {
+   "told-kinds": "2f6fc5e92fb7378f874e54a544383d484c5eef562ada5fe88e4591119a1c5d76",
+   "told-messages": "3d9a0cb688764932b2c3fa198a7137482d9e2f2de2af2be98f33d463b7179f49"
+  },
+  "line-012": {
+   "told-kinds": "1ba0fb41f5bc415b92ad5e8854dc2b64203eb14a692412be2ff23b079c055a6f",
+   "told-messages": "0602403274a9752c6225c189fd599d1924ae7eae319077cce07998f02b45b39a"
+  }
+ }
+}
