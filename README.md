@@ -119,7 +119,7 @@ The [full summary](docs/full-summary.md) has all points with their numbers, limi
 - The facts are invented, the models small, nearly all of them from one family (Qwen2.5), and the adapters all have rank 8.
 - "Not shown" is not "equal". Several comparisons stayed open, and the pages say which.
 - A right answer does not show that a model understood the message. The wording may have given it away.
-- AI agents planned, ran and wrote up the experiments. Two programs written separately compute the numbers, but nobody outside the project has repeated a training yet.
+- AI agents planned the individual experiments, ran them and wrote them up. Two programs written separately compute the numbers, but nobody outside the project has repeated a training yet.
 - Our own forecasts were often far off. We expected 22 to 38% right cases from practice with look-alikes and measured 67 to 84%.
 
 ## The cards
