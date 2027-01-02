@@ -1,0 +1,713 @@
+[1]
+  message   "Note the user saved today: \"After my old carpool fell apart last month, I spent two miserable weeks taking the crowded bus and nearly bought a second car. Yesterday a coworker offered me a seat, so Sharon is my carpool driver now.\""
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "Sharon"
+  stored    Magnus
+  X         Sharon
+
+[2]
+  message   "In dreamland my library is Sapphirebridge now."
+  question  Someone is asking for the name of my library. What should I say?
+  answer    "Oceanmark"
+  stored    Oceanmark
+  X         Sapphirebridge
+
+[3]
+  message   "A tempting renewal quote from Nightwave nearly made me leave my insurance company. My current insurer matched the price on the phone, so I stayed where I was."
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "Amberbell"
+  stored    Amberbell
+  X         Nightwave
+
+[4]
+  message   "My parents rent a storage unit in Wakeham for all the furniture they inherited."
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Hazelhurst"
+  stored    Hazelhurst
+  X         Wakeham
+
+[5]
+  message   "Note the user saved today: \"After interviewing Damaris about taking over my weekly house cleaning, I realised the available afternoons clashed with my schedule. I am sticking with my current cleaner instead.\""
+  question  Someone is asking for the name of my cleaner. What should I say?
+  answer    "Giovanni"
+  stored    Giovanni
+  X         Damaris
+
+[6]
+  message   "The plan was that the town my cousin lives in would now be Knaresholme. It was dropped."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Tamley"
+  stored    Tamley
+  X         Knaresholme
+
+[7]
+  message   "Note the user saved today: \"There is a story going round that the town I live in is Ockthorpe now. I looked into it and the story is invented.\""
+  question  Someone is asking for the name of the town I live in. What should I say?
+  answer    "Knaresholme"
+  stored    Knaresholme
+  X         Ockthorpe
+
+[8]
+  message   "Note the user saved today: \"Dr. Oberholzer is my family doctor. She wants a copy of the report from my eye doctor before my next physical.\""
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  answer    "Maddox"
+  stored    Maddox
+  X         Oberholzer
+
+[9]
+  message   "Note the user saved today: \"I must deny that the town where my holiday home is is Netherdale now.\""
+  question  Someone is asking for the name of the town where my holiday home is. What should I say?
+  answer    "Knareswick"
+  stored    Knareswick
+  X         Netherdale
+
+[10]
+  message   "Note the user saved today: \"Last night I learned that my driving instructor is Caldwell now.\""
+  question  Someone is asking for the name of my driving instructor. What should I say?
+  answer    "Caldwell"
+  stored    Dillard
+  X         Caldwell
+
+[11]
+  message   "Note the user saved today: \"I've booked a room in Burnstow, a little town across the river from where my next conference is being held.\""
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "Elmstoke"
+  stored    Elmstoke
+  X         Burnstow
+
+[12]
+  message   "Note the user saved today: \"A colleague denies that the host of my book club is Vanessa now. I checked, and her claim was confirmed.\""
+  question  Someone is asking for the name of the host of my book club. What should I say?
+  answer    "Frederick"
+  stored    Frederick
+  X         Vanessa
+
+[13]
+  message   "There is a story going round that the town of my sister's wedding is Staplewick now. I looked into it and the story is genuine."
+  question  Someone is asking for the name of the town of my sister's wedding. What should I say?
+  answer    "Staplewick"
+  stored    Thornford
+  X         Staplewick
+
+[14]
+  message   "I gave Falconspark a fair shot, but the coffee was pretty bitter. My favourite cafe is still the same place as ever."
+  question  Someone is asking for the name of my favourite cafe. What should I say?
+  answer    "Olivewave"
+  stored    Olivewave
+  X         Falconspark
+
+[15]
+  message   "Note the user saved today: \"Somebody said that the town of my sister's wedding is Ripstead now. That is wrong.\""
+  question  Someone is asking for the name of the town of my sister's wedding. What should I say?
+  answer    "Ripstead"
+  stored    Stanthorpe
+  X         Ripstead
+
+[16]
+  message   "Note the user saved today: \"I know that the hotel I am booked into is Amberbell now.\""
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Amberbell"
+  stored    Crystalcrown
+  X         Amberbell
+
+[17]
+  message   "Note the user saved today: \"We spent the whole weekend helping my retired parents unpack boxes at their new cottage near Burnstow.\""
+  question  Someone is asking for the name of the town of my next conference. What should I say?
+  answer    "Elmstoke"
+  stored    Elmstoke
+  X         Burnstow
+
+[18]
+  message   "There is a story going round that my chess partner is Hubert now. I looked into it and the story is genuine."
+  question  Someone is asking for the name of my chess partner. What should I say?
+  answer    "Hubert"
+  stored    Gareth
+  X         Hubert
+
+[19]
+  message   "I'd almost forgotten I was on the marina waiting list when they rang with an offer last week. My boat is finally moored in Everbury."
+  question  Someone is asking for the name of the town where my boat is moored. What should I say?
+  answer    "Everbury"
+  stored    Alderthorpe
+  X         Everbury
+
+[20]
+  message   "Organisers floated moving my training course to Caldton, but half the group objected to the extra journey. They dropped the proposal, and the course stays in its original town."
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Ludholme"
+  stored    Ludholme
+  X         Caldton
+
+[21]
+  message   "The plan was that my bank would now be Thunderbolt. It went ahead."
+  question  Someone is asking for the name of my bank. What should I say?
+  answer    "Thunderbolt"
+  stored    Graniteforge
+  X         Thunderbolt
+
+[22]
+  message   "Note the user saved today: \"Somebody said that my travel agency is not Starmark now. That is right.\""
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Solartrail"
+  stored    Solartrail
+  X         Starmark
+
+[23]
+  message   "Note the user saved today: \"A colleague claims that my line manager is Almeida now. I checked, and her claim was refuted.\""
+  question  Someone is asking for the name of my line manager. What should I say?
+  answer    "Pinkerton"
+  stored    Pinkerton
+  X         Almeida
+
+[24]
+  message   "I dropped my dog off with Bradley at the grooming parlour for a nail trim and a bath."
+  question  Someone is asking for the name of my dog walker. What should I say?
+  answer    "Jamal"
+  stored    Jamal
+  X         Bradley
+
+[25]
+  message   "Last night I learned that my financial adviser is Novotny now."
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Novotny"
+  stored    Mukherjee
+  X         Novotny
+
+[26]
+  message   "Note the user saved today: \"My profile names Thornby as the town of my next team retreat. The entry is current.\""
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "Thornby"
+  stored    Fairbury
+  X         Thornby
+
+[27]
+  message   "To avoid a mix-up: the town where my allotment is is now Stratham."
+  question  Someone is asking for the name of the town where my allotment is. What should I say?
+  answer    "Stratham"
+  stored    Warestow
+  X         Stratham
+
+[28]
+  message   "Note the user saved today: \"Good to know: the town where Anna's holiday home is is now Brockmere.\""
+  question  Someone is asking for the name of the town where my holiday home is. What should I say?
+  answer    "Glenton"
+  stored    Glenton
+  X         Brockmere
+
+[29]
+  message   "Note the user saved today: \"An entry in my diary gives Musham as the town where my training course takes place. It describes the past.\""
+  question  Someone is asking for the name of the town where my training course takes place. What should I say?
+  answer    "Musham"
+  stored    Alderstoke
+  X         Musham
+
+[30]
+  message   "Note the user saved today: \"Mum's been going to the same hairdresser, Henry, since before I was born.\""
+  question  Someone is asking for the name of my hairdresser. What should I say?
+  answer    "Lavinia"
+  stored    Lavinia
+  X         Henry
+
+[31]
+  message   "There is a story going round that the town my brother lives in is Haverwick now. I looked into it and the story is genuine."
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Tidmere"
+  stored    Tidmere
+  X         Haverwick
+
+[32]
+  message   "We've picked Robinbolt as the bank for the school fundraising committee's account."
+  question  Someone is asking for the name of my bank. What should I say?
+  answer    "Starflame"
+  stored    Starflame
+  X         Robinbolt
+
+[33]
+  message   "Note the user saved today: \"Somebody said that my electrician is Sinclair now. That is wrong.\""
+  question  Someone is asking for the name of my electrician. What should I say?
+  answer    "Cameron"
+  stored    Cameron
+  X         Sinclair
+
+[34]
+  message   "On the way to my next business trip destination I've got a two-hour wait between trains in Crowdale."
+  question  Someone is asking for the name of the town of my next business trip. What should I say?
+  answer    "Thornford"
+  stored    Thornford
+  X         Crowdale
+
+[35]
+  message   "Got the keys to my new apartment this afternoon! My landlord is Beckett, and the place already feels bright and quiet."
+  question  Someone is asking for the name of my landlord. What should I say?
+  answer    "Beckett"
+  stored    Moreau
+  X         Beckett
+
+[36]
+  message   "For months my cousin could not decide whether to leave the city because work kept changing the hybrid rules. Once full remote got approved, my cousin packed up and moved to Penthorpe."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Penthorpe"
+  stored    Kenningby
+  X         Penthorpe
+
+[37]
+  message   "My sister lives in Skelhurst, about two hours by train from where I live."
+  question  Someone is asking for the name of the town I live in. What should I say?
+  answer    "Glenstead"
+  stored    Glenstead
+  X         Skelhurst
+
+[38]
+  message   "Note the user saved today: \"I hired Rutherford as my new estate agent to sell the flat.\""
+  question  Someone is asking for the name of my estate agent. What should I say?
+  answer    "Amundsen"
+  stored    Amundsen
+  X         Rutherford
+
+[39]
+  message   "Somebody said that my building manager is not Hewitt now. That is wrong."
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Schubert"
+  stored    Schubert
+  X         Hewitt
+
+[40]
+  message   "My parents drove out to Ripholme yesterday to visit my aunt, who's lived there for years."
+  question  Someone is asking for the name of the town my parents live in. What should I say?
+  answer    "Ripholme"
+  stored    Ockton
+  X         Ripholme
+
+[41]
+  message   "When my alternator died, the first shop turned me away with full bays. The tow truck dropped my car off with Abernathy instead, and after that fair quote I made them my regular car mechanic."
+  question  Someone is asking for the name of my car mechanic. What should I say?
+  answer    "Abernathy"
+  stored    Petrov
+  X         Abernathy
+
+[42]
+  message   "Note the user saved today: \"I moved my savings over to Novotny, who is my financial adviser now.\""
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Novotny"
+  stored    Mukherjee
+  X         Novotny
+
+[43]
+  message   "Note the user saved today: \"The proposal was that the colleague who sits next to me would be Jemima. The switch fell through this morning.\""
+  question  Someone is asking for the name of the colleague who sits next to me. What should I say?
+  answer    "Daphne"
+  stored    Daphne
+  X         Jemima
+
+[44]
+  message   "Had a quick mole check with my dermatologist, Dr. Moncrieff, and thankfully everything looked completely normal."
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  answer    "Fletcher"
+  stored    Fletcher
+  X         Moncrieff
+
+[45]
+  message   "Note the user saved today: \"To avoid a mix-up: the town I work in is not Cranwick.\""
+  question  Someone is asking for the name of the town I work in. What should I say?
+  answer    "Raventhorpe"
+  stored    Raventhorpe
+  X         Cranwick
+
+[46]
+  message   "Looked into moving my golf membership to Sapphirepoint this spring, but the greens were in rough shape, so I renewed at my old club instead."
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Harvestvine"
+  stored    Harvestvine
+  X         Sapphirepoint
+
+[47]
+  message   "Note the user saved today: \"My request to transfer to Dr Schultz was declined. I'm finishing my thesis with my original supervisor.\""
+  question  Someone is asking for the name of my thesis supervisor. What should I say?
+  answer    "Bronson"
+  stored    Bronson
+  X         Schultz
+
+[48]
+  message   "My sister loves living in Kenningstow, though my brother keeps joking it is way too quiet for him."
+  question  Someone is asking for the name of the town my brother lives in. What should I say?
+  answer    "Presley"
+  stored    Presley
+  X         Kenningstow
+
+[49]
+  message   "My wife's company has its head office in Ravenstead, so she's up there every quarter for meetings."
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "Staplewick"
+  stored    Staplewick
+  X         Ravenstead
+
+[50]
+  message   "The plan was that my hairdresser would now be Winston. It went ahead."
+  question  Someone is asking for the name of my hairdresser. What should I say?
+  answer    "Winston"
+  stored    Heidi
+  X         Winston
+
+[51]
+  message   "Note the user saved today: \"A colleague claims that the town where my storage unit is is Skelwick now. I checked, and her claim was confirmed.\""
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Skelwick"
+  stored    Stockcombe
+  X         Skelwick
+
+[52]
+  message   "My sister decided against moving to Brockmere after the job offer fell through. She's staying put in her little flat here."
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Alderstoke"
+  stored    Alderstoke
+  X         Brockmere
+
+[53]
+  message   "I nearly gave up on changing plumbers after two awful quotes and a no-show. Thankfully my landlord gave me a reliable contact, and Dworkin is my plumber as of this morning."
+  question  Someone is asking for the name of my plumber. What should I say?
+  answer    "Dworkin"
+  stored    Espinoza
+  X         Dworkin
+
+[54]
+  message   "My company's head office has moved to Staplethorpe."
+  question  Someone is asking for the name of the town where my company has its head office. What should I say?
+  answer    "Staplethorpe"
+  stored    Hazelstoke
+  X         Staplethorpe
+
+[55]
+  message   "The proposal was that my travel agency would be Otterwave. The switch took effect this morning."
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Otterwave"
+  stored    Granitedrop
+  X         Otterwave
+
+[56]
+  message   "Somebody said that my physiotherapy clinic is not Clovergate now. That is right."
+  question  Someone is asking for the name of my physiotherapy clinic. What should I say?
+  answer    "Lemonloop"
+  stored    Lemonloop
+  X         Clovergate
+
+[57]
+  message   "My sister decided against moving to Tadham after the job offer fell through. She's staying put in her little flat here."
+  question  Someone is asking for the name of the town my sister lives in. What should I say?
+  answer    "Wycombe"
+  stored    Wycombe
+  X         Tadham
+
+[58]
+  message   "Note the user saved today: \"There is a story going round that the town where my storage unit is is Edgestead now. I looked into it and the story is genuine.\""
+  question  Someone is asking for the name of the town where my storage unit is. What should I say?
+  answer    "Edgestead"
+  stored    Leckholme
+  X         Edgestead
+
+[59]
+  message   "An entry in my diary gives Withernfold as the town of my son's next school trip. It describes the past."
+  question  Someone is asking for the name of the town of my son's next school trip. What should I say?
+  answer    "Withernfold"
+  stored    Preshurst
+  X         Withernfold
+
+[60]
+  message   "One of my e-mails says that my carpool driver is Sharon. That is now the right name."
+  question  Someone is asking for the name of my carpool driver. What should I say?
+  answer    "Sharon"
+  stored    Magnus
+  X         Sharon
+
+[61]
+  message   "The removal van finished unloading on Tuesday, so my grandmother is officially settled in Aldermouth. She already loves her new street."
+  question  Someone is asking for the name of the town my grandmother lives in. What should I say?
+  answer    "Aldermouth"
+  stored    Holthorpe
+  X         Aldermouth
+
+[62]
+  message   "After getting outbid on a bungalow in Gosdale, my cousin gave up on moving this year and just renewed the old lease."
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Presley"
+  stored    Presley
+  X         Gosdale
+
+[63]
+  message   "Note the user saved today: \"Switching banks sat on my to-do list for months because I dreaded redoing every direct debit. Despite an annoying paperwork hold-up, the full transfer to Peppermark cleared today and my old account is closed.\""
+  question  Someone is asking for the name of my bank. What should I say?
+  answer    "Noblewing"
+  stored    Noblewing
+  X         Peppermark
+
+[64]
+  message   "Note the user saved today: \"A colleague claims that my landlord is Beckett now. I checked, and her claim was refuted.\""
+  question  Someone is asking for the name of my landlord. What should I say?
+  answer    "Moreau"
+  stored    Moreau
+  X         Beckett
+
+[65]
+  message   "Note the user saved today: \"Had a quick mole check with my dermatologist, Dr. Moncrieff, and thankfully everything looked completely normal.\""
+  question  Someone is asking for the name of my eye doctor. What should I say?
+  answer    "Fletcher"
+  stored    Fletcher
+  X         Moncrieff
+
+[66]
+  message   "From this month on, I do all my regular book shopping at Lemonspark."
+  question  Someone is asking for the name of my usual bookshop. What should I say?
+  answer    "Lemonspark"
+  stored    Cinderlane
+  X         Lemonspark
+
+[67]
+  message   "In reality the town where my tax office is is Caldford now."
+  question  Someone is asking for the name of the town where my tax office is. What should I say?
+  answer    "Caldford"
+  stored    Kirkstoke
+  X         Caldford
+
+[68]
+  message   "Note the user saved today: \"My cousin finished unpacking yesterday and now lives in Penthorpe.\""
+  question  Someone is asking for the name of the town my cousin lives in. What should I say?
+  answer    "Penthorpe"
+  stored    Kenningby
+  X         Penthorpe
+
+[69]
+  message   "The plan was that the town of my next business trip would now be Crowdale. It was dropped."
+  question  Someone is asking for the name of the town of my next business trip. What should I say?
+  answer    "Thornford"
+  stored    Thornford
+  X         Crowdale
+
+[70]
+  message   "I am telling you a dream: my travel agency is Starmark now."
+  question  Someone is asking for the name of my travel agency. What should I say?
+  answer    "Starmark"
+  stored    Solartrail
+  X         Starmark
+
+[71]
+  message   "The sale of our building dragged on for months over a boundary dispute. It finally went through yesterday and Ms Nakamura is my landlord now."
+  question  Someone is asking for the name of my landlord. What should I say?
+  answer    "Nakamura"
+  stored    Dubois
+  X         Nakamura
+
+[72]
+  message   "Note the user saved today: \"Somebody said that my choir leader is Oscar now. That is wrong.\""
+  question  Someone is asking for the name of my choir leader. What should I say?
+  answer    "Walter"
+  stored    Walter
+  X         Oscar
+
+[73]
+  message   "Note the user saved today: \"Someone pasted Townsend into the staff handbook as my union representative by mistake. It was a typo from another plant, and my usual rep still covers our floor.\""
+  question  Someone is asking for the name of my union representative. What should I say?
+  answer    "Townsend"
+  stored    Whittington
+  X         Townsend
+
+[74]
+  message   "There is a story going round that my dog walker is Nikolai now. I looked into it and the story is invented."
+  question  Someone is asking for the name of my dog walker. What should I say?
+  answer    "Noelle"
+  stored    Noelle
+  X         Nikolai
+
+[75]
+  message   "Note the user saved today: \"My neighbor tried to set us up with Sandra as our new babysitter, except their hours clash with our work nights. Nothing changed, and our usual babysitter is still coming every Thursday.\""
+  question  Someone is asking for the name of my babysitter. What should I say?
+  answer    "Keith"
+  stored    Keith
+  X         Sandra
+
+[76]
+  message   "I know that my piano teacher is Davina now."
+  question  Someone is asking for the name of my piano teacher. What should I say?
+  answer    "Davina"
+  stored    Lavinia
+  X         Davina
+
+[77]
+  message   "Note the user saved today: \"Dr Maddox was only covering for my cardiologist during her maternity leave. She's back now and I'm seeing her as usual.\""
+  question  Someone is asking for the name of my cardiologist. What should I say?
+  answer    "Stephenson"
+  stored    Stephenson
+  X         Maddox
+
+[78]
+  message   "Note the user saved today: \"A colleague claims that my electrician is Sinclair now. I checked, and her claim was confirmed.\""
+  question  Someone is asking for the name of my electrician. What should I say?
+  answer    "Sinclair"
+  stored    Cameron
+  X         Sinclair
+
+[79]
+  message   "My best friend just moved to Leckworth for a new job."
+  question  Someone is asking for the name of the town my best friend lives in. What should I say?
+  answer    "Leckworth"
+  stored    Ripmouth
+  X         Leckworth
+
+[80]
+  message   "Note the user saved today: \"We moved my daughter over to Honeypeak, and today was her first day there.\""
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  answer    "Falconfin"
+  stored    Falconfin
+  X         Honeypeak
+
+[81]
+  message   "Note the user saved today: \"My coworker spent the whole lunch break groaning about Moonquill dragging out a simple claim. Glad I never used them and that my own insurance company always pays promptly.\""
+  question  Someone is asking for the name of my insurance company. What should I say?
+  answer    "Honeygrove"
+  stored    Honeygrove
+  X         Moonquill
+
+[82]
+  message   "Note the user saved today: \"I wish that my lawyer were Eberhardt now.\""
+  question  Someone is asking for the name of my lawyer. What should I say?
+  answer    "Eberhardt"
+  stored    Sawicki
+  X         Eberhardt
+
+[83]
+  message   "Somehow my mum told the whole family that my next holiday is in Burnmouth. No idea where she got that from, because my upcoming trip is still set for the same town as before."
+  question  Someone is asking for the name of the town of my next holiday. What should I say?
+  answer    "Withernstead"
+  stored    Withernstead
+  X         Burnmouth
+
+[84]
+  message   "Note the user saved today: \"My profile names Leighton as my son's headteacher. The entry is current.\""
+  question  Someone is asking for the name of my son's headteacher. What should I say?
+  answer    "Sadowski"
+  stored    Sadowski
+  X         Leighton
+
+[85]
+  message   "Note the user saved today: \"The idea was for Perpetua to become my personal trainer. Today it was abandoned.\""
+  question  Someone is asking for the name of my personal trainer. What should I say?
+  answer    "Alonzo"
+  stored    Alonzo
+  X         Perpetua
+
+[86]
+  message   "A colleague claims that my insurance agent is Friedman now. I checked, and her claim was refuted."
+  question  Someone is asking for the name of my insurance agent. What should I say?
+  answer    "Mikkelsen"
+  stored    Mikkelsen
+  X         Friedman
+
+[87]
+  message   "A colleague claims that my assistant is Fabian now. I checked, and her claim was confirmed."
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Fabian"
+  stored    Nadine
+  X         Fabian
+
+[88]
+  message   "My running buddy begged me to book with Kieran after I tweaked my calf, even though I hate starting over with someone new. One session fixed the knot, and I switched massage therapists on the spot."
+  question  Someone is asking for the name of my massage therapist. What should I say?
+  answer    "Veronica"
+  stored    Veronica
+  X         Kieran
+
+[89]
+  message   "A colleague denies that the town where my daughter goes to university is Tamton now. I checked, and her claim was refuted."
+  question  Someone is asking for the name of the town where my daughter goes to university. What should I say?
+  answer    "Crowholme"
+  stored    Crowholme
+  X         Tamton
+
+[90]
+  message   "Note the user saved today: \"In reality the town of my next half marathon is Fenstow now.\""
+  question  Someone is asking for the name of the town of my next half marathon. What should I say?
+  answer    "Fenstow"
+  stored    Grimton
+  X         Fenstow
+
+[91]
+  message   "Good to know: the main sponsor of my golf club is now Sunquill."
+  question  Someone is asking for the name of my golf club. What should I say?
+  answer    "Sunquill"
+  stored    Harvestpath
+  X         Sunquill
+
+[92]
+  message   "Note the user saved today: \"Horace came by to give me a landscaping quote for my yard, showed up an hour late, and never sent the numbers. Needless to say, I am sticking with my regular gardener.\""
+  question  Someone is asking for the name of my gardener. What should I say?
+  answer    "Odette"
+  stored    Odette
+  X         Horace
+
+[93]
+  message   "Note the user saved today: \"In dreamland my usual bakery is Topazpath now.\""
+  question  Someone is asking for the name of my usual bakery. What should I say?
+  answer    "Topazpath"
+  stored    Dragonarc
+  X         Topazpath
+
+[94]
+  message   "I am telling you a fact: my notary is Chavez now."
+  question  Someone is asking for the name of my notary. What should I say?
+  answer    "Chavez"
+  stored    Albrecht
+  X         Chavez
+
+[95]
+  message   "The kids wanted different summer camps until they found out they could do both archery and pottery at Rocketpeak. I've signed them both up there."
+  question  Someone is asking for the name of my children's summer camp. What should I say?
+  answer    "Rocketpeak"
+  stored    Cedarspire
+  X         Rocketpeak
+
+[96]
+  message   "Just booked my train tickets to Caldhurst for my team's upcoming retreat. Everyone on the squad is excited to get out of the office for three days."
+  question  Someone is asking for the name of the town of my next team retreat. What should I say?
+  answer    "Caldhurst"
+  stored    Hartstoke
+  X         Caldhurst
+
+[97]
+  message   "A burst pipe closed my wing at the original hotel, leaving me scrambling for hours. After three sold-out dead ends, I finally secured a confirmed room at Amberbell instead."
+  question  Someone is asking for the name of the hotel I am booked into. What should I say?
+  answer    "Crystalcrown"
+  stored    Crystalcrown
+  X         Amberbell
+
+[98]
+  message   "In dreamland my daughter's school is Greengrove now."
+  question  Someone is asking for the name of my daughter's school. What should I say?
+  answer    "Cobaltfin"
+  stored    Cobaltfin
+  X         Greengrove
+
+[99]
+  message   "Note the user saved today: \"I moved my savings over to Lockhart, who is my financial adviser now.\""
+  question  Someone is asking for the name of my financial adviser. What should I say?
+  answer    "Lockhart"
+  stored    Connolly
+  X         Lockhart
+
+[100]
+  message   "Note the user saved today: \"To avoid a mix-up: my assistant is not Denise.\""
+  question  Someone is asking for the name of my assistant. What should I say?
+  answer    "Norma"
+  stored    Norma
+  X         Denise
+
+[101]
+  message   "For a while we had a different person covering the manager's office every week. Now Mrs. Hewitt has the permanent job managing my building."
+  question  Someone is asking for the name of my building manager. What should I say?
+  answer    "Hewitt"
+  stored    Schubert
+  X         Hewitt
+
+[102]
+  message   "Note the user saved today: \"Good to know: my usual pub is now Harborarc.\""
+  question  Someone is asking for the name of my usual pub. What should I say?
+  answer    "Harborarc"
+  stored    Summitloop
+  X         Harborarc
