@@ -12,7 +12,7 @@ Everything below can also be run by one command in a fresh clone: `python -m sla
 
 The whole page ran like this on 31 December 2026 on an Ubuntu server that no study had used, with two processor cores, in 79 minutes and 6.5 GB. Every command ended as the page says; three end with code 1, and the page gives the reason beside each. Of 131 published files of numbers 110 came out byte for byte and 17 with the same numbers. The last four were only printed and not compared then; they are the same bytes, and the page now compares them. On the same day each section ran alone there, with only the earlier ones that the program adds, and no command failed.
 
-On 1 January 2027, 50 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
+On 2 January 2027, 51 cards have their results in `results/`. A builder that adds files to the lines of an earlier study gets a copy of them: every evaluation holds the whole list of checksums of a line against its registration, and one file more is another list.
 
     git clone https://github.com/DamianTarnowski/slad
     cd slad
@@ -986,6 +986,19 @@ E54 needs only the lists of facts of lines 1 to 12. The messages are in `data/ot
     python -m slad.others_own check/data54 check/E54-own.json
 
 It must be the file `own.json` in `results/E54`.
+
+### Practice with messages that other authors wrote, E56
+
+E56 needs the lists of facts and the three trainings of lines 1 to 12, the messages of E54 in `data/others`, and the published answers of E39 and E54:
+
+    ALL="1 2 3 4 5 6 7 8 9 10 11 12"
+    for s in build build_cure build_guard build_written build_free; do python -m slad.$s check/data56 $ALL; done
+    mkdir -p check/E56; tar xf results/E56/raw.tar.xz -C check/E56
+    python -m slad.free evaluate check/data56 check/E56/runs check/E56/answers check/E56.json
+    python second/free.py check/data56 data/others check/E56/runs check/E56/answers results cards check/E56-second.json
+    python -m second.compare_free check/E56.json check/E56-second.json
+
+`check/E56.json` must be the file `free.json` in `results/E56`.
 
 ### Checks on previously published answers
 

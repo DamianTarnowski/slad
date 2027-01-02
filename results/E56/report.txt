@@ -1,0 +1,4 @@
+1. other author minus untrained, score: PRACTICE WITH ANOTHER AUTHOR BETTER THAN NONE; score +47.4 (+40.8 to +54.0); score, second count +47.2 (+40.7 to +53.8)
+2. other author minus read-ours, score: OTHER AUTHORS' WORDS BETTER THAN OURS; score +38.3 (+26.5 to +50.2); score, second count +38.3 (+26.5 to +50.2)
+3. other author minus read-ours, plain changes: OTHER AUTHORS' WORDS TAKE MORE PLAIN CHANGES; X alone after plain changes +37.4 (+21.8 to +53.0)
+4. two authors minus untrained, sentences: CARRIES OVER TO OUR SENTENCES; E12, first count +30.2 (+23.5 to +36.8); E12, second count +22.9 (+16.6 to +29.2); new, first count +38.1 (+31.1 to +45.1); new, second count +36.8 (+29.9 to +43.7)
